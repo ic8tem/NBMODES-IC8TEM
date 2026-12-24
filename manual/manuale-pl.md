@@ -130,7 +130,7 @@ Makra Tx1–Tx7 jak w MSHV, także dla MSK144, FT8, FT4, Q65 i JT65, są w zakł
 ## Pamięć na komputerach z małą ilością RAM
 
 - **Wodospad i karta graficzna**: przy niektórych kartach graficznych wodospad rysowany przez GPU zajmował coraz więcej pamięci. Teraz NBMODES to zauważa, przenosi rysowanie na procesor i informuje o tym w linii stanu. Przy **☰ › Widok › Wygląd › Rysowanie wodospadu i widma › Automatycznie (GPU, jeśli odpowiedni)** po 7 dniach znowu próbuje GPU; przy **Zawsze przez GPU** zostaje na GPU.
-- **Historia paneli**: na komputerach z 4 GB RAM lub mniej panele dekodowań zachowują ostatnie 2000 linii (w wersji 32-bitowej zawsze), więc pamięć nie rośnie w długich sesjach.
+- **Historia paneli**: na komputerach z 4 GB RAM lub mniej panele dekodowań zachowują ostatnie 1000 linii (do 1.13 było 2000; w wersji 32-bitowej z ponad 4 GB jest 2000), więc pamięć nie rośnie w długich sesjach.
 - **Szybszy CALL3.TXT**: jest wczytywany w ułamku sekundy, późna faza nie trzyma w pamięci jego drugiej kopii, a plik jest zapisywany najwyżej raz na godzinę i przy zamknięciu.
 
 ## Zamykanie, zawieszenia i logi
@@ -342,13 +342,11 @@ NBMODES dekoduje każdy okres FT8 w trzech chwilach:
 
 1. **wczesne dekodowania** około 11,8 i 13,5 s, aby od razu widzieć silne sygnały;
 2. **dekodowanie końcowe** około 14,7 s, które steruje auto sekwencją;
-3. **późna faza** (*Dekoduj › Późna faza FT8/FT4 (3. dekodowanie: beta8, MSHV, Decodium)*): w następnym okresie, w osobnym procesie, to samo audio czytają ponownie dekoder beta8, MSHV i Decodium. Znalezione tak linie mają **(L)** w kolumnie adnotacji i przechodzą przez filtr przeciw fałszywym dekodowaniom (format, ALLCALL7/CALL3, znaki słyszane w ostatniej godzinie).
+3. **późna faza** (*Dekoduj › Późna faza FT8/FT4*): w następnym okresie, w osobnym procesie, to samo audio czytają ponownie dekoder beta8 i MSHV. Znalezione tak linie mają **(L)** w kolumnie adnotacji i przechodzą przez filtr przeciw fałszywym dekodowaniom (format, ALLCALL7/CALL3, znaki słyszane w ostatniej godzinie).
 
 Późna faza jest **automatyczna**: wyłącza się sama, gdy dekodowanie końcowe przychodzi późno albo komputer jest na granicy, i włącza się znowu, gdy wszystko wraca do normy. Linie `FASE TARDIVA` w logu mówią, co zrobiła. W testach dała około 4% więcej linii w FT8.
 
 Późne linie można klikać jak inne. Jeśli późna linia jest odpowiedzią do Ciebie i przychodzi **w ciągu 3 sekund** od początku okresu (1,8 s w FT4), Multi Answer odpowiada od razu w tym okresie.
-
-> W Windows 7 Decodium się nie uruchamia (potrzebuje Qt6): późna faza działa dalej z beta8 i MSHV.
 
 ## Wolne komputery: przerzedzanie listy kandydatów
 
@@ -703,12 +701,11 @@ Od wersji 1.11.0 NBMODES pilnuje własnego okna. Jeśli pozostaje zamrożony prz
 | Razem | wszystkie linie okresu |
 | b8 przejście 1, 2, 3 i b8 razem | trzy przejścia dekodera FT8 z WSJT-X 3.3.0-beta8 |
 | SD | dekoder SD dekodera wielowątkowego |
-| superldpc | LDPC z Decodium, gdy BP i OSD nie wystarczają |
 | BP+OSD | zwykłe LDPC dekodera wielowątkowego |
 | FT8S | dekoder FT8S dekodera wielowątkowego |
 | Inne | odzysk dryftu, NB2, a7, a8 |
 
-Przejścia beta8 istnieją tylko przy dekoderze jednowątkowym; SD, superldpc, BP+OSD i FT8S tylko przy wielowątkowym. Sumy są na dole okna. Te same dane trafiają do pliku **NBMODES-decoder-benchmark.csv** (obok ALL.TXT, otwiera się w Excelu lub LibreOffice) i do szczegółowego logu (linie `BENCHMARK DECODER`). Dekodowania późnej fazy nie są tu liczone: mają własne linie `FASE TARDIVA`.
+Przejścia beta8 istnieją tylko przy dekoderze jednowątkowym; SD, BP+OSD i FT8S tylko przy wielowątkowym. Sumy są na dole okna. Te same dane trafiają do pliku **NBMODES-decoder-benchmark.csv** (obok ALL.TXT, otwiera się w Excelu lub LibreOffice) i do szczegółowego logu (linie `BENCHMARK DECODER`). Dekodowania późnej fazy nie są tu liczone: mają własne linie `FASE TARDIVA`.
 
 ## JTDX równolegle
 
@@ -751,7 +748,6 @@ NBMODES-IC8TEM to wolne oprogramowanie (GPL-3.0) autorstwa **IC8TEM**, oparte na
 - **WSJT-X** autorstwa K1JT, K9AN, G4WJS i zespołu WSJT;
 - **JTDX** (kolory, filtry, auto sekwencja, tłumaczenia);
 - **MSHV** autorstwa LZ2HV (Multi Answer, emisje meteor scatter, dekodery FT8/FT4);
-- **Decodium** (trzeci dekoder późnej fazy);
 - **WSJT-Z** i jego forkach (Polowanie WP+);
 - **VU2CPL** (pomysły na wspólną bazę);
 - **MadModem** autorstwa IZ6NNH (odzysk dryftu).

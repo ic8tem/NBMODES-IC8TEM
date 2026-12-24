@@ -260,6 +260,7 @@ set (wsjtx_CXXSRCS
   widgets/SpecOpLabel.cpp
   widgets/mainwindow.cpp
   widgets/NbmHostDialogs.cpp
+  widgets/NbmCores.cpp   # voce 742
   widgets/NbmGpu.cpp
   widgets/NbmStrips.cpp
   widgets/NbmCall3.cpp
@@ -296,6 +297,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmAirDataWindow.cpp
   widgets/NbmTelnet.cpp
   widgets/NbmTelnetWindow.cpp
+  widgets/NbmIniCopiesDialog.cpp   # IC8TEM-Claude (23/12, voce 739): impostazioni dei giorni scorsi
   widgets/mainwindow_nbm409.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
@@ -395,7 +397,15 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v583.cpp   # voce 583: prova della vista compatta con la finestra bassa
   widgets/mainwindow_v678.cpp   # voce 678: prova della larghezza salvata di Attivita' di banda
   widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
+  widgets/mainwindow_v748.cpp   # voce 748: DX in FT4 mentre si e' in FT8
+  widgets/mainwindow_v740.cpp   # voce 740: piu' decodifiche sugli schermi piccoli
+  widgets/mainwindow_v765.cpp   # voce 765: spot FT4 preso in FT8 (o il contrario)
+  widgets/mainwindow_v768.cpp   # voce 768: Q65, chi mi chiama con «CQ: nessuno»; prova dei QSO in Q65
+  widgets/mainwindow_v769.cpp   # voce 769: Q65, a QSO finito si vuotano le caselle del DX
+  widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)
+  widgets/mainwindow_v741.cpp   # voce 741: comandi portati nelle viste compatta, 1024 e JTDX
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo
+  widgets/NbmViewInventory.cpp   # voci 740 e 741: inventario delle viste, solo prove
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txmacros.cpp
@@ -443,8 +453,7 @@ set (wsjt_CXXSRCS
   lib/nbm_mscleaner.cpp
   lib/nbm_pingfeatures.cpp
   lib/nbm_iqchan.cpp
-  lib/superldpc/nbm_sldpc.cpp
-  lib/superldpc/ldpc_tables.cpp
+  lib/nbm_sens.cpp
   Logger.cpp
   Ft8MtdDecodeScheduler.cpp
   lib/decoder_ipc_control.cpp
@@ -739,6 +748,7 @@ set (wsjt_FSRCS
   lib/peakup.f90
   lib/plotsave.f90
   lib/platanh.f90
+  lib/nbm_bp174.f90
   lib/pltanh.f90
   lib/polyfit.f90
   lib/prog_args.f90
@@ -853,6 +863,7 @@ set (wsjt_FSRCS
   lib/ft8var/jt65_mod9.f90
   lib/ft8var/msgparservar.f90
   lib/ft8var/osd174_91var.f90
+  lib/ft8var/osd174_91var_fast.f90
   lib/ft8var/partint.f90
   lib/ft8var/partintft8.f90
   lib/ft8var/rms_augapvar.f90

@@ -130,7 +130,7 @@ Tx1–Tx7 makrod nagu MSHV-s, ka MSK144, FT8, FT4, Q65 ja JT65 jaoks, on seadete
 ## Mälu vähese RAM-iga arvutitel
 
 - **Juga ja graafikakaart**: mõne graafikakaardiga võttis GPU joonistatud juga järjest rohkem mälu. Nüüd NBMODES märkab seda, viib joonistamise protsessorile ja ütleb seda olekureal. Valikuga **☰ › Vaade › Välimus › Joa ja spektri joonistamine › Automaatne (GPU, kui sobib)** proovib see 7 päeva pärast uuesti GPU-d; valikuga **Alati GPU-ga** jääb see GPU-le.
-- **Paneelide ajalugu**: 4 GB või väiksema RAM-iga arvutitel hoiavad dekodeeringupaneelid viimast 2000 rida (32-bitises versioonis alati), nii et pikkadel seanssidel mälu ei kasva.
+- **Paneelide ajalugu**: 4 GB või väiksema RAM-iga arvutitel hoiavad dekodeeringupaneelid viimast 1000 rida (kuni 1.13 oli 2000; 32-bitises versioonis rohkem kui 4 GB mäluga on 2000), nii et pikkadel seanssidel mälu ei kasva.
 - **Kiirem CALL3.TXT**: see loetakse sisse sekundi murdosaga, hiline faas ei hoia sellest mälus teist koopiat ja fail salvestatakse kõige rohkem kord tunnis ning sulgemisel.
 
 ## Sulgemine, hangumised ja logid
@@ -342,13 +342,11 @@ NBMODES dekodeerib iga FT8 perioodi kolmel hetkel:
 
 1. **varajased dekodeeringud** umbes 11,8 ja 13,5 s juures, et tugevaid signaale kohe näha;
 2. **lõplik dekodeerimine** umbes 14,7 s juures, mis juhib automaatjärjestust;
-3. **hiline faas** (*Dekodeeri › FT8/FT4 hiline faas (3. dekodeerimine: beta8, MSHV, Decodium)*): järgmise perioodi ajal, eraldi protsessis, loevad sama heli uuesti beta8 dekooder, MSHV ja Decodium. Nii leitud ridadel on märkuste veerus **(L)** ja need läbivad valedekodeeringute filtri (vorming, ALLCALL7/CALL3, viimase tunni jooksul kuuldud kutsungid).
+3. **hiline faas** (*Dekodeeri › FT8/FT4 hiline faas*): järgmise perioodi ajal, eraldi protsessis, loevad sama heli uuesti beta8 dekooder ja MSHV. Nii leitud ridadel on märkuste veerus **(L)** ja need läbivad valedekodeeringute filtri (vorming, ALLCALL7/CALL3, viimase tunni jooksul kuuldud kutsungid).
 
 Hiline faas on **automaatne**: see lülitub ise välja, kui lõplik dekodeerimine jõuab hilja või arvuti on piiril, ja lülitub uuesti sisse, kui kõik on taas õigel ajal. Logi read `FASE TARDIVA` räägivad, mida see tegi. Testides andis see FT8-s umbes 4% rohkem ridu.
 
 Hiliseid ridu saab klõpsata nagu teisi. Kui hiline rida on vastus sulle ja jõuab **3 sekundi jooksul** perioodi algusest (FT4-s 1,8 s), vastab Multi Answer kohe samas perioodis.
-
-> Windows 7-l Decodium ei käivitu (vajab Qt6): hiline faas jätkab beta8 ja MSHV-ga.
 
 ## Aeglased arvutid: kandidaatide loendi hõrendamine
 
@@ -703,12 +701,11 @@ Alates versioonist 1.11.0 jälgib NBMODES oma akent. Kui see on **60 sekundit** 
 | Kokku | kõik perioodi read |
 | b8 läbimine 1, 2, 3 ja b8 kokku | WSJT-X 3.3.0-beta8 FT8 dekoodri kolm läbimist |
 | SD | mitmelõimelise dekoodri SD dekooder |
-| superldpc | Decodiumi LDPC, kui BP-st ja OSD-st ei piisa |
 | BP+OSD | mitmelõimelise dekoodri tavaline LDPC |
 | FT8S | mitmelõimelise dekoodri FT8S dekooder |
 | Muud | triivi taastamine, NB2, a7, a8 |
 
-beta8 läbimised on olemas ainult ühelõimelise dekoodriga; SD, superldpc, BP+OSD ja FT8S ainult mitmelõimelisega. Kokkuvõtted on akna allosas. Samad andmed lähevad faili **NBMODES-decoder-benchmark.csv** (ALL.TXT kõrval, avaneb Exceli või LibreOffice'iga) ja üksikasjalikku logisse (read `BENCHMARK DECODER`). Hilise faasi dekodeeringuid siin ei loeta: neil on oma read `FASE TARDIVA`.
+beta8 läbimised on olemas ainult ühelõimelise dekoodriga; SD, BP+OSD ja FT8S ainult mitmelõimelisega. Kokkuvõtted on akna allosas. Samad andmed lähevad faili **NBMODES-decoder-benchmark.csv** (ALL.TXT kõrval, avaneb Exceli või LibreOffice'iga) ja üksikasjalikku logisse (read `BENCHMARK DECODER`). Hilise faasi dekodeeringuid siin ei loeta: neil on oma read `FASE TARDIVA`.
 
 ## JTDX paralleelselt
 
@@ -751,7 +748,6 @@ NBMODES-IC8TEM on **IC8TEM**-i vaba tarkvara (GPL-3.0), mis põhineb järgmistel
 - **WSJT-X** autoritelt K1JT, K9AN, G4WJS ja WSJT meeskond;
 - **JTDX** (värvid, filtrid, automaatjärjestus, tõlked);
 - **MSHV** autorilt LZ2HV (Multi Answer, meteoorhajumise režiimid, FT8/FT4 dekooderid);
-- **Decodium** (hilise faasi kolmas dekooder);
 - **WSJT-Z** ja selle harud (Jaht WP+);
 - **VU2CPL** (ideed ühise aluse jaoks);
 - **MadModem** autorilt IZ6NNH (triivi taastamine).

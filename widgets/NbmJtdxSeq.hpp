@@ -59,7 +59,6 @@ namespace nbm
       bool tune {false};
       bool multiAnswer {false};
       bool specialOperation {false};
-      bool callArmCalling {false};  // voce 90: l'aggancio chiama il suo DX, conta il watchdog
       QString mode;
       int ntx {1};
       QString dx;                   // nominativo base del DX (casella DX Call)
@@ -77,7 +76,10 @@ namespace nbm
     inline bool heardApplies (HeardContext const& c, QString const& txMessage)
     {
       return c.maxPeriods > 0 && c.txEnabled && c.autoSeq && !c.tune && !c.multiAnswer && !c.specialOperation
-        && !c.callArmCalling && !c.dx.isEmpty () && c.ntx != 6
+        // IC8TEM-Claude (23/12, voce 752, IK0NHT: «non ha smesso di chiamare la stazione di dx dopo non averla ascoltata
+        // per 6 passaggi», registro del 19/12 09:55 RA9YE: «chiamo per al massimo 180 cicli»): vale anche mentre chiama
+        // l'aggancio (voce 90). Prima li' contava solo il watchdog, e col watchdog a 90 minuti si chiamava per 90 minuti
+        && !c.dx.isEmpty () && c.ntx != 6
         // IC8TEM-Claude (11/12, revisione 1.9.0): non al Tx4 (RR73), come la voce 85: il QSO e' gia' chiuso da parte mia
         // e gli RR73 in piu' della voce 237 hanno il loro limite; contarli fermava la TX come watchdog e bloccava la Caccia
         && c.ntx != 4
@@ -287,6 +289,11 @@ namespace nbm
     // 2) Al massimo autoWaitMaxCalls richiami (ognuno lungo quanto il watchdog) senza QSO, poi l'attesa si chiude:
     //    un DX che fa CQ ma non mi sente non deve far trasmettere NBMODES senza fine con nessuno alla radio.
     constexpr int autoWaitMaxCalls = 3;
-    inline bool autoWaitExhausted (int callsDone) {return callsDone >= autoWaitMaxCalls;}
+    // IC8TEM-Claude (23/12, voce 752): i richiami chiusi presto dalla voce 250 (DX sparito di nuovo) non consumano i 3
+    // richiami, se no col QSB l'attesa finirebbe subito; il tetto delle TX in tutto resta quello di 3 richiami interi
+    inline bool autoWaitExhausted (int fullCalls, int totalCycles, int maxCyclesPerCall)
+    {
+      return fullCalls >= autoWaitMaxCalls || totalCycles >= autoWaitMaxCalls * maxCyclesPerCall;
+    }
   }
 }

@@ -144,9 +144,9 @@ void MainWindow::nbmPriorityApply ()
   DWORD const decClass = toClass (nbm::prio::decoders (on, cores));
   DWORD const lateClass = toClass (nbm::prio::latePhase (on));
   SetPriorityClass (GetCurrentProcess (), mainClass);
-  QSet<DWORD> late;   // fase tardiva (beta8/MSHV e Decodium): sotto il normale, la decodifica del periodo viene prima
-  for (QProcess * p : {m_nbmLateProc.data (), m_nbmLateDecProc.data ()})
-    if (p && p->state () != QProcess::NotRunning) late.insert (DWORD (p->processId ()));
+  QSet<DWORD> late;   // fase tardiva (beta8): sotto il normale, la decodifica del periodo viene prima
+  if (auto * p = m_nbmLateProc.data ())
+    if (p->state () != QProcess::NotRunning) late.insert (DWORD (p->processId ()));
   int changed = 0;
   HANDLE snap = CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0);
   if (snap != INVALID_HANDLE_VALUE)

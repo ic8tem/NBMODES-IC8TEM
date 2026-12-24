@@ -9,6 +9,7 @@
 //
 //   Off ──tasto destro (campo DX pieno)──▶ Waiting ──decodifica del call (anche filtrata)──▶ Calling
 //   Calling ──risposta (QSO avanti)──▶ InQso        Calling ──cicli del watchdog finiti / TX spenta──▶ Waiting
+//   Calling ──DX non decodificato per N periodi (voci 250 e 752)──▶ Waiting
 //   InQso ──TX spenta senza log──▶ Waiting         qualsiasi ──QSO loggato / tasto destro / Halt TX──▶ Off
 #pragma once
 
@@ -55,6 +56,9 @@ namespace nbm
     QString call () const {return m_call;}
     int cycles () const {return m_cycles;}      // TX fatte dall'ultimo scatto
     int fires () const {return m_fires;}        // scatti dall'armamento
+    // voce 752: scatti non chiusi presto da notHeard (), e cicli di TX di tutti gli scatti dall'armamento
+    int fullCalls () const {return m_fires - m_shortCalls;}
+    int totalCycles () const {return m_totalCycles;}
 
     // una riga decodificata, PRIMA dei filtri dell'Attivita' di banda: true se il mittente e' il nominativo
     // agganciato. Se si e' in attesa la riga diventa candidata (preferita quella diretta a myCall).
@@ -66,6 +70,9 @@ namespace nbm
     CallArmAction onDecodeComplete (CallArmContext const& ctx);
     // lo scatto non e' riuscito (la TX non si e' accesa o la chiamata non e' partita): si torna in attesa
     void fireFailed ();
+    // IC8TEM-Claude (23/12, voce 752, IK0NHT): il DX che si stava chiamando non si decodifica piu' (voce 250): di nuovo
+    // in attesa, sempre armato. True se si stava chiamando.
+    bool notHeard ();
     // QSO loggato: se e' il nominativo agganciato l'aggancio si spegne (true)
     bool qsoLogged (QString const& call);
     // Halt TX dell'operatore: e' prioritario, l'aggancio si spegne (true se era armato)
@@ -88,6 +95,8 @@ namespace nbm
     bool m_candidateToMe {false};
     int m_cycles {0};
     int m_fires {0};
+    int m_shortCalls {0};
+    int m_totalCycles {0};
     qint64 m_firedPeriod {-1};
     qint64 m_lastCountedPeriod {-1};
   };

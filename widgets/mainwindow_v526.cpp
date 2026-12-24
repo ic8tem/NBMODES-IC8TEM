@@ -43,21 +43,19 @@ void MainWindow::nbmV526Setup ()
     {
       auto * dlg = page->window ();
       using Binding = nbm::CpuLoadPage::Binding;
-      auto box = [this, page, dlg] (char const * id, char const * key, bool decodium = false) {
+      auto box = [this, page, dlg] (char const * id, char const * key) {
           auto * b = dlg->findChild<QCheckBox *> (cfgName (QLatin1String {key}));
           if (!b) return;
           QString const row = QLatin1String {id};
           page->bind (row, Binding {
-              // voce 612: grigia (Windows 7/8.1, o senza il motore) = non parte mai, non conta nella stima
-              [this, b, decodium] {return decodium && (nbmLateDecodiumOff () || !b->isEnabled ()) ? 0 : int (b->isChecked ());},
+              [b] {return int (b->isChecked ());},
               [b] (int v) {if (b->isChecked () != (v != 0)) b->setChecked (v != 0);},
               true,
-              [this, b, decodium] {return b->isEnabled () && !(decodium && nbmLateDecodiumOff ());}});
+              [b] {return b->isEnabled ();}});
           connect (b, &QCheckBox::toggled, page, [page, row] {page->sourceChanged (row);});
         };
       box ("superfox", "NBM/SuperFoxProbe");
       box ("late_mshv", "NBM/Late/Mshv");
-      box ("late_decodium", "NBM/Late/Decodium", true);
       box ("tci_server", "NBM/TciServer");
       box ("rigctld", "NBM/RigctldServer");
       box ("call3_daily", "NBM/DailyUpdates");

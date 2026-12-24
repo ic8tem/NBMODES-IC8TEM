@@ -33,6 +33,14 @@ wsjt_link_common_fortran (test_ft8_mtd_residual)
 
 add_test (NAME test_ft8_mtd_residual COMMAND test_ft8_mtd_residual)
 
+# IC8TEM-Claude (23/12, voce 690): il residuo comune non dipende dall'ordine di arrivo dei thread
+add_executable (test_ft8_mtd_order
+  test_ft8_mtd_order.f90)
+target_include_directories (test_ft8_mtd_order PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_ft8_mtd_order)
+
+add_test (NAME test_ft8_mtd_order COMMAND test_ft8_mtd_order)
+
 add_executable (test_ft8_symbol_spectrum
   test_ft8_symbol_spectrum.f90)
 wsjt_link_common_fortran (test_ft8_symbol_spectrum)
@@ -85,6 +93,13 @@ add_test (NAME test_osd174_91var_pairs
   COMMAND test_osd174_91var_pairs ${osd_pairs_cases})
 add_test (NAME test_osd174_91var_pairs_ties COMMAND test_osd174_91var_pairs 1500 ties)
 set_tests_properties (test_osd174_91var_pairs test_osd174_91var_pairs_ties PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (24/12, voce 744): BP della (174,91) con i cicli veloci di lib/nbm_bp174.f90
+add_executable (test_nbm_bp174
+  test_nbm_bp174.f90)
+wsjt_link_common_fortran (test_nbm_bp174)
+add_test (NAME test_nbm_bp174 COMMAND test_nbm_bp174)
+set_tests_properties (test_nbm_bp174 PROPERTIES TIMEOUT 120)
 
 if (TARGET wsjt_fort_omp)
   add_executable (test_ft8_sync_fft_concurrent

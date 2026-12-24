@@ -17,6 +17,8 @@
 #include <algorithm>
 #include <functional>
 
+#include "../logbook/NbmAdifTime.hpp"   // voce 729
+
 namespace nbm
 {
   namespace logbook
@@ -120,7 +122,7 @@ namespace nbm
     // inizio del QSO in minuti (per ordinare e per i doppioni); -1 se la data non c'e'
     inline qint64 startMinutes (QString const& rec, int * day = nullptr)
     {
-      auto const d = QDate::fromString (field (rec, QStringLiteral ("QSO_DATE")).left (8), QStringLiteral ("yyyyMMdd"));
+      auto const d = nbm::adiftime::date (field (rec, QStringLiteral ("QSO_DATE")).left (8));
       auto const t = field (rec, QStringLiteral ("TIME_ON"));
       if (!d.isValid ()) {if (day) *day = 0; return -1;}
       if (day) *day = int (d.toJulianDay ());
@@ -237,7 +239,7 @@ namespace nbm
       for (auto const& r : records)
         {
           auto const f = field (r, QStringLiteral ("FREQ")).toDouble ();
-          auto const d = QDate::fromString (field (r, QStringLiteral ("QSO_DATE")).left (8), QStringLiteral ("yyyyMMdd"));
+          auto const d = nbm::adiftime::date (field (r, QStringLiteral ("QSO_DATE")).left (8));
           l << QStringLiteral ("QSO: %1 DG %2 %3 %4 %5 %6 %7 %8 %9")
                .arg (qRound (f * 1000), 5).arg (d.toString (Qt::ISODate), field (r, QStringLiteral ("TIME_ON")).left (4),
                                                 myCall.toUpper (), field (r, QStringLiteral ("RST_SENT")),
@@ -304,7 +306,7 @@ namespace nbm
                           QStringLiteral ("MHz"), QStringLiteral ("Mode"), QStringLiteral ("Sent"), QStringLiteral ("Rcvd"))};
       for (auto const& r : records)
         {
-          auto const d = QDate::fromString (field (r, QStringLiteral ("QSO_DATE")).left (8), QStringLiteral ("yyyyMMdd"));
+          auto const d = nbm::adiftime::date (field (r, QStringLiteral ("QSO_DATE")).left (8));
           auto const t = field (r, QStringLiteral ("TIME_ON"));
           double const mhz = field (r, QStringLiteral ("FREQ")).toDouble ();
           l << row (d.isValid () ? d.toString (Qt::ISODate) : field (r, QStringLiteral ("QSO_DATE")),

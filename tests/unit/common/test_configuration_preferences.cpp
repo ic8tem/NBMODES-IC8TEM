@@ -3,8 +3,10 @@
 #include <QComboBox>
 #include <QCheckBox>
 #include <QDialog>
+#include <QFontDialog>
 #include <QLineEdit>
 #include <QNetworkAccessManager>
+#include <QPushButton>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -41,6 +43,11 @@ class TestConfigurationPreferences final : public QObject
     QVERIFY (dialog_);
     language_ = dialog_->findChild<QComboBox *> ("language_combo_box");
     QVERIFY (language_);
+    ensureAudioChoices ();
+  }
+
+  void ensureAudioChoices ()
+  {
     for (auto name : {"sound_input_combo_box", "sound_input_channel_combo_box",
                       "sound_output_combo_box", "sound_output_channel_combo_box"})
       {
@@ -50,9 +57,37 @@ class TestConfigurationPreferences final : public QObject
       }
   }
 
+  // il corpo mostrato dalla finestra dei caratteri; con newSize lo cambia e accetta, senno' annulla
+  int visitFontChooser (char const * buttonName, int newSize = 0)
+  {
+    auto button = dialog_->findChild<QPushButton *> (buttonName);
+    if (!button) return -1;
+    int initialSize = -1;
+    QObject lifetime;
+    QTimer::singleShot (0, &lifetime, [&] {
+        auto modal = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+        if (auto chooser = qobject_cast<QFontDialog *> (modal))
+          {
+            auto font = chooser->currentFont ();
+            initialSize = font.pointSize ();
+            if (newSize > 0)
+              {
+                font.setPointSize (newSize);
+                chooser->setCurrentFont (font);
+                chooser->accept ();
+                return;
+              }
+          }
+        if (modal) modal->reject ();
+      });
+    button->click ();
+    return initialSize;
+  }
+
 private Q_SLOTS:
   void initTestCase ()
   {
+    QApplication::setAttribute (Qt::AA_DontUseNativeDialogs);
     register_types ();
     QStandardPaths::setTestModeEnabled (true);
     QCoreApplication::setApplicationName ("test_configuration_preferences");
@@ -70,6 +105,32 @@ private Q_SLOTS:
   {
     configuration_.reset ();
     settings_.reset ();
+  }
+
+  // voce 729, da WSJT-X 307376562: il carattere scelto e non ancora confermato
+  void cancellingDecodedFontChooserKeepsPendingChoice ()
+  {
+    auto const original = configuration_->decoded_text_font ();
+    int const size = original.pointSize () + 4;
+    QVERIFY (visitFontChooser ("decoded_text_font_push_button", size) > 0);
+    QCOMPARE (visitFontChooser ("decoded_text_font_push_button"), size);
+    QCOMPARE (configuration_->decoded_text_font (), original);
+    dialog_->accept ();
+    QCOMPARE (configuration_->decoded_text_font ().pointSize (), size);
+  }
+
+  void cancellingSettingsDiscardsBothFontChoices ()
+  {
+    dialog_->accept ();
+    auto const textFont = configuration_->text_font ();
+    auto const decodedFont = configuration_->decoded_text_font ();
+    QVERIFY (visitFontChooser ("font_push_button", textFont.pointSize () + 4) > 0);
+    QVERIFY (visitFontChooser ("decoded_text_font_push_button", decodedFont.pointSize () + 4) > 0);
+    dialog_->reject ();
+    QTimer::singleShot (0, dialog_, [this] {ensureAudioChoices (); dialog_->accept ();});
+    QCOMPARE (configuration_->exec (), int (QDialog::Accepted));
+    QCOMPARE (configuration_->text_font (), textFont);
+    QCOMPARE (configuration_->decoded_text_font (), decodedFont);
   }
 
   void preferenceInitialization ()

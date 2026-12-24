@@ -4,6 +4,6 @@ lib/jt65_mod6.f90 nomina UA3DJY). Fonte di JTDX: https://sourceforge.net/project
 
 Aggiunte di NBMODES-IC8TEM (IC8TEM, GPLv3):
 - nbm_apchk.f90: controllo di coerenza delle decodifiche AP;
-- ft8bvar.f90 e ft8_decodevar.f90: innesto del passaggio superldpc di Decodium (vedi lib/superldpc/ORIGINE.txt).
+- fino alla 1.13.0 in ft8bvar.f90 e ft8_decodevar.f90 c'era anche il passaggio superldpc di Decodium, tolto con la voce 757.
 
 Elenco completo della provenienza: docs/PROVENIENZA.md (voce 155, 10/12/2026).

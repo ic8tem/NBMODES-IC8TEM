@@ -14,7 +14,7 @@
 //      colorNew<Cat>[Band] sfondo della novita' (CQZ, ITUZ, DXCC, State, Grid, Px, Call) -> sfondo della categoria
 //    (alcune versioni scrivono anche «ccolorCQ», un refuso: vale colorCQ)
 //  - scelte: new<Cat> (controlla ed evidenzia), new<Cat>Band (per banda), new<Cat>BandMode (per modo),
-//    BeepOnNew<Cat>; workedColor/workedStriked/workedUnderlined/workedDontShow; BeepOnMyCall, BeepOnFirstMsg;
+//    workedColor/workedStriked/workedUnderlined/workedDontShow (i BeepOn... non si portano, voce 688);
 //    txtColor (testo/sfondo invertiti), redMarker, blueMarker, hidehintMarker, OtherStandardMessagesMarker,
 //    newPotential («Highlight other standard messages»).
 // Le chiavi JTDX_contest\... sono di un altro profilo e non si leggono.
@@ -53,10 +53,10 @@ namespace nbm
         {
           QString const j = QLatin1String (c.jtdx);
           k << "colorNew" + j << "colorNew" + j + "_dark" << "colorNew" + j + "Band" << "colorNew" + j + "Band_dark"
-            << "new" + j << "new" + j + "Band" << "new" + j + "BandMode" << "BeepOnNew" + j;
+            << "new" + j << "new" + j + "Band" << "new" + j + "BandMode";
         }
-      k << "workedColor" << "workedStriked" << "workedUnderlined" << "workedDontShow" << "BeepOnMyCall"
-        << "BeepOnFirstMsg" << "txtColor" << "redMarker" << "blueMarker" << "hidehintMarker"
+      k << "workedColor" << "workedStriked" << "workedUnderlined" << "workedDontShow"
+        << "txtColor" << "redMarker" << "blueMarker" << "hidehintMarker"
         << "OtherStandardMessagesMarker" << "newPotential" << "ShowDX"
         << "73RR73Marker";   // voce 465: casella «RR73/73» accanto a «CQ/73 in message»
       return k;
@@ -83,8 +83,8 @@ namespace nbm
     }
 
     // raw: chiave JTDX -> valore letto (QColor o bool/stringa). Torna il pacchetto per NotifyPage::applyImport:
-    //   "bg/<Highlight>", "fg/<Highlight>" -> QColor; "on|band|mode|beep/<cat>" -> bool; "worked/on|strike|
-    //   underline|hide" -> bool; "worked/color", "otherStd" -> QColor; "beepMyCall", "beepFirst", "inverse",
+    //   "bg/<Highlight>", "fg/<Highlight>" -> QColor; "on|band|mode/<cat>" -> bool; "worked/on|strike|
+    //   underline|hide" -> bool; "worked/color", "otherStd" -> QColor; "inverse",
     //   "markRed", "markBlue", "hideHint", "markOther", "potential" -> bool.
     // *colours = quanti colori validi, *choices = quante scelte; vuoto se nel file non c'e' niente.
     // IC8TEM-Claude (17/12, voce 465): NBMODES tiene due serie di colori (tema chiaro e scuro, 7/12) come JTDX:
@@ -131,14 +131,11 @@ namespace nbm
           flag ("new" + j, "on/" + n);
           flag ("new" + j + "Band", "band/" + n);
           flag ("new" + j + "BandMode", "mode/" + n);
-          flag ("BeepOnNew" + j, "beep/" + n);
         }
       flag ("workedColor", "worked/on");
       flag ("workedStriked", "worked/strike");
       flag ("workedUnderlined", "worked/underline");
       flag ("workedDontShow", "worked/hide");
-      flag ("BeepOnMyCall", "beepMyCall");
-      flag ("BeepOnFirstMsg", "beepFirst");
       flag ("txtColor", "inverse");
       flag ("redMarker", "markRed");
       flag ("blueMarker", "markBlue");

@@ -165,7 +165,7 @@ namespace nbm
     // conta nella quota di NBMODES
     bool isHelper (QString const& name)
     {
-      static QStringList const helpers {"nbmodes-decoder", "nbmodes-decodium", "nbmodes-wsprd", "jt9", "wsprd"};
+      static QStringList const helpers {"nbmodes-decoder", "nbmodes-wsprd", "jt9", "wsprd"};
       auto n = name.toLower ();
       if (n.endsWith (".exe")) n.chop (4);
       for (auto const& h : helpers)

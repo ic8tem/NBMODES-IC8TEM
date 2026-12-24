@@ -367,8 +367,8 @@ int HRDTransceiver::do_start ()
             case -5: resolution = -1; break;  // 10Hz truncated
             case 5: resolution = 1; break;    // 10Hz rounded
             case -15: resolution = -2; break; // 20Hz truncated
-            case -55: resolution = -2; break; // 100Hz truncated
-            case 45: resolution = 2; break;   // 100Hz rounded
+            case -55: resolution = -3; break; // 100Hz truncated
+            case 45: resolution = 3; break;   // 100Hz rounded
             }
           if (1 == resolution)      // may be 20Hz rounded
             {
@@ -1060,12 +1060,16 @@ void HRDTransceiver::do_poll ()
   // rigs, and some HRD setups report the non-data mode (USB for DATA-U)
   if (!state ().ptt ())
     {
-      auto const index = get_dropdown (mode_A_dropdown_);
-      auto m = get_data_mode (lookup_mode (index, mode_A_map_));
+      // IC8TEM-Claude (23/12, voce 727, da WSJT-X 5d21f226f): se riceve il VFO B conta il suo elenco dei modi; con un
+      // solo elenco si legge quello, che dice il VFO scelto
+      bool const receive_on_B = reversed_ && mode_B_dropdown_ >= 0;
+      auto const& mode_map = receive_on_B ? mode_B_map_ : mode_A_map_;
+      auto const index = get_dropdown (receive_on_B ? mode_B_dropdown_ : mode_A_dropdown_);
+      auto m = get_data_mode (lookup_mode (index, mode_map));
       // voce 660: banda satellite con una radio senza modi dati: il DATA chiesto si legge USB o LSB, stessa voce dell'elenco
       auto const asked = satellite ().active ? satellite ().rx : UNK;
       if (UNK != asked && m != asked && without_data (asked) == m && data_mode_dropdown_ < 0
-          && lookup_mode (asked, mode_A_map_) == index) m = asked;
+          && lookup_mode (asked, mode_map) == index) m = asked;
       observe_mode (m);
     }
 }

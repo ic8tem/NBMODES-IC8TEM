@@ -20,8 +20,6 @@
 #include <QStringList>
 #include <functional>
 
-#include "NbmStatoSpie.hpp"   // voce 516: countIsStale
-
 namespace nbm { namespace late {
 
 // messaggio di una riga, senza sigle a priori, segni di qualità e marca tardiva: le prime tre parole, senza < >
@@ -95,108 +93,6 @@ inline bool foreignBatch (BatchCount const& c)
   return c.lines >= kForeignMinLines && c.known * 100 < kForeignKnownPct * c.lines;
 }
 
-// IC8TEM-Claude (22/12, voce 516, dal registro di IW2DNI; IC8TEM: «Sì, segnale»): Decodium e' il motore piu' caro della
-// fase tardiva e a banda tranquilla trova quasi niente. Parte se il decoder principale ha almeno 10 righe, altrimenti un
-// periodo su 4. Con un QSO in corso, la TX abilitata o un DX impostato parte sempre: a banda quasi vuota (6 metri, QO-100)
-// la riga tardiva che conta e' proprio la risposta del DX.
-// Il periodo su 4 cambia posto a ogni gruppo di quattro: sempre lo stesso resto sarebbe sempre un periodo pari, e chi
-// trasmette nei periodi dispari non passerebbe mai da Decodium.
-// Registri veri del 7-20/12, senza contare QSO e DX: IW2DNI 532 periodi saltati su 926, 2 righe perse su 19, meta' del
-// tempo di Decodium; IC8TEM (banda affollata) 1914 su 16366, 21 righe perse su 1090.
-constexpr int kDecodiumMinLines = 10;
-constexpr int kDecodiumQuietEvery = 4;
-constexpr int kLinesUnknown = -1;
-
-// righe del decoder principale nel periodo appena decodificato: 0 se l'ultima riga contata (statKey, hhmmss) e' di un altro
-// periodo; kLinesUnknown se la passata finita non e' quella finale (PC lento: la finale e' in coda, il conto e' a meta')
-inline int mainLines (QString const& statKey, QString const& periodKey, int statN, bool finalPass)
-{
-  if (!finalPass) return kLinesUnknown;
-  return nbm::spie::countIsStale (statKey, periodKey) ? 0 : statN;
-}
-
-inline bool decodiumDue (int righePrincipale, qint64 indicePeriodo, bool inQso = false)
-{
-  if (inQso || righePrincipale == kLinesUnknown || righePrincipale >= kDecodiumMinLines) return true;
-  return (indicePeriodo + indicePeriodo / kDecodiumQuietEvery) % kDecodiumQuietEvery == 0;
-}
-
-// IC8TEM-Claude (22/12, voce 601, IC8TEM: «se dopo 10 passaggi in ft8 vedi che si trovi sotto il 3% di decodifiche medie in
-// ft8/ft4, lo abbandoni per la sessione in corso»). Scelta in Decodifica › Motore Decodium (SuperLDPC). NBM/Late/Decodium
-// spento, gia' salvato o dalla casella delle Impostazioni, vale «Mai»; NBM/Late/DecodiumAlways vale «Sempre».
-enum class DecodiumChoice {Automatic, Always, Never};
-
-inline DecodiumChoice decodiumChoice (bool enabled, bool always)
-{
-  if (!enabled) return DecodiumChoice::Never;
-  return always ? DecodiumChoice::Always : DecodiumChoice::Automatic;
-}
-
-constexpr int kTrialPasses = 10;     // passaggi prima di giudicare
-constexpr int kTrialMinPct = 3;      // sotto questa quota di righe solo sue si spegne fino alla chiusura
-
-// Rendimento di Decodium nella sessione, FT8 e FT4 insieme: righe trovate solo da lui su tutte le righe degli stessi periodi
-// (decoder principale piu' fase tardiva). Un periodo senza nessuna riga non e' un passaggio: non dice niente su di lui.
-// Registri veri del 7-20/12: si spegne in tutte le 39 sessioni con almeno 10 passaggi, quasi sempre al decimo.
-struct DecodiumTrial
-{
-  int passes {0};
-  int own {0};       // righe solo sue
-  int lines {0};     // tutte le righe dei periodi contati
-  bool off {false};
-
-  // parte la fase tardiva di un periodo (utc = hhmmss) con le righe del decoder principale (anche kLinesUnknown)
-  void begin (QString const& utc, int mainLines)
-  {
-    utc_ = utc;
-    main_ = mainLines;
-    others_ = 0;
-  }
-
-  // righe nuove di un'altra fonte tardiva nello stesso periodo
-  void other (QString const& utc, int n) {if (utc == utc_ && n > 0) others_ += n;}
-
-  // il conto del principale passa a un altro periodo: n e' quello intero del periodo utc. Serve quando la fase tardiva e'
-  // partita dopo una passata anticipata (PC lento) e Decodium finisce a periodo nuovo gia' cominciato
-  void mainDone (QString const& utc, int n) {if (utc == utc_ && main_ == kLinesUnknown) main_ = n;}
-
-  // Decodium ha finito bene il periodo con ownLines righe solo sue; mainNow = righe del principale adesso, per il conto che
-  // alla partenza non era completo. Vero se si spegne con questo passaggio
-  bool pass (QString const& utc, int ownLines, int mainNow = kLinesUnknown)
-  {
-    if (off || utc != utc_ || ownLines < 0) return false;
-    int const main = main_ != kLinesUnknown ? main_ : mainNow;
-    utc_.clear ();                             // un passaggio per periodo
-    if (main == kLinesUnknown) return false;   // quante righe c'erano non si sa: non si giudica
-    int const all = main + others_ + ownLines;
-    if (all <= 0) return false;
-    ++passes;
-    own += ownLines;
-    lines += all;
-    off = passes >= kTrialPasses && own * 100 < kTrialMinPct * lines;
-    return off;
-  }
-
-  double percent () const {return lines ? 100. * own / lines : 0.;}
-
-private:
-  QString utc_;
-  int main_ {kLinesUnknown};
-  int others_ {0};
-};
-
-// IC8TEM-Claude (22/12, voce 602, IC8TEM: «puoi disabilitarlo per 4 periodi e poi farlo partire dopo»): sui PC lenti (2 core
-// o 4 GB, oppure finestra apparsa dopo piu' di 15 s) Decodium salta i primi 4 periodi. Non lo si carica insieme al programma,
-// ma il suo primo avvio legge dal disco 150 MB di DLL: nei registri veri dura in mediana 0,9 s piu' dei seguenti, oltre 1 s
-// in 14 sessioni su 34 e fino a 24 s, mentre il log dell'operatore si sta ancora leggendo.
-constexpr int kStartPausePeriods = 4;
-constexpr qint64 kSlowStartMs = 15000;
-
-inline int decodiumStartPause (bool weakPc, qint64 startupMs)
-{
-  return weakPc || startupMs > kSlowStartMs ? kStartPausePeriods : 0;
-}
-
 // voce 516: vero se la riga tardiva con un nominativo non risolto («<...> DL1ABC -12», gia' passata da lateNorm) e' la
 // stessa di una riga mostrata («9A670KC DL1ABC -12»). Un solo «...», al posto di un nominativo (mai di CQ, QRZ, DE)
 inline bool sameUnresolved (QString const& late, QString const& shown)
@@ -217,8 +113,7 @@ inline bool sameUnresolved (QString const& late, QString const& shown)
   return digit;
 }
 
-// voce 516: una riga di registro all'ora, con i periodi in cui Decodium e' stato saltato e quanto ci mettono a partire i
-// due processi tardivi (da start () a started ())
+// voce 516: una riga di registro all'ora con quanto ci mette a partire il processo tardivo (da start () a started ())
 struct StartStat
 {
   int n {0};
@@ -239,12 +134,8 @@ struct StartStat
 
 struct LateHour
 {
-  int decodiumRun {0};
-  int decodiumSkipped {0};
   StartStat beta8;
-  StartStat decodium;
   QElapsedTimer beta8Clock;
-  QElapsedTimer decodiumClock;
 
   // riga da scrivere, vuota se non e' ancora passata un'ora (tempo monotono, in ms) o se non c'e' niente da dire; quando
   // la rende il conto riparte. closing = alla chiusura si scrive anche l'ora incompleta
@@ -254,13 +145,9 @@ struct LateHour
     if (!closing && monoMs - since < 3600 * 1000) return {};
     qint64 const minutes = (monoMs - since) / 60000;
     since = monoMs;
-    if (!beta8.n && !decodium.n && !decodiumRun && !decodiumSkipped) return {};
-    auto const line = QStringLiteral ("ultimi %1 minuti: Decodium avviato in %2 periodi, saltato in %3 (meno di %4 righe, "
-                                      "nessun QSO); avvio dei processi: beta8 %5; Decodium %6")
-      .arg (minutes).arg (decodiumRun).arg (decodiumSkipped).arg (kDecodiumMinLines).arg (beta8.text (), decodium.text ());
-    decodiumRun = decodiumSkipped = 0;
+    if (!beta8.n) return {};
+    auto const line = QStringLiteral ("ultimi %1 minuti: avvio del processo beta8 %2").arg (minutes).arg (beta8.text ());
     beta8 = {};
-    decodium = {};
     return line;
   }
 
@@ -313,7 +200,7 @@ public:
     return {};
   }
 
-  // esito non ancora scritto: «; prima, 080515: niente di nuovo da MSHV (3721 ms, 9 righe); senza esito Decodium». Una
+  // esito non ancora scritto: «; prima, 080515: niente di nuovo da MSHV (3721 ms, 9 righe); senza esito beta8». Una
   // volta sola; vuoto se tutte le fonti hanno gia' scritto la loro riga
   QString outcome ()
   {

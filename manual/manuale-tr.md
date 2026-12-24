@@ -130,7 +130,7 @@ MSHV'deki gibi Tx1–Tx7 makroları, MSK144, FT8, FT4, Q65 ve JT65 için de, Aya
 ## Az RAM'li PC'lerde bellek
 
 - **Şelale ve ekran kartı**: bazı ekran kartlarında GPU'nun çizdiği şelale sürekli bellek alıyordu. Artık NBMODES bunu fark eder, çizimi işlemciye taşır ve durum çubuğunda bildirir. **☰ › Görünüm › Görünüm › Şelale ve spektrum çizimi › Otomatik (uygunsa GPU)** ile 7 gün sonra GPU'yu yeniden dener; **Her zaman GPU ile** seçeneğiyle GPU'da kalır.
-- **Panel geçmişi**: 4 GB veya daha az RAM'li PC'lerde çözüm panelleri son 2000 satırı tutar (32 bit sürümde her zaman), böylece uzun oturumlarda bellek büyümez.
+- **Panel geçmişi**: 4 GB veya daha az RAM'li PC'lerde çözüm panelleri son 1000 satırı tutar (1.13'e kadar 2000; 4 GB'den fazla RAM'li 32 bit sürümde 2000), böylece uzun oturumlarda bellek büyümez.
 - **Daha hızlı CALL3.TXT**: saniyenin bir kesrinde okunur, geç aşama bellekte ikinci bir kopyasını tutmaz ve dosya en fazla saatte bir ve kapanışta kaydedilir.
 
 ## Kapanış, donmalar ve loglar
@@ -342,13 +342,11 @@ NBMODES her FT8 periyodunu üç anda çözer:
 
 1. güçlü sinyalleri hemen görmek için yaklaşık 11,8 ve 13,5 s'de **erken çözümler**;
 2. oto sırayı yöneten, yaklaşık 14,7 s'de **son çözüm**;
-3. **geç aşama** (*Kod Çöz › FT8/FT4 geç aşama (3. kod çözme: beta8, MSHV, Decodium)*): sonraki periyotta, ayrı bir süreçte, aynı ses beta8 kod çözücü, MSHV ve Decodium tarafından yeniden okunur. Böyle bulunan satırların açıklama sütununda **(L)** vardır ve yanlış çözümlere karşı bir filtreden geçerler (biçim, ALLCALL7/CALL3, son bir saatte duyulan çağrı işaretleri).
+3. **geç aşama** (*Kod Çöz › FT8/FT4 geç aşama*): sonraki periyotta, ayrı bir süreçte, aynı ses beta8 kod çözücü ve MSHV tarafından yeniden okunur. Böyle bulunan satırların açıklama sütununda **(L)** vardır ve yanlış çözümlere karşı bir filtreden geçerler (biçim, ALLCALL7/CALL3, son bir saatte duyulan çağrı işaretleri).
 
 Geç aşama **otomatiktir**: son çözüm geç gelirse veya PC sınırdaysa kendini kapatır, zamanında olunca yeniden açılır. Logdaki `FASE TARDIVA` satırları ne yaptığını anlatır. Testlerde FT8'de yaklaşık %4 daha fazla satır verdi.
 
 Geç satırlara diğerleri gibi tıklanabilir. Geç bir satır size bir yanıtsa ve periyodun başından itibaren **3 saniye içinde** gelirse (FT4'te 1,8 s), Multi Answer bu periyotta hemen yanıt verir.
-
-> Windows 7'de Decodium başlamaz (Qt6 gerekir): geç aşama beta8 ve MSHV ile devam eder.
 
 ## Yavaş PC'ler: aday listesini seyreltme
 
@@ -705,12 +703,11 @@ Eski satırlar her gün için bir dosya olarak `verbose-archive` klasörüne gid
 | Toplam | periyodun tüm satırları |
 | b8 geçiş 1, 2, 3 ve b8 toplam | WSJT-X 3.3.0-beta8 FT8 kod çözücüsünün üç geçişi |
 | SD | çok iş parçacıklı kod çözücünün SD kod çözücüsü |
-| superldpc | BP ve OSD yetmediğinde Decodium'un LDPC'si |
 | BP+OSD | çok iş parçacıklı kod çözücünün normal LDPC'si |
 | FT8S | çok iş parçacıklı kod çözücünün FT8S kod çözücüsü |
 | Diğer | kayma kurtarma, NB2, a7, a8 |
 
-beta8 geçişleri yalnızca tek iş parçacıklı kod çözücüde vardır; SD, superldpc, BP+OSD ve FT8S yalnızca çok iş parçacıklıda. Toplamlar pencerenin altındadır. Aynı veriler **NBMODES-decoder-benchmark.csv** dosyasına (ALL.TXT'nin yanında, Excel veya LibreOffice ile açılır) ve ayrıntılı loga (`BENCHMARK DECODER` satırları) gider. Geç aşama çözümleri burada sayılmaz: kendi `FASE TARDIVA` satırları vardır.
+beta8 geçişleri yalnızca tek iş parçacıklı kod çözücüde vardır; SD, BP+OSD ve FT8S yalnızca çok iş parçacıklıda. Toplamlar pencerenin altındadır. Aynı veriler **NBMODES-decoder-benchmark.csv** dosyasına (ALL.TXT'nin yanında, Excel veya LibreOffice ile açılır) ve ayrıntılı loga (`BENCHMARK DECODER` satırları) gider. Geç aşama çözümleri burada sayılmaz: kendi `FASE TARDIVA` satırları vardır.
 
 ## Paralel JTDX
 
@@ -753,7 +750,6 @@ NBMODES-IC8TEM, **IC8TEM** tarafından yazılmış özgür bir yazılımdır (GP
 - K1JT, K9AN, G4WJS ve WSJT ekibinin **WSJT-X**'i;
 - **JTDX** (renkler, filtreler, oto sıra, çeviriler);
 - LZ2HV'nin **MSHV**'si (Multi Answer, meteor scatter modları, FT8/FT4 kod çözücüleri);
-- **Decodium** (geç aşamanın üçüncü kod çözücüsü);
 - **WSJT-Z** ve çatalları (Av WP+);
 - **VU2CPL** (ortak taban için fikirler);
 - IZ6NNH'nin **MadModem**'i (kayma kurtarma).

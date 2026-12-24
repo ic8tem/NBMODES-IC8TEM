@@ -193,10 +193,16 @@ private Q_SLOTS:
     // l'avviso della ROS alta si apre senza exec (): il pedale non rimette la portante finche' e' a video
     QVERIFY (body (source ("widgets/mainwindow_v496.cpp"), "bool MainWindow::nbmTxHeldByMessage").contains ("m_swrWarning"));
     // sottobanda WSPR dei 30 m: anche il Tune si ferma prima del messaggio, come per il Fox
-    int const guard = window.indexOf ("onAirFreq > 10139900");
-    int const told = window.indexOf ("tr (\"WSPR Guard Band\")", guard);
-    QVERIFY (guard > 0 && told > guard);
-    QVERIFY (window.mid (guard, told - guard).contains ("stop_tuning ()"));
+    // Dalla voce 726 il controllo e' in wsprGuardBlocksTx (mainwindow_jtty.cpp) e il messaggio esce in differita: la TX e il
+    // Tune si fermano nello stesso giro di guiUpdate, prima che la finestra si apra
+    int const guard = window.indexOf ("if (wsprGuardBlocksTx ()) {");
+    int const guardEnd = window.indexOf ("\n    }\n", guard);
+    QVERIFY (guard > 0 && guardEnd > guard);
+    auto const stops = window.mid (guard, guardEnd - guard);
+    QVERIFY (stops.contains ("m_bTxTime=false") && stops.contains ("auto_tx_mode (false)") && stops.contains ("stop_tuning ()"));
+    auto const guardBody = body (source ("widgets/mainwindow_jtty.cpp"), "bool MainWindow::wsprGuardBlocksTx (bool byOperator)");
+    int const deferred = guardBody.indexOf ("QTimer::singleShot (0, this");
+    QVERIFY (deferred > 0 && guardBody.indexOf ("tr (\"WSPR Guard Band\")") > deferred);
   }
 
   void daNessunaStrada ()

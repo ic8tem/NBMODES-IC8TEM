@@ -8,7 +8,6 @@
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
 #include "widgets/NbmFullProfiles.hpp"   // voce 650: chiave Wavelog di ogni profilo completo
-#include <QOperatingSystemVersion>       // voce 526: Decodium solo da Windows 10
 #include <memory>
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
@@ -1299,6 +1298,7 @@ private:
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QSpinBox * nbm_dx_not_decoded_ {nullptr};        // IC8TEM-Claude (11/12, voce 250): NBM/DxNotDecodedPeriods
+  QCheckBox * nbm_ft4_reply_late_ {nullptr};       // IC8TEM-Claude (24/12, voce 747): NBM/Ft4ReplyLate
   QCheckBox * nbm_tx_on_dx_freq_ {nullptr};        // IC8TEM-Claude (17/12, voce 482, IK0NHT): NBM/AllowTxOnDxFreq
   QCheckBox * nbm_dx_not_decoded_wait_ {nullptr};  // IC8TEM-Claude (11/12, IK0NHT): poi attendi il DX (NBM/DxNotDecodedWait)
   QCheckBox * nbm_hold_dx_busy_ {nullptr};         // voce 251: NBM/HoldWhenDxBusy
@@ -4771,7 +4771,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       auto * waitRow = new QHBoxLayout;
       nbm_dx_not_decoded_wait_ = new QCheckBox {tr ("then wait for the DX and call again when decoded")};
       nbm_dx_not_decoded_wait_->setObjectName (QStringLiteral ("nbm_dx_not_decoded_wait_check_box"));
-      nbm_dx_not_decoded_wait_->setToolTip (tr ("Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops."));
+      nbm_dx_not_decoded_wait_->setToolTip (tr ("Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops."));
       waitRow->addSpacing (24);
       waitRow->addWidget (nbm_dx_not_decoded_wait_);
       waitRow->addStretch (1);
@@ -4789,6 +4789,11 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       dxFreqRow->addWidget (nbm_strict_directed_cq_);
       dxFreqRow->addStretch (1);
       grid->addLayout (dxFreqRow, grid->rowCount (), 1, 1, 3);
+      // IC8TEM-Claude (24/12, voce 747, IC8TEM: «Decide l'operatore»): decodifica FT4 arrivata a turno di TX gia' iniziato
+      nbm_ft4_reply_late_ = new QCheckBox {tr ("FT4: reply at once to late decodes too")};
+      nbm_ft4_reply_late_->setObjectName (QStringLiteral ("nbm_ft4_reply_late_check_box"));
+      nbm_ft4_reply_late_->setToolTip (tr ("When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period."));
+      grid->addWidget (nbm_ft4_reply_late_, grid->rowCount (), 1, 1, 3);
       auto const followWait = [this] (int v) {nbm_dx_not_decoded_wait_->setEnabled (v > 0);};
       connect (nbm_dx_not_decoded_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_dx_not_decoded_wait_, followWait);
     }
@@ -5177,6 +5182,9 @@ void Configuration::impl::initialize_models ()
 {
   QScopedValueRollback<bool> initializing_models {initializing_models_, true};
 
+  next_font_ = font_;                             // voce 729: annullando le Impostazioni si scordano anche i caratteri provati
+  next_decoded_text_font_ = decoded_text_font_;
+
   ui_->language_combo_box->setCurrentIndex (ui_->language_combo_box->findData (ui_language_preference_));
   next_audio_input_device_ = audio_input_device_;
   next_audio_input_channel_ = audio_input_channel_;
@@ -5447,6 +5455,7 @@ void Configuration::impl::initialize_models ()
   // IC8TEM-Claude (11/12, revisione 1.9.0): spenta di serie per la prima release ufficiale (con un DX a slot multipli la
   // TX restava in pausa); chi la vuole la accende qui
   if (nbm_hold_dx_busy_) nbm_hold_dx_busy_->setChecked (settings_->value ("NBM/HoldWhenDxBusy", false).toBool ());
+  if (nbm_ft4_reply_late_) nbm_ft4_reply_late_->setChecked (settings_->value ("NBM/Ft4ReplyLate", false).toBool ());   // voce 747
   if (nbm_tx_on_dx_freq_) nbm_tx_on_dx_freq_->setChecked (settings_->value ("NBM/AllowTxOnDxFreq", true).toBool ());   // voce 482
   if (nbm_strict_directed_cq_) nbm_strict_directed_cq_->setChecked (settings_->value ("NBM/StrictDirectedCq", true).toBool ());
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
@@ -6438,9 +6447,11 @@ void Configuration::impl::normalize_rig_selections (bool restore)
   QSignalBlocker cat_signals {ui_->CAT_port_combo_box};
   QSignalBlocker ptt_signals {ui_->PTT_port_combo_box};
   auto const rig = ui_->rig_combo_box->currentText ();
-  auto const port_type = transceiver_factory_.CAT_port_type (rig);
-  if (TransceiverFactory::basic_transceiver_name_ != rig
-      && (restore || port_type != last_port_type_))
+  // IC8TEM-Claude (23/12, voce 729, da WSJT-X 38ac914d9): con «None» l'OK legge questa casella come porta seriale. Venendo da
+  // una radio in rete ci restava l'indirizzo, e la porta COM di prima andava persa
+  auto const port_type = TransceiverFactory::basic_transceiver_name_ == rig
+    ? TransceiverFactory::Capabilities::serial : transceiver_factory_.CAT_port_type (rig);
+  if (restore || port_type != last_port_type_)
     {
       last_port_type_ = port_type;
       switch (port_type)
@@ -7112,14 +7123,6 @@ void Configuration::impl::nbm_more_build ()
       }
     f->addRow (m->check ("NBM/Late/Mshv", true, tr ("Late phase: MSHV engine"),
                          tr ("Used only with the late phase on (Decode menu). Off saves CPU on old PCs")));
-    auto * dec = m->check ("NBM/Late/Decodium", true, tr ("Late phase: Decodium engine"),
-                           tr ("Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs"));
-#ifdef Q_OS_WIN
-    dec->setEnabled (QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10);
-#else
-    dec->setEnabled (false);
-#endif
-    f->addRow (dec);
     ui_->formLayout_11->addRow (tr ("JT65: maximum decodes per period:"),
                                 m->combo ("NBM/Jt65MaxDecodes", 0, {{tr ("All"), 0}, {QStringLiteral ("4"), 4}, {QStringLiteral ("8"), 8},
                                                                      {QStringLiteral ("16"), 16}, {QStringLiteral ("32"), 32}},
@@ -8216,6 +8219,7 @@ void Configuration::impl::accept ()
   if (nbm_dx_not_decoded_) settings_->setValue ("NBM/DxNotDecodedPeriods", nbm_dx_not_decoded_->value ());
   if (nbm_dx_not_decoded_wait_) settings_->setValue ("NBM/DxNotDecodedWait", nbm_dx_not_decoded_wait_->isChecked ());
   if (nbm_hold_dx_busy_) settings_->setValue ("NBM/HoldWhenDxBusy", nbm_hold_dx_busy_->isChecked ());
+  if (nbm_ft4_reply_late_) settings_->setValue ("NBM/Ft4ReplyLate", nbm_ft4_reply_late_->isChecked ());   // voce 747
   if (nbm_tx_on_dx_freq_) settings_->setValue ("NBM/AllowTxOnDxFreq", nbm_tx_on_dx_freq_->isChecked ());   // voce 482
   if (nbm_strict_directed_cq_) settings_->setValue ("NBM/StrictDirectedCq", nbm_strict_directed_cq_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
@@ -8821,7 +8825,7 @@ void Configuration::impl::on_CTY_download_button_clicked (bool /*clicked*/)
   ui_->CTY_download_button->setEnabled (false); // disable button until download is complete
   QDir dataPath {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   cty_download_.configure(network_manager_,
-                          "http://www.country-files.com/bigcty/cty.dat",
+                          "https://www.country-files.com/bigcty/cty.dat",
                           dataPath.absoluteFilePath("cty.dat"),
                           "WSJT-X CTY Downloader");
 
@@ -8952,7 +8956,7 @@ void Configuration::impl::on_LotW_CSV_fetch_push_button_clicked (bool /*checked*
 
 void Configuration::impl::on_decoded_text_font_push_button_clicked ()
 {
-  next_decoded_text_font_ = QFontDialog::getFont (0, decoded_text_font_ , this
+  next_decoded_text_font_ = QFontDialog::getFont (0, next_decoded_text_font_, this
                                                   , tr ("WSJT-X Decoded Text Font Chooser")
                                                   , QFontDialog::MonospacedFonts
                                                   );
@@ -10006,9 +10010,14 @@ void Configuration::impl::merge_frequencies ()
 FrequencyList_v2_101::FrequencyItems Configuration::impl::read_frequencies_file (QString const& file_name)
 {
   QFile frequencies_file {file_name};
-  frequencies_file.open (QFile::ReadOnly);
-  QDataStream ids {&frequencies_file};
   FrequencyList_v2_101::FrequencyItems list;
+  // IC8TEM-Claude (23/12, voce 729, da WSJT-X 6d7964885): il file che non si apre lo si dice col motivo vero
+  if (!frequencies_file.open (QFile::ReadOnly))
+    {
+      MessageBox::warning_message (this, tr ("Error reading frequency file"), frequencies_file.errorString (), QDir::toNativeSeparators (file_name));
+      return list;
+    }
+  QDataStream ids {&frequencies_file};
   FrequencyList_v2::FrequencyItems list_v100;
 
   // read file as json if ends with qrg.json.
@@ -10102,7 +10111,14 @@ void Configuration::impl::save_frequencies ()
       bool b_write_json = file_name.endsWith(".qrg.json", Qt::CaseInsensitive);
 
       QFile frequencies_file {file_name};
-      frequencies_file.open (QFile::WriteOnly);
+      auto const not_saved = [&] {
+        MessageBox::warning_message (this, tr ("Save Working Frequencies"), frequencies_file.errorString (), QDir::toNativeSeparators (file_name));
+      };
+      if (!frequencies_file.open (QFile::WriteOnly))   // voce 729: prima si taceva
+        {
+          not_saved ();
+          return;
+        }
 
       QDataStream ods {&frequencies_file};
 
@@ -10138,6 +10154,7 @@ void Configuration::impl::save_frequencies ()
               ods << qrg_magic << qrg_version << next_frequencies_.frequency_list();
             }
         }
+      if (!frequencies_file.flush () || QFileDevice::NoError != frequencies_file.error ()) not_saved ();
     }
 }
 

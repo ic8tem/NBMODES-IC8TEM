@@ -248,6 +248,8 @@ public:
     // add more members here
 
     friend QDebug operator << (QDebug, TransceiverState const&);
+    // voce 727, da WSJT-X 85c84d596: gli strumenti cambiano col PTT, non dicono se la radio ha fatto quello che si e' chiesto
+    friend bool differs_except_meters (TransceiverState const&, TransceiverState const&);
     friend bool operator != (TransceiverState const&, TransceiverState const&);
     friend std::ostream& operator << (std::ostream&, Transceiver::TransceiverState const&);
   };

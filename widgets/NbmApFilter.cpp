@@ -9,7 +9,7 @@ namespace
 {
   // marca AP: parola minuscola dopo il messaggio (i messaggi sono sempre maiuscoli, quindi niente equivoci)
   QRegularExpression const apTagRe {R"((?:^|\s)(a[1-9][0-9*]?|q[1-9][0-9*]?#?)(?=\s|$))"};
-  QRegularExpression const lowerTokenRe {R"((?:^|\s)(?:a[0-9][0-9*]?|q[0-9][0-9*]?#?|d|\?)(?=\s|$))"};
+  QRegularExpression const lowerTokenRe {R"((?:^|\s)(?:a[0-9][0-9*]?|q[0-9][0-9*]?#?(?:\s\(B\))?|d|\?)(?=\s|$))"};
   QRegularExpression const callRe {R"(^[A-Z0-9/]{3,13}$)"};
   QRegularExpression const digitRe {R"(\d)"};
   QRegularExpression const letterRe {R"([A-Z])"};
@@ -71,10 +71,11 @@ namespace nbm
   {
     auto const c = stripAngles (call.trimmed ().toUpper ());
     if (!c.contains ('/')) return c;
-    // la parte piu' lunga con una cifra e' il nominativo (EA8/DL1ABC, K1ABC/P, VP2V/K1ABC/M)
+    // la parte piu' lunga con una cifra e' il nominativo (EA8/DL1ABC, K1ABC/P, VP2V/K1ABC/M); a pari lunghezza la seconda
+    // (VP2V/WE9G, voce 702)
     QString best;
     for (auto const& p : c.split ('/', Qt::SkipEmptyParts))
-      if (p.size () > best.size () && p.contains (digitRe)) best = p;
+      if (p.size () >= best.size () && p.contains (digitRe)) best = p;
     return best.isEmpty () ? c : best;
   }
 
@@ -392,10 +393,10 @@ namespace nbm
         auto const s = apBaseCall (parties.sender);
         if (!dx.isEmpty () && s == dx)
           return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1").arg (ctx.dxCall));
-        // IC8TEM-Claude (5/12, filtro a priori, revisione): anche gli slot di Multi Answer e il suo bersaglio
+        // IC8TEM-Claude (5/12, filtro a priori, revisione): anche gli slot di Multi Answer e il suo bersaglio; voce 701: della Fox
         for (auto const& q : ctx.qsoCalls)
           if (!q.isEmpty () && apBaseCall (q) == s)
-            return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1 (Multi Answer)").arg (q));
+            return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1 (Multi Answer o Fox)").arg (q));
       }
     if (parties.verifiable () && trusted (parties.sender))
       return shown (ApOutcome::Trusted, QStringLiteral ("%1 fidato per questa sessione").arg (parties.sender));

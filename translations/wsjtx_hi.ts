@@ -367,6 +367,241 @@
         <source>OK</source>
         <translation>ठीक है</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>रेडियो शौकीनों के लिए नैरो-बैंड डिजिटल मोड प्रोग्राम।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>बिल्ड: कमिट %1, ब्रांच %2, %3, बिल्ड %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>WSJT-X 3.3.0-beta8 पर आधारित</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>26/11/2026 से IC8TEM द्वारा संशोधित संस्करण।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>यह आधिकारिक WSJT-X नहीं है: समस्याएँ IC8TEM को बताएँ, WSJT Development Team को नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; WSJT Development Team का ट्रेडमार्क है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>FT8 और FT4 प्रोटोकॉल, LDPC(174,91) कोड, CRC-14 और BP+OSD डिकोडर के साथ: Steve Franke, K9AN, Bill Somerville, G4WJS, और Joe Taylor, K1JT (QEX, जुलाई/अगस्त 2020)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX, सितंबर/अक्टूबर 2005), Reed-Solomon (63,12) कोड; Steve Franke, K9AN और K1JT का Franke-Taylor soft-decision डिकोडर (QEX, मई/जून 2016), जो Phil Karn, KA9Q के Berlekamp-Massey डिकोडर पर बना है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007), WSPR (2008) और JT9 (2012): K1JT; convolutional कोड K=32, r=1/2 और Phil Karn, KA9Q का Fano sequential डिकोडर; WSPR डिकोडर (wsprd) मुख्यतः K9AN का।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021, 2016 के QRA64 के बाद): K1JT, G4WJS, K9AN और Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) कोड और उनका डिकोडर IV3NWV द्वारा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 और FST4W (2020): K9AN, G4WJS और K1JT; LDPC (240,101) और (240,74) कोड तथा BP+OSD डिकोडर K9AN द्वारा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN और K1JT (QEX, सितंबर/अक्टूबर 2017); LDPC (128,90) कोड K9AN का, छोटे संदेशों (MSK40) का LDPC (32,16) कोड K9AN और K1JT का, belief-propagation डिकोडर K9AN का।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT और K9AN; Q-ary polar कोड (127,50) और उसका डिकोडर Nico Palermo, IV3NWV द्वारा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (अपनी चंद्र-प्रतिध्वनि का मापन): K1JT (QEX, सितंबर/अक्टूबर 2016); WSJT-X 2.6 में KA1GT, DL3WDG और K1JT द्वारा विस्तारित।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS और ISCAT (2010) K1JT (WSJT) द्वारा, बिना FEC; FSK315 (2015), 10 m के लिए 315 baud पर FSK441, ND0B द्वारा; MSKMS: MSK144 का पहला संस्करण (K9AN और K1JT का LDPC (128,80) कोड) dB में meteor-scatter रिपोर्ट के साथ, MSHV से। इन मोड के डिकोडर Hrisimir Hristov, LZ2HV (MSHV) ने C++ में दोबारा लिखे।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (बीकन): Bo Hansen, OZ2M (Next Generation Beacons), sync vector Klaus, DJ5HG का; JT4 का convolutional कोड KA9Q के Fano डिकोडर के साथ; डिकोडर LZ2HV (MSHV) ने C++ में दोबारा लिखा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), FT8/FT4 के LDPC(174,91) कोड के साथ; डिकोडर LZ2HV (MSHV) ने C++ में दोबारा लिखा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>अन्य प्रोग्रामों से कोड और विचार, उनके लेखकों और लाइसेंस सहित</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA और JTDX टीम, GPLv3: मल्टीथ्रेड FT8 डिकोडर (ft8var), रंग, फ़िल्टर और ऑटो-सीक्वेंस के नियम।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>इंटरफ़ेस अनुवाद (fr, pt, pt-BR, sv, tr, et, hr, lv और अन्य के कुछ हिस्से) JTDX 2.2.160-rc9 के अनुवादकों द्वारा, GPLv3।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (फ़ोल्डर mshv/): meteor scatter मोड JTMS, FSK441, FSK315, ISCAT, JT6M, MS डिस्प्ले, noise blanker, SDR चैनलों के लिए FT8/FT4 डिकोडर, Multi Answer का विचार और सीमाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, और Salvatore Raccampo, 9H1SR, GPLv3: विचार, NBMODES के लिए दोबारा लिखे गए।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: FT8/FT4 drift recovery का एल्गोरिदम और DSP रूटीन; विचार साझा करने के लिए भी IZ6NNH को धन्यवाद।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE और योगदानकर्ता, GPLv3: W&amp;amp;P+ Hunt के विचार (Pounce, प्राथमिकता कतार, Auto CQ, Auto Answer, Auto Call Next), NBMODES के लिए दोबारा लिखे गए।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Manoj Kumar R, VU2CPL के पोर्ट (mshv-macos-port और jtdx-vu, GPLv3): मूल कार्य और विचार।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: प्रोटोकॉल।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>wfview (W6EL, M0VSE और योगदानकर्ता, GPLv3) और kappanhang (HA2NON, MIT) द्वारा दस्तावेज़ित Icom नेटवर्क प्रोटोकॉल; कोई कोड कॉपी नहीं किया गया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>MSK144 noise टूल (MSHV-IC8TEM): Michael Wild, DL2FW (GPLv3) के UHSDR firmware के alt_noise_blanking() से पोर्ट किया गया linear prediction blanker; WDSP (Warren Pratt, NR0V, GPLv2 या बाद का) के NB2 पर आधारित impulse blanker।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>सिग्नल फ़िल्टर (Signal पंक्ति), NBMODES के लिए लिखा गया कोड: NB2, WDSP के NB2 noise blanker (Warren Pratt, NR0V, GPLv2 या बाद का) का अनुसरण करता है, MSHV-IC8TEM (IC8TEM, LZ2HV के MSHV पर) के &quot;साथ और बिना&quot; वाले दूसरे पास और UHSDR blanker (Michael Wild, DL2FW, GPLv3) जैसी वैकल्पिक linear prediction मरम्मत के साथ; ZAP पुराने WSJT (Joe Taylor, K1JT, और WSJT Development Group) के ZAP का अनुसरण करता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) के विचार, बिना कोड कॉपी किए C++ में दोबारा लिखे गए: TX के दौरान SDR डिकोड रोकना, ppm सुधार, blanker थ्रेशोल्ड, wide band के रंग और अलर्ट, DX cluster/UDP आउटपुट, QMAP/MAP65 के लिए I/Q आउटपुट।</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>बिना कोड कॉपी किए दोबारा लिखे गए विचार: Linrad (Leif Asbrink, SM5BSZ) की शैली का SDR noise blanker; FSK441-PLUS (GW4WND, MIT) से कमज़ोर ping का FSK441 योग; Club Log Universal Listener (IK2JUB, MIT) से Club Log भेजने के नियम।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>लाइब्रेरी, डेटा और सेवाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 या बाद का; FFTW &amp;mdash; M. Frigo और S. G. Johnson, GPLv2 या बाद का; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (चित्र CC BY 4.0); Inter फ़ॉन्ट &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt अनुवाद (qtbase), LGPLv3।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q और ExtIO (32 या 64-bit DLL) NBMODES-IC8TEM द्वारा नियंत्रित; अन्य SDR SDRangel (F4EXB, GPLv3) से, जो अलग प्रोग्राम है और शामिल नहीं है। SDRplay API, FTDI D3XX ड्राइवर और ExtIO DLL शामिल नहीं हैं: इन्हें उनके निर्माताओं से इंस्टॉल करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>डेटा: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT और state_data.bin &amp;mdash; JTDX; ग्रिड लोकेटर &amp;mdash; G7VRD; LoTW उपयोगकर्ता &amp;mdash; ARRL।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>ऑनलाइन सेवाएँ (उपयोग की गईं, शामिल नहीं): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster और अन्य DX cluster, ON4KST chat, LoTW (ARRL), eQSL, airplanes.live और OpenSky से विमान डेटा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>IC8TEM का काम</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>बाकी सब IC8TEM का है (कोड Claude, Anthropic की सहायता से लिखा गया): इनमें एक साथ कई slot वाला Multi Answer, late phase, W&amp;amp;P+ Hunt, दृश्य और लेआउट, फ़िल्टर, TCI, थीम, SDR रिसेप्शन, FT8 Activity, स्वचालित Hound, call arming शामिल हैं। सोर्स में IC8TEM के हिस्सों पर NBMODES-IC8TEM या IC8TEM का निशान है; फ़ाइल-दर-फ़ाइल सूची docs/PROVENIENZA.md में है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>beta परीक्षकों को धन्यवाद</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>विशेष धन्यवाद:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>परीक्षक:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>QO-100 के लिए विचार (लॉग में RX आवृत्ति, Log QSO विंडो में TX आवृत्ति):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>W&amp;amp;P+ Hunt: विचार इनसे भी</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>एक साथ कई slot वाला Multi Answer: वही विचार जो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>और उन सभी रेडियो शौकीनों को जो परीक्षण संस्करण आज़माते हैं और अपने लॉग भेजते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM और WSJT-X वितरित किए जाते हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License संस्करण 3 (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -918,6 +1153,22 @@
     <message>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>लॉगबुक को तिथि/समय से फ़िल्टर करें (YYYYMMDDHHMMSS)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>नेटिव CAT</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>बदलाव WSJT-X पुनः आरंभ करने के बाद लागू होते हैं। इस instance की सभी स्टेशन कॉन्फ़िगरेशन में साझा।</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>पहले संपर्क किए गए में केवल My Call से किए संपर्क गिने जाते हैं (ADIF STATION_CALLSIGN या OPERATOR); जिन संपर्कों में ये फ़ील्ड नहीं हैं वे भी गिने जाते हैं</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>जिन कॉल का पिछला LoTW अपलोड इस तारीख से पुराना है वे LoTW उपयोगकर्ता नहीं गिने जाते (दिनों वाला फ़ील्ड अनदेखा होता है)</translation>
     </message>
 </context>
 <context>
@@ -2369,6 +2620,796 @@ Reverted Hamlib will be used after restart</source>
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: दूसरा डिकोडर (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>पिछला कनेक्शन बंद हो रहा है</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>पोर्ट खोला जा रहा है</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>प्रोग्राम या नेटवर्क से जोड़ा जा रहा है</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>उत्तर की प्रतीक्षा</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>VFO पढ़े जा रहे हैं</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>आवृत्ति स्टेप की जाँच</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>ऑडियो शुरू हो रहा है</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>रेडियो पढ़ा जा रहा है</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>रेडियो से कनेक्ट हो रहा है: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>रेडियो %1 s में कनेक्ट हुआ (सबसे लंबा चरण: %2, %3 s)</translation>
+    </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>बंद करते समय रेडियो बंद करना सक्षम नहीं है।</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>CAT कनेक्ट नहीं है।</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES प्रसारण कर रहा है या TX सक्षम है: पहले TX रोकें।</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES रेडियो को अन्य प्रोग्रामों के साथ साझा कर रहा है (Rigctl या TCI सर्वर)।</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>यह रेडियो या CAT कनेक्शन NBMODES से बंद नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>NBMODES बंद होने पर रेडियो बंद करें?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>जब आप NBMODES से बाहर निकलने की पुष्टि करेंगे, यह CAT से रेडियो बंद कर देगा।
+
+प्रसारण के दौरान, CAT त्रुटि या क्रैश के बाद, या जब NBMODES रेडियो साझा करता है (Rigctl या TCI सर्वर), तब कभी नहीं। अगर अन्य प्रोग्राम वर्चुअल COM पोर्ट या नेटवर्क ब्रिज (ser2net) से रेडियो तक पहुँचते हैं तो इसका उपयोग न करें। कुछ रेडियो CAT से दोबारा चालू नहीं होते: भरोसा करने से पहले अपना जाँच लें।</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>ऑन एयर अभी परीक्षण न किए गए मोड</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>NBMODES के साथ ऑन एयर अभी परीक्षण नहीं हुआ: डिफ़ॉल्ट रूप से बंद। चिह्नित = मोड चुना जा सकता है (प्रायोगिक)। ic8tem@gmail.com पर रिपोर्ट का स्वागत है।</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Q65 सक्षम करें (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>JT65 सक्षम करें (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>JTTY सक्षम करें (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>DAX उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>इंजन: %1</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>बदलाव WSJT-X पुनः आरंभ करने के बाद लागू होते हैं। इस instance की सभी स्टेशन कॉन्फ़िगरेशन में साझा।</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>रेडियो पहले से उपयोग में है</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>एक दूसरा NBMODES इस रेडियो को नियंत्रित कर रहा है: इस प्रति से CAT परीक्षण संभव नहीं, यह केवल ऑडियो प्राप्त करती है। यहाँ से रेडियो नियंत्रित करने के लिए दूसरा NBMODES बंद करें और इसे पुनः आरंभ करें, या कोई और रेडियो या पोर्ट चुनें।</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>रेडियो ने अभी अपनी आवृत्ति नहीं दी है: Test CAT के हरा होने की प्रतीक्षा करें, या मुख्य विंडो में कोई बैंड चुनें, फिर Test PTT दोबारा दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>दूसरा FSK441 डिकोडर (N), वैकल्पिक</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>दूसरा FSK441 डिकोडर (N), वैकल्पिक, डिफ़ॉल्ट रूप से बंद। यह उसी ऑडियो पर MSHV के बाद चलता है और अवधि के सबसे शांत सेकंड के noise के साथ केवल 4 टोन पर ping खोजता है; wideband क्लिक हटा दिए जाते हैं। CPU: हाल के PC पर 30 s अवधि में लगभग 20 ms, पुराने पर कई गुना। केवल इससे मिली पंक्तियों पर (N) लगता है: वे दिखाई और लॉग की जाती हैं, पर ऑटो-सीक्वेंस को आगे नहीं बढ़ातीं और DX सुना गया नहीं गिना जाता।</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>SWR इससे ऊपर रहे तो Tx रोकें</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>«PWR और SWR पढ़ें और दिखाएँ» (Hamlib) या TCI रेडियो आवश्यक है। प्रसारण के दौरान यदि SWR दिए गए सेकंड तक थ्रेशोल्ड से ऊपर रहे तो NBMODES TX रोक देता है, चेतावनी दिखाता है और कारण verbose log में लिखता है। transverter वाले बैंड पर बंद। डिफ़ॉल्ट रूप से बंद।</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>SWR थ्रेशोल्ड (वही मान जो Tools › TX power और SWR › SWR से ऊपर TX रोकें में है)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 रीडिंग</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>SWR को कितनी देर थ्रेशोल्ड से ऊपर रहना चाहिए (0 = लगातार दो ऊँची रीडिंग, पहले की तरह)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>अवधि</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>SDR डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>SDR प्रोग्राम को भेजा जाने वाला TCI TX ऑडियो बफ़र समय (tx_stream_audio_buffering)। 0 = न भेजें, SDR प्रोग्राम अपना मान रखता है। RX देरी सुधारने के लिए इसका उपयोग न करें: आपके TX सिग्नल का DT गलत हो जाएगा।</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>TX ऑडियो बफ़र:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>FT8/FT4/FT2 ऑटो-सीक्वेंस: जब आप जिस स्टेशन को कॉल कर रहे हैं वह लगातार इतनी रिसीव अवधियों तक बिल्कुल डिकोड न हो, दूसरों की ओर भी नहीं, तो प्रसारण रोक दें (Enable TX बंद, DX call बना रहे) (0 = कभी नहीं)। &quot;बिना उत्तर के दोहराव&quot; से अलग: यह गायब हुए या QRT हुए DX को पहचानता है।</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>DX इतनी अवधियों तक डिकोड न हो तो TX रोकें:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>फिर DX की प्रतीक्षा करें और डिकोड होने पर दोबारा कॉल करें</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>चिह्नित: जब DX ऊपर दी गई अवधियों तक डिकोड न हो तो Tx हमेशा की तरह रुकता है और NBMODES उस DX की प्रतीक्षा करता है (Enable Tx पर राइट-क्लिक जैसा, नारंगी फ़्रेम): जैसे ही वह दोबारा डिकोड होता है, उसे फिर कॉल किया जाता है, जब तक वह उतनी ही अवधियों तक डिकोड होना बंद न हो या अधिकतम Tx watchdog समय तक, फिर NBMODES दोबारा प्रतीक्षा करता है। QSO के बिना 3 पूरी कॉल के बाद प्रतीक्षा समाप्त होती है; DX डिकोड न होने से बीच में रुकी कॉल नहीं गिनी जातीं। लॉग किया QSO, «Tx रोकें», Enable Tx पर राइट-क्लिक, किसी और स्टेशन को कॉल करना या CQ प्रतीक्षा समाप्त कर देता है। बिना चिह्न (डिफ़ॉल्ट): Tx बस रुक जाता है।</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>DX की आवृत्ति पर ही TX की अनुमति दें</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: जब आप DX को उसकी अपनी आवृत्ति पर कॉल करें और वह किसी और स्टेशन को उत्तर दे, तो Tx नहीं रुकता (डिफ़ॉल्ट)। बिना चिह्न: WSJT-X और JTDX की तरह Tx रुकता है, ताकि वह QSO न ढके। Fox/Hound, contest, Hunt और Multi Answer में रुकना बना रहता है।</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>DX किसी और स्टेशन से काम कर रहा हो तो रुकें</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>जब आप DX को कॉल कर रहे हों (Tx1/Tx2) और वह किसी और स्टेशन से काम कर रहा हो, NBMODES प्रसारण नहीं करता (Enable TX चालू रहता है) और वह QSO खत्म होने पर (RR73/73/CQ), या उसे 4 अवधियों तक न सुनने के बाद अपने आप फिर शुरू करता है।</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>निर्देशित CQ केवल मेरे लिए हो तो</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>CQ के स्वचालित उत्तर (Wait and Pounce, CQ: First/Max Dist...) आपके लिए न होने वाले निर्देशित CQ छोड़ देते हैं: दूसरा महाद्वीप (यूरोप से CQ NA), अपने ही महाद्वीप से CQ DX, आवृत्ति वाला CQ (CQ 145)। डबल-क्लिक हमेशा स्वतंत्र है।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>अतिरिक्त</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>12 kHz पर ऑडियो</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR प्रोग्राम से 48000 Hz के बजाय 12000 Hz पर TCI ऑडियो माँगें: चार गुना कम डेटा और कोई down-sampling फ़िल्टर नहीं, धीमे PC पर उपयोगी। यदि SDR प्रोग्राम स्वीकार न करे तो NBMODES 48000 Hz पर काम करता रहता है। अगली बार TCI ऑडियो शुरू होने पर लागू।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>अन्य प्रोग्रामों के लिए TCI सर्वर</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>TCI बोलने वाले प्रोग्राम (logger, panel, skimmer) यहाँ जुड़ते हैं: उन्हें RX ऑडियो और CAT स्थिति (आवृत्ति, मोड, split, TX) मिलती है और अनुमति हो तो वे आवृत्ति सेट करते हैं। प्रसारण और मोड NBMODES के पास रहते हैं। सर्वर यहाँ या Tools में चालू करें।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>रेडियो का ALC काम करे तो Vol TX घटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>यदि रेडियो ALC बताता है (CAT या TCI) और वह TX के दौरान काम करता है, तो NBMODES अपने आप Vol TX घटाता है: साफ़ सिग्नल। Tools › TX power और SWR जैसा ही विकल्प।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>ALC आधे पैमाने से ऊपर रहे तो चेतावनी दें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>TX के दौरान यदि रेडियो का ALC 3 सेकंड तक 50% से ऊपर रहे तो status bar प्रति प्रसारण एक बार चेतावनी देती है: Vol TX घटाएँ (डिजिटल मोड में ALC नहीं लगना चाहिए)। CAT से power और SWR आवश्यक</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if power drops under half</source>
+        <translation>शक्ति आधे से नीचे गिरे तो चेतावनी दें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>TX के दौरान यदि रेडियो से पढ़ी शक्ति इस बैंड पर पिछले प्रसारण के आधे से 3 सेकंड तक कम रहे तो status bar एक बार चेतावनी देती है: antenna, amplifier और केबल जाँचें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TX limits per band</source>
+        <translation>प्रति बैंड TX सीमाएँ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>इन सीमाओं के बाहर प्रसारण से पहले NBMODES चेतावनी देता है। डिफ़ॉल्ट: पूरा बैंड (ADIF)। अपने लाइसेंस के अनुसार संकरी करें; «बैंड डिफ़ॉल्ट» पूरे बैंड पर लौटता है।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band default</source>
+        <translation>बैंड डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>बैंड:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>from</source>
+        <translation>से</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>to</source>
+        <translation>तक</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 और JT6M: 73 के साथ CW ID, «73 के बाद CW ID» बंद होने पर भी</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>FSK441 और JT6M में 73 संदेश अवधि के आखिरी सेकंडों में CW में आपका कॉल ले जाता है। डिफ़ॉल्ट रूप से चालू; बंद = केवल जब «73 के बाद CW ID» चिह्नित हो</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>DX हटे तो RX आवृत्ति उसके पीछे चले (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>यदि DX Call वाला स्टेशन RX आवृत्ति से दूर प्रसारण करे तो RX आवृत्ति उस पर चली जाती है और उसकी पंक्ति दाईं विंडो में जाती है। TX आवृत्ति नहीं बदलती</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: 144.360 और 144.370 के बीच QSY</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>144.360 पर MSK144 से FSK441 में आने पर रेडियो 144.370 पर जाता है, और MSK144 में लौटने पर 144.360 पर। अलग आवृत्ति (sked) को कभी नहीं छुआ जाता</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>कोई और instance प्रसारण कर रहा हो तो TX रोकें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>antenna, amplifier या बैंड साझा करने वाले दो या अधिक NBMODES instance के लिए (--rig-name से शुरू): एक instance तब कभी प्रसारण शुरू नहीं करता जब उसी lock group का दूसरा instance प्रसारण कर रहा हो। Tools › instance के बीच TX lock जैसा ही विकल्प</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>केवल एक ही group वाले instance एक-दूसरे को रोकते हैं (बड़े अक्षर और सिरों के spaces नहीं गिने जाते)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Lock group:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Send 73 after RR73</source>
+        <translation>RR73 के बाद 73 भेजें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>FT8/FT4/FT2 ऑटो-सीक्वेंस: अपने RR73 के बाद 73 भी भेजें (WSJT-X की तरह)। बंद: QSO RR73 पर खत्म होता है। मेन्यू में Accessories › FT8/FT4 जैसा ही विकल्प</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>QSO का अंत (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TCI server on</source>
+        <translation>TCI सर्वर चालू</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Tools › अन्य प्रोग्रामों के सर्वर वाला ही स्विच। पोर्ट व्यस्त हो तो सर्वर बंद रहता है और मुख्य विंडो यह बताती है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Other servers for other programs</source>
+        <translation>अन्य प्रोग्रामों के लिए अन्य सर्वर</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>rigctld सर्वर (Hamlib NET rigctl), पोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>logger और अन्य प्रोग्राम 127.0.0.1 पर Hamlib model 2 (NET rigctl) उपयोग करते हैं: वे रेडियो का CAT पोर्ट खोले बिना NBMODES की आवृत्ति पढ़ते और सेट करते हैं। PTT NBMODES के पास रहता है।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>नया पोर्ट NBMODES की अगली शुरुआत पर लागू होता है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>(new port: at the next start)</source>
+        <translation>(नया पोर्ट: अगली शुरुआत पर)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>DX cluster server (telnet), port</source>
+        <translation>DX cluster सर्वर (telnet), पोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX cluster सर्वर: यहाँ और रेडियो से डिकोड हुए स्टेशनों के «DX de» spot, N1MM+, DXLog, Log4OM… के लिए (logger को 127.0.0.1 और इस पोर्ट से जोड़ें)। एक ही बैंड पर एक स्टेशन अधिकतम हर 5 मिनट में spot होता है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>नेटवर्क से भी</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>स्थानीय नेटवर्क के अन्य कंप्यूटर भी जुड़ सकते हैं (Windows firewall में अनुमति पूछ सकता है)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>पहले से संपर्क किए स्टेशन को कॉल करने पर चेतावनी (बैंड और मोड)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>डिकोड पर डबल-क्लिक के बाद status bar बताती है कि कॉल इस बैंड और मोड पर पहले से लॉग में है या नहीं। केवल चेतावनी: कॉल सामान्य रूप से चलती है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>लॉग की दैनिक प्रति (पिछले 14 दिन)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>हर दिन, और फिर हर घंटे, ADIF लॉग और wsjtx.log को log-copies फ़ोल्डर में कॉपी किया जाता है (प्रति दिन एक फ़ोल्डर, पिछले 14 रखे जाते हैं)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>लॉग अपलोड (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>हर QSO को QRZ Logbook पर अपलोड करें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>QSO सहेजते ही वह QRZ.com पर भेजा जाता है। आपके Logbook की key चाहिए: पहली बार NBMODES इसे पूछता है और system keychain में रखता है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to Club Log</source>
+        <translation>हर QSO को Club Log पर अपलोड करें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>QSO सहेजते ही वह Club Log पर भेजा जाता है। आपका Club Log लॉगिन चाहिए: पहली बार NBMODES इसे पूछता है और system keychain में रखता है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL और दैनिक डाउनलोड</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>found by itself</source>
+        <translation>अपने आप मिल गया</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>LoTW पर लॉग भेजने वाला tqsl.exe। खाली: NBMODES इसे खुद खोजता है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>TQSL (TrustedQSL) कहाँ है?</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL program:</source>
+        <translation>TQSL प्रोग्राम:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL station location:</source>
+        <translation>TQSL स्टेशन स्थान:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>asked at the first upload</source>
+        <translation>पहले अपलोड पर पूछा जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>LoTW पर भेजे QSO पर हस्ताक्षर के लिए उपयोग होने वाले TQSL के Station Location का नाम</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>CALL3.TXT और LoTW हर दिन अपडेट करें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>दिन में एक बार लोकेटर और LoTW उपयोगकर्ताओं की सूची अपने आप डाउनलोड करता है।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>G7VRD से छूटे लोकेटर भरें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>डिकोड हुए जो कॉलसाइन CALL3.TXT में नहीं हैं या जिनका लोकेटर केवल 4 अक्षरों का है, उनके लिए सार्वजनिक G7VRD API से 6 अक्षरों का लोकेटर पूछता है (अधिकतम 40 प्रति मिनट, हर कॉलसाइन के लिए दिन में एक बार) और CALL3.TXT में लिखता है।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Rotator</source>
+        <translation>Rotator</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>डिकोड पर डबल-क्लिक करने पर antenna घुमाएँ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>डिकोड पर डबल-क्लिक: रोटेटर antenna को स्टेशन के azimuth पर घुमाता है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Protocol:</source>
+        <translation>प्रोटोकॉल:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Host:</source>
+        <translation>होस्ट:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Port:</source>
+        <translation>पोर्ट:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Antenna lobe (half width):</source>
+        <translation>Antenna lobe (आधी चौड़ाई):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>घुमाने के बाद स्टेशन antenna lobe के बाहर हो तो status bar चेतावनी देती है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteor scatter: सीधी दिशा के बजाय रोटेटर को HOT A या HOT B पर भेजें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>MSK144, FSK441, JT6M, JTMS और ISCAT में सीधी दिशा के बजाय रोटेटर को HOT A या HOT B पर भेजें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hot spot:</source>
+        <translation>Hot spot:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>स्वचालित (इस समय sporadic meteors के लिए सबसे अच्छी तरफ़)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (पथ के बाईं ओर)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (पथ के दाईं ओर)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS Bulletin 203 तालिका (WSJT-X की तरह)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>ज्यामितीय: पथ रेखा से दूरी</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Method:</source>
+        <translation>विधि:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>पथ के बीच से hot spot की दूरी, समकोण पर (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance from the path:</source>
+        <translation>पथ से दूरी:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Trail height:</source>
+        <translation>Trail की ऊँचाई:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>meteor trail की औसत ऊँचाई (E परत): इससे केवल दिखाया गया elevation बदलता है, azimuth नहीं</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Theme:</source>
+        <translation>थीम:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>पूरे प्रोग्राम के रंग। बिना पुनः आरंभ के तुरंत बदलते हैं। दृश्य › रूप › थीम जैसा ही विकल्प</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Country prefix beside the name</source>
+        <translation>नाम के साथ देश का prefix</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>डिकोड पंक्तियों में देश के नाम से पहले देश का prefix लिखता है (IT9 Sicily)।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Menu tooltips</source>
+        <translation>मेन्यू टूलटिप</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>पॉइंटर मेन्यू प्रविष्टि पर रुकने पर ये व्याख्याएँ दिखाता है।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Fox सुनाई देने पर स्वचालित Hound</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>सामान्य FT8 में DXpedition Fox डिकोड होने पर रेडियो आवृत्ति बदले बिना Hound पर जाएँ, और Fox के साथ QSO खत्म होने पर सामान्य FT8 पर लौटें। TX कभी अपने आप सक्षम नहीं होता।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>सामान्य FT8 में SuperFox पहचानें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>सामान्य FT8 में पहली (सम) अवधियों में SuperFox डिकोडर भी आज़माएँ। हर 30 सेकंड में थोड़ा और CPU लगता है।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NTP server:</source>
+        <translation>NTP सर्वर:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>PC घड़ी की तुलना के लिए सर्वर (घड़ी पर राइट-क्लिक से भी यही विकल्प)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>NBMODES की घड़ी अपने आप सुधारें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>NBMODES का उपयोग किया समय अपने आप सुधारता है: NTP से, या जब कोई NTP सर्वर उत्तर न दे तो डिकोड के DT से। Windows की घड़ी नहीं बदलती।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Waterfall drawing:</source>
+        <translation>वॉटरफ़ॉल ड्रॉइंग:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>स्वचालित (उपयुक्त हो तो GPU)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the GPU</source>
+        <translation>हमेशा GPU से</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the CPU</source>
+        <translation>हमेशा CPU से</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>वॉटरफ़ॉल कौन बनाए: ग्राफ़िक्स कार्ड या प्रोसेसर। केवल वॉटरफ़ॉल अटकने पर बदलें।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Late phase: MSHV engine</source>
+        <translation>Late phase: MSHV इंजन</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>केवल late phase चालू होने पर उपयोग (डिकोड मेन्यू)। बंद रखने से पुराने PC पर CPU बचता है</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: प्रति अवधि अधिकतम डिकोड:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 एक अवधि में इतने डिकोड के बाद रुकता है (MSHV के «Max decoded signals» की तरह): धीमे कंप्यूटर पर डिकोडर समय पर खत्म होता है। सभी = कोई सीमा नहीं</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>किसी अन्य प्रोग्राम का ADIF भी उपयोग करें (केवल पढ़ें)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>WSJT-X, JTDX, MSHV या आपके स्टेशन लॉग के QSO भी, हर बैंड और मोड पर, आपके चुने नियमों के अनुसार पहले संपर्क किए गए गिने जाते हैं। फ़ाइल केवल पढ़ी जाती है: नए QSO केवल NBMODES लॉग में जाते हैं, और इस फ़ाइल के QSO कभी ऑनलाइन सेवाओं को नहीं भेजे जाते।</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>दूसरे प्रोग्राम की ADIF फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>फ़ाइल चुनें…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>यह NBMODES का लॉग है: यह पहले से उपयोग में है।</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>MS मोड में CAT से AGC बंद</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>MSK144, FSK441, JT6M, JTMS या ISCAT में आने पर NBMODES रेडियो को AGC बंद करने का कमांड भेजता है (Hamlib: IC-7300, IC-9700, IC-7610 और अन्य रेडियो जो स्वीकार करें)। बिना चिह्न: इसके बजाय अनुस्मारक दिखता है, जब तक «फिर न दिखाएँ» चिह्नित न हो। उस अनुस्मारक के «CAT से AGC बंद करें» बटन जैसा ही विकल्प।</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: देर से आए डिकोड का भी तुरंत उत्तर दें</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>जब FT4 डिकोड आपकी Tx अवधि शुरू होने के बाद आए। बिना चिह्न (डिफ़ॉल्ट): Tx अवधि के 1.8 s तक शुरू होता है, उसके बाद 15 s बाद की आपकी अगली Tx अवधि की प्रतीक्षा करता है। चिह्नित: Tx लगभग 2.3 s तक शुरू होता है (लंबे Tx विलंब पर थोड़ा कम)। संदेश की शुरुआत छूट जाती है: आपको अच्छी तरह सुनने वाला DX उसे फिर भी डिकोड कर सकता है, कमज़ोर शायद नहीं। इस तरह भेजा RR73 या 73 अगली Tx अवधि में पूरा दोहराया जाता है।</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2820,6 +3861,16 @@ Error: %2 - %3</source>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>यह पंक्ति पिछली प्रोफ़ाइल की है: केवल कॉलसाइन लिया जाता है, कुछ भी प्रसारित नहीं होता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ संदिग्ध डिकोड: गलत-डिकोड जाँच (N2) के अनुसार यह पंक्ति संभवतः गलत है (सिग्नल, समय ऑफ़सेट, कॉलसाइन, देश या लोकेटर मेल नहीं खाते)। केवल चिह्नित होती है, कभी हटाई नहीं जाती: उत्तर देने से पहले जाँचें। स्टेशन फिर सुनाई दे तो जाँच सीखती है कि वह असली था।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ शंकास्पद पंक्ति: meteor scatter text मोड (बिना त्रुटि जाँच) में दो से कम कॉलसाइन वाली पंक्ति अक्सर noise होती है। केवल चिह्नित होती है, कभी हटाई नहीं जाती: उत्तर देने से पहले जाँचें।</translation>
     </message>
 </context>
 <context>
@@ -4539,6 +5590,15 @@ Error: %2 - %3</source>
         <source>setting PTT off</source>
         <translation>PTT बंद करने</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. रेडियो का पोर्ट किसी अन्य प्रोग्राम ने, या बंद न हुई NBMODES की प्रति ने पकड़ रखा है: रेडियो का USB केबल कुछ सेकंड के लिए निकालें (या Windows पुनः आरंभ करें)।</translation>
+    </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>satellite मोड सेट हो रहा है</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -4729,6 +5789,14 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: रेडियो ने प्रसारण से मना किया</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: रेडियो ने satellite मोड अस्वीकार किया</translation>
+    </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: रेडियो पर split चालू है और वह इसे बंद करने से मना करता है</translation>
     </message>
 </context>
 <context>
@@ -5187,6 +6255,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation>अप्रत्याशित मोडल विंडो: %1</translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>60 सेकंड बाद समय समाप्त।</translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5622,6 +6694,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation>अप्रत्याशित मोडल विंडो: %1</translation>
     </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>विंडो ने नहीं देखा कि JTTY रिसीव ऑडियो आ रहा था।</translation>
+    </message>
 </context>
 <context>
     <name>LogQSO</name>
@@ -5957,6 +7033,16 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>त्रुटि: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>TX आवृत्ति</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>जिस आवृत्ति पर आपने प्रसारण किया (MHz): लॉग का FREQ फ़ील्ड। satellite के लिए यह uplink है। केवल पढ़ने के लिए।</translation>
     </message>
 </context>
 <context>
@@ -8819,7 +9905,6 @@ Double-click to reset to the standard 73 message</source>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -8870,7 +9955,6 @@ Double-click to reset to the standard 73 message</source>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx रोकें, QSO रद्द करें, अगली-कॉल कतार साफ़ करें&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ऑनलाइन यूज़र गाइड (Alt: Tx6 प्रसारित करें)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;कॉपीराइट सूचना&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;WSJT-X के बारे में&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;सेटिंग्स विंडो खोलें (Alt: Tx2 प्रसारित करें)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;कीबोर्ड शॉर्टकट दिखाएँ (Alt: Tx3 प्रसारित करें)&lt;/td&gt;&lt;/tr&gt;
@@ -12106,11 +13190,6 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD क्रम 0–3 · हमेशा चालू</translation>
     </message>
@@ -12514,8 +13593,8 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>हर FT8 अवधि के लिए: कुल डिकोड और उनमें से कितने WSJT-X beta8 के तीन पास, SD डिकोडर और LDPC (superldpc, BP+OSD) से आए</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>हर FT8 अवधि के लिए: कुल डिकोड और उनमें से कितने WSJT-X beta8 के तीन पास, SD डिकोडर और LDPC (BP+OSD) से आए</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12621,11 +13700,6 @@ There is never an average between different pings or periods.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4323"/>
         <source>Multi Answer options…</source>
         <translation>Multi Answer विकल्प…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 विलंबित चरण (तीसरा डिकोड: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -17558,6 +18632,3796 @@ This cannot be undone.</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
     </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 विलंबित चरण</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, बेसेल मेट्रिक (संकीर्ण सिग्नल)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>पिछले दिनों की सेटिंग्स…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>हल्का या पूर्ण FT8 डिकोडर…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>ऑडियो भी TCI से आता है: अपने आप लौट आएगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
+        <source>TX in %1 s</source>
+        <translation>%1 s में TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1880"/>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>रेडियो प्रसारण कर रहा है पर NBMODES नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1882"/>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX चालू रह गया, या कोई और प्रोग्राम? ऐसा जारी रहा तो NBMODES 20 सेकंड बाद प्रसारण रोक देगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1884"/>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES ने रेडियो को रोकने का कमांड भेज दिया है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1885"/>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>रेडियो रोकने का आदेश नहीं मान रहा: हाथ से रिसीव पर लाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>प्रसारण शुरू नहीं हुआ: रेडियो कनेक्ट नहीं है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Other active alerts: %1</source>
+        <translation>अन्य सक्रिय अलर्ट: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started</source>
+        <translation>प्रसारण शुरू नहीं हुआ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>रेडियो कनेक्ट नहीं है। जाँचें कि वह चालू है और सेटिंग्स › रेडियो की सेटिंग्स देखें।</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>रेडियो कनेक्ट है पर आवृत्ति नहीं दे रहा: बैंड चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>the radio is not connected</source>
+        <translation>रेडियो कनेक्ट नहीं है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>रेडियो उत्तर नहीं दे रहा: यह पिछली बार उपयोग की आवृत्ति है। भेजने से पहले जाँचें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>डुप्लिकेट: %1 पहले से लॉग में है %2 %3 को (%4 मिनट पहले)। फिर भी QSO लॉग हुआ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>रेडियो %1 में बना है और %2 स्वीकार नहीं करता: प्रसारण रोका गया। रेडियो पर मोड जाँचें, फिर Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>रेडियो USB में बना है और DATA स्वीकार नहीं करता: प्रसारण रोका गया। आपके रेडियो में DATA मोड न हो तो सेटिंग्स, रेडियो में USB चुनें, फिर Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>रेडियो %1 में था: NBMODES ने उसे %2 में वापस कर दिया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>रेडियो हर बैंड से बाहर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>रेडियो %1 MHz पर है, सभी शौकिया बैंड से बाहर: प्रसारण, Multi Answer और Hunt रोक दिए गए। किसी बैंड पर लौटें और उन्हें फिर चालू करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal शौकिया बैंड के बाहर: प्रसारण रोका गया। Multi Answer और Hunt वैसे ही रहते हैं: बैंड चुनें, फिर जारी रखने के लिए Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>रेडियो डिजिटल मोड के लिए अनुपयुक्त मोड में था: प्रसारण रोका गया और रेडियो को डिजिटल मोड में वापस कर दिया गया। जारी रखने के लिए Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES बहुत मेमोरी उपयोग कर रहा था (%1 MB): डिकोड पैनल की पुरानी पंक्तियाँ और late decoding cache साफ़ कर दिए गए। सब कुछ चलता रहता है।</translation>
+    </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>कॉलसाइन सूची तैयार हो रही है…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet cluster…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / कमांड…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>विमान डेटा (सेवाओं से आदान-प्रदान)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>VHF e Superiori स्रोत (.feed फ़ाइल)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>रेडियो पावर</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>रेडियो चालू करें</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>CAT दोबारा जोड़ता है और रेडियो को चालू होने को कहता है (Hamlib, नेटिव Kenwood/Yaesu CAT, TCI)। कई रेडियो बंद होने पर USB पोर्ट खो देते हैं: तब यह काम नहीं कर सकता।</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>रेडियो बंद करें…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>CAT से रेडियो बंद करता है और CAT बंद करता है। TX के दौरान या TX सक्षम होने पर कभी नहीं, NBMODES रेडियो साझा करता हो तब कभी नहीं। serial या USB पोर्ट पर Hamlib और नेटिव CAT।</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>यह CAT कनेक्शन NBMODES से रेडियो चालू नहीं कर सकता।</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>रेडियो चालू हो रहा है: CAT दोबारा जुड़ रहा है…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>अभी रेडियो बंद करें?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>CAT बंद हो जाएगा। रेडियो दोबारा उपयोग करने के लिए: Tools › रेडियो पावर › रेडियो चालू करें, या हाथ से चालू करें और सेटिंग्स या आवृत्ति बटन में OK दबाएँ।</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>रेडियो को बंद करने का कमांड भेजा गया, CAT बंद</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>रेडियो पहले से कनेक्ट है, प्रसारण कर रहा है या अन्य प्रोग्रामों के साथ साझा है।</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>CAT दोबारा नहीं खुल सका</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>रेडियो बंद नहीं हुआ</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: NBMODES के साथ ऑन एयर अभी परीक्षण नहीं हुआ, इसलिए फ़िलहाल बंद है। अधिक पढ़ने और फिर भी सक्षम करने के लिए क्लिक करें (प्रायोगिक)।</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 का ऑन एयर अभी परीक्षण नहीं हुआ और बंद है: मोड मेन्यू से या सेटिंग्स &gt; सामान्य में सक्षम कर सकते हैं</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>EME दृश्य बंद: Q65 और JT65 का ऑन एयर अभी परीक्षण नहीं हुआ और बंद हैं। इन्हें मोड मेन्यू से या सेटिंग्स &gt; सामान्य में सक्षम कर सकते हैं।</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 का ऑन एयर अभी परीक्षण नहीं</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; का NBMODES के साथ ऑन एयर अभी परीक्षण नहीं हुआ है, इसलिए फ़िलहाल बंद रहता है।&lt;/p&gt;&lt;p&gt;कृपया धैर्य रखें: ऑन एयर परीक्षण होते ही इसे सक्षम कर दिया जाएगा। मदद करना चाहें तो आज़माएँ और अपनी रिपोर्ट (क्या चलता है, क्या नहीं, verbose log) &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt; पर भेजें, और &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt; पर प्रोजेक्ट का समर्थन करें। धन्यवाद!&lt;/p&gt;&lt;p&gt;आप इसे प्रायोगिक मोड के रूप में फिर भी सक्षम कर सकते हैं। यह सक्षम रहता है; सेटिंग्स &amp;gt; सामान्य में फिर बंद कर सकते हैं।&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>फिर भी सक्षम करें (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 फिर बंद है (सेटिंग्स &gt; सामान्य): FT8 पर स्विच किया</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 का ऑन एयर अभी परीक्षण नहीं हुआ और बंद है: %2 में शुरू हुआ। मोड मेन्यू से या सेटिंग्स &gt; सामान्य में सक्षम कर सकते हैं।</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: %1 MHz (%2) पर QSY</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>%1 मिनट बाद sked समाप्त: Tx अक्षम</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Sked: sked खत्म होने तक Tx अवधि %1 रहती है (MS डिस्प्ले में Sked बटन)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>लंबा</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>छोटा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>MS मैक्रो (MSHV जैसे)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>मैक्रो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>MS मोड के मैक्रो, MSHV की तरह (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>Contest</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>JTTY मोड पर जाएँ: कीबोर्ड से मुक्त टाइपिंग, RTTY की तरह</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>WSJT-X™ के बारे में</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (EME देरी के बाद डिकोड): Tx4 RRR रहता है, EME पर RR73 उपयोग नहीं होता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR और 73 मिलने तक Tx चालू हैं। &quot;73 भेजने के बाद Tx अक्षम करें&quot; चालू है: EME पर 73 एक से अधिक बार भेजना पड़ सकता है</translation>
+    </message>
+    <message>
+        <source>Network Error</source>
+        <translation>नेटवर्क त्रुटि</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>CQ पर लौटें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>CQ आवृत्ति पर लौटें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz, %2, TX %3 Hz / RX %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>उस आवृत्ति पर लौटें जहाँ आपने CQ कॉल किया था: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>CQ आवृत्ति: %1। प्रसारण, ट्यून या Enable Tx चालू होने पर नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>CQ आवृत्ति: %1। आपने दूसरे बैंड पर CQ कॉल किया था: पहले बैंड बदलें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>CQ आवृत्ति: %1। आपने दूसरे मोड में CQ कॉल किया था: पहले मोड बदलें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>पहले से CQ आवृत्ति पर: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>उस आवृत्ति पर लौटें जहाँ आपने CQ कॉल किया था। CQ प्रसारित होने पर याद रखी जाती है: अभी कोई नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>CQ आवृत्ति %1 MHz पर लौटें</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>आंशिक रूप से प्रसारित संदेश छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>नाम के साथ देश का prefix</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>स्थिति और रिसीव विकल्प कार्ड अलग विंडो में</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>स्थिति, कतार और सूची तथा रिसीव विकल्प कार्ड अपनी विंडो में दिखाएँ, जिसे कहीं भी ले जा सकते हैं (compact, MSHV और JTDX दृश्य में भी)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: 100 Hz पर डिकोड तेज़ होता है</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: सिग्नल drift न करे तो 0 रखें (aircraft scatter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Mac में मेमोरी कम है: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>%1 प्रयासों के बाद भी डिकोडर शुरू नहीं हुआ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>CPU से बन रहा है: GPU से मेमोरी बढ़ती रही (प्रोग्राम बंद होने तक)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>GPU से वॉटरफ़ॉल मेमोरी लेता रहा (%1 MB और): अब CPU से बन रहा है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>%2 में %1 बैंड की कोई आवृत्ति नहीं: फ़ाइल › सेटिंग्स › आवृत्तियाँ में एक जोड़ें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>रेडियो ने %1 MHz की पुष्टि नहीं की (%2)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>रेडियो %1 MHz (%2) पर नहीं गया: वह अब भी %3 MHz पर है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN और SUB एक ही बैंड पर नहीं हो सकते। यदि %2 SUB रिसीवर पर है तो रेडियो पर MAIN/SUB अदला-बदली करें (या SUB को दूसरे बैंड पर ले जाएँ) और फिर क्लिक करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: 23 cm के लिए वैकल्पिक 23 cm इकाई चाहिए; MAIN और SUB एक ही बैंड पर भी नहीं हो सकते (रेडियो पर MAIN/SUB अदला-बदली करें और फिर क्लिक करें)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>जाँचें कि रेडियो में यह बैंड है और वह CAT से इसे स्वीकार करता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx शुरू नहीं हुआ: Tx डायल %1 MHz, Rx डायल %3 MHz से %2 kHz दूर है (सीमा %4 kHz)। Tx आवृत्ति फिर भेजी गई है; Split संचालन (सेटिंग्स › रेडियो) और रिग का VFO B जाँचें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx शुरू नहीं हुआ: Tx डायल %1 MHz, Rx डायल %3 MHz से %2 kHz दूर है (सीमा %4 kHz)। Split संचालन (सेटिंग्स › रेडियो) और रिग का VFO B जाँचें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>Spot %1 नहीं लिया गया: ट्यून चालू है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Spot %1: QSY से पहले Enable Tx बंद किया गया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Spot %1: Enable Tx बंद किया गया; ऑन एयर संदेश अपनी अवधि पूरी करेगा, फिर QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10672"/>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>Tx शुरू नहीं हुआ: %1 s पर इस अवधि में समय नहीं बचा; पूरा संदेश अगली Tx अवधि में जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10712"/>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>Tx देर से शुरू हुआ, अवधि में %1 s: इस बार शायद ही डिकोड होगा, पूरा संदेश अगली Tx अवधि में जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>चुना गया स्टेशन इसी अवधि में प्रसारण करता है: Tx अभी रुकता है, &quot;%1&quot; अगली Tx अवधि में जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="209"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>Tx ऑन एयर बदला गया: अब &quot;%1&quot; भेजा जा रहा है। इस अवधि में डिकोड होने के लिए बहुत देर: पूरा संदेश अगली Tx अवधि में जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="212"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>Tx ऑन एयर बदला गया: अब &quot;%1&quot; भेजा जा रहा है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>प्रसारण रुका: ऑडियो लौटने पर फिर सक्षम करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>N1MM Logger+ प्रसारण</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP सर्वर, JTAlert, GridTracker और लॉगिंग प्रोग्रामों के लिए</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP port already in use</source>
+        <translation>UDP पोर्ट पहले से उपयोग में</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>पोर्ट %1 (%2) इस PC पर खुला दूसरा NBMODES पहले से उपयोग कर रहा है: «%3»।
+
+एक ही पोर्ट पर दो प्रतियाँ प्राप्त करने वाले प्रोग्राम में अपना डेटा मिला देती हैं। NBMODES पोर्ट %4 सुझाता है, जो कोई दूसरा NBMODES उपयोग नहीं कर रहा। बदलें तो डेटा पाने वाले प्रोग्राम में भी वही पोर्ट सेट करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Use port %1</source>
+        <translation>पोर्ट %1 उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Another port...</source>
+        <translation>दूसरा पोर्ट...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Keep port %1</source>
+        <translation>पोर्ट %1 रखें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>New port for: %1</source>
+        <translation>%1 के लिए नया पोर्ट</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>ऑडियो खो गया: अवधि के आखिरी %1 s देर से आए और डिकोड नहीं हुए। कारण: PC बहुत व्यस्त, साउंड कार्ड या USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>रेडियो उत्तर नहीं दे रहा: क्या वह चालू है? केबल और पोर्ट सही हैं? क्या कोई और प्रोग्राम (Ham Radio Deluxe, Log4OM, N1MM...) रेडियो का पोर्ट उपयोग कर रहा है?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>पहले मिनट के बाद हर 30 s में कोशिश करता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>रिसीव ऑडियो रेडियो के TCI ऑडियो से आता है (सेटिंग्स › ऑडियो, «TCI audio RX»), इसलिए «SDR से रिसीव करें» का असर नहीं होता। SDR I/Q डिकोड करने के लिए «ड्यूल लिसनिंग सक्षम करें» चुनें, या Tools › HF वाइड लिसनिंग (SDR) खोलें, या «TCI audio RX» का चिह्न हटाएँ।</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>रिसीव ऑडियो शांत है</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>%1 से ऑडियो आ रहा है पर %2 s से शांत है और कुछ डिकोड नहीं हो सकता। रेडियो (चालू, squelch खुला), केबल, इनपुट (सही वाला, म्यूट नहीं), और Vol RX व AGC न्यूनतम पर न हों, यह जाँचें।</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>सिस्टम सेटिंग्स भी जाँचें, Privacy › Microphone: प्रोग्रामों को इसका उपयोग करने की अनुमति होनी चाहिए।</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>मानक संदेश</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>QSO आयात पहले से चल रहा है: पूरा होने की प्रतीक्षा करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>QSO जारी है या TX सक्षम है।
+
+आयात पृष्ठभूमि में चलता है और डिकोडिंग या TX नहीं रोकता, पर धीमे PC पर समय लग सकता है। अभी आयात करें?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Importing QSOs from %1…</source>
+        <translation>%1 से QSO आयात हो रहे हैं…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4116"/>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: CQ कॉल करने और उत्तर देने वाले स्टेशनों से काम करने के मैक्रो (F1-F8, Shift+F1-F8)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4122"/>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4147"/>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: CQ कॉल कर रहे स्टेशन को उत्तर देने के मैक्रो।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4153"/>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4178"/>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: सामान्य बातचीत के मैक्रो। वैकल्पिक रूप से उस संदेश के आगे आपका कॉल जोड़ता है जिसमें वह नहीं है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4184"/>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4231"/>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>केवल chat शैली: जिस संदेश में आपका कॉल नहीं है उसके आगे &quot;YOURCALL: &quot; जोड़ा जाता है, ताकि पढ़ने वाला जाने कि कौन भेज रहा है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4234"/>
+        <source>MyCall: prefix</source>
+        <translation>MyCall: prefix</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="97"/>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>.deb पैकेज से इंस्टॉल: NBMODES रिपॉज़िटरी जुड़ने के बाद अपडेट आपके distribution के अपडेट मैनेजर (Update Manager, Software Updater या «sudo apt update &amp;&amp; sudo apt upgrade») से आते हैं, मैनुअल देखें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="101"/>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Arch पैकेज से इंस्टॉल: NBMODES रिपॉज़िटरी जुड़ने के बाद अपडेट «sudo pacman -Syu» (या Pamac) से आते हैं, मैनुअल देखें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="104"/>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: AppImageUpdate या Gear Lever से अपडेट करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>%1 की जाँच…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>संस्करण %1 डाउनलोड और सत्यापित: आपकी OK की प्रतीक्षा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>संस्करण %1 डाउनलोड और सत्यापित: इंस्टॉल करने के लिए स्वचालित अपडेट चालू करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>संस्करण %1 तैयार: अगली शुरुआत पर फिर पूछा जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>NBMODES अपडेट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 डाउनलोड और सत्यापित (SHA-256)।
+
+अभी इंस्टॉल करें? जैसे ही आप प्रसारण न कर रहे हों और Enable Tx 2 मिनट से बंद हो, NBMODES उसी रेडियो के साथ पुनः आरंभ होगा।
+
+बाद में: अगली शुरुआत पर फिर पूछा जाएगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>माउस और कीबोर्ड भी स्थिर होने चाहिए: पुनः आरंभ से एक मिनट पहले NBMODES चेतावनी देता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>एक मिनट में NBMODES बंद होकर अपने आप संस्करण %1 के साथ पुनः आरंभ होगा। टालने के लिए माउस हिलाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>अभी इंस्टॉल करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>पता अनुमत नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>पैकेज के बजाय वेब पेज आया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>आकार GitHub से अलग</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>%1 के लिए पर्याप्त मेमोरी नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>संस्करण %1 तैयार नहीं हुआ: %2 (बाद में दोबारा कोशिश)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>सुरक्षित अपडेट के लिए %1 पर डिस्क स्थान कम है: %2 MB खाली, %3 MB चाहिए</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>%1 पढ़ा नहीं जा सकता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>फ़ाइल बहुत बड़ी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>बहुत अधिक redirect</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>अधूरा डाउनलोड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>60 s से कोई डेटा नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>बाधित</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>दूसरी NBMODES विंडो संस्करण %1 तैयार कर रही है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>संस्करण %1 की तैयार फ़ाइलें अधूरी हैं: दोबारा डाउनलोड हो रही हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>अपने आप जाँचें, डाउनलोड और सत्यापित करें, फिर इंस्टॉल से पहले पूछें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES केवल GitHub के आधिकारिक रिलीज़ देखता है, शुरुआत पर और फिर हर 24 घंटे, बिना किसी token के। पैकेज SHA-256 fingerprint से जाँचा जाता है; फिर NBMODES «अभी इंस्टॉल करें?» पूछता है (प्रसारण के दौरान कभी नहीं) और स्टेशन खाली होने पर पुनः आरंभ होता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Development बिल्ड: NBMODES केवल GitHub के development रिलीज़ (-dev टैग वाले) देखता है, शुरुआत पर और फिर हर 24 घंटे, बिना किसी token के। पैकेज SHA-256 fingerprint से जाँचा जाता है; फिर NBMODES «अभी इंस्टॉल करें?» पूछता है (प्रसारण के दौरान कभी नहीं) और स्टेशन खाली होने पर पुनः आरंभ होता है।</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>संस्करण %1 तैयार: MAP65 और QMAP बंद होने की प्रतीक्षा</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>NBMODES बंद होने से %1 से QSO आयात बाधित हुआ।
+
+लॉग में कुछ नहीं लिखा गया: कृपया आयात फिर चलाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (नेटवर्क से Airspy, HF+, RTL-SDR, केवल रिसीव; पता File या DLL में, जैसे 192.168.1.20:5555 rate=48000 gain=10, खाली = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (नेटवर्क से HF रिसीवर, 0-30 MHz, केवल रिसीव, रेडियो का अनुसरण; पता File या DLL में, जैसे kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>KiwiSDR के साथ सुधार उपयोग नहीं होता: रिसीवर GPS से अपनी घड़ी सही रखता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR ऑडियो (रिसीवर द्वारा demodulate किया USB, नेटवर्क पर सबसे हल्का, 0-30 MHz, केवल रिसीव, रेडियो का अनुसरण; पता File या DLL में, जैसे kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>डायल आवृत्ति — बदलने के लिए यहाँ माउस व्हील घुमाएँ: अंक पर हो तो वही अंक बदलता है, अन्यत्र ±1 kHz। अंक के ऊपरी आधे पर क्लिक से एक बढ़ता है, निचले आधे पर घटता है (राइट-क्लिक बढ़ाता है)। आवृत्ति टाइप करने के लिए अंकों के पास क्लिक करें।</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>डायल आवृत्ति</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>MHz में आवृत्ति (जैसे 14.074 या 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>आवृत्ति समझ नहीं आई: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>«कॉल पर डबल-क्लिक से Tx सक्षम हो» विकल्प बंद है (सेटिंग्स › सामान्य)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>इस संदेश के लिए अनुरोध नहीं</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>ट्यून चालू है</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>रिग मोड अभी तैयार नहीं</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>अस्वीकृत (बैंड सीमा या रिग)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>%1 पर डबल-क्लिक: Enable TX चालू नहीं हुआ, %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="21784"/>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>70 cm पर डिफ़ॉल्ट 60 K है, 23 cm पर 40 K।</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Full duplex: प्रसारण के दौरान रिसेप्शन और डिकोडिंग जारी रहती है</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>अगला पास %1-%2 UTC, %3° तक।</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>अगले दो दिनों में कोई पास नहीं।</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 क्षितिज के नीचे</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>कोई आपको रिसीव नहीं करेगा: CQ, Multi Answer और Hunt रोक दिए गए। satellite उगने पर फिर चालू करें। %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>आप प्रसारण कर रहे हैं, पर satellite से कोई आपको रिसीव नहीं करेगा। %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: प्रसारण अस्वीकृत</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Doppler सुधार के साथ आपका सिग्नल satellite के uplink (145.935-145.995 MHz) से बाहर जाएगा। %1 और %2 Hz के बीच TX ऑडियो आवृत्ति रखें, या RX डायल हिलाएँ।</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>कक्षीय डेटा नहीं</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>आज का कक्षीय डेटा</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>1 दिन पुराना कक्षीय डेटा</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>%1 दिन पुराना कक्षीय डेटा</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>पास और कक्षीय डेटा के लिए क्लिक करें</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · Doppler नहीं</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>सेटिंग्स › सामान्य में अपना लोकेटर लिखें</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>कक्षीय डेटा माँगा जा रहा है…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>कक्षीय डेटा नहीं है, यहाँ क्लिक करें</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: elevation %1°, azimuth %2°, दूरी %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Doppler लागू: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>यह पास %1 UTC पर खत्म होगा, %3 पर %2° तक</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>आपके लोकेटर में केवल 4 अक्षर हैं: 6 से Doppler अधिक सटीक होता है</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Full duplex: प्रसारण के दौरान रिसेप्शन और डिकोडिंग जारी रहती है</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 क्षितिज के नीचे, अगले दो दिनों में कोई पास नहीं</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 क्षितिज के नीचे · अगला पास %1-%2 UTC, %3° तक, azimuth %4° से</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 क्षितिज के नीचे · अगला पास %1-%2 UTC, %3° तक</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 क्षितिज के नीचे · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>%1 UTC पर RS-44, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>%1 UTC तक</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>%1° तक</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>TX %1 सेट करें</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>RX %1 सेट करें</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>RS-44 satellite</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>RS-44 satellite…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>FT4 में RS-44 satellite: USB में 435.612 MHz पर रिसीव, LSB में 145.993 MHz पर प्रसारण, Doppler सुधार के साथ</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>अधिकतम elevation</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>चिपकाएँ…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR यदि 435 MHz कवर करे, अन्यथा रेडियो</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR, 70 cm antenna सीधे उस पर (बिना converter)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>रेडियो</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 किससे रिसीव हो</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>RS-44 छोड़ें</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435.610-435.670 MHz फिर सामान्य 70 cm आवृत्ति बन जाती है। RS-44 बैंड बटन इसे फिर चालू करता है</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>कक्षीय डेटा के बिना Doppler सुधार और पास सूची नहीं होती।</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>सेटिंग्स › सामान्य में अपना लोकेटर लिखें: उसके बिना Doppler सुधार नहीं होता।</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>क्षितिज के ऊपर: elevation %1°, azimuth %2°, दूरी %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>क्षितिज के नीचे: elevation %1°, azimuth %2°, दूरी %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>इस रेडियो का CAT प्रसारण VFO का मोड सेट नहीं कर सकता: उसे हाथ से LSB में रखें और सेटिंग्स › रेडियो › मोड «कोई नहीं» चुनें</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>हाथ से चिपकाया गया</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>पिछला अपडेट सफल नहीं हुआ</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>ये CelesTrak (या AMSAT) से आते हैं, दिन में अधिकतम एक बार और केवल RS-44 चुनने पर। इंटरनेट के बिना पिछले उपयोग होते हैं।</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>कक्षीय डेटा चिपकाएँ</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>RS-44 (satellite 44909) की दो पंक्तियाँ, ऊपर नाम के साथ या बिना:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>कक्षीय डेटा स्वीकार नहीं हुआ</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>चिपकाए गए पाठ में RS-44 (satellite 44909) की दो पंक्तियाँ नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>समाप्त</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>full duplex</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>मेरी प्रतिध्वनि %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>मेरी प्रतिध्वनि</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>SDR से रिसीव</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR यह बैंड कवर नहीं करता: रेडियो से रिसीव</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+SDR रिसीव करता है: रेडियो uplink पर रहता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>मुक्त split: uplink %1 MHz transponder के बाहर है। TX ऑडियो आवृत्ति या RX डायल हिलाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · मुक्त split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>मुक्त split: सेटिंग्स › रेडियो › रिग को «कोई नहीं» रखें, रिग के COM पोर्ट पर PTT DTR या RTS (या VOX) के साथ, नहीं तो प्रसारण अस्वीकार होगा (CAT के साथ प्रोग्राम रिग का split बंद करके RX आवृत्ति पर प्रसारण करता)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>मुक्त split: सेटिंग्स › रेडियो › Split संचालन को «कोई नहीं» रखें, नहीं तो प्रसारण अस्वीकार होगा (प्रोग्राम तब भी TX आवृत्ति हिलाता)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+मुक्त split: रिग को कोई TX आवृत्ति नहीं भेजी जाती, उसे हाथ से ट्यून करें (रिग डायल = TX डायल घटा up-converter oscillator)</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>वॉटरफ़ॉल रेखाएँ और समय</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>एकाधिक FTOL: Pile-up और RX पर संकरी विंडो</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 एकाधिक FTOL (संकरी विंडो)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>FT4 और Q65 भी (Q65 averaging या मैनुअल repeat के साथ नहीं)।</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>केवल TCI बोलने वाले प्रोग्राम यहाँ जुड़ते हैं: वे CAT स्थिति और RX ऑडियो पढ़ते हैं और अनुमति हो तो NBMODES की आवृत्ति सेट करते हैं। प्रसारण NBMODES के पास रहता है। पैरामीटर: Tools › अन्य प्रोग्रामों के सर्वर।</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>TCI सर्वर पैरामीटर…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>अन्य प्रोग्रामों के लिए TCI सर्वर</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>सर्वर Tools › अन्य प्रोग्रामों के सर्वर में चालू और बंद होता है। वही पैरामीटर सेटिंग्स › रिपोर्टिंग में हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
+        <source>Decoders</source>
+        <translation>डिकोडर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>रिसीव विकल्प</translation>
+    </message>
+    <message>
+        <source>Volumes and TX</source>
+        <translation>वॉल्यूम और TX</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · संवेदनशील इंजन रुका</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>संवेदनशील इंजन (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 front end (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 मल्टीथ्रेड · JTDX 2.2.160-rc9 baseline और carrier हटाना</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>अतिरिक्त रूप से WSJT-X b8 (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 मल्टीथ्रेड · फ़ाइल डिकोड करते समय अतिरिक्त पंक्तियाँ; ऑन एयर late phase पहले से b8 चलाता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · जो औरों से छूटा उसे दोबारा करता है, «?» वाली पंक्तियाँ</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>Rx आवृत्ति भी</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>इन फ़िल्टर, CQ/73 या छिपाने के विकल्पों से बैंड गतिविधि में छिपी पंक्तियाँ Rx आवृत्ति से भी हट जाती हैं। आपके लिए और वर्तमान DX की पंक्तियाँ रहती हैं।
+बंद: Rx आवृत्ति बैंड गतिविधि में छिपे स्टेशन भी दिखाती है, ताकि दिखे कि DX के ऊपर कौन कॉल कर रहा है।
+कीवर्ड बंद होने पर भी दोनों विंडो में काम करते हैं, सिवाय आपके लिए और वर्तमान DX की पंक्तियों के।</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P और Hunt W&amp;P+ इन फ़िल्टर (देश, ग्रिड, महाद्वीप, केवल नए) से छिपे स्टेशनों को कॉल नहीं करते।
+बंद: वे बैंड गतिविधि में न दिखने वाले स्टेशनों को भी कॉल कर सकते हैं।
+आपको कॉल करने वाले स्टेशन, वर्तमान DX, hunt कतार, Wanted की स्वचालित कॉल, कॉल लॉक और «हमेशा निकालें» शब्द नहीं बदलते।</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; पीला रेखांकन केवल PSK Reporter से</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>पहले सर्वर पर दो विफल प्रयासों के बाद बैकअप उपयोग होता है। पहला सर्वर हर 15 मिनट पर फिर आज़माया जाता है, प्रसारण के दौरान कभी नहीं।</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>144 MHz से नीचे रुका</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>QO-100 पर रुका</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>रुका: इस बैंड पर विमान गणना आवश्यक नहीं। 144 MHz से ऊपर अपने आप फिर शुरू होती है।</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>रुका: QO-100 पर विमान गणना आवश्यक नहीं। 144 MHz से ऊपर अन्य बैंड पर अपने आप फिर शुरू होती है।</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>विमान गणना 144 MHz से ऊपर काम करती है, QO-100 पर नहीं: इस बैंड पर भेजने के लिए कोई विंडो नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>neural network ने जो सीखा है उसे रीसेट करें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>नेटवर्क (N1 meteor ping, N2 संदिग्ध FT8/FT4 डिकोड, N6 wide listening चैनल, C15 बदले लोकेटर, MS a priori) आपके संचालन के दौरान इस स्टेशन से सीखते हैं। यह उनका सीखा मिटाकर अंतर्निर्मित weights से फिर शुरू करता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>Neural network</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>इस स्टेशन पर neural network का सीखा हुआ मिटाकर अंतर्निर्मित weights से फिर शुरू करें?</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDR से MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>इस विंडो की पुष्टि कर वह खोलता है जो MAP65 और QMAP को I/Q भेजती है</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>I/Q आउटपुट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>UDP उत्तर: कॉल चुना गया, TX बंद रहता है (अधिक SWR से रोका गया), जारी रखने के लिए Enable Tx दबाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="216"/>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>Enable Tx दबाने तक TX बंद रहेगा: किसी खराबी या standby ने रोका था</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>SDR स्रोत त्रुटि</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>फ़ाइल › SDR रिसीव स्रोत जाँचें। साउंड कार्ड इसमें शामिल नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>SDR I/Q धारा, हर 2 s पर अपडेट। हरा: सही केंद्र से सही दर पर सैंपल आ रहे हैं। पीला: शुरू हो रहा, सर्वर से केंद्र (dds) की प्रतीक्षा, या अनियमित धारा। लाल: SDR रिसीव नहीं हो रहा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>नहीं खुला: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>रिसीव ऑडियो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>ड्यूल लिसनिंग</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>दूसरा चैनल %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>वाइड लिसनिंग या I/Q आउटपुट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s, केंद्र %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(विंडो केंद्र, सर्वर से dds की प्रतीक्षा)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>कनेक्ट नहीं, अपने आप फिर जुड़ रहा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>कनेक्ट पर I/Q सैंपल नहीं, धारा पुनः आरंभ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>सर्वर रिसीवर %1 भेजता है, चुना हुआ नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>सभी सैंपल शून्य हैं (क्या SDR रिसीवर चालू है?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>कई प्रयासों के बाद रुका: फ़ाइल › SDR रिसीव स्रोत फिर खोलें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>शुरू हो रहा…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>I/Q सैंपल नहीं आ रहे</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>%1 kS/s रिसीव</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(अनियमित धारा)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>प्रसारण: धारा जाँची नहीं जाती</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>ड्यूल लिसनिंग रुकी: दूसरा चैनल केवल MSK144, FT8 और FT4 में डिकोड होता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · केवल S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · केवल S %2 · केवल R %3 (%4, %5 UTC से)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>ड्यूल लिसनिंग (S = SDR, R = रेडियो): दोनों से सुनी पंक्तियाँ (S+R), केवल SDR से (« S» चिह्नित) और केवल रेडियो से, 15 मिनट के खंडों (00, 15, 30, 45) में, अवधि खत्म होने पर गिनी जाती हैं। verbose log में प्रति अवधि एक पंक्ति और हर 15 मिनट पर सारांश होता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · केवल S %2 · केवल R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>पिछले 15 मिनट (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>प्रोग्राम शुरू होने से</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>दूरस्थ रिसीवर: केवल SDR से सुनी पंक्तियाँ स्वचालित उत्तर शुरू नहीं करतीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>रेडियो पंक्तियों पर «S+R» (जब SDR ने बेहतर सुना तो «S +n dB» सहित) और «R» लगाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>हर अवधि का SDR ऑडियो रेडियो WAV के पास सहेजें (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>बाद में दोनों रिसीवरों की तुलना के लिए। केवल फ़ाइल › सहेजें › सभी सहेजें के साथ, रेडियो WAV की तरह। हर 15 s पर लगभग 360 kB।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>UDP उत्तर अस्वीकृत: पंक्ति केवल दूरस्थ SDR से सुनी गई</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>%1 के साथ QSO लॉग हुआ (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>%1 के साथ QSO, Multi Answer फ़ाइल में लॉग हुआ (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer लॉग</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Multi Answer सत्र समाप्त: %1 QSO अलग ADIF फ़ाइल में हैं
+%2
+
+वे मुख्य लॉग में नहीं हैं: जब चाहें फ़ाइल को अपने लॉगिंग प्रोग्राम में आयात करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>डिकोडर पुनः आरंभ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>डिकोडर पिछले 10 मिनट में %1 बार अपने आप बंद हुआ। NBMODES ने हर बार उसे फिर शुरू किया और डिकोडिंग जारी है।
+
+ऐसा होता रहे तो support पैकेज बनाएँ (सहायता मेन्यू) और उसी फ़ोल्डर में सहेजी &quot;NBMODES-decoder-...wav&quot; फ़ाइलों के साथ IC8TEM को भेजें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>डिकोडर अपने आप बंद हुआ: पुनः आरंभ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>डिकोडर शुरू नहीं हुआ: %1 s में नया प्रयास</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT नहीं मिला या खराब है: FT8 कॉलसाइन फ़िल्टर के बिना डिकोड करता है। NBMODES फिर इंस्टॉल करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>डिकोडर पुनः आरंभ नहीं हो सका (उसकी shared memory तैयार नहीं हुई)। NBMODES बंद होगा: उसे फिर शुरू करें और «समस्या बताएँ» उपयोग करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>लॉग फ़ाइल लॉक है: %1 का QSO आरक्षित फ़ाइल में रखा गया, फ़ाइल खाली होते ही लॉग में जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>आरक्षित फ़ाइल से लॉग में जोड़े QSO: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>%1 के लिए आवश्यक एक DLL (Windows कोड %2)। Windows 7 पर Windows अपडेट KB2999226 (Universal C Runtime) गायब हो सकता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>डिकोडर फ़ाइल गायब</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES डिकोडर शुरू नहीं कर सकता क्योंकि यह फ़ाइल गायब या अवरुद्ध है:
+
+%1
+
+अक्सर antivirus ने इसे quarantine में डाला होता है। antivirus खोलें, quarantine (या protection history) में देखें, फ़ाइल बहाल करें और अनुमति दें, जैसे NBMODES फ़ोल्डर को exclusions में जोड़कर। नहीं तो NBMODES फिर इंस्टॉल करें।
+
+फ़ाइल वापस आने तक डिकोडिंग शुरू नहीं होगी।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>फिर कोशिश</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES अब बंद होगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>डिकोडर गायब: डिकोडिंग रुकी। क्या करें, जानने के लिए क्लिक करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>डिकोडर की एक फ़ाइल गायब या अवरुद्ध है, अक्सर antivirus से। कौन सी फ़ाइल और कैसे बहाल करें, देखने के लिए क्लिक करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>डिकोडर की एक फ़ाइल गायब या अवरुद्ध है। कौन सी फ़ाइल और क्या करें, देखने के लिए क्लिक करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES डिकोडर शुरू नहीं कर सकता क्योंकि यह फ़ाइल गायब या अवरुद्ध है:
+
+%1
+
+NBMODES बंद करें और फिर इंस्टॉल करें: डाउनलोड की .dmg खोलें, NBMODES को Applications फ़ोल्डर में खींचें और Replace चुनें, फिर वहीं से शुरू करें। आपकी सेटिंग्स और लॉग बने रहते हैं।
+
+फ़ाइल वापस आने तक डिकोडिंग शुरू नहीं होगी।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES डिकोडर शुरू नहीं कर सकता क्योंकि यह फ़ाइल गायब या अवरुद्ध है:
+
+%1
+
+NBMODES फिर इंस्टॉल करें: पैकेज डाउनलोड करें, या अपने पैकेज मैनेजर की reinstall कमांड उपयोग करें (apt के साथ: sudo apt install --reinstall nbmodes-ic8tem)। आपकी सेटिंग्स और लॉग बने रहते हैं।
+
+फ़ाइल वापस आने तक डिकोडिंग शुरू नहीं होगी।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>फ़ाइल वापस आने तक डिकोडिंग रुकी है। संदेश विंडो बताती है कि कौन सी फ़ाइल गायब है और क्या करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>साउंड कार्ड इनपुट saturate: रेडियो या Windows रिकॉर्डिंग स्तर घटाएँ, Vol RX नहीं</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>शांत: रेडियो बंद, गलत या म्यूट इनपुट?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>रिसीव वॉल्यूम: साउंड कार्ड के बाद ऑडियो बढ़ाता या घटाता है। साउंड कार्ड इनपुट saturate हो तो रेडियो या Windows रिकॉर्डिंग स्तर घटाएँ: Vol RX इसे ठीक नहीं कर सकता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>UDP free text अस्वीकृत: स्टेशन केवल दूरस्थ SDR से सुना गया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>UDP DX कॉल अस्वीकृत: स्टेशन केवल दूरस्थ SDR से सुना गया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>MS डिस्प्ले, दूसरा चैनल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>SDR दूसरे चैनल का meteor scatter डिस्प्ले फिर खोलता है (फ़ाइल › SDR रिसीव स्रोत)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>एक ही आवृत्ति पर ड्यूल लिसनिंग में SDR पंक्तियाँ « S» चिह्न के साथ बैंड गतिविधि में जाती हैं: कोई दूसरा MS डिस्प्ले नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>दूसरा चैनल बंद है: फ़ाइल › SDR रिसीव स्रोत में चालू करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>ड्यूल लिसनिंग: केवल SDR से सुनी पंक्तियाँ बैंड गतिविधि में « S» चिह्नित हैं; रेडियो और SDR दोनों से सुनी (S+R) पंक्तियाँ रेडियो पंक्ति रखती हैं और यहाँ केवल गिनी जाती हैं (प्रोग्राम शुरू होने से)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO DLL (32 या 64 bit)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 सीधा, [USB 2] I/Q पोर्ट (FTDI D3XX ड्राइवर: प्रोग्राम के समान bit वाला FTD3XX.dll; उसकी फ़ाइल या फ़ोल्डर File या DLL में, खाली = स्वचालित खोज)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>डिकोड को अधिक जगह देने के लिए Rx आवृत्ति के ऊपर की कॉलसाइन, ग्रिड और देश पंक्तियाँ छिपाएँ। फ़िल्टर काम करते रहते हैं; बदलने के लिए चिह्न हटाएँ</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>Whitelist</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Tx1 छोड़ें: QSO रिपोर्ट से शुरू होते हैं</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>छोड़ा गया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>सूचियाँ: Q65 Pile-up (डिकोड मेन्यू), Multi Answer (☰ › स्वचालन) · Fox होने पर Hound कतार</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>प्रोटोकॉल:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>रोटेटर पता (host:port), रोटेटर बंद करने के लिए खाली:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>स्टेशन (रोटेटर, शक्ति, SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>रोटेटर और रेडियो से पढ़े शक्ति, SWR और ALC के लिए एक विंडो।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>%1 पर स्वचालित अपलोड रुका: %2।
+
+QSO कतार में रहते हैं और credentials बदलने पर (दर्ज करने के लिए अपलोड विकल्प बंद-चालू करें) या अगली शुरुआत पर भेजे जाते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>लॉग अपलोड %1 रुका: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>लॉग अपलोड</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>NBMODES मैनुअल (Alt: Tx6 प्रसारण)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>FreeType से पाठ (कम CPU, पुनः आरंभ के बाद)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>चालू: पाठ FreeType से बनता है, पुराने PC पर बहुत कम CPU (अक्षर थोड़े हल्के और चौड़े)। बंद: पहले की तरह Windows GDI। प्रोग्राम की अगली शुरुआत पर लागू</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>पाठ ड्रॉइंग का बदलाव प्रोग्राम की अगली शुरुआत पर लागू होता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>बंद। चालू होने पर आपके CQ के बाद कॉल करने वालों को बारी-बारी उत्तर देता है। विकल्प: ☰ › स्वचालन › Multi Answer विकल्प….</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>ऊपरी पट्टी और बटनों के बजाय एक कमांड पंक्ति, पूरी ऊँचाई की बैंड गतिविधि और संकरा दायाँ स्तंभ: एक स्क्रीन पर दो NBMODES साथ-साथ</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>स्वचालन</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ मेन्यू</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="20926"/>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>ये फ़ाइलें पढ़ी नहीं जा सकतीं: इनके QSO ADIF निष्कर्ष से गायब हैं।
+%1</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>JTDX दृश्य, दो स्तंभ</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>JTDX जैसा लेआउट: बैंड गतिविधि और RX आवृत्ति पूरी चौड़ाई में साथ-साथ, कमांड नीचे पट्टी में। विंडो बहुत छोटी हो तो सामान्य JTDX दृश्य उपयोग होता है</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>इन कॉलसाइन वाले डिकोड हाइलाइट करें (तिरछे बड़े अक्षर, «रंग» से चुने रंग में)। कॉमा या space से अलग करें; * = कोई भी अक्षर, जैसे 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>संदेश में इन ग्रिड वाले डिकोड हाइलाइट करें (तिरछे बड़े अक्षर, «रंग» से चुने रंग में), जैसे JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>इन देशों के डिकोड हाइलाइट करें (तिरछे बड़े अक्षर, «रंग» से चुने रंग में)। नाम DXCC सूची जैसे या prefix, कॉमा से अलग, जैसे Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>डिकोड को अधिक जगह देने के लिए RX आवृत्ति के ऊपर की कॉलसाइन, ग्रिड और देश पंक्तियाँ छिपाएँ। हाइलाइट काम करता रहता है; बदलने के लिए चिह्न हटाएँ</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>रंग</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>कॉलसाइन, ग्रिड और देश पंक्तियों से हाइलाइट डिकोड का रंग</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>हाइलाइट डिकोड का रंग</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>कॉलसाइन, ग्रिड, देश हाइलाइट करें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Bypass: डिस्प्ले फ़िल्टर अब कुछ नहीं छिपाते। चालू करने पर फ़िल्टर और CQ/73 बंद होते हैं; इनमें से कोई चालू करने पर Bypass बंद होता है।</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>सुधार हटाएँ</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>सुधार छोटे चरणों में चलता है, प्रति अवधि एक, %1 s तक।</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>घड़ी सुधार हटाया गया</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES PC का समय जैसा है वैसा उपयोग करता है। स्वचालित सुधार बंद है: नीचे या NTP offset पर राइट-क्लिक से फिर चालू करें।</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES PC का समय जैसा है वैसा उपयोग करता है।</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>घड़ी सुधार %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>अगली अवधि की शुरुआत से लागू (प्रसारण के दौरान कभी नहीं)।</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>अगली अवधि की शुरुआत पर घड़ी सुधार हटेगा</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>स्वचालित सुधार बंद है: नीचे या NTP offset पर राइट-क्लिक से फिर चालू करें।</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ PC घड़ी %1 s आगे: NBMODES 3 s सुधारता है, जितना अधिकतम कर सकता है</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ PC घड़ी %1 s पीछे: NBMODES 3 s सुधारता है, जितना अधिकतम कर सकता है</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES अधिकतम ±3 s सुधारता है।</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Windows का समय ठीक करें: सेटिंग्स › दिनांक और समय › अभी सिंक करें (Windows 7 पर: Date and Time › Internet Time › Update now)।</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>PC घड़ी %1 s आगे: %2 s सुधारा</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>PC घड़ी %1 s पीछे: %2 s सुधारा</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>बंद करें: माप बदलने पर ही वापस आता है</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>सुधार अपने आप लगाएँ: सर्वर उत्तर दे तो NTP से, नहीं तो FT8/FT4 डिकोड के औसत DT से</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>NTP सर्वर %1 से मापा गया।</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>FT8/FT4 डिकोड के औसत DT से मापा गया (NTP सर्वर कहता है PC घड़ी सही है)।</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>कोई NTP सर्वर उत्तर नहीं देता: FT8/FT4 डिकोड के औसत DT से मापा गया।</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>NTP सर्वर कहता है PC घड़ी सही है: देरी शायद ऑडियो में है (साउंड कार्ड या रेडियो)। डिकोड से सुधार आपके प्रसारण को भी खिसकाता है।</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 और FT4 को घड़ी ±0.5 s के भीतर चाहिए।</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>अब से NBMODES रिसीव, प्रसारण और डिकोड के समय-चिह्न के लिए PC समय %1 s उपयोग करता है; Windows घड़ी नहीं बदलती।</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>सुधार हटाएँ (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>NTP सर्वर...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>इस PC का UTC समय और NTP सर्वर से उसका offset (राइट-क्लिक: घड़ी सुधार और सर्वर)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>सुधार केवल NBMODES की अवधियाँ खिसकाता है (रिसीव, प्रसारण, डिकोड का UTC समय); Windows घड़ी नहीं बदलती। और बेहतर: Windows को sync रखें (जैसे Meinberg NTP)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>बंद। यहाँ या ☰ › स्वचालन › Multi Answer से चालू करें: तब यह कार्ड प्रसारण slot और आपको कॉल करने वालों की कतार दिखाता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>ये विकल्प &lt;b&gt;आपके&lt;/b&gt; CQ के उत्तरों के लिए हैं। किसी स्टेशन को डिकोड होते ही कॉल करने के लिए (बिना निगरानी भी): &lt;b&gt;DX Call&lt;/b&gt; में उसका कॉल लिखें और &lt;b&gt;Enable Tx पर राइट-क्लिक करें&lt;/b&gt;। DX डिकोड न होने पर प्रतीक्षा जारी रखने के लिए: सेटिंग्स › सामान्य, «फिर DX की प्रतीक्षा करें और डिकोड होने पर दोबारा कॉल करें»।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DX कॉल के DXCC, ज़ोन, दूरी और लॉग के QSO (नए मोटे अक्षरों में), तथा QRZ.com या HamQTH डेटा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>☰ › स्वचालन › CQ का उत्तर (CQ:) में चुनें।</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 डिकोड नहीं: Tx बंद, %1 की प्रतीक्षा (डिकोड होते ही Tx फिर शुरू)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>%2 कॉल के बाद %1 से कोई QSO नहीं: प्रतीक्षा समाप्त</translation>
+    </message>
+    <message>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>कॉल लॉक: %1। %2 डिकोड होते ही (चाहे बैंड गतिविधि फ़िल्टर से छिपा हो) डबल-क्लिक की तरह कॉल तैयार होता है और Tx सक्षम होता है, अधिकतम Tx watchdog समय तक; उत्तर न मिले तो Tx रुककर फिर प्रतीक्षा करता है। QSO लॉग करना, «Tx रोकें» या एक और राइट-क्लिक इसे बंद करता है।</translation>
+    </message>
+    <message>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>राइट-क्लिक: DX Call फ़ील्ड के कॉलसाइन की प्रतीक्षा करें और डिकोड होते ही कॉल करें।</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>बैंड रोटेशन सुनना (केवल RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>हर N अवधि पर बैंड बदलता है, रात, दिन और आपके लोकेटर की grey line के अनुसार। चालू रहने पर प्रसारण बंद रहता है।</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>बैंड रोटेशन सुनना (केवल RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>बैंड रोटेशन सुनना</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>सेटिंग्स › सामान्य में लोकेटर सेट करें: सूर्योदय और सूर्यास्त के लिए आवश्यक।</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>बैंड रोटेशन सुनना चालू: प्रसारण बंद</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>बैंड रोटेशन सुनना बंद</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>बैंड रोटेशन सुनना (केवल RX): प्रसारण बंद</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>बैंड रोटेशन सुनना: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>LoTW पर पुष्टि नहीं</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO भेजा गया, %1 अभी कतार में</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: अपलोड विफल, %1 QSO कतार में — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>अवरुद्ध: बैंड रोटेशन सुनना (केवल RX)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>उपयोग के अनुसार Q65 preset</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6। रेडियो आवृत्ति नहीं बदलती।</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, EME देरी के बाद डिकोड</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Q65 preset: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · averaging के लिए सेटिंग्स &gt; सामान्य में &quot;Enable VHF and submode features&quot; चाहिए</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Q65 preset लागू नहीं: मोड लॉक है या प्रसारण हो रहा</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>aircraft scatter के लिए Q65 (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>स्टेशन जाँच…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>केवल-पठन जाँच: COM पोर्ट, साउंड कार्ड, अन्य रेडियो प्रोग्राम, Windows घड़ी, लॉग को UDP, और पिछले चालू सत्र से क्या बदला</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx अवरुद्ध: lock group “%2” का instance “%1” प्रसारण कर रहा है। उसके खत्म होने पर Tx शुरू होगा, समय बचा हो तो, नहीं तो अगली Tx अवधि में।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx रुका: यह अटका था, lock group “%1” के दूसरे instance ने कमान ले ली।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>instance के बीच TX lock</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>antenna, amplifier या बैंड साझा करने वाले दो या अधिक NBMODES instance के लिए (--rig-name से शुरू): एक instance तब कभी प्रसारण शुरू नहीं करता जब उसी lock group का दूसरा instance प्रसारण कर रहा हो। हिस्सा लेने वाले हर instance में चालू करें। instance गलत बंद हो तो lock तुरंत छूटता है; अटके तो %1 s बाद। केवल इस PC पर, बिना नेटवर्क।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>कोई और instance प्रसारण कर रहा हो तो TX रोकें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>केवल एक ही group वाले instance एक-दूसरे को रोकते हैं (बड़े अक्षर और सिरों के spaces नहीं गिने जाते)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Lock group:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>अभी: इस PC पर lock उपलब्ध नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>अभी: group “%1” का कोई instance प्रसारण नहीं कर रहा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>अभी: यह instance प्रसारण कर रहा है (group “%1”)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>अभी: “%1” प्रसारण कर रहा है (group “%2”)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>instance के बीच TX lock…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>एक ही lock group के NBMODES instance कभी एक साथ प्रसारण नहीं करते</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>चेतावनी: इस PC पर instance के बीच Tx lock उपलब्ध नहीं: यह instance दूसरों को नहीं जाँचता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx प्रतीक्षा में: lock group “%2” के instance %1 की बारी, पिछली बार इसने प्रसारण किया था।</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>अज्ञात कॉलसाइन &lt;...&gt; वाले संदेश छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>ऐसे संदेश छिपाता है जिनका कॉलसाइन हल नहीं हो सका (&lt;...&gt;): आप उनका उत्तर नहीं दे सकते। आपके कॉलसाइन वाले संदेश हमेशा दिखते हैं।</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>अज्ञात DXCC छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>ऐसे कॉलसाइन के संदेश छिपाता है जो cty.dat की किसी DXCC entity में नहीं (अक्सर गलत डिकोड)। आपके कॉलसाइन वाले और चल रहे DX के संदेश हमेशा दिखते हैं।</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>केवल CQ, RR73 और 73 दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>केवल CQ/QRZ और QSO खत्म करने वाले संदेश (RR73, 73) दिखाता है: कौन अभी या जल्द खाली है। आपके कॉलसाइन वाले और चल रहे DX के संदेश हमेशा दिखते हैं; «Bypass» सब दिखाता है।</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>QSY संदेश...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>मुक्त पाठ QSY संदेश बनाएँ (जैसे QSY 14080 FT4) और Tx5 में रखें।</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>QSY संदेश</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(बहुत लंबा)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>नई आवृत्ति:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>मोड:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: केवल रेडियो RX फ़िल्टर के भीतर डिकोड करें</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 केवल रेडियो द्वारा बताए RX फ़िल्टर के भीतर सिग्नल खोजते हैं (TCI रेडियो: SunSDR, ExpertSDR...): जहाँ रेडियो कुछ नहीं जाने देता वहाँ कोई candidate नहीं, धीमे PC पर कम CPU। डिफ़ॉल्ट रूप से बंद: संकरे फ़िल्टर से बाहर के स्टेशन डिकोड नहीं होते। रेडियो से फ़िल्टर न मिले (Hamlib CAT केवल चौड़ाई देता है, स्थान नहीं) तो पहले की तरह डिकोड।</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>&lt;...&gt; कॉल</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>अज्ञात DXCC</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>केवल CQ/RR73/73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>ट्यून से ALC कैलिब्रेट करें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>अधिकतम 25 s तक carrier (ट्यून) प्रसारित करता है और Vol TX तब तक बदलता है जब तक रेडियो का ALC सेटिंग्स › रेडियो का लक्ष्य न पढ़े। CAT से ALC बताने वाला रेडियो चाहिए।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>डिकोड इतिहास (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>ALL.TXT में सहेजे डिकोड को कॉलसाइन, बैंड, मोड और UTC तारीख से खोजें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>साउंड कार्ड इनपुट saturate (%1 सैंपल पूर्ण पैमाने पर): रेडियो का USB/AF स्तर या Windows रिकॉर्डिंग स्तर घटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>ALC कैलिब्रेशन</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>रेडियो CAT से कनेक्ट नहीं है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>पहले प्रसारण रोकें और Enable Tx बंद करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>WSPR, FST4W या Echo में नहीं: पहले FT8 (या दूसरा मोड) चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>NBMODES %1 Hz पर अधिकतम 25 सेकंड के लिए carrier (ट्यून) प्रसारित करेगा और Vol TX तब तक बदलेगा जब तक रेडियो का ALC %2 % न पढ़े।
+
+antenna या dummy load जुड़ा होना चाहिए। ट्यून या «Tx रोकें» से कभी भी रोक सकते हैं।
+
+ALC केवल सेटिंग्स › रेडियो › PWR और SWR पढ़ें और दिखाएँ के साथ पढ़ा जाता है।
+
+शुरू करें?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>ट्यून शुरू नहीं हुआ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>ALC कैलिब्रेशन जारी: ट्यून चालू, Vol TX अपने आप बदलता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>पूरा: ALC %1 %, Vol TX %2 dB।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX अधिकतम पर है पर ALC अब भी लक्ष्य से कम: रेडियो का USB/ACC इनपुट स्तर बढ़ाएँ, या लक्ष्य घटाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX न्यूनतम पर है पर ALC अब भी लक्ष्य से ऊपर: रेडियो का USB/ACC इनपुट स्तर घटाएँ, या लक्ष्य बढ़ाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>25 सेकंड में पूरा नहीं हुआ: Vol TX बहाल।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>रेडियो से ALC रीडिंग नहीं: सेटिंग्स › रेडियो › PWR और SWR पढ़ें और दिखाएँ जाँचें और यह कि रेडियो CAT से ALC बताता है। Vol TX बहाल।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>रोका गया: Vol TX बहाल।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>--test-mode में ALC कैलिब्रेशन अक्षम है: यह असली रेडियो को प्रसारण पर लाता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>ALC कैलिब्रेशन: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>DXpedition कैलेंडर अपडेट नहीं हुआ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>फ़ाइल में कोई कार्यक्रम नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>फ़ाइल 2 MB से बड़ी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>DXpedition कैलेंडर: %1 संचालन, आज %2 कॉलसाइन सक्रिय</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>आज सक्रिय DXpedition (NG3K कैलेंडर, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>इन्हें DXpedition सूची में जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>दिन में एक बार कैलेंडर डाउनलोड करें (लगभग 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>अभी अपडेट करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>कभी डाउनलोड नहीं हुआ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>%1 UTC पर अपडेट। आज सक्रिय: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>डाउनलोड हो रहा…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>PSK Reporter नक्शा</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>ब्राउज़र में PSK Reporter नक्शा खोलें: पिछले 15 मिनट में वर्तमान बैंड और मोड पर किसने मेरा कॉलसाइन सुना।</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>पहले सेटिंग्स में अपना कॉलसाइन भरें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>हटाने के लिए पल्स को noise floor से कितना ऊपर होना चाहिए। कम = अधिक पल्स हटती हैं, पर तेज़ सिग्नलों के शिखर भी; 14 dB डिफ़ॉल्ट है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>थ्रेशोल्ड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>SDR crystal की आवृत्ति त्रुटि। QO-100 (beacon सुधारता है), IC-7610 और TCI (रेडियो कैलिब्रेट करें) और rtl_tcp (जब पते में पहले से ppm= हो) के साथ उपयोग नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>कैलिब्रेट करें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>उस सिग्नल से सुधार निकालता है जिसकी असली ऑडियो आवृत्ति आप जानते हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>आवृत्ति सुधार</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>SDR आवृत्ति कैलिब्रेशन</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>ऐसा सिग्नल ट्यून करें जिसकी आवृत्ति आप जानते हैं (beacon, carrier, उसी समय रेडियो पर सुना स्टेशन)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>SDR की दिखाई ऑडियो आवृत्ति</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>असली ऑडियो आवृत्ति</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>प्रसारण के दौरान रेडियो बैंड के SDR चैनल रोकें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>रेडियो के साथ साझा antenna में, आपके TX के दौरान SDR केवल आपका सिग्नल सुनता है: वे अवधियाँ डिकोड नहीं होतीं (कम CPU, कोई गलत पंक्ति नहीं)। केवल रेडियो बैंड के wide चैनल और दूसरा चैनल रुकते हैं; QO-100 के साथ नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Wanted %1, %2 MHz %3 पर सुना गया (HF वाइड लिसनिंग)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>इस स्रोत के साथ सुधार उपयोग नहीं होता: रेडियो कैलिब्रेट करें, या rtl_tcp पते में ppm= बदलें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>परिणाम %1 ppm है, SDR के लिए बहुत अधिक (इस आवृत्ति पर %2 Hz)। शायद «दिखाई» और «असली» आपस में बदल गई हैं? फिर भी उपयोग करें?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>पोर्ट %1 पर DX cluster सर्वर शुरू नहीं हुआ: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>UDP के लिए वाइड लिसनिंग: सेटिंग्स › रिपोर्टिंग में UDP सर्वर सेट करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>QMAP/MAP65 के लिए I/Q आउटपुट, केंद्र (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>इस आवृत्ति के आसपास 96 kHz I/Q Linrad नेटवर्क प्रारूप में भेजता है: QMAP या MAP65 में नेटवर्क इनपुट (पोर्ट 50004) चुनें। Linrad के बिना EME में Q65 और JT65 के लिए। SDR को आवृत्ति कवर करनी चाहिए (transverter हो तो उसका offset ऊपर के फ़ील्ड में रखें, और QMAP/MAP65 का आवृत्ति offset 0 रखें; QMAP 96000 Hz पर)। 192 kS/s पर SDR की केंद्र रेखा आउटपुट के भीतर पड़ती है। CPU: 2.4 MS/s पर कुछ प्रतिशत, 10 MS/s पर बहुत अधिक।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>QMAP/MAP65 चलाने वाले कंप्यूटर का IP पता (127.0.0.1 = यही)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>QMAP/MAP65 को भेजे 96 kHz का केंद्र (जैसे 144.125, या transverter के साथ 1296.065)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>संपादित करें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>प्रोफ़ाइल (कॉलसाइन और ग्रिड लोकेटर); डिकोड बने रहते हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>पाठ आकार</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>बैंड गतिविधि और Rx आवृत्ति में डिकोड ऐसे दिखेंगे</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>डिकोड: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>विंडो और बटन: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>डिकोड पाठ फ़ॉन्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>विंडो और बटनों का फ़ॉन्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>चुनें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>छोटा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>बड़ा</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>इन्हें बाद में सेटिंग्स › सामान्य › फ़ॉन्ट में बदल सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>support पैकेज बनाएँ…</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>आरंभ स्क्रीन फिर दिखाएँ</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>आरंभ स्क्रीन प्रोग्राम की अगली शुरुआत पर फिर दिखेगी।</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>आरंभ स्क्रीन पहले से चालू है: हर शुरुआत पर दिखती है।</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 में नया</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>संस्करण %1 की 10 खबरें:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>सब कुछ मैनुअल में समझाया है: ☰ › सहायता › NBMODES मैनुअल।</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>मैनुअल खोलें</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>IC8TEM के लिए .zip जिसमें verbose log, पासवर्ड रहित सेटिंग्स और PC का विवरण है। कुछ भी भेजा नहीं जाता।</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air activator (api.pota.app), यह विंडो खुली रहने पर हर 90 s पढ़े जाते हैं</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>हरी पंक्तियाँ = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>%1 का POTA spot</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>छूटे CQ: वह CQ %1 में सुना था, अब मोड %2 है</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>छूटे CQ: वह CQ %1 पर सुना था, अब बैंड %2 है</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>खाली अंतराल में TX: प्रसारण के दौरान नहीं</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>खाली अंतराल में TX: केवल FT8 और FT4 में (Fox के रूप में नहीं)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>खाली अंतराल में TX: इस बैंड पर अभी कोई डिकोड नहीं</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>खाली अंतराल में TX: कम से कम %1 Hz का कोई खाली अंतराल नहीं, Tx %2 Hz पर रहता है</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: खाली अंतराल %2-%3 Hz का बीच (पिछली %4 अवधियों के डिकोड)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>सबसे चौड़े खाली अंतराल में TX</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>पिछली 4 अवधियों के डिकोड देखकर (FT8, FT4) Tx आवृत्ति 250 और 2950 Hz के बीच सबसे चौड़े खाली हिस्से के बीच में ले जाता है। केवल आपके कहने पर: अपने आप कभी नहीं।</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>सबसे चौड़े खाली अंतराल में Tx (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>सबसे चौड़े खाली अंतराल में Tx</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>छूटे CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>किसने CQ कॉल किया और उस बैंड पर लॉग में नहीं है: कॉल, बैंड, पिछला SNR, कितनी बार सुना, कितनी देर पहले। केवल विंडो खुली रहने पर जुटाता है।</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>स्थिर carrier छिपाएँ (सीखा हुआ mask)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>स्थिर carrier वाली ऑडियो आवृत्तियाँ सीखता है (रेडियो आवृत्ति बदलने पर भी रहता है) और उन्हें वॉटरफ़ॉल में noise स्तर पर बनाता है। केवल ड्रॉइंग: डिकोडरों को ऑडियो बिना बदले मिलता है। carrier हटने पर mask अपने आप बंद होता है और शुरुआतों के बीच बना रहता है।</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: प्रति अवधि अधिकतम डिकोड</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 एक अवधि में इतने डिकोड के बाद रुकता है (MSHV के «Max decoded signals» की तरह): धीमे कंप्यूटर पर डिकोडर समय पर खत्म होता है। सभी = कोई सीमा नहीं</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: बिना डिकोड वाली अवधियों के लिए पंक्ति</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>बैंड गतिविधि में टूटी रेखा «कोई डिकोड नहीं» हर उस रिसीव अवधि को चिह्नित करती है जिसमें कुछ डिकोड नहीं हुआ (MSHV की तरह)। प्रसारण अवधियों या रिसीव से बाहर अवधियों के लिए नहीं</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>पहले से संपर्क किए स्टेशन को कॉल करने पर चेतावनी (बैंड और मोड)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>डिकोड पर डबल-क्लिक के बाद status bar बताती है कि कॉल इस बैंड और मोड पर पहले से लॉग में है या नहीं। केवल चेतावनी: कॉल सामान्य रूप से चलती है</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>लॉग की दैनिक प्रति (पिछले 14 दिन)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>हर दिन, और फिर हर घंटे, ADIF लॉग और wsjtx.log को log-copies फ़ोल्डर में कॉपी किया जाता है (प्रति दिन एक फ़ोल्डर, पिछले 14 रखे जाते हैं)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>लॉग प्रतियों का फ़ोल्डर खोलें</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>क्रैश रिपोर्ट फ़ोल्डर खोलें</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>NBMODES सेटिंग्स फ़ाइल में निर्यात करें…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>सभी सेटिंग्स .ini फ़ाइल में लिखता है, पासवर्ड और सेवा keys के बिना</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>फ़ाइल से NBMODES सेटिंग्स आयात करें…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>«NBMODES सेटिंग्स निर्यात करें» से बनी फ़ाइल पढ़ता है: मान अगली शुरुआत पर लागू होते हैं</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>ALC आधे पैमाने से ऊपर रहे तो चेतावनी दें</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>TX के दौरान यदि रेडियो का ALC 3 सेकंड तक 50% से ऊपर रहे तो status bar प्रति प्रसारण एक बार चेतावनी देती है: Vol TX घटाएँ (डिजिटल मोड में ALC नहीं लगना चाहिए)। CAT से power और SWR आवश्यक</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>शक्ति आधे से नीचे गिरे तो चेतावनी दें</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>TX के दौरान यदि रेडियो से पढ़ी शक्ति इस बैंड पर पिछले प्रसारण के आधे से 3 सेकंड तक कम रहे तो status bar एक बार चेतावनी देती है: antenna, amplifier और केबल जाँचें</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>RR73 के बाद 73 भेजें</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>चालू (सामान्य): मेरी R+रिपोर्ट और DX के RR73 के बाद एक 73 भेजा जाता है। बंद (MSHV की तरह): RR73 पर QSO लॉग होता है और 73 के बिना प्रसारण रुक जाता है। FT8, FT4, FT2 और Q65; विशेष गतिविधियों या Multi Answer के साथ नहीं</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>पिछली बार NBMODES क्रैश से बंद हुआ: रिपोर्ट सहेजी गई (फ़ाइल › लॉग › क्रैश रिपोर्ट फ़ोल्डर खोलें)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>कोई डिकोड नहीं</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>NBMODES सेटिंग्स निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>सेटिंग्स (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>%1 लिखा नहीं जा सका</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>सेटिंग्स निर्यात: %1 मान (पासवर्ड और keys छोड़े गए)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>NBMODES सेटिंग्स आयात करें</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>%1 में कोई सेटिंग्स नहीं मिलीं</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>सेटिंग्स लागू करने के लिए NBMODES बंद करके फिर शुरू करें।</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>स्पेक्ट्रम और डिकोडिंग %1 Hz से शुरू होंगे (फ़ाइल में WideGraph/StartFreq): स्पेक्ट्रम विंडो में «Start» से बदलें।</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC %1%: Vol TX घटाएँ</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>शक्ति %1 W, पिछले प्रसारण (%2 W) के आधे से कम: antenna और केबल जाँचें</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 पहले से लॉग में है %2 %3 को</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>मुक्त split: रिग केवल PTT के लिए उपयोग होता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>प्रोग्राम रिग को कोई TX आवृत्ति नहीं भेजता: सेटिंग्स › रेडियो › रिग «कोई नहीं» चुनें, रिग के COM पोर्ट पर PTT DTR या RTS (या VOX) के साथ, Split संचालन «कोई नहीं», और रिग को हाथ से ट्यून करें। दिखाई और लॉग की आवृत्ति जोड़ी की है, जैसे QO-100: RX 10489.540, TX 2400.040 MHz (1968 MHz up-converter के साथ रिग 432.040 MHz पर)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>मुक्त split: रिग केवल PTT है। सेटिंग्स › रेडियो: रिग «कोई नहीं» और रिग के COM पोर्ट पर PTT DTR या RTS (या VOX), Split संचालन «कोई नहीं»। प्रोग्राम कोई TX आवृत्ति नहीं भेजता: रिग को हाथ से ट्यून करें ताकि वह डायल पर uplink %1 MHz पर प्रसारण करे (रिग डायल = uplink घटा up-converter oscillator, जैसे 2400.040 − 1968 = 432.040 MHz)। दिखाई आवृत्ति downlink है: “OK और RX आवृत्ति पर जाएँ” उसे %2 MHz पर रखता है। QSO uplink (FREQ/BAND) पर downlink को FREQ_RX/BAND_RX में रखकर लॉग होता है; प्रसारण केवल तब अस्वीकार होता है जब uplink transponder से बाहर हो।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>कॉलसाइन उप-प्रोफ़ाइल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>कॉन्फ़िगरेशन (रेडियो, ऑडियो, सब कुछ)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Tx आवृत्ति रोकें  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC काम कर रहा: Vol TX %1 dB तक घटाया</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>Vol TX 6 dB कम करने पर भी ALC काम कर रहा: रेडियो पर drive या शक्ति घटाएँ</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>QSO लॉग: पहले %1 की खुली Log QSO विंडो की पुष्टि या रद्द करें</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>QSO लॉग: यह QSO पहले से लॉग हो रहा है</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>QSO लॉग: %1 के साथ पुष्ट QSO पहले से लॉग में है। फिर भी लॉग करने के लिए दोबारा दबाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 खाली है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» आपके मैक्रो से है और प्रारूप से बाहर है: यह free text के रूप में भेजा जाता है और Auto Seq इसे नहीं पहचानता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» आपके मैक्रो से है और प्रारूप से बाहर है: free text के रूप में केवल «%3» भेजा जाता है और Auto Seq इसे नहीं पहचानता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 «%2» आपके मैक्रो से है और वह संदेश प्रकार नहीं जो इस पंक्ति को चाहिए: Auto Seq इसे यहाँ नहीं पहचानता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>संदेश प्रारूप से बाहर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>सेटिंग्स › मैक्रो दिखाती है कि मैक्रो कैसे ठीक करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>आपके मैक्रो का Tx%1 प्रारूप से बाहर है: मानक संदेश «%2» भेजा गया (अपने की पुष्टि के लिए Enable Tx दबाएँ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>उत्तर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>पूर्व</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>दक्षिण</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>पश्चिम</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>रोटेटर: HOT %1 %2° (सीधा %3°, %4 तरफ़; DX HOT %5 की ओर)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>रोटेटर के लिए Meteor scatter HOT A/B…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>MSK144, FSK441, JT6M, JTMS और ISCAT में सीधी दिशा के बजाय रोटेटर को HOT A या HOT B पर भेजें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>Meteor scatter HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>सीधी दिशा के बजाय रोटेटर को HOT A या HOT B पर भेजें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>केवल MSK144, FSK441, JT6M, JTMS और ISCAT में; अन्य मोड और aircraft scatter सीधी दिशा उपयोग करते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>स्वचालित (इस समय sporadic meteors के लिए सबसे अच्छी तरफ़)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (पथ के बाईं ओर)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (पथ के दाईं ओर)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>Hot spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS Bulletin 203 तालिका (WSJT-X की तरह)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>ज्यामितीय: पथ रेखा से दूरी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>पथ के बीच से hot spot की दूरी, समकोण पर (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>meteor trail की औसत ऊँचाई (E परत): इससे केवल दिखाया गया elevation बदलता है, azimuth नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>विधि</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>पथ से दूरी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Trail की ऊँचाई</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>तालिका: AMS Bulletin 203 (W8WN पृष्ठ)। स्थानीय समय के अनुसार तरफ़: OZ1RH। उसी बिंदु को देखने के लिए आपका साथी दूसरा अक्षर उपयोग करता है: आपका A उनका B है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>azimuth देखने के लिए DX कॉल और लोकेटर भरें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, सीधा %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+अभी sporadic meteors के लिए सर्वश्रेष्ठ: %9 तरफ़ = HOT %10। रोटेटर को भेजा: %11°।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>तरफ़ sked की शुरुआत पर तय: DX बदलने तक HOT %1।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>antenna lobe के बाहर (antenna %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>NBMODES से चलने वाले रोटेटर के लिए (Tools › रोटेटर: rotctld या PstRotator UDP, YA-ROT की ओर भी)। YA-ROT 1.0.4 nbmodes_status.txt से HOT azimuth पढ़ता है; पुराने संस्करणों को केवल लोकेटर मिलता है और वे HOT खुद निकालते हैं।</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 %2 में है: Fox/Hound मोड में रेडियो नहीं हिलता</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 %2 में है: केवल आवृत्ति सेट हुई</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>कमांड</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>संदेश बनाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>रेडियो कनेक्ट नहीं (NBMODES फिर जुड़ रहा है): %1 चुना गया है, रेडियो के उत्तर देते ही उसे वहाँ ले जाया जाएगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>रेडियो उत्तर नहीं दे रहा (पोर्ट अटका है): %1 चुना गया है, रेडियो के उत्तर देते ही उसे वहाँ ले जाया जाएगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>रेडियो उत्तर नहीं दे रहा: कनेक्शन उसके पोर्ट के ड्राइवर में %1 s से अटका है, इसलिए बैंड और आवृत्ति बदलाव नहीं पहुँच सकते। रेडियो का USB केबल कुछ सेकंड के लिए निकालें (या रेडियो बंद-चालू करें): NBMODES अपने आप फिर जुड़ेगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>रेडियो फिर उत्तर दे रहा है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>प्रसारण रोका गया: जाँचें कि रेडियो रिसीव पर लौट आया है, फिर उत्तर देने पर Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>प्रसारण रुका: कोई आउटपुट साउंड कार्ड नहीं चुना। सेटिंग्स › ऑडियो में चुनें, फिर Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>प्रसारण रुका: आउटपुट साउंड कार्ड &quot;%1&quot; मौजूद नहीं। फिर जोड़ें, फिर Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX शुरू नहीं हुआ: रेडियो उत्तर नहीं दे रहा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>%1 का QSO लॉग में नहीं है: &quot;%2&quot; में लिख नहीं सका। उसकी ADIF पंक्ति verbose log में है, हाथ से जोड़ने के लिए।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>प्रसारण के दौरान आउटपुट साउंड कार्ड रुक गया: प्रसारण रोका गया। उसका केबल जाँचें, फिर Enable Tx दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>रेडियो का पोर्ट %1 गायब हो गया (USB केबल निकला या रेडियो बंद?)। NBMODES हर 5 s जाँचता है और पोर्ट लौटते ही अपने आप फिर जुड़ता है; जब तक आप फिर सक्षम न करें, प्रसारण बंद रहता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>रेडियो का पोर्ट %1 गायब हो गया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>रेडियो का पोर्ट %1 लौट आया: फिर जुड़ रहा है। आपके दोबारा सक्षम करने तक प्रसारण बंद रहेगा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>band changed on the radio</source>
+        <translation>रेडियो पर बैंड बदला</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>रेडियो %1 से %2 पर गया: प्रसारण, Multi Answer और Hunt रोके गए, पुराने बैंड की कॉल साफ़ की गईं। नए बैंड पर फिर चालू करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>TCI कनेक्शन टूट गया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>दूसरा NBMODES पहले से रेडियो «%1» (%2) को नियंत्रित कर रहा है। यह प्रति इस सत्र में CAT के बिना शुरू होती है: केवल ऑडियो लेती है, रेडियो नियंत्रित नहीं करती और प्रसारण नहीं करती। आपकी सेटिंग्स नहीं बदलतीं: यहाँ से रेडियो नियंत्रित करने के लिए दूसरा NBMODES बंद करें और इसे पुनः आरंभ करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>TCI से ऑडियो होने पर इस प्रति को ऑडियो भी नहीं मिलता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>रेडियो पहले से उपयोग में है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>अवरुद्ध: रेडियो दूसरे NBMODES के नियंत्रण में (केवल सुनना)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>केवल सुनना: रेडियो दूसरे NBMODES के नियंत्रण में, कोई प्रसारण नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>यह NBMODES फिर रेडियो नियंत्रित करता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>SDR प्रोग्राम (ExpertSDR, Thetis...) ने TCI कनेक्शन खुला रहते हुए उत्तर देना बंद कर दिया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>SDR प्रोग्राम (ExpertSDR, Thetis...) ने TCI कनेक्शन बंद कर दिया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES हर 5 s अपने आप फिर जुड़ता है; कनेक्शन लौटने तक कुछ प्रसारित नहीं होता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: %1 s बाद SDR प्रोग्राम से फिर जुड़ा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: %1 s से SDR प्रोग्राम से कनेक्शन नहीं। NBMODES हर 5 s अपने आप फिर जुड़ता है; लौटने तक कोई प्रसारण नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX शुरू नहीं हुआ: आपका चुना बैंड अभी रेडियो तक नहीं पहुँचा। रेडियो के उत्तर की प्रतीक्षा करें, या बैंड फिर चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib ने और विवरण नहीं दिया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Hamlib के अंतिम संदेश (verbose log में भी):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>farthest first</source>
+        <translation>सबसे दूर पहले</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>latest first</source>
+        <translation>सबसे नया पहले</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>कोई ताज़ा डेटा नहीं: PSK Reporter ने आखिरी बार %1 UTC पर उत्तर दिया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me</source>
+        <translation>मुझे कौन रिसीव करता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>क्रम: सबसे नया पहले या सबसे दूर पहले (बदलने के लिए क्लिक करें)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the full list in a separate window</source>
+        <translation>पूरी सूची अलग विंडो में खोलें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me · %1</source>
+        <translation>मुझे कौन रिसीव करता है · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>PSK Reporter के अनुसार पिछले %2 मिनट में %1 पर आपको रिसीव करने वाले स्टेशन (%3 UTC पर अपडेट)।
+कॉलसाइन, dB में SNR, दूरी या देश, कितने मिनट पहले। ⧉ पूरी सूची खोलता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter पढ़ा नहीं जाता: पीला रेखांकन «ने मुझे सुना» बंद है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>परीक्षण मोड में PSK Reporter डेटा नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>PSK Reporter की प्रतीक्षा (हर 10 मिनट पढ़ा जाता है)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>पिछले %2 मिनट में %1 पर अभी किसी स्टेशन ने आपको रिसीव नहीं किया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>मुझे रिसीव करने वाले स्टेशन (PSK Reporter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>मुझे रिसीव करने वाले स्टेशन (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>पिछले 30 मिनट में आपको रिसीव करने वाला हर स्टेशन: कॉलसाइन, बैंड, dB, दूरी, देश, कितने मिनट पहले। PSK Reporter पढ़ता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Band</source>
+        <translation>बैंड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Minutes ago</source>
+        <translation>मिनट पहले</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>पिछले %1 मिनट में किसी स्टेशन ने आपको रिसीव नहीं किया।</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>पिछले 30 मिनट में %n स्टेशन · %1 UTC पर अपडेट</numerusform>
+            <numerusform>पिछले 30 मिनट में %n स्टेशन · %1 UTC पर अपडेट</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>पीला रेखांकन «ने मुझे सुना» बंद है: सूची PSK Reporter से केवल इस विंडो के खुले रहने पर पढ़ी जाती है, हर 5 मिनट।</translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>निर्देशित CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>FT8 और FT4 में निर्देशित CQ (CQ DX, CQ NA, CQ POTA...): यह Tx6 में जाता है</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer कार्ड</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>हर दृश्य में Multi Answer कार्ड दिखाता या छिपाता है। छिपाने से Multi Answer बंद नहीं होता: चालू होने पर ऊपर हरा «MA on» बटन दिखता है</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Multi Answer कार्ड छिपाने के लिए चिह्न हटाएँ: Multi Answer चालू या बंद वैसा ही रहता है। कार्ड फिर दिखाने के लिए: दृश्य › Multi Answer कार्ड, या ऊपर हरा «MA on» बटन</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA on</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer चालू है और उसका कार्ड छिपा है। कार्ड फिर दिखाने के लिए क्लिक करें</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>दूसरे प्रोग्राम का ADIF…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>दूसरे प्रोग्राम का ADIF</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 अब वहाँ नहीं। पहले पढ़े QSO अब भी गिने जाते हैं।</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 पढ़ा नहीं जा सकता। NBMODES अपने लॉग के साथ चलता है और अपने आप फिर कोशिश करता है।</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 में पढ़ने योग्य लॉग नहीं। NBMODES अपने लॉग के साथ चलता है।</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>दूसरे प्रोग्राम का ADIF कॉपी किए बिना उपयोग करें…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV या आपका स्टेशन लॉग: फ़ाइल केवल पढ़ी जाती है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>rigctld सर्वर: नया पोर्ट अगली शुरुआत पर लागू होता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>अभी %1, सेटिंग्स › रेडियो में सेट (transverter वाले बैंड पर बंद)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>हमेशा</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>कभी नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>antenna को उसके azimuth पर घुमाने के लिए डिकोड पर डबल-क्लिक करें। सेटिंग्स › अतिरिक्त › रोटेटर खोलता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>रोटेटर (प्रोटोकॉल, पता, पोर्ट, HOT A/B) सेटिंग्स › अतिरिक्त › रोटेटर में सेट होता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Rotator settings…</source>
+        <translation>रोटेटर सेटिंग्स…</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedition (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>बंद (सामान्य FT8)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>सामान्य FT8: न Fox न Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>मैं Fox मोड वाले DXpedition को कॉल करता हूँ</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>मैं SuperFox waveform वाले DXpedition को कॉल करता हूँ</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>मैं DXpedition हूँ: कई Hound को एक साथ उत्तर देता हूँ</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>मैं DXpedition हूँ और SuperFox waveform प्रसारित करता हूँ</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>केवल FT8 में (FT8 पर बदलता है)। Enable Tx बंद करता है।</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox और Hound: अभी क्या चालू है; चुनने के लिए क्लिक करें</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>प्रसारण के दौरान Fox और Hound नहीं बदल सकते। पहले प्रसारण रोकें।</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>Enable Tx चालू है या QSO जारी है।</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>%1 के साथ QSO जारी है।</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox DXpedition स्टेशन है: आप सामान्य FT8 आवृत्ति से अलग कई Hound को एक साथ उत्तर देते हैं। केवल DXpedition होने पर उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox SuperFox waveform वाला DXpedition स्टेशन है: Hound को SuperHound उपयोग करना होगा। केवल DXpedition होने पर, सामान्य FT8 आवृत्ति से अलग उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>सेटिंग्स में कोई सत्यापन key (OTP) सेट नहीं: Hound आपका सिग्नल सत्यापित नहीं कर सकते।</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>Enable Tx बंद होगा। जारी रखें?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox और Hound बंद। Enable Tx बंद है।</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 केवल FT8 के लिए है: %2 में बंद। Enable Tx बंद है।</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 चालू। Enable Tx बंद है।</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Multi Answer Fox या SuperFox के साथ काम नहीं करता: सामान्य FT8 पर फिर चालू होता है।</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Fox चालू रहते Multi Answer बंद: सामान्य FT8 पर फिर चालू होता है।</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer फिर चालू (Fox बंद)। Enable Tx बंद है।</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>सक्रिय, यहाँ नहीं दिखता: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Submode %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>सामान्य दृश्य के ये कमांड इस दृश्य में छिपे हैं पर इन्हीं मानों से काम करते हैं। सामान्य या MSHV दृश्य में बदलें। यह नोट छिपाने के लिए क्लिक करें।</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Fox चालू रहते Multi Answer बंद होगा; सामान्य FT8 पर फिर चालू होगा।</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>डिस्क लगभग भरी (%1 MB खाली): एक दिन से पुरानी %2 सहेजी WAV फ़ाइलें मिटाई गईं (%3 MB)। पिछले दिन की WAV फ़ाइलें रखी जाती हैं।</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>डिस्क लगभग भरी (%1 MB खाली)। मिटाने के लिए एक दिन से पुरानी कोई सहेजी WAV फ़ाइल नहीं: डिस्क पर कुछ जगह खाली करें।</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>प्रसारण रुका</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>प्रसारण के दौरान NBMODES ने 15 s से अधिक उत्तर नहीं दिया: PTT और ऑडियो छोड़े गए और Enable TX बंद किया गया। रेडियो जाँचें, फिर हाथ से TX दोबारा सक्षम करें।</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>मोड और बैंड पंक्तियाँ दिखाएँ</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP carrier (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>ऑडियो बैंड के भीतर स्थिर carrier (birdie, spur) औसत स्पेक्ट्रम से ढूँढकर डिकोडर से पहले संकरे notch से हटाए जाते हैं (MSK144)।</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>ping बचाने वाला NB2 (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>noise से बहुत ऊपर केवल छोटे impulse (लगभग 8 ms तक) मिटाए जाते हैं; ping जैसी लंबी बढ़त अछूती रहती है (MSK144)।</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2रा डिकोडर (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>दूसरा FSK441 डिकोडर (N), वैकल्पिक, डिफ़ॉल्ट बंद</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>कोई क्लिक नहीं (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: पूरे बैंड पर समान ऊर्जा वाले और 4 FSK441 टोन के बिना लगभग 25 ms से छोटे ping (wideband क्लिक, जैसे thermostat) MSHV और «N» में डिकोड से पहले हटा दिए जाते हैं। माउस क्लिक हमेशा डिकोड करता है। हर एक verbose log में IMPULSO SCARTATO के रूप में लिखा जाता है</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>a-priori फ़िल्टर; आँकड़े और रोकी पंक्तियाँ Tools › A-priori benchmark में हैं</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (केवल CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: दूसरों के छोटे संदेश (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>डिकोडिंग गहराई</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>AP पंक्तियाँ</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>केवल इससे कमज़ोर a-priori डिकोड रोके जाते हैं</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Drift पुनर्प्राप्ति</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, 144 MHz से</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>डिकोडर को PC के अनुसार ढालें</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>लाइव</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Candidate छँटाई (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2रा डिकोडर (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>कौन से MSK144 डिकोडर चलें</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: दूसरों के छोटे संदेश</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>SDR के साथ</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>केवल रेडियो RX फ़िल्टर के भीतर</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 के साथ और बिना</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, AGC क्षतिपूर्ति</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>ping बचाने वाला NB2</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP carrier</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>कोई क्लिक नहीं</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, ग्रिड, महाद्वीप</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>केवल नए</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>फ़िल्टर चालू के साथ</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>फ़िल्टर बंद करता है</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>इस बैंड पर</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>काम किया = पूरा बैंड समूह</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF-up</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>सिग्नल सफ़ाई</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>दिखाने वाली पंक्तियाँ</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 दृश्य (आवश्यक FT8)</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>1024x768 स्क्रीन के लिए: कम से कम 39 पंक्तियों वाली पूरी ऊँचाई की बैंड गतिविधि, दाईं ओर RX आवृत्ति, DX कॉल और लोकेटर, Tx1-Tx6 और आवश्यक बटन। स्पेक्ट्रम, Multi Answer और अन्य कमांड ☰ मेन्यू या अपनी विंडो में</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>ट्यून, डिकोड, मिटाएँ, Tx आवृत्ति रोकें और मानक संदेश बनाएँ</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>और…</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>FT8 में रहते हुए FT4 का DX</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>क्लिक: FT4 में वहाँ जाएँ</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>एक क्लिक से फ़्रीक्वेंसी और मोड साथ बदलते हैं; Enable Tx कभी चालू नहीं होता। राइट क्लिक: इस स्टेशन को 30 मिनट छिपाएँ।</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4 में: पहले चालू QSO पूरा करें</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 संवेदनशील इंजन: स्वचालित</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>इस PC पर FT4 डिकोड जल्दी पूरे हों तो अपने आप चालू होता है, कोई एक भी देर से आए तो बंद। संवेदनशील इंजन को आप स्वयं चिह्नित या अचिह्नित करें तो यह बंद हो जाता है।</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call बंद: %1 को पूरे Tx watchdog समय तक कॉल किया गया</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO के बाद अपने आप CQ पर लौटें (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65 में, यदि आप CQ कॉल कर रहे थे, तो QSO के बाद Enable Tx फिर CQ के साथ चालू हो जाता है। प्रोग्राम अपने आप प्रसारण करता है। «Tx रोकें» इसे रोकता है और Tx वॉचडॉग गिनता रहता है</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>QSO के बाद DX कॉल और Tx1-Tx5 साफ़ करें (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65 में, QSO लॉग में आकर 73 से पूरा होने पर कॉल, लोकेटर और Tx1-Tx5 अपने आप साफ़ हो जाते हैं</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 आपको कॉल कर रहा है: उत्तर के लिए डबल-क्लिक करें, या «%2» चुनें ताकि NBMODES अपने आप उत्तर दे</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>छोटी स्क्रीन पर अधिक डिकोड</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>अधिक पास-पास पंक्तियाँ</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17804,6 +22668,449 @@ This cannot be undone.</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>उलटने वाला ट्रांसपोंडर: अपलिंक LSB में प्रसारित होना चाहिए (सेटिंग्स › रेडियो › मोड को “कोई नहीं” पर सेट करें और रिग पर TX VFO को LSB/LSB-D में रखें), अन्यथा FT8 टोन उलटे पहुँचते हैं।</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>QO-100 विस्तृत दृश्य</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>विस्तृत दृश्य के लिए SDR से रिसेप्शन चाहिए: सेटिंग्स › QO-100 में «QO-100 उपयोग करें» और «SDR से रिसीव करें» चिह्नित करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>split बंद</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>डिकोडिंग:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>केवल FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>केवल FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>TX इंजन:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>यहाँ TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>केवल सुनना · %1 में प्रसारण के लिए डबल-क्लिक</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · रेडियो %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · beacon %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>बैंड रोटेशन सुनना (केवल RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>हर N अवधि पर बैंड बदलता है, रात, दिन और आपके लोकेटर की grey line के अनुसार। चालू रहने पर प्रसारण बंद रहता है।</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>बैंड रोटेशन सुनना (केवल RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>बैंड रोटेशन सुनना</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>सेटिंग्स › सामान्य में लोकेटर सेट करें: सूर्योदय और सूर्यास्त के लिए आवश्यक।</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>बैंड रोटेशन सुनना चालू: प्रसारण बंद</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>बैंड रोटेशन सुनना बंद</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>बैंड रोटेशन सुनना (केवल RX): प्रसारण बंद</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>बैंड रोटेशन सुनना: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>LoTW पर पुष्टि नहीं</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO भेजा गया, %1 अभी कतार में</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: अपलोड विफल, %1 QSO कतार में — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>स्टेशन जाँच…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>केवल-पठन जाँच: COM पोर्ट, साउंड कार्ड, अन्य रेडियो प्रोग्राम, Windows घड़ी, लॉग को UDP, और पिछले चालू सत्र से क्या बदला</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx अवरुद्ध: lock group “%2” का instance “%1” प्रसारण कर रहा है। उसके खत्म होने पर Tx शुरू होगा, समय बचा हो तो, नहीं तो अगली Tx अवधि में।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx रुका: यह अटका था, lock group “%1” के दूसरे instance ने कमान ले ली।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>instance के बीच TX lock</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>antenna, amplifier या बैंड साझा करने वाले दो या अधिक NBMODES instance के लिए (--rig-name से शुरू): एक instance तब कभी प्रसारण शुरू नहीं करता जब उसी lock group का दूसरा instance प्रसारण कर रहा हो। हिस्सा लेने वाले हर instance में चालू करें। instance गलत बंद हो तो lock तुरंत छूटता है; अटके तो %1 s बाद। केवल इस PC पर, बिना नेटवर्क।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>कोई और instance प्रसारण कर रहा हो तो TX रोकें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>केवल एक ही group वाले instance एक-दूसरे को रोकते हैं (बड़े अक्षर और सिरों के spaces नहीं गिने जाते)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Lock group:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>अभी: इस PC पर lock उपलब्ध नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>अभी: group “%1” का कोई instance प्रसारण नहीं कर रहा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>अभी: यह instance प्रसारण कर रहा है (group “%1”)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>अभी: “%1” प्रसारण कर रहा है (group “%2”)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>instance के बीच TX lock…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>एक ही lock group के NBMODES instance कभी एक साथ प्रसारण नहीं करते</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>चेतावनी: इस PC पर instance के बीच Tx lock उपलब्ध नहीं: यह instance दूसरों को नहीं जाँचता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx प्रतीक्षा में: lock group “%2” के instance %1 की बारी, पिछली बार इसने प्रसारण किया था।</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>support पैकेज बनाएँ…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>IC8TEM के लिए .zip जिसमें verbose log, पासवर्ड रहित सेटिंग्स और PC का विवरण है। कुछ भी भेजा नहीं जाता।</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air activator (api.pota.app), यह विंडो खुली रहने पर हर 90 s पढ़े जाते हैं</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>हरी पंक्तियाँ = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>%1 का POTA spot</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>छूटे CQ: वह CQ %1 में सुना था, अब मोड %2 है</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>छूटे CQ: वह CQ %1 पर सुना था, अब बैंड %2 है</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>खाली अंतराल में TX: प्रसारण के दौरान नहीं</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>खाली अंतराल में TX: केवल FT8 और FT4 में (Fox के रूप में नहीं)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>खाली अंतराल में TX: इस बैंड पर अभी कोई डिकोड नहीं</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>खाली अंतराल में TX: कम से कम %1 Hz का कोई खाली अंतराल नहीं, Tx %2 Hz पर रहता है</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: खाली अंतराल %2-%3 Hz का बीच (पिछली %4 अवधियों के डिकोड)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>सबसे चौड़े खाली अंतराल में TX</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>पिछली 4 अवधियों के डिकोड देखकर (FT8, FT4) Tx आवृत्ति 250 और 2950 Hz के बीच सबसे चौड़े खाली हिस्से के बीच में ले जाता है। केवल आपके कहने पर: अपने आप कभी नहीं।</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>सबसे चौड़े खाली अंतराल में Tx (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>सबसे चौड़े खाली अंतराल में Tx</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>छूटे CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>किसने CQ कॉल किया और उस बैंड पर लॉग में नहीं है: कॉल, बैंड, पिछला SNR, कितनी बार सुना, कितनी देर पहले। केवल विंडो खुली रहने पर जुटाता है।</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>स्थिर carrier छिपाएँ (सीखा हुआ mask)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>स्थिर carrier वाली ऑडियो आवृत्तियाँ सीखता है (रेडियो आवृत्ति बदलने पर भी रहता है) और उन्हें वॉटरफ़ॉल में noise स्तर पर बनाता है। केवल ड्रॉइंग: डिकोडरों को ऑडियो बिना बदले मिलता है। carrier हटने पर mask अपने आप बंद होता है और शुरुआतों के बीच बना रहता है।</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: प्रति अवधि अधिकतम डिकोड</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 एक अवधि में इतने डिकोड के बाद रुकता है (MSHV के «Max decoded signals» की तरह): धीमे कंप्यूटर पर डिकोडर समय पर खत्म होता है। सभी = कोई सीमा नहीं</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: बिना डिकोड वाली अवधियों के लिए पंक्ति</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>बैंड गतिविधि में टूटी रेखा «कोई डिकोड नहीं» हर उस रिसीव अवधि को चिह्नित करती है जिसमें कुछ डिकोड नहीं हुआ (MSHV की तरह)। प्रसारण अवधियों या रिसीव से बाहर अवधियों के लिए नहीं</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>पहले से संपर्क किए स्टेशन को कॉल करने पर चेतावनी (बैंड और मोड)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>डिकोड पर डबल-क्लिक के बाद status bar बताती है कि कॉल इस बैंड और मोड पर पहले से लॉग में है या नहीं। केवल चेतावनी: कॉल सामान्य रूप से चलती है</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>लॉग की दैनिक प्रति (पिछले 14 दिन)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>हर दिन, और फिर हर घंटे, ADIF लॉग और wsjtx.log को log-copies फ़ोल्डर में कॉपी किया जाता है (प्रति दिन एक फ़ोल्डर, पिछले 14 रखे जाते हैं)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>लॉग प्रतियों का फ़ोल्डर खोलें</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>क्रैश रिपोर्ट फ़ोल्डर खोलें</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>NBMODES सेटिंग्स फ़ाइल में निर्यात करें…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>सभी सेटिंग्स .ini फ़ाइल में लिखता है, पासवर्ड और सेवा keys के बिना</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>फ़ाइल से NBMODES सेटिंग्स आयात करें…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>«NBMODES सेटिंग्स निर्यात करें» से बनी फ़ाइल पढ़ता है: मान अगली शुरुआत पर लागू होते हैं</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>ALC आधे पैमाने से ऊपर रहे तो चेतावनी दें</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>TX के दौरान यदि रेडियो का ALC 3 सेकंड तक 50% से ऊपर रहे तो status bar प्रति प्रसारण एक बार चेतावनी देती है: Vol TX घटाएँ (डिजिटल मोड में ALC नहीं लगना चाहिए)। CAT से power और SWR आवश्यक</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>शक्ति आधे से नीचे गिरे तो चेतावनी दें</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>TX के दौरान यदि रेडियो से पढ़ी शक्ति इस बैंड पर पिछले प्रसारण के आधे से 3 सेकंड तक कम रहे तो status bar एक बार चेतावनी देती है: antenna, amplifier और केबल जाँचें</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>RR73 के बाद 73 भेजें</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>चालू (सामान्य): मेरी R+रिपोर्ट और DX के RR73 के बाद एक 73 भेजा जाता है। बंद (MSHV की तरह): RR73 पर QSO लॉग होता है और 73 के बिना प्रसारण रुक जाता है। FT8, FT4, FT2 और Q65; विशेष गतिविधियों या Multi Answer के साथ नहीं</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>पिछली बार NBMODES क्रैश से बंद हुआ: रिपोर्ट सहेजी गई (फ़ाइल › लॉग › क्रैश रिपोर्ट फ़ोल्डर खोलें)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>कोई डिकोड नहीं</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>NBMODES सेटिंग्स निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>सेटिंग्स (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>%1 लिखा नहीं जा सका</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>सेटिंग्स निर्यात: %1 मान (पासवर्ड और keys छोड़े गए)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>NBMODES सेटिंग्स आयात करें</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>%1 में कोई सेटिंग्स नहीं मिलीं</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>NBMODES की अगली शुरुआत पर %1 मान लागू होंगे (पासवर्ड, विंडो स्थिति, अन्य कॉन्फ़िगरेशन, फ़ोल्डर, रेडियो पोर्ट, साउंड कार्ड, कॉल और लोकेटर नहीं छुए जाते)। जारी रखें?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>सेटिंग्स लागू करने के लिए NBMODES बंद करके फिर शुरू करें।</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC %1%: Vol TX घटाएँ</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>शक्ति %1 W, पिछले प्रसारण (%2 W) के आधे से कम: antenna और केबल जाँचें</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 पहले से लॉग में है %2 %3 को</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>मुक्त split: रिग केवल PTT के लिए उपयोग होता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>प्रोग्राम रिग को कोई TX आवृत्ति नहीं भेजता: सेटिंग्स › रेडियो › रिग «कोई नहीं» चुनें, रिग के COM पोर्ट पर PTT DTR या RTS (या VOX) के साथ, Split संचालन «कोई नहीं», और रिग को हाथ से ट्यून करें। दिखाई और लॉग की आवृत्ति जोड़ी की है, जैसे QO-100: RX 10489.540, TX 2400.040 MHz (1968 MHz up-converter के साथ रिग 432.040 MHz पर)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>मुक्त split: रिग केवल PTT है। सेटिंग्स › रेडियो: रिग «कोई नहीं» और रिग के COM पोर्ट पर PTT DTR या RTS (या VOX), Split संचालन «कोई नहीं»। प्रोग्राम कोई TX आवृत्ति नहीं भेजता: रिग को हाथ से ट्यून करें ताकि वह डायल पर uplink %1 MHz पर प्रसारण करे (रिग डायल = uplink घटा up-converter oscillator, जैसे 2400.040 − 1968 = 432.040 MHz)। दिखाई आवृत्ति downlink है: “OK और RX आवृत्ति पर जाएँ” उसे %2 MHz पर रखता है। QSO uplink (FREQ/BAND) पर downlink को FREQ_RX/BAND_RX में रखकर लॉग होता है; प्रसारण केवल तब अस्वीकार होता है जब uplink transponder से बाहर हो।</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17811,6 +23118,326 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>IC-7300 (HF) का निर्देशित परीक्षण…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>USB से CAT</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>IC-7300 को USB केबल से जोड़ें। सेटिंग्स › रेडियो: रिग «Icom IC-7300» (Hamlib 3073), रेडियो का COM पोर्ट, 115200 baud; रेडियो पर: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF। «Test CAT» दबाएँ।</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>«Test CAT» बटन हरा होता है और मुख्य विंडो रेडियो की आवृत्ति दिखाती है।</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>आवृत्ति पढ़ना (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>रेडियो का मुख्य डायल 14.074 MHz पर घुमाएँ।</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>मुख्य विंडो की आवृत्ति लगभग एक सेकंड में डायल का अनुसरण करती है।</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>आवृत्ति लिखना (40 m और 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>मुख्य विंडो की बैंड सूची में 40 m चुनें, फिर 20 m।</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>रेडियो 7.074.00 पर और फिर 14.074.00 पर जाता है, बिना किसी त्रुटि संदेश के।</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>मोड USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>सेटिंग्स › रेडियो › मोड: «Data/Pkt»। मोड भेजने के लिए एक बार बैंड बदलें।</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>रेडियो का डिस्प्ले USB-D दिखाता है (DATA के D वाला USB), साधारण USB नहीं।</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>CAT से PTT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>dummy load या ट्यून किया antenna जोड़ें और रेडियो की RF शक्ति कम रखें (10 %)। सेटिंग्स › रेडियो › PTT विधि: CAT। खुद «Test PTT» दबाएँ, रोकने के लिए फिर दबाएँ।</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>रेडियो TX पर जाता है (लाल TX बत्ती) और बटन फिर दबाने पर RX पर लौटता है।</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>PTT परीक्षण</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>RF शक्ति पढ़ना और सेट करना</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Vol TX के पास «शक्ति» स्लाइडर देखें (केवल तब दिखता है जब रेडियो RF शक्ति देता है)। उसे 10 % पर ले जाएँ।</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>स्लाइडर रेडियो के RF POWER मान से शुरू होता है; हिलाने के बाद रेडियो 10 % दिखाता है (प्रसारण आवश्यक नहीं)।</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>RX ऑडियो स्तर</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>सेटिंग्स › ऑडियो › इनपुट: रेडियो का «USB Audio CODEC»। बैंड खुला होने पर 14.074 MHz सुनें।</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>नीचे बाईं ओर का स्तर मीटर 30 और 60 dB के बीच रहता है (हरा); वॉटरफ़ॉल FT8 सिग्नल दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>dummy load में कम शक्ति पर ट्यून</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>dummy load जुड़ा, RF शक्ति 10 %। खुद «ट्यून» दबाएँ; रोकने के लिए फिर दबाएँ।</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>रेडियो चुने समय तक लगभग 10 W का carrier भेजकर रुक जाता है; SWR 1 के पास।</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>ट्यून</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC शून्य पर</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>ट्यून के दौरान रेडियो पर ALC मीटर दिखाएँ (METER key)। ALC पट्टी गायब होने तक Vol TX (या रेडियो का USB MOD Level) घटाएँ।</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>शक्ति स्थिर रहते ALC शून्य: प्रसारित सिग्नल साफ़ है।</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>14.074 पर FT8 डिकोड</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>मोड FT8, बैंड 20 m (14.074 MHz), F Tol अधिकतम। दो अवधियाँ प्रतीक्षा करें।</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>30 सेकंड में बैंड गतिविधि में पंक्तियाँ दिखती हैं।</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>डिकोड का DT</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>डिकोड पंक्तियों का DT स्तंभ देखें।</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>अधिकतर स्टेशन -0.5 और +0.5 s के बीच हैं; नहीं तो PC घड़ी sync करें।</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>Auto Seq के साथ पूरा FT8 QSO</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Auto Seq चालू। CQ पर डबल-क्लिक करें और खुद «Enable Tx» दबाएँ; सामान्य रूप से उत्तर दें।</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>क्रम अपने आप RR73/73 तक पहुँचता है और Log QSO विंडो खुलती है।</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Enable Tx</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>TX watchdog</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>सेटिंग्स › सामान्य › Tx watchdog: परीक्षण के लिए छोटा समय (जैसे 2 min)। खुद «Enable Tx» से CQ कॉल करें और कुछ छुए बिना प्रतीक्षा करें।</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>समय पूरा होने पर TX अपने आप रुकता है और watchdog संदेश दिखता है।</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>Enable Tx पर राइट-क्लिक (कॉल रोक कर रखें)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>DX Call बॉक्स में कॉलसाइन हो तो «Enable Tx» पर राइट-क्लिक करें।</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>कॉलसाइन रोक कर रखा जाता है: watchdog समय तक उसे कॉल करते हैं, फिर प्रोग्राम बिना कॉल किए फिर प्रतीक्षा करता है।</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Fake It</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>सेटिंग्स › रेडियो › Split संचालन: «Rig», फिर «Fake It»। हर बार 2000 Hz से ऊपर TX आवृत्ति के साथ खुद «ट्यून» से प्रसारण करें।</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>«Rig»: रेडियो TX के लिए VFO B उपयोग करता है। «Fake It»: TX के दौरान रेडियो आवृत्ति हिलती है। दोनों में ऑडियो टोन 1500 और 2000 Hz के बीच रहता है।</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>बैंड बदलने के बाद आवृत्ति</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>बैंड सूची से 40 m, फिर 20 m, फिर वापस 40 m जाएँ।</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>रेडियो हर बार USB-D में 7.074.00 पर लौटता है; कोई गलत बैंड या गलत मोड नहीं।</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>सफल</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>विफल</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>छोड़ा गया</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>नहीं किया</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>IC-7300 (HF) का NBMODES-IC8TEM निर्देशित परीक्षण</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>संस्करण: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>दिनांक: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>सफल %1, विफल %2, छोड़े %3, नहीं किए %4 (%5 में से)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>परीक्षण अपने आप कभी प्रसारण नहीं करता: हर प्रसारण ऑपरेटर ने शुरू किया।</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>अपेक्षित: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>टिप्पणी: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>IC-7300 (HF) का निर्देशित परीक्षण</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>परीक्षण रेडियो नियंत्रित नहीं करता और कभी प्रसारण नहीं करता: हर प्रसारण आप चरण में बताए बटन से शुरू करते हैं। dummy load या ट्यून antenna और कम शक्ति उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>क्या करें</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>अपेक्षित परिणाम</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>टिप्पणी (वैकल्पिक)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>आपने क्या देखा: COM पोर्ट, पढ़े मान, संदेश…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>सफल</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>विफल</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>छोड़ें</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>रिपोर्ट सहेजें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>रिपोर्ट %1 में सहेजी नहीं जा सकी</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>रिपोर्ट सहेजी गई: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>चरण %1 / %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>इस चरण में प्रसारण चाहिए। मुख्य विंडो में «%1» से खुद शुरू करें और खुद रोकें: परीक्षण कभी प्रसारण नहीं करता।</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>उस चरण पर निर्भर जो सफल नहीं हुआ: %1। फिर भी कर सकते हैं या छोड़ सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>सफल %1 · विफल %2 · छोड़े %3 · बाकी %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>परीक्षण पूरा</translation>
     </message>
 </context>
 <context>
@@ -17829,6 +23456,16 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(CQRLOG खुला होना चाहिए, या ADIF में निर्यात करके .adi आयात करें।)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>NBMODES बंद हो रहा है इसलिए आयात रोका गया: कुछ नहीं लिखा गया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>NBMODES लॉग किसी अन्य प्रोग्राम के उपयोग में है: कुछ नहीं लिखा गया, फिर कोशिश करें।</translation>
     </message>
 </context>
 <context>
@@ -17875,6 +23512,11 @@ This cannot be undone.</source>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>नेटवर्क SSL/TLS त्रुटियाँ</translation>
+    </message>
+    <message>
+        <location filename="../Network/NetworkAccessManager.cpp" line="1"/>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>यह अनुरोध नहीं किया गया। &quot;अनदेखा&quot; के बाद अगले निकल जाते हैं: आपने खुद माँगा था तो दोहराएँ।</translation>
     </message>
 </context>
 <context>
@@ -18079,16 +23721,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>ग्राफ़िक्स कार्ड: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 डिकोडर: superldpc, तेज़ AVX2 बिल्ड</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 डिकोडर: superldpc, AVX2 रहित प्रोसेसरों के लिए SSE2 बिल्ड (वही डिकोड, थोड़ा धीमा)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -18298,6 +23930,120 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="224"/>
         <source>click to decode anyway</source>
         <translation>फिर भी डिकोड करने के लिए क्लिक करें</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>%1 में लिखा नहीं जा सकता: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>सेटिंग्स &gt; रेडियो में रेडियो का serial पोर्ट चुनें</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>%1 नहीं खुल सका: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>serial पोर्ट बंद है</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: «%1» पढ़ा नहीं जा सकता (उदाहरण: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, नेटवर्क)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: «%1» पढ़ा नहीं जा सकता (उदाहरण: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: File या DLL में रिसीवर का पता लिखें (उदाहरण: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR ऑडियो</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: बहुत अधिक उपयोगकर्ता, सभी चैनल व्यस्त; 30 s में नया प्रयास</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: पासवर्ड अस्वीकृत, या बिना पासवर्ड कोई खाली चैनल नहीं (File या DLL में pwd=); 30 s में नया प्रयास</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: रिसीवर बंद है या अपडेट हो रहा; 30 s में नया प्रयास</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: रिसीवर दूसरे पते (%1) पर भेजता है: उसे File या DLL में लिखें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: रिसीवर की समय सीमा पूरी (%1); 30 s में नया प्रयास</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: %1 s की देरी FT8 के लिए बहुत अधिक (2 s से ऊपर)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: रिसीवर GPS समय नहीं भेजता, DT सुधारा नहीं गया (File या DLL में ritardo= लिखें)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: %1 s नेटवर्क देरी FT8 के लिए बहुत अधिक (2 s से ऊपर)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz रिसीवर की सीमा से बाहर (0-30 MHz)</translation>
+    </message>
+    <message>
+        <source>OOB</source>
+        <translation>OOB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="237"/>
+        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation>CPU से बन रहा: RAM 3 GB से कम</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="1"/>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>CPU से बन रहा (macOS पर Auto)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>CPU से बन रहा: इस ग्राफ़िक्स कार्ड पर GPU वॉटरफ़ॉल अधिक मेमोरी लेता रहा</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC की LoTW पर पुष्टि नहीं</translation>
     </message>
 </context>
 <context>
@@ -19107,6 +24853,11 @@ Error(%2): %3</source>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>NBMODES-IC8TEM स्टार्टअप जानकारी। बंद करने को Esc।</translation>
     </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>यह फिर न दिखाएँ</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -19567,6 +25318,16 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>TCI connection lost during transmission: transmission stopped</source>
         <translation>प्रसारण के दौरान TCI कनेक्शन खो गया: प्रसारण रुका</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="392"/>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>%1 पर TCI सर्वर कनेक्शन स्वीकार कर तुरंत बंद करता है: ExpertSDR/Thetis में TCI पोर्ट जाँचें, या कोई और प्रोग्राम उसे उपयोग तो नहीं कर रहा</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: SDR प्रोग्राम शुरू नहीं हो सका (ExpertSDR/Thetis में Start/Power दबाएँ)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -19574,6 +25335,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>अप्रत्याशित रिग त्रुटि</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>satellite मोड चालू है पर कोई प्रसारण आवृत्ति नहीं</translation>
     </message>
 </context>
 <context>
@@ -20012,6 +25777,64 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Read Palette</source>
         <translation>पैलेट पढ़ें</translation>
     </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>सिग्नलों के ऊपर कॉलसाइन (FT8 और FT4)</translation>
+    </message>
+    <message>
+        <source>Controls</source>
+        <translation>नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="393"/>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: कॉलसाइन लेबल पर क्लिक Tx आवृत्ति भी उस सिग्नल पर सेट करता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="396"/>
+        <source>Tx on call</source>
+        <translation>कॉल पर Tx</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>पैमाना</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>स्पेक्ट्रम को median मान से स्केल करें।</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>रेखाएँ और समय</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>वॉटरफ़ॉल पर RX और TX रेखाएँ, और समय कहाँ लिखें। इस पट्टी पर राइट-क्लिक और ☰ › दृश्य में भी।</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>RX और TX रेखाएँ: पूरी ऊँचाई</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>RX और TX रेखाएँ: केवल ऊपर</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>RX और TX रेखाएँ: कोई नहीं, लेबल भी नहीं</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>समय: बाईं ओर</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>समय: दाईं ओर</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>समय: कोई नहीं</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -20195,6 +26018,16 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>इतिहास लोड हो रहा है… लोडिंग पूरी होने तक पिछले परिणाम उपयोग में रहते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>लॉग पढ़ने के लिए पर्याप्त मेमोरी नहीं: पहले से लोड संपर्क उपयोग में रहते हैं, %1 min में नया प्रयास।</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>लॉग पढ़ने के लिए पर्याप्त मेमोरी नहीं: %1 min में नया प्रयास।</translation>
     </message>
 </context>
 <context>
@@ -23055,6 +28888,43 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;जब आप NBMODES बंद करते हैं और बाहर निकलने की पुष्टि करते हैं, तो CAT से रेडियो बंद हो जाता है। प्रसारण के दौरान या TX सक्षम होने पर, CAT त्रुटि या क्रैश के बाद, CAT के पुनः आरंभ होने पर, प्रोफ़ाइल बदलते या अद्यतन करते समय, या जब NBMODES रेडियो साझा कर रहा हो (Rigctl या TCI सर्वर), तब ऐसा कभी नहीं होता। सीरियल या USB पोर्ट पर Hamlib और अंतर्निहित CAT; TCI या नेटवर्क रेडियो नहीं। डिफ़ॉल्ट रूप से बंद।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>शुरू होने पर रेडियो चालू करें</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES शुरू होने के बाद पहले CAT कनेक्शन पर CAT से रेडियो चालू करें। Hamlib (समर्थित रेडियो), मूल Kenwood/Yaesu CAT और TCI। कई रेडियो बंद होने पर USB पोर्ट खो देते हैं: तब केवल serial पोर्ट या नेटवर्क कनेक्शन उन्हें चालू कर सकता है। डिफ़ॉल्ट रूप से बंद।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>बंद करते समय रेडियो बंद करें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;dial + TX ऑडियो आवृत्ति (144.176 MHz) के बजाय रिसीव डायल आवृत्ति (जैसे 144.174 MHz) लॉग करें। वही मान ADIF लॉग, UDP और ऑनलाइन लॉग में जाता है। Satellite और crossband QSO अपनी uplink और downlink आवृत्तियाँ रखते हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>डायल आवृत्ति लॉग करें (ऑडियो के बिना)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>UDP पर WSJT-X के रूप में पहचान</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;UDP संदेश NBMODES-IC8TEM के बजाय क्लाइंट नाम WSJT-X से भेजें, उन लॉगिंग प्रोग्रामों के लिए जो केवल WSJT-X से संदेश लेते हैं (यदि लॉगिंग प्रोग्राम को इस प्रोग्राम से कुछ न मिले तो आज़माएँ)। WSJT-X उसी सर्वर को भेज रहा हो तो उपयोग न करें: दोनों प्रोग्राम एक जैसे दिखेंगे।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>मुक्त पाठ वाक्यांश (आज की तरह, Tx पंक्तियों का मेन्यू)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23169,6 +29039,115 @@ Choose Retry after closing the other instance.</source>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
         <translation>साझा मेमोरी त्रुटि</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1804"/>
+        <source>The decoder of the previous session is still running</source>
+        <translation>पिछले सत्र का डिकोडर अब भी चल रहा है</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1805"/>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES उसे रोके बिना बंद हुआ। एक मिनट प्रतीक्षा करके NBMODES फिर शुरू करें। दोबारा हो तो कंप्यूटर पुनः आरंभ करें।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>पिछला %1 अब भी बंद हो रहा है: उसके खत्म होने की प्रतीक्षा...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>प्रतीक्षा न करें</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 पहले से चल रहा है, पर वह प्रति उत्तर नहीं देती (बंद होते समय अटकी हो सकती है)।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 अब भी बंद हो रहा है: शायद अपनी फ़ाइलें सहेज रहा है या QSO आयात पूरा कर रहा है।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>एक मिनट प्रतीक्षा करें, फिर शुरू करें। अभी ज़बरदस्ती बंद करने से लॉग आधा लिखा रह सकता है।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«अटकी प्रति बंद कर सामान्य रूप से शुरू करें» उसे Task Manager की तरह बंद करता है और आपकी सामान्य सेटिंग्स से शुरू करता है।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«अटकी प्रति बंद कर सामान्य रूप से शुरू करें» उसे बंद करता है और आपकी सामान्य सेटिंग्स से शुरू करता है।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>अटकी प्रति बंद नहीं हो सकी। कंप्यूटर पुनः आरंभ करें, फिर %1 दोबारा शुरू करें।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>पहले से खुली प्रति की विंडो न दिखे तो एक मिनट रुकें: वह अब भी शुरू हो रही हो सकती है। कुछ न दिखे तो यह संदेश बंद करें, Task Manager में %1 (प्रक्रिया %2) समाप्त करें और %3 फिर शुरू करें।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>पहले से खुली प्रति की विंडो न दिखे तो एक मिनट रुकें: वह अब भी शुरू हो रही हो सकती है। कुछ न दिखे तो यह संदेश बंद करें, Option-Command-Esc दबाएँ, सूची में %1 चुनें, Force Quit क्लिक करें और फिर शुरू करें।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>पहले से खुली प्रति की विंडो न दिखे तो एक मिनट रुकें: वह अब भी शुरू हो रही हो सकती है। कुछ न दिखे तो यह संदेश बंद करें, प्रक्रिया %1 बंद करें (system monitor, या kill -9 %1) और %2 फिर शुरू करें।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>अटकी प्रति बंद कर सामान्य रूप से शुरू करें</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>दूसरे रेडियो के लिए दूसरा instance...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows अटकी प्रति (%1) बंद नहीं कर सकता: वह रेडियो पोर्ट के ड्राइवर में फँसी है।
+
+रेडियो का USB केबल कुछ सेकंड के लिए निकालें (या रेडियो बंद करें), फिर लगाएँ और %2 दोबारा शुरू करें। तब भी अटकी रहे तो Windows पुनः आरंभ करें।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 पहले से खुला है।
+
+साथ में दूसरा रेडियो उपयोग करने के लिए इस instance को नाम दें (जैसे IC9700)। यह आपकी सेटिंग्स की प्रति से, रेडियो के बिना, शुरू होता है: सेटिंग्स › रेडियो में उसका रेडियो चुनें। अगली बार सीधे -r &lt;name&gt; से शुरू कर सकते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>सेटिंग्स फ़ाइल खराब थी (शायद सहेजते समय PC बंद हो गया)।</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES ने आपकी सेटिंग्स की पिछली अच्छी प्रति अपने आप बहाल कर दी। रेडियो और ऑडियो सेटिंग्स जाँचें; उस प्रति के बाद के बदलाव गायब हो सकते हैं।
+
+खराब फ़ाइल यहाँ रखी गई है:
+%1</translation>
     </message>
 </context>
 <context>
@@ -23511,6 +29490,11 @@ Choose Retry after closing the other instance.</source>
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 कॉलसाइन — %2। पिछली CALL3.bak में है।</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="660"/>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>%1 अभी पढ़ा नहीं जा सकता, शायद कोई और प्रोग्राम इसे उपयोग कर रहा है। कुछ नहीं बदला: बाद में फिर कोशिश होगी।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -23700,6 +29684,11 @@ Choose Retry after closing the other instance.</source>
         <source>Name</source>
         <translation>नाम</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>QRZ.com पर नहीं मिला</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23751,6 +29740,42 @@ Choose Retry after closing the other instance.</source>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>सर्वर %1 s के लिए लॉगिन रोकता है: बाद में पुनः प्रयास</translation>
     </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>सर्वर ने बंद किया</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>उत्तर नहीं</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>उत्तर नहीं (कनेक्ट है, पर सर्वर चुप है)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>सर्वर कनेक्शन अस्वीकार करता है: दूसरा cluster आज़माएँ</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>कनेक्शन टूटा: सर्वर से कोई डेटा नहीं</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 उत्तर नहीं दे रहा: बैकअप सर्वर %2 उपयोग हो रहा है</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(छिपा)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(नहीं भेजा: कनेक्ट नहीं)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(नहीं भेजा: लॉगिन नहीं)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>
@@ -23761,13 +29786,13 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>प्रति FT8 अवधि एक पंक्ति: हर डिकोड कहाँ से आया। WSJT-X 3.3.0-beta8 के तीन पास केवल एकल-थ्रेड डिकोडर के साथ होते हैं; SD, superldpc, BP+OSD और FT8S केवल मल्टीथ्रेडेड डिकोडर के साथ। «अन्य» = बहाव पुनर्प्राप्ति, NB2, a7, a8।</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>प्रति FT8 अवधि एक पंक्ति: हर डिकोड कहाँ से आया। WSJT-X 3.3.0-beta8 के तीन पास केवल एकल-थ्रेड डिकोडर के साथ होते हैं; SD, BP+OSD और FT8S केवल मल्टीथ्रेडेड डिकोडर के साथ। «अन्य» = बहाव पुनर्प्राप्ति, NB2, a7, a8।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>स्तंभ उस क्रम का पालन करते हैं जिसमें डिकोडर काम में आते हैं (1°, 2°…): मल्टीथ्रेड = BP+OSD (JTDX), फिर BP और OSD विफल होने पर superldpc (Decodium), फिर SD (MSHV), फिर FT8S (JTDX, केवल QSO में)। QSO में SD और FT8S भी DX सिग्नल पर एक त्वरित पहली नज़र डालते हैं। उपयोग में न होने वाले डिकोडर के स्तंभ दाईं ओर «—» के साथ हैं।</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>स्तंभ उस क्रम का पालन करते हैं जिसमें डिकोडर काम में आते हैं (1°, 2°…): मल्टीथ्रेड = BP+OSD (JTDX), फिर SD (MSHV), फिर FT8S (JTDX, केवल QSO में)। QSO में SD और FT8S भी DX सिग्नल पर एक त्वरित पहली नज़र डालते हैं। उपयोग में न होने वाले डिकोडर के स्तंभ दाईं ओर «—» के साथ हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23828,11 +29853,6 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
@@ -23911,6 +29931,21 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: नया DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: %2 पर नया (%3 पर काम किया, Club Log पर पुष्ट)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: %2 पर पुष्ट (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC काम किया %1, पुष्ट %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24212,6 +30247,18 @@ Choose Retry after closing the other instance.</source>
         <source>new on the band</source>
         <translation>बैंड पर नया</translation>
     </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>बराबर अंक: पहले अभी सबसे खुला पथ (UTC समय, बैंड, दूरी, दोनों छोर पर दिन/रात)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>केवल LoTW पर अपुष्ट DXCC (पुष्टि लॉग या LoTW रिपोर्ट से पढ़ी)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>जो तेज़ होता जा रहा है उसे छोटा बोनस, कमज़ोर होते को दंड (SNR रुझान)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -24325,6 +30372,10 @@ PTT CAT के माध्यम से जाता है।</translation>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
         <translation>(सिस्टम कीचेन में सहेजा गया)</translation>
+    </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>रेडियो पर उपयोग हो रहे DATA मोड का modulation इनपुट LAN रखें (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, फ़ैक्टरी सेटिंग ACC), नहीं तो वह बिना ऑडियो प्रसारण करता है।</translation>
     </message>
 </context>
 <context>
@@ -24838,6 +30889,30 @@ PTT CAT के माध्यम से जाता है।</translation>
         <source>Users</source>
         <translation type="vanished">उपयोगकर्ता</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>इस स्टेशन के पिछले संदेश में sked अनुरोध मिला: एक क्लिक DX कॉल, आवृत्ति, मोड, Tx अवधि सेट कर NBMODES में sked शुरू करता है (chat में कुछ नहीं भेजा जाता)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>मैं 1st</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>मैं 2nd</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>भेजने को तैयार: भेजने के लिए «भेजें» (या Enter) दबाएँ, या साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>कॉल</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -24959,6 +31034,41 @@ PTT CAT के माध्यम से जाता है।</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>क्रेडेंशियल अनुपस्थित</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>%1 QSO स्वीकार (Club Log उन्हें एक मिनट में संसाधित करता है)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>QSO अस्वीकृत, uploads-rifiutati.adi में अलग रखा: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>कोई उत्तर नहीं (%1), कतार अपने आप फिर कोशिश करती है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>credentials अस्वीकृत (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>सेवा ने रुकने को कहा (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>लगातार %1 QSO अस्वीकृत, कॉलसाइन और सेटिंग्स जाँचें (पिछला उत्तर: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log ने %1 के QSO अस्वीकृत किए: जाँचें कि कॉलसाइन आपके खाते में है, या credentials (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25328,6 +31438,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>UTC तिथि YYYYMMDD, वैकल्पिक रूप से उसके बाद hhmmss; विभाजकों को अनदेखा किया जाता है।
 मान्य तिथि न होने पर लाल दिखाई जाती है: तब कुछ भी फ़िल्टर नहीं होता</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>एक स्टेशन के लिए निष्कर्ष (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>OQRS के लिए निष्कर्ष</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>स्टेशन का कॉलसाइन (/P, /M और /QRP शामिल; दूसरे prefix या suffix के साथ केवल वही कॉलसाइन):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>लॉग में %1 के साथ कोई QSO नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>%1 के साथ QSO (OQRS के लिए)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%2 के साथ %1 QSO। पंक्तियाँ स्टेशन (या उसके QSL manager) के OQRS फ़ॉर्म में कॉपी करें, या अपलोड के लिए ADIF या CSV में सहेजें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>कॉपी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>ADIF सहेजें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>CSV सहेजें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>ADIF सहेजें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>CSV सहेजें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>यही लॉग फ़ाइल है: दूसरा फ़ाइल नाम चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>लॉग किसी अन्य प्रोग्राम के उपयोग में है: कुछ नहीं बदला, फिर कोशिश करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>लॉग की सुरक्षा प्रति लिखी नहीं जा सकी (डिस्क भरी?): लॉग नहीं बदला गया।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25380,6 +31565,53 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF मैनुअल नहीं खुल सका: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>मैनुअल</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>मैनुअल खोजें (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>एक या अधिक शब्द लिखें, किसी भी क्रम में। परिणाम इस पंक्ति के नीचे खुलते हैं: Enter पहला खोलता है, तीर चुनते हैं, Esc बंद करता है। मेन्यू प्रविष्टियाँ (☰ › …) भी खोजता है।</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>इस पृष्ठ में खोजे शब्दों की पिछली जगह</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>इस पृष्ठ में खोजे शब्दों की अगली जगह</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>खोज सूची तैयार हो रही…</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>मेन्यू</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>“%1” के लिए कुछ नहीं मिला। कम या अलग शब्द आज़माएँ।</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>कोई परिणाम नहीं · %1 ms</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>“%1” के लिए %n परिणाम · Enter खोलता है, तीर चुनते हैं, Esc बंद · %2 ms</numerusform>
+            <numerusform>“%1” के लिए %n परिणाम · Enter खोलता है, तीर चुनते हैं, Esc बंद · %2 ms</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>कहाँ है: ☰ › %1</translation>
     </message>
 </context>
 <context>
@@ -25502,6 +31734,54 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>अनलॉक के बिना LZ2HV की सीमाएँ लागू होती हैं: HF उप-बैंडों में, Q65 में और VHF यूरोप में केवल 1 स्लॉट, और केवल मानक प्रोटोकॉल। «FT8 एक्टिविटी» चालू होने पर: 1 स्लॉट और कोई SMSG नहीं। अधिक स्लॉट (FT8) के साथ पावर उनके बीच बँट जाती है, Fox की तरह।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Multi Answer QSO अपने आप लॉग करें, Log QSO विंडो के बिना</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>हर QSO खत्म होने पर (RR73/73) लॉग में जाता है, «QSO लॉग करने को पूछें» चालू होने पर भी। पिछले 10 मिनट में लॉग हुआ QSO (वही कॉल, बैंड, मोड) दोबारा लॉग नहीं होता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>together with the main log</source>
+        <translation>मुख्य लॉग के साथ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>separate ADIF file</source>
+        <translation>अलग ADIF फ़ाइल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>साथ: Multi Answer QSO सामान्य रूप से मुख्य लॉग, UDP और ऑनलाइन लॉग में जाते हैं।
+अलग: वे केवल अपनी ADIF फ़ाइल में जाते हैं, प्रति Multi Answer सत्र एक (लॉग के पास MultiAnswer फ़ोल्डर); मुख्य लॉग, UDP, N1MM, Club Log, QRZ, Cloudlog या eQSL में नहीं। वे काम किए गिने जाते हैं। Multi Answer बंद करने पर प्रोग्राम बताता है फ़ाइल कहाँ है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer लॉग</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>बराबर अंक: पहले अभी सबसे खुला पथ (UTC समय, बैंड, दूरी, दोनों छोर पर दिन/रात)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>पहले LoTW पर अपुष्ट DXCC (पुष्टि लॉग या LoTW रिपोर्ट से पढ़ी)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>कतार में, तेज़ होते को छोटा बोनस और कमज़ोर होते को दंड (SNR रुझान)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>हर स्टेशन के पिछले 4 पास: +3 dB या अधिक बढ़त, -3 dB या कम कमज़ोर। केवल एक ही समूह में: «अभी उत्तर दें» और अधूरे QSO पहले रहते हैं। «आने के क्रम» के साथ नहीं।</translation>
     </message>
 </context>
 <context>
@@ -25845,6 +32125,10 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>server not found</source>
         <translation>सर्वर नहीं मिला</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>नेटवर्क त्रुटि</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26173,6 +32457,97 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1127"/>
         <source>RX excluded</source>
         <translation>RX बहिष्कृत</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>Sked</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Sked %1&apos;</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Sked: Tx अवधि (1st/2nd) पूरे sked में अभी चुनी हुई रहती है, और दाईं ओर के मिनटों के बाद sked अपने आप Tx बंद कर खत्म होता है। random QSO का हार मानना sked में लागू नहीं</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>sked की अवधि: खत्म होने पर Tx बंद होता है</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>Dec संख्या स्पेक्ट्रम की लाल रेखा से मेल खाती है; ms स्तंभ ping की लंबाई है, S = छोटा ping, L = लंबा ping (1 s या अधिक); — = ping डिकोड नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>MSK144 भी</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>इस मोड में रिसीव करते समय उसी ऑडियो पर WSJT-X MSK144 डिकोडर भी चलाएँ (MSK144 पंक्तियाँ बैंड गतिविधि में)। बंद: कम CPU, केवल यही मोड डिकोड होता है। हर मोड के लिए सहेजा जाता है; JT6M में कभी नहीं चलता</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2रा डिकोडर (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>दूसरा FSK441 डिकोडर (N), वैकल्पिक, डिफ़ॉल्ट रूप से बंद। यह उसी ऑडियो पर MSHV के बाद चलता है और अवधि के सबसे शांत सेकंड के noise के साथ केवल 4 टोन पर ping खोजता है; wideband क्लिक हटा दिए जाते हैं। CPU: हाल के PC पर 30 s अवधि में लगभग 20 ms, पुराने पर कई गुना। केवल इससे मिली पंक्तियों पर (N) लगता है: वे दिखाई और लॉग की जाती हैं, पर ऑटो-सीक्वेंस को आगे नहीं बढ़ातीं और DX सुना गया नहीं गिना जाता।</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>कोई क्लिक नहीं</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: पूरे बैंड पर समान ऊर्जा वाले और 4 FSK441 टोन के बिना लगभग 25 ms से छोटे ping (wideband क्लिक, जैसे thermostat) MSHV और «N» में डिकोड से पहले हटा दिए जाते हैं। माउस क्लिक हमेशा डिकोड करता है। हर एक verbose log में IMPULSO SCARTATO के रूप में लिखा जाता है</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>नीला</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>धूसर</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>क्लासिक</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>Meteor scatter डिस्प्ले के रंग (केवल ड्रॉइंग, डिकोडिंग नहीं बदलती)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>डिस्प्ले पर Rx ऑडियो आवृत्ति (F Tol विंडो का केंद्र) की हरी रेखा</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>इस मोड में डिकोड के लिए न्यूनतम ping शक्ति (MSHV «S Limit»; ISCAT: «Sync»)। कमज़ोर ping के लिए घटाएँ (अधिक डिकोड और अधिक गलत पंक्तियाँ), noise से अधिक पंक्तियाँ आएँ तो बढ़ाएँ। JTMS, ISCAT और JT6M के लिए अलग सहेजा जाता है</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26650,6 +33025,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>रेडियो RF शक्ति</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>शक्ति: रेडियो पर सेट करें</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>यह रेडियो CAT से RF शक्ति स्वीकार नहीं करता: रेडियो पर सेट करें। सेटिंग्स &gt; रेडियो में &quot;PWR और SWR पढ़ें और दिखाएँ&quot; चिह्नित हो तो NBMODES प्रसारण के दौरान आउटपुट शक्ति दिखाता है, यदि रेडियो भेजता है।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
@@ -26672,6 +33055,253 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>SDR स्रोत &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>I/Q फ़ाइल नहीं मिली: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>I/Q फ़ाइल WAV फ़ाइल नहीं है</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>I/Q फ़ाइल 16-bit stereo WAV होनी चाहिए (I बाएँ, Q दाएँ)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>I/Q फ़ाइल खाली है</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>I/Q साउंड कार्ड &quot;%1&quot; नहीं मिला</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>साउंड कार्ड &quot;%1&quot; %2 Hz पर 16-bit stereo स्वीकार नहीं करता</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>I/Q साउंड कार्ड शुरू नहीं हुआ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>अमान्य TCI पता (जैसे localhost:40001 या localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>ExtIO DLL अब भी व्यस्त है: उसे उपयोग करने वाला दूसरा स्रोत बंद करें, या NBMODES पुनः आरंभ करें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrWorker.hpp" line="1"/>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>रिसीवर उत्तर नहीं देता: उसे उपयोग करने वाले अन्य प्रोग्राम बंद करें, या NBMODES पुनः आरंभ करें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>ExtIO DLL उत्तर नहीं देता (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>ExtIO DLL का 32-bit bridge दूसरे NBMODES संस्करण का है: NBMODES फिर इंस्टॉल करें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>उसे चाहिए एक और DLL गायब है (अक्सर Visual C++ runtime)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>ExtIO DLL ने I/Q धारा रोक दी: उसकी विंडो से फिर शुरू करें, या SDR स्रोत फिर खोलें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDRplay रिसीवर निकाला गया या रुक गया: उसका USB केबल जाँचें, फिर SDR स्रोत दोबारा खोलें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>ExtIO DLL का 32-bit bridge गायब है (%1): NBMODES फिर इंस्टॉल करें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>ExtIO DLL का 32-bit bridge शुरू नहीं हुआ: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>ExtIO DLL ने काम करना बंद कर दिया (त्रुटि 0x%1): SDR स्रोत फिर खोलें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>यह ExtIO DLL 64-bit है और यह NBMODES 32-bit: लोड नहीं हो सकता (64-bit NBMODES उपयोग करें)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>यह ExtIO DLL दूसरे प्रोसेसर के लिए है (PE machine 0x%1): लोड नहीं हो सकता</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>ExtIO DLL लोड नहीं: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>DLL पूर्ण ExtIO नहीं है (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: डिवाइस नहीं मिला</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>ExtIO I/Q प्रारूप %1 समर्थित नहीं</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: खोलना विफल</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: धारा शुरू नहीं हुई</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>FTDI D3XX ड्राइवर नहीं मिला (FTD3XX.dll / libftd3xx): Icom USB I/Q पैकेज इंस्टॉल करें</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>%1 का FTD3XX.dll D3XX फ़ंक्शन नहीं रखता (पुराना या अलग संस्करण): FTDI साइट (D3XX Drivers पृष्ठ) से वर्तमान FTD3XX.dll %2 में इंस्टॉल करें, या SDR रिसीव स्रोत के File या DLL में उसका पथ चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>%2 का FTD3XX.dll (%1-bit) लोड नहीं हो सका: FTDI साइट (D3XX Drivers पृष्ठ) से %1-bit FTD3XX.dll %3 में कॉपी करें, या SDR रिसीव स्रोत के File या DLL में उसका पथ चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>%2 में FTD3XX.dll (%1-bit) मिला: यह NBMODES %3-bit है और %3-bit FTD3XX.dll चाहिए (FTDI साइट, D3XX Drivers पृष्ठ)। उसे %4 में कॉपी करें, या SDR रिसीव स्रोत के File या DLL में पथ चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>FTDI D3XX ड्राइवर नहीं मिला (FTD3XX.dll)। 1) FTDI D3XX ड्राइवर इंस्टॉल करें (Icom USB I/Q पैकेज या FTDI साइट, D3XX Drivers पृष्ठ); 2) %1-bit FTD3XX.dll %2 में कॉपी करें, या SDR रिसीव स्रोत के File या DLL में पथ चुनें; 3) IC-7610 [USB 2] पोर्ट को USB 3 केबल से जोड़ें।</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>कोई D3XX डिवाइस नहीं: क्या IC-7610 [USB 2] पोर्ट USB 3 केबल से जुड़ा है?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>NBMODES के साथ आया FTD3XXWU.dll (FTDI WinUSB ड्राइवर) भी रेडियो नहीं देखता: Icom पैकेज के ड्राइवर के साथ FTD3XX.dll चाहिए।</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>Linux पर सामान्य उपयोगकर्ता को USB 0c26:0029 का udev rule भी चाहिए (फ़ाइल 99-icom-ic7610-d3xx.rules, मैनुअल «IC-7610 direct» देखें)।</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>[USB 2] पोर्ट नहीं खुल सका</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>रेडियो ने I/Q चालू करना स्वीकार नहीं किया (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>SDRplay API नहीं मिला: https://www.sdrplay.com/api/ से इंस्टॉल करें (NBMODES में शामिल नहीं)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: SDRplay सेवा चल नहीं रही</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>SDRplay API संस्करण %1 बहुत पुराना है (3.x चाहिए)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>कोई RSP कनेक्ट नहीं</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP दूसरे प्रोग्राम में व्यस्त</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams विफल</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: धारा शुरू नहीं हुई</translation>
+    </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows को [USB 2] पोर्ट पर IC-7610 नहीं दिखता: रेडियो चालू करें और उसका [USB 2] पोर्ट PC के USB 3 पोर्ट से सीधे, बिना hub के, जोड़ें।</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows को [USB 2] पोर्ट पर IC-7610 दिखता है पर उसका ड्राइवर नहीं है। रेडियो बंद करें, [USB 2] केबल निकालें, Icom USB I/Q पैकेज इंस्टॉल करें (setup64.exe, या 32-bit Windows पर setup32.exe, NBMODES के drivers\icom-ic7610-usb-iq फ़ोल्डर में), केबल फिर लगाएँ और रेडियो चालू करें।</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX लाइब्रेरी नहीं मिली: इस सिस्टम के लिए FTDI साइट (D3XX Drivers पृष्ठ) से डाउनलोड कर %1 को /usr/local/lib में कॉपी करें, या SDR रिसीव स्रोत के File या DLL में पथ चुनें।</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>HDSDR या IC-7610 का I/Q उपयोग करने वाला कोई और प्रोग्राम बंद करें।</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>रेडियो ने NG उत्तर दिया।</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>कोई उत्तर नहीं; IC-7610 को firmware 1.20 या नया चाहिए।</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q रुक गया (रेडियो बंद या USB केबल निकला?)। NBMODES हर 5 सेकंड फिर कोशिश करता है।</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q लौट आया।</translation>
     </message>
 </context>
 <context>
@@ -27358,6 +33988,24 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES MSK144 को हमेशा %2 Hz से शुरू करता है)</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>स्पेक्ट्रम और डिकोडिंग %1 Hz से शुरू होंगे: स्पेक्ट्रम विंडो में «Start» से बदलें</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>NBMODES में वही रेडियो दूसरे नाम से: मॉडल जाँचें, फिर चिह्नित करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>दूसरी थीम के %1 रंग</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>संदेश फ़िल्टर</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27444,6 +34092,22 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Modes: View › Mode buttons</source>
         <translation>मोड: दृश्य › मोड बटन</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>मोड: सूची से चुनें (मोड पंक्ति छिपी है; दृश्य › मोड और बैंड पंक्तियाँ दिखाएँ से फिर दिखाएँ)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>बैंड: सूची से चुनें (बैंड पंक्ति छिपी है; दृश्य › मोड और बैंड पंक्तियाँ दिखाएँ से फिर दिखाएँ)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>स्थिति</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>छोटी विंडो पर स्थिति, कतार और सूची तथा रिसीव विकल्प कार्ड डिकोड को जगह देने के लिए मोड़ दिए जाते हैं: यह बटन उन्हें फिर दिखाता है।</translation>
     </message>
 </context>
 <context>
@@ -27627,6 +34291,207 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
         <translation type="vanished">अल्पविराम से अलग डायल आवृत्तियाँ MHz में; सभी SDR बैंड के भीतर होनी चाहिए</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>I/Q धारा: कनेक्ट नहीं, अपने आप फिर जुड़ रहा…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>I/Q धारा: कनेक्ट पर कोई सैंपल नहीं, धारा पुनः आरंभ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>I/Q धारा: सर्वर रिसीवर %1 भेजता है, चुना हुआ नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>I/Q धारा: सभी सैंपल शून्य हैं (क्या SDR रिसीवर चालू है?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>I/Q धारा कई प्रयासों के बाद रुकी: दोबारा कोशिश के लिए यह विंडो या SDR रिसीव स्रोत बंद कर फिर खोलें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>चैनल %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>और %1</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>SDR बैंड (%1-%2 MHz) से बाहर, डिकोड नहीं: %3।</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>SDR केंद्र हिलाएँ या सैंपल दर बढ़ाएँ, या उन्हें सूची से हटाएँ।</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>TCI के साथ केंद्र रेडियो का DDS है और NBMODES उसे नहीं हिला सकता: रेडियो पर DDS हिलाएँ या TCI I/Q सैंपल दर बढ़ाएँ, या उन्हें सूची से हटाएँ।</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>TCI I/Q केवल 48000, 96000, 192000 और 384000 S/s देता है: %1 S/s माँगा जाएगा।</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>TCI के साथ केंद्र रेडियो का DDS है (NBMODES उसे नहीं हिला सकता): %1 S/s पर केवल वे चैनल रिसीव होते हैं जिनकी डायल आवृत्ति DDS से %2 kHz नीचे से %3 kHz ऊपर तक हो।</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>TCI के साथ केंद्र रेडियो का DDS है और NBMODES उसे नहीं हिला सकता: रेडियो पर DDS हिलाएँ, या उन्हें सूची से हटाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="111"/>
+        <source>Source: %1</source>
+        <translation>स्रोत: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="114"/>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>FT2 कॉलिंग आवृत्तियाँ (डायल, USB)। अभी कोई IARU band plan इन्हें सूचीबद्ध नहीं करता: ये Decodium (IU8LMC) और MSHV (LZ2HV) के डिफ़ॉल्ट हैं। 40 m पर दो उपयोग में हैं, 7.052 और 7.062</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="117"/>
+        <source>Add</source>
+        <translation>जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>चुनी FT2 आवृत्ति को FT2 मोड के साथ सूची में जोड़ता है; फिर «लागू करें» दबाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>MHz में कॉमा से अलग डायल आवृत्तियाँ; सभी SDR बैंड के भीतर हों। आवृत्ति के बाद उसके मोड लिख सकते हैं, जैसे 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; मोड न हो तो दाईं ओर चुना मोड उपयोग होता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>डबल-क्लिक: रेडियो वहाँ ट्यून कर कॉल DX Call में रखें · राइट-क्लिक: DX cluster को spot · लाल: मुझे कॉल, नारंगी: Wanted, बैंगनी: नया DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>अलर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>दोनों सूचियाँ खाली करता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>नया DXCC (डेस्कटॉप और Telegram सूचनाएँ, सेटिंग्स › सूचनाएँ के नियमों से: प्रति देश और बैंड अधिकतम हर 10 मिनट में एक बार, बैंड गतिविधि के साथ) और Wanted स्टेशन (status bar: प्रति स्टेशन और बैंड हर 10 मिनट में एक बार) इन चैनलों से भी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>अन्य प्रोग्रामों को भेजें:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>ये डिकोड सेटिंग्स › रिपोर्टिंग के UDP सर्वर को भेजता है (WSJT-X प्रारूप, GridTracker और logger के लिए), अलग क्लाइंट «… - WIDE» के रूप में चैनल आवृत्ति के साथ, ताकि रेडियो आवृत्ति बदलती न लगे। क्लाइंट पहले wide डिकोड पर दिखता है; अतिरिक्त UDP गंतव्यों को ये पंक्तियाँ नहीं मिलतीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>ALL_WIDE फ़ाइल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>ये डिकोड ALL.TXT के पास ALL_WIDE_yyyymmdd.TXT (दिन में एक फ़ाइल) में लिखता है। अनेक चैनलों पर दिन में 100 MB तक: 30 दिन से पुरानी फ़ाइलें मिटा दी जाती हैं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>DX cluster सर्वर, पोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX cluster सर्वर: यहाँ और रेडियो से डिकोड हुए स्टेशनों के «DX de» spot, N1MM+, DXLog, Log4OM… के लिए (logger को 127.0.0.1 और इस पोर्ट से जोड़ें)। एक ही बैंड पर एक स्टेशन अधिकतम हर 5 मिनट में spot होता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>नेटवर्क से भी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>स्थानीय नेटवर्क के अन्य कंप्यूटर भी जुड़ सकते हैं (Windows firewall में अनुमति पूछ सकता है)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>क्यों</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>कहाँ सुना</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>DX अलर्ट</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>केवल QSO के लायक DX, प्रति स्टेशन एक पंक्ति जिसमें हर बैंड और मोड जहाँ सुना गया, सबसे महत्वपूर्ण पहले: नया DXCC, नया बैंड, नया मोड, DXpedition, Wanted। 15 मिनट तक न सुनाई दे या QSO लॉग हो तो पंक्ति हटती है · डबल-क्लिक: रेडियो वहाँ उसके मोड (FT8/FT4) में ट्यून करें · राइट-क्लिक: spot करें (हमेशा पुष्टि विंडो के साथ)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>नया DXCC</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>नया बैंड</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>नया मोड</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Wanted</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>मोड</translation>
+    </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>IC-7610 के साथ केंद्र रेडियो का Main बैंड है और सैंपल दर स्थिर है: रेडियो को उनके पास ट्यून करें, या उन्हें सूची से हटाएँ।</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27699,6 +34564,1719 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>पिछली 20 छोटी सूचनाएँ, समय सहित: लॉग किए गए QSO, अस्वीकृतियाँ, त्रुटियाँ।</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>केवल Q65: कम डॉप्लर फैलाव और पहले से अज्ञात कॉलसाइन वाले अधिक कमज़ोर सिग्नल पढ़ता है, (B) चिह्न के साथ। CPU का थोड़ा अधिक उपयोग होता है।</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>पिछले 7 दिनों में से किसी एक दिन की सेटिंग्स पर लौटता है।</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>धीमा PC: हल्के वाले से लगभग एक चौथाई काम और लगभग 5% कम डिकोड।</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>मोड और बैंड पंक्तियाँ दिखाता या छिपाता है; छिपी हों तो नीली पट्टी पर मोड और बैंड सूचियाँ होती हैं।</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>NBMODES का उपयोग किया समय अपने आप सुधारता है: NTP से, या जब कोई NTP सर्वर उत्तर न दे तो डिकोड के DT से। Windows की घड़ी नहीं बदलती।</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>PC समय जैसा है वैसा लौटाता है और स्वचालित सुधार बंद करता है।</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>वह NTP सर्वर जिससे PC घड़ी की तुलना होती है। उत्तर न दे तो सार्वजनिक अतिरिक्त सर्वर आज़माए जाते हैं।</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>रिकॉर्डिंग, लॉग, सूचियाँ, आयात और सेटिंग्स।</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>स्क्रीन पर क्या दिखता है: विंडो, व्यवस्था, रंग।</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>मोड और रिसीव: कितना गहरा डिकोड करें और कौन सी पंक्तियाँ दिखाएँ।</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>FT8/FT4 सहायक, EME, aircraft scatter, chat, cluster और अलग विंडो।</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Crossband, स्टेशन नियंत्रण, प्रसारण सुरक्षा, सर्वर, कैलिब्रेशन और परीक्षण।</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>मैनुअल, शॉर्टकट, अपडेट और समस्या रिपोर्ट।</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>कॉलसाइन, रेडियो और सेटिंग्स के सहेजे सेट के बीच बदलें।</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>प्रोग्राम अपने आप क्या कर सकता है: उत्तर, कॉल और स्टेशन कतार। स्वचालित क्रम प्रसारण कर सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>आपको कॉल कर रहे कई स्टेशनों को एक के बाद एक उत्तर देता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>एक साथ कितने स्टेशन देखें और कितनी बार दोहराएँ।</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>Wanted स्टेशन ढूँढकर अपने आप कॉल करता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>क्या ढूँढें और कितनी देर कोशिश करें।</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>चुने स्टेशन की प्रतीक्षा कर सुनते ही कॉल करता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>आपके CQ के बाद किसे उत्तर दें, और Wait and Pounce किसे कॉल करे। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>आपके CQ के बाद लॉग में मौजूद स्टेशनों को भी उत्तर देता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>काम किए और छूटे लोकेटर व DXCC वाली विंडो।</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>DXpedition से काम करें (Hound) या DXpedition बनें (Fox)।</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>सामान्य FT8, DXpedition मोड के बिना।</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>आप DXpedition के Fox को कॉल करते हैं।</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>आप SuperFox वाले Fox को कॉल करते हैं।</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>आप DXpedition हैं और कई स्टेशनों को साथ उत्तर देते हैं। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>आप SuperFox सिग्नल वाले DXpedition हैं। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Fox सुनाई देने पर Hound अपने आप चालू करता है।</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>सामान्य FT8 में रहते हुए SuperFox सिग्नल भी ढूँढता है।</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>रिकॉर्ड की WAV फ़ाइल खोलकर वर्तमान मोड में डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>उसी फ़ोल्डर में पिछली के बाद वाली WAV खोलकर डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>फ़ोल्डर की बची सभी WAV फ़ाइलें एक के बाद एक डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>डिस्क पर कौन सी ऑडियो रिकॉर्डिंग और पाठ फ़ाइलें रखें।</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>कोई रिकॉर्डिंग नहीं: कम डिस्क जगह। डिकोड ALL.TXT में रहते हैं।</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>केवल उन अवधियों का WAV रखता है जहाँ कुछ डिकोड हुआ।</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>हर अवधि का WAV रखता है: सिग्नल अध्ययन के लिए अच्छा, पर डिस्क जल्दी भरता है।</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>शुरू होने पर सहेज फ़ोल्डर की 30 दिन से पुरानी सभी फ़ाइलें मिटाता है, केवल रिकॉर्डिंग नहीं।</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>कितने दिन बाद सहेजी WAV फ़ाइलें मिटें। «हमेशा» उन्हें रखता है, जब तक 30 दिन वाला आइटम चिह्नित न हो।</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>सहेज फ़ोल्डर की सभी रिकॉर्डिंग मिटाता है। इन्हें वापस नहीं पाया जा सकता।</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>ALL.TXT (सभी डिकोड वाली फ़ाइल) कैसे रखें: एक फ़ाइल, साल की एक या महीने की एक।</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>एक ALL.TXT: हर महीने की शुरुआत (UTC) पर पुरानी ALL-yyyy-mm.TXT बनती है और नई शुरू होती है। कुछ मिटाया नहीं जाता।</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>हर साल नई फ़ाइल शुरू होती है।</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>हर महीने नई फ़ाइल शुरू होती है: बहुत डिकोड करने पर सलाह।</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>डिस्क पर डिकोड लिखना रोकता है: नए डिकोड इतिहास में नहीं जाते।</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>उपयोग हो रही ALL.TXT फ़ाइल मिटाता है। पिछले महीनों या वर्षों की फ़ाइलें रहती हैं।</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>प्रोग्राम के आंतरिक लॉग में कितना लिखें।</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>केवल महत्वपूर्ण घटनाएँ लिखता है।</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>बहुत अधिक विवरण लिखता है: केवल समस्या जाँचने के लिए।</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>प्रोग्राम घटनाएँ नहीं लिखता।</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>साउंड कार्ड के बजाय SDR से (नेटवर्क पर भी) रिसीव करें।</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>लॉग के बारे में सब: विंडो, प्रतियाँ, आयात, अपलोड, Cabrillo।</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>लॉग के QSO वाली विंडो: खोजें, सुधारें, भेजें।</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>इस बैंड और मोड पर पहले काम किए स्टेशन को कॉल करने पर चेतावनी।</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>दिन में एक बार लॉग की प्रति रखता है, पिछले 14 दिनों की।</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>लॉग की दैनिक प्रतियों वाला फ़ोल्डर खोलता है।</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>प्रोग्राम अपने आप बंद होने पर लिखी रिपोर्टों वाला फ़ोल्डर खोलता है: खराबी बताने के लिए उपयोगी।</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>NBMODES डेटा फ़ोल्डर खोलता है: wsjtx.log, ALL.TXT और अन्य फ़ाइलें।</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>ADIF लॉग वाला फ़ोल्डर खोलता है।</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>दूसरे प्रोग्राम से किए QSO को NBMODES लॉग में कॉपी करता है।</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>हर QSO अपने आप ऑनलाइन लॉग को भेजता है। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>QSO सहेजते ही QRZ.com को भेजा जाता है। आपकी Logbook की key चाहिए।</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>QSO सहेजते ही Club Log को भेजा जाता है। आपका Club Log लॉगिन चाहिए।</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Club Log के अनुसार काम किए और पुष्ट देश, और छूटे हुओं के लिए Telegram अलर्ट।</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>वर्तमान प्रतियोगिता का लॉग आयोजकों को भेजने के लिए Cabrillo प्रारूप में लिखता है।</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>ARRL EME प्रतियोगिता का Cabrillo लॉग लिखता है।</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>प्रतियोगिता लॉग खाली कर फिर से शुरू करता है। ज़रूरत हो तो पहले Cabrillo निर्यात करें।</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>ADIF लॉग मिटाता है: QSO और worked-before रंग गायब हो जाते हैं। केवल दैनिक प्रतियाँ वापस ला सकती हैं।</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>wsjtx.log, QSO की सादी सूची, मिटाता है। ADIF लॉग नहीं बदलता।</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>प्रोग्राम की उपयोग की सूचियाँ: अनदेखे स्टेशन, लोकेटर, कॉल करने वाले।</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>जिन कॉलसाइन को देखना या कॉल करना न चाहें उन्हें जोड़ें या हटाएँ।</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>सूची खाली करता है: अनदेखे स्टेशन फिर दिखते हैं।</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>दूरी और दिशा के लिए कॉलसाइन व लोकेटर की सूची अभी डाउनलोड करता है। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>दिन में एक बार लोकेटर और LoTW उपयोगकर्ताओं की सूची अपने आप डाउनलोड करता है।</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>जो स्टेशन लोकेटर नहीं भेजते उनका लोकेटर G7VRD से ढूँढता है।</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>सहेजे compound कॉलसाइन मिटाता है: WSPR या FST4W गलत कॉलसाइन दिखाएँ तो उपयोगी।</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>हाल में सुने Q65 स्टेशनों की सूची खाली करता है।</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>समस्याएँ समझने के लिए विस्तृत लॉग कितना रखें।</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>उपयोग की फ़ाइल में रखे दिन: कम दिन, हल्की फ़ाइल।</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>कितने दिन बाद संग्रहित लॉग मिटें।</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>NBMODES-verbose.log वाला फ़ोल्डर खोलता है।</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>पिछले दिनों के लॉग वाला फ़ोल्डर खोलता है।</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>इस PC पर पहले से इंस्टॉल प्रोग्राम से कॉलसाइन, लोकेटर, रेडियो और ऑडियो कॉपी करता है।</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>आपकी NBMODES सेटिंग्स फ़ाइल में सहेजता है, प्रति के रूप में या दूसरे PC के लिए।</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>पहले सहेजी NBMODES सेटिंग्स फ़ाइल में लोड करता है।</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>कॉलसाइन, रेडियो और ऑडियो में आपको दोबारा कदम-दर-कदम ले जाता है।</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>कॉलसाइन, रेडियो, ऑडियो, आवृत्तियाँ, रंग और बाकी सब।</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>NBMODES बंद करता है। जारी प्रसारण रुक जाता है।</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>ALL.TXT में पिछले डिकोड खोजें।</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>वॉटरफ़ॉल और स्पेक्ट्रम वाली बड़ी विंडो खोलता है।</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>meteor scatter मोड (MSK144, FSK441…) के ping दिखाता है।</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>दूसरा meteor scatter डिस्प्ले, दूसरे रिसीव चैनल के लिए।</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>स्पेक्ट्रम के gain, zero और गति नियंत्रण दिखाता या छिपाता है।</translation>
+    </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>पूरे वॉटरफ़ॉल पर हरी RX और लाल TX रेखाएँ या केवल ऊपर निशान। समय बाएँ या दाएँ, अगली अवधि से।</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>चुने कॉलसाइन के बारे में ज्ञात जानकारी वाला पैनल।</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>DX के साथ दूसरी आवृत्ति पर सहमत होने के संदेश।</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>DX से दूसरी आवृत्ति या मोड पर जाने को कहने वाला संदेश तैयार करता है।</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>मिले QSY अनुरोधों की सूची।</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>कोई आपसे आवृत्ति बदलने को कहे तो सूचना खोलता है।</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>मुख्य विंडो के पैनल कैसे सजे हैं।</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>विंडो में सबसे अच्छा बैठने वाला लेआउट अपने आप चुनता है।</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>डिकोड सूची पूरी ऊँचाई लेती है: अधिक पंक्तियाँ दिखती हैं।</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>ऊपर दो सूचियाँ और नीचे नियंत्रण, WSJT-X की तरह।</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>सभी पैनल, बड़ी विंडो के लिए।</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>ज़रूरी चीज़ों वाली छोटी विंडो।</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>MSHV जैसा लेआउट, meteor scatter के लिए।</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>JTDX जैसा लेआउट।</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>JTDX जैसा लेआउट, दोनों डिकोड सूचियाँ साथ-साथ।</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>बैंड और मोड बटन दाईं ओर ले जाता है।</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>स्थिति और रिसीव विकल्प कार्ड अलग विंडो में ले जाता है।</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>इस प्रति को औरों से अलग पहचानने का रंग।</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>एक क्लिक में HF बैंड बदलने के बटन दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>50 MHz और ऊपर के बैंड के बटन दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>बटन के रूप में कौन से मोड और बैंड चाहिए, चुनें।</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>TX बॉक्स के नीचे आपको कॉल कर रहे स्टेशन दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>थीम, रंग और वॉटरफ़ॉल ड्रॉइंग। डिकोडिंग नहीं बदलती।</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>पूरे प्रोग्राम के रंग। तुरंत बदलते हैं, बिना पुनः आरंभ।</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>गहरी पृष्ठभूमि: रात में आँखों को आराम।</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>डिकोड पंक्तियों के रंग: CQ, नया देश, नया ग्रिड, मेरा कॉलसाइन।</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>वॉटरफ़ॉल कौन बनाए: ग्राफ़िक्स कार्ड या प्रोसेसर। केवल वॉटरफ़ॉल अटकने पर बदलें।</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>प्रोग्राम के सीखे स्थिर carrier छिपाता है।</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>लॉग में मौजूद और आपको रिसीव करने वाले स्टेशन कैसे चिह्नित हों।</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>केवल CQ नहीं, रिपोर्ट और अभिवादन भी रंगता है।</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>काम किए स्टेशनों पर हरी पृष्ठभूमि।</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>काम किए स्टेशनों पर कटी रेखा, JTDX की तरह। रेखांकन के साथ नहीं।</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>काम किए स्टेशनों पर रेखांकन। कटी रेखा के साथ नहीं।</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>PSK Reporter के अनुसार आपका सिग्नल रिसीव करने वालों को पीले में चिह्नित करता है। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>«ने मुझे सुना» निशान का आकार: सबसे कम दिखने वाला।</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>«ने मुझे सुना» निशान का आकार: दूर से दिखने वाला।</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>«ने मुझे सुना» निशान का आकार: रेखा के बजाय हीरा।</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>LoTW उपयोगकर्ताओं की पंक्ति के अंत में निशान: QSO की पुष्टि की अधिक संभावना।</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>केवल सुनना: डिकोड विंडो बड़ी करने को निचले नियंत्रण छिपाता है।</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>कम प्रोसेसर भार से पाठ बनाता है। अगली शुरुआत से लागू।</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>मोड बदलता है। रेडियो नए मोड की आवृत्ति पर जाता है।</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>लंबी और मध्यम तरंगों पर बहुत कमज़ोर सिग्नल: धीमी अवधियाँ, 15 सेकंड से आधा घंटा।</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>प्रतियोगिता और तेज़ QSO: 7.5 सेकंड अवधि। FT8 से कम संवेदनशील।</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>सबसे अधिक उपयोग: 15 सेकंड अवधि, लगभग एक मिनट में QSO।</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>microwave और EME पर कमज़ोर सिग्नल: 60 सेकंड अवधि।</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>बहुत संकरी bandwidth से HF पर कमज़ोर सिग्नल: 60 सेकंड अवधि।</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME और VHF पर कमज़ोर सिग्नल: 60 सेकंड अवधि। लॉक हो तो सेटिंग्स › सामान्य में खोलें।</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, tropo, ionoscatter और aircraft scatter: कमज़ोर अस्थिर सिग्नल संभालता है। लॉक हो तो सेटिंग्स › सामान्य में खोलें।</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>RTTY की तरह कीबोर्ड से मुक्त टाइपिंग: जब चाहें प्रसारण, समय-बद्ध अवधि नहीं। लॉक हो तो सेटिंग्स › सामान्य में खोलें।</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteor scatter: सेकंड के अंश तक चलने वाले ping पकड़ता है। 28 MHz से ऊपर।</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>WSPR जैसा पर लंबी और मध्यम तरंगों के लिए: propagation मापता है, QSO नहीं। अपने आप प्रसारण कर सकता है।</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>कम शक्ति से propagation मापता है, QSO नहीं। अपने आप प्रसारण कर सकता है।</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>चंद्रमा से आपकी प्रतिध्वनि सुनता है। TX सक्षम होने पर अंतराल से प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>केवल Q65 और JT65, aircraft scatter बंद; वापस जाने को फिर क्लिक करें।</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>संदर्भ स्टेशनों से रेडियो की आवृत्ति त्रुटि मापता है। प्रसारण नहीं करता।</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>सबसे हल्का: धीमे PC के लिए। सबसे कमज़ोर सिग्नल छूटते हैं।</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>गति और कमज़ोर सिग्नल के बीच समझौता।</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>अधिक कमज़ोर सिग्नल ढूँढता है, पर प्रोसेसर को अधिक व्यस्त रखता है।</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>कमज़ोर सिग्नल ढूँढने वाला प्रायोगिक डिकोडर: PC के लिए अधिक काम।</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>JTDX rc9 से लिया प्रायोगिक सिग्नल तैयारी।</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>WSJT-X b8 डिकोडर भी चलाता है: कुछ और स्टेशन, PC के लिए अधिक काम।</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>तीसरा, बाद का डिकोड पास: कुछ और स्टेशन ढूँढता है, प्रोसेसर अधिक लेता है।</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>असंभावित FT8 डिकोड हटाता है: कम बनी पंक्तियाँ, कुछ कमज़ोर सिग्नल खोते हैं।</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>आवृत्ति में खिसकने वाले सिग्नल वापस पाता है, 144 MHz से ऊपर।</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>खोज के दौरान सिग्नल आवृत्ति में कितना खिसक सकता है।</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>पहले Drift पुनर्प्राप्ति चालू करें।</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>SDR और रेडियो से साथ सुनता है: PC पर भार दोगुना।</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>केवल रेडियो के रिसीव फ़िल्टर से निकलने वाला डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>FT8 डिकोडर की बारीक सेटिंग्स। धीमे PC पर «PC शक्ति» काफ़ी है।</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>कई प्रोसेसर core साथ उपयोग करता है: जल्दी डिकोड। 2 या अधिक core पर सलाह।</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>FT8 के लिए कितने core। Auto लगभग हमेशा ठीक।</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>एक ही अवधि पर कितनी बार: अधिक cycle, अधिक सिग्नल और PC के लिए अधिक काम।</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>TX बंद होने पर cycle: केवल सुनते समय डिकोड का अधिक समय है।</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>आपकी RX आवृत्ति के पास, जहाँ DX उत्तर देता है, कितना ज़ोर दें।</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>कितने कमज़ोर सिग्नल खोजें: अधिक संवेदनशील अधिक पाता है, पर अधिक गलती कर सकता है।</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>केवल पक्के सिग्नल खोजता है: सबसे तेज़।</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>कमज़ोर सिग्नल स्वीकारता है।</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>कम थ्रेशोल्ड और एक और पास: सबसे संवेदनशील और सबसे धीमा।</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>डिकोडिंग कब शुरू करें। जल्दी: उत्तर का अधिक समय। देर से: अधिक सिग्नल।</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>दो बार डिकोड: एक बार जल्दी, एक बार अवधि खत्म होने पर।</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>अवधि खत्म होते तीन बार डिकोड: पहली पंक्तियाँ जल्दी, PC के लिए अधिक काम।</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>अवधि खत्म होने से पहले शुरू: धीमे PC के लिए। देर वाले स्टेशन छूट सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>सामान्य समय पर शुरू।</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>अधिक देर प्रतीक्षा: घड़ी पीछे वाले स्टेशन भी सुनता है।</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>DX Call का कॉलसाइन पूरे ऑडियो बैंड में खोजता है, केवल RX आवृत्ति पर नहीं।</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>कमज़ोर सिग्नल की मदद: पहले से ज्ञात जानकारी (AP) और कई अवधियों का योग।</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>पहले सुने स्टेशनों से कमज़ोर होने पर दोबारा डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>कमज़ोर AP डिकोड तभी दिखाता है जब दूसरा पुष्टि करे: कम गलत पंक्तियाँ।</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>पहले से ज्ञात (आपका कॉलसाइन, DX) से कमज़ोर सिग्नल डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>पहले से ज्ञात (आपका कॉलसाइन, DX) से कमज़ोर JT65 सिग्नल डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>DX Call में लिखे कॉलसाइन को जानबूझकर खोजता है।</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>AP मदद से डिकोड पंक्तियों के अंत के a1, a2… निशान हटाता है।</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>बहुत कमज़ोर सिग्नल निकालने को एक ही संदेश की कई अवधियाँ जोड़ता है।</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>सिग्नल को ज्ञात कॉलसाइन से मिलाता है: EME में मदद।</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>सफल डिकोड के बाद अवधियों का योग फिर शून्य से शुरू होता है।</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>Meteor scatter डिकोडर और सहायक।</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>MSK144 ping के लिए कौन सा डिकोडर।</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>एक ping के frame जोड़ता है: कमज़ोर ping में मदद।</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>बिना डिकोड वाली अवधियों के लिए भी पंक्ति लिखता है, ताकि दिखे रिसेप्शन जारी है।</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>पहले के पास दूसरा FSK441 डिकोडर।</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>अन्य स्टेशनों के बीच के छोटे MSK144 संदेश भी दिखाता है।</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>धीमे PC के लिए: डिकोडर हल्का कैसे करें।</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>PC समय पर पूरा न कर पाए तो डिकोडर का प्रयास अपने आप घटाता है, बाद में बढ़ाता है।</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>कम FT8 candidate जाँचता है, ताकि धीमा PC समय पर पूरा करे।</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Noise blanker और रिसीव सिग्नल की अन्य सफ़ाई।</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>impulse noise हटाता है, उसके साथ और बिना डिकोड करके।</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>meteor ping काटे बिना impulse noise हटाता है।</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>MSK144 डिकोड से पहले स्थिर carrier हटाता है।</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>रेडियो AGC के gain बदलावों की क्षतिपूर्ति करता है।</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>FSK441 डिकोड से पहले क्लिक हटाता है।</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>डिकोड पंक्तियों के फ़िल्टर: छिपाते हैं, डिकोडिंग नहीं बदलते।</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>चुने फ़िल्टर चालू या बंद करता है।</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>कौन से देश, ग्रिड और महाद्वीप देखें, चुनें। फ़िल्टर चालू होने पर काम करते हैं।</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>चुने रंग में तिरछे बड़े अक्षरों में दिखाने वाले कॉलसाइन, ग्रिड और देश। कुछ नहीं छिपाते।</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>फ़िल्टर विकल्प खोए बिना एक पल के लिए सब दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>केवल CQ और 73 पंक्तियाँ दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>केवल इस बैंड पर नए देश या ग्रिड दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>लॉग में मौजूद स्टेशन छिपाता है।</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>केवल LoTW उपयोग करने वाले स्टेशन दिखाता है।</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>एक बैंड पर काम किया स्टेशन पूरे समूह (HF या VHF और ऊपर) पर काम किया गिना जाता है।</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>एक ही संदेश अवधि में दो बार डिकोड हो तो एक बार दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>प्रसारण शुरू के 2 s के भीतर संदेश बदले तो हटाए संदेश की पंक्ति बदल दी जाती है, JTDX की तरह।</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>डिकोड पंक्तियों में देश के नाम से पहले देश का prefix लिखता है (IT9 Sicily)।</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>वॉटरफ़ॉल पर क्लिक अब RX और TX आवृत्तियाँ नहीं हिलाता।</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>प्रसारण के दौरान रिसीव जारी: satellite या दो antenna के लिए।</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>EME DXpedition के लिए: कॉल करने वाले Q65 स्टेशनों को कतार में रखता है।</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>केवल Q65: Pile-up में अधिक कमज़ोर कॉल सुनने को अनेक संकरी विंडो में बैंड खोजता है। आपके उत्तर के समय तक रुक जाता है।</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>हर उपयोग के लिए एक क्लिक में Q65 सेट करता है: EME, ionoscatter, tropo, विमान। रेडियो आवृत्ति नहीं बदलती।</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>प्रति अवधि JT65 स्टेशनों की अधिकतम संख्या: धीमे PC पर डिकोडर समय पर पूरा करता है।</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>FT8 और FT4 के लिए गतिविधि, कई उत्तर, wanted स्टेशन और बैंड समय-सारणी।</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>FT8 गतिविधि के लिए worked before केवल शाम की शुरुआत से।</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>समय, बैंड और स्कोर के नियम।</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>जिन कॉलसाइन को आप ढूँढ रहे हैं: सुनाई देने पर प्रोग्राम चेतावनी देता है।</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>हर UTC घंटे पर उसके लिए चुने FT8 बैंड पर जाता है, QSO के दौरान कभी नहीं।</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>दिन के हर घंटे (UTC) के लिए FT8 बैंड चुनें।</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>कुछ अवधियों पर बैंड बदलता है, केवल सुनते हुए। प्रसारण बंद रहता है।</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>बैंड और हर एक पर कितनी अवधि रुकें, चुनें।</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>RR73 मिलने के बाद आखिरी 73 भेजता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>चंद्रमा के ज़रिए संपर्क के औज़ार।</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>चंद्रमा की स्थिति, Doppler और सिग्नल क्षरण।</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>Echo मोड में चंद्रमा से प्रतिध्वनि का ग्राफ़।</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>चंद्रमा आपको और DX दोनों को कब दिखता है।</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>EME ऑपरेटरों की chat खोलता है। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>बैंड-दर-बैंड आपके रिसीव सिस्टम का noise तापमान: Dgrd की गणना में उपयोग।</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>EME chat को चाहिए Microsoft घटक फिर इंस्टॉल करता है।</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>विमान से परावर्तन द्वारा VHF और ऊपर के संपर्क।</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>दिखाता है कब विमान आपके और DX के बीच आधे रास्ते पर होगा।</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>विमान के तेज़ परावर्तनों के लिए Max Drift 50 के साथ Q65-15B सेट करता है।</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>KST chat के लिए विमान के आधे रास्ते पर होने के समय लिखता है: आप चिपकाकर भेजते हैं।</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>विमानों के लिए दूरी, ऊँचाई और अलर्ट।</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>विमान डेटा किन सेवाओं से लें, और उन्हें क्या भेजें।</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>विमान स्थिति कहाँ से पढ़ें बताने वाली फ़ाइल लोड करता है।</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX cluster और ऑपरेटर chat। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>वास्तविक समय में DX spot। डबल-क्लिक: रेडियो आवृत्ति पर जाता है।</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>Cluster पता, लॉगिन और फ़िल्टर।</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>cluster सादे पाठ में, जहाँ आप कमांड लिख सकते हैं।</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>VHF, UHF, microwave, 6 m और निचले बैंड पर संपर्क तय करने के लिए ON4KST chat।</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>KST chat का कॉलसाइन, पासवर्ड और room।</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>सूचियों और ग्राफ़ वाली अलग विंडो।</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>अभी सक्रिय स्टेशनों की सूची, अंक और प्राथमिकता के साथ।</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>किन अवधियों का योग हो रहा है।</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>VHF सुविधाओं के साथ JT4 या JT65 मोड चाहिए।</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>वर्तमान प्रतियोगिता के QSO।</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>आपके Fox होने पर किए QSO।</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>आपका WSPR प्रसारण किसने रिसीव किया, दूरी और dB के साथ। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>PSK Reporter के अनुसार आपको रिसीव करने वालों का नक्शा और सूची। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>आपके व्यस्त रहते सुने CQ, बाद में कॉल करने के लिए।</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>एक बैंड पर प्रसारण, दूसरे पर रिसीव: satellite और split।</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>SDR से कई HF बैंड पर FT8 और FT4 साथ सुनता है। केवल रिसीव।</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>RS-44 satellite के अगले पास, Doppler सुधार का कक्षीय डेटा, और कौन रिसीव करे: SDR या रेडियो।</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>आपके स्टेशन का रोटेटर, शक्ति और SWR एक विंडो में।</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>पूरा moonbounce खंड एक साथ डिकोड करता है: SDR और बैंड चुनें, फिर MAP65 या QMAP पहले से सेट खुलता है।</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>PstRotator या rotctld से antenna घुमाता है: डिकोड पर क्लिक कर वहाँ घुमाएँ।</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>इस घंटे meteor scatter के लिए antenna किधर रखें, दिखाता है।</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>FSK441, JTMS, ISCAT और JT6M के तैयार संदेश।</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>प्रसारण के दौरान सुरक्षा और चेतावनी।</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>SWR कुछ सेकंड इस मान से ऊपर रहे तो TX रोकता है। सेटिंग्स › रेडियो में SWR जाँच चाहिए।</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>रेडियो का ALC काम करे तो TX वॉल्यूम अपने आप घटाता है: साफ़ सिग्नल।</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>प्रसारण के दौरान ALC आधे पैमाने से ऊपर रहे तो चेतावनी।</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>प्रसारित शक्ति आधे से कम हो तो चेतावनी।</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>ट्यून कितनी देर चालू रहे। ट्यून carrier प्रसारित करता है।</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>लॉग और अन्य प्रोग्राम NBMODES के साथ रेडियो उपयोग कर सकें।</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>इस PC के अन्य प्रोग्राम NBMODES से रेडियो नियंत्रित कर सकें।</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>TCI उपयोग करने वाले प्रोग्राम NBMODES से जुड़ सकें।</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>TCI सर्वर का पोर्ट, पता, ऑडियो और CAT। सर्वर चालू हो तो अपने आप पुनः आरंभ।</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>मॉडल अनुमति दे तो PC से रेडियो चालू-बंद करें।</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>control केबल से रेडियो चालू करता है।</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>पुष्टि के बाद रेडियो बंद करता है।</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>रिसेप्शन के सटीक समायोजन: कम ही चाहिए।</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>माप मिटाकर बिना सुधार वाले स्पेक्ट्रम पर लौटता है।</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>केवल noise पर रेडियो का फ़िल्टर मापता है: फिर स्पेक्ट्रम सपाट दिखता है।</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>रेडियो फ़िल्टर का phase मापता है: MSK144 बेहतर होता है।</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>मापा phase सुधार दिखाता और लागू करता है।</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>FreqCal मोड में संदर्भ स्टेशनों को बारी से सुनकर रेडियो त्रुटि मापता है। प्रसारण नहीं करता।</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>माप से सुधार निकालता है और पुष्टि पर लागू करता है।</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>प्रोग्राम की जाँच और अन्य डिकोडरों से तुलना।</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>प्रोग्राम और PC को अपने आप जाँचकर सारांश दिखाता है। कुछ नहीं बदलता।</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>डिकोड तुलना के लिए उसी ऑडियो पर JTDX चलाता है।</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>डिकोड तुलना के लिए उसी ऑडियो पर MSHV चलाता है।</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>अपने आप जाँचें चलाकर रिपोर्ट लिखता है।</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>a-priori जानकारी नमूना सिग्नलों पर क्या जोड़ती है, मापता है।</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>HF पर IC-7300 के साथ कदम-दर-कदम निर्देशित परीक्षण। कुछ कदम प्रसारण करते हैं।</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>PSK Reporter के अनुसार आपको कौन रिसीव करता है और आप किसे, उसका नक्शा।</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>दूसरी आवृत्ति पर सहमति के लिए संदेश तैयार करता है।</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>कई प्रतियाँ खुली हों तो साथ प्रसारण रोकता है।</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>ट्यून और रेडियो के ALC से ऑडियो स्तर सेट करता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>पूरी कॉन्फ़िगरेशन «कॉन्फ़िगरेशन» मेन्यू में बनती हैं।</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>NBMODES मैनुअल।</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>आधिकारिक साइट पर अंग्रेज़ी में WSJT-X गाइड। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>PC पर इंस्टॉल WSJT-X गाइड: इंटरनेट के बिना काम करता है।</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>आधिकारिक साइट पर अंग्रेज़ी में WSJT-X रिलीज़ नोट्स। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>अलग-अलग मोड की छोटी गाइड, अंग्रेज़ी में।</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>DXpedition से कैसे काम करें: Fox और Hound।</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>SuperFox वाले DXpedition से कैसे काम करें।</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>FST4 और FST4W से शुरुआत।</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Q65 से शुरुआत।</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>wideband रिसीवर से EME में MAP65 उपयोग करने वालों के लिए।</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>पूरा EME बैंड देखने को QMAP उपयोग करने वालों के लिए।</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>इंटरनेट से उपयोगी फ़ाइलें।</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>रेडियो के बिना डिकोडर आज़माने को नमूना रिकॉर्डिंग।</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>साल में EME के अच्छे और बुरे दिन।</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>सभी की संयोजन।</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Ctrl, Shift और Alt के साथ क्लिक, डबल-क्लिक और राइट-क्लिक क्या करते हैं।</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>सामान्य JT65 संदेश में आने वाले prefix और suffix।</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>इस PC के प्रोसेसर, मेमोरी और स्क्रीन के लिए बेहतर सेटिंग्स सुझाता है।</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>NBMODES अभी कितनी मेमोरी और प्रोसेसर उपयोग कर रहा है।</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>नया संस्करण जाँचकर आपको इंस्टॉल का समय चुनने देता है। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>IC8TEM को खराबी या विचार लिखता है।</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>मदद के लिए भेजने को लॉग और सेटिंग्स एक फ़ाइल में जमा करता है, पासवर्ड के बिना।</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>&quot;यह फिर न दिखाएँ&quot; से बंद आरंभ स्क्रीन अगली शुरुआत पर फिर दिखती है।</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>प्रोग्राम के लेखक और लाइसेंस।</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>WSJT-X नाम उपयोग के नियम।</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>संस्करण, लेखक और आभार।</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>आपके सिग्नलों से neural network ने जो सीखा वह मिटाता है।</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>ऑडियो, रेडियो, घड़ी और सेटिंग्स जाँचकर बताता है क्या ठीक करें।</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>पॉइंटर मेन्यू प्रविष्टि पर रुकने पर ये व्याख्याएँ दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>अनुशंसित: आज दोनों डिकोडर उपयोग करता है।</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>हमेशा दोनों उपयोग: अधिक ping पकड़े जाते हैं।</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>केवल एक डिकोडर: PC के लिए कम काम, कुछ ping कम।</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>केवल MSHV डिकोडर: PC के लिए कम काम, कुछ ping कम।</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>विकल्प प्रोग्राम की अगली शुरुआत से लागू होते हैं।</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>transverter वाले बैंड पर SWR रोक काम नहीं करती।</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>अपने आप उत्तर नहीं देता: आप डबल-क्लिक से चुनें।</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>पहले डिकोड हुए स्टेशन को उत्तर देता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>सबसे दूर के स्टेशन को उत्तर देता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>सबसे तेज़ सिग्नल को उत्तर: सुरक्षित QSO। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>सबसे कमज़ोर सिग्नल को उत्तर देता है। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>कॉल करने वाले यादृच्छिक क्रम में।</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>कॉल करने वाले कॉलसाइन क्रम में।</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>कॉल करने वाले लोकेटर क्रम में।</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>सबसे तेज़ सिग्नल पहले।</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>सबसे दूर के स्टेशन पहले।</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>सबसे हाल में सुने स्टेशन पहले।</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>कॉल करने वाले महाद्वीप के अनुसार।</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>सबसे अधिक अंक पहले।</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>compound कॉलसाइन में पूरा कॉल पहले संदेश में जाता है।</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>पूरा कॉल रिपोर्ट संदेश में जाता है।</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>पूरा कॉल केवल अंतिम 73 में जाता है।</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>DTR लाइन ऊँची रखता है: कुछ interface को बिजली के लिए चाहिए।</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>DTR लाइन नीची रखता है।</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>RTS लाइन ऊँची रखता है: कुछ interface को बिजली के लिए चाहिए।</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>RTS लाइन नीची रखता है।</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>इस प्रोफ़ाइल पर बदलता है: उसके साथ सहेजे कॉलसाइन, लोकेटर और रेडियो सेटिंग्स।</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>कॉन्फ़िगरेशन खोलता है: बनाएँ, कॉपी करें, नाम बदलें, मिटाएँ।</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>इस कॉन्फ़िगरेशन से प्रोग्राम पुनः आरंभ करता है: रेडियो, ऑडियो और सब कुछ।</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>यही उपयोग में है।</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>इस प्रोफ़ाइल का नाम, कॉलसाइन और लोकेटर बदलता है।</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>पुष्टि के बाद यह प्रोफ़ाइल मिटाता है।</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>इस कॉन्फ़िगरेशन के साथ क्या कर सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>इस कॉन्फ़िगरेशन से प्रोग्राम पुनः आरंभ करता है।</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>इस कॉन्फ़िगरेशन की प्रति बनाता है।</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>इस कॉन्फ़िगरेशन की सेटिंग्स दूसरी पर कॉपी करता है।</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>इस कॉन्फ़िगरेशन को फ़ैक्टरी सेटिंग्स पर लौटाता है।</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>इस कॉन्फ़िगरेशन का नाम बदलता है।</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>इस कॉन्फ़िगरेशन को मिटाता है।</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>KST सर्वर से भेजा कच्चा पाठ दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>सर्वर से उपयोगकर्ता सूची फिर माँगता है।</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>पुरानी की प्रति रखकर खाली लॉग शुरू करता है।</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>लॉग की प्रति उसके पास तारीख और समय के साथ सहेजता है।</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>ADIF फ़ाइल के QSO जोड़ता है, मौजूद छोड़कर।</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>दूसरे लॉगबुक प्रोग्राम के डेटाबेस से QSO जोड़ता है।</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>केवल चुने QSO ADIF फ़ाइल में लिखता है।</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>पूरा लॉग ADIF फ़ाइल में लिखता है।</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>प्रतियोगिता के लिए लॉग Cabrillo प्रारूप में लिखता है।</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>VHF और UHF प्रतियोगिता के लिए लॉग EDI प्रारूप में लिखता है।</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>QSL अनुरोध के उत्तर के लिए एक स्टेशन के QSO निकालता है।</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>चुने QSO (या पुष्टि के बाद सभी) इस सेवा को भेजता है। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>केवल यह ping संकरी विंडो में फिर डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>इस ping को दुगनी लंबी विंडो में फिर डिकोड करता है।</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>इस स्टेशन का spot DX cluster को भेजता है: सब देखते हैं।</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>इस स्टेशन का spot DXSummit को भेजता है: सब देखते हैं।</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>रेडियो को इस सिग्नल की आवृत्ति पर ले जाता है।</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>यह डिकोड सूची खाली करता है। सहेजा लॉग नहीं बदलता।</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>इस स्टेशन का अनुसरण रोकता है।</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>इस स्टेशन को फिर कॉल करता है, प्रयास शून्य से। प्रसारण करता है।</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>इस स्टेशन को वापस कतार में रखता है।</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>प्रोग्राम को यह मान अपने आप सुधारने देता है।</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>ट्यून शक्ति घटाने को Vol TX स्लाइडर हिलाएँ।</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>डिकोड पंक्तियों के सभी फ़िल्टर वाली विंडो खोलता है।</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>तालिका में आवृत्ति जोड़ता है।</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>चुनी पंक्तियाँ तालिका से हटाता है।</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>गायब सुझाई आवृत्तियाँ जोड़ता है।</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>तालिका को फ़ाइल वाली से बदलता है।</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>तालिका फ़ाइल में सहेजता है।</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>फ़ाइल की आवृत्तियाँ तालिका में जोड़ता है।</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>तालिका को फ़ैक्टरी आवृत्तियों पर लौटाता है।</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>स्टेशन तालिका में बैंड जोड़ता है।</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>चुनी पंक्तियाँ हटाता है।</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>चुने संदेश हटाता है।</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>इस प्रकार की पंक्ति का पाठ रंग चुनें।</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>सामान्य पाठ रंग रखता है।</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>इस प्रकार की पंक्ति का पृष्ठभूमि रंग चुनें।</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>पृष्ठभूमि रंग हटाता है।</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>इस आइटम को «डिफ़ॉल्ट 1» रंगों पर लौटाता है।</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>WSJT-X के मूल रंग।</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>WSJT-X के रंगों का दूसरा सेट।</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>हल्की थीम के लिए NBMODES रंग।</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>गहरी थीम के लिए NBMODES रंग।</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>लाल और हरा न पहचानने वालों के लिए।</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>नीला और पीला न पहचानने वालों के लिए।</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>बहुत गहरे रंग, दूर से पठनीय।</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>मंद कमरे के लिए हल्के रंग।</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>Solarized रंग-समूह।</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>कोई रंग नहीं, केवल धूसर के स्तर।</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>«डिफ़ॉल्ट 1» रंगों पर लौटता है। आपके विकल्प खो जाते हैं।</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>«डिफ़ॉल्ट 2» रंगों पर लौटता है। आपके विकल्प खो जाते हैं।</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>मेन्यू टूलटिप</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>पिछले 30 मिनट में आपको रिसीव करने वाला हर स्टेशन, dB और दूरी के साथ, PSK Reporter के अनुसार। इंटरनेट चाहिए।</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Multi Answer कार्ड दिखाता या छिपाता है। Multi Answer चालू या बंद वैसा ही रहता है।</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>worked before के लिए दूसरे प्रोग्राम का लॉग उपयोग करता है: फ़ाइल केवल पढ़ी जाती है, कुछ कॉपी नहीं होता।</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8 में, डिकोड के ऊपर एक पंक्ति FT4 में सुना गया ज़रूरी DX दिखाती है (DX cluster या SDR)। एक क्लिक से वहाँ जाएँ।</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES तेज़ PC पर संवेदनशील इंजन अपने आप चालू करता है और डिकोड देर से आने पर बंद करता है।</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>बटनों की कम पंक्तियाँ, नीचा वॉटरफ़ॉल और चौड़ी सूचियाँ। आपकी अपनी पसंद बनी रहती है; पहले वाले लेआउट के लिए चिह्न हटाएँ।</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>एक डिकोड और अगले के बीच कम जगह: हर दृश्य में अधिक पंक्तियाँ।</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27710,12 +36288,767 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
         <translation>--config से माँगी गई प्रोफ़ाइल: %1 (--view-cfg इसे लागू नहीं करता)</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>कॉन्फ़िगरेशन पथ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(अभी नहीं बना)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>Instance: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>प्रोग्राम फ़ोल्डर: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>सेटिंग्स फ़ाइल (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>डेटा फ़ोल्डर (ALL.TXT, cty.dat, डेटाबेस): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>ADIF लॉग: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Verbose log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>verbose log की दैनिक प्रतियाँ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>verbose log की पुरानी प्रतियाँ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>त्रुटि रिपोर्ट (क्रैश): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>WAV सहेजने का फ़ोल्डर: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>अस्थायी फ़ोल्डर (चलते समय): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>कॉलसाइन: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>लोकेटर: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>सेट नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>रेडियो (CAT): कोई नहीं, CAT नियंत्रण नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>रेडियो (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>TCI पता: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>CAT serial पोर्ट: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>CAT नेटवर्क पता: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>पहली बार का सेटअप पूरा: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>हाँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>मिले serial पोर्ट: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>कोई नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>यह instance कभी शुरू नहीं हुआ: कुछ नहीं बना।</translation>
+    </message>
 </context>
 <context>
     <name>NbmStationCheck</name>
     <message>
         <source>Profile in use</source>
         <translation>उपयोग की जा रही प्रोफ़ाइल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>रेडियो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>CAT serial पोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>CAT गति (baud)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>CAT data bits</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>CAT stop bits</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>CAT handshake</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT DTR बाध्य</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT RTS बाध्य</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>CAT नेटवर्क पता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>CAT USB डिवाइस</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>TCI पता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>PTT विधि</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>PTT पोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>Split संचालन</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>TX ऑडियो स्रोत</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>CAT polling अंतराल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>ऑडियो इनपुट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>ऑडियो इनपुट चैनल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>ऑडियो आउटपुट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>ऑडियो आउटपुट चैनल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>TCI ऑडियो (RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>TCI ऑडियो (TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>UDP सर्वर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>UDP सर्वर पोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>UDP interface (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>UDP TTL (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>UDP अनुरोध स्वीकारें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>N1MM सर्वर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>N1MM सर्वर पोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>N1MM को भेजें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>कोई नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>कोई रेडियो सेट नहीं (CAT: None): आवृत्ति और PTT नियंत्रित नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>CAT नियंत्रण चाहिए तो: सेटिंग्स › रेडियो।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>OmniRig (%1) से रेडियो: COM पोर्ट OmniRig खोलता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>OmniRig सेटिंग्स में COM पोर्ट जाँचें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>TCI (%1) से रेडियो: कोई COM पोर्ट उपयोग नहीं होता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>नेटवर्क (%1, %2) से रेडियो: कोई COM पोर्ट उपयोग नहीं होता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>USB (%1) से रेडियो: कोई COM पोर्ट उपयोग नहीं होता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>रेडियो %1: CAT के लिए कोई COM पोर्ट नहीं चुना।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>सेटिंग्स › रेडियो में serial पोर्ट चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>CAT पोर्ट %1: COM पोर्ट सूची पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>CAT पोर्ट %1 मौजूद है (रेडियो %2)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>CAT पोर्ट %1 मौजूद नहीं (मौजूद पोर्ट: %2)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>USB केबल फिर जोड़ें और रेडियो चालू करें, या सेटिंग्स › रेडियो में सही पोर्ट चुनें: दूसरे USB सॉकेट पर Windows अलग संख्या दे सकता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>VOX से PTT।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>CAT से PTT पर कोई रेडियो सेट नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>सेटिंग्स › रेडियो में रेडियो चुनें, या दूसरी PTT विधि।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>CAT से PTT।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>CAT पोर्ट पर %1 से PTT।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>PTT पोर्ट %1: COM पोर्ट सूची पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>PTT पोर्ट %1 (%2) मौजूद है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>PTT पोर्ट %1 (%2) मौजूद नहीं (मौजूद पोर्ट: %3)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>PTT interface फिर जोड़ें या सेटिंग्स › रेडियो में सही पोर्ट चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: TCI ऑडियो (नेटवर्क से)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: कोई साउंड कार्ड नहीं चुना।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>सेटिंग्स › ऑडियो में रेडियो का साउंड कार्ड चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 «%2»: साउंड कार्ड सूची पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 «%2» मौजूद है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1 «%2» मौजूद नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>USB साउंड कार्ड फिर जोड़ें (या रेडियो चालू करें), या सेटिंग्स › ऑडियो में दोबारा चुनें। मौजूद: %1।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>यह instance पहले से खुला है: जाँच उसकी सहेजी सेटिंग्स पढ़ती है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>NBMODES instance «%1» खुला है और वही पोर्ट %2 उपयोग करता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>एक COM पोर्ट केवल एक प्रोग्राम खोल सकता है: हर instance को अपना रेडियो और पोर्ट दें, या एक बंद करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>NBMODES instance «%1» खुला है, दूसरे पोर्ट के साथ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 खुला है: रेडियो के लिए चुना CAT link यही है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 खुला है: वही रेडियो उपयोग करे तो COM पोर्ट व्यस्त रखता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>उसे बंद करें, या दूसरा रेडियो/पोर्ट दें (यह जाँच कुछ बंद नहीं करती)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>चल रहे प्रोग्रामों की सूची पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>कोई और ज्ञात रेडियो प्रोग्राम खुला नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>NTP से मापा PC घड़ी offset: %1 s।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>घड़ी sync करें (Windows: दिनांक और समय › इंटरनेट समय) या समय sync प्रोग्राम उपयोग करें; FT8 को आधे सेकंड के भीतर चाहिए।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>Windows समय sync बंद है (NoSync)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>दिनांक और समय में इंटरनेट समय चालू करें, या समय sync प्रोग्राम उपयोग करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>Windows Time सेवा चल रही है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>Windows Time सेवा रुकी है (Windows 7 पर लगभग सप्ताह में एक बार अपने आप शुरू होती है)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>FT8 के लिए अक्सर sync करने वाला प्रोग्राम बेहतर, या «Windows Time» सेवा को automatic करें (services.msc)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>Windows Time सेवा की स्थिति पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>पिछला sync: Windows 7 administrator अधिकार के बिना नहीं दिखाता; घड़ी offset NBMODES खुला रहते मापता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>UDP से लॉग प्रोग्रामों को भेजना बंद है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>JTAlert, GridTracker या Log4OM के लिए: सेटिंग्स › रिपोर्टिंग › UDP सर्वर (सामान्यतः 127.0.0.1, पोर्ट 2237)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>UDP पोर्ट «%1» मान्य नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>1024 और 65535 के बीच संख्या उपयोग करें (सामान्यतः 2237)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>UDP सर्वर «%1» मान्य पता नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>127.0.0.1 (यह PC) या 224.0.0.1 (multicast) जैसा पता लिखें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>UDP पोर्ट %1 सिस्टम पोर्ट है (1024 से नीचे)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>लॉग प्रोग्राम का पोर्ट उपयोग करें, सामान्यतः 2237।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>%1 को UDP (यह PC)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>%1 को बिना नेटवर्क interface के UDP multicast।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>सेटिंग्स › रिपोर्टिंग में interface चुनें (कम से कम loopback)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>%1 को UDP multicast: कई प्रोग्राम साथ सुन सकते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>दूसरे PC (%1) को UDP।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>जाँचें कि उस PC का firewall पोर्ट को आने देता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>N1MM और UDP सर्वर एक ही पता और पोर्ट %1 उपयोग करते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>N1MM को अपना पोर्ट दें (सामान्यतः 2333)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>सेटिंग्स नहीं मिलीं: यह instance कभी शुरू नहीं हुआ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>उसी --rig-name से NBMODES एक बार शुरू कर सेटिंग्स भरें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>अभी कोई संदर्भ सहेजा नहीं: NBMODES पहली बार सामान्य रूप से बंद होने पर सहेजा जाता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>या सब ठीक चलने पर «वर्तमान सेटिंग्स को संदर्भ बनाएँ» दबाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>%1 के संदर्भ से कोई अंतर नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: पहले «%2» था, अब «%3» (%4 का संदर्भ)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>खाली</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>स्टेशन पहले चलता था तो यह बदलाव पहला संदिग्ध है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>रेडियो और पोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>साउंड कार्ड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>अन्य रेडियो प्रोग्राम</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>घड़ी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>लॉग प्रोग्रामों को UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>क्या बदला?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>स्टेशन जाँच</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>स्टेशन जाँच — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>यह जाँच केवल पढ़ती है: कोई सेटिंग नहीं बदलती, कोई पोर्ट नहीं खोलती, कोई प्रोग्राम बंद नहीं करती।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>फिर जाँचें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>वर्तमान सेटिंग्स को संदर्भ बनाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>रेडियो, पोर्ट, ऑडियो और UDP सेटिंग्स (पासवर्ड कभी नहीं) «क्या बदला?» के संदर्भ के रूप में सहेजता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>रिपोर्ट कॉपी करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>%1 हरे, %2 पीले, %3 लाल।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>रेडियो %1: कनेक्शन का प्रकार (COM पोर्ट या नेटवर्क) यहाँ से पता नहीं चलता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>रेडियो की पूरी जाँच के लिए प्रोग्राम से (सहायता मेन्यू) जाँच खोलें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>रेडियो प्रोग्राम से %1 के साथ PTT।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>%1 से PTT: पोर्ट यहाँ से पता नहीं चलता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>%1 से PTT पर उसके लिए कोई COM पोर्ट नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>सेटिंग्स › रेडियो में PTT पोर्ट चुनें, या दूसरी PTT विधि।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>प्रसारण जारी: जाँच प्रसारण खत्म होने की प्रतीक्षा करती है। तब «फिर जाँचें» दबाएँ।</translation>
     </message>
 </context>
 <context>
@@ -27743,6 +37076,14 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>%1 has no AP switch.</source>
         <translation>%1 में AP का स्विच नहीं है।</translation>
+    </message>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>%1 में कोई असर नहीं: %2 में काम करता है।</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>%1 में कोई असर नहीं।</translation>
     </message>
 </context>
 <context>
@@ -27787,6 +37128,1026 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, बेसेल मेट्रिक (संकीर्ण सिग्नल)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>केवल Q65, हर अवधि में: कुछ भी डिकोड न होने पर लगभग 1 सेकंड अधिक (धीमे PC पर 3 सेकंड)</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>हल्का</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>मध्यम</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>भारी</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>बहुत भारी</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>ठीक</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>सावधानी से</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>अनुशंसित नहीं</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>CPU और मेमोरी (RAM) पर भार डालने वाले सभी विकल्प, एक जगह। हर बॉक्स वही है जो अपनी सामान्य जगह पर: यहाँ बदलाव OK दबाने पर वहाँ जाता है। भार = पुराने PC के एक core का औसत हिस्सा (पुराने PC का एक core आधुनिक i7 के core का लगभग तिहाई) और RAM के MB, विकल्प चालू होने पर जुड़ते हैं।</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;अभी मापा, यह टैब खुला रहने पर हर 3 सेकंड: NBMODES और उसके डिकोडर साथ, वही संख्याएँ जो सहायता › संसाधन (RAM और CPU) में।&lt;/p&gt;&lt;p&gt;उपयोग में RAM = भौतिक मेमोरी; committed = प्रोग्राम द्वारा आरक्षित मेमोरी (वह भी जो Windows डिस्क पर रखता है)।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>पुराने PC के लिए हल्की प्रोफ़ाइल…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;QSO के लिए अनावश्यक भारी विकल्प बंद करता है (उन्हें बताने वाली पुष्टि के बाद)। OK दबाने पर विकल्प अपनी सामान्य जगह जाते हैं; रद्द करें सब पहले जैसा छोड़ता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>विकल्प</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>भार</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>हल्का: पुराने core का 3% से कम और 20 MB से कम; मध्यम: 3-15% या 20-60 MB; भारी: 15-40% या 60-150 MB; बहुत भारी: 40% से ऊपर, 150 MB से ऊपर, या हर अवधि एक अतिरिक्त डिकोडर प्रक्रिया</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>पुराने PC के एक core का औसत प्रतिशत, विकल्प चालू होने पर जुड़ता है</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>विकल्प चालू होने पर जुड़ने वाली RAM के MB</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>पुराना PC</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>पुराने PC का आकलन: 2 core, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>यह PC</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>अभी जिस PC पर NBMODES चल रहा है उसका आकलन</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>सामान्य जगह: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>भार कब: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>मापी संख्याएँ (अध्ययन 390-490, i7 पर, पुराने core के बराबर)।</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>कोड से अनुमानित संख्याएँ।</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>यह PC: %1 core, %2 GB RAM: %3।</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>पुराना या छोटा PC, भारी विकल्प बंद रखें</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>अधिकतर विकल्पों के लिए काफ़ी मज़बूत</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>यह PC: ज्ञात नहीं।</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>2 core वाले पुराने PC पर इन विकल्पों का अनुमान: पूरे PC का लगभग %1% (एक core का %2%) और %3 MB RAM, FT8 डिकोड के दौरान।</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>बहुत अधिक: डिकोड देर से आएँगे। हल्की प्रोफ़ाइल उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>अधिक: कोई भारी विकल्प बंद करें।</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>गिने न गए विकल्प (स्थिति अज्ञात): %1।</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>अभी मापा (सहायता › संसाधन की तरह): अभी उपलब्ध नहीं।</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>अभी मापा (सहायता › संसाधन की तरह): उपयोग में RAM %1 MB (PC का %2%), committed %3 MB, CPU %4।</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>PC का %1%</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>हल्की प्रोफ़ाइल पहले से लागू: बंद करने को कोई भारी विकल्प नहीं।</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>पुराने PC के लिए हल्की प्रोफ़ाइल</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>ये विकल्प बदलेंगे:
+
+• %1
+
+सेटिंग्स में OK दबाने पर बदलाव सहेजा जाता है; रद्द करें सब पहले जैसा छोड़ता है।</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>सिग्नल सफ़ाई</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>डिकोडर</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>अतिरिक्त डिकोडर और late phase</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>रिसीवर और सर्वर</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>डिस्प्ले</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>नेटवर्क, लॉग और फ़ाइलें</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Noise blanker NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>सिग्नल पंक्ति › NB2; ☰ › डिकोडिंग › सिग्नल सफ़ाई</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>हर अवधि, पर केवल ऑडियो में impulse होने पर; FT4 और Q65 में दूसरा पूरा डिकोड</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>केवल असली impulse noise में चालू करें। 2 core वाले PC पर Q65 में डिकोडर काम दोगुना हो सकता है।</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC क्षतिपूर्ति (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>सिग्नल पंक्ति › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>केवल FT8, अंतिम डिकोड, स्तर 2 dB या अधिक बदलने पर</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP carrier (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › डिकोडिंग › सिग्नल सफ़ाई</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>केवल MSK144, हर ऑडियो खंड पर</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>ping बचाने वाला NB2 (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>स्थिर carrier छिपाएँ (सीखा हुआ mask)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › दृश्य › रूप › वॉटरफ़ॉल और स्पेक्ट्रम ड्रॉइंग</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>हर वॉटरफ़ॉल रेखा पर</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>SDR I/Q पर NB-smart</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › फ़ाइल › SDR रिसीव स्रोत…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>SDR रिसीव करते हमेशा; ऊँची सैंपल दर पर अधिक</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>संवेदनशील इंजन (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › डिकोडिंग</translation>
+    </message>
+    <message>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; PC अपनी सीमा पर हो तो अपने आप रुकता है</translation>
+    </message>
+    <message>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: लगभग 45% अधिक।</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 front end (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>हर FT8 मल्टीथ्रेड डिकोड; PC अपनी सीमा पर हो तो अपने आप रुकता है</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>डिकोडिंग गहराई</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>सिग्नल पंक्ति › गहराई; ☰ › डिकोडिंग</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>हर डिकोड: FT8 मल्टीथ्रेड में लगभग कुछ नहीं, FT4, Q65, JT65 और MSK144 में अधिक</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>तेज़</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>सामान्य</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>गहरा</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>FT8 में «गहरा» रखें: वहाँ लगभग कोई लागत नहीं।</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 डिकोडिंग cycle</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › डिकोडिंग › पैरामीटर › डिकोडिंग cycle</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>हर FT8 मल्टीथ्रेड डिकोड (1, 2, 3 cycle = 3, 6, 9 पास); PC पिछड़े तो load regulator एक हटाता है</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 cycle</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 cycle</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 cycle</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>केवल सुनते समय FT8 डिकोडिंग cycle</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › डिकोडिंग › पैरामीटर › डिकोडिंग cycle › केवल सुनते समय (TX बंद)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>केवल TX बंद होने पर: ऊपर की पंक्ति की जगह लेता है</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>ऊपर जैसा</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8 डिकोडर संवेदनशीलता</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › डिकोडिंग › पैरामीटर › डिकोडर संवेदनशीलता</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>हर FT8 मल्टीथ्रेड डिकोड; load regulator पहले इसे घटाता है</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>न्यूनतम</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>कम थ्रेशोल्ड</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>कम थ्रेशोल्ड + subpass</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8 डिकोडर आरंभ</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › डिकोडिंग › पैरामीटर › डिकोडर आरंभ</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>हर FT8 अवधि: 2-Stage और 3-Stage एक या दो जल्दी डिकोड जोड़ते हैं</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>जल्दी</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>देर से</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8 candidate छँटाई</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › डिकोडिंग › PC शक्ति › FT8 candidate छँटाई</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>हर FT8 मल्टीथ्रेड डिकोड</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>स्वचालित</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>बंद: सभी candidate</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>40 परीक्षण अवधियों पर: 40% = 0.2% कम डिकोड के बदले 13% कम समय।</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>डिकोडर को PC के अनुसार ढालें</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › डिकोडिंग › PC शक्ति</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>हमेशा: PC पिछड़े तो candidate, संवेदनशीलता और cycle घटाता है, और 3000 Hz तक डिकोड करता है</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>चालू</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>चालू रखें: धीमे PC पर यही काम हल्का करता है।</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP इतिहास</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › डिकोडिंग › AP और averaging</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>उपयोगी और सस्ता: पुराने PC पर भी ठीक।</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>हर कमज़ोर AP पंक्ति के लिए; PSK Reporter को कुछ अनुरोध</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>AP सक्षम करें (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>हर FT8 डिकोड</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Wideband DX कॉल खोज</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › डिकोडिंग › पैरामीटर</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>DX कॉल लिखा होने पर हर FT8 मल्टीथ्रेड डिकोड</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Drift पुनर्प्राप्ति (144 MHz से)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › डिकोडिंग › Drift पुनर्प्राप्ति</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>144 MHz से ऊपर FT8, केवल उन अवधियों में जब DX डिकोड नहीं हुआ</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>सामान्य FT8 में SuperFox पहचानें</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › डिकोडिंग › मोड</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>हर 30 s पर एक और SuperFox डिकोड</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>4 से कम thread वाले PC पर पहले से डिफ़ॉल्ट बंद।</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Averaging (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>केवल Q65 और JT65, हर अवधि</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 एकाधिक FTOL (संकरी विंडो)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>केवल Q65, हर अवधि: प्रसारण कर सकते हों तो 1-3 s बाद, केवल सुनते हों तो 4-12 s बाद रुकता है</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>धीमे PC पर आखिरी विंडो छोड़ी जाती हैं: वे आपके उत्तर को कभी देर नहीं करतीं।</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Late phase (3रा डिकोड)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › डिकोडिंग › FT8/FT4 late phase</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>अंतिम डिकोड के बाद हर FT8/FT4 अवधि; अंतिम डिकोड देर से हो तो अपने आप छोड़ता है</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>व्यस्त बैंड पर 1% से कम अधिक पंक्तियाँ (ऑपरेटर के लॉग के 6 घंटे)।</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Late phase: MSHV इंजन</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced</source>
+        <translation>सेटिंग्स › उन्नत</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>हर अवधि, केवल late phase चालू होने पर</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>बंद करने पर, पहले से लोड इंजन पुनः आरंभ तक मेमोरी में रहता है।</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX समानांतर (तुलना)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Tools › परीक्षण और तुलना</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>JTDX खुला रहते हमेशा: हर अवधि डिकोड करने वाला पूरा प्रोग्राम</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>केवल परीक्षण के लिए।</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV समानांतर (तुलना)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>MSHV खुला रहते हमेशा: हर अवधि डिकोड करने वाला पूरा प्रोग्राम</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 डिकोडर</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › डिकोडिंग › Meteor scatter › MSK144 डिकोडर</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>केवल MSK144, हर ping पर; घने ping में बहुत अधिक</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>स्वचालित (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>केवल WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>केवल MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>केवल MSHV सबसे हल्का है, पर तब WSJT-X हर ping वास्तविक समय में डिकोड नहीं करता।</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>एक ping के frame जोड़ें (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>केवल MSK144, ping पर</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>चालू रखें: बंद में कमज़ोर ping खो जाते हैं।</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS डिस्प्ले: Auto (neural network)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS डिस्प्ले › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>हर MS अवधि के अंत में: क्लिक की तरह अधिकतम 4 क्षेत्र डिकोड</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS डिस्प्ले: Real time</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS डिस्प्ले › Real time</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>ping वाला MSK144: प्रति अवधि अधिकतम 12 ping, हर एक 2 प्रयास</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>अवधि के अंत का डिकोड और क्लिक वाला बने रहते हैं।</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS डिस्प्ले: MSK144 भी</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS डिस्प्ले › MSK144 भी (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>MS डिस्प्ले के साथ FSK441, JTMS और ISCAT में हर ऑडियो खंड पर</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>अकेले एक पुराने core से अधिक लेता है।</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2रा डिकोडर (N)</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>सेटिंग्स › उन्नत; ☰ › डिकोडिंग › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>केवल FSK441, हर अवधि</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>ड्यूल लिसनिंग SDR + रेडियो</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>SDR चालू रहते हमेशा: हर अवधि दूसरा चैनल डिकोड</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR दूसरा चैनल</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>दूसरे चैनल की हर अवधि</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>FSK441 में हल्का, MSK144 में भारी।</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF वाइड लिसनिंग (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Tools › HF वाइड लिसनिंग</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>हर चैनल की हर अवधि; «Fill» के साथ पूरा एक पुराना core तक</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>पुराने PC पर अधिकतम 2-4 FT8 चैनल; चैनल पर हर अतिरिक्त मोड (FT4, FT2) लगभग उतना ही और लेता है।</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>QMAP/MAP65 के लिए I/Q आउटपुट</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Tools › SDR से MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>MAP65 या QMAP खुला रहते</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>अन्य प्रोग्रामों के लिए TCI सर्वर</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Tools › अन्य प्रोग्रामों के सर्वर</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>केवल प्रोग्राम जुड़ा रहते</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>अन्य प्रोग्रामों के लिए rigctld सर्वर</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>केवल दूसरा प्रोग्राम माँगे तब</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>वॉटरफ़ॉल और स्पेक्ट्रम ड्रॉइंग</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>हमेशा; GPU के साथ video driver 30-75 MB लेता है</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>स्वचालित (उपयुक्त हो तो GPU)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>हमेशा GPU से</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>हमेशा CPU से</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>6 GB से कम RAM पर Automatic पहले से CPU से बनाता है।</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>पाठ ड्रॉइंग</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › दृश्य › FreeType से पाठ</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>हमेशा, हर बनाए पाठ पर; बदलाव अगली शुरुआत पर लागू</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>विंडो दृश्य</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › दृश्य › मुख्य विंडो व्यवस्था</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>हमेशा, डिकोड आते समय</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Compact</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 दृश्य (आवश्यक FT8)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>TX बॉक्स के नीचे मुझे कॉल करने वाले स्टेशन</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › दृश्य</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>हमेशा, सेकंड में 4 बार</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › सहायक उपकरण › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>हर 30 s, केवल 144 MHz से ऊपर और QO-100 पर नहीं</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>CALL3.TXT और LoTW हर दिन अपडेट करें</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › फ़ाइल › सूचियाँ और डेटाबेस</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>दिन में एक बार: डाउनलोड, मिलाना और दोबारा लिखना, थोड़ी देर मेमोरी शिखर के साथ</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>4 GB वाले PC पर दिन का एकमात्र बड़ा शिखर: बंद करके कभी-कभी हाथ से अपडेट कर सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>G7VRD से छूटे लोकेटर भरें</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>अधिकतम प्रति मिनट एक अनुरोध</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>पीला रेखांकन: ने मुझे सुना (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › दृश्य › रूप › Worked before</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>हर 10 मिनट एक अनुरोध और DM4X cluster</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter cluster</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>केवल सेटिंग्स फ़ाइल में (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>कनेक्ट रहते हमेशा, केवल पीला रेखांकन चालू होने पर</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporter spot भेजना</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>सेटिंग्स › रिपोर्टिंग</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>हर डिकोड पंक्ति cache में जाती है, हर 2 मिनट एक packet</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>आवृत्ति और मोड Cloudlog या Wavelog को भेजें</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>आवृत्ति या मोड बदलते समय प्रति सेकंड एक अनुरोध, नहीं तो प्रति मिनट एक</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: आपको किसने सुना (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › सहायक उपकरण › विंडो</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>केवल WSPR: हर प्रसारण के 5 मिनट बाद एक अनुरोध</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>WAV फ़ाइलें सहेजें</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › फ़ाइल › सहेजें</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>हर अवधि: ऑडियो की प्रति एक thread में लिखी जाती है</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>कोई नहीं</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>डिकोड वाली सहेजें</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>सभी सहेजें</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>CPU के लिए हल्का; छोटी डिस्क पर केवल डिकोड वाली सहेजें।</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>लॉग की दैनिक प्रति (पिछले 14 दिन)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › फ़ाइल › लॉग</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>हर घंटे, केवल लॉग बदला हो तो</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>verbose log में रेडियो CAT का विस्तार</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › फ़ाइल › Verbose log</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>पुनः आरंभ के बाद हमेशा: हर CAT poll पर एक पंक्ति</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>केवल रेडियो समस्या जाँचने के लिए।</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>NBMODES और उसके डिकोडरों को उच्च प्राथमिकता</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>सेटिंग्स › अतिरिक्त › धीमा PC</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>हर 10 s प्रक्रियाओं पर एक नज़र</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>पुराने PC पर अनुशंसित: antivirus या browser से अब डिकोड देर से नहीं होते।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27798,12 +38159,192 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>डिफ़ॉल्ट रूप से बंद। सामान्य और JTDX दृश्यों में फ़ाइल, दृश्य, डिकोड और बाकी मेन्यू नीली पट्टी में ☰ मेन्यू के बगल में भी दिखते हैं। यदि सब न समाएँ, तो केवल ☰ मेन्यू रहता है।</translation>
     </message>
+    <message>
+        <source>Main window</source>
+        <translation>मुख्य विंडो</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>स्वचालित (विंडो 1100 px से कम चौड़ी हो तो छिपा)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>हमेशा दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>हमेशा छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>मोड और बैंड पंक्तियाँ:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ऊपर नीली पट्टी के नीचे की मोड और बैंड पंक्तियाँ (सामान्य दृश्य)।&lt;/p&gt;&lt;p&gt;छिपी: दोनों पंक्तियाँ हटती हैं, डिकोड को ऊँचाई मिलती है, और नीली पट्टी पर मोड और बैंड सूचियाँ आती हैं। कौन से मोड और बैंड मिलें, वह दृश्य › मोड और बैंड बटन में ही चुनते हैं।&lt;/p&gt;&lt;p&gt;स्वचालित: विंडो 1100 px से संकरी हो तो छिपी, चौड़ी हो तो दिखती। यहाँ या दृश्य मेन्यू में हाथ से किया चुनाव हर चौड़ाई पर लागू रहता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>धीमा PC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>NBMODES और उसके डिकोडरों को उच्च प्राथमिकता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES और डिकोडर «सामान्य से ऊपर» प्राथमिकता पर, late decoding phase «सामान्य से नीचे» पर चलते हैं। पुराने PC पर antivirus स्कैन या browser से अब डिकोड देर से नहीं आते।&lt;/p&gt;&lt;p&gt;बंद: सब सामान्य प्राथमिकता पर, पहले की तरह।&lt;/p&gt;&lt;p&gt;2 या कम core वाले PC पर केवल NBMODES ऊपर जाता है: डिकोडर सामान्य प्राथमिकता पर रहते हैं, ताकि CAT प्रोग्राम भूखे न रहें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>रिसीव स्तर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>Vol RX अपने आप समायोजित करें (स्तर मीटर 30 dB के पास)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;केवल रिसीव के दौरान: औसत स्तर 24-36 dB से बाहर रहे तो हर दो अवधि में Vol RX स्लाइडर का अधिकतम 3 dB का एक कदम। प्रसारण वाली अवधियाँ नहीं गिनी जातीं। TCI AGC विकल्प के साथ नहीं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>साउंड कार्ड इनपुट saturate होने पर चेतावनी दें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vol RX से पहले अनेक सैंपल पूर्ण पैमाने पर पहुँचें तो status bar में संदेश (अधिकतम हर 5 मिनट)। Vol RX इसे ठीक नहीं कर सकता: रेडियो का USB/AF आउटपुट या Windows रिकॉर्डिंग स्तर घटाएँ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>ट्यून से ALC कैलिब्रेशन</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>कैलिब्रेशन के अंत में वांछित ALC रीडिंग (Tools › ट्यून से ALC कैलिब्रेट करें)। 30 % से नीचे रहें: उससे ऊपर NBMODES प्रसारण के दौरान Vol TX अपने आप घटाता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>ALC लक्ष्य:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>Tools › ट्यून से ALC कैलिब्रेट करें से शुरू करें: अधिकतम 25 s carrier (ट्यून) प्रसारित कर Vol TX बदलता है। CAT से ALC बताने वाला रेडियो चाहिए।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>अतिरिक्त UDP गंतव्य</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;अधिकतम 3 और प्रोग्राम जो रिपोर्टिंग टैब के UDP सर्वर जैसे ही UDP संदेश पाते हैं (जैसे बिना multicast के JTAlert, GridTracker और एक logger साथ)। संख्यात्मक पता या localhost, colon और पोर्ट।&lt;/p&gt;&lt;p&gt;केवल मुख्य UDP सर्वर सेट होने पर उपयोग।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>कमज़ोर स्टेशन (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>दूसरा स्टेशन कमज़ोर हो तो मेरा RR73 दोहराएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;थ्रेशोल्ड या उससे कम रिपोर्ट वाले स्टेशन को मेरे पहले RR73 (या RRR) के बाद Enable Tx चालू रहता है और RR73 फिर भेजा जाता है, ताकि खोया RR73 QSO अधूरा न छोड़े। स्टेशन 73 या RR73 भेजे, किसी और को कॉल करे या CQ करे तो तुरंत रुकता है। Multi Answer, Fox और Hound के साथ नहीं।&lt;/p&gt;&lt;p&gt;QSO एक ही बार, पहले RR73 पर लॉग होता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>इतनी या कम रिपोर्ट पर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>अतिरिक्त RR73:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>IU8LMC के Decodium 4.0 Core Shannon के विचार (GPLv3)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>कोई नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>उपयोग होंगे: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>उपयोग होंगे: %1 — अनदेखे (संख्यात्मक address:port नहीं, या 3 से अधिक): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>कोई नहीं</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>स्वचालित (इस छोटी स्क्रीन पर छिपा)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::listen::Panel</name>
     <message>
         <source>Receive options</source>
         <translation>रिसीव विकल्प</translation>
+    </message>
+    <message>
+        <source>Reception options</source>
+        <translation>रिसेप्शन विकल्प</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>डिकोडिंग</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>डिकोडर कितनी मेहनत करता है</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>सिग्नल सफ़ाई</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>डिकोडर से पहले ऑडियो बदलता है</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>दिखाने वाली पंक्तियाँ</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>न ऑडियो को न डिकोडर को छूता है</translation>
+    </message>
+    <message>
+        <source>SD decoder: always on</source>
+        <translation>SD डिकोडर: हमेशा चालू</translation>
     </message>
 </context>
 <context>
@@ -27826,6 +38367,2753 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>अभी तक कोई सूचना नहीं।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>पिछले दिनों की सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES उपयोग के पिछले 7 दिनों में से हर दिन की सेटिंग्स की एक प्रति रखता है। पीछे लौटने पर रेडियो, ऑडियो, प्रोफ़ाइल और सभी विकल्प बदल जाते हैं; लॉग और ALL.TXT नहीं बदलते।</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>दिन</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>कॉलसाइन</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>रेडियो</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>ऑडियो इनपुट</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>चुनी गई सेटिंग्स NBMODES के अगली बार शुरू होने पर लौट आएँगी।</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>इस दिन पर लौटें…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>मौजूदा सेटिंग्स रखें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>पिछली बार लौटने से पहले</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>आज, पहली शुरुआत (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>इन सेटिंग्स पर लौटें: %1?
+
+NBMODES अभी बंद होगा: इसे फिर से खोलें, वे मिल जाएँगी। मौजूदा सेटिंग्स सुरक्षित रहती हैं और इस सूची में बनी रहती हैं।</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES बंद करें और लौटें</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>सेटिंग्स फ़ाइल में लिखा नहीं जा सकता: कुछ भी नहीं बदला गया।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>इस PC में %1 कोर और %2 GB मेमोरी है।</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>पूर्ण FT8 डिकोडर के साथ डिकोड देर से आ सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>हल्का: लगभग एक चौथाई काम, भीड़ वाले बैंड पर लगभग 5% कम डिकोड।</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>पूर्ण: सभी डिकोड। यदि PC साथ न दे पाए, तो NBMODES अपने आप काम घटा देता है।</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>अभी उपयोग में: %1।</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>पूर्ण</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>हल्का</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>आपकी अपनी सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>आप इसे कभी भी बदल सकते हैं: ☰ › डिकोड › PC शक्ति › हल्का या पूर्ण FT8 डिकोडर…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>हल्का या पूर्ण FT8 डिकोडर</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>हल्का डिकोडर</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>पूर्ण डिकोडर</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>जैसा है वैसा रहने दें</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>ठीक है</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सहेजें</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>सभी सहेजें</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>खोलें</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>हाँ(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>सभी के लिए हाँ(&amp;A)</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>नहीं(&amp;N)</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>सभी के लिए नहीं(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>निरस्त करें</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>पुनः प्रयास करें</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>अनदेखा करें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>खारिज करें</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>सहायता</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>रीसेट करें</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>डिफ़ॉल्ट पुनर्स्थापित करें</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>नेटिव CAT: CAT पोर्ट के RTS पर PTT, Handshake Hardware के साथ काम नहीं करता, None चुनें</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>नेटिव CAT: रेडियो कनेक्ट नहीं है</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>नेटिव CAT: रेडियो पर split समर्थित नहीं, Split संचालन &quot;Fake It&quot; चुनें</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>नेटिव CAT: रेडियो पर split चालू है और वह इसे बंद करने से मना करता है</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>MS मैक्रो (MSHV जैसे)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>क्षेत्र के अनुसार मैक्रो:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>क्षेत्र %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>JTMS, FSK441, ISCAT, JT6M के लिए मैक्रो विकल्प:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>रिपोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>ग्रिड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ और क्रम संख्या</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>मेरा कॉल = %M   उनका कॉल = %T   रिपोर्ट (RST या RSQ) = %R
+4 अक्षर लोकेटर = %G4   6 अक्षर लोकेटर = %G6
+यादृच्छिक QRG = %QRG   क्रम संख्या = %N
+मेरा suffix = %O   उनका suffix = %H
+अलग करने वाला अंक + मेरा suffix = %SO   अलग करने वाला अंक + उनका suffix = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>डिफ़ॉल्ट मैक्रो सेट करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>JTMS, FSK441, ISCAT, JT6M के मैक्रो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>MSKMS के मैक्रो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>मैक्रो में उपयोग के मान</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>&quot;RSQ और क्रम संख्या&quot; के साथ %R: पठनीयता 1-5, शक्ति और गुणवत्ता 1-9 (MSHV की तरह, डिफ़ॉल्ट 599)।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>TX RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N, 3 अंकों में भेजा जाता है (001); &quot;RSQ और क्रम संख्या&quot; वाले हर लॉग किए QSO पर एक बढ़ता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>क्रम संख्या:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>डायल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: जहाँ आप सुनते हैं वहाँ के 3 kHz अंक (जैसे 144.370 के लिए 370)। खाली: वर्तमान आवृत्ति के kHz अंक।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES में छह Tx पंक्तियाँ हैं: Tx7 (MSHV की तरह QRG वाला CQ) यहाँ रखा जाता है; QRG के साथ CQ कॉल करने के लिए वह मैक्रो Tx6 में रखें। NBMODES का स्वचालित क्रम इन मैक्रो के संदेशों का अनुसरण करता है (रिपोर्ट, RSQ या लोकेटर)।</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>यह मान्य कंप्यूटर नाम या IP पता नहीं है।</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>यह IPv4 पता मान्य नहीं: 0 से 255 तक की चार संख्याएँ चाहिए, जैसे 192.168.1.10।</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>यह IPv6 पता मान्य नहीं।</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>IPv6 पता वर्ग कोष्ठक में लिखें: [address]:port।</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>पता वर्ग कोष्ठक के बिना लिखें।</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>पोर्ट 1 से 65535 तक की संख्या होनी चाहिए।</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>यहाँ केवल पता लिखें; पोर्ट का अपना फ़ील्ड है।</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>सर्वर का नाम या पता नहीं है।</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>यहाँ IP पता चाहिए: नाम काम नहीं करते (यह कंप्यूटर: 127.0.0.1)।</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>यह multicast group है: यहाँ एक कंप्यूटर का पता चाहिए।</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>यह multicast group समर्थित नहीं (अस्पष्ट Ethernet पता)। दूसरा चुनें, जैसे 239.255.0.1।</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>इस पते पर कुछ नहीं भेजा जा सकता।</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation># के बाद रिसीवर संख्या लिखें, जैसे #2।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>सर्वर चालू हो तो नए पैरामीटर से अपने आप पुनः आरंभ होता है। अन्य प्रोग्रामों से प्रसारण और TX ऑडियो अवरुद्ध रहते हैं।</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>RX ऑडियो माँगने वाले प्रोग्रामों को भेजें</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>डिफ़ॉल्ट 41001। रेडियो के TCI सर्वर का पोर्ट (ExpertSDR 40001, Thetis 50001) या rigctld सर्वर का नहीं।</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>पोर्ट:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>केवल यह PC (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>स्थानीय नेटवर्क (आपके घर के नेटवर्क के PC)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>केवल यह PC सुरक्षित विकल्प है। स्थानीय नेटवर्क घर के दूसरे PC के logger या skimmer को भी जुड़ने देता है।</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>यहाँ सुनें:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>चेतावनी: आपके स्थानीय नेटवर्क का हर PC बिना पासवर्ड जुड़ सकता है, RX ऑडियो ले सकता है और, नीचे अनुमति हो तो, आवृत्ति बदल सकता है। सार्वजनिक पते अस्वीकृत हैं, पर यह पोर्ट router पर कभी न खोलें। Windows पूछ सकता है कि NBMODES को firewall से निकलने दें: केवल निजी नेटवर्क के लिए अनुमति दें।</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>audio_start माँगने वाले प्रोग्राम NBMODES का रिसीव ऑडियो अपने चुने प्रारूप में पाते हैं।</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>केवल पढ़ना (आवृत्ति, मोड, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>पढ़ें और आवृत्ति बदलें</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>दोनों स्थितियों में प्रसारण, TX ऑडियो, मोड और split NBMODES के पास रहते हैं।</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-bit पूर्णांक</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-bit पूर्णांक</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-bit पूर्णांक</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-bit float</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>डिफ़ॉल्ट ऑडियो:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>वह प्रारूप जो प्रोग्राम को मिलता है जब तक वह दूसरा न माँगे। अधिकतर TCI प्रोग्राम अपना चुनते हैं; 48000 Hz, 32-bit float, stereo ExpertSDR का है।</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>पोर्ट %1, %2 और %3 के बीच नहीं है।</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>पोर्ट %1 रेडियो के TCI सर्वर का पोर्ट है: दूसरा चुनें (डिफ़ॉल्ट 41001)।</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>पोर्ट %1 पहले से NBMODES rigctld सर्वर उपयोग कर रहा है।</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>पोर्ट %1 इस कंप्यूटर पर पहले से दूसरा प्रोग्राम उपयोग कर रहा है।</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>अन्य प्रोग्रामों के लिए TCI सर्वर (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>अन्य प्रोग्रामों के लिए TCI सर्वर (ws://%1:%2, स्थानीय नेटवर्क)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <location filename="../widgets/NbmSafeResult.hpp" line="1"/>
+        <source>Not enough memory</source>
+        <translation>पर्याप्त मेमोरी नहीं</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 ([USB 2] पोर्ट)</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>खाली = स्वचालित खोज</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>नेटवर्क से RTL-SDR (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Stereo साउंड कार्ड (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV फ़ाइल</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>SDR से MAP65 और QMAP</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>रिसीवर</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>प्रस्तावित दर पर्याप्त है: अधिक दर केवल अधिक CPU लेती है</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>सैंपल दर</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>ब्राउज़ करें…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>DLL विंडो</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>DLL की विंडो दिखाता है, जहाँ gain और antenna सेट होते हैं</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>बैंड</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>केंद्र</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 और QMAP 43 kHz नीचे और ऊपर रिसीव करते हैं</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>हवा पर आवृत्ति घटा रिसीवर की आवृत्ति: 144 से 28 MHz transverter के लिए 116। 0 = कोई transverter नहीं</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Transverter oscillator (0 = नहीं)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>प्रोग्राम</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>QMAP खोलें</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>MAP65 खोलें</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>I/Q भेजें</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>इनमें से कोई खुला हो तो, इस विंडो के बंद होने पर भी, केंद्र के आसपास 96 kHz I/Q MAP65 और QMAP को भेजता है। यहाँ से खोलने पर अपने आप चालू होता है</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>स्थिर स्तर, सूर्य और चंद्रमा का noise मापने के लिए</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>सामान्यतः स्तर noise के अनुसार रहता है, ताकि MAP65 और QMAP सर्वश्रेष्ठ काम करें, पर उनका दिखाया noise कभी नहीं बदलता</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>यही</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>दूसरा, IP पता:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>कंप्यूटर</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>फ़ाइल या DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>साउंड कार्ड</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>पता</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>%1 पर रिसीवर</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>इस बैंड के लिए बहुत अधिक</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>उस कंप्यूटर पर: नेटवर्क से इनपुट, पोर्ट %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>यह खुला है</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>पहले से खुला (या पोर्ट %1 दूसरा प्रोग्राम उपयोग कर रहा है)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>इसके स्टेशन «सक्रिय स्टेशन» में तभी आते हैं जब NBMODES Q65 में हो</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 पहले से खुला है, पर यहाँ से नहीं: बंद करके फिर दबाएँ</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>NBMODES फ़ोल्डर में नहीं मिला</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>शुरू नहीं हुआ: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>खुल रहा…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>तैयार</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>बंद: MAP65 या QMAP खोलने पर शुरू होता है।</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>तैयार: रिसीवर MAP65 या QMAP के साथ खुलता है।</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>दूसरे कंप्यूटर का IP पता लिखें, जैसे 192.168.1.20।</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>चल रहा: %1, %2, केंद्र %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, noise %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 packets/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>फ़ाइल › SDR रिसीव स्रोत</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>DLL की विंडो में</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>पते में gain=</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Noise बहुत कम: रिसीवर का gain बढ़ाएँ (%1)।</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Noise बहुत अधिक: रिसीवर का gain घटाएँ (%1)।</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 केवल %2 देता है: MAP65 और QMAP को कम से कम 96 kS/s चाहिए। अधिक सैंपल दर चुनें।</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>दोबारा कोशिश के लिए «MAP65 खोलें» या «QMAP खोलें» दबाएँ।</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES प्रसारण कर रहा है: खत्म होते ही रिसीवर खुलता है।</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>रेडियो उत्तर नहीं देता (CAT): NBMODES उसकी आवृत्ति नहीं जानता और MAP65 व QMAP को कुछ नहीं भेजता।</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>रेडियो कनेक्ट नहीं (CAT): यह आवृत्ति गलत हो सकती है।</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>बैंड से बाहर: रेडियो %1 पर है। उसे %2 पर ट्यून करें, अधिकतम %3 kHz दूर।</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>बैंड से बाहर: रिसीवर %1 पर है और %2 तक नहीं पहुँचता। या मुख्य रिसेप्शन या HF वाइड लिसनिंग उसे उपयोग कर रही है, या transverter oscillator गायब है।</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>दूसरे कंप्यूटर का पता मान्य नहीं: उसका IP पता लिखें।</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>रिसीवर के सैंपल की प्रतीक्षा…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>अपने रिसीवर का ExtIO DLL चुनें: निर्माता देता है (ExtIO_….dll)।</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>फ़ाइल मौजूद नहीं।</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1-bit DLL: NBMODES उसे सीधे खोलता है।</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32-bit DLL: NBMODES उसे अपने nbm-extio32.exe प्रोग्राम से खोलता है।</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32-bit DLL: NBMODES का nbm-extio32.exe प्रोग्राम चाहिए, जो गायब है। NBMODES फिर इंस्टॉल करें।</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64-bit DLL: 64-bit NBMODES चाहिए।</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>यह फ़ाइल इस कंप्यूटर का DLL नहीं है।</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>SDRplay API मिला।</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>SDRplay API नहीं मिला: %1 से SDRplay API 3.x इंस्टॉल करें, फिर यहाँ लौटें।</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>I/Q ड्राइवर मिला (FTD3XX)।</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll नहीं मिला: Icom USB I/Q पैकेज इंस्टॉल करें (NBMODES का drivers\icom-ic7610-usb-iq फ़ोल्डर)।</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>IC-7610 अकेले केवल HF और 50 MHz रिसीव करता है: इस बैंड के लिए नीचे transverter oscillator लिखें।</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>रेडियो का Main %2 के %1 kHz के भीतर रखें।</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>केंद्र रेडियो का है: उसे (DDS) %2 के %1 kHz के भीतर ट्यून करें।</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>पहले rtl_tcp शुरू करें। पता न हो तो: यही कंप्यूटर, पोर्ट 1234।</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>पहले SpyServer शुरू करें। पता न हो तो: यही कंप्यूटर, पोर्ट 5555।</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>साउंड कार्ड का नाम या उसका हिस्सा लिखें।</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES यह रिसीवर ट्यून नहीं करता: उसके प्रोग्राम से %1 पर ट्यून करें।</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>I/Q रिकॉर्डिंग, परीक्षण के लिए: MAP65 और QMAP उपयोग करने को असली रिसीवर चुनें।</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>यह रिसीवर MAP65 और QMAP के लिए बहुत संकरा है: दूसरा चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>स्टेशन</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotator</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>अभी</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Azimuth</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>घुमाएँ</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>रोकें</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>शक्ति मीटर (रेडियो से)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>शक्ति</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>रोटेटर बंद।</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>रोटेटर सेटिंग्स…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Amplifier और antenna switch: अगले चरण में।</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>रोटेटर उत्तर नहीं देता: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>DX की ओर (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>लंबा पथ (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>कोई DX चयनित नहीं</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, कोई लोकेटर नहीं</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>रीडिंग बंद: सेटिंग्स › रेडियो › «PWR और SWR पढ़ें और दिखाएँ»।</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>मान केवल TX में। ALC यदि रेडियो भेजता है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>Club Log ने credentials अस्वीकृत किए: जाँचें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>दोबारा डाउनलोड से पहले कुछ मिनट रुकें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>परीक्षण मोड में कोई सर्वर नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>मेरा कॉल सेट नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>Club Log credentials गायब</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>नेटवर्क त्रुटि %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>उत्तर समझ नहीं आया (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>Club Log ने अस्वीकृत किया (HTTP %1): credentials जाँचें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>डाउनलोड हो रहा…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>पिछला डाउनलोड: %1 UTC — %2 DXCC काम किए, %3 पुष्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>कभी डाउनलोड नहीं हुआ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>पिछला प्रयास: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(सिस्टम keychain में सहेजा)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>Club Log DXCC स्थिति और Telegram अलर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>Club Log DXCC स्थिति और Telegram अलर्ट…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>Club Log से DXCC स्थिति</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>Club Log से DXCC स्थिति डाउनलोड करें (शुरू होने पर और हर 6 घंटे)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>प्रति बैंड काम किए और पुष्ट DXCC, कागज़ी QSL और अन्य प्रोग्रामों के QSO सहित, ATNO और नए बैंड अलर्ट के लिए स्थानीय लॉग से जोड़े जाते हैं। लॉग अपलोड के Club Log credentials (ई-मेल, application password, API key) या Club Log API token उपयोग करता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>अभी डाउनलोड करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>Club Log credentials…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>Telegram अलर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>DXCC अलर्ट Telegram को भेजें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>नया DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>बैंड पर नया DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (@BotFather से)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>आपका user number, या @channel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>Bot token:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Chat ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>@BotFather से bot बनाएँ और उसे एक बार संदेश भेजें; chat ID आपका Telegram user number है। token केवल सिस्टम keychain में रहता है, सेटिंग्स फ़ाइल या लॉग में कभी नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>परीक्षण</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>token भूलें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>कोई सिस्टम keychain नहीं: credentials केवल इस सत्र तक रहते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>token keychain से हटाया गया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>bot token मान्य नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>chat ID मान्य नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>परीक्षण मोड में कोई Telegram सर्वर नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>भेज रहा…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>परीक्षण संदेश: DXCC अलर्ट यहाँ आएँगे।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>परीक्षण: संदेश भेजा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>परीक्षण विफल: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>Club Log credentials (सिस्टम keychain)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>ई-मेल:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>Application password:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>Application API key:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API token (cl_…, वैकल्पिक):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>Club Log पर QSO अपलोड में भी यही credentials उपयोग होते हैं। खाली फ़ील्ड सहेजा मान रखते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>सिस्टम keychain ने credentials स्वीकार नहीं किए।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>सिस्टम keychain ने bot token स्वीकार नहीं किया।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>Telegram अलर्ट के लिए मान्य bot token और chat ID चाहिए।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>अमान्य bot token या chat ID</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>कतार भरी, बाद में कोशिश करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>भेजा गया</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>नेटवर्क त्रुटि %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>परीक्षण मोड में कोई सर्वर नहीं</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>रुकें</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES उत्तर नहीं दे रहा</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>प्रसारण रोका गया (PTT और ऑडियो छोड़े गए)। यह अपने आप फिर शुरू नहीं होगा: NBMODES ठीक होने पर Enable TX बंद रहता है।</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>चेतावनी: मैंने प्रसारण रोकने की कोशिश की पर रेडियो ने पुष्टि नहीं की। अभी रेडियो को हाथ से रिसीव पर करें।</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES ने %1 s से उत्तर नहीं दिया।</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>support पैकेज यहाँ बनाया:
+%1
+आप क्या कर रहे थे, कुछ शब्दों में लिखकर IC8TEM को भेजें।</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>support पैकेज नहीं बन सका (NBMODES के फिर चलने पर सहायता मेन्यू)।</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>चेतावनी: रेडियो से प्रसारण माँगा गया था। बंद होने से पहले NBMODES PTT छोड़ने की कोशिश करता है; रेडियो प्रसारण पर रहे तो उसे हाथ से रिसीव पर करें।</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>प्रोग्राम बंद करें?
+
+बंद करें: NBMODES अभी बंद होता है (विंडो, बैंड और मोड के हाल के बदलाव शायद न सहेजें)।
+रुकें: और समय दें; NBMODES ठीक होने पर यह संदेश अपने आप हट जाता है।</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>PTT छूटने की पुष्टि नहीं हो सकी: रेडियो अब भी प्रसारण कर रहा हो सकता है।
+
+अभी रेडियो को हाथ से रिसीव पर करें (या बंद करें)।</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>%1 लिखा नहीं जा सकता</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>सेटिंग्स, पासवर्ड, API key, token और ई-मेल पतों के बिना</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>प्रोग्राम संस्करण, Windows, RAM, CPU, स्क्रीन, साउंड कार्ड, रेडियो और पोर्ट</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>verbose log के विकल्प</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>क्रैश का मेमोरी snapshot (उस क्षण प्रोग्राम क्या कर रहा था)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>मेमोरी snapshot अपवाद है: इसे छाना नहीं जा सकता और इसमें मेमोरी के टुकड़े हो सकते हैं, पासवर्ड सहित।</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>क्रैश का मेमोरी snapshot शामिल करें (इसमें पासवर्ड हो सकते हैं)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>क्रैश रिपोर्ट</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>verbose log</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1, केवल पिछले %2)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>शामिल नहीं: ADIF लॉग, WAV रिकॉर्डिंग, ALL.TXT, डेटाबेस, पासवर्ड और keys। आपका Windows उपयोगकर्ता फ़ोल्डर %USERPROFILE% लिखा जाता है। कुछ नहीं भेजा जाता: फ़ाइल आप भेजते हैं।</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>Support पैकेज</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>काम न करने पर IC8TEM को भेजने के लिए .zip फ़ाइल। इसमें होगा:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>फ़ाइल: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>फ़ोल्डर बदलें…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>पैकेज बनाएँ</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>support पैकेज का फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>तैयार। यह फ़ाइल IC8TEM को भेजें (कुछ भेजा नहीं गया):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>फ़ोल्डर खोलें</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>support पैकेज तैयार हो रहा…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>अपठनीय उत्तर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: डाउनलोड विफल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: अमान्य फ़ाइल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 नए)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (%2 नए)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>अनुपलब्ध या बहुत छोटे स्रोत: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>पिछले CALL3.TXT से: %1 (+%2, 6 अक्षरों वाले)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>हवा पर सीखे लोकेटर: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>सुधारे लोकेटर: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>CALL3.TXT लिखना विफल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 कॉलसाइन — %2। पिछला CALL3.bak में है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>बैंड रोटेशन सुनना (केवल RX)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>बिना निगरानी सुनने के लिए (जैसे रात में, PSK Reporter पर spot के साथ): हर N अवधि पर बैंड बदलता है, रात, दिन और आपके लोकेटर की grey line से चुना। SQ5WBW के BANDHOPPER का विचार।</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>रात</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>सूर्योदय grey line</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>दिन</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>सूर्यास्त grey line</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>लोकेटर %1: आज सूर्य न उगता है न डूबता है। अभी: %2।</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>लोकेटर %1: सूर्योदय %2 UTC, सूर्यास्त %3 UTC। अभी: %4।</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>सेटिंग्स › सामान्य में लोकेटर सेट करें: सूर्योदय और सूर्यास्त के लिए आवश्यक।</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>हर बैंड पर अवधियाँ</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>सूर्योदय और सूर्यास्त के आसपास grey line</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>रात</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>सूर्योदय</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>दिन</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>सूर्यास्त</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>बैंड रोटेशन सुनना चालू होने पर प्रसारण बंद रहता है: Enable Tx, ट्यून और CQ बंद। बैंड केवल अवधि के अंतिम डिकोड के बाद बदलता है, प्रसारण के दौरान कभी नहीं।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>QSO हटाया: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>छूटे CQ</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>किसने CQ कॉल किया और उस बैंड पर लॉग में नहीं है (केवल यह विंडो खुली रहने पर जुटाया, अधिकतम %1)। डबल-क्लिक: डिकोड पंक्ति पर डबल-क्लिक की तरह कॉल करें।</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>कॉल</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>बैंड</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>सुना</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>पिछली बार सुना</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n स्टेशन</numerusform>
+            <numerusform>%n स्टेशन</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>मोड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>नाम (लॉग)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>%1 पर नहीं मिला</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>पता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>ई-मेल</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>QRZ.com पहुँच…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>QRZ.com XML सदस्यता का उपयोगकर्ता और पासवर्ड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>QRZ.com पहुँच</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>नाम, पता और लोकेटर QRZ.com XML सेवा से आते हैं, जिसके लिए QRZ.com XML सदस्यता चाहिए। पासवर्ड सिस्टम keychain में रहता है, सेटिंग्स फ़ाइल में कभी नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>QRZ.com पर आपका कॉलसाइन</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>सहेजा गया – रखने के लिए खाली छोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com पासवर्ड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>उपयोगकर्ता:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>पासवर्ड:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>उपयोगकर्ता खाली और सहेजें: QRZ.com पहुँच हटाई जाती है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>सिस्टम keychain उपलब्ध नहीं: पासवर्ड सहेजा नहीं जा सकता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>पहुँच हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>अधिक: दृश्य › कॉलसाइन जानकारी</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH पहुँच…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com (निःशुल्क) का उपयोगकर्ता और पासवर्ड, QRZ.com कॉन्फ़िगर न होने पर उपयोग</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH पहुँच</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>नाम, पता और लोकेटर HamQTH.com (निःशुल्क खाता) से आते हैं, QRZ.com कॉन्फ़िगर न होने पर उपयोग। पासवर्ड सिस्टम keychain में रहता है, सेटिंग्स फ़ाइल में कभी नहीं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH पर आपका उपयोगकर्ता नाम</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH पासवर्ड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>उपयोगकर्ता खाली और सहेजें: HamQTH पहुँच हटाई जाती है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>कॉन्फ़िगर नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>कोई उत्तर नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>HamQTH पहुँच अस्वीकृत: %1</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: %2 पर नया (%3 पर काम किया, LoTW पर पुष्ट)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: %2 पर नया (%3 पर काम किया, पुष्ट नहीं)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: %2 पर LoTW पर पुष्ट</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: %2 पर काम किया, पुष्ट नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC काम किया %1, LoTW पर पुष्ट %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: नया DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m ionoscatter (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP ionoscatter (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m ionoscatter (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m और 2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1.25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz tropo और rain scatter (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>TX सिग्नल %1 Hz तक पहुँचता है: ~%2 Hz से ऊपर रेडियो का SSB फ़िल्टर ऊपरी टोन काटता है, Tx Hz घटाएँ</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>5 GHz से ऊपर 15 s के साथ Max Drift 0: aircraft scatter Doppler को Max Drift 50 चाहिए</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>EME पर 15 s अवधि अनुशंसित नहीं: 60 s उपयोग करें</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz इस PC के लिए चौड़ा है: डिकोडिंग अधिक समय लेती है, 100-200 Hz सामान्यतः पर्याप्त</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>सेटिंग्स खोजें (जैसे PTT, serial पोर्ट, UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>एक या अधिक शब्द लिखें: सूची मेल खाती सेटिंग्स दिखाती है; कोई चुनें तो उसका टैब खुलता है और फ़ील्ड चमकता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(कुछ नहीं मिला)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>डिकोड इतिहास (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>कॉलसाइन (पूरा शब्द) या संदेश के शब्द</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>कॉलसाइन या पाठ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>सभी बैंड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>बैंड:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>खाली = सभी मोड। «Q65» Q65-60A, Q65-30B... भी ढूँढता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>मोड:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>से (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>तक:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>केवल प्राप्त पंक्तियाँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>खोजें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>CSV निर्यात…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>खोजें दबाने पर ही ALL.TXT पढ़ता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>बैंड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>मोड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>संदेश</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>%1 में कोई ALL.TXT नहीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>रोकें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>खोज रहा…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>%2 फ़ाइल में %1 पंक्तियाँ मिलीं, %3 पंक्तियाँ पढ़ीं</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — दिखाई: नवीनतम %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — %1 से %2 तक</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — सर्वश्रेष्ठ सिग्नल %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (रोका)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>CSV निर्यात</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV फ़ाइलें (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>%1 लिखा नहीं जा सकता</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>%2 में %1 पंक्तियाँ लिखीं</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: SmartSDR आपकी slice को जो DAX चैनल देता है वह &quot;DAX RX&quot; डिवाइस का होना चाहिए, और कोई DAX डिवाइस Windows का डिफ़ॉल्ट साउंड डिवाइस न हो।</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>SmartSDR DAX साउंड कार्ड मिले: %1।</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: DAX साउंड कार्ड नहीं मिले। SmartSDR और DAX शुरू करें, फिर Refresh दबाएँ।</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>दूरी इकाई</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>किलोमीटर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>मील</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(सामान्य वाला वही बॉक्स)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>क्षेत्र के अनुसार मैक्रो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>क्षेत्र %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>JTMS, FSK441, ISCAT, JT6M के लिए मैक्रो विकल्प</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>रिपोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>ग्रिड</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ और क्रम संख्या</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>TX RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>«RSQ और क्रम संख्या» (%R) के साथ भेजा RSQ, MSHV की तरह: R 1-5, S और Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>संख्या</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>क्रम संख्या (%N); «RSQ और क्रम संख्या» वाले हर लॉग किए QSO पर एक बढ़ती है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>MSK144, FT8, FT4, Q65, JT65 के लिए मैक्रो विकल्प</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>गतिविधि प्रकार</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>मानक</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Field Day आदान-प्रदान</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Roundup आदान-प्रदान</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>उन्नत › विशेष संचालन गतिविधि वाला वही विकल्प (एक सेटिंग, दो जगह)। Fox और Hound प्रोग्राम के साथ रहते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>स्थान-धारक</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>मेरा कॉल = %M   उनका कॉल = %T   रिपोर्ट (RST या RSQ) = %R   4 अक्षर लोकेटर = %G4
+6 अक्षर लोकेटर = %G6   सुनने की आवृत्ति (QRG) = %QRG   क्रम संख्या = %N
+मेरा suffix = %O   उनका suffix = %H   अलग करने वाला अंक + मेरा suffix = %SO   अलग करने वाला अंक + उनका suffix = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>संदेश बनाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>दूसरे स्टेशन के रूप में K1ABC के साथ मैक्रो के संदेश फिर दिखाता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>JTMS, FSK441, ISCAT, JT6M के मैक्रो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>डिफ़ॉल्ट मैक्रो सेट करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>MSK144, FT8, FT4, Q65, JT65 के मैक्रो</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>Fox या Hound के साथ संदेश प्रोग्राम बनाता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>पंक्ति खाली रहती है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>कुछ अक्षर FSK441, JT6M, JTMS या ISCAT में नहीं भेजे जाते।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 खाली है: पंक्ति खाली रहती है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 FT8 में प्रारूप से बाहर है: यह free text बनता है और Auto Seq इसे नहीं पहचानता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 FT8 में प्रारूप से बाहर है: यह 13 अक्षरों का free text («%2») बनता है और Auto Seq इसे नहीं पहचानता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 मानक संदेश है पर उस प्रकार का नहीं जो इस पंक्ति को चाहिए (Tx2 रिपोर्ट, Tx3 R + रिपोर्ट, Tx4 RRR या RR73, Tx5 73, Tx6 और Tx7 CQ): Auto Seq इसे यहाँ नहीं पहचानता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>सहेज सकते हैं, पर मुख्य विंडो में Tx पंक्ति लाल रूपरेखा में रहती है और प्रसारण से पहले चेतावनी आती है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>कमांड:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>जैसे sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>भेजें</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>स्क्रॉल रोकें</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>«DX de» पंक्ति पर डबल-क्लिक: QSY और DX कॉल, TX कभी नहीं</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>कॉपी</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(कनेक्शन की प्रतीक्षा)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>कनेक्ट</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>डिस्कनेक्ट</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>डिस्कनेक्ट करें</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>कनेक्ट करें</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(छिपा)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>विमान डेटा</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>विमान डेटा: airplanes.live, VHF e Superiori और OpenSky से आदान-प्रदान</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>सेवा</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>अनुरोध</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>समय</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Byte</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>शेष सीमा</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>कोड</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>उड़ान</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>स्थिति</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>ऊँचाई ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>गति kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Track</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>आयु</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>परिणाम</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>नियंत्रण तालिका</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>प्राप्त पाठ</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live और OpenSky HTTPS उपयोग करते हैं: डेटा encrypted जाता है, पर प्रोग्राम उसे स्पष्ट पढ़ता है (सादा JSON)। VHF e Superiori HTTP उपयोग करता है: कुछ encrypted नहीं। केवल OpenSky access token अपठनीय है; token, पासवर्ड और secrets यहाँ हमेशा छिपे रहते हैं।</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>केवल उपयोग हुए</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>रोकें</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>दिखाया हुआ रखें; नए आदान-प्रदान नहीं जुड़ते</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>कॉपी</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>अगले आदान-प्रदान की प्रतीक्षा (Aircraft scatter चालू रहते हर 30 s)।</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(खाली उत्तर)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… 256 KB पर काटा</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>उपयोग हुआ</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>उपयोग: %1 पर विंडो</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>छोड़ा: स्थिति नहीं</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>छोड़ा: ज़मीन पर</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>छोड़ा: ऊँचाई नहीं</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>छोड़ा: 5000 ft से नीचे</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>छोड़ा: 60 kt से नीचे</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>कोई विमान नहीं: खाली उत्तर</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>कोई विमान नहीं: उत्तर पढ़ा नहीं जा सकता (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>उत्तर में %1 विमान, %2 विंडो के लिए उपयोग%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (पहले %1 दिखाए)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: विमान स्रोत</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: विमान स्रोत (AirScout की .feed फ़ाइल)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>आयात नहीं हुआ।</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>आयात: सर्वर %1, उपयोगकर्ता %2, पासवर्ड %3।</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>गायब</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>केवल आरक्षित के रूप में: जब airplanes.live ने 2 मिनट से उत्तर न दिया हो, फिर OpenSky। पासवर्ड केवल सिस्टम keychain में रहता है, सेटिंग्स या लॉग में कभी नहीं।&lt;br&gt;&lt;b&gt;चेतावनी:&lt;/b&gt; यह सर्वर बिना encryption के HTTP उपयोग करता है, इसलिए पासवर्ड नेटवर्क पर पठनीय जाता है। ऐसा पासवर्ड उपयोग न करें जो आप कहीं और करते हैं।</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>.feed फ़ाइल आयात करें…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>VHF e Superiori feed फ़ाइल</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>AirScout feed (*.feed);;सभी फ़ाइलें (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>फ़ाइल पढ़ी नहीं जा सकती।</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>यह Virtual Radar Server की मान्य .feed फ़ाइल नहीं (%1)।</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>उपयोगकर्ता गायब</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>आयात हुआ। NBMODES को अब .feed फ़ाइल नहीं चाहिए; उसे निजी रखें।</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>केवल इस सत्र के लिए आयात: कोई सिस्टम keychain नहीं।</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Aircraft scatter बंद (सहायक उपकरण › Aircraft scatter): कोई आदान-प्रदान नहीं।</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Aircraft scatter 144 MHz से ऊपर काम करता है: इस बैंड पर कोई आदान-प्रदान नहीं।</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>QO-100 पर Aircraft scatter रुका: कोई आदान-प्रदान नहीं।</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>मेरा लोकेटर गायब (सेटिंग्स): कोई आदान-प्रदान नहीं।</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>DX लोकेटर गायब: DX लोकेटर भरने तक कोई आदान-प्रदान नहीं।</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>हर 30 s पर आदान-प्रदान। क्रम: airplanes.live, फिर VHF e Superiori, फिर OpenSky।</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>हर 30 s पर आदान-प्रदान। क्रम: airplanes.live, फिर OpenSky।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>कॉलसाइन, ग्रिड और देश हाइलाइट करें</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>मेल खाते डिकोड हर दृश्य में नीचे चुने रंग में तिरछे बड़े अक्षरों में लिखे जाते हैं। मुझे कॉल करने वाली पंक्तियाँ लाल रहती हैं।</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>सूची चालू</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>कॉलसाइन</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>कॉमा या space से अलग करें; * = कोई भी अक्षर, जैसे 3Y*, */P। IC8TEM से IC8TEM/P और EA8/IC8TEM भी मेल खाते हैं</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>ग्रिड</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>संदेश में लिखा ग्रिड, जैसे JN*, KN05। 6 अक्षर का ग्रिड अपने 4 अक्षर वर्ग से भी मेल खाता है, क्योंकि FT8 संदेश केवल 4 अक्षर ले जाते हैं</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>देश</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>DXCC सूची जैसे नाम या prefix, कॉमा से अलग, जैसे Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>रंग…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>हाइलाइट डिकोड का रंग</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>हाइलाइट डिकोड कैसा दिखता है</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>सिग्नल</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>पंक्तियाँ</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>फ़िल्टर</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>और…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>गहराई</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>डिकोडिंग गहराई</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>और (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>अन्य सभी रिसेप्शन विकल्प; संख्या बताती है कितने डिफ़ॉल्ट से अलग हैं</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Satellite: QO-100 अब औरों जैसा बैंड है, रेडियो कर सके तो full duplex में। FT4 में नया RS-44 बैंड स्वचालित Doppler के साथ (CE3SX)।</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>दो प्रकार की प्रोफ़ाइल: पहले जैसी हल्की, और पूरी, जो रेडियो, ऑडियो और सभी सेटिंग्स भी बदलती हैं (IZ5MMT, IU1MJS, IT9RWB)।</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>FT8 में चलते-चलते स्टेशन बदलें: आपका क्लिक तुरंत हवा पर जाता है, 4.5 सेकंड की सीमा के बिना। Multi Answer चालू हो तो आपका क्लिक किया स्टेशन पहले (IU1DOF)।</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>लॉग: Multi Answer QSO बिना Log QSO विंडो के, अलग ADIF फ़ाइल में भी सहेजे जा सकते हैं (DK5EW)। NBMODES पहले काम किए जानने को दूसरे प्रोग्राम का लॉग पढ़ सकता है (IW1DQS)।</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>रेडियो या ऑडियो उत्तर न दे: Monitor फिर भी चालू होता है, साउंड कार्ड अपने आप पुनः आरंभ होता है और सूचनाएँ हर दृश्य में दिखती हैं (IK0NHT)।</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>हर दृश्य में: DX साफ़ करें बटन, छोड़ा Tx1 छोड़ा रहता है, वॉटरफ़ॉल की RX और TX रेखाएँ अपनी पसंद से (CE3SX)। F1 पाठ खोज के साथ NBMODES मैनुअल खोलता है।</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO और IC-7610 MAP65 और QMAP के लिए भी। Q65: सिग्नल रिपोर्ट सुधारी गई, और कई संकरी विंडो में साथ सुनना (DK5EW)।</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: NBMODES के अपने आप बंद होने के मिले कारण सुधारे (DV6YDG, IK0LYL)। फिर हो तो हमें macOS रिपोर्ट भेजें।</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>हल्का: MSHV डिकोडर समान डिकोड के साथ लगभग 30% कम CPU लेते हैं, और Decodium केवल ज़रूरत पर शुरू होता है।</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>सहेजी WAV फ़ाइलें अब सचमुच 7 दिन बाद मिटाई जाती हैं। रखने के लिए: ☰ › फ़ाइल › सहेजें › सहेजी WAV फ़ाइलें रखें › हमेशा।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>दूसरे प्रोग्राम का ADIF</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>NBMODES लॉग अभी खाली है। क्या आपके QSO पहले से WSJT-X, JTDX, MSHV या आपके स्टेशन लॉग में हैं?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES उस ADIF फ़ाइल को &quot;worked before&quot;, रंगों, नए DXCC और ग्रिड, फ़िल्टर, Multi Answer और hunt के लिए भी उपयोग कर सकता है।</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>दूसरे प्रोग्राम की ADIF फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>फ़ाइल चुनें…</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>उपयोग करें: फ़ाइल केवल पढ़ी जाती है, कभी बदली नहीं जाती। नए QSO केवल NBMODES लॉग में जाते हैं, और इस फ़ाइल के QSO Club Log, eQSL, LoTW या अन्य सेवाओं को कभी नहीं भेजे जाते।
+आयात करें: इसके QSO एक बार NBMODES लॉग में कॉपी होते हैं, बिना दोहराव के।</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>यह प्रश्न एक ही बार पूछा जाता है। फिर यह फ़ाइल › लॉग और सेटिंग्स › लॉग और LoTW में मिलता है।</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>आयात करें</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>नहीं, धन्यवाद</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>अब उपयोग न करें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;सभी फ़ाइलें (*)</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>यह NBMODES का लॉग है: यह पहले से उपयोग में है।</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>इस कंप्यूटर पर दूसरे प्रोग्राम का कोई लॉग नहीं मिला: ADIF फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>फ़ाइल अभी वहाँ नहीं है। लौटते ही NBMODES उसे पढ़ेगा।</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, आखिरी बार लिखी %2।</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>अभी उपयोग में।</translation>
     </message>
 </context>
 </TS>

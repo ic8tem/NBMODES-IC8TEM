@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM: notifiche «nuovo» come la scheda Notifications di JTDX (richiesta IC8TEM 30/11 notte):
-// per ogni categoria «per banda», «per modo» e «bip». I colori restano nel DecodeHighlightingModel.
+// per ogni categoria «per banda» e «per modo» (i bip tolti con la voce 688). I colori restano nel DecodeHighlightingModel.
 #ifndef NBM_NOTIFY_HPP
 #define NBM_NOTIFY_HPP
 
@@ -13,9 +13,6 @@ namespace nbm
   struct NotifyRules
   {
     std::array<bool, NotifyCount> perMode {};
-    std::array<bool, NotifyCount> beep {};
-    bool beepMyCall {false};
-    bool beepFirstDecode {false};
     // IC8TEM-Claude (9/12, voce 34): notifica del desktop (senza suono) per un DXCC mai lavorato (ATNO) e per un
     // DXCC nuovo sulla banda; spente di serie (widgets/NbmDxccAlert.*)
     bool desktopAtno {false};

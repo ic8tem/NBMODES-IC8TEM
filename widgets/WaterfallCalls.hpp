@@ -4,8 +4,8 @@
 // etichette: banda/potenza/rapporto non sono nominativi, /P e EA8/ sono la stessa stazione), d97ab9a (etichetta
 // centrata fra i toni 1 e 2), 049f021 (etichette dalle decodifiche dei file WAV e per «DE CALL»), 28530f1
 // (mittente di una riga che inizia con due nominativi), 4920b82 (un nome dopo DE non toglie l'etichetta).
-// Lasciate fuori le parti delle etichette FT8/FT4 (93504e1 e seguenti: Label::line, ft8SignalWidth,
-// ft4SignalWidth, holdForPeriod, messageCall, Board::updateCall): NBMODES non le porta.
+// IC8TEM-Claude (23/12, voce 737): etichette anche in FT8 e FT4 (idea di WSJT-X 93504e137, codice nostro): Label::line, ft8SignalWidth,
+// ft4SignalWidth, holdForPeriod, decodedCall, Board::updateCall.
 //
 // Callsign labels for the Wide Graph: which call a decoded JTTY message
 // puts on the waterfall, how long it stays, and where the labels go.
@@ -42,6 +42,7 @@ namespace WaterfallCalls
     qint64 heardMs {};          // last update
     qint64 firstMs {};          // first time this message (call) was labelled
     qint64 untilMs {};          // gone after this time
+    QString line;               // FT8/FT4: la riga decodificata, per il doppio clic (voce 737)
   };
 
   // JTTY: 4-GFSK, 31.25 baud, tone spacing 31.25 Hz. A signal's frequency is
@@ -50,6 +51,9 @@ namespace WaterfallCalls
   // (3 x 31.25 Hz), not the 127 Hz occupied bandwidth, which reaches beyond
   // both outer tones and would put a label about 17 Hz too far to the right.
   constexpr float jttySignalWidth = 3 * 31.25f;
+  // voce 737: dal primo all'ultimo tono, FT8 8 toni a 6,25 Hz e FT4 4 toni a 20,833 Hz
+  constexpr float ft8SignalWidth = 7 * 6.25f;
+  constexpr float ft4SignalWidth = 3 * 20.8333f;
   // A label is dropped this long after the last update of its message.
   constexpr qint64 holdMs = 60000;
 
@@ -178,6 +182,23 @@ namespace WaterfallCalls
     return result;
   }
 
+  // voce 737, FT8 e FT4: chi trasmette torna dopo due periodi, e la sua riga puo' arrivare tardi (fase tardiva). Con 2,75
+  // periodi l'etichetta non sparisce fra una sua trasmissione e l'altra, e se ne va poco dopo l'ultima
+  inline qint64 holdForPeriod (double trPeriod) {return qint64 (2750 * trPeriod);}
+
+  // voce 737: chi trasmette, dai campi gia' letti da parseDecodedMessage. Non valido per i nominativi in hash non risolti
+  // («<...>»), i testi liberi e la mia stazione
+  inline JttyCall decodedCall (QString const& destination, QString const& sender, bool cq, QString const& myCall)
+  {
+    JttyCall result;
+    auto const from = stripBrackets (sender.toUpper ());
+    auto const mine = stripBrackets (myCall.toUpper ());
+    if (!isCallsign (from) || sameStation (from, mine)) return result;
+    result.call = from;
+    result.kind = cq ? Kind::Cq : sameStation (stripBrackets (destination.toUpper ()), mine) ? Kind::Me : Kind::Other;
+    return result;
+  }
+
   // The labels now on show. Kept per message id: a message that grows
   // replaces its own label, and a live label is gone holdMs after its last
   // update. A WAV file decodes faster than real time, so its labels stay until
@@ -211,6 +232,29 @@ namespace WaterfallCalls
       label.untilMs = fromFile_ ? std::numeric_limits<qint64>::max () : nowMs + holdMs;
       entries_[id] = label;
       return true;
+    }
+
+    // voce 737, FT8 e FT4: una voce per stazione, la riga nuova prende il posto della vecchia. Le righe di un file WAV non
+    // scadono: `period` (l'ora della riga) diverso = file nuovo, etichette nuove
+    void updateCall (JttyCall const& found, QString const& line, float freq, float width, unsigned period,
+                     qint64 nowMs, qint64 hold)
+    {
+      if (!found.valid ()) return;
+      if (fromFile_ && period != period_) entries_.clear ();
+      period_ = period;
+      Label label;
+      label.firstMs = nowMs;
+      for (auto const& e : entries_)
+        if (sameStation (e.call, found.call)) {label.id = e.id; label.firstMs = e.firstMs; break;}
+      if (!label.id) label.id = ++lastId_;
+      label.call = found.call;
+      label.kind = found.kind;
+      label.line = line;
+      label.freq = freq;
+      label.width = width;
+      label.heardMs = nowMs;
+      label.untilMs = fromFile_ ? std::numeric_limits<qint64>::max () : nowMs + hold;
+      entries_[label.id] = label;
     }
 
     // Drops what has expired; true if anything went.
@@ -259,6 +303,8 @@ namespace WaterfallCalls
   private:
     QHash<qint64, Label> entries_;      // by message id
     bool fromFile_ {};                  // labels from a WAV file do not expire
+    unsigned period_ {};                // voce 737
+    qint64 lastId_ {};                  // voce 737
   };
 
   struct Placed

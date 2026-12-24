@@ -1,5 +1,6 @@
 #include "NbmAddressedToMe.hpp"
 #include "displaytext.h"
+#include "NbmSmallMore.hpp"
 #include "NbmJtdxLine.hpp"
 #include "NbmJtdxHighlight.hpp"
 #include "NbmBandLineFit.hpp"
@@ -83,7 +84,8 @@ namespace
   // IC8TEM-Claude (6/12): "(L)" della fase tardiva, da sola o dopo la sigla ("a7 (L)"), nella stessa colonna
   // IC8TEM-Claude (11/12, voce 210): anche "(N)" del secondo motore FSK441 (NbmFsk441N)
   // IC8TEM-Claude (19/12, voce 541): anche «a3 d» (drift trovato con un aiuto a priori): la sigla va nelle aggiunte
-  QRegularExpression const ap_regexp {R"((?:\?\s)?(?:(?:a[0-9]|q[0-9][0-9*]?#?)(?:\sd)?(?:\s\([LN]\))?|\([LN]\))$)"};
+  // IC8TEM-Claude (23/12, voce 716): "(B)" = riga Q65 letta con la metrica di Bessel ("q0 (B)")
+  QRegularExpression const ap_regexp {R"((?:\?\s)?(?:(?:a[0-9]|q[0-9][0-9*]?#?)(?:\sd)?(?:\s\([BLN]\))?|\([BLN]\))$)"};
   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32 di userState);
   // il blocco di testo ne diventa proprietario
   struct NbmMarkData final : QTextBlockUserData
@@ -718,7 +720,9 @@ void DisplayText::nbmFitWholeLines ()
     {
       // altezza vera di una riga: da un paragrafo di una riga sola fra gli ultimi (se no quella del carattere)
       int lh = QFontMetrics {char_font_}.lineSpacing ();
-      if (auto * dl = document ()->documentLayout ())
+      // voce 740: con le righe fitte blockBoundingRect da' ancora l'altezza naturale della riga, non il passo vero
+      if (s_nbmTightLines) lh = nbm::smallmore::tightLine (lh);
+      else if (auto * dl = document ()->documentLayout ())
         {
           int n = 0;
           for (auto b = document ()->lastBlock (); b.isValid () && n < 8; b = b.previous (), ++n)
@@ -872,6 +876,34 @@ bool DisplayText::viewportEvent (QEvent * e)
   return QTextEdit::viewportEvent (e);
 }
 
+// IC8TEM-Claude (24/12, voce 740, idea D): altezza fissa della riga; lo spazio in meno e' quello fra una riga e l'altra
+static QTextBlockFormat nbmTightFormat (QFont const& font)
+{
+  QTextBlockFormat f;
+  f.setLineHeight (nbm::smallmore::tightLine (QFontMetrics {font}.lineSpacing ()), QTextBlockFormat::FixedHeight);
+  return f;
+}
+
+void DisplayText::nbmLineHeights ()
+{
+  bool const live = !stickyScrollEnabled () || following_live_activity_;
+  auto * const bar = verticalScrollBar ();
+  auto const anchor = cursorForPosition (QPoint {1, 1});
+  int const offset = cursorRect (anchor).top ();
+  QTextCursor cursor {document ()};
+  cursor.select (QTextCursor::Document);
+  if (s_nbmTightLines) cursor.mergeBlockFormat (nbmTightFormat (char_font_));
+  else
+    {
+      QTextBlockFormat f;
+      f.setLineHeight (0, QTextBlockFormat::SingleHeight);
+      cursor.mergeBlockFormat (f);
+    }
+  nbmFitWholeLines ();
+  if (live) bar->setValue (decodesFromTop () ? bar->minimum () : bar->maximum ());
+  else bar->setValue (bar->value () + cursorRect (anchor).top () - offset);   // chi rilegge resta sulla stessa riga
+}
+
 void DisplayText::setContentFont(QFont const& font)
 {
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
@@ -892,6 +924,7 @@ void DisplayText::setContentFont(QFont const& font)
   QTextCharFormat char_format;
   char_format.setFont (char_font_);
   cursor.mergeCharFormat (char_format);
+  if (s_nbmTightLines) cursor.mergeBlockFormat (nbmTightFormat (char_font_));   // voce 740: l'altezza segue il carattere
   cursor.clearSelection ();
   cursor.movePosition (QTextCursor::End);
 
@@ -1184,6 +1217,7 @@ int DisplayText::nbmPutLines (QTextDocument * lines, QString const& separator)
   lines->setMaximumBlockCount (s_nbmMaxLines);
   // il profilo nuovo puo' avere un altro carattere; se e' lo stesso non si tocca (il grassetto delle righe resta)
   if (before.family () != char_font_.family () || before.pointSizeF () != char_font_.pointSizeF ()) setContentFont (char_font_);
+  else if (s_nbmTightLines) nbmLineHeights ();   // voce 740
   nbmReadableOn (lines->property ("nbmBase").value<QColor> ());
   following_live_activity_ = true;
   if (!separator.isEmpty ())
@@ -1271,6 +1305,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   format.setFont (char_font_);
   format.clearBackground ();
   block_format.clearBackground ();
+  if (s_nbmTightLines) block_format.merge (nbmTightFormat (char_font_));   // voce 740
   // IC8TEM-Claude (8/12, IC8TEM: immagine di JTDX 2.2.160 rc9, «copia questo come impilaggio delle righe, dei
   // caratteri e dei colori»): nelle righe stile JTDX lo sfondo copre la riga solo fino al carattere di controllo;
   // carattere di controllo e paese restano sul fondo del pannello. Le altre righe colorano tutto il blocco.
@@ -1886,7 +1921,8 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   if (!nbmApMark.isEmpty ()) message = message.left (nbmApMarkAt.capturedStart ());
   auto ap_pos = message.lastIndexOf (ap_regexp);
   // IC8TEM-Claude (6/12): «a7 (L)»: la ricerca dal fondo trova solo «(L)»; se prima c'e' la sigla AP la si prende insieme
-  if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")))
+  if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")
+                     || message.mid (ap_pos).trimmed () == QLatin1String ("(B)")))
     {
       static QRegularExpression const apBeforeLate {R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9*]?#?)(?:\sd)?\s$)"};   // voce 541: «a1 d (L)»
       auto const apStart = message.left (ap_pos).lastIndexOf (apBeforeLate);
@@ -1904,6 +1940,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           static QRegularExpression const driftMark {R"(\sd(?:\s|$))"};
           if (tag.contains (driftMark)) extra += QStringLiteral ("d ");
           if (tag.endsWith (QLatin1String ("(L)"))) extra += QStringLiteral ("(L) ");   // 6/12: la tardiva resta segnata
+          if (tag.endsWith (QLatin1String ("(B)"))) extra += QStringLiteral ("(B) ");   // voce 716: metrica di Bessel
           if (tag.endsWith (QLatin1String ("(N)"))) extra += QStringLiteral ("(N) ");   // voce 210: secondo motore FSK441
         }
       message = message.left (ap_pos).trimmed ();
@@ -2011,6 +2048,22 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             QColor ubg, ufg;
             set_colours (m_config, &ubg, &ufg, {Highlight::Uncertain});
             if (ufg.isValid ()) fg = ufg;
+          }
+      }
+    // IC8TEM-Claude (23/12, voce 755, IK0NHT: «la barratura delle decodifiche di stazioni non avviene più»): con «colora
+    // ogni riga» spento (di serie dal 1/12) le scelte di «Già lavorato» (barrato, sottolineato, sfondo) non facevano
+    // niente, neanche accese. Valgono sulle righe CQ e 73, come i colori, e solo col nominativo a log su questa banda:
+    // «nessuna novità» non basta, perché «nuovo nominativo» di serie è spento e si barrava chi non è mai stato lavorato
+    else if (!style.everyLine && nbmCq73Line)
+      {
+        bool const news = std::any_of (facts.highlights.begin (), facts.highlights.end (), [] (Highlight t) {
+            return t != Highlight::CQ && t != Highlight::LotW && t != Highlight::Uncertain;
+          });
+        if (displayDXCCEntity && !news && facts.workedOnBand && facts.workedOnBand->call)
+          {
+            if (style.background) bg = style.color;
+            m_nbmStrike = style.strike;
+            m_nbmUnderline = style.underline;
           }
       }
     // IC8TEM-Claude (8/12, IC8TEM: «manca la visualizzazione dei colori», poi «bisogna colorare tutto il rigo»):

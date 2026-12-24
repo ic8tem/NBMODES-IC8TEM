@@ -96,6 +96,15 @@ finestra_aperta () { "$AIUTO" finestre "$1" 2>/dev/null | awk '$1 == 0 && $2 >= 
 # e quella principale si e' disegnata: lo Spettro e' una finestra a parte che compare prima
 disegnata () { grep -q "event=run_end phase=ui.first_paint" "$REGISTRO" 2>/dev/null; }
 
+# diagnosi (23/12): le stesse cose nelle note pubbliche della run, che si leggono senza accesso a GitHub
+in_nota () { awk '{gsub (/%/, "%25"); printf "%s%%0A", substr ($0, 1, 150)}' | cut -c1-3900 | sed "s/^/::error title=$1::/"; echo; }
+diagnosi () {
+  awk '/^ +[0-9]+ Thread_/ {m = ($0 ~ /main-thread|DispatchQueue_1:/)} m' "$RISULTATI/$2" | sed -E 's/^[ +!:|]*//; s/ \(in ([^)]*)\).*/ [\1]/' | head -n 90 | tail -n 60 | in_nota "$1 thread principale"
+  grep -E '^ +[0-9]+ Thread_' "$RISULTATI/$2" | head -n 40 | in_nota "$1 elenco dei thread"
+  "$AIUTO" finestre "$3" 2>&1 | in_nota "$1 finestre"
+  tail -n 30 "$REGISTRO" | in_nota "$1 fine del registro"
+}
+
 uccidi () { kill -KILL "$1" 2>/dev/null; pkill -KILL -f "^$JT9" 2>/dev/null; sleep 1; }
 
 # aperta come dal Finder e chiusa di colpo dopo $1 secondi, prima della finestra: come chi la vede ferma e usa «Uscita
@@ -242,6 +251,11 @@ giro () {
       errore "prova $n: non si chiude entro $ATTESA_CHIUSURA s (pile dei thread in $n-pile-chiusura.txt)"
       pile "$pid" "$n-pile-chiusura.txt"
       foto "$n-non-si-chiude"
+      diagnosi "prova $n" "$n-pile-chiusura.txt" "$pid"
+      # che cosa c'e' scritto a video: la finestrella che ferma l'uscita si riconosce dal suo testo
+      in_nota "prova $n finestre prima della chiusura" < "$RISULTATI/$n-finestre.txt"
+      "$AIUTO" testo "$RISULTATI/$n-finestra.png" 2>&1 | head -n 90 | in_nota "prova $n testo a video prima"
+      "$AIUTO" testo "$RISULTATI/$n-non-si-chiude.png" 2>&1 | head -n 90 | in_nota "prova $n testo a video dopo"
       uccidi "$pid"
       return
     fi
@@ -323,7 +337,11 @@ interrompi 2
 ls -la "$HOME/Library/Saved Application State/it.ic8tem.nbmodes.savedState" > "$RISULTATI/2-finestre-salvate-da-macos.txt" 2>&1
 rm -rf "$PROVA"
 mkdir -p "$(dirname "$INI")" "$DATI"
-cat > "$INI" <<'EOF'
+# voce 733: test di collaudo della versione dati per gia' fatti (avviso in piu' nella finestra). A fermare la chiusura era invece
+# l'avviso «Standard settings», modale fino alla 1.13.0 (voce 736): qui resta, cosi' se torna modale la prova 2 lo dice
+VERSIONE="$(basename "$DMG" | sed -n 's/.*-\([0-9][0-9.]*\)-macos-.*/\1/p')"
+[ -n "$VERSIONE" ] || avviso "versione non trovata nel nome del pacchetto: i test di collaudo partono anche qui"
+cat > "$INI" <<EOF
 [Configuration]
 MyCall=K1ABC
 MyGrid=FN42
@@ -332,6 +350,7 @@ PSKReporter=false
 
 [NBM]
 FirstRunDone=true
+SelfTestVersion=$VERSIONE
 EOF
 prova 2 "senza registro, come dal Finder, dopo due chiusure di colpo a meta' avvio" "$LIMITE" "$ATTESA_VIVA" finder uscita "$RISULTATI/2-foto-di-nbmodes.png"
 if [ ! -s "$RISULTATI/2-foto-di-nbmodes.png" ]; then avviso "prova 2: NBMODES non ha salvato la foto della sua finestra"; fi

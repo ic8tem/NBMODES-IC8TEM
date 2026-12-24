@@ -22,7 +22,7 @@ on:
     inputs:
       version:
         description: "versione mostrata dal programma (es. 1.9.0)"
-        default: "1.13.0"
+        default: "1.14.0"
       hamlib_branch:
         description: "ramo/etichetta di Hamlib"
         default: "4.7.2"
@@ -46,7 +46,7 @@ jobs:
     # senza cache la Qt si compila da sorgente: sul runner Intel ci vuole parecchio (vedi build-macos.yml)
     timeout-minutes: 360
     env:
-      NBM_VERSION: ${{ inputs.version || '1.13.0' }}
+      NBM_VERSION: ${{ inputs.version || '1.14.0' }}
       HAMLIB_BRANCH: ${{ inputs.hamlib_branch || '4.7.2' }}
       ARCH: ${{ matrix.arch }}
       RUNNER: ${{ matrix.runner }}
@@ -579,7 +579,10 @@ jobs:
           # shellcheck disable=SC2086
           # -k: se una prova non si compila le altre girano lo stesso (ctest segna quella che manca come fallita)
           cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
-          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log || {
+            grep -E 'tests passed|\*\*\*|Not Run|SEGFAULT|Subprocess' prove-551.log | head -n 30 | awk '{gsub (/%/, "%25"); printf "%s%%0A", $0}' | sed 's/^/::error title=prove 551 fallite::/'; echo
+            grep -E -A4 'FAIL!|QFATAL|undefined symbol|Assertion|terminating|dyld' prove-551.log | head -n 60 | awk '{gsub (/%/, "%25"); printf "%s%%0A", substr ($0, 1, 200)}' | cut -c1-3900 | sed 's/^/::error title=prove 551 righe::/'; echo
+            exit 1; }
           # tutte e 13: se un nome cambia, ctest salterebbe quella prova senza dirlo
           grep -q "out of 13" prove-551.log || { echo "::error::non sono girate tutte le 13 prove"; exit 1; }
 

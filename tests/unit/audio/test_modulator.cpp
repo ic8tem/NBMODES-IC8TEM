@@ -161,6 +161,26 @@ private slots:
     QCOMPARE (readFrames (modulator, 4099), expected);
   }
 
+  // IC8TEM-Claude (23/12, voce 724): Tune con periodo 0 (JTTY prima del primo messaggio). Con GCC passava anche prima
+  void tuneWithZeroPeriodKeepsRunning ()
+  {
+    itone[0] = 0;
+    auto request = tuneRequest ();
+    request.mode = QStringLiteral ("JTTY");
+    request.symbols_length = 0;
+    request.frames_per_symbol = 384;
+    request.tone_spacing = -2;
+    request.tr_period_s = 0;
+    Modulator modulator {48000, 15};
+    ScriptedOutput output;
+    modulator.start (request, &output);
+    auto const pcm = readFrames (modulator, 4800);
+    QCOMPARE (pcm.size (), int (4800 * modulator.bytesPerFrame ()));
+    auto const * samples = reinterpret_cast<qint16 const *> (pcm.constData ());
+    QVERIFY (*std::max_element (samples, samples + 4800) > 30000);
+    modulator.stop (true);
+  }
+
   void tuneFrequencyChangeAndRestart ()
   {
     itone[0] = 0;

@@ -71,7 +71,7 @@ void MainWindow::nbmListenSetup ()
     };
 
   m_nbmSensAct = make ("nbmActSensitive", tr ("Sensitive engine (experimental)"),
-                       tr ("FT8 multithread/FT4 · retries what the others missed, lines with «?»"), [this] (bool on) {
+                       tr ("FT4 · retries what the others missed, lines with «?»"), [this] (bool on) {
       m_settings->setValue ("NBM/SensitiveEngine", on);
       // IC8TEM-Claude (12/12, registro di IU1DOF): accendendolo si riparte da livello 0, se no con il livello gia' alto
       // (periodi lenti di prima) restava sospeso senza mai provare. Spegnendolo niente azzeramento (il carico puo' solo
@@ -84,6 +84,16 @@ void MainWindow::nbmListenSetup ()
         }
       nbmWriteDriftConfig ();
       LOG_INFO ("Ascolto: motore sensibile " << (on ? "acceso" : "spento"));
+    });
+  // IC8TEM-Claude (24/12, voce 746, IC8TEM: «Acceso sui PC veloci»): spunta sul motore = scelta a mano, vale sempre; questa voce
+  // la toglie e torna a decidere il tempo misurato. Senza spunta resta il motore com'e' adesso
+  m_nbmSensAutoAct = make ("nbmActSensitiveAuto", tr ("FT4 sensitive engine: automatic"),
+                           tr ("On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off."),
+                           [this] (bool on) {
+      bool const now = m_nbmSensAct->isChecked ();
+      if (on) m_settings->remove ("NBM/SensitiveEngine");
+      else m_settings->setValue ("NBM/SensitiveEngine", now);
+      LOG_INFO ("Ascolto: motore sensibile FT4 " << (on ? "automatico" : now ? "a mano, acceso" : "a mano, spento"));
     });
   // voce 439: le due aggiunte al multithread FT8, che stavano nella tendina «Decoder»
   m_nbmRc9Act = make ("nbmActRc9", tr ("JTDX rc9 front end (experimental)"),
@@ -150,7 +160,10 @@ void MainWindow::nbmListenSetup ()
   if (m_nbmApf)
     {
       m_nbmApfAct = make ("nbmActApFilter", tr ("Hold weak unconfirmed AP decodes"),
-                          tr ("The a-priori filter; statistics and held lines are in Tools › A-priori benchmark"),
+                          // voce 688: lo stesso fumetto della casella nella finestra Benchmark (prima un posto vecchio del menu)
+                          QCoreApplication::translate ("nbm::ApBenchmark", "When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is "
+                                                       "active on PSKReporter or the same message is decoded again; it is then shown with a mark "
+                                                       "([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once."),
                           [this] (bool on) {m_nbmApf->setEnabled (on);});
       connect (m_nbmApf, &nbm::ApFilterService::settingsChanged, this, [this] {nbmListenRefresh ();});
       // IC8TEM-Claude (22/12, voce 567, IK0NHT): la casella della finestra Benchmark anche nel menu AP e in «Altro…»
@@ -195,6 +208,7 @@ void MainWindow::nbmListenSetup ()
   auto box = [this] (char const * name) {return findChild<QCheckBox *> (QLatin1String {name});};
   auto act = [this] (char const * name) {return findChild<QAction *> (QLatin1String {name});};
   hub->bind (Sensitive, m_nbmSensAct, false);
+  hub->bindChoice (Sensitive, [this] {return nbmSensManual ();});   // voce 746: di serie e' automatico
   hub->bind (Rc9Jtdx, m_nbmRc9Act, false);
   hub->bind (B8Extra, m_nbmB8Act, false);
   hub->bind (LatePhase, m_nbmLateAct, true);
@@ -290,7 +304,8 @@ void MainWindow::nbmListenRefresh ()
   auto tick = [this] (QAction * a, char const * key, bool def) {
       if (a) a->setChecked (m_settings->value (QLatin1String {key}, def).toBool ());
     };
-  tick (m_nbmSensAct, "NBM/SensitiveEngine", false);
+  tick (m_nbmSensAct, "NBM/SensitiveEngine", m_nbmSensAuto.on ());   // voce 746: senza scelta a mano, com'e' adesso
+  if (m_nbmSensAutoAct) m_nbmSensAutoAct->setChecked (!nbmSensManual ());
   tick (m_nbmRc9Act, "NBM/Rc9Engine", false);
   tick (m_nbmB8Act, "NBM/B8Extra", false);
   tick (m_nbmDualAct, "NBM/Sdr/SameFreq", false);

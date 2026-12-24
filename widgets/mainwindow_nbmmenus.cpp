@@ -20,6 +20,7 @@
 #include <QUrl>
 #include "NbmVerboseRest.hpp"
 #include "NbmMenuTips.hpp"
+#include "NbmIniCopiesDialog.hpp"   // voce 739: impostazioni dei giorni scorsi
 #include <QCoreApplication>
 #include <QFile>
 #include <QKeyEvent>
@@ -319,10 +320,18 @@ void MainWindow::nbmMenuTree ()
     note->setObjectName (QStringLiteral ("nbmActVerboseNote"));   // voce 412
     note->setEnabled (false);
   }
+  // IC8TEM-Claude (23/12, voce 739, IC8TEM: «Sì, ultimi 7 giorni»): copie giornaliere delle impostazioni
+  auto * iniDays = new QAction {tr ("Settings of the past days…"), this};
+  iniDays->setObjectName (QStringLiteral ("nbmActIniCopies"));
+  connect (iniDays, &QAction::triggered, this, [this] {
+      nbm::IniCopiesDialog d {m_settings->fileName (), this};
+      // la copia si rimette al prossimo avvio: si chiude per la strada di sempre, con le sue domande
+      if (QDialog::Accepted == d.exec ()) QTimer::singleShot (0, this, [this] {close ();});
+    });
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
                         ui->menuSave->menuAction (), act ("nbmActSdrSource"), SEP,
                         fileLog->menuAction (), fileLists->menuAction (), fileVerbose->menuAction (), SEP,
-                        act ("nbmActImportSettings"), act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
+                        act ("nbmActImportSettings"), iniDays, act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
                         ui->actionExit});
 
   // ---- Vista ----
@@ -358,7 +367,7 @@ void MainWindow::nbmMenuTree ()
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), viewLines->menuAction (), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
-                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
+                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActSmallMore"), act ("nbmActTightLines"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
                         viewLook->menuAction (), menuTips, ui->actionSWL_Mode});
 
   // ---- Decodifica ----
@@ -400,15 +409,15 @@ void MainWindow::nbmMenuTree ()
                    act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
                    ui->actionHide_FT8_dupe_messages, act ("nbmActHidePartialTx")});   // voce 465: TX interrotte (JTDX)
   auto * decPc = newSub (ui->menuDecode, "nbmMenuPcPower", tr ("PC power"));
-  place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
+  place (decPc, {act ("nbmActFt8Light"), m_nbmAdaptLoad, act ("nbmActSensitiveAuto"), sub ("nbmMenuThinning")});   // voce 742: leggero o pieno
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
-                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, sub ("nbmMenuLateDecodium"), ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
+                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
                           sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
                           ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
                           decClean->menuAction (), decRows->menuAction (), SEP,
                           ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, act ("nbmActQ65Pileup"),
-                          act ("nbmActQ65MultiFtol")});
+                          act ("nbmActQ65MultiFtol"), act ("nbmActQ65Bessel")});   // voce 716
 
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
   if (m_nbmWinMenu)
@@ -445,6 +454,7 @@ void MainWindow::nbmMenuTree ()
                         ui->actionKeyboard_shortcuts, ui->actionSpecial_mouse_commands,
                         ui->actionShort_list_of_add_on_prefixes_and_suffixes, SEP,
                         act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActNotices"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActSplashAgain"), SEP,
+                        act ("nbmActGithub"), act ("nbmActKofi"), SEP,
                         ui->actionCopyright_Notice, ui->actionTrademark_Policy, SEP,
                         ui->actionAbout});
 

@@ -237,9 +237,11 @@ private slots:
     QVERIFY (autoWaitOperatorMoved (true, false, false, false, false));   // TX verso Y
     QVERIFY (autoWaitOperatorMoved (true, true, true, false, true));      // CQ con il campo DX ancora pieno
     QVERIFY (!autoWaitOperatorMoved (true, false, true, false, true));    // l'operatore richiama lui: va bene
-    QVERIFY (!autoWaitExhausted (0));
-    QVERIFY (!autoWaitExhausted (2));
-    QVERIFY (autoWaitExhausted (3));
+    QVERIFY (!autoWaitExhausted (0, 0, 12));
+    QVERIFY (!autoWaitExhausted (2, 24, 12));
+    QVERIFY (autoWaitExhausted (3, 3, 12));
+    QVERIFY (!autoWaitExhausted (0, 35, 12));   // voce 752: solo richiami corti, sotto il tetto delle TX
+    QVERIFY (autoWaitExhausted (0, 36, 12));
     // con l'aggancio: ogni ritorno del DX e' uno scatto, fires () li conta
     CallArm a;
     QVERIFY (a.arm (QStringLiteral ("K1ABC")));
@@ -252,7 +254,7 @@ private slots:
         QCOMPARE (a.onDecodeComplete (ctx (p, false)), CallArmAction::Resume);   // TX spenta senza QSO
         p += 2;
         QCOMPARE (a.fires (), call);
-        QCOMPARE (autoWaitExhausted (a.fires ()), call == 3);
+        QCOMPARE (autoWaitExhausted (a.fullCalls (), a.totalCycles (), 12), call == 3);
       }
   }
 
@@ -310,11 +312,62 @@ private slots:
     QVERIFY (a.offerDecode (QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("IC8TEM"), 0));
     QCOMPARE (a.onDecodeComplete (ctx (9, false)), CallArmAction::Fire);
     QCOMPARE (a.state (), CallArmState::Calling);
-    // mentre l'aggancio chiama lui la voce 250 non conta (vale il watchdog dell'aggancio)
-    hc.callArmCalling = true;
+    // voce 752 (IK0NHT): anche mentre chiama l'aggancio, se lui sparisce di nuovo la TX si ferma dopo gli stessi periodi
     QVERIFY (!onTxStartHeard (hc, tx, at (10), 15.0, hs));
     QVERIFY (!onTxStartHeard (hc, tx, at (12), 15.0, hs));
-    QVERIFY (!onTxStartHeard (hc, tx, at (14), 15.0, hs));
+    QVERIFY (onTxStartHeard (hc, tx, at (14), 15.0, hs));
+    QCOMPARE (notHeardAction (true, false, a.armed (), CallArm::sameCall (QStringLiteral ("K1ABC"), a.call ())), NotHeardAction::KeepArm);
+    QVERIFY (a.notHeard ());
+    QCOMPARE (a.state (), CallArmState::Waiting);
+    QCOMPARE (a.fires (), 1);
+    QCOMPARE (a.fullCalls (), 0);
+    // e se ricompare lo si richiama ancora
+    QVERIFY (a.offerDecode (QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("IC8TEM"), 0));
+    QCOMPARE (a.onDecodeComplete (ctx (21, false)), CallArmAction::Fire);
+  }
+
+  // voce 752: le impostazioni di IK0NHT (6 periodi, watchdog 90 minuti = 180 cicli, attesa accesa). Il DX si sente una
+  // volta e poi piu': 6 periodi vuoti e stop, non 180 cicli. Ripetuto finche' il tetto delle TX chiude l'attesa.
+  void notHeardAlsoWhileTheWaitCalls ()
+  {
+    using namespace nbm::jtdxseq;
+    auto const baseOf = [] (QString const& c) {return c;};
+    int const maxCycles = CallArm::maxCycles (90, 15.0);
+    QCOMPARE (maxCycles, 180);
+    HeardContext hc;
+    hc.maxPeriods = 6; hc.txEnabled = true; hc.autoSeq = true; hc.mode = "FT8"; hc.ntx = 1; hc.dx = "K1ABC";
+    HeardState hs;
+    CallArm a;
+    QVERIFY (a.arm (QStringLiteral ("K1ABC")));
+    QVERIFY (!a.notHeard ());   // in attesa: niente da fermare
+    int p = 1, total = 0;
+    for (int call = 1; call <= 5; ++call)
+      {
+        noteDecode (hs, "CQ K1ABC FN42", "K1ABC", baseOf, at (p));
+        a.offerDecode (QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("IC8TEM"), 0);
+        auto on = ctx (p, false);
+        on.watchdogMinutes = 90;
+        QCOMPARE (a.onDecodeComplete (on), CallArmAction::Fire);
+        int tx = 0;
+        bool stop = false;
+        while (!stop && tx < 200)
+          {
+            stop = onTxStartHeard (hc, "K1ABC IC8TEM JN70", at (++p), 15.0, hs);
+            ++p;
+            if (stop) break;
+            ++tx;
+            auto c = ctx (p, true);
+            c.watchdogMinutes = 90;
+            QCOMPARE (a.onDecodeComplete (c), CallArmAction::None);
+          }
+        QVERIFY (stop);
+        QCOMPARE (tx, 6);
+        total += tx;
+        QVERIFY (a.notHeard ());
+        QCOMPARE (a.totalCycles (), total);
+        QVERIFY (!autoWaitExhausted (a.fullCalls (), a.totalCycles (), maxCycles));   // i richiami corti non chiudono l'attesa
+        p += 21;
+      }
   }
 };
 

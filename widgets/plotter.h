@@ -141,6 +141,7 @@ public:
   // JTTY: the callsign strip above the spectrum.
   static constexpr int callStripHeight = 32;
   void setCallLabels (QVector<WaterfallCalls::Label> const& labels);
+  void setNbmDecodeCalls (bool on);                   // voce 737
   QStringList shownCallLabels () const;               // placed, in priority order
   QRect callLabelRect (QString const& call) const;    // in widget coordinates
   bool isOnCallLabel (QPoint const& pos) const;       // on a label's dark box
@@ -157,12 +158,15 @@ signals:
   void jttyDecodeAgainAtSample (quint64 reception, qint64 endSample);
   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (clic su un'etichetta -> DX Call)
   void jttyCallClicked (QString const& call, int frequency);   // a click on a call label
+  // IC8TEM-Claude (23/12, voce 737): doppio clic su un'etichetta FT8/FT4 = doppio clic su quella riga
+  void nbmCallActivated (QString const& line, QString const& call, Qt::KeyboardModifiers modifiers);
 
 protected:
   //re-implemented widget event handlers
   void paintEvent(QPaintEvent *event) override;
   void resizeEvent(QResizeEvent* event) override;
   void mouseMoveEvent(QMouseEvent * event) override;
+  void mousePressEvent (QMouseEvent * event) override;   // voce 737
   void mouseReleaseEvent (QMouseEvent * event) override;
   void mouseDoubleClickEvent (QMouseEvent * event) override;
   // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): cascata nascosta o finestra ridotta a icona
@@ -186,7 +190,11 @@ private:
   QFont m_nbmFont12;                 // Arial 12 normale, costruito una volta sola invece che a ogni riga
   void drawJttyLabels (QPainter& painter, bool newestOnly);
   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 / 2dfa1ec / 15de7da (etichette dei nominativi, JTTY)
-  bool hasCallStrip () const {return m_mode == "JTTY";}
+  bool hasCallStrip () const {return m_mode == "JTTY" || (m_nbmDecodeCalls && (m_mode == "FT8" || m_mode == "FT4"));}
+  bool m_nbmDecodeCalls {false};     // voce 737: nominativi anche in FT8 e FT4, spenti di serie
+  QString m_nbmPressedCall;          // etichetta sotto il primo clic: il doppio clic vale solo se e' ancora quella
+  bool m_nbmSkipRelease {false};     // il rilascio dopo il doppio clic su un'etichetta non sposta piu' la frequenza RX
+  WaterfallCalls::Label nbmLabelAt (QPoint const& pos) const;
   struct PlacedCall {
     WaterfallCalls::Label label;
     QRect rect;                 // widget coordinates
@@ -195,6 +203,10 @@ private:
   QVector<PlacedCall> layoutCallLabels () const;
   static QRect callLabelBox (QRect const& textRect);
   void drawCallStrip (QPainter& painter);
+  // voce 737: la striscia gia' disegnata. Si rifa' solo se cambiano le scritte o la scala, non a ogni riga della cascata
+  QPixmap m_callStrip;
+  bool m_callStripDirty {true};
+  double m_callStripX0 {0.}, m_callStripX1 {0.};
   QVector<WaterfallCalls::Label> m_callLabels;
 
   QAction * m_set_freq_action;

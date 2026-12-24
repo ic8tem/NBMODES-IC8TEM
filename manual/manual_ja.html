@@ -1174,10 +1174,9 @@ LoTW ユーザーとして扱います。行末の LoTW マークは <strong>表
 <li>約 14.7
 秒の<strong>最終デコード</strong>。自動シーケンスを動かすのはこれです。</li>
 <li><strong>遅延フェーズ</strong>(<em>デコード › FT8/FT4
-遅延フェーズ(3回目のデコード: beta8、MSHV、Decodium)</em>):
-次の周期の間に、別のプロセスで同じ音声を beta8
-デコーダー、MSHV、Decodium
-が読み直します。こうして見つかった行は注記欄に <strong>(L)</strong>
+遅延フェーズ</em>): 次の周期の間に、別のプロセスで同じ音声を beta8
+デコーダーと MSHV が読み直します。こうして見つかった行は注記欄に
+<strong>(L)</strong>
 が付き、誤デコード防止フィルター(書式、ALLCALL7/CALL3、直近 1
 時間に聞こえたコールサイン)を通ります。</li>
 </ol>
@@ -1188,10 +1187,6 @@ LoTW ユーザーとして扱います。行末の LoTW マークは <strong>表
 <p>遅延の行も他の行と同じようにクリックできます。遅延の行が自分への応答で、周期の始まりから
 <strong>3 秒以内</strong>(FT4 では 1.8 秒)に届いた場合、Multi Answer
 はその周期ですぐに応答します。</p>
-<blockquote>
-<p>Windows 7 では Decodium は起動しません(Qt6
-が必要です)。遅延フェーズは beta8 と MSHV で続行します。</p>
-</blockquote>
 <h2 id="pc-"><a name="pc-"></a><span class="header-section-number">8.2</span> 遅い PC:
 候補リストの間引き</h2>
 <p>デコードが間に合わない場合、NBMODES
@@ -1996,10 +1991,6 @@ installing</strong>(自分で確認、ダウンロード、検査をして、イ
 <td>マルチスレッドデコーダーの SD デコーダー</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>BP と OSD で足りないときの Decodium の LDPC</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>マルチスレッドデコーダーの通常の LDPC</td>
 </tr>
@@ -2013,8 +2004,7 @@ installing</strong>(自分で確認、ダウンロード、検査をして、イ
 </tr>
 </tbody>
 </table>
-<p>beta8
-のパスはシングルスレッドのデコーダーでだけ、SD、superldpc、BP+OSD、FT8S
+<p>beta8 のパスはシングルスレッドのデコーダーでだけ、SD、BP+OSD、FT8S
 はマルチスレッドのデコーダーでだけ現れます。合計はウィンドウの下にあります。同じデータは
 <strong>NBMODES-decoder-benchmark.csv</strong> ファイル(ALL.TXT
 の隣。Excel や LibreOffice
@@ -2151,7 +2141,6 @@ IC8TEM に送る。それ以外は <em>ヘルプ › 問題を報告…</em> で
 <li><strong>JTDX</strong>(色、フィルター、自動シーケンス、翻訳)</li>
 <li>LZ2HV による <strong>MSHV</strong>(Multi
 Answer、流星散乱モード、FT8/FT4 デコーダー)</li>
-<li><strong>Decodium</strong>(遅延フェーズの 3 番目のデコーダー)</li>
 <li><strong>WSJT-Z</strong> とその派生版(Hunt WP+)</li>
 <li><strong>VU2CPL</strong>(共通基盤のアイデア)</li>
 <li>IZ6NNH による <strong>MadModem</strong>(ドリフト補正)</li>

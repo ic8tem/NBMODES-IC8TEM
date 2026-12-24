@@ -14,6 +14,7 @@
 #include <QTcpSocket>
 #include <QThread>
 
+#include "FrequencyControl.hpp"
 #include "Transceiver/HRDMessage.hpp"
 #include "Transceiver/HRDTransceiver.hpp"
 
@@ -589,8 +590,8 @@ private slots:
     QTest::addColumn<int> ("resolution");
     QTest::newRow ("ten-hz-truncated") << "10368100000" << QStringList {"10368100050"} << -1;
     QTest::newRow ("twenty-hz-truncated") << "10368100000" << QStringList {"10368100040"} << -2;
-    QTest::newRow ("hundred-hz-truncated") << "10368100000" << QStringList {"10368100000"} << -2;
-    QTest::newRow ("hundred-hz-rounded") << "10368100000" << QStringList {"10368100100"} << 2;
+    QTest::newRow ("hundred-hz-truncated") << "10368100000" << QStringList {"10368100000"} << -3;   // voce 727: 100 Hz, prima diceva 20
+    QTest::newRow ("hundred-hz-rounded") << "10368100000" << QStringList {"10368100100"} << 3;
     QTest::newRow ("ten-hz-rounded") << "10368100000" << QStringList {"10368100060", "10368100050"} << 1;
     QTest::newRow ("twenty-hz-rounded") << "10368100000" << QStringList {"10368100060", "10368100060"} << 2;
     QTest::newRow ("large-negative-delta") << "10368100000" << QStringList {"1"} << 0;
@@ -610,6 +611,7 @@ private slots:
     QVERIFY (fixture.start ());
     QVERIFY (fixture.failure.isEmpty ());
     QCOMPARE (fixture.resolution, resolution);
+    if (3 == qAbs (resolution)) QCOMPARE (RigFrequency::resolution_hz (fixture.resolution), Radio::Frequency (100));
     auto const commands = fixture.server.commands ();
     auto const writes = commands.filter ("set frequency-hz");
     if (readback.isEmpty ())
@@ -949,6 +951,58 @@ private slots:
     QVERIFY (fixture.poll ());
     QCOMPARE (fixture.transceiver->state ().frequency (), quint64 (10368100000));
     QVERIFY (fixture.failure.isEmpty ());
+    QVERIFY2 (fixture.server.error ().isEmpty (), qPrintable (fixture.server.error ()));
+  }
+
+  // IC8TEM-Claude (23/12, voce 727, da WSJT-X 5d21f226f): se riceve il VFO B si legge il modo del B, col suo elenco
+  void readsModeFromReceiveVfo_data ()
+  {
+    QTest::addColumn<QStringList> ("modeDropdowns");
+    QTest::addColumn<QStringList> ("checkedButtons");
+    QTest::addColumn<QString> ("receiveDropdown");
+    QTest::addColumn<quint64> ("receiveFrequency");
+    QTest::newRow ("main-receives")
+      << QStringList {"Main Mode", "Sub Mode"} << QStringList {"VFO A", "TX A"} << "Main Mode" << quint64 (10368100000);
+    QTest::newRow ("sub-receives")
+      << QStringList {"Main Mode", "Sub Mode"} << QStringList {"VFO B", "TX B"} << "Sub Mode" << quint64 (7074001);
+    QTest::newRow ("vfo-b-receives")
+      << QStringList {"Mode A", "Mode B"} << QStringList {"VFO B", "TX B"} << "Mode B" << quint64 (7074001);
+    // un solo elenco: dice il modo del VFO scelto
+    QTest::newRow ("single-dropdown-vfo-b-receives")
+      << QStringList {"Mode"} << QStringList {"VFO B", "TX B"} << "Mode" << quint64 (7074001);
+  }
+
+  void readsModeFromReceiveVfo ()
+  {
+    QFETCH (QStringList, modeDropdowns);
+    QFETCH (QStringList, checkedButtons);
+    QFETCH (QString, receiveDropdown);
+    QFETCH (quint64, receiveFrequency);
+    HRDFixture fixture {ScriptedHRDServer::Profile::normal};
+    ScriptedHRDServer::Capabilities capabilities;
+    capabilities.buttons = QStringList {"VFO A", "VFO B", "TX A", "TX B"};
+    capabilities.checked_buttons = checkedButtons;
+    capabilities.dropdowns = modeDropdowns;
+    // ordini diversi: un indice letto con l'elenco dell'altro VFO si vede
+    QList<QStringList> const orders {{"CW", "USB", "DATA-U"}, {"USB", "DATA-U", "CW"}};
+    for (int i = 0; i < modeDropdowns.size (); ++i)
+      {
+        capabilities.selections[modeDropdowns[i]] = orders[i];
+        capabilities.values[modeDropdowns[i]] = "CW";
+      }
+    capabilities.values[receiveDropdown] = "USB";
+    fixture.server.set_capabilities (capabilities);
+    QVERIFY (fixture.start ());
+    QVERIFY (fixture.poll ());
+    QCOMPARE (fixture.transceiver->state ().frequency (), receiveFrequency);
+    QCOMPARE (fixture.transceiver->state ().mode (), Transceiver::USB);
+
+    auto requested = fixture.transceiver->state ();
+    requested.mode (Transceiver::DIG_U);
+    fixture.transceiver->set (requested, 2);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (fixture.poll ());
+    QCOMPARE (fixture.transceiver->state ().mode (), Transceiver::DIG_U);
     QVERIFY2 (fixture.server.error ().isEmpty (), qPrintable (fixture.server.error ()));
   }
 

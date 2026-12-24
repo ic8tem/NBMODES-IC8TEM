@@ -8,9 +8,9 @@
 //    ALL.TXT) e una riga «BENCHMARK DECODER» al registro dettagliato;
 //  - showWindow() mostra le ultime righe con i totali (Vista › Benchmark dei decoder FT8…).
 // Colonne: data e ora UTC del periodo, banda, frequenza, modo, decoder usato (beta8 a 1 thread o
-// multithread), totale, passate 1-3 di WSJT-X beta8 e loro somma, SD, superldpc, BP+OSD del multithread,
-// FT8S, altre (drift, NB2, a7, a8). Le passate beta8 esistono solo col decoder a 1 thread; SD,
-// superldpc e FT8S solo col multithread.
+// multithread), totale, passate 1-3 di WSJT-X beta8 e loro somma, SD, BP+OSD del multithread,
+// FT8S, altre (drift, NB2, a7, a8). Le passate beta8 esistono solo col decoder a 1 thread; SD
+// e FT8S solo col multithread.
 #ifndef NBM_DECODER_BENCH_HPP
 #define NBM_DECODER_BENCH_HPP
 
@@ -26,7 +26,7 @@ namespace nbm
 {
   namespace decoderBench
   {
-    // una riga del file del decoder: nutc nzhsym totale b8p1 b8p2 b8p3 ldpc sldpc sd s altre
+    // una riga del file del decoder: nutc nzhsym totale b8p1 b8p2 b8p3 ldpc sd s altre
     struct Sources
     {
       int nutc {-1};
@@ -34,7 +34,6 @@ namespace nbm
       int total {0};
       int b8[3] {0, 0, 0};
       int ldpc {0};      // BP + OSD del multithread
-      int sldpc {0};     // superldpc (Decodium)
       int sd {0};
       int s {0};         // FT8S
       int other {0};
@@ -47,7 +46,7 @@ namespace nbm
     {
       // IC8TEM-Claude (16/12): con «WSJT-X b8 in aggiunta» (ft8_engine_kernel.f90, run_b8_extra) nello stesso
       // periodo contano sia il multithread sia le passate di b8: la riga deve mostrare tutte le colonne
-      bool const multi = ldpc + sldpc + sd + s > 0;
+      bool const multi = ldpc + sd + s > 0;
       if (b8Sum () > 0 && multi) return QStringLiteral ("multithread+b8");
       if (b8Sum () > 0) return QStringLiteral ("beta8");
       if (multi) return QStringLiteral ("multithread");
@@ -57,9 +56,9 @@ namespace nbm
     inline bool parse (QString const& line, Sources * out)
     {
       auto const f = line.simplified ().split (' ');
-      if (f.size () < 11 || !out) return false;
-      int v[11];
-      for (int i = 0; i < 11; ++i)
+      if (f.size () < 10 || !out) return false;
+      int v[10];
+      for (int i = 0; i < 10; ++i)
         {
           bool ok {false};
           v[i] = f[i].toInt (&ok);
@@ -72,13 +71,14 @@ namespace nbm
       out->b8[1] = v[4];
       out->b8[2] = v[5];
       out->ldpc = v[6];
-      out->sldpc = v[7];
-      out->sd = v[8];
-      out->s = v[9];
-      out->other = v[10];
+      out->sd = v[7];
+      out->s = v[8];
+      out->other = v[9];
       return true;
     }
 
+    // «ldpc_superldpc» resta nel CSV, sempre a 0 dalla 1.14 (voce 757: superldpc di Decodium tolto), perche' il file
+    // dell'operatore continua con le stesse colonne; nella finestra non si mostra, le sue righe vecchie vanno in BP+OSD
     inline QStringList csvHeader ()
     {
       return {QStringLiteral ("data_utc"), QStringLiteral ("ora_utc"), QStringLiteral ("banda"), QStringLiteral ("frequenza_MHz"),
@@ -94,7 +94,7 @@ namespace nbm
       auto const t = QStringLiteral ("%1:%2:%3").arg (s.nutc / 10000, 2, 10, QChar {'0'})
         .arg (s.nutc / 100 % 100, 2, 10, QChar {'0'}).arg (s.nutc % 100, 2, 10, QChar {'0'});
       QStringList f {utcDate, t, band, QString::number (dialMHz, 'f', 6), mode, s.decoder ()};
-      for (int n : {s.total, s.b8[0], s.b8[1], s.b8[2], s.b8Sum (), s.sd, s.sldpc, s.ldpc, s.s, s.other})
+      for (int n : {s.total, s.b8[0], s.b8[1], s.b8[2], s.b8Sum (), s.sd, 0, s.ldpc, s.s, s.other})
         f << QString::number (n);
       return f.join (';');
     }
@@ -102,14 +102,14 @@ namespace nbm
     // IC8TEM-Claude (7/12, IC8TEM: «tabella compilata con quanti piu' dati pieni a sinistra e quanti piu' dati vuoti
     // a destra … un senso di chi parte prima come decoder»). Colonne del CSV (csvHeader) nell'ordine mostrato: prima
     // quelle del decoder in uso, nell'ordine in cui intervengono, poi quelle dell'altro decoder (vuote).
-    // Multithread: BP+OSD (JTDX) -> superldpc (Decodium) -> SD (MSHV) -> FT8S (JTDX, nel QSO) -> altre.
+    // Multithread: BP+OSD (JTDX) -> SD (MSHV) -> FT8S (JTDX, nel QSO) -> altre.
     // Un thread: passate 1-3 di WSJT-X beta8 -> altre.
     enum Column {DateCol, TimeCol, BandCol, MHzCol, ModeCol, DecoderCol, TotalCol, B8P1, B8P2, B8P3, B8Sum, SdCol,
                  SldpcCol, LdpcCol, Ft8sCol, OtherCol, ColumnCount};
     inline QVector<int> displayOrder (bool beta8)
     {
       QVector<int> order {DateCol, TimeCol, BandCol, MHzCol, ModeCol, DecoderCol, TotalCol};
-      QVector<int> const multi {LdpcCol, SldpcCol, SdCol, Ft8sCol};
+      QVector<int> const multi {LdpcCol, SdCol, Ft8sCol};
       QVector<int> const b8 {B8P1, B8P2, B8P3, B8Sum};
       if (beta8) order << b8 << OtherCol << multi;
       else order << multi << OtherCol << b8;
@@ -135,10 +135,9 @@ namespace nbm
         case B8P3: return beta8 ? nth (3, "WSJT-X b8") : QStringLiteral ("WSJT-X b8");
         case B8Sum: return QStringLiteral ("WSJT-X b8");
         case LdpcCol: return beta8 ? QStringLiteral ("JTDX") : nth (1, "JTDX");
-        case SldpcCol: return beta8 ? QStringLiteral ("Decodium") : nth (2, "Decodium");
-        case SdCol: return beta8 ? QStringLiteral ("MSHV") : nth (3, "MSHV");
-        case Ft8sCol: return beta8 ? QStringLiteral ("JTDX") : nth (4, "JTDX");
-        case OtherCol: return beta8 ? QStringLiteral ("4°") : QStringLiteral ("5°");
+        case SdCol: return beta8 ? QStringLiteral ("MSHV") : nth (2, "MSHV");
+        case Ft8sCol: return beta8 ? QStringLiteral ("JTDX") : nth (3, "JTDX");
+        case OtherCol: return QStringLiteral ("4°");
         default: return {};
         }
     }

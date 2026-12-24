@@ -4,6 +4,7 @@
 #include "widegraph.h"
 #include "commons.h"
 #include "JttyKeyRouter.hpp"
+#include "NbmWsprGuard.hpp"
 #include "JttyMessages.hpp"
 #include "JttyN1mm.hpp"
 #include "JttyReceiveLine.hpp"
@@ -91,8 +92,29 @@ void MainWindow::updateJttyDecodeHeadings()
   ui->rh_decodes_headings_label->setText(prefix + tr ("Message"));
 }
 
+// IC8TEM-Claude (23/12, voce 726, da WSJT-X 8f09a3807): niente altri modi nella sotto-banda WSPR dei 30 m. La finestra
+// esce una volta per frequenza, come prima; byOperator: chi ha premuto un tasto vede sempre il perche' in basso.
+bool MainWindow::wsprGuardBlocksTx (bool byOperator)
+{
+  Frequency const onAirFreq = m_operatingFrequency.rx () + ui->TxFreqSpinBox->value ();
+  if (!nbm::wsprGuard30m (m_mode, onAirFreq)) return false;
+  auto const& message = tr ("Please choose another Tx frequency."
+                            " WSJT-X will not knowingly transmit another"
+                            " mode in the WSPR sub-band on 30m.");
+  if (onAirFreq != m_onAirFreq0) {
+    m_onAirFreq0 = onAirFreq;
+    QTimer::singleShot (0, this, [=] { // don't block guiUpdate
+        MessageBox::warning_message (this, tr ("WSPR Guard Band"), message);
+      });
+  } else if (byOperator) {
+    showStatusRefusal (message);
+  }
+  return true;
+}
+
 void MainWindow::jtty_tx(QString message)
 {
+  if (wsprGuardBlocksTx (true)) return;   // voce 726
   if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
   setXIT (ui->TxFreqSpinBox->value ());
   // Render and enqueue immediately; the shared transmit buffer chains messages
@@ -115,6 +137,7 @@ void MainWindow::setJttyPttEnabled(bool on, bool finalOver)
   if (m_mode != "JTTY" || on == m_jttyLiveEntryArmed) return;
 
   if (on) {
+    if (wsprGuardBlocksTx (true)) return;   // voce 726
     if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) {   // voci 572 e 591
       updateRadioModeStatus ();
       return;
@@ -130,6 +153,11 @@ void MainWindow::setJttyPttEnabled(bool on, bool finalOver)
     if (!commitJttyLiveEntryPlan (/*forceFlush=*/false, /*holdbackWords=*/0,
                                   /*isFinal=*/finalOver)) {
       sendJttyFillerPadding ();
+    }
+    // voce 726, da WSJT-X a1e375ee9: per una parola scritta prima di F9 nessun tasto fa partire la pausa,
+    // e aspettava il limite dei diddle (circa 60 s)
+    if (!ui->Tx_Message->toPlainText ().mid (m_jttyLiveEntryCommitted).trimmed ().isEmpty ()) {
+      m_jttyAutoAdvanceIdleTimer.start (kJttyAutoAdvanceIdleMs);
     }
   } else {
     // Disarm first so finishJttyDrain stops topping up with filler.
@@ -226,6 +254,7 @@ void MainWindow::commitJttyLiveEntry()
   if (!m_jttyLiveEntryArmed) {
     // Nothing streaming: send the box once, as this shortcut always did.
     if (!ui->Tx_Message->toPlainText ().mid (m_jttyLiveEntryCommitted).trimmed ().isEmpty ()) {
+      if (wsprGuardBlocksTx (true)) return;   // voce 726
       if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
       nbmFaultTxHoldEnd ();   // voce 651, come in setJttyPttEnabled
       setXIT (ui->TxFreqSpinBox->value ());

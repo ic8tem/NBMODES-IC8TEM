@@ -1218,12 +1218,12 @@ class="header-section-number">8.1</span> FT8 och FT4 i tre steg</h2>
 att se starka signaler direkt;</li>
 <li><strong>slutlig avkodning</strong> vid ungefär 14,7 s, den som styr
 den automatiska sekvensen;</li>
-<li><strong>sen fas</strong> (<em>Avkoda › Sen fas FT8/FT4 (3:e
-avkodningen: beta8, MSHV, Decodium)</em>): under nästa period, i en
-separat process, läses samma ljud igen av beta8-avkodaren, av MSHV och
-av Decodium. Rader som hittas så får <strong>(L)</strong> i
-anteckningskolumnen och passerar ett filter mot falska avkodningar
-(format, ALLCALL7/CALL3, signaler hörda den senaste timmen).</li>
+<li><strong>sen fas</strong> (<em>Avkoda › Sen fas FT8/FT4</em>): under
+nästa period, i en separat process, läses samma ljud igen av
+beta8-avkodaren och av MSHV. Rader som hittas så får
+<strong>(L)</strong> i anteckningskolumnen och passerar ett filter mot
+falska avkodningar (format, ALLCALL7/CALL3, signaler hörda den senaste
+timmen).</li>
 </ol>
 <p>Den sena fasen är <strong>automatisk</strong>: den stängs av om den
 slutliga avkodningen kommer sent eller datorn är vid sin gräns, och slås
@@ -1233,10 +1233,6 @@ FT8.</p>
 <p>Sena rader kan klickas som andra. Är en sen rad ett svar till dig och
 kommer <strong>inom 3 sekunder</strong> från periodens början (1,8 s i
 FT4), svarar Multi Answer direkt i denna period.</p>
-<blockquote>
-<p>På Windows 7 startar inte Decodium (det kräver Qt6): den sena fasen
-fortsätter med beta8 och MSHV.</p>
-</blockquote>
 <h2 id="langsamma-datorer-farre-kandidater"><a name="langsamma-datorer-farre-kandidater"></a><span
 class="header-section-number">8.2</span> Långsamma datorer: färre
 kandidater</h2>
@@ -2080,10 +2076,6 @@ FT8-period varifrån varje avkodning kom:</p>
 <td>SD-avkodaren i den flertrådiga avkodaren</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>Decodiums LDPC, när BP och OSD inte räcker</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>den vanliga LDPC:n i den flertrådiga avkodaren</td>
 </tr>
@@ -2097,13 +2089,13 @@ FT8-period varifrån varje avkodning kom:</p>
 </tr>
 </tbody>
 </table>
-<p>Beta8-passen finns bara med den entrådiga avkodaren; SD, superldpc,
-BP+OSD och FT8S bara med den flertrådiga. Summorna står längst ner i
-fönstret. Samma data går till filen
-<strong>NBMODES-decoder-benchmark.csv</strong> (bredvid ALL.TXT, öppnas
-med Excel eller LibreOffice) och till den detaljerade loggen (rader
-<code>BENCHMARK DECODER</code>). Avkodningar från den sena fasen räknas
-inte här: de har egna rader <code>FASE TARDIVA</code>.</p>
+<p>Beta8-passen finns bara med den entrådiga avkodaren; SD, BP+OSD och
+FT8S bara med den flertrådiga. Summorna står längst ner i fönstret.
+Samma data går till filen <strong>NBMODES-decoder-benchmark.csv</strong>
+(bredvid ALL.TXT, öppnas med Excel eller LibreOffice) och till den
+detaljerade loggen (rader <code>BENCHMARK DECODER</code>). Avkodningar
+från den sena fasen räknas inte här: de har egna rader
+<code>FASE TARDIVA</code>.</p>
 <h2 id="jtdx-parallellt"><a name="jtdx-parallellt"></a><span class="header-section-number">20.8</span>
 JTDX parallellt</h2>
 <p><strong>Verktyg › Tester och jämförelser › JTDX parallellt
@@ -2234,7 +2226,6 @@ class="header-section-number">22</span> Användbara kortkommandon</h1>
 översättningar);</li>
 <li><strong>MSHV</strong> av LZ2HV (Multi Answer, meteorscattersätt,
 FT8/FT4-avkodare);</li>
-<li><strong>Decodium</strong> (tredje avkodaren i den sena fasen);</li>
 <li><strong>WSJT-Z</strong> och dess varianter (Jakt WP+);</li>
 <li><strong>VU2CPL</strong> (idéer till den gemensamma basen);</li>
 <li><strong>MadModem</strong> av IZ6NNH (driftkorrigering).</li>

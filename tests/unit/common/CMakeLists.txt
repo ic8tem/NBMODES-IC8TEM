@@ -486,10 +486,25 @@ add_dependencies (test_nbm_cfg_more translations)
 add_test (NAME test_nbm_cfg_more COMMAND test_nbm_cfg_more)
 set_tests_properties (test_nbm_cfg_more PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 # 22/12 (sessione generale): a 1024x768 nessuna linguetta scorre di lato (tutte le lingue tranne el, ru, uk: voce 721); tempo e memoria della costruzione
-add_test (NAME test_nbm_cfg_more_layout COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024)
-set_tests_properties (test_nbm_cfg_more_layout PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+# IC8TEM-Claude (24/12, giro 28): 37 lingue in quattro prove insieme; una sola durava 116 s sul limite di 120
+add_test (NAME test_nbm_cfg_more_layout_1 COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024:it noTabScrollsSidewaysAt1024:en noTabScrollsSidewaysAt1024:de noTabScrollsSidewaysAt1024:el noTabScrollsSidewaysAt1024:ru noTabScrollsSidewaysAt1024:uk noTabScrollsSidewaysAt1024:ar noTabScrollsSidewaysAt1024:ca noTabScrollsSidewaysAt1024:cs)
+set_tests_properties (test_nbm_cfg_more_layout_1 PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_layout_2 COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024:da noTabScrollsSidewaysAt1024:es noTabScrollsSidewaysAt1024:et noTabScrollsSidewaysAt1024:fr noTabScrollsSidewaysAt1024:he noTabScrollsSidewaysAt1024:hi noTabScrollsSidewaysAt1024:hr noTabScrollsSidewaysAt1024:hu noTabScrollsSidewaysAt1024:id)
+set_tests_properties (test_nbm_cfg_more_layout_2 PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_layout_3 COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024:is noTabScrollsSidewaysAt1024:ja noTabScrollsSidewaysAt1024:ko noTabScrollsSidewaysAt1024:lt noTabScrollsSidewaysAt1024:lv noTabScrollsSidewaysAt1024:nb noTabScrollsSidewaysAt1024:nl noTabScrollsSidewaysAt1024:pl noTabScrollsSidewaysAt1024:pt)
+set_tests_properties (test_nbm_cfg_more_layout_3 PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_layout_4 COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024:pt_BR noTabScrollsSidewaysAt1024:ro noTabScrollsSidewaysAt1024:sk noTabScrollsSidewaysAt1024:sl noTabScrollsSidewaysAt1024:sv noTabScrollsSidewaysAt1024:th noTabScrollsSidewaysAt1024:tr noTabScrollsSidewaysAt1024:ur noTabScrollsSidewaysAt1024:zh noTabScrollsSidewaysAt1024:zh_TW)
+set_tests_properties (test_nbm_cfg_more_layout_4 PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
 add_test (NAME test_nbm_cfg_more_time COMMAND test_nbm_cfg_more constructionTime)
 set_tests_properties (test_nbm_cfg_more_time PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+
+# IC8TEM-Claude (23/12, voce 751): OK, Annulla e gli altri pulsanti di Qt nelle 12 lingue senza qtbase
+add_executable (test_nbm_qt_buttons test_nbm_qt_buttons.cpp)
+target_link_libraries (test_nbm_qt_buttons Qt5::Widgets Qt5::Test)
+target_compile_definitions (test_nbm_qt_buttons PRIVATE NBM_QM_DIR="${CMAKE_BINARY_DIR}")
+add_dependencies (test_nbm_qt_buttons translations)
+add_test (NAME test_nbm_qt_buttons COMMAND test_nbm_qt_buttons)
+set_tests_properties (test_nbm_qt_buttons PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
 add_executable (test_operating_frequency
   test_operating_frequency.cpp
@@ -578,6 +593,11 @@ add_test (NAME test_configuration_preferences COMMAND test_configuration_prefere
 set_tests_properties (test_configuration_preferences PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+if (CMAKE_HOST_WIN32 AND WIN32)
+  # voce 729: offscreen usa FreeType, la finestra dei caratteri vuole una cartella di font
+  set_property (TEST test_configuration_preferences APPEND PROPERTY ENVIRONMENT
+    "QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
+endif ()
 
 foreach (target test_displaytext test_frequency_editors)
   add_dependencies (${target} translations)
@@ -884,6 +904,13 @@ target_link_libraries (test_nbm_decode_load Qt5::Test)
 add_test (NAME test_nbm_decode_load COMMAND test_nbm_decode_load)
 set_tests_properties (test_nbm_decode_load PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (24/12, voce 746): motore sensibile FT4 acceso da solo sui PC veloci
+add_executable (test_nbm_sens_auto test_nbm_sens_auto.cpp)
+target_include_directories (test_nbm_sens_auto PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sens_auto Qt5::Test)
+add_test (NAME test_nbm_sens_auto COMMAND test_nbm_sens_auto)
+set_tests_properties (test_nbm_sens_auto PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (5/12, B2/V9): coppie RX/TX crossband (QO-100, RS-44, 160 m Asia) e campi ADIF per LoTW
 add_executable (test_nbm_crossband test_nbm_crossband.cpp ${CMAKE_SOURCE_DIR}/logbook/AdifQso.cpp)
 target_include_directories (test_nbm_crossband PRIVATE ${CMAKE_SOURCE_DIR})
@@ -1181,6 +1208,12 @@ target_include_directories (test_nbm_dx_alert PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_dx_alert Qt5::Test)
 add_test (NAME test_nbm_dx_alert COMMAND test_nbm_dx_alert)
 set_tests_properties (test_nbm_dx_alert PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (24/12, voce 748): DX che interessa in FT4 mentre si e' in FT8 (logica pura)
+add_executable (test_nbm_ft4_alert test_nbm_ft4_alert.cpp)
+target_include_directories (test_nbm_ft4_alert PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ft4_alert Qt5::Test)
+add_test (NAME test_nbm_ft4_alert COMMAND test_nbm_ft4_alert)
+set_tests_properties (test_nbm_ft4_alert PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (6/12, V2): ordine delle versioni degli aggiornamenti silenziosi (rc1 < rc2 < finale, 1.0.4 < 1.0.10)
 add_executable (test_nbm_version_compare test_nbm_version_compare.cpp)
@@ -1246,11 +1279,11 @@ target_link_libraries (test_nbm_msk_decoders Qt5::Test)
 add_test (NAME test_nbm_msk_decoders COMMAND test_nbm_msk_decoders)
 set_tests_properties (test_nbm_msk_decoders PROPERTIES TIMEOUT 30)
 
-# IC8TEM-Claude (6/12, voce 38): decoder SD e superldpc verificati sul WAV FT8 di esempio col benchmark dei decoder
-add_test (NAME test_nbm_ft8_sd_sldpc
+# IC8TEM-Claude (6/12, voce 38): decoder SD verificato sul WAV FT8 di esempio col benchmark dei decoder
+add_test (NAME test_nbm_ft8_sd
   COMMAND ${CMAKE_COMMAND} -DJT9=$<TARGET_FILE:jt9> -DWAV=${CMAKE_SOURCE_DIR}/samples/FT8/210703_133430.wav
-          -DWORK=${CMAKE_CURRENT_BINARY_DIR}/ft8_sd_sldpc -P ${CMAKE_CURRENT_SOURCE_DIR}/check_ft8_sd_sldpc.cmake)
-set_tests_properties (test_nbm_ft8_sd_sldpc PROPERTIES TIMEOUT 300 RUN_SERIAL TRUE LABELS "collaudo;decode-thread-long")
+          -DWORK=${CMAKE_CURRENT_BINARY_DIR}/ft8_sd -P ${CMAKE_CURRENT_SOURCE_DIR}/check_ft8_sd.cmake)
+set_tests_properties (test_nbm_ft8_sd PROPERTIES TIMEOUT 300 RUN_SERIAL TRUE LABELS "collaudo;decode-thread-long")
 
 # IC8TEM-Claude (7/12, voce 28): le impostazioni non perdono le chiavi sconosciute (QSettings e copia di JTDX.ini)
 add_executable (test_nbm_settings_keep_keys test_nbm_settings_keep_keys.cpp)
@@ -1551,13 +1584,13 @@ target_link_libraries (test_nbm_tx1_choice wsjt_qt Qt5::Widgets Qt5::Test)
 set_target_properties (test_nbm_tx1_choice PROPERTIES AUTOMOC ON)
 add_test (NAME test_nbm_tx1_choice COMMAND test_nbm_tx1_choice)
 set_tests_properties (test_nbm_tx1_choice PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
-# IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» accanto a «Locatore», mai tagliato in ogni tema, lingua e larghezza
-add_executable (test_nbm_fit_button test_nbm_fit_button.cpp)
-target_include_directories (test_nbm_fit_button PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_fit_button wsjt_qt Qt5::Widgets Qt5::Test)
-set_target_properties (test_nbm_fit_button PROPERTIES AUTOMOC ON)
-add_test (NAME test_nbm_fit_button COMMAND test_nbm_fit_button)
-set_tests_properties (test_nbm_fit_button PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
+# IC8TEM-Claude (24/12, voce 767; prima 655): la «×» nella casella del nominativo, in ogni tema e misura
+add_executable (test_nbm_box_clear test_nbm_box_clear.cpp)
+target_include_directories (test_nbm_box_clear PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_box_clear wsjt_qt Qt5::Widgets Qt5::Test)
+set_target_properties (test_nbm_box_clear PROPERTIES AUTOMOC ON)
+add_test (NAME test_nbm_box_clear COMMAND test_nbm_box_clear)
+set_tests_properties (test_nbm_box_clear PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
 # IC8TEM-Claude (22/12, voce 657, CE3SX): linee RX e TX intere o solo in alto e ora a destra, scelte dalla finestra Spettro
 # (risorse e finestra di test_widegraph_palette)
 add_executable (test_widegraph_look test_widegraph_look.cpp
@@ -2259,6 +2292,13 @@ target_include_directories (test_nbm_tx_on_dx_freq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_tx_on_dx_freq Qt5::Test)
 add_test (NAME test_nbm_tx_on_dx_freq COMMAND test_nbm_tx_on_dx_freq)
 set_tests_properties (test_nbm_tx_on_dx_freq PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (24/12, voce 745): «Attendi e chiama» resta armato dopo uno stop per QRM (widgets/NbmWaitCallKeep.hpp)
+add_executable (test_nbm_wait_call_keep test_nbm_wait_call_keep.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCallArm.cpp)
+target_include_directories (test_nbm_wait_call_keep PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_wait_call_keep PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_wait_call_keep Qt5::Test)
+add_test (NAME test_nbm_wait_call_keep COMMAND test_nbm_wait_call_keep)
+set_tests_properties (test_nbm_wait_call_keep PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (17/12, voce 479, IK0LYL): blocco dell'istanza all'avvio (copia appesa, orfana, aperta) e seconda istanza
 add_executable (test_nbm_instance_lock test_nbm_instance_lock.cpp)
 target_include_directories (test_nbm_instance_lock PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2325,6 +2365,15 @@ target_include_directories (test_nbm_splash_checkbox PRIVATE ${CMAKE_SOURCE_DIR}
 target_link_libraries (test_nbm_splash_checkbox wsjt_qt Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_splash_checkbox COMMAND test_nbm_splash_checkbox)
 set_tests_properties (test_nbm_splash_checkbox PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+# IC8TEM-Claude (23/12, voce 742): decoder FT8 leggero o pieno al primo avvio sui PC con 2 core e 4 GB
+add_executable (test_nbm_ft8_light test_nbm_ft8_light.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCores.cpp)
+set_target_properties (test_nbm_ft8_light PROPERTIES AUTOMOC ON)
+target_include_directories (test_nbm_ft8_light PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ft8_light wsjt_qt Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_ft8_light COMMAND test_nbm_ft8_light)
+set_tests_properties (test_nbm_ft8_light PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 # IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra (soglie, blocco, sospensione, messaggio aperto)
@@ -2496,6 +2545,12 @@ target_include_directories (test_nbm_ini_backup PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ini_backup Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_ini_backup COMMAND test_nbm_ini_backup)
 set_tests_properties (test_nbm_ini_backup PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (23/12, voce 739): finestra delle copie giornaliere delle impostazioni
+add_executable (test_nbm_ini_copies test_nbm_ini_copies.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmIniCopiesDialog.cpp)
+target_include_directories (test_nbm_ini_copies PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_ini_copies Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_ini_copies COMMAND test_nbm_ini_copies)
+set_tests_properties (test_nbm_ini_copies PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 # IC8TEM-Claude (20/12, voce 546, IU1DOF): riavvio dopo l'aggiornamento e impostazioni di prima (NbmUpdateRestart.hpp)
 add_executable (test_nbm_update_restart test_nbm_update_restart.cpp)
 target_include_directories (test_nbm_update_restart PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2612,9 +2667,22 @@ endif ()
 add_test (NAME test_nbm_iq_programs COMMAND test_nbm_iq_programs)
 set_tests_properties (test_nbm_iq_programs PROPERTIES TIMEOUT 120)
 
+# IC8TEM-Claude (24/12, voci 769 e 770, DK5EW): fine del QSO in Q65, pulizia da sola e ritorno al CQ
+add_executable (test_nbm_qso_done test_nbm_qso_done.cpp ${CMAKE_SOURCE_DIR}/Radio.cpp)
+target_include_directories (test_nbm_qso_done PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qso_done Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_qso_done COMMAND test_nbm_qso_done)
+set_tests_properties (test_nbm_qso_done PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (22/12, voce 594): elenco degli avvisi del riquadro rosso e loro precedenza
 add_executable (test_nbm_alerts test_nbm_alerts.cpp)
 target_include_directories (test_nbm_alerts PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_alerts Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_alerts COMMAND test_nbm_alerts)
 set_tests_properties (test_nbm_alerts PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (24/12, voce 740): regole delle viste sugli schermi piccoli
+add_executable (test_nbm_small_more test_nbm_small_more.cpp)
+target_include_directories (test_nbm_small_more PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_small_more Qt5::Test)
+add_test (NAME test_nbm_small_more COMMAND test_nbm_small_more)
+set_tests_properties (test_nbm_small_more PROPERTIES TIMEOUT 30)

@@ -248,6 +248,7 @@ public:
   unsigned model_;
   struct RIGDeleter {static void cleanup (RIG *);};
   QScopedPointer<RIG, RIGDeleter> rig_;
+  bool rig_open_ {false};       // voce 727, da WSJT-X 34fead4e4: do_stop c'e' anche prima di aprire
 
   bool ptt_only_;               // we can use a dummy device for PTT
   bool back_ptt_port_;
@@ -684,7 +685,6 @@ void HamlibTransceiver::load_user_settings ()
               throw error {tr ("Hamlib settings file error: %1 at character offset %2")
                              .arg (status.errorString ()).arg (status.offset)};
             }
-          qDebug () << "Hamlib settings JSON:" << settings_doc.toJson ();
           if (!settings_doc.isObject ())
             {
               throw error {tr ("Hamlib settings file error: top level must be a JSON object")};
@@ -725,6 +725,7 @@ int HamlibTransceiver::do_start ()
     }
 
   m_->error_check (rig_open (m_->rig_.data ()), tr ("opening connection to rig"));
+  m_->rig_open_ = true;
 
   // A rig receives wherever it transmits, so the transmit ranges are added.
   // Hamlib (4.7.2 in our builds) swaps the second caps lists in when the first
@@ -1030,14 +1031,17 @@ void HamlibTransceiver::do_stop ()
   rf_power_fixed_ = false;   // voce 504
   ft847_po_meter_ = false;   // voce 504
   tx_wanted_ = false;        // voce 504
-  if (m_->is_dummy_ && !m_->ptt_only_)
+  if (m_->rig_open_ && m_->is_dummy_ && !m_->ptt_only_)
     {
-      rig_get_freq (m_->rig_.data (), RIG_VFO_CURR, &impl::dummy_frequency_);
-      impl::dummy_frequency_ = std::round (impl::dummy_frequency_);
+      freq_t frequency;
+      if (RIG_OK == rig_get_freq (m_->rig_.data (), RIG_VFO_CURR, &frequency))
+        impl::dummy_frequency_ = std::round (frequency);
       if (m_->mode_query_works_)
         {
+          rmode_t mode;
           pbwidth_t width;
-          rig_get_mode (m_->rig_.data (), RIG_VFO_CURR, &impl::dummy_mode_, &width);
+          if (RIG_OK == rig_get_mode (m_->rig_.data (), RIG_VFO_CURR, &mode, &width))
+            impl::dummy_mode_ = mode;
         }
     }
   // voce 413: spegnimento armato da power_off (solo alla chiusura di NBMODES), dopo il ritorno in ricezione
@@ -1054,6 +1058,7 @@ void HamlibTransceiver::do_stop ()
   if (m_->rig_)
     {
       rig_close (m_->rig_.data ());
+      m_->rig_open_ = false;
     }
 
   CAT_TRACE ("state: " << state () << " reversed=" << m_->vfo_roles_.reversed ());

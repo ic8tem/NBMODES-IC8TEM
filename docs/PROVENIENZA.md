@@ -33,7 +33,7 @@ righe, in breve, sono nella finestra Informazioni. «Non confermato» = nessuna 
 
 | Modo | Protocollo | Codice (FEC) | Decoder | Fonti |
 |---|---|---|---|---|
-| FT8 (2017), FT4 (2019) | Steve Franke K9AN, Bill Somerville G4WJS, Joe Taylor K1JT | LDPC(174,91) + CRC-14, progettato per FT8/FT4 | BP + OSD (preelaborazione di Wu e Hadjicostis) di WSJT-X; superldpc di IU8LMC, vedi `lib/superldpc/ORIGINE.txt` | QEX luglio/agosto 2020 |
+| FT8 (2017), FT4 (2019) | Steve Franke K9AN, Bill Somerville G4WJS, Joe Taylor K1JT | LDPC(174,91) + CRC-14, progettato per FT8/FT4 | BP + OSD (preelaborazione di Wu e Hadjicostis) di WSJT-X | QEX luglio/agosto 2020 |
 | JT65 (2003) | K1JT | Reed-Solomon (63,12); codificatore e decoder Berlekamp-Massey di Phil Karn KA9Q | prima Koetter-Vardy (programma chiuso `kvasd`), poi Franke-Taylor (FTRSD) di K9AN e K1JT, open source | QEX settembre/ottobre 2005 (JT65.pdf); QEX maggio/giugno 2016 (FrankeTaylor_QEX_2016.pdf); `lib/ftrsd/ftrsd2.c` |
 | JT4 (2007), WSPR (2008), JT9 (2012) | K1JT | convoluzionale K=32, r=1/2 (polinomi di Layland-Lushbaugh), portato nel radiantismo da KA9Q | Fano sequenziale di KA9Q (1994, ritocchi di K1JT); `wsprd` in gran parte di K9AN (2014-2018), con stack-bucket (Jelinek, 2015) e OSD (2018) di K9AN | «Work the World with WSJT-X, Part 2», QST novembre 2017 (date dei modi); `lib/wsprd/wsprd.c`, `lib/wsprd/fano.c`; WSPR: QST novembre 2010 (K1JT e W1BW) |
 | QRA64 (2016), Q65 (2021) | K1JT, G4WJS, K9AN e Nico Palermo IV3NWV (guida rapida di Q65) | codici QRA (Q-ary repeat-accumulate) di IV3NWV: (63,12) per QRA64, (65,15) punturato a (63,13) con CRC a 12 bit per Q65 | decoder a scambio di messaggi di IV3NWV (`lib/qra/`); sincronismo, AP e medie in Fortran di K1JT | Q65_Quick_Start.pdf; QST novembre 2017; `lib/qra/q65/q65.c` |
@@ -60,8 +60,6 @@ wsjtx.github.io/wsjtx/about.html.
 | `widgets/NbmTxMacros.*`, `widgets/NbmTxMacrosPanel.*`, `widgets/mainwindow_txmacros.cpp` (voce 427, macro Tx1-Tx7 come MSHV) | MSHV 2.76 (copia pubblica GPL github.com/pengowray/MSHV, commit 6021836): segnaposto di `HvTxW::DecodeMacros` (`src/HvTxW/hvtxw.cpp` 3906-4131, suffissi `DetectSufix` 3534), macro di serie e scheda Macros di `HvMakros` (`src/HvTxW/HvMakros/hvmakros.cpp` 492-600) | Hrisimir Hristov LZ2HV | GPLv3 | riscritto senza copiare il codice: stesse regole e stessi segnaposto; le macro di serie delle attività sono scritte perché diano i messaggi che NBMODES compone già (dove MSHV fa diverso, per esempio la Tx7 «%M QSOB4» dei contest, vale NBMODES); controllo dei messaggi fuori formato nuovo |
 | `mshv/HvMsPlayer/libsound/boost/` | sottoinsieme di Boost arrivato con MSHV | Boost | Boost Software License 1.0 | nessuna |
 | `mshv/mac_complex_shim.h`, `mshv/mshv_thread_helper.h` | adattamento di MSHV per macOS, probabilmente da mshv-macos-port | probabilmente Manoj Kumar R VU2CPL | GPLv3 (da confermare) | nessuna |
-| `lib/superldpc/` (`*.hpp`, `decodium_bridge*.cpp`, `README.md`) | Decodium 4.0 Core Shannon, cartella `Detector/superldpc`, commit 94c6f44 | decoder di Martino Merola IU8LMC (anche la versione SSE2); di Salvatore Raccampo 9H1SR l'unità AVX2 separata con ricaduta, `minsum_neon.hpp` e la correzione per le CPU senza AVX2 in testa a `decodium_bridge.cpp`; codice LDPC(174,91), CRC-14 e BP+OSD di partenza di K9AN, G4WJS e K1JT (WSJT-X); tabelle verificate su ft8_lib di Karlis Goba YL3JG (MIT) | GPL-3.0 (verificato sul repository il 10/12: file `COPYING`) | file copiati senza modifiche (solo due righe di provenienza in testa); `ldpc_tables.cpp` estratto da Decodium; `nbm_sldpc.cpp` di IC8TEM (scelta AVX2/SSE2, innesto nel decoder multithread, controllo AP). Dettagli: `lib/superldpc/ORIGINE.txt` |
-| programma `jt9` della fase tardiva (`decodium/nbmodes-decodium.exe`, compilato dalla CI, non nel sorgente) | Decodium 4.0 Core Shannon, commit 94c6f44 | Martino Merola IU8LMC e Salvatore Raccampo 9H1SR (manutentori di Decodium) | GPL-3.0 (la CI copia il suo `COPYING`) | piccola modifica per compilarlo (`tools/decodium-jt9-patch.py`), eseguito come processo a parte |
 | `lib/nbm_ftdrift.hpp`, `lib/nbm_ft8drift.cpp` (recupero del drift FT8/FT4) | MadModem (`Ft8RxDecoder.cpp`, `FtSyncCompute.cpp`), via MSHV-IC8TEM-2 | Lucian-Ioan Papadopol IZ6NNH | GPL-3.0 (verificato sul repository il 10/12: file `COPYING`) | riscritto in C++ per la sola CPU, usato da 144 MHz in su, ±2…±6 Hz/s, righe segnate «d» |
 | `lib/ft8var/ft8var_rc9.f90` e le parti rc9 in `lib/ft8var/ft8_downsamplevar.f90` e `lib/ft8var/ft8bvar.f90` (tolta delle portanti, segmento e ricerca in frequenza a passi di 0,5 Hz, coda delle decodifiche anticipate) | JTDX 2.2.160-rc9: la rc9 non ha un sorgente pubblico, il codice è ricostruito dal binario `jtdxjt9` (`ft8_remove_tone` 0x55b8b0, `ft8_downsample` 0x531190, `ft8b` 0x430d20) | UA3DJY, ES1JA e team JTDX | GPLv3 (come JTDX) | ricostruzione e porting nel motore multithread il 15/12; correzioni della revisione della voce 439 il 16/12; di serie spento (`NBM_RC9`, solo per le prove) perché sulle prove perde decodifiche vere e ne aggiunge una falsa |
 | `translations/wsjtx_*.ts` (voci con il commento «JTDX 2.2.160-rc9») | traduzioni di JTDX 2.2.160-rc9 | traduttori di JTDX | GPLv3 | importate con `tools/import-jtdx-translations.py`; le altre voci sono di IC8TEM |
@@ -138,7 +136,7 @@ Claude (Anthropic). Le funzioni principali:
 
 - **Multi Answer** riscritto per NBMODES: coda, risposte nel periodo entro 3 s, slot simultanei (MAP) con messaggi
   composti, scelta di chi è a metà QSO, regole pure provate in `test_nbm_multianswer_sim`;
-- **fase tardiva** FT8/FT4: decodifiche anticipate da tre fonti (beta8, MSHV, Decodium) con risposta nello stesso
+- **fase tardiva** FT8/FT4: decodifiche anticipate da due fonti (beta8 e MSHV) con risposta nello stesso
   periodo;
 - **Caccia W&P+** (idee di WSJT-Z, codice di IC8TEM), **aggancio** di un nominativo dal tasto destro su «Abilita TX»,
   **Hound automatico** (anche SuperFox in FT8 normale);
@@ -181,8 +179,7 @@ L'elenco completo con le date è in `docs/REQUISITI-IC8TEM.md` e `docs/COMMIT-MA
    macOS di VU2CPL. Da confermare.
 4. **`style/*.png`** (stile «YA-NEC», commit `249002859`) e **YA-GT** (`NbmSettingsImport`): origine non scritta;
    se sono programmi di IC8TEM basta dirlo qui.
-5. **ft8_lib (MIT)**: le tabelle LDPC di superldpc sono state verificate su ft8_lib; se sono state anche copiate da lì,
-   serve l'avviso MIT di Karlis Goba (sono comunque le tabelle pubbliche del protocollo FT8).
+5. **ft8_lib (MIT)**: serviva solo a controllare le tabelle LDPC di superldpc, tolto con la voce 757: chiuso.
 6. **Club Log**: la chiave API dell'applicazione la scrive l'operatore; Club Log assegna le chiavi per programma,
    quindi conviene che NBMODES ne abbia una sua.
 7. **Condizioni sull'uso dei nomi FT8 e FT4**: vedi il punto 9 qui sotto (MAP con «Sblocca», Caccia).
@@ -213,7 +210,7 @@ Confronto con NBMODES (10/12/2026). **Nessun comportamento è stato cambiato: de
 
 | Funzione | Condizione | Esito | Perché |
 |---|---|---|---|
-| Codifica, LDPC, modulazione FT8/FT4 (encoder e decoder di WSJT-X, superldpc, drift MadModem, fase tardiva) | 1 | **rispetta** | in aria vanno le onde di `genft8`/`gen_ft8wave` di WSJT-X; superldpc, drift e fase tardiva cambiano solo la ricezione |
+| Codifica, LDPC, modulazione FT8/FT4 (encoder e decoder di WSJT-X, drift MadModem, fase tardiva) | 1 | **rispetta** | in aria vanno le onde di `genft8`/`gen_ft8wave` di WSJT-X; drift e fase tardiva cambiano solo la ricezione |
 | Tipi di messaggio | 4 | **rispetta** | nessun tipo i3.n3 nuovo: solo quelli di WSJT-X; il messaggio composto SMSG è il tipo 0.1 DXpedition |
 | SuperFox in FT8 normale (voce 117) | 1, 3 | **rispetta** | solo ricezione con il decoder ufficiale `sfrx_decode`; il passaggio in Hound non accende la TX |
 | Hound automatico (voce 7) | 2 | **rispetta** | passa in Hound e torna indietro, ma non accende mai la TX |

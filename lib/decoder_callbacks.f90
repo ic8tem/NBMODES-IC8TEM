@@ -976,6 +976,7 @@ contains
     integer, intent(in) :: ntrperiod
     integer, intent(in) :: iflagdec  !Recovered spare 78th bit (see genq65/q65_ap)
     character*4 cflags
+    character(len=4) :: bmark                  !voce 716: ' (B)' = metrica di Bessel
     integer context_ios13,display_utc,i
     type(engine_observation) :: observation
     type(decoder_callback_context) :: context
@@ -1031,13 +1032,20 @@ contains
        ! ("q0", "q3", ...) otherwise.
        if(iflagdec.eq.1) cflags=trim(cflags)//'#'
     endif
+    bmark=' '
+    if(idec.ge.0 .and. associated(this%state)) then
+       if(this%state%bessel) bmark=' (B)'
+    endif
 
     if(ntrperiod.lt.60) then
        if (streaming_emit_enabled()) then
           call streaming_emit_decode("Q65", nutc, nsnr, dt, nint(freq), decoded,context%utc_is_hhmmss, &
-               q=idec, avg=nused, copied=iflagdec.eq.1, period=ntrperiod)
+               q=idec, avg=nused, copied=iflagdec.eq.1, period=ntrperiod, &
+               bessel=bmark.ne.' ')
        else
-          if(len_trim(cflags).gt.3) then
+          if(bmark.ne.' ') then
+             write(*,1007) display_utc,nsnr,dt,nint(freq),decoded,trim(cflags)//bmark
+          else if(len_trim(cflags).gt.3) then
              write(*,1005) display_utc,nsnr,dt,nint(freq),decoded,cflags
           else
              write(*,1001) display_utc,nsnr,dt,nint(freq),decoded,cflags
@@ -1045,14 +1053,18 @@ contains
        end if
 1001   format(i6.6,i4,f5.1,i5,' : ',1x,a37,1x,a3)
 1005   format(i6.6,i4,f5.1,i5,' : ',1x,a37,1x,a4)
+1007   format(i6.6,i4,f5.1,i5,' : ',1x,a37,1x,a)
        if(context_ios13.eq.0) write(13,1002) display_utc,nint(snr1),nsnr,dt,freq,0,decoded
 1002   format(i6.6,i4,i5,f6.1,f8.0,i4,3x,a37,' Q65')
     else
        if (streaming_emit_enabled()) then
           call streaming_emit_decode("Q65", nutc, nsnr, dt, nint(freq), decoded,context%utc_is_hhmmss, &
-               q=idec, avg=nused, copied=iflagdec.eq.1, period=ntrperiod)
+               q=idec, avg=nused, copied=iflagdec.eq.1, period=ntrperiod, &
+               bessel=bmark.ne.' ')
        else
-          if(len_trim(cflags).gt.3) then
+          if(bmark.ne.' ') then
+             write(*,1008) display_utc,nsnr,dt,nint(freq),decoded,trim(cflags)//bmark
+          else if(len_trim(cflags).gt.3) then
              write(*,1006) display_utc,nsnr,dt,nint(freq),decoded,cflags
           else
              write(*,1003) display_utc,nsnr,dt,nint(freq),decoded,cflags
@@ -1060,6 +1072,7 @@ contains
        end if
 1003   format(i4.4,i4,f5.1,i5,' : ',1x,a37,1x,a3)
 1006   format(i4.4,i4,f5.1,i5,' : ',1x,a37,1x,a4)
+1008   format(i4.4,i4,f5.1,i5,' : ',1x,a37,1x,a)
        if(context_ios13.eq.0) write(13,1004) display_utc,nint(snr1),nsnr,dt,freq,0,decoded
 1004   format(i4.4,i4,i5,f6.1,f8.0,i4,3x,a37,' Q65')
     endif

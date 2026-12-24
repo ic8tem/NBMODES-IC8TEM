@@ -321,7 +321,9 @@ qint64 Modulator::readDataAt (char * data, qint64 maxSize, qint64 utcMs)
         bool slowCwId=((isym >= m_symbolsLength) && !m_cwId.isEmpty ()) && (!m_bFastMode);
         if(m_TRperiod==3.0) slowCwId=false;
         bool fastCwId=false;
-        float tsec=0.001*(utcMs % int(1000*m_TRperiod));
+        // IC8TEM-Claude (23/12, voce 724): periodo nullo: niente divisione per zero, qualunque sia il compilatore
+        int const periodMs = int(1000*m_TRperiod);
+        float tsec=periodMs > 0 ? 0.001*(utcMs % periodMs) : 0.0;
         if(m_bFastMode and !m_cwId.isEmpty () and (tsec > (m_TRperiod-5.0))) fastCwId=true;
         if(!m_bFastMode) m_nspd=2560;                 // 22.5 WPM
 

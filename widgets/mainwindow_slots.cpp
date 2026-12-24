@@ -193,6 +193,7 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
     return false;
   }
   if (!checked) cancelRigTune ();
+  if (origin == TxControlOrigin::Local) nbmQsoDoneStop ();   // voce 770: Abilita TX toccato dall'operatore, decide lui
   bool const wasAuto = m_auto;
   bool const ok = installAutoTxEnabled (checked);
   // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
@@ -237,7 +238,7 @@ bool MainWindow::installAutoTxEnabled (bool checked)
   m_config.transceiver_tune (false);  // reset rig tuning
   if (checked) cancelWaitRetry (true);
   else invalidateWaitRetries ();
-  if (!checked && ui->DX_Call_Button->isChecked()) {
+  if (!checked && !m_nbmWaitCallKeep && ui->DX_Call_Button->isChecked()) {   // voce 745: non dopo uno stop per QRM
       ui->DX_Call_Button->click ();                         // disable Wait & Call
       no_wait_and_call = false;                             // reset Wait & Call
   }
@@ -590,6 +591,8 @@ void MainWindow::on_DX_Call_Button_clicked (bool checked)
 {
   cancelWaitRetry (false);
   no_wait_and_call = false;
+  m_nbmWaitCallKept.reset ();   // voce 745: acceso o spento, si riparte da capo
+  m_nbmWaitCallTx = 0;
   WaitFeatureContext const waitContext {
     m_mode,
     m_specOp,
@@ -614,7 +617,8 @@ void MainWindow::on_DX_Call_Button_clicked (bool checked)
 void MainWindow::on_genStdMsgsPushButton_clicked()          //genStdMsgs button
 {
   ui->pbBandHopping->setChecked(false); // disable band hopping
-  genStdMsgsForSelection(m_rpt);
+  // IC8TEM-Claude (23/12, voce 729, da WSJT-X ffa162881): senza nominativo si pulisce anche il Tx5 (se non e' bloccato), come Alt+G
+  genStdMsgsForSelection(m_rpt, ui->dxCallEntry->text().isEmpty());
   if (!m_bDoubleClicked && m_hisCall!="") {
       if (ui->tx1->isEnabled ()) {
           QTimer::singleShot (0, this, [this] {selectTxNextMessage(1);});
@@ -739,7 +743,7 @@ void MainWindow::reset_transmit_controls_after_stop ()
   m_bCallingCQ = false;
   m_bAutoReply = false;         // ready for next
   m_maxPoints=-1;
-  if (ui->DX_Call_Button->isChecked()) ui->DX_Call_Button->click ();
+  if (!m_nbmWaitCallKeep && ui->DX_Call_Button->isChecked()) ui->DX_Call_Button->click ();   // voce 745
   invalidateWaitRetries ();
   tuneATU_Timer.stop ();        // stop tune watchdog when stopping Tune manually
   no_wait_and_call = false;
@@ -769,6 +773,8 @@ void MainWindow::on_stopTxButton_clicked()                    // Stop Tx
 void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
 {
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
+  nbmQsoDoneStop ();      // voce 770
+  nbmSpotCallCancel ();   // giro 31: uno stop ferma anche la chiamata che aspetta la radio
   // IC8TEM-Claude (8/12, voce 0): RR73 cambiato in aria e TX fermata prima della fine: niente registrazione
   if (m_transmitting || g_iptt == 1) nbmTxSwitchTxEnded (true);
   nbmTxSwitchMaDrop ();          // voce 555: gli RR73 della MA non ancora partiti

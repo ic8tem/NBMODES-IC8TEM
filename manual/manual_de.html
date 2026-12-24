@@ -1280,13 +1280,12 @@ Schritten</h2>
 starke Signale sofort zu sehen;</li>
 <li><strong>Enddekodierung</strong> bei etwa 14,7 s, die die
 Auto-Sequenz steuert;</li>
-<li><strong>späte Phase</strong> (<em>Dekodieren › Späte Phase FT8/FT4
-(3. Dekodierung: beta8, MSHV, Decodium)</em>): Während der nächsten
-Periode liest ein getrennter Prozess dasselbe Audio erneut mit dem
-beta8-Decoder, mit MSHV und mit Decodium. So gefundene Zeilen haben
-<strong>(L)</strong> in der Anmerkungsspalte und laufen durch einen
-Filter gegen Falschdekodierungen (Format, ALLCALL7/CALL3, in der letzten
-Stunde gehörte Rufzeichen).</li>
+<li><strong>späte Phase</strong> (<em>Dekodieren › Späte Phase
+FT8/FT4</em>): Während der nächsten Periode liest ein getrennter Prozess
+dasselbe Audio erneut mit dem beta8-Decoder und mit MSHV. So gefundene
+Zeilen haben <strong>(L)</strong> in der Anmerkungsspalte und laufen
+durch einen Filter gegen Falschdekodierungen (Format, ALLCALL7/CALL3, in
+der letzten Stunde gehörte Rufzeichen).</li>
 </ol>
 <p>Die späte Phase ist <strong>automatisch</strong>: Sie schaltet sich
 ab, wenn die Enddekodierung spät kommt oder der PC am Limit ist, und
@@ -1297,10 +1296,6 @@ Tests brachte sie in FT8 etwa 4 % mehr Zeilen.</p>
 Zeile eine Antwort an dich und kommt sie <strong>innerhalb von 3
 Sekunden</strong> nach Periodenbeginn (1,8 s in FT4), antwortet Multi
 Answer sofort in dieser Periode.</p>
-<blockquote>
-<p>Unter Windows 7 startet Decodium nicht (es braucht Qt6): Die späte
-Phase läuft mit beta8 und MSHV weiter.</p>
-</blockquote>
 <h2 id="langsame-pcs-ausdunnen-der-kandidaten"><a name="langsame-pcs-ausdunnen-der-kandidaten"></a><span
 class="header-section-number">8.2</span> Langsame PCs: Ausdünnen der
 Kandidaten</h2>
@@ -2180,10 +2175,6 @@ FT8-Periode, woher jede Dekodierung kam:</p>
 <td>der SD-Decoder des Multithread-Decoders</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>das LDPC von Decodium, wenn BP und OSD nicht reichen</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>das normale LDPC des Multithread-Decoders</td>
 </tr>
@@ -2198,8 +2189,8 @@ FT8-Periode, woher jede Dekodierung kam:</p>
 </tbody>
 </table>
 <p>Die beta8-Durchläufe gibt es nur mit dem Decoder mit einem Thread;
-SD, superldpc, BP+OSD und FT8S nur mit dem Multithread-Decoder. Unten im
-Fenster stehen die Summen. Dieselben Daten gehen in die Datei
+SD, BP+OSD und FT8S nur mit dem Multithread-Decoder. Unten im Fenster
+stehen die Summen. Dieselben Daten gehen in die Datei
 <strong>NBMODES-decoder-benchmark.csv</strong> (neben ALL.TXT, mit Excel
 oder LibreOffice zu öffnen) und ins ausführliche Protokoll (Zeilen
 <code>BENCHMARK DECODER</code>). Dekodierungen der späten Phase werden
@@ -2339,7 +2330,6 @@ WSJT-Team;</li>
 Übersetzungen);</li>
 <li><strong>MSHV</strong> von LZ2HV (Multi Answer, Meteorscatter-Modi,
 FT8/FT4-Decoder);</li>
-<li><strong>Decodium</strong> (dritter Decoder der späten Phase);</li>
 <li><strong>WSJT-Z</strong> und seinen Forks (Jagd W&amp;P+);</li>
 <li><strong>VU2CPL</strong> (Ideen für die gemeinsame Basis);</li>
 <li><strong>MadModem</strong> von IZ6NNH (Drift-Korrektur).</li>

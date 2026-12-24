@@ -53,7 +53,7 @@
       "file": "mainwindow_nbmlayout_stato.cpp",
       "descrizione": "stato e servizi: scheda Stato, WSPR, attivita' FT8, aerei, KST, EME, caccia, aggiornamenti, risorse.",
       "funzioni": [
-        "nbmRefreshStatusCard", "nbmSetupUpdater", "nbmUpdaterDialog", "nbmNotifyBeep", "nbmLiveTropoOffer",
+        "nbmRefreshStatusCard", "nbmSetupUpdater", "nbmUpdaterDialog", "nbmLiveTropoOffer",
         "nbmSetupKst", "nbmKst\\w*", "nbmSetupEme", "nbmEme\\w*", "nbmMoonData", "nbmRepairEdge",
         "nbmSetupAircraft", "nbmAircraft\\w*", "nbmActivity\\w*", "nbmWantedQsoLogged", "nbmFt8Activity\\w*",
         "nbmSetFt8Activity", "nbmWspr\\w*", "nbmBuildWsprPanels", "nbmRefreshWspr", "nbmShowWsprHeard",

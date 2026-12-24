@@ -40,6 +40,87 @@ In più trovi: chat KST, DX cluster, aircraft scatter, finestra EME, rotore, avv
 
 NBMODES si installa **accanto** a WSJT-X, JTDX e MSHV senza toccarli: cartelle, impostazioni e log sono separati. Al primo avvio puoi importare le impostazioni di quei programmi (**File › Importa impostazioni da WSJT-X / JTDX / MSHV…**): i loro file vengono solo letti, mai modificati.
 
+## Autoadattività: NBMODES si regola da solo sul tuo PC
+
+**Autoadattività** vuol dire che NBMODES guarda il computer su cui gira e regola da solo il proprio lavoro. Lo stesso programma va così bene su un portatile del 2012 con 4 GB di RAM e su un PC moderno, senza che tu debba conoscere thread, memoria o schede grafiche.
+
+Lo fa in due momenti.
+
+**All'avvio** riconosce processore, memoria, scheda grafica e monitor, e sceglie:
+
+- la versione del decoder adatta al processore;
+- quanti thread può usare il decoder FT8 senza riempire la memoria;
+- se disegnare la cascata con la scheda grafica o col processore.
+
+La finestra che lo racconta compare al primo avvio e quando cambi computer o monitor. La rivedi con **Aiuto › Adattamento a questo computer...**.
+
+**Mentre lavori** misura quanto dura ogni decodifica e quanta memoria resta:
+
+| Che cosa succede | Che cosa fa NBMODES da solo |
+|---|---|
+| La decodifica non finisce in tempo (FT8, FT4 e Q65) | la alleggerisce un gradino alla volta |
+| Il PC ha di nuovo margine | torna, un gradino alla volta, alle tue impostazioni |
+| La cascata disegnata dalla scheda grafica continua a prendere memoria | la fa disegnare al processore |
+| La RAM libera scende sotto 500 MB (Windows e Linux) | alleggerisce prima la cascata, poi il decoder FT8, e infine mette in pausa la ricerca dei locatori (G7VRD) |
+
+**Comandi sempre tu.** Le scelte che fai nelle Impostazioni hanno la precedenza e l'adattamento non le cambia: le alleggerisce solo finché serve. Se vuoi che la decodifica resti sempre come l'hai scelta, togli la spunta a **Decodifica › Potenza del PC › Adatta il decoder alla potenza del PC**. Su un PC lento non conviene: le decodifiche arriverebbero tardi.
+
+L'autoadattività non fa miracoli: su un PC al limite, con la banda piena, qualche segnale debole si può perdere. In cambio le decodifiche arrivano in tempo per rispondere. I gradini e i messaggi che vedi sono spiegati in «PC lenti: il decoder si adatta da solo».
+
+## Ottimizzazioni di CPU, GPU e RAM
+
+NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Queste sono le ottimizzazioni misurate dalla 1.9.0 alla 1.14.0.
+
+### CPU
+
+| Versione | Cosa | Prima → dopo |
+|---|---|---|
+| 1.9.0 | MSK144 a riposo col display MS | 20,8 → 7,9% di un core |
+| 1.9.0 | JT6M con audio vero | 111 → 9,7% di un core |
+| 1.10.0 | Finestra a riposo | 1,9 → 1,65% di un core |
+| 1.10.0 | Finestra in FT8 con audio | 8,3 → 8,0% di un core |
+| 1.11.0 | Avvio con un CALL3.TXT da 1,3 milioni di righe | 18,4 → 5,2 s di CPU |
+| 1.12.0 | File per il decoder, riscritti solo se cambiano | −88% del tempo |
+| 1.12.0 | Timer del decoder | −93% a chiamata |
+| 1.13.0 | Motore MSHV in FT8, stesse righe trovate | 55,0 → 38,2 s (−31%) |
+| 1.13.0 | Decodium spento da solo se non contribuisce | −95% del suo tempo, 0,2% di righe perse |
+| 1.13.0 | Riga nuova con Attività di banda piena | 8,8 → 0,9 ms |
+| 1.13.0 | Avvio del programma | 20,4 → 15,6 s di CPU |
+| 1.14.0 | Decoder FT8 con 2 thread, stesse righe trovate | 4,78 → 1,88 s (−61%) |
+
+### GPU e cascata
+
+| Versione | Cosa | Prima → dopo |
+|---|---|---|
+| 1.9.0 | Sotto i 6 GB di RAM la cascata passa al processore | la scheda video non serve più |
+| 1.11.0 | Scheda video riconosciuta all'avvio | 0,7-0,9 s → 12-14 ms |
+| 1.11.0 | Driver della scheda video che perde memoria (caso studio) | la cascata passa da sola al processore |
+| 1.12.0 | Mouse sulla cascata disegnata dal processore | circa 1,5 → 0,04 ms (−97%) |
+| 1.13.0 | Ridisegno intero della cascata | 440-960 → 63 ms |
+
+### RAM
+
+| Versione | Cosa | Prima → dopo |
+|---|---|---|
+| 1.9.0 | MSK144 e JT6M | circa −63 MB |
+| 1.10.0 | Nominativi della fase tardiva | circa −120 MB |
+| 1.10.0 | Informazioni sul nominativo con 50.000 QSO | 26 → meno di 1 MB |
+| 1.11.0 | Finestra in FT8 (impegnata) | 336 → 257 MB |
+| 1.11.0 | Righe nei pannelli sui PC da 4 GB | 5000 → 2000 righe |
+| 1.13.0 | Decoder in attesa (impegnata) | 139 → 47 MB |
+| 1.13.0 | Decoder mentre lavora in FT8 (impegnata) | 257 → 163 MB |
+| 1.13.0 | Finestra dopo la prima TX (impegnata) | 221,7 → 170,4 MB |
+| 1.13.0 | Aggiornamento di CALL3.TXT, picco | 611 → 187 MB |
+
+**Caso studio.** PC Windows con processore a 4 core, 8 GB di RAM e grafica integrata Intel UHD Graphics, in FT8. Con la cascata disegnata dalla scheda video il driver perdeva circa 35 MB di memoria a periodo, fino a 5,8 GB impegnati. Lo stesso disegno, su un PC con Intel HD 630, resta stabile. Dalla 1.11.0 NBMODES misura quanto in fretta cresce la memoria: se cresce troppo passa la cascata al processore e, in Automatico, se lo ricorda per 7 giorni.
+
+**Come leggere la tabella**
+
+- **Le righe non si sommano.** Ognuna è una prova a sé, in condizioni diverse.
+- **Memoria impegnata** è quella che il sistema riserva al programma. Dove è scritto «impegnata», la RAM davvero in uso è rimasta quasi uguale.
+- **PC di prova.** Le misure sono fatte su un Intel i7-7700, spesso limitato a 2 core e carico di altri lavori: conta il rapporto fra prima e dopo, non il numero in sé. Su un vero PC con Windows 7 e 4 GB non sono ancora state fatte.
+- **Un costo in più.** Dalla 1.11.0 si decodifica fino a 4000 Hz, con circa l'11% di CPU in più in FT8. Se il PC non ce la fa, NBMODES torna da solo a 3000 Hz.
+
 ## Da dove viene il codice (chi ha fatto cosa)
 
 NBMODES è costruito sul lavoro di molti radioamatori. IC8TEM ha studiato e compilato i sorgenti dei programmi qui sotto; da alcuni ha preso codice, da altri solo idee, riscritte da capo. La tabella è un riassunto: per ogni modo digitale chi ha ideato il protocollo, il codice di correzione e il decoder, e l'elenco completo con le licenze, vedi il capitolo **Provenienza del codice: chi ha fatto cosa** (in fondo al manuale), il capitolo **Crediti**, la finestra **Aiuto › Informazioni su NBMODES-IC8TEM** e il file `docs/PROVENIENZA.md` del sorgente.
@@ -49,12 +130,12 @@ NBMODES è costruito sul lavoro di molti radioamatori. IC8TEM ha studiato e comp
 | WSJT-X 3.3.0-beta8 | Joe Taylor K1JT, Bill Somerville G4WJS, Steve Franke K9AN e il WSJT Development Group | tutto il programma di partenza: interfaccia, decoder ed encoder; protocolli FT8 e FT4 di K9AN, G4WJS e K1JT (QEX, luglio/agosto 2020) | codice (base) |
 | JTDX | UA3DJY, ES1JA e il team JTDX | decoder FT8 multithread (già nella beta8), traduzioni; colori, filtri, notifiche e auto-sequenza riscritti | codice e idee |
 | MSHV 2.76.7 (attraverso MSHV-IC8TEM, di IC8TEM) | Hrisimir Hristov LZ2HV | decoder dei modi meteor scatter (anche PI4 e FT2), decoder FT8/FT4 dei canali SDR, display MS; idea e limiti del Multi Answer | codice (cartella `mshv/`) e idee |
-| Decodium 4.0 Core Shannon | Martino Merola IU8LMC e Salvatore Raccampo 9H1SR | decoder **superldpc** e terza fonte della fase tardiva | codice |
+| Decodium 4.0 Core Shannon | Martino Merola IU8LMC e Salvatore Raccampo 9H1SR | idee per l'interfaccia e l'uso (fino alla 1.13.0 anche il decoder superldpc e una fonte della fase tardiva) | solo idee |
 | MadModem | Lucian-Ioan Papadopol IZ6NNH | recupero del drift FT8/FT4 (da 144 MHz) | codice portato in C++ |
 | WSJT-Z e i suoi fork; F5UKW | SQ9FVE e collaboratori; F5UKW | idee della Caccia W&P+ e di Info nominativo | idee riscritte |
 | mshv-macos-port e jtdx-vu | Manoj Kumar R VU2CPL | ripresa del collegamento TCI e altre idee di base | idee riscritte; due piccoli file per macOS nella cartella `mshv/` vengono probabilmente da mshv-macos-port (da confermare) |
 | JTSkimmer | Alex Shovkoplyas VE3NEA | idee per l'SDR e la banda larga della 1.10.0 (pausa in TX, correzione ppm, uscite cluster/UDP, uscita I/Q) | solo idee, nessuna riga copiata |
-| altri | DF7CB (ic7610ftdi), SM5BSZ (Linrad), NR0V (WDSP), DL2FW (UHSDR), GW4WND (FSK441-PLUS), IK2JUB (Club Log Universal Listener), wfview e kappanhang, YL3JG (ft8_lib) | I/Q dell'IC-7610, noise blanker, Icom LAN, idee per FSK441 e Club Log; con ft8_lib sono state solo controllate le tabelle LDPC di superldpc | codice (blanker MSK144 portato da UHSDR) o solo idee, vedi **Provenienza del codice: chi ha fatto cosa** |
+| altri | DF7CB (ic7610ftdi), SM5BSZ (Linrad), NR0V (WDSP), DL2FW (UHSDR), GW4WND (FSK441-PLUS), IK2JUB (Club Log Universal Listener), wfview e kappanhang, YL3JG (ft8_lib) | I/Q dell'IC-7610, noise blanker, Icom LAN, idee per FSK441 e Club Log | codice (blanker MSK144 portato da UHSDR) o solo idee, vedi **Provenienza del codice: chi ha fatto cosa** |
 
 Tutto il resto è lavoro di IC8TEM, scritto dal 26 novembre 2026 in gran parte con l'aiuto di Claude (Anthropic). Nel sorgente le parti nuove sono segnate `NBMODES-IC8TEM` o `IC8TEM`.
 
@@ -68,8 +149,6 @@ Tutto il resto è lavoro di IC8TEM, scritto dal 26 novembre 2026 in gran parte c
 | Windows a 32 bit | installatore a 32 bit | dalla 1.9.0, ancora da provare bene |
 | macOS (Apple Silicon e Intel) | pacchetto per macOS | dalla 1.9.0, ancora da provare |
 | Linux | deb, AppImage, pacchetti per Arch | dalla 1.9.0, ancora da provare |
-
-> **Su Windows 7 Decodium non parte** (richiede Qt 6): la fase tardiva lavora lo stesso con le altre due fonti, beta8 e MSHV.
 
 ### Computer
 
@@ -92,7 +171,7 @@ Se il tuo PC è come quello dell'esempio (Windows 7, 4 GB, 2 core):
 1. Al primo avvio (e ogni volta che cambiano computer o monitor) compare la finestra in cui NBMODES dice cosa ha trovato (processore, memoria, scheda video, monitor) e come si è regolato: per esempio quanti thread usa il decoder FT8 multithread per non consumare troppa memoria. La rivedi quando vuoi con **Aiuto › Adattamento a questo computer...**. Le tue scelte nelle Impostazioni hanno sempre la precedenza.
 2. Lascia accesa **Decodifica › Potenza del PC › Adatta il decoder alla potenza del PC** (accesa di serie): misura quanto dura ogni decodifica e, se il PC non finisce in tempo, abbassa da sola sensibilità, cicli o profondità; li rialza quando c'è margine.
 3. Lascia la spunta su **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (solo Windows, accesa di serie dalla 1.10.0): disegna i caratteri con molta meno CPU.
-4. Lascia spento il **Motore sensibile (sperimentale)**: in FT4 costa circa il 45% di CPU in più.
+4. Non accendere a mano il **Motore sensibile (sperimentale)**: in FT4 costa circa il 45% di CPU in più. Da solo si accende soltanto se il PC è veloce.
 5. Guarda ogni tanto **Aiuto › Risorse (RAM e CPU)…**: mostra quanta memoria e quanto processore usa NBMODES.
 6. Chiudi gli altri programmi pesanti (browser con tante schede) mentre sei in aria.
 
@@ -145,9 +224,10 @@ In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › So
 
 - **Dalla 1.11.0 c'è un solo menu, ☰, in tutte le viste.** Nelle viste normale e JTDX la barra in alto ha solo **☰ Menu** (le parole File, Vista, Decodifica… non ci sono più); nelle viste compatta e MSHV è il pulsante **☰** della fascia in alto. **Ctrl+Maiusc+M** lo apre in ogni vista. Dentro trovi, in cima, **Automatismi** (Multi Answer, Caccia W&P+, Wait and Pounce, risposta ai CQ, DXpedition Fox/Hound, Locatori e DXCC) e poi, come prima, **File**, **Vista**, **Decodifica**, **Accessori**, **Strumenti**, **Profili** e **Aiuto**. Quando il manuale scrive **File › Log › Log…** intende **☰ › File › Log › Log…**. Le scorciatoie da tastiera restano le stesse. Dalla versione dopo la 1.12.0 cambia solo qualche lettera Alt+ dei menu: se la stessa lettera è di un comando vale il comando, e Alt+H ferma sempre la TX (tabelle in **Scorciatoie utili**).
 - Fermando il mouse su una voce di menu compare un **fumetto** che dice cosa fa, se fa trasmettere e perché è grigia. Si spengono con **☰ › Vista › Fumetti nei menu** (accesi di serie).
-- La lingua si sceglie in **Impostazioni › Generale**, riquadro «Grafica», casella **Lingua (serve il riavvio):**, oppure all'avvio con `--language <codice>` (per esempio `nbmodes.exe --language en`), che ha la precedenza. I file di traduzione sono 37 (l'inglese ne ha due, americano e britannico); arabo, ebraico e urdu si leggono da destra a sinistra. I pulsanti standard (OK, Annulla, Sì, No) sono tradotti dove Qt ha la traduzione.
+- La lingua si sceglie in **Impostazioni › Generale**, riquadro «Grafica», casella **Lingua (serve il riavvio):**, oppure all'avvio con `--language <codice>` (per esempio `nbmodes.exe --language en`), che ha la precedenza. I file di traduzione sono 38 (l'inglese ne ha due, americano e britannico); arabo, ebraico e urdu si leggono da destra a sinistra. I pulsanti standard (OK, Annulla, Sì, No) sono tradotti in tutte le lingue (dalla 1.14 anche in svedese, estone, norvegese, rumeno, greco, lituano, hindi, indonesiano, islandese, tailandese, urdu e sloveno).
 - Se usi un'altra lingua i nomi cambiano, ma la posizione dei comandi resta la stessa.
 - Nelle 15 lingue aggiunte per ultime (arabo, ceco, greco, ebraico, hindi, indonesiano, islandese, coreano, lituano, norvegese, olandese, rumeno, slovacco, tailandese, urdu) dalla 1.10.0 sono tradotti anche i testi originali di WSJT-X; alcune finestre nuove di NBMODES restano in inglese, e il manuale è quello inglese.
+- Dalla 1.14 c'è anche lo **sloveno**, per tutto il programma. È una traduzione automatica non ancora riletta da un radioamatore sloveno: se trovi un termine sbagliato, scrivilo a IC8TEM. Il manuale è quello inglese.
 
 
 ## Come leggere le novità
@@ -344,6 +424,16 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
 - **Pulsante «Pulisci DX» in tutte le viste** (voce 655, CE3SX): c'era solo nella vista JTDX. Sta accanto a nominativo e
   locatore del DX e svuota nominativo, locatore e rapporti; dove manca il posto diventa «× DX» o «×», col nome nel fumetto.
   **F4** e il clic destro su **Nominativo DX** fanno lo stesso. Se stai trasmettendo, il messaggio in aria finisce.
+- **GitHub e ♥ Ko-fi** (IC8TEM, dalla 1.14.0): accanto al titolo di **Attività di banda**, in ogni vista, e nel menu **Aiuto**. Aprono nel browser la pagina del programma e quella per offrire un caffè.
+- **Più decodifiche sugli schermi piccoli** (voce 740, IC8TEM, dalla 1.14.0): vedi «Più decodifiche sugli schermi piccoli».
+- **Più comandi nelle viste compatta, 1024 e JTDX** (voce 741, IC8TEM), senza passare dalla vista normale:
+  - **Vista JTDX**: **Ignora** accanto a **Stop**; **Vol RX** e **AGC** in verticale accanto a **Vol TX**; in MSK144 **F Tol**,
+    **T/R** e **Sh** a destra di azimut e distanza, e **RX: entrambi / 1° / 2°** sotto i pulsanti; **◀▶** (TX nel buco libero)
+    accanto a ▲ ▼. In basso, un clic sul **nome del modo** apre l'elenco dei modi e un clic su **WD:6m** cambia i minuti del
+    watchdog (spento si legge **WD:spento**). Il tasto destro su **AutoTX** sceglie a chi rispondere dopo il tuo CQ.
+  - **Viste compatta e 1024**, nel riquadro **Comandi**: **◀▶** accanto a **Tx ← Rx**, **Sh** nella riga di Tx CQ (MSK144),
+    **Ricerca** e **Aggiungi** accanto a **Stop** e **Ignora**; nella 1024 anche **Vol RX**.
+  - In tutte le viste il **tasto destro sul pulsante della Caccia** (nella JTDX **Ricercati**) apre le sue opzioni.
 - **Linee e ora della cascata, a scelta** (voce 657, CE3SX): le linee verde (RX) e rossa (TX) possono correre lungo tutta la
   cascata, come prima, oppure stare **solo in alto**; l'ora può andare **a destra**. Si sceglie nella finestra **Spettro** col
   pulsante **Linee e ora** e, da ogni vista, in **☰ › Vista › Linee e ora del waterfall**.
@@ -680,6 +770,8 @@ la radio TCI rimasta in trasmissione, MAP65 e QMAP dall'SDR. Chi li usa ci scriv
 
 ## Motore Decodium: Automatico, Sempre o Mai
 
+> **Solo nella 1.13.0.** Dalla 1.14 Decodium non c'è più in FT8 e FT4, e questo menu è stato tolto.
+
 Nuovo menu **☰ › Decodifica › Motore Decodium (SuperLDPC)** con tre scelte (voce 601, IC8TEM). Decodium è il motore
 della fase tardiva che consuma di più.
 
@@ -1012,8 +1104,8 @@ slot prima di lasciarlo». Se richiama, torna in coda. Vedi «Comandi sulla coda
   **☰ › Vista › Aspetto › Disegno di waterfall e spettro › Automatico (GPU se adatta)** riprova la GPU dopo 7 giorni (un driver
   nuovo può aver corretto il difetto); con **Sempre con la GPU** resta sulla GPU.
 - **Storico dei pannelli** (voce 481): sui PC con 4 GB di RAM o meno i pannelli delle decodifiche tengono le ultime
-  2000 righe, così la memoria non cresce nelle sessioni lunghe; nella versione a 32 bit sempre 2000. Sugli altri PC lo
-  storico resta com'era.
+  1000 righe (2000 fino alla 1.13), così la memoria non cresce nelle sessioni lunghe; nella versione a 32 bit con più di
+  4 GB sono 2000. Sugli altri PC lo storico resta com'era. ALL.TXT ha sempre tutte le righe.
 - **CALL3.TXT più veloce** (voce 486): si legge in una frazione di secondo, la fase tardiva non ne tiene una seconda
   copia in memoria e il file si salva al massimo una volta l'ora e alla chiusura.
 
@@ -2083,6 +2175,8 @@ colonna sul bordo destro con **Vista › Disposizione finestra › Bande e modi 
   - **☰ › Vista › Mostra le righe Modo e Banda**: un clic è una scelta a mano che vale a ogni larghezza;
   - *Impostazioni › Varie*, riquadro **Finestra principale**, **Righe Modo e Banda:** con **Automatico (nascoste sotto
     1100 px di larghezza della finestra)** (di serie), **Sempre mostrate** e **Sempre nascoste**.
+  - Dalla 1.14, sugli **schermi piccoli** la scelta automatica le nasconde a ogni larghezza (vedi «Più decodifiche sugli
+    schermi piccoli»).
 - Le bande si possono spegnere anche in **File › Impostazioni › Frequenze › Bande mostrate** (come in MSHV): è la
   stessa scelta. Una banda spenta sparisce da tutte le viste e dalle tendine delle bande; le sue frequenze restano
   nell'elenco.
@@ -2101,7 +2195,8 @@ davanti alle tendine, poi la pillola, che passa nella striscia in basso.
 
 In fondo alla finestra ci sono la legenda dei colori, il pulsante **⚑ Segnala problema** (prepara uno zip con il registro
 degli ultimi 15 minuti, l'ALL.TXT recente e le schermate; non manda nulla da solo), la versione del programma e lo
-scarto dell'orologio dal server NTP (vedi «Orologio e periodo»).
+scarto dell'orologio dal server NTP (vedi «Orologio e periodo»). Dalla 1.14, sugli schermi piccoli la striscia non c'è:
+vedi «Più decodifiche sugli schermi piccoli».
 
 ### Il riquadro rosso degli errori
 
@@ -2314,6 +2409,34 @@ avvio):** con tre scelte:
 Sugli schermi piccoli, se non hai scelto tu un carattere, quello di serie è **MS Shell Dlg 2 a 10 punti** (nella 1.10.0;
 prima era a 8 punti e si leggeva poco). La scelta vale dal prossimo avvio.
 
+### Più decodifiche sugli schermi piccoli (voce 740, dalla 1.14)
+
+Con lo schermo piccolo (automatico sotto 1600×900, quindi anche 1024×768 e 1366×768, o scelto da te) i comandi occupano meno
+spazio e le decodifiche di più. Sugli schermi grandi non cambia niente.
+
+- **Vista normale**: al posto delle righe Modo e Banda ci sono le due tendine nella barra blu, e la striscia in basso
+  sparisce. L'orologio NTP passa nella barra blu; se la finestra è larga meno di 1100 pixel, orologio e profilo stanno
+  accanto al titolo di Frequenza RX. **⚑ Segnala problema** resta nel menu **Aiuto**.
+- **Vista MSHV**: lo spettro è più basso e Attività di banda un po' più larga.
+- **Vista compatta**: Frequenza RX è più larga e più alta; il riquadro Multi Answer e «Chi mi riceve» si apre quando la
+  Multi Answer è accesa.
+
+| Righe di Attività di banda / Frequenza RX | 1024×768, prima | dopo | 1366×768, prima | dopo |
+|---|---|---|---|---|
+| Vista normale | 10 / 10 | 37 / 6 | 30 / 6 | 37 / 11 |
+| Vista MSHV | 26 / 5 | 28 / 7 | 24 / 6 | 28 / 9 |
+| Vista compatta | 37 / 7 | 37 / 10 | 37 / 7 | 37 / 10 |
+
+I numeri cambiano un po' col carattere e con la lingua. Le viste 1024 e JTDX restano com'erano.
+
+**Le tue scelte restano**: divisori spostati, righe Modo e Banda mostrate a mano e riquadri aperti non cambiano, neanche
+aggiornando. L'altezza dello spettro nella vista MSHV la decide sempre il programma. Per tornare alla disposizione di prima togli la spunta a **☰ › Vista › Più decodifiche sullo
+schermo piccolo**: vale subito.
+
+**Righe più fitte.** **☰ › Vista › Righe più fitte** toglie spazio fra una decodifica e l'altra: circa il 20% di righe in più,
+in tutte le viste e su ogni schermo, con lo stesso carattere. È spenta di serie, perché le righe si toccano di più; vale
+subito, anche per le righe già scritte.
+
 ### Lo spettro su monitor 4:3 e finestre strette
 
 Dalla 1.11.0 la finestra **Spettro** (la cascata) si stringe molto di più:
@@ -2334,6 +2457,13 @@ Dalla 1.11.0 la finestra **Spettro** (la cascata) si stringe molto di più:
 **Linee RX e TX e ora (dalla 1.13.0).** Il pulsante **Linee e ora** è nella testata dello Spettro (se lo spazio è poco
 diventa «⋯»); lo stesso elenco si apre col **clic destro sulla testata** e da ogni vista con **☰ › Vista › Linee e ora del
 waterfall**. La scelta si salva subito.
+
+**Nominativi sopra i segnali in FT8 e FT4 (voce 737, dalla 1.14).** È l'ultima voce dello stesso elenco, spenta di serie. Da
+accesa, ogni riga mostrata in Attività di banda mette il nominativo di chi trasmette sul suo segnale, in fondo alla cascata:
+verde chi fa CQ, rosso chi chiama te, grigio gli altri. Il **doppio clic** sul nominativo vale come il doppio clic sulla sua
+riga; il clic semplice sceglie la frequenza, come sempre. Se due nominativi non ci stanno, resta quello più importante: prima
+chi ti chiama, poi i CQ. Le righe nascoste dai filtri e quelle con «?» non hanno il nominativo. Ognuno sparisce poco dopo che la
+stazione non si decodifica più, e tutti spariscono se cambi banda, modo o frequenza della radio.
 
 | Scelta | Che cosa vedi |
 |---|---|
@@ -2364,8 +2494,8 @@ partiranno da … Hz (WideGraph/StartFreq nel file): si cambia con «Inizio» ne
   **JTDX**.
 - Le schede della colonna di destra si possono chiudere con un clic sul titolo: chiuse occupano meno spazio e lasciano
   più righe alle altre.
-- Dalla 1.11.0, sui PC con 4 GB di RAM o meno (e sempre nella versione a 32 bit) i pannelli delle decodifiche tengono
-  le ultime **2000 righe** invece di 5000, così la memoria non cresce nelle sessioni lunghe. Il registro dettagliato
+- Dalla 1.14, sui PC con 4 GB di RAM o meno i pannelli delle decodifiche tengono le ultime **1000 righe** invece di 5000
+  (2000 nella versione a 32 bit con più memoria), così la memoria non cresce nelle sessioni lunghe. Il registro dettagliato
   scrive all'avvio quante righe tiene.
 - Con la finestra ridotta a icona NBMODES non aggiorna i comandi che non si vedono; quando la riapri si rimette in pari
   entro mezzo secondo.
@@ -2897,7 +3027,7 @@ Nel riquadro **Comportamento**, sulla riga del watchdog, ci sono le regole che f
 | **poi CQ** | spenta: finite le ripetizioni la TX si ferma (Abilita TX spento, il nominativo DX resta). Accesa: il DX si cancella e si torna al CQ | spenta |
 | **MS: rinuncia dopo:** | nei QSO random in meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), con Auto acceso, dopo quanti minuti senza un ping della stazione chiamata si torna al CQ | 10 min |
 | **Ferma la TX se il DX non è decodificato per:** | ferma la TX (il nominativo DX resta) quando la stazione che chiami non si decodifica proprio, nemmeno mentre parla con altri, per tanti periodi di fila. Valori: «mai», poi da 2 in su | mai |
-| **poi attendi il DX e richiamalo appena è decodificato** | quando scatta lo stop di sopra, NBMODES si mette in attesa di quel DX (cornice arancione, come col tasto destro su Abilita TX) e lo richiama appena torna, al massimo 3 volte | spenta |
+| **poi attendi il DX e richiamalo appena è decodificato** | quando scatta lo stop di sopra, NBMODES si mette in attesa di quel DX (cornice arancione, come col tasto destro su Abilita TX) e lo richiama appena torna. La stessa regola vale a ogni richiamo: se sparisce di nuovo per tanti periodi, la TX si ferma e si torna in attesa (dalla 1.14; prima il richiamo durava quanto il Tx watchdog). Al massimo 3 richiami lunghi quanto il watchdog, o le TX equivalenti | spenta |
 | **Pausa mentre il DX lavora un'altra stazione** | mentre chiami il DX (Tx1/Tx2) e lui lavora un altro, NBMODES non trasmette (Abilita TX resta acceso) e riprende quando quel QSO finisce, o dopo 4 periodi senza sentirlo | spenta |
 | **Permetti la TX sulla stessa frequenza del DX** | FT8/FT4: se chiami il DX sulla sua frequenza e lui risponde a un altro, la TX continua. Spenta: la TX si ferma, come in WSJT-X e JTDX, per non coprire la stazione che il DX ha scelto (di solito trasmette proprio lì, nel tuo stesso periodo). Fox/Hound, contest, Caccia W&P+ e Multi Answer tengono lo stop. Chiesta da IK0NHT | accesa |
 | **CQ direzionali solo se per me** | le risposte automatiche ai CQ (Wait and Pounce, «CQ:») saltano i CQ direzionali non per te: un altro continente (CQ NA dall'Europa), CQ DX dal tuo continente, CQ con una frequenza (CQ 145). Il doppio clic resta sempre libero | accesa |
@@ -3035,11 +3165,11 @@ La scheda **Avanzate** raccoglie le opzioni che servono di rado. Oltre a quelle 
   - **Correggi da solo l'orologio usato da NBMODES** (accesa di serie): corregge l'ora usata da NBMODES, da NTP o dal DT delle decodifiche. L'orologio di Windows non cambia. Vedi «Correzione automatica dell'orologio».
   - **Disegno della cascata:** **Automatico (GPU se adatta)** (di serie), **Sempre con la GPU**, **Sempre con la CPU**. Cambialo solo se la cascata va a scatti (vedi «Vista › Aspetto»).
   - **FSK441: 2° decoder (N)** (spento di serie): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».
-  - **Fase tardiva: motore MSHV** e **Fase tardiva: motore Decodium** (accese di serie): si usano solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Il motore Decodium va solo da Windows 10 in poi; quando usarlo (Automatico, Sempre o Mai) si sceglie in **☰ › Decodifica › Motore Decodium (SuperLDPC)**, e «Mai» è come togliere questa spunta. Spegnerle fa risparmiare CPU sui PC vecchi.
+  - **Fase tardiva: motore MSHV** (accesa di serie): si usa solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Spegnerla fa risparmiare CPU sui PC vecchi.
 - **Parametri di decodifica JT65 VHF/UHF/Microonde › JT65: massimo di decodifiche per periodo:** **Tutte** (di serie), 4, 8, 16 o 32. Il JT65 si ferma dopo tante decodifiche in un periodo, come «Max decoded signals» di MSHV: sui PC lenti il decoder finisce in tempo.
 - **Attività operativa speciale**, in fondo: **Hound automatico quando si sente una Fox** (accesa di serie) e **Riconosci SuperFox in FT8 normale** (accesa di serie solo sui PC con almeno 4 processori logici). Sono le stesse voci del menu DXpedition: vedi «Hound automatico e SuperFox».
 
-> **PC vecchi:** se le decodifiche arrivano tardi, prova a spegnere il motore Decodium della fase tardiva e **Riconosci SuperFox in FT8 normale**. Tutte le opzioni pesanti sono anche nella scheda **CPU LOAD**.
+> **PC vecchi:** se le decodifiche arrivano tardi, prova a spegnere la **Fase tardiva FT8/FT4** e **Riconosci SuperFox in FT8 normale**. Tutte le opzioni pesanti sono anche nella scheda **CPU LOAD**.
 
 ## Varie
 
@@ -3106,7 +3236,7 @@ Dove sta: nella vista normale e classica nella scheda **Opzioni ascolto**; nella
 
 Il pannello (**Opzioni ascolto**) ha tre colonne: **Decodifica** (profondità, motore sensibile, **Parte JTDX rc9 (sperimentale)**, **WSJT-X b8 in aggiunta (sperimentale)**, fase tardiva, AP storico, filtro a priori, decodifiche false, recupero drift, adattamento al PC, riduzione dei candidati, 2° decoder FSK441, decoder MSK144, SWL, doppio ascolto SDR, filtro RX della radio), **Pulizia del segnale** (NB2 con e senza, AGCc, NB2 che risparmia i ping, ZAP portanti, No impulsi, noise blanker FST4) e **Righe da mostrare** (filtri, solo nuovi, Bypass, CQ/73, già lavorati, LoTW, gruppi di bande, doppioni FT8). Le stesse voci sono in **☰ › Decodifica**, nei sottomenu **Pulizia del segnale**, **Righe da mostrare** e **Meteor scatter**.
 
-> **PC vecchio (Windows 7, 4 GB, 2 core)**: motore sensibile, NB2, recupero drift e doppio ascolto pesano sulla CPU: accendili solo quando servono davvero (rumore impulsivo, VHF con drift, segnali al limite). superldpc e il decoder SD sono sempre accesi.
+> **PC vecchio (Windows 7, 4 GB, 2 core)**: motore sensibile, NB2, recupero drift e doppio ascolto pesano sulla CPU: accendili solo quando servono davvero (rumore impulsivo, VHF con drift, segnali al limite). Il decoder SD è sempre acceso.
 
 ## FT8 e FT4 in tre tempi
 
@@ -3118,25 +3248,13 @@ In FT8 un periodo dura 15 secondi. Se NBMODES aspettasse la fine del periodo per
 
 1. **Decodifiche anticipate** (FT8): verso **11,8** e **13,5** secondi dall'inizio del periodo il decoder guarda l'audio arrivato fin lì. I segnali forti compaiono subito in Attività di banda. Con il decoder FT8 multithread quali di queste decodifiche anticipate girano dipende dalla scelta in **Decodifica › Parametri › Avvio del decoder**.
 2. **Decodifica finale**: verso **14 secondi** (fra 13,8 e 14,4 s, secondo **Decodifica › Parametri › Avvio del decoder**) il decoder lavora su tutto il periodo. È questa la decodifica che guida l'auto-sequenza.
-3. **Fase tardiva**: durante il periodo successivo, mentre tu trasmetti o ascolti, lo stesso audio viene riletto da altri tre decoder: **beta8** (il decoder di WSJT-X 3.3.0-beta8, a una passata), **MSHV** (già dentro NBMODES) e **Decodium** (programma a parte). Le righe nuove trovate così arrivano qualche secondo dopo, con **(L)** nella colonna delle sigle AP (L = tardiva).
+3. **Fase tardiva**: durante il periodo successivo, mentre tu trasmetti o ascolti, lo stesso audio viene riletto da altri due decoder: **beta8** (il decoder di WSJT-X 3.3.0-beta8, a una passata) e **MSHV** (già dentro NBMODES). Le righe nuove trovate così arrivano qualche secondo dopo, con **(L)** nella colonna delle sigle AP (L = tardiva).
 
 In FT4 (periodo di 7,5 s) la catena è la stessa: decodifica normale e poi fase tardiva sullo stesso audio.
 
 ### Dove si accende
 
-**Decodifica › Fase tardiva FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)**. È **accesa di serie**. Non gira sui file WAV aperti con **File › Apri**.
-
-Subito sotto, **Decodifica › Motore Decodium (SuperLDPC)** decide quando usare Decodium, il motore che consuma di più:
-
-| Scelta | Che cosa fa |
-|---|---|
-| **Automatico** (di serie) | dopo 10 periodi in FT8 o FT4 NBMODES guarda quante righe ha trovato **solo** Decodium; sotto il **3%** di tutte le righe di quei periodi lo spegne fino alla chiusura del programma, e il PC resta più libero |
-| **Sempre** | resta acceso anche se trova poco |
-| **Mai** | non parte; è lo stesso che togliere la spunta in **Impostazioni › Avanzate** |
-
-I periodi senza nessuna riga non contano. Quando si spegne, la voce **Automatico** del menu dice la percentuale trovata. Su banda affollata succede quasi sempre: nelle prove Decodium aggiungeva meno di una riga su cento. Per provarlo di nuovo, anche dopo gli errori, scegli **Sempre**, oppure chiudi e riapri il programma. In modo Fox il conto non si fa e Decodium resta acceso. Il menu è grigio se Windows è precedente al 10 o se il pacchetto non contiene Decodium (per esempio quelli per Mac e Linux).
-
-Sui PC lenti (2 core, 4 GB di RAM, o finestra apparsa dopo più di 15 secondi) Decodium salta i primi **4 periodi** dopo l'avvio e parte dopo: il suo primo caricamento è il più lungo, e così NBMODES finisce di aprirsi senza averlo addosso.
+**Decodifica › Fase tardiva FT8/FT4**. È **accesa di serie**. Non gira sui file WAV aperti con **File › Apri**.
 
 ### Il filtro contro i falsi
 
@@ -3166,14 +3284,9 @@ La fase tardiva non deve mai rubare tempo alla decodifica principale. Si salta d
 | la decodifica finale ha impiegato più di 3,5 s | salta quel periodo |
 | la fase tardiva del periodo prima non ha ancora finito | salta e fa una pausa di 2 periodi |
 | la fase tardiva ha impiegato più di 10 s | pausa di 4 periodi |
-| Decodium è troppo lento | Decodium fa una pausa di 4 periodi |
-| Decodium esce più volte con errore | Decodium si spegne fino alla chiusura del programma |
-| Decodium in Automatico trova meno del 3% di righe in più | Decodium si spegne fino alla chiusura del programma |
 | il processore ha un solo thread | la fase tardiva non parte mai |
 
 Appena il PC torna in tempo riparte da sola. Nel registro dettagliato le righe **FASE TARDIVA** dicono ogni volta cosa è successo: «avviata», «saltata (…)», «nuova …», «scartata dal filtro anti-falsi (…)», «nascosta dai filtri», e un riepilogo con le righe nuove della sessione. Dalla 1.13 un periodo senza novità occupa una riga sola, quella di «avviata», che dice anche com'è finito il periodo prima: quali decoder non hanno trovato niente di nuovo e quanto ci hanno messo.
-
-> **Windows 7 e 8**: Decodium richiede Qt6 e quindi Windows 10 o successivo. Su Windows 7 non viene nemmeno lanciato (lo dice una riga del registro, una volta sola) e la fase tardiva continua con beta8 e MSHV.
 
 ### Un aiuto in più per i PC lenti
 
@@ -3203,6 +3316,7 @@ Su un PC vecchio la decodifica finale può non finire in tempo. Se arriva tardi,
 
 **Decodifica › Potenza del PC**:
 
+- **Decoder FT8 leggero o pieno…** (dalla 1.14): il leggero usa 1 ciclo e la sensibilità «Utilizzare soglie basse», cioè circa un quarto del lavoro, con circa il 5% di decodifiche in meno su una banda affollata (misurato su registrazioni). Il pieno è quello di serie. Alla prima installazione, sui PC con 2 core e 4 GB, NBMODES fa questa domanda da solo, una volta: se chiudi l'avviso resta il pieno. Chi aggiorna non vede la domanda, ma trova la voce qui.
 - **Adatta il decoder alla potenza del PC**: accesa di serie. Lasciala accesa.
 - **Riduzione dei candidati FT8 (CL)** ▸ **Automatica (solo quando il PC è al limite)** (di serie), **Spenta: tutti i candidati**, **60%**, **40%**, **25%**.
 
@@ -3259,15 +3373,19 @@ Nel registro le righe **NBM decode load level** dicono il gradino (0 = le tue im
 
 ### Dove si trova
 
-Blocco di ascolto › **Altro…** › **Motore sensibile (sperimentale)**, oppure **☰ › Decodifica › Motore sensibile (sperimentale)**. È **spento di serie**.
+Blocco di ascolto › **Altro…** › **Motore sensibile (sperimentale)**, oppure **☰ › Decodifica › Motore sensibile (sperimentale)**.
+
+Dalla 1.14 di serie è **automatico** e decide il tempo misurato, non il nome del processore. Si accende dopo 8 decodifiche FT4 di fila finite entro 0,7 secondi. Si spegne appena una arriva tardi (oltre 2 secondi), o dopo due di fila oltre 1,5 secondi; per riaccendersi ne servono allora il doppio, così non oscilla. Vuole la profondità **Profonda**.
+
+Se metti o togli tu la spunta, vale la tua scelta. Per tornare all'automatico: **☰ › Decodifica › Potenza del PC › Motore sensibile FT4: automatico**.
 
 ### Come funziona
 
-- **FT8**: solo con il decoder multithread e solo nella decodifica finale. Dopo che BP, OSD e superldpc hanno fallito, riprova con superldpc a un'impostazione più sensibile e usa il risultato solo se nessun altro decoder ha trovato quel segnale. Con il decoder FT8 a un thread la voce non fa niente.
+- **FT8**: dalla 1.14 non fa niente (usava superldpc di Decodium, che è stato tolto).
 - **FT4**: fa un giro in più, con la terza passata OSD anche lontano dalla tua frequenza RX (vicino alla frequenza RX quella passata c'è già).
 - Le sue righe escono con **«?»** e in grigio: sono decodifiche meno sicure, da controllare prima di rispondere.
 
-Nelle prove: FT8 3 righe in più su 50 periodi, nessuna persa, CPU circa +4%; FT4 qualche riga in più ogni mille, ma CPU circa +45%.
+Nelle prove: FT4 qualche riga in più ogni mille, ma CPU circa +45%.
 
 ### Quando si sospende da solo
 
@@ -3388,8 +3506,8 @@ Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: 
 2. Viene mostrata, con una marca dopo il messaggio, appena è confermata:
    - **[PSK]**: il mittente risulta attivo su PSK Reporter sulla banda negli ultimi 5 minuti;
    - **[BIS]**: lo stesso messaggio torna in un periodo successivo.
-3. I messaggi **per te** della stazione con cui sei in QSO (e, con la Multi Answer, delle stazioni negli slot) si mostrano **sempre subito**.
-4. Con **Bypass** acceso si vede **subito**, in grigio con la marca **[BYP]** (dalla versione dopo la 1.12.0); se chiama te resta rossa, ma con **[BYP]**. È solo per leggerla: resta trattenuta, quindi niente auto-sequenza, Multi Answer e spot. Quando arriva la conferma, la riga trattenuta sparisce e resta solo quella confermata, con **[PSK]** o **[BIS]**. Fanno eccezione le righe a priori del secondo canale SDR, della banda larga SDR e del confronto QO-100: se non sono confermate non si vedono neanche con Bypass. In **Fox** la marca [BYP] non c'è: chi ti chiama è comunque nell'elenco a sinistra, mentre le risposte col rapporto (R-12) più deboli della soglia restano in ALL.TXT finché non sono confermate.
+3. I messaggi **per te** della stazione con cui sei in QSO (e, con la Multi Answer o in **Fox**, delle stazioni negli slot) si mostrano **sempre subito**.
+4. Con **Bypass** acceso si vede **subito**, in grigio con la marca **[BYP]** (dalla versione dopo la 1.12.0); se chiama te resta rossa, ma con **[BYP]**. È solo per leggerla: resta trattenuta, quindi niente auto-sequenza, Multi Answer e spot. Quando arriva la conferma, la riga trattenuta sparisce e resta solo quella confermata, con **[PSK]** o **[BIS]**. Fanno eccezione le righe a priori del secondo canale SDR, della banda larga SDR e del confronto QO-100: se non sono confermate non si vedono neanche con Bypass e non vanno nemmeno in ALL.TXT, solo nel registro dettagliato. In **Fox** la marca [BYP] non c'è: chi ti chiama è comunque nell'elenco a sinistra, e il rapporto (R-12) di chi è già in QSO con te passa sempre subito (dalla versione dopo la 1.13.0). Nell'elenco a sinistra non entrano più le righe confermate dopo né quelle tardive.
 5. Una riga mostrata dopo, con qualunque marca, si aggiunge: non toglie dalla lista la riga che la stessa stazione ha già in quel periodo.
 
 La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le AP della banda larga SDR e le righe deboli (−20 dB o meno) della fase tardiva. È sempre e solo una conferma: un mittente assente non viene mai scartato per questo. Con `--test-mode` il programma non invia spot a PSK Reporter.
@@ -3552,7 +3670,7 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 
 **Impostazioni › Notifiche** ha le voci di JTDX:
 
-- **Notifiche «nuovo» e «già lavorato»**: una riga per ogni categoria (**Controlla ed evidenzia nuovo DXCC**, zona CQ, zona ITU, stato, quadrati, prefissi, nominativi), con **per banda**, **per modo** e **anche bip**;
+- **Notifiche «nuovo» e «già lavorato»**: una riga per ogni categoria (**Controlla ed evidenzia nuovo DXCC**, zona CQ, zona ITU, stato, quadrati, prefissi, nominativi), con **per banda** e **per modo**;
 - **Evidenzia i già lavorati**: **barrato**, **sottolineato** oppure **non mostrarli**;
 - **Mostra DX**: scrive il paese o il prefisso del DX nel messaggio, nel colore «Mio nominativo nel messaggio»;
 - **Evidenzia anche gli altri messaggi standard** (controlla le novità anche su rapporti, RRR e 73) e **Inverti colore testo/sfondo**;
@@ -3560,7 +3678,7 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 
 > **Bip e avvisi sonori: NBMODES non suona mai.**
 >
-> - Le caselle **anche bip**, **Bip col mio nominativo** e **Bip alla prima decodifica** di questa scheda non suonano mai, per scelta: restano per compatibilità con le impostazioni di JTDX, e al loro posto il registro scrive una riga «BIP (senza suono…)».
+> - Le caselle **anche bip**, **Bip col mio nominativo** e **Bip alla prima decodifica** di questa scheda **non ci sono più** (dalla versione dopo la 1.13.0): non suonavano mai. L'importazione da JTDX non porta più nemmeno quelle.
 > - La scheda **Avvisi sonori** delle Impostazioni **non c'è più** (dalla versione dopo la 1.12.0): prometteva suoni che NBMODES non fa. Le scelte salvate in passato restano nel file delle impostazioni, senza effetto, e l'importazione da JTDX non porta più gli avvisi sonori. Le novità si vedono con i colori delle righe; per i DXCC nuovi c'è anche la notifica del desktop, senza suono (qui sotto). Per lo stesso motivo nella finestra **Filtri** non c'è più la pillola «avvisi sonori».
 
 ### Notifica del desktop per i DXCC
@@ -3727,9 +3845,21 @@ Esempio: sei **IK0NHT** (JN61) e in 20 m FT8 senti `CQ K1ABC FN42`.
 
 **Invia 73 dopo RR73** (*Accessori › FT8/FT4*, accesa di serie; a video la voce può comparire in inglese, «Send 73 after RR73»). Accesa, dopo l'RR73 del DX parte un 73, come al solito. Spenta (come in MSHV) il QSO si registra all'RR73 e la trasmissione si ferma senza il 73. Vale in FT8, FT4, FT2 e Q65, non nelle attività speciali e non con la Multi Answer.
 
+## Chi risponde al CQ: automatico o a mano
+
+**Auto Seq** manda avanti un QSO già cominciato; chi risponde al tuo CQ lo decide la tendina **«CQ:»**, in ogni modo, anche in Q65. Con **«CQ: nessuno»** (di serie) lo scegli tu con un doppio clic. Con **«CQ: il primo»**, o una delle altre scelte, NBMODES risponde da solo. Dalla 1.14.0, se qualcuno ti chiama mentre fai CQ con «CQ: nessuno», la riga di stato te lo dice.
+
+## Q65: a QSO finito le caselle si vuotano da sole
+
+Dalla 1.14.0, in Q65, quando il QSO è **nel log** e chiuso, nominativo, locatore e messaggi Tx1-Tx5 si vuotano da soli: subito se ricevi il 73, altrimenti dopo un periodo di ascolto senza altre sue richieste. Se la stazione ripete **R+rapporto** non ha ricevuto il tuo messaggio finale: resta tutto com'è e lo puoi ripetere. Con la finestra Log QSO ancora aperta si aspetta il tuo OK. Si toglie da **☰ › Automatismi › Svuota nominativo DX e Tx1-Tx5 a fine QSO (Q65)**.
+
+## Q65: restare in CQ dopo un QSO
+
+Dopo un QSO Abilita TX si spegne. Con **☰ › Automatismi › Dopo un QSO torna al CQ da solo (Q65)** (dalla 1.14.0, spenta di serie), se stavi chiamando CQ si riaccende sul CQ: subito se ricevi il 73, altrimenti dopo un periodo di ascolto. **Trasmette da solo: resta alla radio.** Halt TX, il watchdog, un guasto o un cambio di frequenza lo fermano. Se il DX ripete R+rapporto non riparte: decidi tu.
+
 ## Togliere il DX: «Pulisci DX»
 
-**Pulisci DX** sta accanto a nominativo e locatore del DX, in ogni vista (dalla 1.13.0). Dove il posto è poco il pulsante è più corto, «× DX» o solo «×»: il fumetto dice il nome. Svuota **nominativo**, **locatore** e **rapporti** e si torna al CQ (Tx6; in Hound al Tx1). Il tasto **F4** e il **clic destro su Nominativo DX** fanno lo stesso.
+**Pulisci DX** è la **«×»** dentro la casella del nominativo DX, a destra, uguale in ogni vista (dalla 1.14.0; nella 1.13.0 era un pulsante sopra il locatore). Nella vista JTDX c'è anche fra i comandi. Svuota **nominativo**, **locatore**, **rapporti** e i messaggi **Tx1-Tx5** e si torna al CQ (Tx6; in Hound al Tx1). Non accende mai la trasmissione. Un Tx5 tenuto da te resta, a meno che non nomini la stazione tolta. Il tasto **F4** e il **clic destro su Nominativo DX** fanno lo stesso.
 
 - **Se un QSO era in corso**, Abilita TX si spegne. Un messaggio già in aria finisce, non si taglia a metà. Per fermare subito la trasmissione c'è **Esc**, che pulisce anche il DX.
 - **Con la Multi Answer a uno slot** la stazione viene lasciata e si passa alla prossima in coda; se ti richiama rientra come tutte. **Con più slot** i QSO negli slot vanno avanti: il pulsante svuota solo la casella.
@@ -4752,6 +4882,34 @@ toni. Due finestre vicine si sovrappongono un poco, così nessun segnale cade su
   tengono la loro.
 - Come tutto il Q65 di NBMODES, è da provare in aria: scrivi com'è andata a ic8tem@gmail.com.
 
+## Q65, metrica di Bessel (segnali stretti)
+
+È un secondo modo di leggere i toni del Q65 (voce 716), acceso di serie. Il decoder di solito parte dall'idea che il segnale
+sia un po' allargato dall'effetto Doppler. La metrica di Bessel suppone invece un tono stretto e fermo: la si prova per
+prima, e se non basta si continua come sempre.
+
+**Come si spegne.** Togli la spunta a **Decodifica › Q65, metrica di Bessel (segnali stretti)**, in fondo al menu. Vale
+dalla decodifica dopo, solo in Q65, e la scelta resta salvata.
+
+**Cosa si vede.** Le righe lette così portano **(B)** dopo la sigla, per esempio `q0 (B)`. Vuol dire «letta con la metrica di
+Bessel»: un segnale forte l'avrebbe letto anche il metodo normale.
+
+**Quando serve.** Segnali deboli e stretti, di stazioni che non hai messo come DX. Prove con segnali simulati, 200 periodi
+per riga, senza nominativi:
+
+| Segnale | Letti di solito | Con la metrica di Bessel |
+|---|---|---|
+| 60A, −27 dB | 126 | 188 |
+| 60A, −28 dB | 20 | 87 |
+| 30A, −25 dB | 46 | 85 |
+| 60B con 5 Hz di allargamento Doppler, −25 dB | 167 | 169 |
+
+Con il DX già impostato non cambia quasi niente: lì lavora la ricerca con i nominativi (q3), che resta quella di prima. Le
+finestre strette di «Q65, FTOL multiplo» non usano questa metrica.
+
+**Quanto costa.** Circa un secondo di calcolo in più per periodo quando non si decodifica niente, di più su un PC lento:
+se lì le decodifiche arrivano tardi, spegnila.
+
 ## Finestra EME
 
 **Accessori › EME › Finestra EME…** (dai 50 MHz in su; in HF dice «L'EME è per i 50 MHz e oltre»). Il titolo è
@@ -4947,6 +5105,14 @@ riparte da capo.
   righe POTA hanno lo sfondo verde.
 - **Clic** su uno spot = QSY e DX call; **doppio clic** = QSY e chiamata. Con uno spot in CW o SSB il doppio clic fa solo
   QSY e nominativo, mai la TX automatica.
+- Col doppio clic «Abilita TX» si accende solo quando la radio ha confermato la frequenza. Halt TX o un altro clic annullano
+  la chiamata in attesa.
+- In **FT8** e **FT4** la radio va sulla frequenza di lavoro e la nota RX sul DX: per uno spot a 14.075,3 kHz, dial 14.074 e
+  nota 1300. Fuori dalle frequenze di lavoro il DX resta comunque nella banda audio; uno spot a kHz tondo si prende come
+  dial. La nota TX non cambia. In Fox/Hound la radio va sulla frequenza dello spot e le note non cambiano.
+- Se lo spot dice **FT4** e sei in FT8 (o il contrario), anche con un solo clic cambiano insieme frequenza e modo, e la
+  trasmissione resta spenta: per chiamare scegli Tx1 e accendi Abilita TX. Con uno spot di un altro modo ancora (per esempio Q65)
+  cambia solo la frequenza e la trasmissione non parte. In Fox/Hound il modo non cambia e la radio non si muove.
 - Pulsanti **Spot manuale…**, **Comando cluster…**, **Impostazioni**, **Collega/Scollega** e (dalla 1.11.0)
   **Telnet / comandi…**.
 
@@ -4957,7 +5123,7 @@ così come arriva, sulla stessa connessione della tabella: utile per dare comand
 
 - Casella **Comando:** con la storia dei comandi dati, pulsante **Invia**.
 - **Ferma scorrimento**, **Copia**, **Pulisci**, **Connetti**/**Scollega**; restano le ultime 1000 righe.
-- Doppio clic su una riga «DX de»: QSY e nominativo, mai la trasmissione.
+- Doppio clic su una riga «DX de»: QSY e nominativo, mai la trasmissione. Fra FT8 e FT4 cambia anche il modo.
 - La password non compare mai. La password salvata parte solo quando il server la chiede davvero; una riga segreta
   scritta senza collegamento non parte e lo dice («(non inviata: non collegato)»).
 
@@ -5659,6 +5825,12 @@ nel campo scrivi qualcosa che non è una frequenza né un modo, la riga di stato
   la radio va sul DX nel suo modo (FT8 o FT4), mai in trasmissione; con Abilita TX acceso o in Fox/Hound non si muove e
   lo dice. Tasto destro: spot, sempre con la finestra di conferma. Niente suoni e niente spot automatici. Nella colonna
   **Nuovo** dei DX sentiti ora può comparire anche «modo».
+- **DX in FT4 mentre sei in FT8** (nuovo nella 1.14.0): non serve tenere aperta questa finestra. Se una stazione che ti
+  interessa (DXCC nuovo, banda nuova, spedizione, Ricercato) si sente in FT4, sopra le decodifiche compare una riga con
+  nominativo, banda e motivo. Arriva da questo ascolto o dal DX cluster: del cluster contano solo gli spot che dicono FT4,
+  sulle bande scelte nella sua finestra. **Un clic** cambia insieme frequenza e modo; non trasmette e non accende **Abilita
+  TX**. A metà QSO non si muove niente e te lo dice. **Tasto destro**: nasconde quella stazione per 30 minuti. Si spegne in
+  Accessori › Chat & Cluster › **DX in FT4 mentre si è in FT8**.
 - **Doppio clic** su una riga: la radio va su quella frequenza e il nominativo va in **Nominativo DX**. Se **Abilita TX**
   è acceso, dalla 1.11.0 il cambio di banda lo spegne («Spot …: Abilita TX spento prima del QSY»): così non parte il
   messaggio vecchio sulla banda nuova. Se un messaggio è già in aria finisce il suo periodo, poi si cambia banda. Vale
@@ -6259,6 +6431,10 @@ l'elenco, con le voci dei lavori fra parentesi.
 - **Copia di sicurezza del .ini** (voce 499): NBMODES tiene una copia dell'ultimo file delle impostazioni sano
   (`.ini.lastgood`). Se all'avvio il file è vuoto, tagliato o rovinato, rimette la copia, tiene quello rovinato con un
   nome che finisce in `.rovinato-<data>` e avvisa.
+- **Impostazioni dei giorni scorsi** (voce 739, dalla 1.14): NBMODES tiene una copia delle impostazioni per ognuno degli
+  ultimi 7 giorni in cui l'hai usato. Con **☰ › File › Impostazioni dei giorni scorsi…** scegli il giorno e premi **Torna a
+  questo giorno…**: NBMODES si chiude, e quando lo riapri trovi radio, audio, profili e opzioni di quel giorno. Il log e
+  ALL.TXT non si toccano. Quelle che avevi prima restano nello stesso elenco, così puoi tornare anche a quelle.
 
 ### Memoria, radio e log
 
@@ -6454,7 +6630,6 @@ stazione.
 | Totale | tutte le righe del periodo |
 | b8 passata 1, 2, 3 e b8 totale | le tre passate del decoder FT8 di WSJT-X 3.3.0-beta8 |
 | SD | il decoder SD (di MSHV) |
-| superldpc | l'LDPC di Decodium, quando BP e OSD non bastano; qui sono contate anche le righe del Motore sensibile («?») |
 | BP+OSD | l'LDPC normale del multithread (di JTDX) |
 | FT8S | il decoder FT8S (di JTDX), solo in QSO |
 | Altre | recupero del drift, NB2, a7, a8 |
@@ -6639,14 +6814,12 @@ Sui PC vecchi (Windows 7, 4 GB di RAM, 2 core) i sintomi tipici sono: decodifich
 **Cosa puoi fare tu:**
 
 1. Lascia **Decodifica › Potenza del PC › Riduzione dei candidati FT8 (CL) › Automatica (solo quando il PC è al limite)**. Su un PC molto lento puoi fissare 40 % (sulle prove: 13 % di tempo in meno per lo 0,2 % di righe in meno).
-2. Non accendere il **Motore sensibile (sperimentale)** (pannello «Altro…» del blocco di ascolto): è spento di serie e in FT4 costa circa il 45 % di CPU in più. Se lo accendi e il PC non ce la fa, si sospende da solo: nel registro compare la riga «Motore sensibile sospeso» (nella Vista JTDX anche la barra di stato lo dice con « · motore sensibile sospeso»).
+2. Non accendere il **Motore sensibile (sperimentale)** (pannello «Altro…» del blocco di ascolto): da solo si accende soltanto sui PC veloci, e in FT4 costa circa il 45 % di CPU in più. Se lo accendi e il PC non ce la fa, si sospende da solo: nel registro compare la riga «Motore sensibile sospeso» (nella Vista JTDX anche la barra di stato lo dice con « · motore sensibile sospeso»).
 3. Lascia accesa **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (solo Windows, accesa di serie): disegna i caratteri con molta meno CPU.
 4. Chiudi le finestre che non usi (cluster, chat, mappe, ascolto a banda larga) e gli altri programmi pesanti, come il browser con molte schede.
 5. Con una radio TCI prova **Impostazioni › Radio › «Audio a 12 kHz»**: l'SDR manda un quarto dei dati.
 6. Apri **Aiuto › Adattamento a questo computer...**: mostra processore, memoria e scheda grafica trovati e cosa NBMODES ha scelto di conseguenza (versione del decoder, numero di thread, cascata con GPU o CPU). Se la RAM libera scende sotto 500 MB il programma fa da solo un passo indietro: prima la cascata torna alla CPU, poi il decoder FT8 passa a un solo thread, infine si mette in pausa G7VRD.
 7. Guarda **Aiuto › Risorse (RAM e CPU)…**: RAM e CPU di ogni processo in percentuale del PC. Se NBMODES e i suoi decoder superano il 30 % della RAM o della CPU del PC in media per un minuto, nel registro compare la riga `RISORSE ALLARME` (nella Vista JTDX anche un avviso nella barra di stato).
-
-> **Windows 7.** Il terzo decoder della fase tardiva (Decodium) richiede Windows 10 o successivi: su Windows 7 la fase tardiva lavora con beta8 e MSHV. Non è un guasto.
 
 ## La TX non parte o si ferma da sola
 
@@ -6841,8 +7014,8 @@ Alcune righe di **Attività di Banda** portano un segno che dice quale pezzo le 
 | Segno | Da dove viene la riga |
 |---|---|
 | **«d»** in fondo (colonna delle annotazioni AP) | recupero del drift, solo FT8, metodo di MadModem (IZ6NNH); il fumetto di **Decodifica › Recupero drift (da 144 MHz)** finisce con «Metodo di MadModem di IZ6NNH» |
-| **«(L)»** nella colonna delle annotazioni AP | fase tardiva FT8/FT4 (tre fonti: beta8, MSHV, Decodium) |
-| **«?»** in grigio | Motore sensibile (sperimentale): in FT8 usa superldpc di Decodium con parametri più spinti, in FT4 fa un giro in più dell'OSD |
+| **«(L)»** nella colonna delle annotazioni AP | fase tardiva FT8/FT4 (due fonti: beta8 e MSHV) |
+| **«?»** in grigio | Motore sensibile (sperimentale), solo FT4: un giro in più dell'OSD |
 | **★** | FSK441: somma dei ping deboli, idea di FSK441-PLUS (GW4WND) |
 | **(W)**, **(M)**, **(WM)** | MSK144 (il segno c'è sempre, qualunque sia la scelta in **Decodifica › Decoder MSK144**): riga trovata dal decoder di WSJT-X, da quello di MSHV o da tutti e due |
 
@@ -6857,7 +7030,7 @@ Per chi legge il codice:
 
 - le parti di IC8TEM sono segnate `NBMODES-IC8TEM`, `NBMODES` o `IC8TEM` (spesso `IC8TEM-Claude (data, …)`);
 - i file presi da altri hanno in testa una riga «Provenienza: …», oppure c'è un file `ORIGINE.txt` o `LEGGIMI.md` nella
-  loro cartella (`lib/superldpc/ORIGINE.txt`, `lib/ft8var/ORIGINE.txt`, `mshv/LEGGIMI.md`);
+  loro cartella (`lib/ft8var/ORIGINE.txt`, `mshv/LEGGIMI.md`);
 - quello che non è segnato viene da WSJT-X 3.3.0-beta8 così com'era.
 
 ## Il programma di partenza: WSJT-X 3.3.0-beta8
@@ -6895,7 +7068,7 @@ in breve, sono nella finestra Informazioni.
 
 | Modo | Protocollo | Codice di correzione | Decoder |
 |---|---|---|---|
-| FT8 (2017), FT4 (2019) | K9AN, G4WJS, K1JT | LDPC(174,91) con CRC-14, progettato per FT8/FT4 | BP + OSD di WSJT-X (con la preelaborazione di Wu e Hadjicostis); in più superldpc di IU8LMC |
+| FT8 (2017), FT4 (2019) | K9AN, G4WJS, K1JT | LDPC(174,91) con CRC-14, progettato per FT8/FT4 | BP + OSD di WSJT-X (con la preelaborazione di Wu e Hadjicostis) |
 | JT65 (2003) | K1JT | Reed-Solomon (63,12); codificatore e decoder Berlekamp-Massey di Phil Karn KA9Q | Franke-Taylor (K9AN e K1JT), open source, al posto del vecchio `kvasd` chiuso |
 | JT4 (2007), WSPR (2008), JT9 (2012) | K1JT | convoluzionale K=32, r=1/2, portato nel radiantismo da KA9Q | Fano di KA9Q; `wsprd` in gran parte di K9AN |
 | QRA64 (2016), Q65 (2021) | K1JT, G4WJS, K9AN, Nico Palermo IV3NWV | codici QRA di IV3NWV | decoder di IV3NWV (`lib/qra/`), sincronismo e medie di K1JT |
@@ -6927,7 +7100,7 @@ erano stati ritoccati: è un dubbio aperto (vedi «Dubbi ancora aperti»).
 
 ## Decoder e LDPC
 
-Questa è la parte più delicata: qui lavorano insieme codice di WSJT-X, di JTDX, di MSHV, di Decodium e di MadModem.
+Questa è la parte più delicata: qui lavorano insieme codice di WSJT-X, di JTDX, di MSHV e di MadModem.
 
 ### Il codice LDPC(174,91) di FT8 e FT4
 
@@ -6954,56 +7127,14 @@ JTDX, lo stesso che MSHV ha portato in C++): nel pannello **«Altro…»** del b
 **«Decoder SD (MSHV)»** e gira da solo nel QSO col DX, sempre acceso. Anche la voce **«Filtro false decodifiche»** dello
 stesso pulsante usa le regole di JTDX.
 
-**Aggiunte di IC8TEM:** `nbm_apchk.f90` (controllo di coerenza delle decodifiche AP) e l'innesto di superldpc in
-`ft8bvar.f90` e `ft8_decodevar.f90`.
+**Aggiunte di IC8TEM:** `nbm_apchk.f90` (controllo di coerenza delle decodifiche AP).
 
-### superldpc (Decodium 4.0 Core Shannon)
+### Decodium: tolto da FT8 e FT4 dalla 1.14
 
-**Autori:** il decoder è di **Martino Merola IU8LMC** (scritto da zero dal 28/08/2026 col nome «fastldpc», rinominato
-superldpc il 17/09; versione SSE2 il 25/11). Le parti per la CPU sono di **Salvatore Raccampo 9H1SR**, che cura Decodium
-insieme a IU8LMC: l'unità AVX2 separata con ricaduta sul decoder generico e la versione NEON per ARM64 (Decodium
-1.0.599), e la correzione del crash sulle CPU senza AVX2 (1.0.638 e 1.0.1009). La ricerca «a coppie» segue l'idea di
-`osd174_91` di WSJT-X (K9AN, G4WJS, K1JT).
-**Licenza:** GPL-3.0 (verificata sul repository il 10/12). **Indirizzo:**
-<https://github.com/iu8lmc/Decodium-4.0-Core-Shannon> (articolo «fastldpc» di IU8LMC su ft2.it).
-
-**Che cosa è stato preso:** **codice copiato** dalla cartella `Detector/superldpc` (commit 94c6f44), senza modifiche,
-con solo due righe di provenienza in testa (`lib/superldpc/`). `ldpc_tables.cpp` è estratto da Decodium. Le tabelle
-sono state controllate bit per bit su ft8_lib (vedi sotto).
-
-**Che cosa ha scritto IC8TEM:** `nbm_sldpc.cpp`: sceglie da solo AVX2 o SSE2 secondo la CPU, innesta superldpc nel
-decoder multithread e controlla la coerenza delle decodifiche AP.
-
-**Dove si vede:** pannello **«Altro…»** del blocco di ascolto, riga **«superldpc + OSD (Decodium)»**,
-sempre accesa. Non c'è niente da regolare.
-
-> **PC vecchi.** Sulle CPU senza AVX2 (per esempio un Core 2, o un Core i3/i5/i7 fino alla terza generazione, come
-> Ivy Bridge) NBMODES usa da solo la versione SSE2 di superldpc. La correzione di 9H1SR evita il crash che queste CPU
-> avevano con le prime versioni. superldpc c'è solo nelle versioni a 64 bit per PC x86: nella versione per Windows a
-> 32 bit e sui Mac con processore ARM resta il decoder di WSJT-X (la versione NEON di 9H1SR è nei file copiati, ma
-> NBMODES non la usa).
-
-> **Nota sugli strumenti AI.** Nel suo articolo IU8LMC dichiara di aver usato strumenti AI; nella storia di Decodium
-> molti commit portano la firma di Claude (Anthropic). È uno strumento usato dall'autore, non un autore: il codice e le
-> scelte sono di IU8LMC.
-
-### Il programma jt9 di Decodium nella fase tardiva
-
-**Autori:** Martino Merola IU8LMC e Salvatore Raccampo 9H1SR. **Licenza:** GPL-3.0.
-
-**Che cosa è stato preso:** il programma `jt9` di Decodium (commit 94c6f44), compilato a parte con Qt6 dal sistema di
-compilazione di GitHub, con una piccola modifica per compilarlo (`tools/decodium-jt9-patch.py`). Non è nel sorgente: è
-installato nella cartella `decodium` come `nbmodes-decodium.exe` e gira come **processo separato**.
-
-**Dove si vede:** **Decodifica › Fase tardiva FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)**. Le righe trovate così
-hanno «(L)».
-
-**Quando lavora:** è la fonte che impegna di più il processore. Parte quando il decoder principale ha trovato almeno 10
-righe; con la banda tranquilla parte in un periodo su quattro. Con un QSO in corso, la trasmissione abilitata o un
-nominativo nella casella DX parte sempre.
-
-> **Windows 7.** Il `jt9` di Decodium è fatto con Qt6 e vuole **Windows 10 o successivo**. Su Windows 7 la fase
-> tardiva lavora con le altre due fonti (beta8 e MSHV).
+Fino alla 1.13.0 NBMODES usava due parti di Decodium 4.0 Core Shannon (Martino Merola IU8LMC e Salvatore Raccampo 9H1SR,
+GPL-3.0): il decoder superldpc dentro il decoder FT8 multithread e il programma `jt9` come terza fonte della fase tardiva.
+Dalla 1.14 non ci sono più, per scelta di IC8TEM. Di Decodium restano solo alcune idee, vedi «Decodium (idee per
+l'interfaccia)».
 
 ### Il recupero del drift (MadModem)
 
@@ -7026,8 +7157,8 @@ nominativo DX, un segnale vicino alla frequenza RX) non è stato decodificato. C
 
 **Autore:** Karlis Goba YL3JG. **Licenza:** MIT.
 
-**Che cosa è stato preso:** niente codice. Le tabelle LDPC di superldpc sono state **verificate** bit per bit su
-`constants.c` di ft8_lib.
+**Che cosa è stato preso:** niente codice. Fino alla 1.13.0 `constants.c` di ft8_lib era servito a controllare le tabelle LDPC di
+superldpc.
 
 ### Studi sul codice LDPC fatti per NBMODES
 
@@ -7040,11 +7171,12 @@ Due studi, tutti e due su banco, senza cambiare niente in aria di nascosto:
    resta quello di WSJT-X, MSHV e JTDX, così NBMODES resta compatibile (decisione di IC8TEM, 8/12).
 2. **Parametri di LDPC e superldpc** (voce 391, 12/12). Si sono provati numeri diversi per FT8, FT4 e MSK144 su WAV
    sintetici e veri. Risultato: di serie **niente cambia**. Da qui è nato il **Motore sensibile (sperimentale)**,
-   spento di serie, nel pannello **«Altro…»** del blocco di ascolto. Riprova solo ciò che gli altri
-   decoder non hanno trovato: in FT8 con superldpc a preset sensibile, in FT4 con un giro in più dell'OSD. Le sue righe
-   escono con «?». In FT8 gira solo col decoder multithread. Sui PC lenti si spegne da solo quando
-   l'adattamento al PC deve alleggerire il decoder, e torna quando il PC ce la fa. Il codice del motore è di
-   IC8TEM; superldpc resta di IU8LMC e 9H1SR. **Non preso:** l'OSD su MSK144 (dava righe false sui ping veri), più
+   nel pannello **«Altro…»** del blocco di ascolto. Riprova solo ciò che gli altri
+   decoder non hanno trovato: in FT4 con un giro in più dell'OSD (fino alla 1.13.0 anche in FT8, con superldpc). Le sue righe
+   escono con «?». Di serie decide NBMODES dal
+   tempo misurato: si accende se le decodifiche FT4 finiscono presto e si spegne se una arriva tardi. La tua scelta a mano
+   vale sempre; per tornare indietro c'è ☰ › Decodifica › Potenza del PC › **Motore sensibile FT4: automatico**. Il codice del motore è di
+   IC8TEM. **Non preso:** l'OSD su MSK144 (dava righe false sui ping veri), più
    iterazioni BP (nessun guadagno), scale diverse degli LLR (più righe vere, ma anche righe false nuove).
 
 ### Nominativi composti: studio su JTDX e MSHV
@@ -7341,7 +7473,7 @@ Answer, Auto Call Next, priorità PSKReporter, alternanza, limiti di sessione, R
 
 ### Decodium (idee per l'interfaccia)
 
-Oltre a superldpc, dallo **studio di Decodium** (11/12) sono entrate alcune **idee**, riscritte da IC8TEM per Qt 5 e
+Dallo **studio di Decodium** (11/12) sono entrate alcune **idee**, riscritte da IC8TEM per Qt 5 e
 Windows 7 (`widgets/mainwindow_decodium.cpp`, `widgets/NbmDecodiumIdeas.hpp`):
 
 - **Strumenti › Taratura dell'ALC col Tune…** (voce 230);
@@ -7354,10 +7486,10 @@ Windows 7 (`widgets/mainwindow_decodium.cpp`, `widgets/NbmDecodiumIdeas.hpp`):
 
 **Studiato e non preso:** l'interfaccia QML con Qt 6.11 (non va su Windows 7), la mappa animata su GPU, SSTV e HamDRM,
 i pannelli per FlexRadio, amplificatori e accordatori, l'Auto CQ (QSO senza operatore), «Neural Sync / Turbo Feedback»
-(sono OSD e più iterazioni LDPC: NBMODES li ha già con superldpc), la telemetria meteo, i comandi TX da remoto.
+(sono OSD e più iterazioni LDPC: NBMODES ha già l'OSD), la telemetria meteo, i comandi TX da remoto.
 
-> **PC vecchi.** Decodium vuole Qt 6.11 e quindi almeno Windows 10. Per questo da Decodium si sono prese solo le idee e
-> il decoder superldpc (che è C++ puro), riscrivendo il resto per Qt 5.15: così funziona anche su Windows 7 con 4 GB.
+> **PC vecchi.** Decodium vuole Qt 6.11 e quindi almeno Windows 10. Per questo da Decodium si sono prese solo le idee,
+> riscritte per Qt 5.15: così funziona anche su Windows 7 con 4 GB.
 
 ### sBITX di VU3EXH (cinque idee)
 
@@ -7431,8 +7563,6 @@ per questi motivi.
 | JTDX-VU, mshv-macos-port | VU2CPL | GPLv3 | solo idee | TCI robusto |
 | MSHV / MSHV-IC8TEM | LZ2HV / IC8TEM | GPLv3 | codice copiato | `mshv/`: modi MS, MSK144 di MSHV, decoder dei canali SDR |
 | MSHV (comportamenti) | LZ2HV | GPLv3 | solo idee | Multi Answer, display dei ping, registro, voci 220-229 |
-| Decodium: superldpc | IU8LMC (decoder), 9H1SR (parti CPU) | GPL-3.0 | codice copiato | `lib/superldpc/` |
-| Decodium: jt9 | IU8LMC, 9H1SR | GPL-3.0 | programma a parte | fase tardiva (Windows 10+) |
 | Decodium (idee) | IU8LMC | GPL-3.0 | solo idee | voci 230-237 |
 | MadModem | IZ6NNH | GPL-3.0 | codice portato | recupero del drift |
 | ft8_lib | YL3JG | MIT | solo verifica delle tabelle | — |

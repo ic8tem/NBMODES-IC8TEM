@@ -100,6 +100,7 @@ namespace
 }
 
 static QPointer<ArmBadge> s_nbmCallArmBadge;
+extern bool wait_and_call;   // widgets/mainwindow.cpp: «Attendi e chiama» acceso
 
 // solo per la prova NBM_CALLARM_DEMO: sposta in avanti l'orologio dell'aggancio per simulare lo scadere del watchdog
 static qint64 s_nbmCallArmDemoShiftMs = 0;
@@ -307,9 +308,10 @@ void MainWindow::nbmCallArmComplete ()
       break;
     }
   // IC8TEM-Claude (11/12, IK0NHT, revisione): l'attesa armata dalla voce 250 richiama al massimo
-  // nbm::jtdxseq::autoWaitMaxCalls volte, poi si chiude (mai TX senza fine con nessuno alla radio)
+  // nbm::jtdxseq::autoWaitMaxCalls volte, poi si chiude (mai TX senza fine con nessuno alla radio); voce 752: vedi autoWaitExhausted
   if (m_nbmCallArmAuto && m_nbmCallArm.state () == nbm::CallArmState::Waiting
-      && nbm::jtdxseq::autoWaitExhausted (m_nbmCallArm.fires ()))
+      && nbm::jtdxseq::autoWaitExhausted (m_nbmCallArm.fullCalls (), m_nbmCallArm.totalCycles (),
+                                          nbm::CallArm::maxCycles (c.watchdogMinutes, c.trPeriod)))
     {
       LOG_INFO ("AGGANCIO: " << target.toStdString () << " richiamato " << m_nbmCallArm.fires ()
                 << " volte senza QSO dopo la voce 250, attesa chiusa");
@@ -320,8 +322,53 @@ void MainWindow::nbmCallArmComplete ()
   nbmCallArmDecorate ();
 }
 
+// ---- voce 745: «Attendi e chiama» (il pulsante del DX) resta armato dopo uno stop per QRM ----
+nbm::waitcall::Where MainWindow::nbmWaitCallWhere () const
+{
+  return {Radio::base_callsign (m_hisCall), m_mode, nominalRxBand (), double (m_TRperiod)};
+}
+
+void MainWindow::nbmWaitCallBusyStop ()
+{
+  using nbm::waitcall::AfterBusyStop;
+  auto const where = nbmWaitCallWhere ();
+  int const maxTx = nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod);
+  auto const after = nbm::waitcall::afterBusyStop (wait_and_call && ui->DX_Call_Button->isChecked (), SpecOp::NONE == m_specOp,
+                                                   m_nbmHuntOn || m_nbmMaOn, m_nbmWaitCallTx, maxTx);
+  {
+    QScopedValueRollback<bool> keep {m_nbmWaitCallKeep, AfterBusyStop::Keep == after};
+    requestTxStop (TxEvidence::TxStopReason::DxQsoOnTxFrequency);
+  }
+  if (AfterBusyStop::Keep == after && ui->DX_Call_Button->isChecked ())
+    {
+      m_nbmWaitCallKept = where;
+      LOG_INFO ("ATTENDI E CHIAMA: " << where.call.toStdString () << " lavora un altro, TX ferma ma resto armato ("
+                << m_nbmWaitCallTx << "/" << maxTx << " TX)");
+    }
+  else if (AfterBusyStop::WatchdogSpent == after)
+    {
+      LOG_INFO ("ATTENDI E CHIAMA: " << where.call.toStdString () << " chiamato " << m_nbmWaitCallTx
+                << " volte in tutto, il tempo del watchdog: spento");
+      statusBar ()->showMessage (tr ("Wait & Call off: %1 called for the whole Tx watchdog time").arg (m_hisCall), 8000);
+    }
+  check_button_color ();
+}
+
+// l'attesa rimasta armata vale solo dove la TX si e' fermata: stesso DX, modo, banda e periodo
+void MainWindow::nbmWaitCallCheck ()
+{
+  if (!m_nbmWaitCallKept || nbm::waitcall::samePlace (*m_nbmWaitCallKept, nbmWaitCallWhere ())) return;
+  if (!ui->DX_Call_Button->isChecked ()) {m_nbmWaitCallKept.reset (); return;}
+  LOG_INFO ("ATTENDI E CHIAMA: cambiati DX, modo, banda o periodo, non attendo piu' " << m_nbmWaitCallKept->call.toStdString ());
+  m_nbmWaitCallKept.reset ();   // prima del clic, che ripassa di qui
+  ui->DX_Call_Button->click ();
+}
+
 void MainWindow::nbmCallArmQsoLogged (QString const& call)
 {
+  // voce 745: DX appena lavorato, «Attendi e chiama» non lo richiama
+  if (m_nbmWaitCallKept && ui->DX_Call_Button->isChecked () && nbm::CallArm::sameCall (call, m_hisCall))
+    ui->DX_Call_Button->click ();
   auto const target = m_nbmCallArm.call ();
   if (!m_nbmCallArm.qsoLogged (call)) return;
   m_nbmCallArmAuto = false;
@@ -345,12 +392,16 @@ void MainWindow::nbmCallArmDecorate ()
   // quando cambia lo stato dell'aggancio (nbm::CallArmTexts); i testi mostrati sono gli stessi
   auto * b = ui->autoButton;
   bool const armed = m_nbmCallArm.armed ();
-  if (m_nbmCallArmTexts.update (armed, m_nbmCallArm.state (), m_nbmCallArm.call (), m_nbmCallArm.cycles (),
-                                armed ? nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod) : 0)
-      && armed)
+  m_nbmCallArmTexts.update (armed, m_nbmCallArm.state (), m_nbmCallArm.call (), m_nbmCallArm.cycles (),
+                            armed ? nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod) : 0);
+  // voce 745: la stessa scritta quando in attesa e' il pulsante «Attendi e chiama», senza cornice (il tasto destro e' un'altra cosa)
+  bool const waitCall = !armed && wait_and_call && !m_auto && !m_hisCall.isEmpty ();
+  QString const sign = armed ? m_nbmCallArmTexts.text () : waitCall ? tr ("Waiting for %1").arg (m_hisCall) : QString {};
+  if (!sign.isEmpty ())
     {
-      m_nbmCallArmLabel.setText (QLatin1Char (' ') + m_nbmCallArmTexts.text () + QLatin1Char (' '));
-      if (s_nbmCallArmBadge) s_nbmCallArmBadge->setText (m_nbmCallArmTexts.text ());
+      QString const padded = QLatin1Char (' ') + sign + QLatin1Char (' ');
+      if (m_nbmCallArmLabel.text () != padded) m_nbmCallArmLabel.setText (padded);
+      if (s_nbmCallArmBadge && s_nbmCallArmBadge->text () != sign) s_nbmCallArmBadge->setText (sign);
     }
   if (armed)
     {
@@ -360,6 +411,10 @@ void MainWindow::nbmCallArmDecorate ()
           m_nbmCallArmFrame->show ();
           m_nbmCallArmFrame->raise ();
         }
+    }
+  else if (m_nbmCallArmFrame) m_nbmCallArmFrame->hide ();
+  if (!sign.isEmpty ())
+    {
       m_nbmCallArmLabel.setVisible (true);
       if (s_nbmCallArmBadge) s_nbmCallArmBadge->place ();   // segue il pulsante (layout, viste)
     }
@@ -367,7 +422,6 @@ void MainWindow::nbmCallArmDecorate ()
     {
       m_nbmCallArmLabel.setVisible (false);
       if (s_nbmCallArmBadge) {s_nbmCallArmBadge->clear (); s_nbmCallArmBadge->hide ();}
-      if (m_nbmCallArmFrame) m_nbmCallArmFrame->hide ();
     }
   QString tip = b->toolTip ();
   int const tipAt = tip.indexOf (QStringLiteral ("\n\n▶ "));

@@ -501,31 +501,12 @@ if (WSJT_OPENMP_FORTRAN_AVAILABLE)
   endif ()
 endif ()
 
-# NBMODES-IC8TEM: superldpc (Decodium, GPLv3). Backend AVX2/FMA in una unita' a parte,
-# scelto a runtime da lib/superldpc/nbm_sldpc.cpp; il backend SSE2 e' compilato per la CPU minima.
 # IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
 # pacchetti linux»): Windows 32 bit (MXE i686). Senza -msse2 -mfpmath=sse gcc a 32 bit usa
 # la FPU x87 (precisione a 80 bit, risultati diversi dal 64 bit nei decoder) e niente SSE2 per i vettori. Non a RC:
-# windres non conosce queste opzioni. Superldpc resta solo a 64 bit: oltre al nome del processore (che con
-# la toolchain MXE puo' essere vuoto o i686) si controlla anche la dimensione dei puntatori.
+# windres non conosce queste opzioni.
 if (MINGW AND CMAKE_SIZEOF_VOID_P EQUAL 4)
   add_compile_options ("$<$<NOT:$<COMPILE_LANGUAGE:RC>>:-msse2>" "$<$<NOT:$<COMPILE_LANGUAGE:RC>>:-mfpmath=sse>")
-endif ()
-if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_SIZEOF_VOID_P EQUAL 8)
-  list (APPEND wsjt_CXXSRCS lib/superldpc/decodium_bridge.cpp lib/superldpc/decodium_bridge_sse2.cpp)
-  add_compile_definitions (NBM_SUPERLDPC_X86=1)
-  if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    if (MINGW)
-      # GCC su Windows non allinea lo stack a 32 byte: l'assemblatore converte le copie AVX allineate
-      # in non allineate, altrimenti il passaggio superldpc puo' andare in crash (GCC bug 54412).
-      set_source_files_properties (lib/superldpc/decodium_bridge.cpp PROPERTIES COMPILE_OPTIONS "-O3;-mavx2;-mfma;-Wa,-muse-unaligned-vector-move")
-    else ()
-      set_source_files_properties (lib/superldpc/decodium_bridge.cpp PROPERTIES COMPILE_OPTIONS "-O3;-mavx2;-mfma")
-    endif ()
-    set_source_files_properties (lib/superldpc/decodium_bridge_sse2.cpp PROPERTIES COMPILE_OPTIONS "-O3")
-  endif ()
-  set_source_files_properties (lib/superldpc/decodium_bridge.cpp lib/superldpc/decodium_bridge_sse2.cpp
-    PROPERTIES COMPILE_DEFINITIONS "SUPERLDPC_HAVE_GATE_WEIGHTS=1")
 endif ()
 
 # build a library of package functionality (without and optionally with OpenMP support)
@@ -740,14 +721,16 @@ set (LANGUAGES
   is				# Icelandic
   th				# Thai
   ur				# Urdu
+  # IC8TEM-Claude (23/12, voce 751, IC8TEM: «abbiamo lo sloveno? mi sa di no»): 38 file; plurale con 4 forme
+  sl				# Slovenian
   )
 foreach (lang_ ${LANGUAGES})
   file (TO_NATIVE_PATH ${CMAKE_SOURCE_DIR}/translations/wsjtx_${lang_}.ts ts_)
   list (APPEND TS_FILES ${ts_})
   # IC8TEM-Claude (4/12, L2a): Qt non ha qtbase_zh.qm ma qtbase_zh_CN.qm (cinese semplificato):
   # si legge quello e si produce comunque qt_zh.qm, il nome che L10nLoader cerca per «zh».
-  # zh_TW resta qtbase_zh_TW (mai il semplificato); sv, et, nb, ro, el, lt, hi, id, is, th, ur non hanno qtbase e restano
-  # in inglese (Qt 5.15 non li traduce).
+  # zh_TW resta qtbase_zh_TW (mai il semplificato); sv, et, nb, ro, el, lt, hi, id, is, th, ur, sl non hanno qtbase
+  # (Qt 5.15 non li traduce): i pulsanti standard stanno nel contesto QPlatformTheme dei loro wsjtx_*.ts (voce 751).
   # I qtbase_*.qm arrivano dal pacchetto MSYS2 mingw-w64-ucrt-x86_64-qt5-translations: se manca,
   # questo ciclo non aggiunge nulla (dialoghi e pulsanti standard di Qt in inglese).
   set (qt_lang_ ${lang_})
@@ -1502,7 +1485,7 @@ if (WSJT_ENABLE_TESTS)
   endforeach ()
   set_tests_properties (test_wsjtx_tx1_tx1 PROPERTIES FIXTURES_SETUP tx1_saltato)
   set_tests_properties (test_wsjtx_tx1_riavvio PROPERTIES FIXTURES_REQUIRED tx1_saltato)
-  # IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» in ogni vista e tema, con le misure di ogni vista, a 1024x705
+  # IC8TEM-Claude (22/12, voce 655, CE3SX; 24/12, voce 767): la «×» del DX in ogni vista e tema, con le misure di ogni vista, a 1024x705
   # (1024x768 meno barra delle applicazioni e titolo) in tedesco e in scala 125%; trasmissione in corso e Multi Answer
   foreach (_nbm_cdx IN ITEMS "viste;;1;it" "1024;1024x705;1;de" "125;819x564;1.25;it")
     list (GET _nbm_cdx 0 _nbm_cdx_name)
@@ -1536,6 +1519,47 @@ if (WSJT_ENABLE_TESTS)
       set_property (TEST test_wsjtx_${_nbm_ce3sx_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
   endforeach ()
+  # IC8TEM-Claude (24/12, voce 748): DX in FT4 mentre si e' in FT8: la riga in ogni vista, un clic cambia modo e frequenza, mai la TX
+  add_test (NAME test_wsjtx_ft4_alert COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-FT4)
+  set_tests_properties (test_wsjtx_ft4_alert PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_FT4_CHECK=${CMAKE_BINARY_DIR}/ft4-avviso.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_ft4_alert"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_ft4_alert APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
+  # IC8TEM-Claude (24/12, voce 741): i 12 comandi portati nelle viste compatta, 1024 e JTDX: si vedono interi, le copie seguono
+  # il comando vero nei due versi, tornano al loro posto e non accendono mai la TX
+  add_test (NAME test_wsjtx_comandi_viste COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VISTE)
+  set_tests_properties (test_wsjtx_comandi_viste PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V741_CHECK=${CMAKE_BINARY_DIR}/comandi-viste.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_comandi_viste"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_comandi_viste APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
+  # IC8TEM-Claude (24/12, voce 765): spot FT4 preso in FT8 e il contrario (tabella del cluster, POTA, Telnet), mai la TX nel modo sbagliato
+  add_test (NAME test_wsjtx_spot_mode COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-SPOT)
+  set_tests_properties (test_wsjtx_spot_mode PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_SPOT_CHECK=${CMAKE_BINARY_DIR}/spot-modo.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_spot_mode"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_spot_mode APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
+  # IC8TEM-Claude (24/12, voci 768-770, DK5EW): QSO in Q65 con righe come le scrive il decoder: risposta automatica, fine del QSO
+  add_test (NAME test_wsjtx_q65_qso COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-Q65QSO)
+  set_tests_properties (test_wsjtx_q65_qso PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_Q65_CHECK=${CMAKE_BINARY_DIR}/q65-qso.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_q65_qso"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_q65_qso APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
   # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
   # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX
@@ -2146,6 +2170,11 @@ add_dependencies (wsjtx revisiontag)
 add_dependencies (jt9 revisiontag)
 add_dependencies (wsjt-codec revisiontag)
 add_dependencies (wsprd revisiontag)
+# IC8TEM-Claude (23/12, voce 731, da WSJT-X 5141891f1): anche questi leggono scs_version.h
+add_dependencies (udp_daemon revisiontag)
+if (TARGET ft8sim)
+  add_dependencies (ft8sim revisiontag)
+endif ()
 
 
 #
@@ -2324,9 +2353,3 @@ if (NOT APPLE)
   set_target_properties (message_aggregator PROPERTIES OUTPUT_NAME nbmodes-message-aggregator)
 endif ()
 
-# NBMODES-IC8TEM 1.0.4 (D10): jt9 di Decodium 4.0 Core Shannon (IU8LMC, GPLv3), compilato a parte con Qt6 dalla CI
-# e messo nella cartella decodium/ accanto a bin/ (le DLL Qt6 restano separate dalle Qt5 di NBMODES)
-set (NBM_DECODIUM_DIR "" CACHE PATH "Cartella con nbmodes-decodium e le sue DLL (facoltativa)")
-if (NBM_DECODIUM_DIR AND EXISTS "${NBM_DECODIUM_DIR}")
-  install (DIRECTORY "${NBM_DECODIUM_DIR}/" DESTINATION decodium USE_SOURCE_PERMISSIONS)
-endif ()

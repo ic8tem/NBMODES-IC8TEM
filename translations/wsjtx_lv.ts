@@ -486,18 +486,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, un Salvatore Raccampo, 9H1SR, GPLv3: superldpc (papildu LDPC gājiens, ko uzrakstījis IU8LMC, arī SSE2 versijā; atsevišķs AVX2 bloks, NEON versija un labojums procesoriem bez AVX2 — 9H1SR) un vēlās FT8/FT4 fāzes jt9 programma (commit 94c6f44, darbojas atsevišķi mapē decodium, Qt6, Windows 10 vai jaunāka).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Pielāgošana NBMODES (AVX2/SSE2 izvēle, daudzpavedienu dekodera pieslēgums, AP pārbaude, minimāls būvējuma ielāps): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC tabulas pārbaudītas pret Karlis Goba, YL3JG, ft8_lib (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, un Salvatore Raccampo, 9H1SR, GPLv3: idejas, pārrakstītas NBMODES vajadzībām.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -2830,8 +2820,8 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <translation>tad gaidīt DX un izsaukt atkal, kad tas dekodēts</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Atzīmēts: ja DX nav dekodēts iepriekš norādītos periodus, Tx apstājas kā parasti, un NBMODES tad gaida šo DX (kā labais klikšķis uz Iespējot Tx, oranžs rāmis): tiklīdz tas atkal dekodēts, to atkal izsauc līdz Tx sarga laikam, tad NBMODES atkal gaida, ne vairāk kā 3 reizes. Ierakstīts QSO, Apturēt Tx, labais klikšķis uz Iespējot Tx, citas stacijas izsaukšana vai CQ beidz gaidīšanu. Nav atzīmēts (noklusējums): Tx vienkārši apstājas.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Atzīmēts: ja DX nav dekodēts iepriekš norādītos periodus, Tx apstājas kā parasti, un NBMODES tad gaida šo DX (kā labais klikšķis uz Iespējot Tx, oranžs rāmis): tiklīdz tas atkal dekodēts, to atkal izsauc, līdz tā nav tikpat daudz periodu vai ilgākais Tx sarga laiku, tad NBMODES atkal gaida. Pēc 3 pilniem izsaukumiem bez QSO gaidīšana beidzas; izsaukumi, kas pārtrūka, jo DX vairs netika dekodēts, netiek skaitīti. Ierakstīts QSO, Apturēt Tx, labais klikšķis uz Iespējot Tx, citas stacijas izsaukšana vai CQ beidz gaidīšanu. Nav atzīmēts (noklusējums): Tx vienkārši apstājas.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3351,14 +3341,6 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <translation>Izmanto tikai ar ieslēgtu vēlo fāzi (izvēlne Dekodēšana). Izslēgts taupa CPU vecos datoros</translation>
     </message>
     <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Vēlā fāze: Decodium dzinējs</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Izmanto tikai ar ieslēgtu vēlo fāzi (izvēlne Dekodēšana), sākot ar Windows 10. Izslēgts taupa CPU vecos datoros</translation>
-    </message>
-    <message>
         <source>JT65: maximum decodes per period:</source>
         <translation>JT65: maksimālais dekodējumu skaits periodā:</translation>
     </message>
@@ -3393,6 +3375,14 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Pārejot uz MSK144, FSK441, JT6M, JTMS vai ISCAT, NBMODES nosūta radio komandu izslēgt AGC (Hamlib: IC-7300, IC-9700, IC-7610 un citi radio, kas to pieņem). Neatzīmēts: tā vietā parādās atgādinājums, ja nav atzīmēts «Vairs nerādīt». Tā pati izvēle kā šī atgādinājuma pogai.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: uzreiz atbildēt arī uz vēliem dekodējumiem</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Ja FT4 dekodējums pienāk pēc jūsu Tx perioda sākuma. Nav atzīmēts (noklusējums): Tx sākas līdz 1,8 s no perioda sākuma, vēlāk gaida jūsu nākamo Tx periodu, pēc 15 s. Atzīmēts: Tx sākas līdz apmēram 2,3 s (nedaudz mazāk ar garāku Tx aizkavi). Trūkst ziņojuma sākuma: DX, kas jūs labi dzird, to tomēr var dekodēt, vājš varbūt ne. Šādi nosūtīts RR73 vai 73 nākamajā Tx periodā tiek atkārtots pilnībā.</translation>
     </message>
 </context>
 <context>
@@ -7213,11 +7203,6 @@ Klikšķis: izvēlēties · labais klikšķis: atbildēt tūlīt, noņemt</trans
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
         <source>queue %1 · %2</source>
         <translation>rinda %1 · %2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 vēlā fāze (3. dekodēšana: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -11714,7 +11699,6 @@ UDP serveris %2:%3</translation>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -11765,7 +11749,6 @@ UDP serveris %2:%3</translation>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apturēt Tx, pārtraukt QSO, notīrīt nākamo izsaukumu rindu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tiešsaistes lietotāja rokasgrāmata (Alt: raidīt Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Autortiesību paziņojums&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Par WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt iestatījumu logu (Alt: raidīt Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rādīt īsinājumtaustiņus (Alt: raidīt Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -14959,11 +14942,6 @@ Pārbaudiet antenu</translation>
         <translation>skaņas brīdinājumi</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ ieslēgts · ☐ izslēgts · ▮ CPU slodze: augšā vieglākie, apakšā smagākie</translation>
@@ -17130,8 +17108,8 @@ Split darbība izslēgta: raidīšana atteikta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Katram FT8 periodam: dekodējumi kopā un cik no tiem nāca no trim WSJT-X beta8 gājieniem, SD dekodera un LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Katram FT8 periodam: dekodējumi kopā un cik no tiem nāca no trim WSJT-X beta8 gājieniem, SD dekodera un LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19067,8 +19045,8 @@ Brīvais split: radio netiek sūtīta Tx frekvence, noskaņojiet to ar roku (rad
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 daudzpavedienu/FT4 · atkārtoti mēģina to, ko citi palaida garām, rindas ar «?»</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · atkārtoti mēģina to, ko citi palaida garām, rindas ar «?»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22350,40 +22328,12 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <translation>Pašlaik %1, iestatīts sadaļā Iestatījumi › Radio (izslēgts joslās ar transverteru)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium dzinējs (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Vienmēr</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Nekad</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Vienmēr (šajā sesijā izslēgts: kļūdas)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automātiski (šajā sesijā izslēgts: kļūdas)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automātiski (šajā sesijā izslēgts: par %1% vairāk rindu)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automātiski (izslēdzas zem %1% papildu rindu)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium vajadzīga Windows 10 vai jaunāka.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Šajā pakotnē nav Decodium.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -22408,6 +22358,74 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>Rotator settings…</source>
         <translation>Rotatora iestatījumi…</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besela metrika (šauri signāli)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Iepriekšējo dienu iestatījumi…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Vieglais vai pilnais FT8 dekoderis…</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX FT4, strādājot FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klikšķis: doties turp FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Viens klikšķis reizē maina frekvenci un režīmu; „Iespējot Tx” nekad neieslēdzas. Labais klikšķis: paslēpt šo staciju uz 30 minūtēm.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4: vispirms pabeidziet notiekošo QSO</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Jutīgais FT4 dzinējs: automātiski</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Ieslēdzas pats, ja FT4 dekodēšana šajā datorā beidzas ātri, un izslēdzas, tiklīdz kāda nokavējas. Ja pats atzīmējat vai noņemat jutīgo dzinēju, šī iespēja izslēdzas.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call izslēgts: %1 izsaukts visu Tx sarga laiku</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Pēc QSO pašam atgriezties pie CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65: ja saucāt CQ, pēc QSO Iespējot Tx atkal ieslēdzas ar CQ. Programma raida pati. Apturēt Tx to aptur, un Tx sargtaimeris turpina skaitīt</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Pēc QSO notīrīt DX izsaukumu un Tx1-Tx5 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65: kad QSO ir žurnālā un pabeigts ar 73, izsaukums, lokators un Tx1-Tx5 notīrās paši</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 jūs sauc: veiciet dubultklikšķi, lai atbildētu, vai izvēlieties «%2», lai NBMODES atbild pats</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Vairāk dekodējumu mazajā ekrānā</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Ciešākas rindas</translation>
     </message>
 </context>
 <context>
@@ -23756,16 +23774,6 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafikas karte: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekoderis: superldpc, ātrā AVX2 versija</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekoderis: superldpc, SSE2 versija procesoriem bez AVX2 (tie paši dekodējumi, nedaudz lēnāk)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -25866,6 +25874,10 @@ Piemērs: radio uz 144 MHz, lai parādītu 10368 MHz -&gt; nobīde -10224 MHz.</
     <message>
         <source>Time: none</source>
         <translation>Laiks: nav</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Izsaukuma signāli virs signāliem (FT8 un FT4)</translation>
     </message>
 </context>
 <context>
@@ -29829,8 +29841,8 @@ Bojātais fails ir saglabāts kā:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Viena rinda katram FT8 periodam: no kurienes nāca katrs dekodējums. Trīs WSJT-X 3.3.0-beta8 gājieni ir tikai ar viena pavediena dekoderu; SD, superldpc, BP+OSD un FT8S tikai ar daudzpavedienu dekoderu. «Citi» = dreifa atjaunošana, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Viena rinda katram FT8 periodam: no kurienes nāca katrs dekodējums. Trīs WSJT-X 3.3.0-beta8 gājieni ir tikai ar viena pavediena dekoderu; SD, BP+OSD un FT8S tikai ar daudzpavedienu dekoderu. «Citi» = dreifa atjaunošana, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -29894,11 +29906,6 @@ Bojātais fails ir saglabāts kā:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -29934,12 +29941,8 @@ Bojātais fails ir saglabāts kā:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Kolonnas seko secībai, kādā dekoderi iesaistās (1., 2. …): daudzpavedienu = BP+OSD (JTDX), tad superldpc (Decodium), ja BP un OSD neizdodas, tad SD (MSHV), tad FT8S (JTDX, tikai QSO laikā). QSO laikā SD un FT8S arī vispirms ātri apskata DX signālu. Neizmantotā dekodera kolonnas ir pa labi, ar «—».</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Jutīgā dzinēja rindas («?») tiek skaitītas superldpc.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Kolonnas seko secībai, kādā dekoderi iesaistās (1., 2. …): daudzpavedienu = BP+OSD (JTDX), tad SD (MSHV), tad FT8S (JTDX, tikai QSO laikā). QSO laikā SD un FT8S arī vispirms ātri apskata DX signālu. Neizmantotā dekodera kolonnas ir pa labi, ar «—».</translation>
     </message>
 </context>
 <context>
@@ -36613,6 +36616,10 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Pēc noklusējuma izslēgts. Fails, Skats, Dekodēšana un pārējās izvēlnes arī blakus ☰ Izvēlne zilajā joslā, parastajā un JTDX skatā. Ja visas neietilpst, paliek tikai ☰ Izvēlne.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automātiski (paslēptas šajā mazajā ekrānā)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -37472,8 +37479,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>neskar ne audio, ne dekoderu</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc un SD dekoders: vienmēr ieslēgti</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD dekoders: vienmēr ieslēgts</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39262,8 +39269,32 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Izmanto citas programmas žurnālu «jau nostrādāts» noteikšanai: fails tiek tikai lasīts, nekas netiek kopēts.</translation>
     </message>
     <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Vēlās fāzes trešais dzinējs. Automātiski: šajā sesijā izslēgts, ja pēc 10 periodiem tas atrod mazāk par 3% papildu rindu.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Tikai Q65: nolasa vairāk vāju signālu ar mazu Doplera izkliedi un iepriekš nezināmiem izsaukuma signāliem, atzīmēti (B). Patērē nedaudz vairāk CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Atgriež vienas no pēdējo 7 dienu iestatījumus.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Lēns dators: ar vieglo apmēram ceturtdaļa darba un apmēram par 5 % mazāk dekodējumu.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8 režīmā rinda virs dekodējumiem rāda vajadzīgu DX, kas dzirdēts FT4 (DX cluster vai SDR). Viens klikšķis aizved turp.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: ātros datoros NBMODES pats ieslēdz jutīgo dzinēju un izslēdz to, kad dekodējumi kavējas.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Mazāk pogu rindu, zemāks ūdenskritums un platāki saraksti. Jūsu izvēles paliek; noņemiet atzīmi, lai atgrieztos pie iepriekšējā izkārtojuma.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mazāk vietas starp dekodējumiem: vairāk rindu visos skatos.</translation>
     </message>
 </context>
 <context>
@@ -39660,12 +39691,12 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>☰ › Dekodēšana</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 daudzpavedienu gala dekodēšana un FT4; apstājas pats, kad dators ir pie robežas</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; apstājas pats, kad dators ir pie robežas</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: dekoderim aptuveni par 4% vairāk darba; FT4: aptuveni par 45% vairāk.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: aptuveni par 45% vairāk.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -39950,22 +39981,6 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Ja izslēgts, jau ielādētais dzinējs paliek atmiņā līdz restartam.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Vēlā fāze: Decodium dzinējs</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Iestatījumi › Papildu; ☰ › Dekodēšana › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>katrā periodā, tikai ar ieslēgtu vēlo fāzi un Windows 10 vai jaunāku</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7 sistēmā tas nekad nedarbojas.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>
@@ -40462,6 +40477,14 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
     <message>
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>ik pēc 30 s, tikai no 144 MHz un augstāk, ne uz QO-100</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besela metrika (šauri signāli)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>tikai Q65, katrā periodā: apmēram par 1 s vairāk, ja nekas netiek dekodēts (3 s lēnā datorā)</translation>
     </message>
 </context>
 <context>
@@ -40962,6 +40985,128 @@ Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikāti
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Saglabātie WAV faili tagad tiešām tiek dzēsti pēc 7 dienām. Lai tos paturētu: ☰ › Fails › Saglabāt › Paturēt saglabātos WAV failus › Mūžīgi.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Iepriekšējo dienu iestatījumi</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES glabā iestatījumu kopiju par katru no pēdējām 7 dienām, kad tas lietots. Atgriežoties mainās radio, audio, profili un visas opcijas; žurnāls un ALL.TXT netiek aiztikti.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Diena</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Izsaukuma signāls</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio ieeja</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Izvēlētie iestatījumi atgriezīsies nākamajā NBMODES palaišanas reizē.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Atgriezties šajā dienā…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Paturēt pašreizējos iestatījumus</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Pirms pēdējās atgriešanās</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Šodien, pirmā palaišana (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Vai atgriezties pie šiem iestatījumiem: %1?
+
+NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašreizējie iestatījumi tiek saglabāti un paliek šajā sarakstā.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Aizvērt NBMODES un atgriezties</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Iestatījumu failā nevar ierakstīt: nekas netika mainīts.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Šim datoram ir %1 kodoli un %2 GB atmiņas.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Ar pilno FT8 dekoderi dekodējumi var kavēties.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Vieglais: apmēram ceturtdaļa darba, apmēram par 5 % mazāk dekodējumu noslogotā diapazonā.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Pilnais: visi dekodējumi. Ja dators netiek galā, NBMODES pats samazina darbu.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Tagad lietots: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>pilnais</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>vieglais</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>jūsu iestatījumi</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>To var mainīt jebkurā laikā: ☰ › Dekodēšana › Datora jauda › Vieglais vai pilnais FT8 dekoderis…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Vieglais vai pilnais FT8 dekoderis</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Vieglais dekoderis</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Pilnais dekoderis</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Atstāt, kā ir</translation>
     </message>
 </context>
 </TS>

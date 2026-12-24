@@ -4,7 +4,7 @@
 
 NBMODES-IC8TEM è un programma per i modi digitali a banda stretta del radioamatore (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR e altri), a cura di **Costantino Cerrotta • IC8TEM**.
 
-> **Versione 1.13.0.** Si scarica dalla pagina [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases): Windows 64 bit (anche Windows 7 SP1), Windows 32 bit, macOS (Apple Silicon e Intel) e Linux (deb, AppImage, Arch). I pacchetti diversi da Windows 64 bit arrivano appena compilati e vanno ancora provati.
+> **Versione 1.14.0.** Si scarica dalla pagina [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases): Windows 64 bit (anche Windows 7 SP1), Windows 32 bit, macOS (Apple Silicon e Intel) e Linux (deb, AppImage, Arch). I pacchetti diversi da Windows 64 bit arrivano appena compilati e vanno ancora provati.
 >
 > **Q65 e JT65** ci sono ma sono spenti di serie, perché non ancora collaudati in aria: si sbloccano dopo un avviso. Chi vuole collaborare può scrivere a ic8tem@gmail.com o sostenere il progetto su [Ko-fi](https://ko-fi.com/ic8tem).
 
@@ -33,8 +33,6 @@ NBMODES-IC8TEM è software libero distribuito con la **GNU General Public Licens
 | Decoder FT8 multithread (`lib/ft8var`) | JTDX — UA3DJY, ES1JA e team JTDX — <https://sourceforge.net/projects/jtdx/> | GPLv3 | già nella beta8 |
 | Codice LDPC(174,91) e CRC-14 del protocollo FT8 | Steve Franke K9AN e Joe Taylor K1JT («The FT4 and FT8 Communication Protocols», QEX) | — | codice del protocollo, invariato |
 | Decoder LDPC BP e OSD (`lib/ft8/`, `lib/ft8var/`) | WSJT-X (K9AN, K1JT) e varianti JTDX (UA3DJY) | GPLv3 | già nella beta8 |
-| superldpc, passaggio LDPC in più per FT8 (`lib/superldpc`) | Decodium 4.0 Core Shannon — <https://github.com/iu8lmc/Decodium-4.0-Core-Shannon>. Decoder scritto da Martino Merola IU8LMC (da agosto 2026 come «fastldpc», rinominato il 17/09; revisioni del 17/11; versione SSE2 il 25/11). Di Salvatore Raccampo 9H1SR, manutentore di Decodium con IU8LMC: unità AVX2 separata con ricaduta sul decoder generico e versione NEON per ARM64 (Decodium 1.0.599), correzione del crash sulle CPU senza AVX2 (1.0.638 e 1.0.1009). Codice LDPC(174,91), CRC-14 e decoder BP+OSD di partenza: Steve Franke K9AN, Bill Somerville G4WJS e Joe Taylor K1JT (WSJT-X, QEX 2020); ricerca a coppie modellata su `osd174_91` di WSJT-X; tabelle verificate bit per bit su `constants.c` di ft8_lib (Karlis Goba YL3JG, MIT) | GPLv3 | file copiati, vedi `lib/superldpc/ORIGINE.txt`; adattamento a NBMODES (scelta AVX2/SSE2, innesto nel decoder multithread, controllo di coerenza AP) di IC8TEM |
-| Fase tardiva FT8/FT4, terza fonte (`decodium/nbmodes-decodium.exe`) | Decodium 4.0 Core Shannon — Martino Merola IU8LMC e Salvatore Raccampo 9H1SR — <https://github.com/iu8lmc/Decodium-4.0-Core-Shannon>, commit 94c6f44 | GPLv3 | programma `jt9` compilato a parte con Qt6 dalla CI, con la piccola modifica di `tools/decodium-jt9-patch.py` (symspec_ su symspec_update, decodedtext.cpp nel bersaglio); eseguito come processo separato |
 | Recupero del drift FT8/FT4 (`lib/nbm_ftdrift.hpp`, `lib/nbm_ft8drift.cpp`) | MadModem — Lucian-Ioan Papadopol IZ6NNH — <https://github.com/l-papadopol/MM> | GPLv3 | algoritmo, parametri e routine DSP portati; grazie a IZ6NNH anche per la condivisione di idee |
 | Display meteor scatter, noise blanker, importazione delle impostazioni; decoder e generatori dei modi JTMS, FSK441, FSK315, ISCAT, JT6M e decoder FT8/FT4 per i canali SDR (`mshv/`) | MSHV — Hrisimir Hristov LZ2HV — <https://sourceforge.net/projects/mshv/>; MSHV-IC8TEM — <https://github.com/ic8tem/MSHV-IC8TEM> | GPLv3 | codice copiato (vedi `mshv/LEGGIMI.md`, `mshv/COPYING-MSHV.txt`) e comportamento ripresi |
 | Lettura dell'I/Q dell'IC-7610 dalla porta [USB 2] (`Audio/NbmSdrIcomD3xx.cpp`) | ic7610ftdi — Christoph Berg DF7CB — <https://github.com/df7cb/ic7610ftdi> | MIT | protocollo ripreso |
@@ -75,6 +73,62 @@ Librerie e driver dei costruttori **non inclusi** in NBMODES-IC8TEM, da installa
 
 Se trovi un tuo lavoro qui senza il giusto riconoscimento, scrivi a IC8TEM: verrà corretto.
 
+## Ottimizzazioni di CPU, GPU e RAM
+
+NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Queste sono le ottimizzazioni misurate dalla 1.9.0 alla 1.14.0.
+
+### CPU
+
+| Versione | Cosa | Prima → dopo |
+|---|---|---|
+| 1.9.0 | MSK144 a riposo col display MS | 20,8 → 7,9% di un core |
+| 1.9.0 | JT6M con audio vero | 111 → 9,7% di un core |
+| 1.10.0 | Finestra a riposo | 1,9 → 1,65% di un core |
+| 1.10.0 | Finestra in FT8 con audio | 8,3 → 8,0% di un core |
+| 1.11.0 | Avvio con un CALL3.TXT da 1,3 milioni di righe | 18,4 → 5,2 s di CPU |
+| 1.12.0 | File per il decoder, riscritti solo se cambiano | −88% del tempo |
+| 1.12.0 | Timer del decoder | −93% a chiamata |
+| 1.13.0 | Motore MSHV in FT8, stesse righe trovate | 55,0 → 38,2 s (−31%) |
+| 1.13.0 | Decodium spento da solo se non contribuisce | −95% del suo tempo, 0,2% di righe perse |
+| 1.13.0 | Riga nuova con Attività di banda piena | 8,8 → 0,9 ms |
+| 1.13.0 | Avvio del programma | 20,4 → 15,6 s di CPU |
+| 1.14.0 | Decoder FT8 con 2 thread, stesse righe trovate | 4,78 → 1,88 s (−61%) |
+
+### GPU e cascata
+
+| Versione | Cosa | Prima → dopo |
+|---|---|---|
+| 1.9.0 | Sotto i 6 GB di RAM la cascata passa al processore | la scheda video non serve più |
+| 1.11.0 | Scheda video riconosciuta all'avvio | 0,7-0,9 s → 12-14 ms |
+| 1.11.0 | Driver della scheda video che perde memoria (caso studio) | la cascata passa da sola al processore |
+| 1.12.0 | Mouse sulla cascata disegnata dal processore | circa 1,5 → 0,04 ms (−97%) |
+| 1.13.0 | Ridisegno intero della cascata | 440-960 → 63 ms |
+
+### RAM
+
+| Versione | Cosa | Prima → dopo |
+|---|---|---|
+| 1.9.0 | MSK144 e JT6M | circa −63 MB |
+| 1.10.0 | Nominativi della fase tardiva | circa −120 MB |
+| 1.10.0 | Informazioni sul nominativo con 50.000 QSO | 26 → meno di 1 MB |
+| 1.11.0 | Finestra in FT8 (impegnata) | 336 → 257 MB |
+| 1.11.0 | Righe nei pannelli sui PC da 4 GB | 5000 → 2000 righe |
+| 1.13.0 | Decoder in attesa (impegnata) | 139 → 47 MB |
+| 1.13.0 | Decoder mentre lavora in FT8 (impegnata) | 257 → 163 MB |
+| 1.13.0 | Finestra dopo la prima TX (impegnata) | 221,7 → 170,4 MB |
+| 1.13.0 | Aggiornamento di CALL3.TXT, picco | 611 → 187 MB |
+
+**Caso studio.** PC Windows con processore a 4 core, 8 GB di RAM e grafica integrata Intel UHD Graphics, in FT8. Con la cascata disegnata dalla scheda video il driver perdeva circa 35 MB di memoria a periodo, fino a 5,8 GB impegnati. Lo stesso disegno, su un PC con Intel HD 630, resta stabile. Dalla 1.11.0 NBMODES misura quanto in fretta cresce la memoria: se cresce troppo passa la cascata al processore e, in Automatico, se lo ricorda per 7 giorni.
+
+**Come leggere la tabella**
+
+- **Le righe non si sommano.** Ognuna è una prova a sé, in condizioni diverse.
+- **Memoria impegnata** è quella che il sistema riserva al programma. Dove è scritto «impegnata», la RAM davvero in uso è rimasta quasi uguale.
+- **PC di prova.** Le misure sono fatte su un Intel i7-7700, spesso limitato a 2 core e carico di altri lavori: conta il rapporto fra prima e dopo, non il numero in sé. Su un vero PC con Windows 7 e 4 GB non sono ancora state fatte.
+- **Un costo in più.** Dalla 1.11.0 si decodifica fino a 4000 Hz, con circa l'11% di CPU in più in FT8. Se il PC non ce la fa, NBMODES torna da solo a 3000 Hz.
+
+Lo stesso testo da solo: [docs/OTTIMIZZAZIONI.md](docs/OTTIMIZZAZIONI.md).
+
 ## Ringraziamenti
 
 Un grazie speciale ai tester IK0NHT (Pierluigi, ex IU0DHV) · IK7FPV (Giuseppe) · IW2DNI (Johan) · IZ7NLJ (Fabio).
@@ -96,7 +150,7 @@ ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.c
 
 NBMODES-IC8TEM is a program for narrow-band amateur radio digital modes (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR and more), by **Costantino Cerrotta • IC8TEM**.
 
-> **Version 1.13.0.** Download it from the [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases) page: Windows 64-bit (Windows 7 SP1 too), Windows 32-bit, macOS (Apple Silicon and Intel) and Linux (deb, AppImage, Arch). The packages other than Windows 64-bit are added as soon as they are built and still need testing.
+> **Version 1.14.0.** Download it from the [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases) page: Windows 64-bit (Windows 7 SP1 too), Windows 32-bit, macOS (Apple Silicon and Intel) and Linux (deb, AppImage, Arch). The packages other than Windows 64-bit are added as soon as they are built and still need testing.
 >
 > **Q65 and JT65** are included but off by default, because they are not yet tested on the air: they unlock after a warning. To help, write to ic8tem@gmail.com or support the project on [Ko-fi](https://ko-fi.com/ic8tem).
 
@@ -114,7 +168,63 @@ NBMODES-IC8TEM is **based on WSJT-X 3.3.0-beta8** (Joe Taylor K1JT and the WSJT 
 
 Free software under the **GNU General Public License version 3** (see [COPYING](COPYING)), like WSJT-X. Every published version is built by GitHub Actions from the source in this repository, which stays available for every version. No warranty.
 
-WSJT-X © 2001-2026 K1JT, G4WJS and the WSJT Development Group (GPLv3); changes and new code © 2026 Costantino Cerrotta IC8TEM (GPLv3). Third-party code and data: see the table above (JTDX, Decodium, MadModem, MSHV, UHSDR noise blanker by DL2FW (GPLv3), WSJT-Z ideas, VU2CPL ports, ic7610ftdi by DF7CB (MIT), FSK441-PLUS by GW4WND (MIT, ideas), JTSkimmer by VE3NEA (GPLv3, ideas), Club Log Universal Listener by IK2JUB (MIT, ideas), Hamlib, Qt, FFTW, Boost, QCustomPlot, QDarkStyleSheet (MIT), Inter fonts (SIL OFL 1.1); CALL3.TXT, cty.dat, state_data.bin (JTDX), LoTW, G7VRD, PSKReporter). Everything else is IC8TEM's own work (written with the help of Claude, Anthropic); the full file-by-file list, with licences and a check against the conditions on the use of the names FT8 and FT4, is in [docs/PROVENIENZA.md](docs/PROVENIENZA.md) (Italian).
+WSJT-X © 2001-2026 K1JT, G4WJS and the WSJT Development Group (GPLv3); changes and new code © 2026 Costantino Cerrotta IC8TEM (GPLv3). Third-party code and data: see the table above (JTDX, Decodium (ideas only), MadModem, MSHV, UHSDR noise blanker by DL2FW (GPLv3), WSJT-Z ideas, VU2CPL ports, ic7610ftdi by DF7CB (MIT), FSK441-PLUS by GW4WND (MIT, ideas), JTSkimmer by VE3NEA (GPLv3, ideas), Club Log Universal Listener by IK2JUB (MIT, ideas), Hamlib, Qt, FFTW, Boost, QCustomPlot, QDarkStyleSheet (MIT), Inter fonts (SIL OFL 1.1); CALL3.TXT, cty.dat, state_data.bin (JTDX), LoTW, G7VRD, PSKReporter). Everything else is IC8TEM's own work (written with the help of Claude, Anthropic); the full file-by-file list, with licences and a check against the conditions on the use of the names FT8 and FT4, is in [docs/PROVENIENZA.md](docs/PROVENIENZA.md) (Italian).
+
+### CPU, GPU and RAM optimizations
+
+NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. These are the optimizations measured from 1.9.0 to 1.14.0.
+
+#### CPU
+
+| Version | What | Before → after |
+|---|---|---|
+| 1.9.0 | MSK144 idle with the MS display | 20.8 → 7.9% of one core |
+| 1.9.0 | JT6M with real audio | 111 → 9.7% of one core |
+| 1.10.0 | Window idle | 1.9 → 1.65% of one core |
+| 1.10.0 | Window in FT8 with audio | 8.3 → 8.0% of one core |
+| 1.11.0 | Start-up with a CALL3.TXT of 1.3 million lines | 18.4 → 5.2 s of CPU |
+| 1.12.0 | Decoder files, rewritten only when they change | −88% of the time |
+| 1.12.0 | Decoder timer | −93% per call |
+| 1.13.0 | MSHV engine in FT8, same lines found | 55.0 → 38.2 s (−31%) |
+| 1.13.0 | Decodium turned off by itself when it adds nothing | −95% of its time, 0.2% of lines lost |
+| 1.13.0 | New line with a full Band Activity panel | 8.8 → 0.9 ms |
+| 1.13.0 | Program start-up | 20.4 → 15.6 s of CPU |
+| 1.14.0 | FT8 decoder with 2 threads, same lines found | 4.78 → 1.88 s (−61%) |
+
+#### GPU and waterfall
+
+| Version | What | Before → after |
+|---|---|---|
+| 1.9.0 | Below 6 GB of RAM the processor draws the waterfall | the graphics card is no longer needed |
+| 1.11.0 | Graphics card detected at start-up | 0.7-0.9 s → 12-14 ms |
+| 1.11.0 | Graphics driver that leaks memory (case study) | the processor takes over the waterfall by itself |
+| 1.12.0 | Mouse over a waterfall drawn by the processor | about 1.5 → 0.04 ms (−97%) |
+| 1.13.0 | Full redraw of the waterfall | 440-960 → 63 ms |
+
+#### RAM
+
+| Version | What | Before → after |
+|---|---|---|
+| 1.9.0 | MSK144 and JT6M | about −63 MB |
+| 1.10.0 | Callsigns of the late decode pass | about −120 MB |
+| 1.10.0 | Callsign information with 50,000 QSOs | 26 → less than 1 MB |
+| 1.11.0 | Window in FT8 (committed) | 336 → 257 MB |
+| 1.11.0 | Lines in the panels on 4 GB PCs | 5000 → 2000 lines |
+| 1.13.0 | Decoder waiting (committed) | 139 → 47 MB |
+| 1.13.0 | Decoder working in FT8 (committed) | 257 → 163 MB |
+| 1.13.0 | Window after the first TX (committed) | 221.7 → 170.4 MB |
+| 1.13.0 | CALL3.TXT update, peak | 611 → 187 MB |
+
+**Case study.** Windows PC with a 4-core processor, 8 GB of RAM and Intel UHD Graphics, running FT8. With the waterfall drawn by the graphics card, the driver leaked about 35 MB of memory per period, up to 5.8 GB committed. The same drawing stays stable on a PC with Intel HD 630. Since 1.11.0 NBMODES measures how fast memory grows: if it grows too fast, the processor takes over the waterfall and, in Automatic, NBMODES remembers it for 7 days.
+
+**How to read the table**
+
+- **The rows do not add up.** Each one is a separate test, in different conditions.
+- **Committed memory** is what the system reserves for the program. Where the table says "committed", the RAM actually in use stayed almost the same.
+- **Test PC.** Measured on an Intel i7-7700, often limited to 2 cores and busy with other work: the ratio between before and after matters, not the number itself. They have not yet been repeated on a real Windows 7 PC with 4 GB.
+- **One extra cost.** Since 1.11.0 decoding goes up to 4000 Hz, with about 11% more CPU in FT8. If the PC cannot keep up, NBMODES goes back to 3000 Hz by itself.
+
+The same text on its own page: [docs/OPTIMIZATIONS.md](docs/OPTIMIZATIONS.md).
 
 ### Thanks
 

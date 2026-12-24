@@ -130,7 +130,7 @@ A Tx1–Tx7 makrók az MSHV mintájára, MSK144-hez, FT8-hoz, FT4-hez, Q65-höz 
 ## Memória kevés RAM-mal
 
 - **Vízesés és grafikus kártya**: egyes grafikus kártyákkal a GPU által rajzolt vízesés egyre több memóriát foglalt. Most az NBMODES ezt észreveszi, a rajzolást a processzorra helyezi át, és ezt az állapotsorban jelzi. A **☰ › Nézet › Megjelenés › Vízesés és spektrum rajzolása › Automatikus (GPU, ha alkalmas)** beállítással 7 nap múlva újra megpróbálja a GPU-t; a **Mindig a GPU-val** beállítással a GPU-n marad.
-- **A panelek előzményei**: 4 GB vagy kevesebb RAM-mal rendelkező PC-ken a dekódolási panelek az utolsó 2000 sort őrzik meg (a 32 bites verzióban mindig), így hosszú munkamenetekben sem nő a memória.
+- **A panelek előzményei**: 4 GB vagy kevesebb RAM-mal rendelkező PC-ken a dekódolási panelek az utolsó 1000 sort őrzik meg (az 1.13-ig 2000; a 32 bites verzióban 4 GB-nál több RAM-mal 2000), így hosszú munkamenetekben sem nő a memória.
 - **Gyorsabb CALL3.TXT**: a másodperc töredéke alatt beolvassa, a késői fázis nem tart belőle második példányt a memóriában, és a fájlt legfeljebb óránként egyszer és bezáráskor menti.
 
 ## Bezárás, lefagyások és naplók
@@ -342,13 +342,11 @@ Az NBMODES minden FT8 periódust három időpontban dekódol:
 
 1. **korai dekódolások** kb. 11,8 és 13,5 s-nál, hogy az erős jelek azonnal látszódjanak;
 2. **végső dekódolás** kb. 14,7 s-nál, ez vezérli az automatikus sorrendet;
-3. **késői fázis** (*Dekódolás › FT8/FT4 késői fázis (3. dekódolás: beta8, MSHV, Decodium)*): a következő periódus alatt, külön folyamatban, ugyanazt a hangot újra beolvassa a beta8 dekóder, az MSHV és a Decodium. Az így talált sorok megjegyzés oszlopában **(L)** áll, és átmennek egy téves dekódolások elleni szűrőn (formátum, ALLCALL7/CALL3, az utolsó órában hallott hívójelek).
+3. **késői fázis** (*Dekódolás › FT8/FT4 késői fázis*): a következő periódus alatt, külön folyamatban, ugyanazt a hangot újra beolvassa a beta8 dekóder és az MSHV. Az így talált sorok megjegyzés oszlopában **(L)** áll, és átmennek egy téves dekódolások elleni szűrőn (formátum, ALLCALL7/CALL3, az utolsó órában hallott hívójelek).
 
 A késői fázis **automatikus**: magától kikapcsol, ha a végső dekódolás késve érkezik, vagy a PC a határán van, és újra bekapcsol, amikor minden ismét időben van. A naplóban lévő `FASE TARDIVA` sorok elmondják, mit csinált. A teszteken FT8-ban kb. 4%-kal több sort adott.
 
 A késői sorokra ugyanúgy lehet kattintani, mint a többire. Ha egy késői sor neked szóló válasz, és a periódus kezdetétől számított **3 másodpercen belül** érkezik (FT4-ben 1,8 s), a Multi Answer azonnal válaszol ebben a periódusban.
-
-> Windows 7-en a Decodium nem indul el (Qt6 kell neki): a késői fázis a beta8-cal és az MSHV-vel folytatódik.
 
 ## Lassú PC-k: a jelöltlista ritkítása
 
@@ -703,12 +701,11 @@ A **Nézet › FT8 dekóderek teljesítménytesztje…** minden FT8 periódusra 
 | Összesen | a periódus összes sora |
 | b8 1., 2., 3. menet és b8 összesen | a WSJT-X 3.3.0-beta8 FT8 dekóderének három menete |
 | SD | a többszálú dekóder SD dekódere |
-| superldpc | a Decodium LDPC-je, amikor a BP és az OSD nem elég |
 | BP+OSD | a többszálú dekóder szokásos LDPC-je |
 | FT8S | a többszálú dekóder FT8S dekódere |
 | Egyéb | elcsúszás-visszanyerés, NB2, a7, a8 |
 
-A beta8 menetek csak az egyszálú dekóderrel léteznek; az SD, a superldpc, a BP+OSD és az FT8S csak a többszálúval. Az összesítések az ablak alján vannak. Ugyanezek az adatok a **NBMODES-decoder-benchmark.csv** fájlba (az ALL.TXT mellett, Excellel vagy LibreOffice-szal nyitható) és a részletes naplóba (`BENCHMARK DECODER` sorok) is kerülnek. A késői fázis dekódolásait itt nem számolja: azoknak saját `FASE TARDIVA` soraik vannak.
+A beta8 menetek csak az egyszálú dekóderrel léteznek; az SD, a BP+OSD és az FT8S csak a többszálúval. Az összesítések az ablak alján vannak. Ugyanezek az adatok a **NBMODES-decoder-benchmark.csv** fájlba (az ALL.TXT mellett, Excellel vagy LibreOffice-szal nyitható) és a részletes naplóba (`BENCHMARK DECODER` sorok) is kerülnek. A késői fázis dekódolásait itt nem számolja: azoknak saját `FASE TARDIVA` soraik vannak.
 
 ## JTDX párhuzamosan
 
@@ -751,7 +748,6 @@ Az NBMODES-IC8TEM **IC8TEM** szabad szoftvere (GPL-3.0), amely a következőkre 
 - K1JT, K9AN, G4WJS és a WSJT csapat **WSJT-X** programja;
 - **JTDX** (színek, szűrők, automatikus sorrend, fordítások);
 - LZ2HV **MSHV** programja (Multi Answer, meteorszórásos üzemmódok, FT8/FT4 dekóderek);
-- **Decodium** (a késői fázis harmadik dekódere);
 - **WSJT-Z** és elágazásai (Vadászat WP+);
 - **VU2CPL** (ötletek a közös alaphoz);
 - IZ6NNH **MadModem** módszere (elcsúszás-visszanyerés).

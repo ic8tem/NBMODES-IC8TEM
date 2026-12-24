@@ -19,6 +19,8 @@
 #include <QVector>
 #include <algorithm>
 
+#include "../logbook/NbmAdifTime.hpp"   // voce 729
+
 namespace nbm
 {
   inline QString ruleBandKey (double mhz)
@@ -76,10 +78,10 @@ namespace nbm
             auto const m = it.next ();
             QString const rec = adifRecordBody (adif.mid (pos, m.capturedStart () - pos));
             pos = m.capturedEnd ();
-            auto const d = QDate::fromString (adifField (rec, QStringLiteral ("qso_date")), QStringLiteral ("yyyyMMdd"));
+            auto const d = nbm::adiftime::date (adifField (rec, QStringLiteral ("qso_date")));
             auto t = adifField (rec, QStringLiteral ("time_on"));
             if (t.size () == 4) t += QStringLiteral ("00");
-            auto const tm = QTime::fromString (t, QStringLiteral ("HHmmss"));
+            auto const tm = nbm::adiftime::time (t);
             if (!d.isValid () || !tm.isValid ()) continue;
             QDateTime const when {d, tm, Qt::UTC};
             if (when < fromUtc.toUTC () || when > toUtc.toUTC ()) continue;

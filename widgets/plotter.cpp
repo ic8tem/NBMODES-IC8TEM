@@ -771,10 +771,32 @@ void CPlotter::setCallLabels (QVector<WaterfallCalls::Label> const& labels)
       same = labels[i].call == m_callLabels[i].call && labels[i].freq == m_callLabels[i].freq
         && labels[i].kind == m_callLabels[i].kind;
     }
-    if (same) return;
+    if (same) {
+      m_callLabels = labels;   // voce 737: stesse scritte, ma la riga del doppio clic puo' essere quella nuova
+      return;
+    }
   }
   m_callLabels = labels;
+  m_callStripDirty = true;
+  if (labels.isEmpty ()) m_callStrip = {};
   if (hasCallStrip ()) refresh ();
+}
+
+// IC8TEM-Claude (23/12, voce 737, IC8TEM: «Sì, spente di serie»): nominativi sopra i segnali in FT8 e FT4
+void CPlotter::setNbmDecodeCalls (bool on)
+{
+  if (on == m_nbmDecodeCalls) return;
+  m_nbmDecodeCalls = on;
+  m_callStripDirty = true;
+  refresh ();
+}
+
+WaterfallCalls::Label CPlotter::nbmLabelAt (QPoint const& pos) const
+{
+  if (hasCallStrip ())
+    for (auto const& p : layoutCallLabels ())
+      if (callLabelBox (p.rect).contains (pos)) return p.label;
+  return {};
 }
 
 // The one font of the call labels: layout (and so the click boxes) and drawing
@@ -789,13 +811,14 @@ QFont CPlotter::callLabelFont ()
 
 QVector<CPlotter::PlacedCall> CPlotter::layoutCallLabels () const
 {
-  if (!hasCallStrip ()) return {};              // labels are a JTTY thing
+  if (!hasCallStrip ()) return {};              // JTTY, e FT8/FT4 se accese (voce 737)
   QFontMetrics const fm {callLabelFont ()};
   int const width = m_scale.width ();
+  if (width <= 0 || !(m_scale.hzPerPixel () > 0.0)) return {};
   int const rowHeight = callStripHeight / 2;
   auto const placed = WaterfallCalls::place (
       m_callLabels,
-      [this] (double f) {return double (m_scale.xFromFreqHz (float (f)));},
+      [this] (double f) {return m_scale.unclampedXFromFreqHz (f);},   // voce 726: fuori dallo spettro niente etichetta sul bordo
       [&fm] (QString const& call) {return double (fm.horizontalAdvance (call));},
       width);
   QVector<PlacedCall> out;
@@ -839,22 +862,37 @@ QRect CPlotter::callLabelRect (QString const& call) const
 
 void CPlotter::drawCallStrip (QPainter& painter)
 {
-  painter.save ();
-  painter.setFont (callLabelFont ());
-  for (auto const& p : layoutCallLabels ()) {
-    QColor colour {0xe0, 0xe0, 0xe0};
-    switch (p.label.kind) {
-    case WaterfallCalls::Kind::Me: colour = QColor (0xff, 0x70, 0x70); break;
-    case WaterfallCalls::Kind::Own: colour = QColor (0xff, 0xe0, 0x60); break;
-    case WaterfallCalls::Kind::Cq: colour = QColor (0x5e, 0xe0, 0x5e); break;
-    case WaterfallCalls::Kind::Other: break;
+  if (m_callLabels.isEmpty () || m_scale.width () <= 0) return;
+  // IC8TEM-Claude (23/12, voce 737): con la banda piena di FT8 scrivere 25 nominativi a ogni disegno costa quasi 1 ms
+  qreal const ratio = painter.device () ? painter.device ()->devicePixelRatioF () : 1.;
+  QSize const size = QSize (m_scale.width (), callStripHeight) * ratio;
+  double const x0 = m_scale.unclampedXFromFreqHz (0.), x1 = m_scale.unclampedXFromFreqHz (5000.);
+  int const top = callStripTop ();
+  if (m_callStripDirty || m_callStrip.size () != size || x0 != m_callStripX0 || x1 != m_callStripX1) {
+    m_callStrip = QPixmap {size};
+    m_callStrip.setDevicePixelRatio (ratio);
+    m_callStrip.fill (Qt::transparent);
+    QPainter strip {&m_callStrip};
+    strip.setFont (callLabelFont ());
+    for (auto const& p : layoutCallLabels ()) {
+      QColor colour {0xe0, 0xe0, 0xe0};
+      switch (p.label.kind) {
+      case WaterfallCalls::Kind::Me: colour = QColor (0xff, 0x70, 0x70); break;
+      case WaterfallCalls::Kind::Own: colour = QColor (0xff, 0xe0, 0x60); break;
+      case WaterfallCalls::Kind::Cq: colour = QColor (0x5e, 0xe0, 0x5e); break;
+      case WaterfallCalls::Kind::Other: break;
+      }
+      // Only the label has a dark background; the waterfall shows between labels.
+      auto const rect = p.rect.translated (0, -top);
+      strip.fillRect (callLabelBox (rect), QColor (0x18, 0x18, 0x18, 0xe0));
+      strip.setPen (colour);
+      strip.drawText (rect, Qt::AlignCenter, p.label.call);
     }
-    // Only the label has a dark background; the waterfall shows between labels.
-    painter.fillRect (callLabelBox (p.rect), QColor (0x18, 0x18, 0x18, 0xe0));
-    painter.setPen (colour);
-    painter.drawText (p.rect, Qt::AlignCenter, p.label.call);
+    m_callStripDirty = false;
+    m_callStripX0 = x0;
+    m_callStripX1 = x1;
   }
-  painter.restore ();
+  painter.drawPixmap (0, top, m_callStrip);
 }
 
 void CPlotter::DrawOverlay()                   //DrawOverlay()
@@ -1512,8 +1550,16 @@ void CPlotter::mouseMoveEvent (QMouseEvent * event)
   QWidget::mouseMoveEvent(event);
 }
 
+void CPlotter::mousePressEvent (QMouseEvent * event)
+{
+  m_nbmSkipRelease = false;   // voce 737: se il rilascio del doppio clic non e' arrivato (avviso a video), non mangia questo
+  QFrame::mousePressEvent (event);
+}
+
 void CPlotter::mouseReleaseEvent (QMouseEvent * event)
 {
+  if (m_nbmSkipRelease) {m_nbmSkipRelease = false; return;}   // voce 737
+  m_nbmPressedCall = m_mode == "JTTY" ? QString {} : nbmLabelAt (event->pos ()).call;
   bool rightbutton = (event->button() & Qt::RightButton);
   bool leftbutton = (event->button() & Qt::LeftButton);
   bool shift = (event->modifiers() & Qt::ShiftModifier);
@@ -1544,7 +1590,8 @@ void CPlotter::mouseReleaseEvent (QMouseEvent * event)
     // of m_txFreq below: jttyCallClicked's slot in MainWindow sets the Tx
     // frequency (Tx on call) before oldTxFreq is read, and that is the only
     // reason setFreq1 (newFreq, oldTxFreq) does not put the old Tx frequency back.
-    if (hasCallStrip ()) {
+    // voce 737: in FT8 e FT4 il clic semplice resta quello di sempre, sceglie la frequenza sotto il mouse
+    if (m_mode == "JTTY") {
       for (auto const& p : layoutCallLabels ()) {
         if (callLabelBox (p.rect).contains (event->pos ())) {
           newFreq = int (p.label.freq + 0.5f);
@@ -1588,6 +1635,14 @@ void CPlotter::mouseDoubleClickEvent (QMouseEvent * event)
       if (audio.hasAudio ()) emit jttyDecodeAgainAtSample (audio.reception, audio.endSample);
     }
   } else if (leftbutton) {
+    // IC8TEM-Claude (23/12, voce 737): su un'etichetta FT8/FT4 come il doppio clic sulla riga. Solo se il primo clic era
+    // sullo stesso nominativo: fra i due clic una decodifica nuova puo' aver messo li' un'altra stazione
+    auto const label = m_nbmPressedCall.isEmpty () ? WaterfallCalls::Label {} : nbmLabelAt (event->pos ());
+    if (!label.line.isEmpty () && label.call == m_nbmPressedCall) {
+      m_nbmSkipRelease = true;
+      emit nbmCallActivated (label.line, label.call, event->modifiers ());
+      return;
+    }
     int n=2;
     if(ctrl) n+=100;
     emit freezeDecode1(n);

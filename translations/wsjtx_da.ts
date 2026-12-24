@@ -519,18 +519,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, og Salvatore Raccampo, 9H1SR, GPLv3: superldpc (ekstra LDPC-runde skrevet af IU8LMC, også i SSE2-versionen; separat AVX2-enhed, NEON-version og rettelse til CPU'er uden AVX2 af 9H1SR) og programmet jt9 i den sene FT8/FT4-fase (commit 94c6f44, kørt separat i mappen decodium, Qt6, Windows 10 eller nyere).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Tilpasning til NBMODES (valg af AVX2/SSE2, tilkobling af multitrådet dekoder, AP-kontrol, minimal build-patch): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC-tabeller kontrolleret mod ft8_lib af Karlis Goba, YL3JG (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, og Salvatore Raccampo, 9H1SR, GPLv3: idéer, omskrevet til NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -2856,8 +2846,8 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
         <translation>vent derefter på DX og kald igen, når den dekodes</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Markeret: når DX ikke er blevet dekodet i ovenstående perioder, stopper Tx som sædvanlig, og NBMODES venter derefter på den DX (som højreklik på Aktiver Tx, orange ramme): så snart den dekodes igen, kaldes den igen i op til Tx-vagthundens tid, derefter venter NBMODES igen, højst 3 gange. En logget QSO, Afbryd Tx, et højreklik på Aktiver Tx, kald af en anden station eller CQ afslutter ventetiden. Ikke markeret (standard): Tx stopper bare.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Markeret: når DX ikke er blevet dekodet i ovenstående perioder, stopper Tx som sædvanlig, og NBMODES venter derefter på den DX (som højreklik på Aktiver Tx, orange ramme): så snart den dekodes igen, kaldes den igen, indtil den mangler i lige så mange perioder eller højst i Tx-vagthundens tid, derefter venter NBMODES igen. Efter 3 hele kald uden QSO slutter ventetiden; kald afbrudt, fordi DX ikke længere blev dekodet, tæller ikke. En logget QSO, Afbryd Tx, et højreklik på Aktiver Tx, kald af en anden station eller CQ afslutter ventetiden. Ikke markeret (standard): Tx stopper bare.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3377,14 +3367,6 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
         <translation>Bruges kun med den sene fase slået til (menuen Dekod). Fra sparer CPU på gamle PC&apos;er</translation>
     </message>
     <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Sen fase: Decodium-motor</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Bruges kun med den sene fase slået til (menuen Dekod), fra Windows 10. Fra sparer CPU på gamle PC&apos;er</translation>
-    </message>
-    <message>
         <source>JT65: maximum decodes per period:</source>
         <translation>JT65: højeste antal dekodninger pr. periode:</translation>
     </message>
@@ -3419,6 +3401,14 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Når du skifter til MSK144, FSK441, JT6M, JTMS eller ISCAT, sender NBMODES radioen kommandoen til at slå AGC fra (Hamlib: IC-7300, IC-9700, IC-7610 og andre radioer, der accepterer den). Ikke markeret: der vises i stedet en påmindelse, medmindre «Vis ikke igen» er markeret. Samme valg som knappen i den påmindelse.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: svar straks også på sene dekodninger</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Når en FT4-dekodning kommer, efter at din Tx-periode er begyndt. Ikke markeret (standard): Tx starter op til 1,8 s inde i perioden, senere venter den på din næste Tx-periode, 15 s senere. Markeret: Tx starter op til ca. 2,3 s inde i perioden (lidt mindre med længere Tx-forsinkelse). Begyndelsen af meddelelsen mangler: en DX, der hører dig godt, kan stadig dekode den, en svag måske ikke. Et RR73 eller 73 sendt sådan gentages helt i næste Tx-periode.</translation>
     </message>
 </context>
 <context>
@@ -10255,11 +10245,6 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD-orden 0–3 · altid til</translation>
     </message>
@@ -10689,11 +10674,6 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4323"/>
         <source>Multi Answer options…</source>
         <translation>Indstillinger for Multi Answer…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 sen fase (3. dekodning: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -16831,7 +16811,6 @@ UDP-server %2:%3</translation>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -16882,7 +16861,6 @@ UDP-server %2:%3</translation>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, afbryd QSO, ryd køen af næste kald&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online brugervejledning (Alt: send Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright-meddelelse&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Om WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Åbn indstillingsvinduet (Alt: send Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vis tastaturgenveje (Alt: send Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -18444,8 +18422,8 @@ Split-drift er slået fra: udsendelse afvist</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>For hver FT8-periode: dekodninger i alt og hvor mange der kom fra de tre WSJT-X beta8-gennemløb, SD-dekoderen og LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>For hver FT8-periode: dekodninger i alt og hvor mange der kom fra de tre WSJT-X beta8-gennemløb, SD-dekoderen og LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -20356,8 +20334,8 @@ Fri split: der sendes ingen TX-frekvens til radioen, indstil den manuelt (radioe
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 multithread/FT4 · prøver igen det, de andre missede, linjer med »?«</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · prøver igen det, de andre missede, linjer med »?«</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -23638,40 +23616,12 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <translation>Nu %1, valgt i Indstillinger › Radio (fra på bånd med transverter)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium-motor (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Altid</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Aldrig</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Altid (slået fra i denne session: fejl)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automatisk (slået fra i denne session: fejl)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automatisk (slået fra i denne session: %1% flere linjer)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automatisk (slår fra under %1% flere linjer)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium kræver Windows 10 eller nyere.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Denne pakke indeholder ikke Decodium.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -23696,6 +23646,74 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
     <message>
         <source>Rotator settings…</source>
         <translation>Rotorindstillinger…</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrik (smalle signaler)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Indstillinger fra de seneste dage…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Let eller fuld FT8-dekoder…</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX i FT4 under FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klik: gå dertil i FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Ét klik skifter frekvens og mode samtidig; Aktiver Tx slås aldrig til. Højreklik: skjul denne station i 30 minutter.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 i FT4: afslut først den igangværende QSO</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Følsom FT4-motor: automatisk</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Slår sig selv til, når FT4-dekodninger bliver hurtigt færdige på denne pc, og fra, så snart en kommer for sent. Markerer eller afmarkerer du selv den følsomme motor, slås dette fra.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call fra: %1 kaldt i hele Tx-vagthundens tid</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Gå selv tilbage til CQ efter en QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>I Q65: hvis du kaldte CQ, slås Aktiver Tx til igen med CQ efter QSO&apos;en. Programmet sender af sig selv. Afbryd Tx stopper det, og Tx watchdog tæller videre</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Ryd DX-kaldesignal og Tx1-Tx5 efter QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>I Q65: når QSO&apos;en er i loggen og afsluttet med 73, ryddes kaldesignal, lokator og Tx1-Tx5 af sig selv</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 kalder dig: dobbeltklik for at svare, eller vælg «%2», så svarer NBMODES selv</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Flere dekodninger på den lille skærm</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Tættere linjer</translation>
     </message>
 </context>
 <context>
@@ -24999,16 +25017,6 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafikkort: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8-dekoder: superldpc, hurtig AVX2-version</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8-dekoder: superldpc, SSE2-version til processorer uden AVX2 (samme dekodninger, lidt langsommere)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -27164,6 +27172,10 @@ Eksempel: radio på 144 MHz for at vise 10368 MHz -&gt; offset -10224 MHz.</tran
     <message>
         <source>Time: none</source>
         <translation>Tid: ingen</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Kaldesignaler over signalerne (FT8 og FT4)</translation>
     </message>
 </context>
 <context>
@@ -31408,8 +31420,8 @@ Den beskadigede fil er gemt som:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Én række pr. FT8-periode: hvor hver dekodning kom fra. De tre WSJT-X 3.3.0-beta8-gennemløb findes kun med dekoderen med én tråd; SD, superldpc, BP+OSD og FT8S kun med den flertrådede dekoder. «Andre» = gendannelse af drift, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Én række pr. FT8-periode: hvor hver dekodning kom fra. De tre WSJT-X 3.3.0-beta8-gennemløb findes kun med dekoderen med én tråd; SD, BP+OSD og FT8S kun med den flertrådede dekoder. «Andre» = gendannelse af drift, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -31473,11 +31485,6 @@ Den beskadigede fil er gemt som:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -31513,12 +31520,8 @@ Den beskadigede fil er gemt som:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Kolonnerne følger den rækkefølge, dekoderne træder til i (1., 2. …): multithread = BP+OSD (JTDX), derefter superldpc (Decodium) når BP og OSD fejler, derefter SD (MSHV), derefter FT8S (JTDX, kun i en QSO). I en QSO kigger SD og FT8S også hurtigt på DX-signalet først. Kolonner for dekoderen, der ikke bruges, står til højre med «—».</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Linjer fra den følsomme motor (»?«) tælles i superldpc.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Kolonnerne følger den rækkefølge, dekoderne træder til i (1., 2. …): multithread = BP+OSD (JTDX), derefter SD (MSHV), derefter FT8S (JTDX, kun i en QSO). I en QSO kigger SD og FT8S også hurtigt på DX-signalet først. Kolonner for dekoderen, der ikke bruges, står til højre med «—».</translation>
     </message>
 </context>
 <context>
@@ -38187,6 +38190,10 @@ Skift radioen manuelt til modtagelse (eller sluk den) nu.</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Slået fra som standard. Fil, Vis, Dekod og de andre også ved siden af ☰ Menu i den blå bjælke, i normal visning og JTDX-visning. Hvis der ikke er plads til dem alle, bliver kun ☰ Menu stående.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatisk (skjult på denne lille skærm)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39046,8 +39053,8 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <translation>rører hverken lyd eller dekoder</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc og SD-dekoder: altid slået til</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD-dekoder: altid slået til</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -40836,8 +40843,32 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <translation>Bruger et andet programs log til «kørt før»: filen læses kun, intet kopieres.</translation>
     </message>
     <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Den sene fases tredje motor. Automatisk: slået fra i denne session, hvis den efter 10 perioder finder under 3% flere linjer.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Kun Q65: læser flere svage signaler med lille Doppler-spredning og kaldesignaler, der ikke er kendt på forhånd, mærket (B). Bruger lidt mere CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Går tilbage til indstillingerne fra en af de sidste 7 dage.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Langsom pc: med den lette omkring en fjerdedel af arbejdet og omkring 5 % færre dekodninger.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>I FT8 viser en linje over dekodningerne et ønsket DX hørt i FT4 (DX cluster eller SDR). Ét klik går dertil.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES slår selv den følsomme motor til på hurtige pc&apos;er og fra, når dekodninger kommer sent.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Færre rækker med knapper, lavere vandfald og bredere lister. Dine egne valg bevares; fjern markeringen for at gå tilbage til det tidligere layout.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mindre afstand mellem dekodningerne: flere linjer i alle visninger.</translation>
     </message>
 </context>
 <context>
@@ -41234,12 +41265,12 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>☰ › Dekodning</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>endelig FT8 multithread-dekodning og FT4; den holder selv pause, når pc'en er ved sin grænse</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; den holder selv pause, når pc'en er ved sin grænse</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: cirka 4% mere arbejde for dekoderen; FT4: cirka 45% mere.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: cirka 45% mere.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -41524,22 +41555,6 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Når den slås fra, bliver den allerede indlæste motor i hukommelsen indtil genstart.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Sen fase: Decodium-motor</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Indstillinger › Avanceret; ☰ › Dekodning › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>hver periode, kun med den sene fase slået til og Windows 10 eller nyere</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Den kører aldrig på Windows 7.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>
@@ -42036,6 +42051,14 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>hvert 30. s, kun fra 144 MHz og opefter og ikke på QO-100</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrik (smalle signaler)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>kun Q65, hver periode: ca. 1 s mere, når intet dekodes (3 s på en langsom pc)</translation>
     </message>
 </context>
 <context>
@@ -42536,6 +42559,128 @@ Importér den: dens QSO&apos;er kopieres én gang til NBMODES-loggen uden dublet
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Gemte WAV-filer slettes nu virkelig efter 7 dage. For at beholde dem: ☰ › Fil › Gem › Behold gemte WAV-filer › For altid.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Indstillinger fra de seneste dage</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES gemmer en kopi af indstillingerne for hver af de sidste 7 dage, det blev brugt. Når du går tilbage, ændres radio, lyd, profiler og alle valg; loggen og ALL.TXT røres ikke.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dag</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kaldesignal</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Lydindgang</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>De valgte indstillinger er tilbage ved næste start af NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Gå tilbage til denne dag…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Behold de nuværende indstillinger</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Før du sidst gik tilbage</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>I dag, første start (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Gå tilbage til disse indstillinger: %1?
+
+NBMODES lukker nu: åbn det igen, så finder du dem. De nuværende indstillinger gemmes og bliver på denne liste.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Luk NBMODES og gå tilbage</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Indstillingsfilen kan ikke skrives: intet er ændret.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Denne pc har %1 kerner og %2 GB hukommelse.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Med den fulde FT8-dekoder kan dekodningerne komme for sent.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Let: omkring en fjerdedel af arbejdet, omkring 5 % færre dekodninger på et travlt bånd.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Fuld: alle dekodninger. Hvis pc&apos;en ikke kan følge med, letter NBMODES selv arbejdet.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>I brug nu: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>fuld</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>let</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>dine egne indstillinger</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Du kan altid ændre det: ☰ › Dekod › PC&apos;ens ydeevne › Let eller fuld FT8-dekoder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Let eller fuld FT8-dekoder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Let dekoder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Fuld dekoder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Lad det være, som det er</translation>
     </message>
 </context>
 </TS>

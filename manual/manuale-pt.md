@@ -130,7 +130,7 @@ As macros Tx1–Tx7 como no MSHV, também para MSK144, FT8, FT4, Q65 e JT65, est
 ## Memória nos PC com pouca RAM
 
 - **Cascata e placa gráfica**: com algumas placas gráficas, a cascata desenhada pela GPU ia ocupando cada vez mais memória. Agora o NBMODES dá por isso, passa o desenho para o processador e indica-o na barra de estado. Com **☰ › Ver › Aparência › Desenho da cascata e do espetro › Automático (GPU se adequada)** volta a experimentar a GPU passados 7 dias; com **Sempre com a GPU** fica na GPU.
-- **Histórico dos painéis**: nos PC com 4 GB de RAM ou menos, os painéis das descodificações guardam as últimas 2000 linhas (na versão de 32 bits sempre), para que a memória não cresça nas sessões longas.
+- **Histórico dos painéis**: nos PC com 4 GB de RAM ou menos, os painéis das descodificações guardam as últimas 1000 linhas (2000 até à 1.13; na versão de 32 bits com mais de 4 GB são 2000), para que a memória não cresça nas sessões longas.
 - **CALL3.TXT mais rápido**: é lido numa fração de segundo, a fase tardia não guarda uma segunda cópia dele na memória, e o ficheiro é gravado no máximo uma vez por hora e ao fechar.
 
 ## Fecho, bloqueios e registos
@@ -342,13 +342,11 @@ O NBMODES descodifica cada período FT8 em três momentos:
 
 1. **descodificações antecipadas** por volta de 11,8 e 13,5 s, para ver logo os sinais fortes;
 2. **descodificação final** por volta de 14,7 s, a que guia a sequência automática;
-3. **fase tardia** (*Descodificar › Fase tardia FT8/FT4 (3.ª descodificação: beta8, MSHV, Decodium)*): durante o período seguinte, num processo separado, o mesmo áudio é relido pelo descodificador beta8, pelo MSHV e pelo Decodium. As linhas encontradas assim têm **(L)** na coluna das anotações e passam por um filtro contra falsas descodificações (formato, ALLCALL7/CALL3, indicativos ouvidos na última hora).
+3. **fase tardia** (*Descodificar › Fase tardia FT8/FT4*): durante o período seguinte, num processo separado, o mesmo áudio é relido pelo descodificador beta8 e pelo MSHV. As linhas encontradas assim têm **(L)** na coluna das anotações e passam por um filtro contra falsas descodificações (formato, ALLCALL7/CALL3, indicativos ouvidos na última hora).
 
 A fase tardia é **automática**: desliga-se se a descodificação final chegar atrasada ou o PC estiver no limite, e volta a ligar-se quando tudo regressa a tempo. As linhas `FASE TARDIVA` do registo dizem o que fez. Nos testes deu cerca de 4 % mais linhas em FT8.
 
 As linhas tardias clicam-se como as outras. Se uma linha tardia for uma resposta para si e chegar **dentro de 3 segundos** do início do período (1,8 s em FT4), o Multi Answer responde logo neste período.
-
-> No Windows 7 o Decodium não arranca (precisa de Qt6): a fase tardia continua com beta8 e MSHV.
 
 ## PC lentos: redução de candidatos
 
@@ -707,12 +705,11 @@ Desde a 1.11.0 o NBMODES vigia a sua própria janela. Se ficar parado durante **
 | Total | todas as linhas do período |
 | b8 passagem 1, 2, 3 e total b8 | as três passagens do descodificador FT8 do WSJT-X 3.3.0-beta8 |
 | SD | o descodificador SD do descodificador multithread |
-| superldpc | o LDPC do Decodium, quando BP e OSD não bastam |
 | BP+OSD | o LDPC normal do descodificador multithread |
 | FT8S | o descodificador FT8S do descodificador multithread |
 | Outras | recuperação da deriva, NB2, a7, a8 |
 
-As passagens beta8 só existem com o descodificador de um fio; SD, superldpc, BP+OSD e FT8S só com o multithread. Os totais estão no fundo da janela. Os mesmos dados vão para o ficheiro **NBMODES-decoder-benchmark.csv** (ao lado do ALL.TXT, abre-se com o Excel ou o LibreOffice) e para o registo detalhado (linhas `BENCHMARK DECODER`). As descodificações da fase tardia não são contadas aqui: têm as suas próprias linhas `FASE TARDIVA`.
+As passagens beta8 só existem com o descodificador de um fio; SD, BP+OSD e FT8S só com o multithread. Os totais estão no fundo da janela. Os mesmos dados vão para o ficheiro **NBMODES-decoder-benchmark.csv** (ao lado do ALL.TXT, abre-se com o Excel ou o LibreOffice) e para o registo detalhado (linhas `BENCHMARK DECODER`). As descodificações da fase tardia não são contadas aqui: têm as suas próprias linhas `FASE TARDIVA`.
 
 ## JTDX em paralelo
 
@@ -755,7 +752,6 @@ O NBMODES-IC8TEM é software livre (GPL-3.0) de **IC8TEM**, baseado em:
 - **WSJT-X** de K1JT, K9AN, G4WJS e a equipa WSJT;
 - **JTDX** (cores, filtros, sequência automática, traduções);
 - **MSHV** de LZ2HV (Multi Answer, modos meteor scatter, descodificadores FT8/FT4);
-- **Decodium** (terceiro descodificador da fase tardia);
 - **WSJT-Z** e os seus derivados (Hunt WP+);
 - **VU2CPL** (ideias para a base comum);
 - **MadModem** de IZ6NNH (recuperação da deriva).

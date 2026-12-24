@@ -32,6 +32,7 @@
 #include "PerformanceTrace.hpp"
 #include "widgets/NbmFlowLayout.hpp"
 #include "Logger.hpp"
+#include "Decoder/decodedtext.h"   // voce 737
 #include "moc_widegraph.cpp"
 
 namespace
@@ -146,6 +147,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
   connect (ui->widePlot, &CPlotter::jttyCallClicked, this, [this] (QString const& call, int frequency) {
       emit jttyCallClicked (call, frequency, ui->cbCallTx->isChecked ());
     });
+  connect (ui->widePlot, &CPlotter::nbmCallActivated, this, &WideGraph::nbmCallActivated);   // voce 737
 
   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels sul Wide Graph)
   // labels expire on their own, whether or not anything new is decoded
@@ -175,6 +177,8 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     ui->widePlot->setBars(m_bars);
     m_barsOnTop = m_settings->value ("BarsOnTop", false).toBool ();   // IC8TEM-Claude (22/12, voce 657)
     ui->widePlot->setBarsOnTop (m_barsOnTop);
+    m_nbmDecodeCallsOn = m_settings->value ("DecodeCalls", false).toBool ();   // voce 737: spente di serie
+    ui->widePlot->setNbmDecodeCalls (m_nbmDecodeCallsOn);
     m_freq=m_settings->value("Freq",true).toBool();
     ui->cbFreq->setChecked(m_freq);
     // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (casella «Tx on call», spenta di serie)
@@ -394,6 +398,20 @@ void WideGraph::nbmBuildLook (QWidget * head)
       ui->timestampComboBox->setCurrentIndex (which == 2 ? 0 : which + 1);
       LOG_INFO ("Cascata: ora " << (which == 0 ? "a sinistra" : which == 1 ? "a destra" : "nessuna"));
     });
+  // IC8TEM-Claude (23/12, voce 737, IC8TEM: «Sì, spente di serie»)
+  m_nbmLook->addSeparator ();
+  auto * calls = m_nbmLook->addAction (tr ("Callsigns above the signals (FT8 and FT4)"));
+  calls->setObjectName (QStringLiteral ("nbmActWfCalls"));
+  calls->setCheckable (true);
+  calls->setChecked (m_nbmDecodeCallsOn);
+  connect (calls, &QAction::toggled, this, [this] (bool on) {
+      m_nbmDecodeCallsOn = on;
+      if (!on) m_decodeCalls.clear ();   // riaccese, ripartono dalle prossime decodifiche
+      ui->widePlot->setNbmDecodeCalls (on);
+      refreshJttyCalls ();
+      nbmLookChanged ();
+      LOG_INFO ("Cascata: nominativi FT8 e FT4 " << (on ? "accesi" : "spenti"));
+    });
   m_nbmLookBtn = new QPushButton {head};
   m_nbmLookBtn->setObjectName (QStringLiteral ("nbmSpectrumLook"));
   m_nbmLookBtn->setAccessibleName (tr ("Lines and time"));
@@ -423,6 +441,7 @@ void WideGraph::nbmLookChanged ()
   m_settings->setValue ("Bars", m_bars);
   m_settings->setValue ("BarsOnTop", m_barsOnTop);
   m_settings->setValue ("Timestamp", m_timestamp);
+  m_settings->setValue ("DecodeCalls", m_nbmDecodeCallsOn);
 }
 
 // voce 426: cursori fra 60 e 130 px secondo la larghezza; il sottotitolo c'e' solo se tutto sta in una riga
@@ -773,7 +792,26 @@ void WideGraph::jttyCallUpdate (qint64 messageId, QString const& text, float fre
 void WideGraph::clearJttyCalls ()
 {
   m_jttyCalls.clear ();
+  m_decodeCalls.clear ();   // voce 737
   ui->widePlot->setCallLabels ({});
+}
+
+// IC8TEM-Claude (23/12, voce 737): una riga FT8/FT4 mostrata in Attivita' di banda mette il nominativo sul suo segnale.
+// Le righe con «?» non hanno etichetta: sono quelle che il decoder stesso non da' per certe
+void WideGraph::nbmDecodeCall (DecodedText const& decode, double trPeriod, QString const& myCall, bool fromFile)
+{
+  if (!m_nbmDecodeCallsOn || (m_mode != "FT8" && m_mode != "FT4") || decode.isLowConfidence ()) return;
+  if (fromFile != m_decodeCalls.fromFile ()) m_decodeCalls.setFromFile (fromFile);
+  auto const fields = parseDecodedMessage (decode.message ());
+  m_nbmDecodeCallsDial = m_nbmDialMHz;
+  m_decodeCalls.updateCall (WaterfallCalls::decodedCall (fields.destination, fields.sender, fields.cq, myCall),
+                            decode.string (), decode.frequencyOffset (),
+                            m_mode == "FT4" ? WaterfallCalls::ft4SignalWidth : WaterfallCalls::ft8SignalWidth,
+                            decode.timeInSeconds (), QDateTime::currentMSecsSinceEpoch (), WaterfallCalls::holdForPeriod (trPeriod));
+  // le righe di un periodo arrivano a raffica: si ordina e si ridisegna una volta sola, non a ogni riga
+  if (m_nbmDecodeCallsPending) return;
+  m_nbmDecodeCallsPending = true;
+  QTimer::singleShot (100, this, [this] {m_nbmDecodeCallsPending = false; refreshJttyCalls ();});
 }
 
 void WideGraph::setJttyCallsFromFile (bool fromFile)
@@ -785,6 +823,11 @@ void WideGraph::setJttyCallsFromFile (bool fromFile)
 
 void WideGraph::refreshJttyCalls ()
 {
+  // voce 737
+  if (m_nbmDecodeCallsOn && (m_mode == "FT8" || m_mode == "FT4")) {
+    ui->widePlot->setCallLabels (m_decodeCalls.labels (QDateTime::currentMSecsSinceEpoch ()));
+    return;
+  }
   // NBMODES: fuori da JTTY (il caso comune) niente da fare, nemmeno l'ora, a ogni scatto del timer di 1 s
   if (m_mode != "JTTY" && m_jttyCalls.isEmpty ()) {
     ui->widePlot->setCallLabels ({});
@@ -803,6 +846,7 @@ void WideGraph::setMode(QString mode)                              //setMode
     jttyReceptionEnded ();
     clearJttyCalls ();
   }
+  if (mode != m_mode && !m_decodeCalls.isEmpty ()) clearJttyCalls ();   // voce 737
   m_mode=mode;
   ui->cbCallTx->setVisible(m_mode == "JTTY");    // only used by the JTTY call labels
   ui->fSplitSpinBox->setVisible(m_mode.startsWith("FST4"));
@@ -869,6 +913,9 @@ void WideGraph::setFreq2(int rxFreq, int txFreq)                  //setFreq2
 void WideGraph::setDialFreq(double d)                             //setDialFreq
 {
   ui->widePlot->setDialFreq(d);
+  // voce 737: sintonia cambiata, i segnali non sono piu' li'. Non per i 2 kHz scarsi dello split «Fake It» in trasmissione
+  m_nbmDialMHz = d;
+  if (!m_decodeCalls.isEmpty () && qAbs (d - m_nbmDecodeCallsDial) > 0.0025) clearJttyCalls ();
 }
 
 void WideGraph::setRxBand (QString const& band)

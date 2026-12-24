@@ -1254,12 +1254,11 @@ per veure de seguida els senyals forts;</li>
 <li><strong>descodificació final</strong> cap a 14,7 s, la que guia la
 seqüència automàtica;</li>
 <li><strong>fase tardana</strong> (<em>Descodificar › Fase tardana
-FT8/FT4 (3a descodificació: beta8, MSHV, Decodium)</em>): durant el
-període següent, en un procés a part, el mateix àudio el tornen a llegir
-el descodificador beta8, MSHV i Decodium. Les línies trobades així
-porten <strong>(L)</strong> a la columna d’anotacions i passen un filtre
-contra descodificacions falses (format, ALLCALL7/CALL3, indicatius
-sentits durant la darrera hora).</li>
+FT8/FT4</em>): durant el període següent, en un procés a part, el mateix
+àudio el tornen a llegir el descodificador beta8 i MSHV. Les línies
+trobades així porten <strong>(L)</strong> a la columna d’anotacions i
+passen un filtre contra descodificacions falses (format, ALLCALL7/CALL3,
+indicatius sentits durant la darrera hora).</li>
 </ol>
 <p>La fase tardana és <strong>automàtica</strong>: s’apaga si la
 descodificació final arriba tard o el PC és al límit, i es torna a
@@ -1270,10 +1269,6 @@ de línies en FT8.</p>
 tardana és una resposta per a tu i arriba <strong>dins de 3
 segons</strong> de l’inici del període (1,8 s en FT4), Multi Answer
 respon de seguida en aquest període.</p>
-<blockquote>
-<p>A Windows 7 Decodium no s’engega (necessita Qt6): la fase tardana
-continua amb beta8 i MSHV.</p>
-</blockquote>
 <h2 id="pc-lents-reduccio-de-candidats"><a name="pc-lents-reduccio-de-candidats"></a><span
 class="header-section-number">8.2</span> PC lents: reducció de
 candidats</h2>
@@ -2129,10 +2124,6 @@ descodificació:</p>
 <td>el descodificador SD del descodificador multifil</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>el LDPC de Decodium, quan BP i OSD no n’hi ha prou</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>el LDPC normal del descodificador multifil</td>
 </tr>
@@ -2147,8 +2138,8 @@ descodificació:</p>
 </tbody>
 </table>
 <p>Les passades beta8 només existeixen amb el descodificador d’un fil;
-SD, superldpc, BP+OSD i FT8S només amb el multifil. Els totals són al
-peu de la finestra. Les mateixes dades van al fitxer
+SD, BP+OSD i FT8S només amb el multifil. Els totals són al peu de la
+finestra. Les mateixes dades van al fitxer
 <strong>NBMODES-decoder-benchmark.csv</strong> (al costat d’ALL.TXT,
 s’obre amb Excel o LibreOffice) i al registre detallat (línies
 <code>BENCHMARK DECODER</code>). Les descodificacions de la fase tardana
@@ -2286,8 +2277,6 @@ d’<strong>IC8TEM</strong>, basat en:</p>
 traduccions);</li>
 <li><strong>MSHV</strong> de LZ2HV (Multi Answer, modes meteor scatter,
 descodificadors FT8/FT4);</li>
-<li><strong>Decodium</strong> (tercer descodificador de la fase
-tardana);</li>
 <li><strong>WSJT-Z</strong> i els seus derivats (Caça WP+);</li>
 <li><strong>VU2CPL</strong> (idees per a la base comuna);</li>
 <li><strong>MadModem</strong> d’IZ6NNH (recuperació de la deriva).</li>

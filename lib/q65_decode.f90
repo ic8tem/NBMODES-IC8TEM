@@ -21,6 +21,7 @@ module q65_decode
     logical :: eme=.false.,pileup=.false.,ap_cq_only=.false.
 ! IC8TEM-Claude (22/12, voce 564): finestre strette multiple, prima e dopo la decodifica normale (decode_windows)
     logical :: windows=.false.
+    logical :: bessel=.false.                   ! voce 716: metrica di Bessel prima dei modelli con evanescenza
     integer :: window_budget_ms=0               ! tempo massimo dall'inizio, decodifica normale compresa; 0 = senza limite
     integer :: window_half_hz=0,window_step_hz=0    ! 0 = dalla tabella q65_window_plan.h
     integer(c_int64_t) :: window_start=0        ! system_clock all'inizio della decodifica; 0 = adesso
@@ -286,6 +287,7 @@ contains
     fresh=.not.this%consumed.and..not.options%repeat
     this%now=options%now
     call use_windows(this,options)
+    this%state%bessel_on=options%bessel                                     ! voce 716
     if(options%contest==1) call q65_expire_callers(this%callers,this%caller_count,this%now)
     this%engine_active=.true.
     call select_q65_codec(this%codec)
@@ -448,7 +450,6 @@ contains
     real xdtdecodes(1000)
     real f0decodes(1000)
     integer dat4(13)                      !Decoded message as 12 6-bit integers
-    integer dgen(13)
     integer nqf(20)
     integer nahead                    !voce 564: righe gia' lette dalle finestre
     logical later,looped              !voce 564: le finestre faranno in tempo il secondo giro; candidati gia' provati
@@ -456,6 +457,13 @@ contains
     logical surely                    !voce 564: anche la lista della ricerca normale avrebbe risposto di sicuro
     logical aside
     real fstrong                      !voce 564: sincronismo piu' forte ancora da provare, o provato e non letto; -1 = no
+    real single(20,3)                 !voce 717: sincronismi di questo periodo, prima della media
+    real cand(40,3)                   !voce 717: sincronismi da provare: questo periodo e media, in ordine di frequenza
+    logical cand_now(40)              !voce 717: e' di questo periodo?
+    logical from_average(1000)        !voce 717: riga uscita dalla media
+    real failed(100,2)                !voce 717: tentativi gia' falliti in questo periodo (frequenza, DT)
+    integer nsingle,nall,nfailed
+    real drift_now,drift_average      !voce 717: deriva misurata su questo periodo e sulla media
     integer stageno                       !Added by W3SZ
     integer time,history_status
     integer iflagdec                      !Recovered spare 78th bit
@@ -594,8 +602,8 @@ contains
           call q65_set_list(mycall,hiscall,hisgrid,codewords,ncw)
        endif
     endif
-    dgen=0
-    call q65_enc(dgen,codewords)         !Initialize the Q65 codec
+    ! IC8TEM-Claude (23/12, voce 730, da WSJT-X 25422ef70): qui si codificava un messaggio vuoto dentro codewords(:,1), e il
+    ! primo candidato della lista full-AP andava perso. Il codec si prepara da solo alla prima decodifica
     nused=1
     iavg=0
 
@@ -627,6 +635,10 @@ contains
     surely=.false.
     fstrong=-1.
     masked=.false.
+    nsingle=0
+    nall=-1
+    nfailed=0
+    from_average=.false.
     this%state%read_count=-1
     if(this%state%windows) then
 ! Quello che sta sulla banda di un segnale letto dalle finestre lo provano loro nel secondo giro, a segnale tolto. Se per
@@ -686,6 +698,8 @@ contains
     if(lapcqonly) npasses=1
     iaptype=0
     call note_attempt(this,f0)
+    f0try=f0
+    xdttry=xdt
     do ipass=0,npasses                  !Loop over AP passes
        apmask=0                         !Try first with no AP information
        apsymbols=0
@@ -711,6 +725,7 @@ contains
           go to 100       !Successful decode, we're done
        endif
     enddo  ! ipass
+    call note_failed(f0try,xdttry)
 
     if(fstrong.ge.0.) go to 100       !voce 564: la lista ha gia' risposto, prima della media gli altri di questo periodo
     if(iand(effort,16).eq.0 .or. periods_near(this,nfqso,ntol).lt.2) go to 100
@@ -718,7 +733,13 @@ contains
     if(this%state%windows .and. .not.lagain .and. this%whole_periods(iseq).lt.2) go to 100
 
 ! There was no single-transmission decode. Try for an average 'q3n' decode.
-50  iavg=1
+! IC8TEM-Claude (23/12, voce 717): la ricerca sulla media riscrive la lista dei sincronismi (candidates). Quelli di questo
+! periodo si mettono da parte e si provano comunque: chi c'e' solo adesso, o si e' spostato, nella media si perde. Difetto di
+! WSJT-X, segnalato da OZ9AAR
+50  nsingle=min(ncand,size(single,1))
+    single(1:nsingle,:)=candidates(1:nsingle,:)
+    drift_now=drift
+    iavg=1
     this%state%singles_done=looped
     if(this%state%windows .and. .not.lagain) then
 ! voce 564: messaggi della media messi da parte dalle finestre: chi e' in QSO con me si scrive subito
@@ -822,6 +843,7 @@ contains
           decodes(ndecodes)=decoded
           f0decodes(ndecodes)=f0dec
           xdtdecodes(ndecodes)=dtdec
+          from_average(ndecodes)=iavg.ge.1                                !voce 717
           call q65_snr(dat4,dtdec,f0dec,mode_q65,snr2)
           nsnr=nint(snr2)
           call this%callback(nutc,snr1,nsnr,dtdec,f0dec,decoded,    &
@@ -866,16 +888,21 @@ contains
        nahead=min(ndecodes,MAXSEEN)
     endif
 
-    do icand=1,ncand
+    call merge_candidates()                       !voce 717
+    drift_average=drift
+    do icand=1,nall
 ! Prepare for single-period candidate decodes with iaptype = 0, 1, 2, or 4
-       snr1=candidates(icand,1)
-       xdt= candidates(icand,2)
-       f0 = candidates(icand,3)
+       snr1=cand(icand,1)
+       xdt= cand(icand,2)
+       f0 = cand(icand,3)
+       if(nsingle.gt.0) drift=merge(drift_now,drift_average,cand_now(icand))      !voce 717
+       if(ncontest.ne.-1 .and. max_drift.eq.0 .and. &
+            any(failed(1:nfailed,1).eq.f0 .and. failed(1:nfailed,2).eq.xdt)) go to 800     !voce 717
        if(abs(f0-fstrong).lt.0.01 .and. .not.later .and. .not.looped) go to 800    !voce 564: appena provato, uguale
        do i=1,ndecodes
           fdiff=f0-f0decodes(i)
           if(fdiff.gt.-baud*mode_q65 .and. fdiff.lt.65*baud*mode_q65) then
-             if(hidden(i,f0)) go to 800                                   !voce 564
+             if(hidden(i,f0,cand_now(icand))) go to 800                   !voce 564, 717
           endif
        enddo
        aside=.false.
@@ -917,6 +944,8 @@ contains
        if(lapcqonly) npasses=1
        iaptype=0
        call note_attempt(this,f0)
+       f0try=f0
+       xdttry=xdt
        do ipass=0,npasses                  !Loop over AP passes
 !          write(*,3001) nutc,icand,ipass,f0,xdt,snr1
 !3001      format('a',i5.4,2i3,3f7.1)
@@ -943,6 +972,7 @@ contains
              go to 200       !Successful decode, we're done
           endif
        enddo  ! ipass
+       call note_failed(f0try,xdttry)
 
 200    decoded='                                     '
        if(idec.ge.0) then
@@ -989,7 +1019,7 @@ contains
                 if(ntrperiod.le.30) fmt(5:5)='6'
                 if(idec.eq.3) nrc=0
                 write(diagnostic_line,fmt) display_utc,cmode,nfqso,nQSOprogress,idec,idfbest,    &
-                     idtbest,ibwa,ibwb,ibw,ndistbest,nused,icand,ncand,nrc,  &
+                     idtbest,ibwa,ibwb,ibw,ndistbest,nused,icand,nall,nrc,  &
                      effort,xdt,f0,snr2,plog,tdecode,mycall(1:6),c6,c4,      &
                      trim(decoded)
                 call emit_diagnostic(this,diagnostic_line)
@@ -1018,19 +1048,22 @@ contains
     k=0
     nqf=0
     bw=baud*mode_q65*65
-    do i=1,ncand
-!       snr1=candidates(i,1)
-!       xdt= candidates(i,2)
-       f0 = candidates(i,3)
+    if(nall.lt.0) call merge_candidates()         !voce 717
+    do ipass=1,2                                  !voce 717: prima quelli di questo periodo, il posto e' per 20
+    do i=1,nall
+       if(cand_now(i).neqv.ipass.eq.1) cycle
+       f0 = cand(i,3)
        do j=1,ndecodes          ! Already decoded one at or near this frequency?
           fj=f0decodes(j)
           if(f0.gt.fj-5.0 .and. f0.lt.fj+bw+5.0) then
-             if(hidden(j,f0)) go to 990                                   !voce 564
+             if(hidden(j,f0,cand_now(i))) go to 990                       !voce 564, 717
           endif
        enddo
+       if(k.ge.size(nqf)) exit                                            !voce 717
        k=k+1
        nqf(k)=nint(f0)
 990    continue
+    enddo
     enddo
 
 999 this%caller_count=nhist2
@@ -1038,20 +1071,55 @@ contains
 
   contains
 
-    logical function hidden(k,f)
+    logical function hidden(k,f,now)
 ! IC8TEM-Claude (22/12, voce 564): il sincronismo a f, che sta sulla banda della riga k, si salta? Una riga letta dalle
 ! finestre: vedi covered. Una riga di adesso copre sempre la sua banda, a meno che a finestre spente non sarebbe uscita,
 ! perche' coperta lei stessa da un sincronismo piu' in basso, che qui e' rimasto alle finestre
       integer, intent(in) :: k
       real, intent(in) :: f
-      if(k.le.nahead) then
+      logical, intent(in) :: now               ! voce 717: sincronismo di questo periodo. Una riga della media non lo copre: in
+      if(k.le.nahead) then                     ! questo periodo i suoi toni non si vedono, li' sopra c'e' un altro
          hidden=covered(this,k,f,later,masked(k))
       else
          hidden=abs(f-f0decodes(k)).le.(0.5*mode_q65+1.1)*df
+         if(.not.hidden .and. now .and. from_average(k)) return
          if(.not.hidden) hidden=.not.any(f0decodes(k)-this%owed(1:this%owed_count).gt.-baud*mode_q65 .and. &
               f0decodes(k)-this%owed(1:this%owed_count).lt.65*baud*mode_q65)
       endif
     end function
+
+    subroutine merge_candidates()
+! IC8TEM-Claude (23/12, voce 717): i sincronismi da provare, in ordine di frequenza (il primo tono di un segnale viene prima
+! dei suoi dati): quelli di questo periodo, se la media li ha appena sostituiti, e quelli della media. Un doppio vale una volta
+      integer m,n
+      nall=min(ncand,20)
+      cand(1:nall,:)=candidates(1:nall,:)
+      cand_now(1:nall)=iavg.eq.0
+      do m=1,nsingle
+         n=0
+         do i=1,nall
+            if(cand(i,3).eq.single(m,3) .and. cand(i,2).eq.single(m,2)) n=i
+         enddo
+         if(n.gt.0) then
+            cand_now(n)=.true.
+            cycle
+         endif
+         n=count(cand(1:nall,3).le.single(m,3))
+         cand(n+2:nall+1,:)=cand(n+1:nall,:)
+         cand_now(n+2:nall+1)=cand_now(n+1:nall)
+         cand(n+1,:)=single(m,:)
+         cand_now(n+1)=.true.
+         nall=nall+1
+      enddo
+    end subroutine
+
+    subroutine note_failed(f,dt)
+! IC8TEM-Claude (23/12, voce 717): sugli stessi campioni, alla stessa frequenza e DT, riprovare darebbe lo stesso niente
+      real, intent(in) :: f,dt
+      if(nfailed.ge.size(failed,1)) return
+      nfailed=nfailed+1
+      failed(nfailed,:)=[f,dt]
+    end subroutine
 
     subroutine read_today(k)
 ! IC8TEM-Claude (22/12, voce 564): la riga k delle finestre sarebbe uscita, a questo punto, anche a finestre spente. Da qui
@@ -1127,6 +1195,7 @@ contains
     class(q65_decoder), target, intent(inout) :: this
     type(q65_held), intent(in) :: one
     associate(x=>one%what,o=>this%window_options)
+      this%state%bessel=.false.                 !voce 716: le finestre strette non usano la metrica di Bessel
       call this%callback(o%utc,one%snr1,one%snr,x%dt,x%f0,x%message,3,one%nused,o%period,iand(x%dat4(13),1))
       call note_decode(this,x%message,x%dat4,x%f0,x%dt,real(one%snr),.true.)
       this%seen(this%seen_count)%width=x%width
@@ -2105,6 +2174,7 @@ contains
                this%held(this%held_count)=q65_held(q65_seen(decoded,dat,f0,xdt),snr1,nint(snr2),nused)
             endif
          else
+            this%state%bessel=.false.                 !voce 716
             call this%callback(options%utc,snr1,nint(snr2),xdt,f0,decoded,idec,nused,options%period,iflagdec)
             call note_decode(this,decoded,dat,f0,xdt,snr2,iphase.eq.1)
             nb=this%seen_count

@@ -130,7 +130,7 @@ Makroi Tx1–Tx7 kao u MSHV-u, i za MSK144, FT8, FT4, Q65 i JT65, nalaze se na k
 ## Memorija na računalima s malo RAM-a
 
 - **Vodopad i grafička kartica**: s nekim grafičkim karticama vodopad koji crta GPU neprestano je zauzimao memoriju. Sada NBMODES to primijeti, prebaci crtanje na procesor i javi to u traci stanja. S **☰ › Pogled › Izgled › Iscrtavanje vodopada i spektra › Automatski (GPU ako je prikladan)** nakon 7 dana ponovno pokušava s GPU-om; s **Uvijek s GPU-om** ostaje na GPU-u.
-- **Povijest okna**: na računalima s 4 GB RAM-a ili manje okna dekodiranja čuvaju zadnjih 2000 redova (u 32-bitnoj inačici uvijek), da memorija ne raste u dugim sesijama.
+- **Povijest okna**: na računalima s 4 GB RAM-a ili manje okna dekodiranja čuvaju zadnjih 1000 redova (2000 do 1.13; u 32-bitnoj inačici s više od 4 GB ima ih 2000), da memorija ne raste u dugim sesijama.
 - **Brži CALL3.TXT**: čita se u djeliću sekunde, kasna faza ne drži njegovu drugu kopiju u memoriji, a datoteka se sprema najviše jednom na sat i pri zatvaranju.
 
 ## Zatvaranje, zamrzavanja i dnevnici
@@ -342,13 +342,11 @@ NBMODES dekodira svako FT8 razdoblje u tri trenutka:
 
 1. **rana dekodiranja** oko 11,8 i 13,5 s, da se jaki signali vide odmah;
 2. **završno dekodiranje** oko 14,7 s, koje upravlja automatskim slijedom;
-3. **kasna faza** (*Dekodiranje › Kasna faza FT8/FT4 (3. dekodiranje: beta8, MSHV, Decodium)*): tijekom sljedećeg razdoblja, u zasebnom procesu, isti zvuk ponovno čitaju dekoder beta8, MSHV i Decodium. Tako pronađeni redovi imaju **(L)** u stupcu napomena i prolaze kroz filtar protiv lažnih dekodiranja (format, ALLCALL7/CALL3, pozivni znakovi čuti u zadnjem satu).
+3. **kasna faza** (*Dekodiranje › Kasna faza FT8/FT4*): tijekom sljedećeg razdoblja, u zasebnom procesu, isti zvuk ponovno čitaju dekoder beta8 i MSHV. Tako pronađeni redovi imaju **(L)** u stupcu napomena i prolaze kroz filtar protiv lažnih dekodiranja (format, ALLCALL7/CALL3, pozivni znakovi čuti u zadnjem satu).
 
 Kasna faza je **automatska**: sama se isključuje kad završno dekodiranje kasni ili je računalo na granici, a ponovno se uključuje kad je sve opet na vrijeme. Redovi `FASE TARDIVA` u dnevniku govore što je napravila. U testovima je dala oko 4% više redova u FT8.
 
 Na kasne redove može se kliknuti kao na ostale. Ako je kasni red odgovor vama i stigne **unutar 3 sekunde** od početka razdoblja (1,8 s u FT4), Multi Answer odmah odgovara u tom razdoblju.
-
-> Na Windows 7 Decodium se ne pokreće (treba Qt6): kasna faza nastavlja s beta8 i MSHV-om.
 
 ## Spora računala: prorjeđivanje popisa kandidata
 
@@ -707,12 +705,11 @@ Od inačice 1.11.0 NBMODES nadzire vlastiti prozor. Ako ostane zamrznut **60 sek
 | Ukupno | svi redovi razdoblja |
 | b8 prolaz 1, 2, 3 i b8 ukupno | tri prolaza FT8 dekodera WSJT-X 3.3.0-beta8 |
 | SD | SD dekoder višedretvenog dekodera |
-| superldpc | LDPC iz Decodiuma, kad BP i OSD nisu dovoljni |
 | BP+OSD | uobičajeni LDPC višedretvenog dekodera |
 | FT8S | FT8S dekoder višedretvenog dekodera |
 | Ostalo | vraćanje drifta, NB2, a7, a8 |
 
-Prolazi beta8 postoje samo s jednodretvenim dekoderom; SD, superldpc, BP+OSD i FT8S samo s višedretvenim. Zbrojevi su na dnu prozora. Isti podaci idu u datoteku **NBMODES-decoder-benchmark.csv** (pokraj ALL.TXT, otvara se Excelom ili LibreOfficeom) i u detaljan dnevnik (redovi `BENCHMARK DECODER`). Dekodiranja kasne faze ovdje se ne broje: imaju svoje redove `FASE TARDIVA`.
+Prolazi beta8 postoje samo s jednodretvenim dekoderom; SD, BP+OSD i FT8S samo s višedretvenim. Zbrojevi su na dnu prozora. Isti podaci idu u datoteku **NBMODES-decoder-benchmark.csv** (pokraj ALL.TXT, otvara se Excelom ili LibreOfficeom) i u detaljan dnevnik (redovi `BENCHMARK DECODER`). Dekodiranja kasne faze ovdje se ne broje: imaju svoje redove `FASE TARDIVA`.
 
 ## JTDX paralelno
 
@@ -755,7 +752,6 @@ NBMODES-IC8TEM je slobodan softver (GPL-3.0) autora **IC8TEM**, zasnovan na:
 - **WSJT-X** autora K1JT, K9AN, G4WJS i WSJT tima;
 - **JTDX** (boje, filtri, automatski slijed, prijevodi);
 - **MSHV** autora LZ2HV (Multi Answer, meteor scatter vrste rada, FT8/FT4 dekoderi);
-- **Decodium** (treći dekoder kasne faze);
 - **WSJT-Z** i njegovim granama (Lov WP+);
 - **VU2CPL** (ideje za zajedničku osnovu);
 - **MadModem** autora IZ6NNH (vraćanje drifta).

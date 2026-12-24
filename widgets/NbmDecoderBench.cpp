@@ -88,14 +88,12 @@ namespace nbm
       dlg->resize (1000, 560);
       auto * v = new QVBoxLayout {dlg};
       auto * note = new QLabel {QCoreApplication::translate ("nbm::DecoderBench", "One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes "
-                                    "exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the "
-                                    "multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.")
-                                // IC8TEM-Claude (12/12, IU1DOF): le righe del motore sensibile (voce 391) prendono la strada di superldpc
-                                + QStringLiteral (" ") + QCoreApplication::translate ("nbm::DecoderBench", "Lines of the sensitive engine («?») are counted in superldpc."), dlg};
+                                    "exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the "
+                                    "multithreaded decoder. «Other» = drift recovery, NB2, a7, a8."), dlg};
       note->setWordWrap (true);
       v->addWidget (note);
       // IC8TEM-Claude (7/12): l'ordine in cui intervengono i decoder, spiegato come nel menu Decodifica
-      auto * orderNote = new QLabel {QCoreApplication::translate ("nbm::DecoderBench", "Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—»."), dlg};
+      auto * orderNote = new QLabel {QCoreApplication::translate ("nbm::DecoderBench", "Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—»."), dlg};
       orderNote->setWordWrap (true);
       orderNote->setObjectName (QStringLiteral ("nbmMuted"));
       v->addWidget (orderNote);
@@ -105,7 +103,7 @@ namespace nbm
       table->verticalHeader ()->setVisible (false);
       QStringList const heads {QCoreApplication::translate ("nbm::DecoderBench", "Date UTC"), QCoreApplication::translate ("nbm::DecoderBench", "Time UTC"), QCoreApplication::translate ("nbm::DecoderBench", "Band"), QCoreApplication::translate ("nbm::DecoderBench", "MHz"), QCoreApplication::translate ("nbm::DecoderBench", "Mode"), QCoreApplication::translate ("nbm::DecoderBench", "Decoder"),
                                QCoreApplication::translate ("nbm::DecoderBench", "Total"), QCoreApplication::translate ("nbm::DecoderBench", "b8 pass 1"), QCoreApplication::translate ("nbm::DecoderBench", "b8 pass 2"), QCoreApplication::translate ("nbm::DecoderBench", "b8 pass 3"), QCoreApplication::translate ("nbm::DecoderBench", "b8 total"),
-                               QCoreApplication::translate ("nbm::DecoderBench", "SD"), QCoreApplication::translate ("nbm::DecoderBench", "superldpc"), QCoreApplication::translate ("nbm::DecoderBench", "BP+OSD"), QCoreApplication::translate ("nbm::DecoderBench", "FT8S"), QCoreApplication::translate ("nbm::DecoderBench", "Other")};
+                               QCoreApplication::translate ("nbm::DecoderBench", "SD"), QStringLiteral ("superldpc"), QCoreApplication::translate ("nbm::DecoderBench", "BP+OSD"), QCoreApplication::translate ("nbm::DecoderBench", "FT8S"), QCoreApplication::translate ("nbm::DecoderBench", "Other")};
       table->setColumnCount (heads.size ());
       table->setHorizontalHeaderLabels (heads);
       v->addWidget (table, 1);
@@ -159,7 +157,9 @@ namespace nbm
           for (int r = 0; r < rows.size (); ++r)
             {
               int const row = rows.size () - 1 - r;   // il periodo piu' recente in alto
-              auto const cols = rows[r].split (';');
+              auto cols = rows[r].split (';');
+              // voce 757: periodi registrati fino alla 1.13, quando superldpc aveva la sua colonna
+              if (cols.size () > LdpcCol) cols[LdpcCol] = QString::number (cols[LdpcCol].toLongLong () + cols[SldpcCol].toLongLong ());
               auto const rowDecoder = cols.value (DecoderCol);
               for (int k = 0; k < order.size (); ++k)
                 {

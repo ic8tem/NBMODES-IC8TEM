@@ -38,7 +38,9 @@ JttyMacroEditor::JttyMacroEditor (Jtty::MacroLibrary const& library, QWidget * p
 
   m_table->setHorizontalHeaderLabels ({tr ("Key"), tr ("Label"), tr ("Macro")});
   m_table->verticalHeader ()->hide ();
-  m_table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::ResizeToContents);
+  // IC8TEM-Claude (23/12, voce 726, da WSJT-X 6b5dec68c): larga quanto il nome piu' lungo, «Shift+F8» usciva «Shift...»
+  m_table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::Fixed);
+  m_table->setColumnWidth (0, m_table->fontMetrics ().horizontalAdvance (Jtty::macroKeyName (Jtty::macroKeyCount)) + 28);
   m_table->horizontalHeader ()->setSectionResizeMode (1, QHeaderView::Interactive);
   m_table->horizontalHeader ()->setSectionResizeMode (2, QHeaderView::Stretch);
   m_table->setColumnWidth (1, 120);

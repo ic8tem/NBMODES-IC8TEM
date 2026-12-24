@@ -18,7 +18,12 @@ public:
 
     void configure(QNetworkAccessManager *network_manager, const QString& source_url, const QString& destination_filename, const QString& user_agent);
 
+    static constexpr qint64 max_download_bytes {256 * 1024 * 1024};   // voce 729: cty.dat, elenco LoTW, Hamlib stanno molto sotto
+
 private:
+    void abort_failed_download (QString const& reason);
+    void fail_download (QString const& reason);
+    QString file_error () const;
     QNetworkAccessManager *manager_;
     QString source_url_;
     QString destination_filename_;
@@ -28,6 +33,7 @@ private:
     QSaveFile destfile_;
     bool url_valid_;
     int redirect_count_;
+    qint64 bytes_received_ {0};
 signals:
             void complete(QString filename);
             void progress(QString filename);

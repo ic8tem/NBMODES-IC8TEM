@@ -483,18 +483,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC ve Salvatore Raccampo, 9H1SR, GPLv3: superldpc (IU8LMC'nin yazdığı ek LDPC geçişi, SSE2 sürümünde de; ayrı AVX2 birimi, NEON sürümü ve AVX2'siz CPU'lar için düzeltme 9H1SR'den) ve geç FT8/FT4 aşamasının jt9 programı (commit 94c6f44, decodium klasöründe ayrı çalışır, Qt6, Windows 10 veya üstü).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>NBMODES'e uyarlama (AVX2/SSE2 seçimi, çoklu iş parçacıklı çözücü bağlantısı, AP kontrolü, asgari derleme yaması): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC tabloları Karlis Goba, YL3JG'nin ft8_lib'ine (MIT) göre kontrol edildi.</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC ve Salvatore Raccampo, 9H1SR, GPLv3: fikirler, NBMODES için yeniden yazıldı.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -2820,8 +2810,8 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <translation>sonra DX'i bekle ve çözülünce yeniden çağır</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>İşaretli: DX yukarıdaki periyotlar boyunca çözülmediğinde TX her zamanki gibi durur ve NBMODES sonra o DX'i bekler (TX Etkinleştir'e sağ tık gibi, turuncu çerçeve): yeniden çözülür çözülmez TX bekçi süresi boyunca yeniden çağrılır, sonra NBMODES yeniden bekler, en fazla 3 kez. Loglanan bir QSO, TX'i Durdur, TX Etkinleştir'e sağ tık, başka bir istasyonu veya CQ çağırmak beklemeyi bitirir. İşaretsiz (varsayılan): TX yalnızca durur.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>İşaretli: DX yukarıdaki periyotlar boyunca çözülmediğinde TX her zamanki gibi durur ve NBMODES sonra o DX&apos;i bekler (TX Etkinleştir&apos;e sağ tık gibi, turuncu çerçeve): yeniden çözülür çözülmez yeniden çağrılır; aynı sayıda periyot çözülmeyene kadar ya da en fazla TX bekçi süresi boyunca, sonra NBMODES yeniden bekler. QSO olmadan 3 tam çağrıdan sonra bekleme biter; DX artık çözülmediği için yarıda kalan çağrılar sayılmaz. Loglanan bir QSO, TX&apos;i Durdur, TX Etkinleştir&apos;e sağ tık, başka bir istasyonu veya CQ çağırmak beklemeyi bitirir. İşaretsiz (varsayılan): TX yalnızca durur.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3341,14 +3331,6 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <translation>Yalnızca geç aşama açıkken kullanılır (Kod Çöz menüsü). Kapalıyken eski PC&apos;lerde CPU tasarrufu sağlar</translation>
     </message>
     <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Geç aşama: Decodium motoru</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Yalnızca geç aşama açıkken kullanılır (Kod Çöz menüsü), Windows 10 ve sonrasında. Kapalıyken eski PC&apos;lerde CPU tasarrufu sağlar</translation>
-    </message>
-    <message>
         <source>JT65: maximum decodes per period:</source>
         <translation>JT65: periyot başına en çok çözüm:</translation>
     </message>
@@ -3383,6 +3365,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>MSK144, FSK441, JT6M, JTMS veya ISCAT moduna geçince NBMODES telsize AGC&apos;yi kapatma komutunu gönderir (Hamlib: IC-7300, IC-9700, IC-7610 ve bunu kabul eden diğer telsizler). İşaretli değilse: «Bir daha gösterme» işaretlenmediyse bunun yerine bir hatırlatma çıkar. Bu hatırlatmadaki düğmeyle aynı seçimdir.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: geç gelen çözümlere de hemen yanıt ver</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Bir FT4 çözümü TX periyodunuz başladıktan sonra geldiğinde. İşaretsiz (varsayılan): TX periyodun ilk 1,8 s&apos;si içinde başlar, daha geç olursa 15 s sonraki TX periyodunuzu bekler. İşaretli: TX yaklaşık 2,3 s&apos;ye kadar başlar (TX gecikmesi uzunsa biraz daha az). Mesajın başı eksik kalır: sizi iyi duyan bir DX yine de çözebilir, zayıf olan çözemeyebilir. Böyle gönderilen RR73 veya 73 sonraki TX periyodunda baştan sona yinelenir.</translation>
     </message>
 </context>
 <context>
@@ -7264,11 +7254,6 @@ Tıklama: seç · sağ tık: hemen yanıtla, kaldır</translation>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
         <source>queue %1 · %2</source>
         <translation>kuyruk %1 · %2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 geç aşama (3. kod çözme: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -11837,7 +11822,6 @@ UDP sunucusu %2:%3</translation>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -11888,7 +11872,6 @@ UDP sunucusu %2:%3</translation>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx&apos;i durdur, QSO&apos;yu iptal et, sıradaki çağrı kuyruğunu temizle&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Çevrimiçi Kullanıcı Kılavuzu (Alt: Tx6 gönder)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Telif hakkı bildirimi&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;WSJT-X hakkında&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ayarlar penceresini aç (Alt: Tx2 gönder)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Klavye kısayollarını göster (Alt: Tx3 gönder)&lt;/td&gt;&lt;/tr&gt;
@@ -15079,11 +15062,6 @@ Antenninizi kontrol edin</translation>
         <translation>sesli uyarılar</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ açık · ☐ kapalı · ▮ CPU yükü: en hafif üstte, en ağır altta</translation>
@@ -17251,8 +17229,8 @@ Split çalışma kapalı: gönderim reddedildi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Her FT8 periyodu için: toplam kod çözümü ve bunların kaçının WSJT-X beta8&apos;in üç geçişinden, SD kod çözücüden ve LDPC&apos;den (superldpc, BP+OSD) geldiği</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Her FT8 periyodu için: toplam kod çözümü ve bunların kaçının WSJT-X beta8&apos;in üç geçişinden, SD kod çözücüden ve LDPC&apos;den (BP+OSD) geldiği</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19188,8 +19166,8 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 çoklu iş parçacığı/FT4 · diğerlerinin kaçırdığını yeniden dener, “?” ile satırlar</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · diğerlerinin kaçırdığını yeniden dener, “?” ile satırlar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22469,40 +22447,12 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <translation>Şu an %1, Ayarlar › Telsiz&apos;den ayarlanır (transverterli bantlarda kapalı)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium motoru (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Her zaman</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Asla</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Her zaman (bu oturumda kapalı: hatalar)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Otomatik (bu oturumda kapalı: hatalar)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Otomatik (bu oturumda kapalı: yüzde %1 daha fazla satır)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Otomatik (yüzde %1&apos;den az fazla satır varsa kapanır)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium için Windows 10 veya sonrası gerekir.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Bu pakette Decodium yok.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -22527,6 +22477,74 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     <message>
         <source>Rotator settings…</source>
         <translation>Rotor ayarları…</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel ölçütü (dar sinyaller)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Geçmiş günlerin ayarları…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Hafif veya tam FT8 çözücü…</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>FT8&apos;deyken FT4&apos;teki DX</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>tık: FT4&apos;te oraya git</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Tek tık frekansı ve modu birlikte değiştirir; TX Etkinleştir hiçbir zaman açılmaz. Sağ tık: bu istasyonu 30 dakika gizle.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4&apos;te: önce süren QSO&apos;yu bitirin</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 hassas motor: otomatik</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Bu bilgisayarda FT4 çözümleri çabuk bitince kendiliğinden açılır, biri geç gelir gelmez kapanır. Hassas motoru kendiniz işaretler veya işaretini kaldırırsanız bu seçenek kapanır.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call kapalı: %1 tüm TX bekçi süresi boyunca çağrıldı</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO&apos;dan sonra kendiliğinden CQ&apos;ya dön (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65&apos;te CQ çağırıyorsanız QSO&apos;dan sonra TX Etkinleştir CQ ile yeniden açılır. Program kendiliğinden gönderim yapar. TX&apos;i Durdur bunu durdurur, Tx bekçi zamanlayıcısı saymayı sürdürür</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>QSO&apos;dan sonra DX çağrısını ve Tx1-Tx5&apos;i temizle (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65&apos;te QSO loga girip 73 ile kapanınca çağrı işareti, lokatör ve Tx1-Tx5 kendiliğinden temizlenir</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 sizi çağırıyor: yanıtlamak için çift tıklayın ya da NBMODES&apos;in kendisi yanıtlaması için «%2» seçin</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Küçük ekranda daha çok çözüm</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Daha sık satırlar</translation>
     </message>
 </context>
 <context>
@@ -23881,16 +23899,6 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Ekran kartı: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 çözücü: superldpc, hızlı AVX2 sürümü</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 çözücü: superldpc, AVX2&apos;siz işlemciler için SSE2 sürümü (aynı çözümlemeler, biraz daha yavaş)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -26059,6 +26067,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>Time: none</source>
         <translation>Zaman: yok</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Sinyallerin üstünde çağrı işaretleri (FT8 ve FT4)</translation>
     </message>
 </context>
 <context>
@@ -30110,8 +30122,8 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Her FT8 periyodu için bir satır: her kod çözümünün nereden geldiği. WSJT-X 3.3.0-beta8&apos;in üç geçişi yalnızca tek iş parçacıklı kod çözücüde vardır; SD, superldpc, BP+OSD ve FT8S yalnızca çok iş parçacıklıda. «Diğer» = kayma kurtarma, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Her FT8 periyodu için bir satır: her kod çözümünün nereden geldiği. WSJT-X 3.3.0-beta8&apos;in üç geçişi yalnızca tek iş parçacıklı kod çözücüde vardır; SD, BP+OSD ve FT8S yalnızca çok iş parçacıklıda. «Diğer» = kayma kurtarma, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30175,11 +30187,6 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30215,12 +30222,8 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Sütunlar kod çözücülerin devreye girme sırasını izler (1., 2. …): çok iş parçacıklı = BP+OSD (JTDX), BP ve OSD başarısız olursa superldpc (Decodium), sonra SD (MSHV), sonra FT8S (JTDX, yalnızca QSO&apos;da). QSO&apos;da SD ve FT8S ayrıca DX sinyaline önce hızlıca bakar. Kullanılmayan kod çözücünün sütunları sağda, «—» ile.</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Hassas motorun satırları (“?”) superldpc içinde sayılır.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Sütunlar kod çözücülerin devreye girme sırasını izler (1., 2. …): çok iş parçacıklı = BP+OSD (JTDX), sonra SD (MSHV), sonra FT8S (JTDX, yalnızca QSO&apos;da). QSO&apos;da SD ve FT8S ayrıca DX sinyaline önce hızlıca bakar. Kullanılmayan kod çözücünün sütunları sağda, «—» ile.</translation>
     </message>
 </context>
 <context>
@@ -36886,6 +36889,10 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Varsayılan olarak kapalı. Dosya, Görünüm, Kod Çöz ve diğerleri, normal ve JTDX görünümlerinde mavi çubukta ☰ Menü&apos;nün yanında da yer alır. Hepsi sığmazsa yalnızca ☰ Menü kalır.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Otomatik (bu küçük ekranda gizli)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -37745,8 +37752,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>ne sese ne çözücüye dokunur</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc ve SD çözücü: her zaman açık</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD çözücü: her zaman açık</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39535,8 +39542,32 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Daha önce çalışılanlar için başka bir programın logunu kullanır: dosya yalnızca okunur, hiçbir şey kopyalanmaz.</translation>
     </message>
     <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Geç aşamanın üçüncü motoru. Otomatik: 10 periyottan sonra yüzde 3&apos;ten az fazla satır bulursa bu oturumda kapanır.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Yalnızca Q65: Doppler yayılması az ve çağrı işaretleri önceden bilinmeyen daha çok zayıf sinyali okur, (B) ile işaretler. Biraz daha çok CPU kullanır.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Son 7 günden birinin ayarlarına geri döner.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Yavaş PC: hafif olanla işin yaklaşık dörtte biri ve yaklaşık yüzde 5 daha az çözüm.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8&apos;deyken çözümlerin üstündeki satır, FT4&apos;te duyulan gerekli DX&apos;i gösterir (DX cluster veya SDR). Tek tık oraya götürür.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES hızlı bilgisayarlarda hassas motoru kendisi açar, çözümler geç gelince kapatır.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Daha az düğme satırı, daha alçak şelale ve daha geniş listeler. Kendi seçimleriniz kalır; önceki düzene dönmek için işareti kaldırın.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Çözümler arasında daha az boşluk: her görünümde daha çok satır.</translation>
     </message>
 </context>
 <context>
@@ -39933,12 +39964,12 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>☰ › Kod Çöz</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 çoklu iş parçacıklı son çözme ve FT4; PC sınırındayken kendiliğinden durur</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; PC sınırındayken kendiliğinden durur</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: çözücü için yaklaşık 4% daha fazla iş; FT4: yaklaşık 45% daha fazla.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: yaklaşık 45% daha fazla.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40223,22 +40254,6 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Kapatılınca, zaten yüklenmiş motor yeniden başlatmaya kadar bellekte kalır.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Geç aşama: Decodium motoru</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Ayarlar › Gelişmiş; ☰ › Kod Çöz › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>her periyotta, yalnızca geç aşama açıkken ve Windows 10 veya sonrasında</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7'de hiç çalışmaz.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>
@@ -40735,6 +40750,14 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
     <message>
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>30 sn&apos;de bir, yalnızca 144 MHz ve üstünde, QO-100&apos;de değil</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel ölçütü (dar sinyaller)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>yalnızca Q65, her periyotta: hiçbir şey çözülmediğinde yaklaşık 1 sn daha fazla (yavaş bir PC&apos;de 3 sn)</translation>
     </message>
 </context>
 <context>
@@ -41235,6 +41258,128 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Kaydedilen WAV dosyaları artık 7 gün sonra gerçekten siliniyor. Saklamak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyalarını sakla › Süresiz.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Geçmiş günlerin ayarları</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES, kullanıldığı son 7 günün her biri için ayarların bir kopyasını saklar. Geri dönmek telsizi, sesi, profilleri ve tüm seçenekleri değiştirir; log ve ALL.TXT değişmez.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Gün</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Çağrı işareti</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Telsiz</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ses girişi</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Seçilen ayarlar NBMODES&apos;in bir sonraki başlatılışında geri gelir.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Bu güne geri dön…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Şimdiki ayarları koru</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Son geri dönüşten önce</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Bugün, ilk başlatma (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Bu ayarlara geri dönülsün mü: %1?
+
+NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şimdiki ayarlar saklanır ve bu listede kalır.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES&apos;i kapat ve geri dön</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Ayar dosyası yazılamıyor: hiçbir şey değiştirilmedi.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Bu PC&apos;de %1 çekirdek ve %2 GB bellek var.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Tam FT8 çözücüyle çözümler geç gelebilir.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Hafif: işin yaklaşık dörtte biri, kalabalık bir bantta yaklaşık %5 daha az çözüm.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Tam: tüm çözümler. PC yetişemezse NBMODES işi kendiliğinden hafifletir.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Şu anda kullanılan: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>tam</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>hafif</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>kendi ayarlarınız</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>İstediğiniz zaman değiştirebilirsiniz: ☰ › Kod Çöz › PC gücü › Hafif veya tam FT8 çözücü…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Hafif veya tam FT8 çözücü</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Hafif çözücü</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Tam çözücü</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Olduğu gibi bırak</translation>
     </message>
 </context>
 </TS>

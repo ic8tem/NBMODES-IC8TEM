@@ -499,7 +499,7 @@ void MainWindow::completeModeFrequencyChange (ModeEntry::Operation const& operat
     }
   context.acceptedRetune = accepted;
   context.selectionEffects = policy.selectionEffects;
-  if (nbm::trperiod::route (m_tci_audio, m_tci_tx_audio).tci && !operatingBand ().isEmpty ())   // voce 558: anche solo TX
+  if (nbm::trperiod::route (m_tci_audio, m_tci_tx_audio).tci)   // voce 558: anche solo TX; voce 728: anche fuori banda
     Q_EMIT m_config.transceiver_period (context.period);
   OperatingBand::State const state {m_operatingFrequency.snapshot (), displayedDialFrequency (), nominalRxBand (), operatingBand ()};
   auto const plan = m_operatingBandController.transition (state, context, OperatingBand::Event::ModeConfigured);

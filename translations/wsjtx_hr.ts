@@ -486,18 +486,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, i Salvatore Raccampo, 9H1SR, GPLv3: superldpc (dodatni LDPC prolaz koji je napisao IU8LMC, i u SSE2 verziji; zasebna AVX2 jedinica, NEON verzija i popravak za procesore bez AVX2 od 9H1SR) i program jt9 kasne faze FT8/FT4 (commit 94c6f44, pokreće se zasebno u mapi decodium, Qt6, Windows 10 ili noviji).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Prilagodba za NBMODES (odabir AVX2/SSE2, priključak na višenitni dekoder, AP provjera, minimalna zakrpa za izgradnju): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC tablice provjerene prema ft8_lib od Karlisa Gobe, YL3JG (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, i Salvatore Raccampo, 9H1SR, GPLv3: ideje, ponovno napisane za NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -2821,8 +2811,8 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <translation>zatim čekaj DX i ponovno ga pozovi kad se dekodira</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Označeno: kad DX nije dekodiran tijekom gornjih razdoblja, Tx se zaustavlja kao obično, a NBMODES zatim čeka taj DX (kao desni klik na Omogući TX, narančasti okvir): čim se ponovno dekodira, ponovno se zove do isteka Tx watchdoga, zatim NBMODES opet čeka, najviše 3 puta. Upisani QSO, Zaustavi TX, desni klik na Omogući TX, pozivanje druge stanice ili CQ završava čekanje. Neoznačeno (zadano): Tx se samo zaustavlja.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Označeno: kad DX nije dekodiran tijekom gornjih razdoblja, Tx se zaustavlja kao obično, a NBMODES zatim čeka taj DX (kao desni klik na Omogući TX, narančasti okvir): čim se ponovno dekodira, ponovno se zove, dok ne izostane isti broj razdoblja ili najviše do isteka Tx watchdoga, zatim NBMODES opet čeka. Nakon 3 cijela pozivanja bez QSO-a čekanje završava; pozivanja prekinuta jer DX više nije bio dekodiran ne broje se. Upisani QSO, Zaustavi TX, desni klik na Omogući TX, pozivanje druge stanice ili CQ završava čekanje. Neoznačeno (zadano): Tx se samo zaustavlja.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3342,14 +3332,6 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <translation>Koristi se samo uz uključenu kasnu fazu (izbornik Dekodiranje). Isključeno štedi CPU na starim računalima</translation>
     </message>
     <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Kasna faza: Decodium engine</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Koristi se samo uz uključenu kasnu fazu (izbornik Dekodiranje), na Windowsu 10 i novijem. Isključeno štedi CPU na starim računalima</translation>
-    </message>
-    <message>
         <source>JT65: maximum decodes per period:</source>
         <translation>JT65: najveći broj dekodiranja po periodi:</translation>
     </message>
@@ -3384,6 +3366,14 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Pri ulasku u MSK144, FSK441, JT6M, JTMS ili ISCAT NBMODES šalje radiju naredbu za isključivanje AGC-a (Hamlib: IC-7300, IC-9700, IC-7610 i drugi uređaji koji je prihvaćaju). Neoznačeno: umjesto toga pojavljuje se podsjetnik, osim ako je označeno «Ne prikazuj ponovno». Isti izbor kao gumb u tom podsjetniku.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: odmah odgovori i na kasna dekodiranja</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Kad FT4 dekodiranje stigne nakon početka vašeg Tx razdoblja. Neoznačeno (zadano): Tx počinje do 1,8 s od početka razdoblja, kasnije čeka vaše sljedeće Tx razdoblje, 15 s poslije. Označeno: Tx počinje do otprilike 2,3 s (nešto manje uz dulju Tx odgodu). Nedostaje početak poruke: DX koji vas dobro čuje ipak je može dekodirati, slab možda ne. Tako poslan RR73 ili 73 ponavlja se cijeli u sljedećem Tx razdoblju.</translation>
     </message>
 </context>
 <context>
@@ -7272,11 +7262,6 @@ Klik: odabir · desni klik: odgovori odmah, ukloni</translation>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
         <source>queue %1 · %2</source>
         <translation>red čekanja %1 · %2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Kasna faza FT8/FT4 (3. dekodiranje: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -11841,7 +11826,6 @@ UDP server %2:%3</translation>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -11892,7 +11876,6 @@ UDP server %2:%3</translation>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zaustavi Tx, prekini QSO, isprazni red sljedećih poziva&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online korisnički priručnik (Alt: odašilji Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obavijest o autorskim pravima&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;O programu WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori prozor postavki (Alt: odašilji Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Prikaži tipkovničke prečace (Alt: odašilji Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -15086,11 +15069,6 @@ Provjerite antenu</translation>
         <translation>zvučna upozorenja</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ uključeno · ☐ isključeno · ▮ opterećenje CPU-a: najlakši na vrhu, najteži na dnu</translation>
@@ -17258,8 +17236,8 @@ Split operacija isključena: odašiljanje odbijeno</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Za svako FT8 razdoblje: ukupno dekodiranja i koliko ih dolazi iz tri prolaza WSJT-X beta8, SD dekodera i LDPC-a (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Za svako FT8 razdoblje: ukupno dekodiranja i koliko ih dolazi iz tri prolaza WSJT-X beta8, SD dekodera i LDPC-a (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19195,8 +19173,8 @@ Slobodni split: uređaju se ne šalje TX frekvencija, ugodite ga ručno (skala u
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 višenitno/FT4 · ponovno pokušava ono što su drugi propustili, retci s „?”</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · ponovno pokušava ono što su drugi propustili, retci s „?”</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22478,40 +22456,12 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <translation>Sada %1, postavljeno u Postavke › Radio (isključeno na opsezima s transverterom)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Uvijek</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Nikada</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Uvijek (isključeno u ovoj sesiji: pogreške)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automatski (isključeno u ovoj sesiji: pogreške)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automatski (isključeno u ovoj sesiji: %1% više redaka)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automatski (isključuje se ispod %1% više redaka)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium treba Windows 10 ili noviji.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Ovaj paket ne sadrži Decodium.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -22536,6 +22486,74 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
     <message>
         <source>Rotator settings…</source>
         <translation>Postavke rotatora…</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besselova metrika (uski signali)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Postavke proteklih dana…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lagani ili puni FT8 dekoder…</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX u FT4 dok ste u FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klik: idi tamo u FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Jedan klik mijenja frekvenciju i mod zajedno; Omogući TX se nikad ne uključuje. Desni klik: sakrij ovu postaju 30 minuta.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 u FT4: prvo završite QSO u tijeku</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Osjetljivi FT4 pogon: automatski</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Uključuje se sam kad FT4 dekodiranja na ovom računalu brzo završe, a isključuje čim jedno stigne kasno. Ako sami označite ili odznačite osjetljivi pogon, ovo se isključuje.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call isključen: %1 pozivan cijelo vrijeme Tx watchdoga</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Nakon QSO-a sam se vrati na CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>U Q65, ako ste zvali CQ, nakon QSO-a Omogući TX ponovno se uključuje s CQ-om. Program sam odašilje. Zaustavi TX to prekida, a Tx watchdog nastavlja brojiti</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Očisti DX pozivnu oznaku i Tx1-Tx5 nakon QSO-a (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>U Q65, kad je QSO u logu i zatvoren sa 73, pozivna oznaka, lokator i Tx1-Tx5 sami se očiste</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 vas zove: dvaput kliknite za odgovor ili odaberite «%2» da NBMODES sam odgovori</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Više dekodiranja na malom zaslonu</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Gušći redci</translation>
     </message>
 </context>
 <context>
@@ -23890,16 +23908,6 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafička kartica: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekoder: superldpc, brza AVX2 inačica</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekoder: superldpc, SSE2 inačica za procesore bez AVX2 (ista dekodiranja, malo sporije)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -26077,6 +26085,10 @@ Primjer: radio na 144 MHz za prikaz 10368 MHz -&gt; pomak -10224 MHz.</translati
     <message>
         <source>Time: none</source>
         <translation>Vrijeme: nema</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Pozivni znakovi iznad signala (FT8 i FT4)</translation>
     </message>
 </context>
 <context>
@@ -30132,8 +30144,8 @@ Oštećena datoteka sačuvana je kao:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Jedan red po FT8 razdoblju: odakle dolazi svako dekodiranje. Tri prolaza WSJT-X 3.3.0-beta8 postoje samo s jednonitnim dekoderom; SD, superldpc, BP+OSD i FT8S samo s višenitnim. «Ostalo» = oporavak drifta, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Jedan red po FT8 razdoblju: odakle dolazi svako dekodiranje. Tri prolaza WSJT-X 3.3.0-beta8 postoje samo s jednonitnim dekoderom; SD, BP+OSD i FT8S samo s višenitnim. «Ostalo» = oporavak drifta, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30197,11 +30209,6 @@ Oštećena datoteka sačuvana je kao:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30237,12 +30244,8 @@ Oštećena datoteka sačuvana je kao:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Stupci slijede redoslijed kojim dekoderi nastupaju (1., 2. …): višenitni = BP+OSD (JTDX), zatim superldpc (Decodium) ako BP i OSD ne uspiju, zatim SD (MSHV), zatim FT8S (JTDX, samo u QSO-u). U QSO-u SD i FT8S također prvo brzo pogledaju signal DX-a. Stupci dekodera koji se ne koristi su desno, s «—».</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Retci osjetljivog pogona („?”) broje se u superldpc.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Stupci slijede redoslijed kojim dekoderi nastupaju (1., 2. …): višenitni = BP+OSD (JTDX), zatim SD (MSHV), zatim FT8S (JTDX, samo u QSO-u). U QSO-u SD i FT8S također prvo brzo pogledaju signal DX-a. Stupci dekodera koji se ne koristi su desno, s «—».</translation>
     </message>
 </context>
 <context>
@@ -36916,6 +36919,10 @@ Sada ručno prebacite radio na prijem (ili ga isključite).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Zadano isključeno. Datoteka, Prikaz, Dekodiranje i ostali izbornici i pokraj ☰ Izbornik u plavoj traci, u normalnom i JTDX prikazu. Ako svi ne stanu, ostaje samo ☰ Izbornik.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatski (skriveno na ovom malom zaslonu)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -37775,8 +37782,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>ne dira ni zvuk ni dekoder</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc i SD dekoder: uvijek uključeni</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD dekoder: uvijek uključen</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39565,8 +39572,32 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Koristi dnevnik drugog programa za već odrađeno: datoteka se samo čita, ništa se ne kopira.</translation>
     </message>
     <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Treći engine kasne faze. Automatski: isključuje se za ovu sesiju ako nakon 10 perioda nađe manje od 3% više redaka.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Samo Q65: čita više slabih signala s malim Dopplerovim širenjem i unaprijed nepoznatim pozivnim znakovima, označeni (B). Troši malo više CPU-a.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Vraća postavke jednog od zadnjih 7 dana.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Sporo računalo: s laganim oko četvrtine posla i oko 5 % manje dekodiranja.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>U FT8 redak iznad dekodiranja pokazuje DX koji trebate, a čuje se u FT4 (DX cluster ili SDR). Jedan klik vodi tamo.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES na brzim računalima sam uključuje osjetljivi pogon, a isključuje ga kad dekodiranja kasne.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Manje redaka gumba, niži vodopad i širi popisi. Vaši odabiri ostaju; maknite oznaku za povratak na prijašnji raspored.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Manje prostora između dekodiranja: više redaka u svim prikazima.</translation>
     </message>
 </context>
 <context>
@@ -39963,12 +39994,12 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
         <translation>☰ › Dekodiranje</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 višenitno završno dekodiranje i FT4; sam se pauzira kada je računalo na granici</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; sam se pauzira kada je računalo na granici</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: oko 4% više rada za dekoder; FT4: oko 45% više.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: oko 45% više.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40253,22 +40284,6 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Kada se isključi, već učitani pogon ostaje u memoriji do ponovnog pokretanja.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Kasna faza: Decodium pogon</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Postavke › Napredno; ☰ › Dekodiranje › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>svako razdoblje, samo s uključenom kasnom fazom i na Windows 10 ili novijem</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Na Windows 7 nikad ne radi.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>
@@ -40765,6 +40780,14 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
     <message>
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>svakih 30 s, samo od 144 MHz naviše i ne na QO-100</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besselova metrika (uski signali)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>samo Q65, svako razdoblje: oko 1 s više kad se ništa ne dekodira (3 s na sporom računalu)</translation>
     </message>
 </context>
 <context>
@@ -41265,6 +41288,128 @@ Uvezi ga: njegovi QSO-i kopiraju se jednom u dnevnik NBMODES-a, bez duplikata.</
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Spremljene WAV datoteke sada se stvarno brišu nakon 7 dana. Da ih zadržite: ☰ › Datoteka › Spremanje › Čuvaj spremljene WAV datoteke › Zauvijek.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Postavke proteklih dana</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES čuva kopiju postavki za svaki od zadnjih 7 dana u kojima je korišten. Povratkom se mijenjaju radio, zvuk, profili i sve opcije; dnevnik i ALL.TXT se ne diraju.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dan</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Pozivni znak</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio ulaz</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Odabrane postavke vratit će se pri sljedećem pokretanju NBMODES-a.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Vrati se na ovaj dan…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Zadrži trenutačne postavke</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zatvori</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Prije zadnjeg povratka</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Danas, prvo pokretanje (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Vratiti se na ove postavke: %1?
+
+NBMODES se sada zatvara: ponovno ga otvorite i naći ćete ih. Trenutačne postavke se čuvaju i ostaju na ovom popisu.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Zatvori NBMODES i vrati se</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Datoteka postavki ne može se zapisati: ništa nije promijenjeno.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Jezgre ovog računala: %1, memorija: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>S punim FT8 dekoderom dekodiranja mogu stići prekasno.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lagani: oko četvrtine posla, oko 5 % manje dekodiranja na punom opsegu.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Puni: sva dekodiranja. Ako računalo ne stiže, NBMODES sam smanjuje posao.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Sada u upotrebi: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>puni</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lagani</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>vaše postavke</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Možete to promijeniti u bilo kojem trenutku: ☰ › Dekodiranje › Snaga računala › Lagani ili puni FT8 dekoder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lagani ili puni FT8 dekoder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lagani dekoder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Puni dekoder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Ostavi kako jest</translation>
     </message>
 </context>
 </TS>

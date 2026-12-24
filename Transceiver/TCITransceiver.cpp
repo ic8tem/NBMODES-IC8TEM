@@ -903,7 +903,7 @@ void TCITransceiver::processMessage(const QString &str)
     QStringList cmd = cmds.split(":", SkipEmptyParts);
     if (cmd.isEmpty ()) continue;
     QStringList args = cmd.last().split(",", SkipEmptyParts);
-    Tci_Cmd idCmd = mapCmd_[cmd.first()];
+    Tci_Cmd const idCmd = mapCmd_.value (cmd.first (), Cmd_Unknown);   // voce 728: [] aggiungeva i nomi sconosciuti
     if (idCmd != Cmd_Power && idCmd != Cmd_SWR && idCmd != Cmd_Smeter && idCmd != Cmd_AppFocus && idCmd != Cmd_RxSensors && idCmd != Cmd_TxSensors) { CAT_DEBUG ("TCI received: " + cmds); printf("%s TCI message received:|%s| ",QDateTime::QDateTime::currentDateTimeUtc().toString("hh:mm:ss.zzz").toStdString().c_str(),str.toStdString().c_str()); printf("idCmd : %d args : %s\n",idCmd,args.join("|").toStdString().c_str());}
     qDebug() << cmds << idCmd;
     if (idCmd <=0) continue;
@@ -1660,8 +1660,10 @@ bool TCITransceiver::wait_split ()
   while (split_ != requested_split_ && limit.isActive () && inConnected && commander_)
     {
       ++wait_depth_;   // voce 485
-      loop.exec ();
+      auto const rc = loop.exec ();
       --wait_depth_;
+      // IC8TEM-Claude (23/12, voce 728, da WSJT-X 41c3f7e60): filo del CAT gia' chiuso, exec() non entra e il limite non scatta
+      if (-1 == rc) break;
       if (!busy_split_ || !tci_Ready) break;   // radio chiusa durante l'attesa
     }
   return split_ == requested_split_;
@@ -1962,8 +1964,13 @@ void TCITransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
       QElapsedTimer deadline;
       deadline.start ();
       while (string_to_frequency (rx_frequency_) != f && inConnected
-             && error_.isEmpty () && deadline.elapsed () < 2000)
-        mysleep7 (static_cast<int> (2000 - deadline.elapsed ()));
+             && error_.isEmpty ()) {
+        // IC8TEM-Claude (23/12, voce 728, da WSJT-X e3a44e4b1): il tempo si legge una volta sola. Con due letture il
+        // resto poteva uscire 0, e mysleep con 0 aspetta senza limite
+        auto const remaining = 2000 - deadline.elapsed ();
+        if (remaining <= 0) break;
+        mysleep7 (static_cast<int> (remaining));
+      }
       band_change2 = string_to_frequency (rx_frequency_) != f;
       if (!band_change2) update_rx_frequency (f, RigFrequency::Basis::Readback);
       else if (!inConnected && reconnect_.retrying ()) {
@@ -2056,8 +2063,11 @@ void TCITransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore)
         QElapsedTimer deadline;
         deadline.start ();
         while (string_to_frequency (other_frequency_) != tx && inConnected
-               && error_.isEmpty () && deadline.elapsed () < 1000)
-          mysleep2 (static_cast<int> (1000 - deadline.elapsed ()));
+               && error_.isEmpty ()) {
+          auto const remaining = 1000 - deadline.elapsed ();   // voce 728
+          if (remaining <= 0) break;
+          mysleep2 (static_cast<int> (remaining));
+        }
         other_band_change = string_to_frequency (other_frequency_) != tx;
         if (!other_band_change) update_other_frequency (tx, RigFrequency::Basis::Readback);
         else {
@@ -2850,8 +2860,12 @@ bool TCITransceiver::tci_resume ()
       if (rig_power_) rig_power (true);
       QElapsedTimer waited;
       waited.start ();
-      while (!_power_ && inConnected && waited.elapsed () < 2000)
-        mysleep7 (static_cast<int> (2000 - waited.elapsed ()));
+      while (!_power_ && inConnected)
+        {
+          auto const remaining = 2000 - waited.elapsed ();   // voce 728
+          if (remaining <= 0) break;
+          mysleep7 (static_cast<int> (remaining));
+        }
       if (!_power_ || !inConnected)
         {
           // SDR acceso ma non avviato: si riprova al prossimo tentativo, senza guasto

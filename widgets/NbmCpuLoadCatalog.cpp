@@ -8,7 +8,7 @@
 // degli studi 390 (memoria/studio-cpu-ram-12dic.md), 450, 462, 481, 487, 490 e della voce 160 (docs/V89-RISORSE.md),
 // sull'i7 e riportati al core lento (x3); il resto e' stimato dal codice. Restano fuori, perche' a costo zero o
 // troppo legate a un solo modo raro: tempo FST4 del blanker, prove JT65 (cbTwoPass, nTrials, correlazione), thread FT8
-// fissi, decoder FT8 a un thread (spegnerlo toglie AP storico, superldpc e motore sensibile), finestre KST e Log.
+// fissi, decoder FT8 a un thread (spegnerlo toglie AP storico), finestre KST e Log.
 // IC8TEM-Claude (19/12, voce 531, IT9SVJ, revisione): fuori anche i modi decodificati su QO-100 (si scelgono nella linguetta
 // QO-100 e pesano solo con l'SDR su QO-100) e FT8 Activity (finestra aperta a mano: il picco di memoria c'e' solo al
 // clic). I modi per canale dell'ascolto a banda larga sono detti nella nota della riga «wide».
@@ -54,8 +54,8 @@ namespace nbm
 
         // --- decoder ---
         {"sens", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Sensitive engine (experimental)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding"),
-         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit"),
-         5, 0, false, true, true, {}, 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8: about 4% more decoder work; FT4: about 45% more.")},
+         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT4; it pauses by itself when the PC is at its limit"),
+         5, 0, false, true, true, {}, 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT4: about 45% more.")},
         {"rc9", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "JTDX rc9 front end (experimental)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8 multithread decode; it pauses by itself when the PC is at its limit"),
          2, 1, false, false, false, {}, 0, nullptr},
@@ -117,6 +117,11 @@ namespace nbm
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening"),
          5, 0, false, false, false, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "On a slow PC the last windows are skipped: they never delay your answer."), false},
+        // IC8TEM-Claude (23/12, voce 716): dal banco, 60A: 0,7-0,9 s di CPU in piu' quando non si decodifica niente (+30 %), meno
+        // quando legge subito; x3 sul core lento. RAM uguale
+        {"q65_bessel", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 Bessel metric (narrow signals)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding"),
+         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)"),
+         4, 0, false, false, false, {}, 0, nullptr, false},
 
         // --- decoder in piu' e fase tardiva ---
         {"late", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8/FT4 late phase"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › FT8/FT4 late phase"),
@@ -126,9 +131,6 @@ namespace nbm
         {"late_mshv", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: MSHV engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › Advanced"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every period, only with the late phase on"), 15, 40, false, true, true, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Turned off, the engine already loaded stays in memory until the restart."), true, "late"},
-        {"late_decodium", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: Decodium engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)"),
-         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every period, only with the late phase on and Windows 10 or later"), 30, 100, false, false, true,
-         {}, 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "It never runs on Windows 7."), true, "late"},
         {"jtdx_par", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "JTDX in parallel (comparison)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Tools › Tests and comparisons"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "always while JTDX is open: a whole program that decodes every period"), 50, 200, true, false, true,
          {}, 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Only for tests.")},

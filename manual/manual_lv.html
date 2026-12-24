@@ -1219,12 +1219,12 @@ class="header-section-number">8.1</span> FT8 un FT4 trīs soļos</h2>
 signālus redzētu uzreiz;</li>
 <li><strong>galīgā dekodēšana</strong> ap 14,7 s, kas vada automātisko
 secību;</li>
-<li><strong>vēlā fāze</strong> (<em>Dekodēšana › FT8/FT4 vēlā fāze (3.
-dekodēšana: beta8, MSHV, Decodium)</em>): nākamā perioda laikā atsevišķā
-procesā to pašu audio vēlreiz nolasa beta8 dekoders, MSHV un Decodium.
-Tā atrastajām rindām piezīmju kolonnā ir <strong>(L)</strong>, un tās
-iziet caur filtru pret viltus dekodēšanām (formāts, ALLCALL7/CALL3,
-pēdējās stundas laikā dzirdētie izsaukuma signāli).</li>
+<li><strong>vēlā fāze</strong> (<em>Dekodēšana › FT8/FT4 vēlā
+fāze</em>): nākamā perioda laikā atsevišķā procesā to pašu audio vēlreiz
+nolasa beta8 dekoders un MSHV. Tā atrastajām rindām piezīmju kolonnā ir
+<strong>(L)</strong>, un tās iziet caur filtru pret viltus dekodēšanām
+(formāts, ALLCALL7/CALL3, pēdējās stundas laikā dzirdētie izsaukuma
+signāli).</li>
 </ol>
 <p>Vēlā fāze ir <strong>automātiska</strong>: tā pati izslēdzas, ja
 galīgā dekodēšana nāk vēlu vai dators ir uz robežas, un atkal ieslēdzas,
@@ -1234,10 +1234,6 @@ rindu.</p>
 <p>Uz vēlajām rindām var klikšķināt tāpat kā uz citām. Ja vēlā rinda ir
 atbilde tev un pienāk <strong>3 sekunžu laikā</strong> no perioda sākuma
 (FT4 režīmā 1,8 s), Multi Answer atbild uzreiz šajā periodā.</p>
-<blockquote>
-<p>Windows 7 vidē Decodium nestartē (tam vajag Qt6): vēlā fāze turpinās
-ar beta8 un MSHV.</p>
-</blockquote>
 <h2 id="leni-datori-kandidatu-saraksta-retinasana"><a name="leni-datori-kandidatu-saraksta-retinasana"></a><span
 class="header-section-number">8.2</span> Lēni datori: kandidātu saraksta
 retināšana</h2>
@@ -2066,10 +2062,6 @@ periodam rāda, no kurienes nāk katra dekodēšana:</p>
 <td>daudzpavedienu dekodera SD dekoders</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>Decodium LDPC, kad ar BP un OSD nepietiek</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>daudzpavedienu dekodera parastais LDPC</td>
 </tr>
@@ -2083,13 +2075,12 @@ periodam rāda, no kurienes nāk katra dekodēšana:</p>
 </tr>
 </tbody>
 </table>
-<p>beta8 pārejas ir tikai ar vienpavediena dekoderu; SD, superldpc,
-BP+OSD un FT8S tikai ar daudzpavedienu. Kopsummas ir loga apakšā. Tie
-paši dati nonāk failā <strong>NBMODES-decoder-benchmark.csv</strong>
-(blakus ALL.TXT, atveras ar Excel vai LibreOffice) un detalizētajā
-žurnālā (rindas <code>BENCHMARK DECODER</code>). Vēlās fāzes dekodēšanas
-šeit netiek skaitītas: tām ir savas rindas
-<code>FASE TARDIVA</code>.</p>
+<p>beta8 pārejas ir tikai ar vienpavediena dekoderu; SD, BP+OSD un FT8S
+tikai ar daudzpavedienu. Kopsummas ir loga apakšā. Tie paši dati nonāk
+failā <strong>NBMODES-decoder-benchmark.csv</strong> (blakus ALL.TXT,
+atveras ar Excel vai LibreOffice) un detalizētajā žurnālā (rindas
+<code>BENCHMARK DECODER</code>). Vēlās fāzes dekodēšanas šeit netiek
+skaitītas: tām ir savas rindas <code>FASE TARDIVA</code>.</p>
 <h2 id="jtdx-paraleli"><a name="jtdx-paraleli"></a><span class="header-section-number">20.8</span>
 JTDX paralēli</h2>
 <p><strong>Rīki › Testi un salīdzinājumi › JTDX paralēli
@@ -2222,7 +2213,6 @@ Pateicības</h1>
 tulkojumi);</li>
 <li><strong>MSHV</strong> no LZ2HV (Multi Answer, meteoru izkliedes
 režīmi, FT8/FT4 dekoderi);</li>
-<li><strong>Decodium</strong> (vēlās fāzes trešais dekoders);</li>
 <li><strong>WSJT-Z</strong> un tā atzariem (Medības WP+);</li>
 <li><strong>VU2CPL</strong> (idejas kopējai bāzei);</li>
 <li><strong>MadModem</strong> no IZ6NNH (dreifa atgūšana).</li>

@@ -12,6 +12,11 @@ add_executable (test_nbm_iq_launch test_nbm_iq_launch.cpp)
 target_link_libraries (test_nbm_iq_launch Qt5::Test)
 add_test (NAME test_nbm_iq_launch COMMAND test_nbm_iq_launch)
 
+# IC8TEM-Claude (23/12, voce 729): scaricamento finito solo a file salvato
+add_executable (test_file_download test_file_download.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_link_libraries (test_file_download wsjt_qt Boost::log_setup Qt5::Test Qt5::Network)
+add_test (NAME test_file_download COMMAND test_file_download)
+
 add_executable (test_lotw_users
   test_lotw_users.cpp
   ${CMAKE_SOURCE_DIR}/Logger.cpp

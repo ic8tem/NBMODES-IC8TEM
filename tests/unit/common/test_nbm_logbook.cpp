@@ -1,6 +1,7 @@
 // IC8TEM-Claude (7/12): parte pura della finestra Log (come MSHV-IC8TEM)
 #include <QtTest>
 #include "widgets/NbmLogBook.hpp"
+#include "logbook/NbmAdifTime.hpp"
 
 using namespace nbm::logbook;
 
@@ -15,6 +16,30 @@ class TestNbmLogBook : public QObject
     "<CALL:5>I0ABC <QSO_DATE:8>20261202 <TIME_ON:6>180500 <BAND:4>70cm <MODE:3>FT8 <EOR>\n"
     "<CALL:5>I1XYZ <QSO_DATE:8>20261203 <TIME_ON:6>090000 <BAND:2>2m <MODE:4>MFSK <SUBMODE:3>Q65 <EOR>\n")};
 private Q_SLOTS:
+  // voce 729: la lettura a mano da' sempre quello che dava Qt
+  void adifTimeMatchesQt ()
+  {
+    for (auto const s : {"20260228", "20240229", "20260229", "19000229", "20000229", "20261301", "20260100", "00000101", "00010101",
+                         "99991231", " 2026022", "2026-2-1", "+2026022", "2026022", "202602281", "", "abcdefgh", "2026 101", "-1230101"})
+      QCOMPARE (nbm::adiftime::date (s), QDate::fromString (s, "yyyyMMdd"));
+    QCOMPARE (nbm::adiftime::date (QString::fromUtf8 ("٢٠٢٦٠١٠١")), QDate::fromString (QString::fromUtf8 ("٢٠٢٦٠١٠١"), "yyyyMMdd"));
+    for (auto d = QDate {1999, 12, 25}; d < QDate {2028, 3, 2}; d = d.addDays (1))
+      QCOMPARE (nbm::adiftime::date (d.toString ("yyyyMMdd")), d);
+    for (auto const s : {"000000", "235959", "240000", "126000", "120060", "1230", "", "12:3:4", "1 2 3 ", "-10000", "1234567"})
+      QCOMPARE (nbm::adiftime::time (s), QTime::fromString (s, "HHmmss"));
+    // misura, solo da leggere
+    QStringList l;
+    for (int i = 0; i < 20000; ++i) l << QDate {2000, 1, 1}.addDays (i % 9000).toString ("yyyyMMdd");
+    qint64 a = 0, b = 0;
+    QElapsedTimer t; t.start ();
+    for (auto const& s : l) a += QDate::fromString (s, "yyyyMMdd").toJulianDay ();
+    auto const qt = t.nsecsElapsed (); t.restart ();
+    for (auto const& s : l) b += nbm::adiftime::date (s).toJulianDay ();
+    auto const ours = t.nsecsElapsed ();
+    QCOMPARE (a, b);
+    qInfo ("20.000 date: Qt %.1f ms, a mano %.2f ms", qt / 1e6, ours / 1e6);
+  }
+
   void parseAndSerialize ()
   {
     auto const b = parse (text);

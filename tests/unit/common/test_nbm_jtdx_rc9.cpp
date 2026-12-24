@@ -102,7 +102,6 @@ private slots:
     auto ma = c; ma.multiAnswer = true; QVERIFY (!twice (ma, "K1ABC IC8TEM -10"));
     auto cq = c; cq.ntx = 6; QVERIFY (!twice (cq, "CQ IC8TEM JN70"));
     auto msk = c; msk.mode = "MSK144"; QVERIFY (!twice (msk, "K1ABC IC8TEM -10"));
-    auto arm = c; arm.callArmCalling = true; QVERIFY (!twice (arm, "K1ABC IC8TEM -10"));
     auto nodx = c; nodx.dx.clear (); QVERIFY (!twice (nodx, "K1ABC IC8TEM -10"));
     // pausa lunga fra due TX: si riparte da capo
     s = HeardState {};

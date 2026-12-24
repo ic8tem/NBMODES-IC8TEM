@@ -481,6 +481,46 @@ private slots:
     QVERIFY(!plan.txOnDxFrequencyKept);
   }
 
+  // IC8TEM-Claude (24/12, voce 745): «Attendi e chiama» parte sul RR73 del DX a un altro; la stessa riga arriva poi qui e
+  // fermava subito la TX appena accesa. Il rapporto a un altro ferma come prima
+  void waitCallNotStoppedWhenDxCloses_data()
+  {
+    QTest::addColumn<QString>("mode");
+    QTest::addColumn<QString>("payload");
+    QTest::addColumn<bool>("armed");
+    QTest::addColumn<int>("specOp");
+    QTest::addColumn<bool>("stops");
+    int const none = int(SpecialOperatingActivity::NONE);
+    for (auto const * mode : {"FT8", "FT4", "Q65"}) {
+      QTest::addRow("%s-rr73", mode) << QString {mode} << "K9XYZ W1AW RR73" << true << none << false;
+      QTest::addRow("%s-73", mode) << QString {mode} << "K9XYZ W1AW 73" << true << none << false;
+      QTest::addRow("%s-rapporto", mode) << QString {mode} << "K9XYZ W1AW -10" << true << none << true;
+      QTest::addRow("%s-rr73-spento", mode) << QString {mode} << "K9XYZ W1AW RR73" << false << none << true;
+    }
+    QTest::newRow("contest") << QString {"FT8"} << "K9XYZ W1AW RR73" << true << int(SpecialOperatingActivity::NA_VHF) << true;
+  }
+
+  void waitCallNotStoppedWhenDxCloses()
+  {
+    QFETCH(QString, mode);
+    QFETCH(QString, payload);
+    QFETCH(bool, armed);
+    QFETCH(int, specOp);
+    QFETCH(bool, stops);
+    auto snapshot = baseSnapshot();
+    snapshot.mode = mode;
+    snapshot.specOp = static_cast<SpecialOperatingActivity>(specOp);
+    snapshot.qsoProgress = QsoProgress::Replying;
+    snapshot.allowTxOnDxFrequency = false;
+    snapshot.waitAndCallControlChecked = armed;
+    auto const plan = DecodedMessageReaction::planAutoSequence(
+      decode(payload, mode == "FT4" ? "+" : (mode == "FT8" ? "~" : ":"), "0605", 1500), snapshot,
+      DecodedMessageReaction::AutoSequencePhase::StandardDecode, 25, 50);
+    QCOMPARE(hasEffect(plan, Effect::Kind::ClickStopTx), stops);
+    QCOMPARE(plan.waitCallKept, !stops);
+    if (!stops) QVERIFY(plan.effects.isEmpty());   // la riga non e per me: la chiamata prosegue e basta
+  }
+
   void msk144StopTolerance_data()
   {
     QTest::addColumn<unsigned>("stopTolerance");

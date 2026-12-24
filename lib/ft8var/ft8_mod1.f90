@@ -157,6 +157,15 @@ module ft8_mod1
      character(len=37) :: message=''
   end type ft8_period_hint
 
+  type, private :: calldt_queue_entry
+     character(len=12) :: call=''
+     real :: dt=0.
+  end type calldt_queue_entry
+  integer, parameter, private :: max_queued_call_dt=130
+  type(calldt_queue_entry), private :: queued_call_dt(max_queued_call_dt,nmaxthreads)
+  logical, private :: queued_call_even(max_queued_call_dt,nmaxthreads)=.false.
+  integer, private :: nqueued_call_dt(nmaxthreads)=0
+
   type, private :: lastrxmsg_struct
      real :: xdt=0.
      logical :: lstate=.false.
@@ -557,6 +566,89 @@ contains
     call wsjt_tsan_release_ft8_find_dupes()
 !$omp end critical(find_dupes)
   end function ft8_message_seen
+
+! IC8TEM-Claude (23/12, voce 690): DT dei nominativi appena decodificati. Con un thread vanno subito in tabella; con
+! piu' thread aspettano la fine della passata, dove ft8_publish_call_dt li mette in ordine di thread: prima
+! chkfalse8var trovava o no un nominativo secondo i tempi. ft8_note_call_dt si chiama tenendo find_dupes.
+  subroutine ft8_note_call_dt(worker,nworkers,even_interval,call,dt)
+    integer, intent(in) :: worker,nworkers
+    logical, intent(in) :: even_interval
+    character(len=*), intent(in) :: call
+    real, intent(in) :: dt
+
+    if(nworkers.le.1) then
+       call push_call_dt(even_interval,call,dt)
+       return
+    endif
+    if(worker.lt.1 .or. worker.gt.nmaxthreads) return
+    if(nqueued_call_dt(worker).ge.max_queued_call_dt) return
+    nqueued_call_dt(worker)=nqueued_call_dt(worker)+1
+    queued_call_even(nqueued_call_dt(worker),worker)=even_interval
+    queued_call_dt(nqueued_call_dt(worker),worker)=calldt_queue_entry(call,dt)
+  end subroutine ft8_note_call_dt
+
+  subroutine push_call_dt(even_interval,call,dt)
+    logical, intent(in) :: even_interval
+    character(len=*), intent(in) :: call
+    real, intent(in) :: dt
+
+    if(even_interval) then
+       calldteven(150:2:-1)=calldteven(150-1:1:-1)
+       calldteven(1)%call2=call
+       calldteven(1)%dt=dt
+    else
+       calldtodd(150:2:-1)=calldtodd(150-1:1:-1)
+       calldtodd(1)%call2=call
+       calldtodd(1)%dt=dt
+    endif
+  end subroutine push_call_dt
+
+  subroutine ft8_publish_call_dt(nworkers)
+    integer, intent(in) :: nworkers
+    integer :: worker,i
+
+!$omp critical(find_dupes)
+    call wsjt_tsan_acquire_ft8_find_dupes()
+    do worker=1,min(nworkers,nmaxthreads)
+       do i=1,nqueued_call_dt(worker)
+          call push_call_dt(queued_call_even(i,worker),queued_call_dt(i,worker)%call,queued_call_dt(i,worker)%dt)
+       enddo
+       nqueued_call_dt(worker)=0
+    enddo
+    call wsjt_tsan_release_ft8_find_dupes()
+!$omp end critical(find_dupes)
+  end subroutine ft8_publish_call_dt
+
+  ! IC8TEM-Claude (23/12, voce 730, da WSJT-X fd7d1b6cc): il DT di chi trasmette, per nominativo. Il testo libero non ha
+  ! nominativo: prima ripeteva quello del messaggio di prima col DT suo. Si chiama dentro find_dupes.
+  subroutine ft8_store_call_dt_locked(message,free_text,even_interval,odd_interval,dt,worker,nworkers)
+    implicit none
+    character(len=37), intent(in) :: message
+    logical, intent(in) :: free_text,even_interval,odd_interval
+    real, intent(in) :: dt
+    integer, intent(in), optional :: worker,nworkers   ! voce 690: con piu' thread si aspetta la fine della passata
+    character(len=12) :: call2
+    integer :: icall2
+
+    if(free_text) return
+    call extract_callvar(message,call2)
+    ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): extract_callvar da 'K1ABC <TM2024> -10' rende '<TM2024>' e
+    ! ft8_lookup_call_dt (confronto esatto) non lo trovava mai, quindi il CQ debole di TM2024 in chkfalse8var restava
+    ! scartato anche dopo un rapporto con l'hash risolto. Salviamo il nominativo senza parentesi; '<...>' (hash non
+    ! risolto) resta com'era.
+    if(call2(1:1).eq.'<') then
+       icall2=index(call2,'>')
+       if(icall2.gt.2 .and. call2(2:2).ne.'.') call2=call2(2:icall2-1)
+    endif
+    if(len_trim(call2).eq.0) return
+
+    if(.not.(even_interval .or. odd_interval)) return
+    if(present(worker) .and. present(nworkers)) then
+       call ft8_note_call_dt(worker,nworkers,even_interval,call2,dt)
+    else
+       call push_call_dt(even_interval,call2,dt)
+    endif
+  end subroutine ft8_store_call_dt_locked
 
   subroutine ft8_lookup_call_dt(call,even_interval,odd_interval,found,dt)
     implicit none

@@ -1176,9 +1176,8 @@ LoTW</h2>
 <li><strong>финальное декодирование</strong> около 14,7 с — то, что
 ведёт автопоследовательность;</li>
 <li><strong>поздняя фаза</strong> (<em>Декодировать › Поздняя фаза
-FT8/FT4 (3-е декодирование: beta8, MSHV, Decodium)</em>): во время
-следующего периода, в отдельном процессе, тот же звук заново читают
-декодер beta8, MSHV и Decodium. Найденные так строки получают
+FT8/FT4</em>): во время следующего периода, в отдельном процессе, тот же
+звук заново читают декодер beta8 и MSHV. Найденные так строки получают
 <strong>(L)</strong> в столбце пометок и проходят фильтр против ложных
 декодирований (формат, ALLCALL7/CALL3, позывные, слышанные за последний
 час).</li>
@@ -1192,10 +1191,6 @@ FT8/FT4 (3-е декодирование: beta8, MSHV, Decodium)</em>): во в�
 строка — ответ вам и приходит <strong>в пределах 3 секунд</strong> от
 начала периода (1,8 с в FT4), Multi Answer отвечает сразу в этом
 периоде.</p>
-<blockquote>
-<p>В Windows 7 Decodium не запускается (нужен Qt6): поздняя фаза
-продолжается с beta8 и MSHV.</p>
-</blockquote>
 <h2 id="section-29"><a name="section-29"></a><span class="header-section-number">8.2</span>
 Медленные ПК: прореживание кандидатов</h2>
 <p>Если декодирование не успевает, NBMODES облегчает его ступенями
@@ -2029,10 +2024,6 @@ verify by itself, then ask before installing</strong> (самому провер
 <td>декодер SD многопоточного декодера</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>LDPC из Decodium, когда BP и OSD не хватает</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>обычный LDPC многопоточного декодера</td>
 </tr>
@@ -2046,12 +2037,12 @@ verify by itself, then ask before installing</strong> (самому провер
 </tr>
 </tbody>
 </table>
-<p>Проходы beta8 есть только у однопоточного декодера; SD, superldpc,
-BP+OSD и FT8S — только у многопоточного. Итоги внизу окна. Те же данные
-идут в файл <strong>NBMODES-decoder-benchmark.csv</strong> (рядом с
-ALL.TXT, открывается в Excel или LibreOffice) и в подробный журнал
-(строки <code>BENCHMARK DECODER</code>). Декодирования поздней фазы
-здесь не считаются: у них свои строки <code>FASE TARDIVA</code>.</p>
+<p>Проходы beta8 есть только у однопоточного декодера; SD, BP+OSD и FT8S
+— только у многопоточного. Итоги внизу окна. Те же данные идут в файл
+<strong>NBMODES-decoder-benchmark.csv</strong> (рядом с ALL.TXT,
+открывается в Excel или LibreOffice) и в подробный журнал (строки
+<code>BENCHMARK DECODER</code>). Декодирования поздней фазы здесь не
+считаются: у них свои строки <code>FASE TARDIVA</code>.</p>
 <h2 id="jtdx-"><a name="jtdx-"></a><span class="header-section-number">20.8</span> JTDX
 параллельно</h2>
 <p><strong>Инструменты › Тесты и сравнения › JTDX параллельно
@@ -2184,7 +2175,6 @@ IC8TEM. Иначе <em>Помощь › Сообщить о проблеме…<
 переводы);</li>
 <li><strong>MSHV</strong> от LZ2HV (Multi Answer, метеорные режимы,
 декодеры FT8/FT4);</li>
-<li><strong>Decodium</strong> (третий декодер поздней фазы);</li>
 <li><strong>WSJT-Z</strong> и его производных (Охота WP+);</li>
 <li><strong>VU2CPL</strong> (идеи для общей основы);</li>
 <li><strong>MadModem</strong> от IZ6NNH (исправление дрейфа).</li>

@@ -50,13 +50,17 @@ void MainWindow::nbmTelnetWindow ()
   // con un messaggio in aria anche nominativo e messaggi aspettano la fine del periodo (prima cambiavano in aria)
   connect (w, &nbm::TelnetWindow::spotActivated, this, [this] (nbm::ClusterSpot const& s) {
       LOG_INFO ("Telnet cluster: QSY " << s.kHz << " kHz su " << s.dx);
+      if (nbmSpotOtherMode (QStringLiteral ("Telnet cluster"), s.kHz, s.dx, s.grid, s.mode ())) return;   // voce 765
       nbmSpotQsy (QStringLiteral ("Telnet cluster"), s.dx + QStringLiteral (" ") + QString::number (s.kHz, 'f', 1)
                   + QStringLiteral (" kHz"), [this, s] {
-          if (!requestNominalFrequencyChange (Frequency (qRound64 (s.kHz * 1000.0)), FrequencyRequestOrigin::User))
+          int audio = 0;
+          auto const dial = nbmSpotDial (s.kHz, s.mode (), audio);   // voce 766: in FT8 e FT4 dial di lavoro e nota
+          if (!requestNominalFrequencyChange (dial, FrequencyRequestOrigin::User))
             {
               LOG_INFO ("Telnet cluster: QSY verso " << s.dx << " rifiutato, nominativo non cambiato");
               return;
             }
+          if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
           ui->dxCallEntry->setText (s.dx);
           if (!s.grid.isEmpty ()) ui->dxGridEntry->setText (s.grid);
           genStdMsgs (m_rpt);

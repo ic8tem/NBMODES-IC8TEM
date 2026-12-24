@@ -514,7 +514,10 @@ QString MainWindow::checkQsoCompletionTest (QString const& requestedProfile)
 
     // voce 674: QSO nuovo senza rapporti numerici (JT65 con OOO, Q65 Pile-up): nel log non quelli della stazione di prima
     for (auto const& quiet : {QString {"JT65"}, QString {"Q65"}}) {
-      if (!prepare (quiet, "W1AW")) return quiet + ": reports setup failed.";
+      // IC8TEM-Claude (23/12, build x64 della 1.13.0 su GitHub: prove -prompt fallite): prepare () risponde vero solo dove
+      // si ripete l'RR73 (MSK144 e Q65), in JT65 mai: qui conta che il QSO finto sia pronto, non la ripetizione
+      prepare (quiet, "W1AW");
+      if (m_hisCall != "W1AW" || m_mode != quiet) return quiet + ": reports setup failed.";
       if (captureLogQso ().rptSent != "-10" || captureLogQso ().rptRcvd != "-12")
         return quiet + ": the reports of the current QSO were lost.";
       ui->dxCallEntry->setText ("W2XYZ");

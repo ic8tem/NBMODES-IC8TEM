@@ -20,7 +20,6 @@
 #include <QAction>
 #include <QCheckBox>
 #include <QMenu>
-#include <QOperatingSystemVersion>
 #include <QStringList>
 
 #include "widgets/NbmCpuLoadPage.hpp"
@@ -148,21 +147,12 @@ void MainWindow::nbmCpuLoadSetup ()
   action ("superfox", QStringLiteral ("nbmActSuperFoxProbe"));
   action ("q65_avg", QStringLiteral ("actionInclude_averaging"));
   action ("q65_multi", QStringLiteral ("nbmActQ65MultiFtol"));   // voce 564
+  action ("q65_bessel", QStringLiteral ("nbmActQ65Bessel"));   // voce 716
 
   // decoder in piu' e fase tardiva
   action ("late", QStringLiteral ("nbmActLatePhase"));
   // motori della fase tardiva: letti a ogni periodo (mainwindow_late.cpp), niente da applicare
   key ("late_mshv", QStringLiteral ("NBM/Late/Mshv"), true, {});
-  // IC8TEM-Claude (19/12, voce 531, IT9SVJ, revisione): Decodium non gira prima di Windows 10 ne' dopo gli errori di fila
-  // (m_nbmLateDecOff, mainwindow_late.cpp): li' la riga dice spento e non conta nella stima
-  page->bind (QStringLiteral ("late_decodium"), Binding {
-      [this] {
-        if (nbmLateDecodiumOff () || QOperatingSystemVersion::current () < QOperatingSystemVersion::Windows10) return 0;
-        return int (m_settings->value (QStringLiteral ("NBM/Late/Decodium"), true).toBool ());
-      },
-      [this] (int v) {m_settings->setValue (QStringLiteral ("NBM/Late/Decodium"), v != 0);},
-      false,
-      [this] {return !nbmLateDecodiumOff () && QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10;}});
   action ("jtdx_par", QStringLiteral ("nbmActJtdxParallel"));
   action ("mshv_par", QStringLiteral ("nbmActMshvParallel"));
   group ("msk_dec", {QStringLiteral ("nbmActMskDec0"), QStringLiteral ("nbmActMskDec1"), QStringLiteral ("nbmActMskDec2"),

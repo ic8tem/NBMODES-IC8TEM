@@ -235,6 +235,20 @@ private slots:
 
     QVERIFY(!isDirectAutoRespondCandidate(message, "K1ABC"));
   }
+
+  // IC8TEM-Claude (24/12, voce 768, DK5EW): righe scritte davvero dal decoder Q65 (q65sim e nbmodes-decoder): ora di 4 cifre
+  // coi periodi da 60 s in su, di 6 sotto, e in fondo «q0»
+  void q65DecoderLines_data()
+  {
+    QTest::addColumn<QString>("line");
+    QTest::newRow("60 s") << "0000  -9  0.1 1500 :  IC8TEM DK5EW JN48                     q0 ";
+    QTest::newRow("30 s") << "000000  -9  0.0 1500 :  IC8TEM DK5EW JN48                     q0 ";
+  }
+  void q65DecoderLines()
+  {
+    QFETCH(QString, line);
+    QVERIFY(isDirectAutoRespondCandidate(DecodedText {line}, "IC8TEM"));
+  }
 };
 
 QTEST_MAIN(TestAutoRespondPeriod)

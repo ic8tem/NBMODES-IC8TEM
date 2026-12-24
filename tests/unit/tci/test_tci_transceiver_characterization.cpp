@@ -10,6 +10,7 @@
 #include <QScopedValueRollback>
 #include <QTest>
 #include <QSignalSpy>
+#include <QThread>
 #include <QTimer>
 #include <QPointer>
 #include <QVector>
@@ -1969,6 +1970,50 @@ private slots:
       || harness.observed_state_since (cursor, 42, [] (State const& s) {return s.split ();});}, 4000));
     QCOMPARE (harness.failure_count (), succeeds ? 0 : 1);
     QCOMPARE (asked, 2);
+  }
+
+  // IC8TEM-Claude (23/12, voce 728, da WSJT-X 41c3f7e60): se il filo del CAT si chiude mentre si aspetta lo split, exec()
+  // non entra piu' e il limite di tempo non scatta: l'attesa girava a vuoto e la chiusura non finiva
+  void thread_quit_during_split_confirmation ()
+  {
+    bool interrupted {false};
+    bool stopped {false};
+    std::unique_ptr<QThread> worker {QThread::create ([&] {
+      RigHarness harness;
+      if (!harness.listen () || !harness.start ()) return;
+      auto requested = state_from (harness);
+      requested.tx_frequency (14075000);
+      requested.split (true);
+      auto const cursor = harness.set (requested, 42);
+      if (!harness.wait_for_state (cursor, 42, [] (State const& s) {return s.split ();})) return;
+      harness.set_command_handler ([&] (QString const& verb, QStringList const& args, int)
+        {
+          if (verb != "split_enable" || args != QStringList {"0", "false"}) return false;
+          interrupted = true;
+          QThread::currentThread ()->quit ();
+          return true;
+        });
+      harness.rig ().stop ();
+      stopped = true;
+    })};
+    worker->start ();
+    if (!worker->wait (15000)) qFatal ("il filo TCI non finisce dopo quit() durante l'attesa dello split");
+    QVERIFY (interrupted);
+    QVERIFY (stopped);
+  }
+
+  // voce 728, da WSJT-X dfafa5c65: un comando sconosciuto non si aggiunge alla tabella
+  void unknown_commands_are_not_retained ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto& rig = static_cast<TCITransceiver&> (harness.rig ());
+    auto const before = rig.mapCmd_.size ();
+    harness.server ().send_text (QStringLiteral ("comando_ignoto:1;altro_ignoto:2;vfo:0,0,14076000;"));
+    QVERIFY (harness.server ().wait_for ([&] {return rig.rx_frequency_ == "14076000";}, 4000));
+    QCOMPARE (rig.mapCmd_.size (), before);
+    QVERIFY (!rig.mapCmd_.contains ("comando_ignoto"));
   }
 
   // voce 515: lo split spento da solo in ricezione si riaccende senza attesa; se la radio non risponde, un solo altro giro

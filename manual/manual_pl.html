@@ -1211,12 +1211,12 @@ class="header-section-number">8.1</span> FT8 i FT4 w trzech krokach</h2>
 razu widzieć silne sygnały;</li>
 <li><strong>dekodowanie końcowe</strong> około 14,7 s, które steruje
 auto sekwencją;</li>
-<li><strong>późna faza</strong> (<em>Dekoduj › Późna faza FT8/FT4 (3.
-dekodowanie: beta8, MSHV, Decodium)</em>): w następnym okresie, w
-osobnym procesie, to samo audio czytają ponownie dekoder beta8, MSHV i
-Decodium. Znalezione tak linie mają <strong>(L)</strong> w kolumnie
-adnotacji i przechodzą przez filtr przeciw fałszywym dekodowaniom
-(format, ALLCALL7/CALL3, znaki słyszane w ostatniej godzinie).</li>
+<li><strong>późna faza</strong> (<em>Dekoduj › Późna faza FT8/FT4</em>):
+w następnym okresie, w osobnym procesie, to samo audio czytają ponownie
+dekoder beta8 i MSHV. Znalezione tak linie mają <strong>(L)</strong> w
+kolumnie adnotacji i przechodzą przez filtr przeciw fałszywym
+dekodowaniom (format, ALLCALL7/CALL3, znaki słyszane w ostatniej
+godzinie).</li>
 </ol>
 <p>Późna faza jest <strong>automatyczna</strong>: wyłącza się sama, gdy
 dekodowanie końcowe przychodzi późno albo komputer jest na granicy, i
@@ -1226,10 +1226,6 @@ włącza się znowu, gdy wszystko wraca do normy. Linie
 <p>Późne linie można klikać jak inne. Jeśli późna linia jest odpowiedzią
 do Ciebie i przychodzi <strong>w ciągu 3 sekund</strong> od początku
 okresu (1,8 s w FT4), Multi Answer odpowiada od razu w tym okresie.</p>
-<blockquote>
-<p>W Windows 7 Decodium się nie uruchamia (potrzebuje Qt6): późna faza
-działa dalej z beta8 i MSHV.</p>
-</blockquote>
 <h2 id="wolne-komputery-przerzedzanie-listy-kandydatow"><a name="wolne-komputery-przerzedzanie-listy-kandydatow"></a><span
 class="header-section-number">8.2</span> Wolne komputery: przerzedzanie
 listy kandydatów</h2>
@@ -2070,10 +2066,6 @@ każdego okresu FT8, skąd pochodzi każde dekodowanie:</p>
 <td>dekoder SD dekodera wielowątkowego</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>LDPC z Decodium, gdy BP i OSD nie wystarczają</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>zwykłe LDPC dekodera wielowątkowego</td>
 </tr>
@@ -2088,12 +2080,11 @@ każdego okresu FT8, skąd pochodzi każde dekodowanie:</p>
 </tbody>
 </table>
 <p>Przejścia beta8 istnieją tylko przy dekoderze jednowątkowym; SD,
-superldpc, BP+OSD i FT8S tylko przy wielowątkowym. Sumy są na dole okna.
-Te same dane trafiają do pliku
-<strong>NBMODES-decoder-benchmark.csv</strong> (obok ALL.TXT, otwiera
-się w Excelu lub LibreOffice) i do szczegółowego logu (linie
-<code>BENCHMARK DECODER</code>). Dekodowania późnej fazy nie są tu
-liczone: mają własne linie <code>FASE TARDIVA</code>.</p>
+BP+OSD i FT8S tylko przy wielowątkowym. Sumy są na dole okna. Te same
+dane trafiają do pliku <strong>NBMODES-decoder-benchmark.csv</strong>
+(obok ALL.TXT, otwiera się w Excelu lub LibreOffice) i do szczegółowego
+logu (linie <code>BENCHMARK DECODER</code>). Dekodowania późnej fazy nie
+są tu liczone: mają własne linie <code>FASE TARDIVA</code>.</p>
 <h2 id="jtdx-rownolegle"><a name="jtdx-rownolegle"></a><span class="header-section-number">20.8</span>
 JTDX równolegle</h2>
 <p><strong>Narzędzia › Testy i porównania › JTDX równolegle
@@ -2226,7 +2217,6 @@ WSJT;</li>
 tłumaczenia);</li>
 <li><strong>MSHV</strong> autorstwa LZ2HV (Multi Answer, emisje meteor
 scatter, dekodery FT8/FT4);</li>
-<li><strong>Decodium</strong> (trzeci dekoder późnej fazy);</li>
 <li><strong>WSJT-Z</strong> i jego forkach (Polowanie WP+);</li>
 <li><strong>VU2CPL</strong> (pomysły na wspólną bazę);</li>
 <li><strong>MadModem</strong> autorstwa IZ6NNH (odzysk dryftu).</li>

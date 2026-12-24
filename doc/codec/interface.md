@@ -857,6 +857,7 @@ Every line begins with `"v":1` and its `t`. The fields each line can carry follo
 | `flags` | JT65, JT4 | string | jt9's flags, blanks trimmed: empty, `f`, `d5`, `a13` and so on. |
 | `q` | Q65 | integer | The qN code. |
 | `avg` | Q65 | integer | The periods averaged. |
+| `bessel` | Q65 | boolean | Present, and `true`, only when the optional Bessel metric read the line (jt9's `(B)`). |
 | `copied` | Q65 | boolean | jt9's #: the sender copied our last message. |
 | `submode` | JT4, JT9, JT65, Q65; JT65+JT9's JT65 lines | string | The submode the pass decoded with, a letter from A. |
 | `period` | FST4, FST4W, Q65, fast JT9, MSK144 | integer | The TR period, seconds; MSK144's, `trperiod`'s whole seconds. |

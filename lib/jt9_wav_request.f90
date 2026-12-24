@@ -99,6 +99,7 @@ contains
        request%q65%pileup=merge(1,0,iand(args%nexp_decode,128)/=0)
        request%q65%windows=merge(1,0,btest(args%nexp_decode,16))   ! voce 564, come params_to_request
        request%q65%window_budget_ms=100*ibits(args%nexp_decode,17,7)
+       request%q65%bessel=merge(1,0,btest(args%nexp_decode,24))    ! voce 716
        request%q65%now_seconds=now
        request%q65%mycall=transfer(args%mycall,request%q65%mycall)
        request%q65%hiscall=transfer(args%hiscall,request%q65%hiscall)

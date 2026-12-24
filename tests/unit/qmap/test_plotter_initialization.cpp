@@ -29,6 +29,7 @@ private slots:
   void setFsampleRefreshesTheScaling();
   void ignoresOutOfSpanAndControlClicks();
   void paintsLabelsInTwoDSpectrumMode();
+  void clickFollowsTheScale();
 };
 
 void TestPlotterInitialization::sizesHiddenPlotter()
@@ -214,6 +215,24 @@ void TestPlotterInitialization::paintsLabelsInTwoDSpectrumMode()
     }
   }
   QVERIFY (yellowPixels > 0);
+}
+
+// voce 730: il clic segue il bordo sinistro della scala, non il centro arrotondato a 5 kHz
+void TestPlotterInitialization::clickFollowsTheScale()
+{
+  auto const plotter = std::make_unique<TestablePlotter> ();
+  plotter->ensureSized (1000, 280);
+  plotter->setFsample (96000);
+  plotter->setNkhz (123);
+  plotter->SetCenterFreq (123);
+  plotter->applySpan (60);
+  double const start = plotter->startFreq ();
+  QVERIFY (qAbs (start + 0.5*plotter->m_fSpan - 123.) < 0.05);
+  for (int x : {100, 500, 900}) {
+    QMouseEvent click {QEvent::MouseButtonPress, QPointF (x, 60), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier};
+    plotter->mousePressEvent (&click);
+    QCOMPARE (int (plotter->fQSO ()), int (start + plotter->m_fSpan*x/1000. + 0.5));
+  }
 }
 
 QTEST_MAIN (TestPlotterInitialization)

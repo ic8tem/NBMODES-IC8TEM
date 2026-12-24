@@ -390,8 +390,7 @@ rumore che «sembra» un messaggio.</p>
 <tr>
 <td>LDPC (174,91) + CRC-14</td>
 <td>FT8, FT4, FT2</td>
-<td>BP (propagazione delle probabilità) poi OSD; in FT8 multithread
-anche superldpc</td>
+<td>BP (propagazione delle probabilità) poi OSD</td>
 </tr>
 <tr>
 <td>LDPC (128,90) + CRC-13</td>
@@ -482,9 +481,8 @@ Poi ricomincia sull’audio «pulito» (una nuova
 secondi, usa 8 toni a 6,25 Hz l’uno dall’altro e porta 3 gruppi di toni
 fissi (all’inizio, a metà e alla fine) per farsi trovare. NBMODES lo
 decodifica con più motori, uno dopo l’altro: il decoder multithread di
-JTDX, superldpc di Decodium, il motore sensibile e la fase tardiva
-(MSHV, Decodium, WSJT-X beta8). Ogni motore cerca quello che il
-precedente non ha trovato.</p>
+JTDX, il motore sensibile (FT4) e la fase tardiva (MSHV, WSJT-X beta8).
+Ogni motore cerca quello che il precedente non ha trovato.</p>
 <h2 id="il-segnale">2.1 Il segnale</h2>
 <table>
 <colgroup>
@@ -628,7 +626,7 @@ ordine</h2>
    |
    v
  [A] FT8 multithread di JTDX (ft8var), acceso di serie
-   |   per ogni candidato:  BP -&gt; OSD -&gt; superldpc -&gt; (motore sensibile, solo ultima passata)
+   |   per ogni candidato:  BP -&gt; OSD -&gt; SD (MSHV) -&gt; FT8S (solo in QSO)
    v
  [B] a8, NB2, recupero drift, riparazione impulsi, prova SuperFox   (stesso programma)
    |
@@ -636,7 +634,7 @@ ordine</h2>
  righe sullo schermo
    |
    v
- [C] fase tardiva, se il PC ha tempo:  MSHV  +  Decodium  +  WSJT-X beta8   -&gt; righe «(L)»
+ [C] fase tardiva, se il PC ha tempo:  MSHV  +  WSJT-X beta8   -&gt; righe «(L)»
    |
    v
  [D] filtro a priori: le righe AP deboli aspettano una conferma</code></pre>
@@ -652,23 +650,12 @@ un thread solo (<code>widgets/mainwindow.cpp:7406</code>). - Per ogni
 candidato (<code>lib/ft8var/ft8bvar.f90:2212-2264</code>,
 <code>ft8bvar</code>): 1. <strong>BP</strong>, e se fallisce
 <strong>OSD</strong> con profondità 3, 4 vicino al QSO, 5 col
-«decodifica ancora» (<code>:2216-2235</code>); 2.
-<strong>superldpc</strong> (Decodium, IU8LMC) solo sui candidati
-falliti: modo 2, di serie (<code>:2237-2240</code>;
-<code>lib/superldpc/nbm_sldpc.cpp:30-33</code>). Versione AVX2+FMA o
-SSE2 scelta all’avvio (<code>nbm_sldpc.cpp:20-29</code>); su processori
-non x86 non decodifica (<code>:52-55</code>). <strong>Gira solo
-qui</strong>, nel FT8 multithread; 3. <strong>motore sensibile</strong>,
-solo se anche superldpc ha fallito, solo nell’ultima passata: superldpc
-più profondo, norder 6 invece di 2 (<code>ft8bvar.f90:2247-2252</code>;
-<code>nbm_sldpc.cpp:86-104</code>). Spento di serie
-(<code>widgets/mainwindow_nbmlayout.cpp:13498-13511</code>). La sua riga
-si usa solo se nessun altro motore ha trovato quel segnale
-(<code>ft8bvar.f90:2241-2246</code> [commento], <code>:2491</code>);
-sullo schermo porta un «?»
-(<code>lib/decoder_callbacks.f90:525-526</code>). - Doppioni fra i
-thread: stesso messaggio entro 45 Hz, vince il primo
-(<code>ft8_decodevar.f90:254-285</code>, <code>find_dupes</code>).</p>
+«decodifica ancora» (<code>:2216-2235</code>); 2. <strong>SD</strong>
+(MSHV) e, in QSO, <strong>FT8S</strong> (JTDX). Fino alla 1.13.0 prima
+di questi c’erano superldpc di Decodium e il motore sensibile, tolti con
+la voce 757. - Doppioni fra i thread: stesso messaggio entro 45 Hz,
+vince il primo (<code>ft8_decodevar.f90:254-285</code>,
+<code>find_dupes</code>).</p>
 <p><strong>[B] Dopo il multithread</strong>, nello stesso programma
 (<code>lib/ft8_engine_kernel.f90</code>): passata a8
 (<code>:455</code>), NB2 se acceso (<code>:561-569</code>), recupero del
@@ -684,13 +671,8 @@ del capitolo 2.2 (<code>ft8_engine_kernel.f90:508</code>).</p>
 (<code>mainwindow_late.cpp:102-122</code>). <strong>Si salta</strong> se
 il regolatore del carico chiede una pausa, se la tardiva precedente non
 ha finito, se la finale ha impiegato più di 3,5 s, o se il processore ha
-un solo thread (<code>:135-143</code>). Tre fonti: -
+un solo thread (<code>:135-143</code>). Due fonti: -
 <strong>MSHV</strong>, dentro NBMODES (<code>:155-186</code>); -
-<strong>Decodium</strong>, programma esterno
-<code>nbmodes-decodium</code> (<code>:202-293</code>). Non parte prima
-di Windows 10, perché è compilato con Qt6 (<code>:188-199</code>). Pausa
-di 4 periodi se impiega più di 12 s in FT8 (<code>:254-258</code>);
-spento per la sessione dopo 3 errori di fila (<code>:240-245</code>); -
 <strong>WSJT-X beta8</strong>, <code>nbmodes-decoder</code> con
 profondità 3 e senza multithread (<code>:309-337</code>). Pausa di 4
 periodi oltre 10 s (<code>:348-352</code>).</p>
@@ -987,12 +969,9 @@ priori tipi 1-6 (<code>:133-158</code>); niente AP in Fox/Hound
 spettro; non c’è il limite di 36 errori corretti né lo scarto i3/n3 di
 FT8, solo quello del messaggio tutto a zero
 (<code>ft4_decode.f90:472</code>).</p>
-<p>In NBMODES: fase tardiva come FT8 (Decodium con
-<code>-5 -p 7.5</code>, pausa oltre 6 s,
-<code>mainwindow_late.cpp:202-258</code>); motore sensibile con un giro
-OSD in più fuori dalla finestra RX
-(<code>ft4_decode.f90:226-233, 455-466</code>). <strong>superldpc non
-gira in FT4</strong> (capitolo 13).</p>
+<p>In NBMODES: fase tardiva come FT8; motore sensibile con un giro OSD
+in più fuori dalla finestra RX
+(<code>ft4_decode.f90:226-233, 455-466</code>).</p>
 <p>[misura] Banco del 9/12: pieno fino a −15 dB, 14 su 20 a −17 dB, 6 su
 20 a −19 dB; 0,2-0,3 s per WAV
 (<code>docs/BENCHMARK-FINE-PROGETTO.md:26-41</code>). PC a 8 thread:
@@ -1544,10 +1523,7 @@ fra manuale e codice</h1>
 <p>Trovate scrivendo questo documento. <strong>Da decidere</strong> se
 correggere il manuale o il codice.</p>
 <ol type="1">
-<li><strong>superldpc.</strong> Il manuale dice «FT8/FT4/FT2»
-(<code>manual/manuale-it.md:1540-1542</code>). Nel codice gira solo nel
-FT8 multithread (<code>lib/ft8var/ft8bvar.f90:2212-2240</code>); FT2 usa
-il LDPC di MSHV (<code>decoderft2.cpp:1914</code>).</li>
+<li><strong>superldpc</strong>: chiuso, tolto con la voce 757.</li>
 <li><strong>Decodifiche anticipate.</strong> Il manuale dice 11,8 e 13,5
 s (<code>manual/manuale-it.md:1559</code>). Con il multithread e l’avvio
 di serie non partono, e la finale è a circa 14,1 s (capitolo 2.2).</li>
@@ -1577,9 +1553,7 @@ modi digitali» del manuale, ricerca del 12/12/2026.</p>
 <ul>
 <li><strong>FT8, FT4</strong>: K9AN, G4WJS, K1JT; LDPC (174,91), CRC-14
 e BP+OSD degli stessi autori.</li>
-<li><strong>Decoder FT8 multithread (ft8var)</strong>: JTDX.
-<strong>superldpc</strong>: Decodium, IU8LMC (unità AVX2 e versione NEON
-con 9H1SR).</li>
+<li><strong>Decoder FT8 multithread (ft8var)</strong>: JTDX.</li>
 <li><strong>FT2</strong>: Martino Merola IU8LMC (ARI Caserta); decoder
 di MSHV, LZ2HV.</li>
 <li><strong>Q65</strong>: K1JT, G4WJS, K9AN, Nico Palermo IV3NWV (codici

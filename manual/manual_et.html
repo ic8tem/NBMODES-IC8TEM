@@ -1191,12 +1191,11 @@ class="header-section-number">8.1</span> FT8 ja FT4 kolmes etapis</h2>
 juures, et tugevaid signaale kohe näha;</li>
 <li><strong>lõplik dekodeerimine</strong> umbes 14,7 s juures, mis juhib
 automaatjärjestust;</li>
-<li><strong>hiline faas</strong> (<em>Dekodeeri › FT8/FT4 hiline faas
-(3. dekodeerimine: beta8, MSHV, Decodium)</em>): järgmise perioodi ajal,
-eraldi protsessis, loevad sama heli uuesti beta8 dekooder, MSHV ja
-Decodium. Nii leitud ridadel on märkuste veerus <strong>(L)</strong> ja
-need läbivad valedekodeeringute filtri (vorming, ALLCALL7/CALL3, viimase
-tunni jooksul kuuldud kutsungid).</li>
+<li><strong>hiline faas</strong> (<em>Dekodeeri › FT8/FT4 hiline
+faas</em>): järgmise perioodi ajal, eraldi protsessis, loevad sama heli
+uuesti beta8 dekooder ja MSHV. Nii leitud ridadel on märkuste veerus
+<strong>(L)</strong> ja need läbivad valedekodeeringute filtri (vorming,
+ALLCALL7/CALL3, viimase tunni jooksul kuuldud kutsungid).</li>
 </ol>
 <p>Hiline faas on <strong>automaatne</strong>: see lülitub ise välja,
 kui lõplik dekodeerimine jõuab hilja või arvuti on piiril, ja lülitub
@@ -1206,10 +1205,6 @@ FT8-s umbes 4% rohkem ridu.</p>
 <p>Hiliseid ridu saab klõpsata nagu teisi. Kui hiline rida on vastus
 sulle ja jõuab <strong>3 sekundi jooksul</strong> perioodi algusest
 (FT4-s 1,8 s), vastab Multi Answer kohe samas perioodis.</p>
-<blockquote>
-<p>Windows 7-l Decodium ei käivitu (vajab Qt6): hiline faas jätkab beta8
-ja MSHV-ga.</p>
-</blockquote>
 <h2 id="aeglased-arvutid-kandidaatide-loendi-horendamine"><a name="aeglased-arvutid-kandidaatide-loendi-horendamine"></a><span
 class="header-section-number">8.2</span> Aeglased arvutid: kandidaatide
 loendi hõrendamine</h2>
@@ -2040,10 +2035,6 @@ perioodi kohta, kust iga dekodeering pärineb:</p>
 <td>mitmelõimelise dekoodri SD dekooder</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>Decodiumi LDPC, kui BP-st ja OSD-st ei piisa</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>mitmelõimelise dekoodri tavaline LDPC</td>
 </tr>
@@ -2057,13 +2048,13 @@ perioodi kohta, kust iga dekodeering pärineb:</p>
 </tr>
 </tbody>
 </table>
-<p>beta8 läbimised on olemas ainult ühelõimelise dekoodriga; SD,
-superldpc, BP+OSD ja FT8S ainult mitmelõimelisega. Kokkuvõtted on akna
-allosas. Samad andmed lähevad faili
-<strong>NBMODES-decoder-benchmark.csv</strong> (ALL.TXT kõrval, avaneb
-Exceli või LibreOffice’iga) ja üksikasjalikku logisse (read
-<code>BENCHMARK DECODER</code>). Hilise faasi dekodeeringuid siin ei
-loeta: neil on oma read <code>FASE TARDIVA</code>.</p>
+<p>beta8 läbimised on olemas ainult ühelõimelise dekoodriga; SD, BP+OSD
+ja FT8S ainult mitmelõimelisega. Kokkuvõtted on akna allosas. Samad
+andmed lähevad faili <strong>NBMODES-decoder-benchmark.csv</strong>
+(ALL.TXT kõrval, avaneb Exceli või LibreOffice’iga) ja üksikasjalikku
+logisse (read <code>BENCHMARK DECODER</code>). Hilise faasi
+dekodeeringuid siin ei loeta: neil on oma read
+<code>FASE TARDIVA</code>.</p>
 <h2 id="jtdx-paralleelselt"><a name="jtdx-paralleelselt"></a><span
 class="header-section-number">20.8</span> JTDX paralleelselt</h2>
 <p><strong>Tööriistad › Testid ja võrdlused › JTDX paralleelselt
@@ -2195,7 +2186,6 @@ meeskond;</li>
 tõlked);</li>
 <li><strong>MSHV</strong> autorilt LZ2HV (Multi Answer, meteoorhajumise
 režiimid, FT8/FT4 dekooderid);</li>
-<li><strong>Decodium</strong> (hilise faasi kolmas dekooder);</li>
 <li><strong>WSJT-Z</strong> ja selle harud (Jaht WP+);</li>
 <li><strong>VU2CPL</strong> (ideed ühise aluse jaoks);</li>
 <li><strong>MadModem</strong> autorilt IZ6NNH (triivi taastamine).</li>

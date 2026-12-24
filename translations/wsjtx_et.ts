@@ -485,18 +485,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, ja Salvatore Raccampo, 9H1SR, GPLv3: superldpc (IU8LMC kirjutatud täiendav LDPC käik, ka SSE2 versioonis; eraldi AVX2 moodul, NEON versioon ja parandus AVX2-ta protsessoritele 9H1SR-ilt) ning FT8/FT4 hilise faasi jt9 programm (commit 94c6f44, käivitatakse eraldi kaustas decodium, Qt6, Windows 10 või uuem).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Kohandamine NBMODES-ile (AVX2/SSE2 valik, ühendus mitmelõimelise dekoodriga, AP kontroll, minimaalne kompileerimisparandus): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC tabelid kontrollitud Karlis Goba, YL3JG, ft8_lib-i vastu (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, ja Salvatore Raccampo, 9H1SR, GPLv3: ideed, NBMODES-i jaoks ümber kirjutatud.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -2822,8 +2812,8 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <translation>seejärel oota DX-i ja kutsu uuesti, kui see dekodeeritakse</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Märgitud: kui DX-i pole ülaltoodud perioodide jooksul dekodeeritud, peatub Tx nagu tavaliselt ja NBMODES ootab seejärel seda DX-i (nagu paremklõps nupul Luba Tx, oranž raam): niipea kui see uuesti dekodeeritakse, kutsutakse seda uuesti kuni Tx valvetaimeri ajani, siis ootab NBMODES jälle, kõige rohkem 3 korda. Logitud QSO, Peata Tx, paremklõps nupul Luba Tx, teise jaama kutsumine või CQ lõpetab ootamise. Märkimata (vaikimisi): Tx lihtsalt peatub.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Märgitud: kui DX-i pole ülaltoodud perioodide jooksul dekodeeritud, peatub Tx nagu tavaliselt ja NBMODES ootab seejärel seda DX-i (nagu paremklõps nupul Luba Tx, oranž raam): niipea kui see uuesti dekodeeritakse, kutsutakse seda uuesti, kuni see puudub sama arvu perioode või kõige rohkem Tx valvetaimeri aja, siis ootab NBMODES jälle. Pärast 3 täispikka kutsumist ilma QSO-ta ootamine lõpeb; kutsumised, mis katkesid, sest DX-i enam ei dekodeeritud, ei lähe arvesse. Logitud QSO, Peata Tx, paremklõps nupul Luba Tx, teise jaama kutsumine või CQ lõpetab ootamise. Märkimata (vaikimisi): Tx lihtsalt peatub.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3343,14 +3333,6 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <translation>Kasutatakse ainult sisselülitatud hilise faasiga (menüü Dekodeerimine). Väljas säästab vanadel arvutitel CPU-d</translation>
     </message>
     <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Hiline faas: Decodiumi mootor</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Kasutatakse ainult sisselülitatud hilise faasiga (menüü Dekodeerimine), alates Windows 10-st. Väljas säästab vanadel arvutitel CPU-d</translation>
-    </message>
-    <message>
         <source>JT65: maximum decodes per period:</source>
         <translation>JT65: maksimaalne dekodeeringute arv perioodis:</translation>
     </message>
@@ -3385,6 +3367,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Režiimi MSK144, FSK441, JT6M, JTMS või ISCAT sisenedes saadab NBMODES raadiole käsu AGC välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610 ja teised raadiod, mis seda toetavad). Märkimata: selle asemel ilmub meeldetuletus, kui «Ära näita enam» pole märgitud. Sama valik mis selle meeldetuletuse nupul.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: vasta kohe ka hilistele dekodeeringutele</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Kui FT4 dekodeering saabub pärast sinu Tx-perioodi algust. Märkimata (vaikimisi): Tx algab kuni 1,8 s pärast perioodi algust, hiljem ootab see sinu järgmist Tx-perioodi, 15 s hiljem. Märgitud: Tx algab kuni umbes 2,3 s pärast algust (pikema Tx viivituse korral veidi vähem). Sõnumi algus puudub: DX, kes kuuleb sind hästi, võib selle siiski dekodeerida, nõrk ehk mitte. Nii saadetud RR73 või 73 korratakse järgmisel Tx-perioodil tervikuna.</translation>
     </message>
 </context>
 <context>
@@ -7268,11 +7258,6 @@ Klõps: vali · paremklõps: vasta kohe, eemalda</translation>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
         <source>queue %1 · %2</source>
         <translation>järjekord %1 · %2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 hiline faas (3. dekodeerimine: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -11840,7 +11825,6 @@ UDP server %2:%3</translation>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -11891,7 +11875,6 @@ UDP server %2:%3</translation>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Peata Tx, katkesta QSO, tühjenda järgmiste kutsungite järjekord&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Veebipõhine kasutusjuhend (Alt: saada Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Autoriõiguse teave&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;WSJT-X teave&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ava seadete aken (Alt: saada Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Näita kiirklahve (Alt: saada Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -15084,11 +15067,6 @@ Kontrolli antenni</translation>
         <translation>helimärguanded</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ sees · ☐ väljas · ▮ CPU koormus: kõige kergemad üleval, kõige raskemad all</translation>
@@ -17256,8 +17234,8 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Iga FT8 perioodi kohta: dekodeeringud kokku ja kui palju tuli WSJT-X beta8 kolmest läbimisest, SD-dekooderist ja LDPC-st (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Iga FT8 perioodi kohta: dekodeeringud kokku ja kui palju tuli WSJT-X beta8 kolmest läbimisest, SD-dekooderist ja LDPC-st (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19193,8 +19171,8 @@ Vaba split: raadiole ei saadeta Tx sagedust, häälesta see käsitsi (raadio ska
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 mitmelõimeline/FT4 · proovib uuesti seda, mis teistel jäi vahele, read „?“-ga</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · proovib uuesti seda, mis teistel jäi vahele, read „?“-ga</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22475,40 +22453,12 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <translation>Praegu %1, määratud jaotises Seaded › Raadio (väljas transverteriga sagedusaladel)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodiumi mootor (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Alati</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Mitte kunagi</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Alati (selles seansis väljas: vead)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automaatne (selles seansis väljas: vead)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automaatne (selles seansis väljas: %1% rohkem ridu)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automaatne (lülitub välja alla %1% lisaridade)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium vajab Windows 10 või uuemat.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>See pakett ei sisalda Decodiumi.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -22533,6 +22483,74 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
     <message>
         <source>Rotator settings…</source>
         <translation>Rootori seaded…</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besseli mõõdik (kitsad signaalid)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Möödunud päevade seaded…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Kerge või täielik FT8 dekooder…</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX FT4-s, kui oled FT8-s</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klõps: mine sinna FT4-s</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Üks klõps vahetab korraga sageduse ja režiimi; „Luba Tx“ ei lülitu kunagi sisse. Paremklõps: peida see jaam 30 minutiks.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4-s: lõpeta enne käimasolev QSO</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 tundlik mootor: automaatne</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Lülitub ise sisse, kui FT4 dekodeerimine lõpeb selles arvutis kiiresti, ja välja kohe, kui mõni hilineb. Kui märgid tundliku mootori ise või eemaldad märke, lülitub see välja.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call väljas: %1 kutsutud kogu Tx valvetaimeri aja</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Pärast QSO-t ise CQ-le tagasi (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65-s: kui kutsusid CQ-d, lülitub Luba Tx pärast QSO-t CQ-ga uuesti sisse. Programm saadab ise. Peata Tx lõpetab selle ja Tx valvetaimer loeb edasi</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Tühjenda DX-i kutsung ja Tx1-Tx5 pärast QSO-t (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65-s: kui QSO on logis ja 73-ga lõpetatud, tühjenevad kutsung, lokaator ja Tx1-Tx5 ise</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 kutsub sind: vastamiseks topeltklõpsa või vali «%2», et NBMODES vastaks ise</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Rohkem dekodeeringuid väikesel ekraanil</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Tihedamad read</translation>
     </message>
 </context>
 <context>
@@ -23888,16 +23906,6 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Graafikakaart: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekooder: superldpc, kiire AVX2 versioon</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekooder: superldpc, SSE2 versioon ilma AVX2-ta protsessoritele (samad dekodeeringud, veidi aeglasem)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -26095,6 +26103,10 @@ Näide: raadio 144 MHz peal, et näidata 10368 MHz -&gt; nihe -10224 MHz.</trans
     <message>
         <source>Time: none</source>
         <translation>Kellaaeg: puudub</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Kutsungid signaalide kohal (FT8 ja FT4)</translation>
     </message>
 </context>
 <context>
@@ -30141,8 +30153,8 @@ Kahjustatud fail on säilitatud nimega:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Üks rida iga FT8 perioodi kohta: kust iga dekodeering pärineb. WSJT-X 3.3.0-beta8 kolm läbimist on olemas ainult ühelõimelise dekooderiga; SD, superldpc, BP+OSD ja FT8S ainult mitmelõimelise dekooderiga. «Muud» = triivi taastamine, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Üks rida iga FT8 perioodi kohta: kust iga dekodeering pärineb. WSJT-X 3.3.0-beta8 kolm läbimist on olemas ainult ühelõimelise dekooderiga; SD, BP+OSD ja FT8S ainult mitmelõimelise dekooderiga. «Muud» = triivi taastamine, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30206,11 +30218,6 @@ Kahjustatud fail on säilitatud nimega:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30246,12 +30253,8 @@ Kahjustatud fail on säilitatud nimega:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Veerud järgivad dekoodrite sekkumise järjekorda (1., 2. …): mitmelõimeline = BP+OSD (JTDX), siis superldpc (Decodium), kui BP ja OSD ebaõnnestuvad, siis SD (MSHV), siis FT8S (JTDX, ainult QSO ajal). QSO ajal vaatavad SD ja FT8S ka kiirelt esimesena DX-i signaali. Kasutamata dekoodri veerud on paremal, märgiga «—».</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Tundliku mootori read („?“) loetakse superldpc alla.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Veerud järgivad dekoodrite sekkumise järjekorda (1., 2. …): mitmelõimeline = BP+OSD (JTDX), siis SD (MSHV), siis FT8S (JTDX, ainult QSO ajal). QSO ajal vaatavad SD ja FT8S ka kiirelt esimesena DX-i signaali. Kasutamata dekoodri veerud on paremal, märgiga «—».</translation>
     </message>
 </context>
 <context>
@@ -36921,6 +36924,10 @@ Lülita raadio kohe käsitsi vastuvõtule (või lülita see välja).</translatio
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Vaikimisi väljas. Fail, Vaade, Dekodeeri ja teised ka ☰ Menüü kõrval sinisel ribal, tavavaates ja JTDX-vaates. Kui kõik ei mahu, jääb ainult ☰ Menüü.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automaatne (sellel väikesel ekraanil peidetud)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -37780,8 +37787,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>ei puuduta ei heli ega dekoodrit</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc ja SD dekooder: alati sees</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD dekooder: alati sees</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39570,8 +39577,32 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Kasutab teise programmi logi «varem töötatud» jaoks: faili ainult loetakse, midagi ei kopeerita.</translation>
     </message>
     <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Hilise faasi kolmas mootor. Automaatne: selles seansis välja, kui see leiab 10 perioodi järel alla 3% rohkem ridu.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Ainult Q65: loeb rohkem väikese Doppleri hajumisega ja ette teadmata kutsungitega nõrku signaale, märgitud (B). Kasutab veidi rohkem protsessorit.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Läheb tagasi ühe viimase 7 päeva seadete juurde.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Aeglane arvuti: kergega umbes veerand tööst ja umbes 5% vähem dekodeeringuid.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8-s näitab rida dekodeeringute kohal vajalikku DX-i, mida kuuldi FT4-s (DX cluster või SDR). Üks klõps viib sinna.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES lülitab kiirete arvutite puhul tundliku mootori ise sisse ja hiliste dekodeeringute korral välja.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Vähem nupuridu, madalam juga ja laiemad loendid. Sinu enda valikud jäävad; eelmise paigutuse taastamiseks eemalda märge.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Vähem ruumi dekodeeringute vahel: rohkem ridu igas vaates.</translation>
     </message>
 </context>
 <context>
@@ -39968,12 +39999,12 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>☰ › Dekodeerimine</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 mitmelõimeline lõplik dekodeerimine ja FT4; peatub ise, kui arvuti on piiril</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; peatub ise, kui arvuti on piiril</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: umbes 4% rohkem dekooderi tööd; FT4: umbes 45% rohkem.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: umbes 45% rohkem.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40258,22 +40289,6 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Välja lülitades jääb juba laaditud mootor mällu kuni taaskäivituseni.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Hiline faas: Decodiumi mootor</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Seaded › Täpsemad; ☰ › Dekodeerimine › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>igal perioodil, ainult kui hiline faas on sees ja Windows 10 või uuem</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7-s see kunagi ei tööta.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>
@@ -40770,6 +40785,14 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
     <message>
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>iga 30 s järel, ainult alates 144 MHz ja mitte QO-100 peal</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besseli mõõdik (kitsad signaalid)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>ainult Q65, igal perioodil: umbes 1 s rohkem, kui midagi ei dekodeerita (aeglasel arvutil 3 s)</translation>
     </message>
 </context>
 <context>
@@ -41270,6 +41293,203 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Salvestatud WAV-failid kustutatakse nüüd tõesti 7 päeva pärast. Nende säilitamiseks: ☰ › Fail › Salvesta › Säilita salvestatud WAV-failid › Igavesti.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Möödunud päevade seaded</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES hoiab seadete koopiat iga viimase 7 päeva kohta, mil seda kasutati. Tagasi minnes muutuvad raadio, heli, profiilid ja kõik valikud; logi ja ALL.TXT jäävad puutumata.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Päev</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kutsung</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Raadio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Helisisend</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Valitud seaded on tagasi NBMODES-i järgmisel käivitamisel.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Mine tagasi sellele päevale…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Jäta praegused seaded</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sulge</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Enne viimast tagasiminekut</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Täna, esimene käivitus (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Kas minna tagasi nende seadete juurde: %1?
+
+NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded säilitatakse ja jäävad sellesse loendisse.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Sulge NBMODES ja mine tagasi</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Seadete faili ei saa kirjutada: midagi ei muudetud.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Sellel arvutil on %1 tuuma ja %2 GB mälu.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Täieliku FT8 dekoodriga võivad dekodeeringud hilineda.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Kerge: umbes veerand tööst, tiheda liiklusega ribal umbes 5% vähem dekodeeringuid.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Täielik: kõik dekodeeringud. Kui arvuti ei jõua, vähendab NBMODES tööd ise.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Praegu kasutusel: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>täielik</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>kerge</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>teie enda seaded</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Seda saab igal ajal muuta: ☰ › Dekodeeri › Arvuti jõudlus › Kerge või täielik FT8 dekooder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Kerge või täielik FT8 dekooder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Kerge dekooder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Täielik dekooder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Jäta nii, nagu on</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvesta</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Salvesta kõik</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ava</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Jah</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Jah &amp;kõigile</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Ei</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>E&amp;i kõigile</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Katkesta</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Proovi uuesti</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignoreeri</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sule</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Hülga</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Abi</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Rakenda</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Lähtesta</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Taasta vaikeväärtused</translation>
     </message>
 </context>
 </TS>

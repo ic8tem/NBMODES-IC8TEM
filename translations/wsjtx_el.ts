@@ -367,6 +367,241 @@
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>Πρόγραμμα ψηφιακών τρόπων στενής ζώνης για ραδιοερασιτέχνες.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Build: commit %1, κλάδος %2, %3, build %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>Βασισμένο στο WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>έκδοση τροποποιημένη από τον IC8TEM από τις 26/11/2026.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>Δεν είναι το επίσημο WSJT-X: αναφέρετε τα προβλήματα στον IC8TEM, όχι στην WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>Το WSJT-X&amp;trade; είναι εμπορικό σήμα της WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>Πρωτόκολλα FT8 και FT4, με τον κώδικα LDPC(174,91), το CRC-14 και τον αποκωδικοποιητή BP+OSD: Steve Franke, K9AN, Bill Somerville, G4WJS, και Joe Taylor, K1JT (QEX, Ιούλιος/Αύγουστος 2020).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX, Σεπτέμβριος/Οκτώβριος 2005), κώδικας Reed-Solomon (63,12)· αποκωδικοποιητής soft-decision Franke-Taylor των Steve Franke, K9AN, και K1JT (QEX, Μάιος/Ιούνιος 2016), πάνω στον αποκωδικοποιητή Berlekamp-Massey του Phil Karn, KA9Q.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007), WSPR (2008) και JT9 (2012): K1JT· συνελικτικός κώδικας K=32, r=1/2 και ακολουθιακός αποκωδικοποιητής Fano του Phil Karn, KA9Q· αποκωδικοποιητής WSPR (wsprd) κυρίως του K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021, μετά το QRA64 του 2016): K1JT, G4WJS, K9AN και Nico Palermo, IV3NWV· Q-ary κώδικες repeat-accumulate (QRA) και ο αποκωδικοποιητής τους από τον IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 και FST4W (2020): K9AN, G4WJS και K1JT· κώδικες LDPC (240,101) και (240,74) και αποκωδικοποιητής BP+OSD από τον K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN και K1JT (QEX, Σεπτέμβριος/Οκτώβριος 2017)· κώδικας LDPC (128,90) του K9AN, κώδικας LDPC (32,16) των σύντομων μηνυμάτων (MSK40) των K9AN και K1JT, αποκωδικοποιητής belief-propagation του K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT και K9AN· Q-ary πολικός κώδικας (127,50) και ο αποκωδικοποιητής του από τον Nico Palermo, IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (μέτρηση των δικών σας σεληνιακών ηχούς): K1JT (QEX, Σεπτέμβριος/Οκτώβριος 2016)· επεκτάθηκε στο WSJT-X 2.6 από τους KA1GT, DL3WDG και K1JT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS και ISCAT (2010) του K1JT (WSJT), χωρίς FEC· FSK315 (2015), FSK441 στα 315 baud για τα 10 m, του ND0B· MSKMS: πρώτη έκδοση του MSK144 (κώδικας LDPC (128,80) των K9AN και K1JT) με αναφορές meteor scatter σε dB, από το MSHV. Οι αποκωδικοποιητές αυτών των τρόπων ξαναγράφτηκαν σε C++ από τον Hrisimir Hristov, LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), διάνυσμα συγχρονισμού του Klaus, DJ5HG· συνελικτικός κώδικας του JT4 με τον αποκωδικοποιητή Fano του KA9Q· ο αποκωδικοποιητής ξαναγράφτηκε σε C++ από τον LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), με τον κώδικα LDPC(174,91) του FT8/FT4· ο αποκωδικοποιητής ξαναγράφτηκε σε C++ από τον LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>Κώδικας και ιδέες από άλλα προγράμματα, με τους δημιουργούς και τις άδειές τους</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA και η ομάδα JTDX, GPLv3: πολυνηματικός αποκωδικοποιητής FT8 (ft8var), χρώματα, φίλτρα και κανόνες αυτόματης ακολουθίας.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>Μεταφράσεις διεπαφής (fr, pt, pt-BR, sv, tr, et, hr, lv και μέρος των άλλων) από τους μεταφραστές του JTDX 2.2.160-rc9, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (φάκελος mshv/): τρόποι meteor scatter JTMS, FSK441, FSK315, ISCAT, JT6M, οθόνη MS, noise blanker, αποκωδικοποιητής FT8/FT4 για τα κανάλια SDR, ιδέα και όρια του Multi Answer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, και Salvatore Raccampo, 9H1SR, GPLv3: ιδέες, ξαναγραμμένες για το NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: αλγόριθμος και ρουτίνες DSP της ανάκτησης ολίσθησης FT8/FT4· ευχαριστίες στον IZ6NNH και για την ανταλλαγή ιδεών.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE και συνεργάτες, GPLv3: ιδέες του Hunt W&amp;amp;P+ (Pounce, ουρά προτεραιότητας, Auto CQ, Auto Answer, Auto Call Next), ξαναγραμμένες για το NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Μεταφορές από τον Manoj Kumar R, VU2CPL (mshv-macos-port και jtdx-vu, GPLv3): βασικές λειτουργίες και ιδέες.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: πρωτόκολλο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>Πρωτόκολλο δικτύου Icom όπως τεκμηριώνεται από το wfview (W6EL, M0VSE και συνεργάτες, GPLv3) και το kappanhang (HA2NON, MIT)· δεν αντιγράφηκε κώδικας.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>Εργαλεία θορύβου MSK144 (MSHV-IC8TEM): blanker γραμμικής πρόβλεψης μεταφερμένο από το alt_noise_blanking() του υλικολογισμικού UHSDR του Michael Wild, DL2FW (GPLv3)· impulse blanker κατά το NB2 του WDSP (Warren Pratt, NR0V, GPLv2 ή νεότερη).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>Φίλτρα σήματος (γραμμή Σήμα), κώδικας γραμμένος για το NBMODES: το NB2 ακολουθεί το noise blanker NB2 του WDSP (Warren Pratt, NR0V, GPLv2 ή νεότερη), με το δεύτερο πέρασμα &quot;με και χωρίς&quot; από το MSHV-IC8TEM (IC8TEM, πάνω στο MSHV του LZ2HV) και την προαιρετική επιδιόρθωση γραμμικής πρόβλεψης όπως στον blanker του UHSDR (Michael Wild, DL2FW, GPLv3)· το ZAP ακολουθεί το ZAP του παλιού WSJT (Joe Taylor, K1JT, και η WSJT Development Group).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>Ιδέες από το JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) ξαναγραμμένες σε C++ χωρίς αντιγραφή κώδικα: παύση των αποκωδικοποιήσεων SDR κατά την TX, διόρθωση ppm, κατώφλι blanker, χρώματα και ειδοποιήσεις της ευρείας ζώνης, έξοδοι DX cluster/UDP, έξοδος I/Q για QMAP/MAP65.</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>Ιδέες ξαναγραμμένες χωρίς αντιγραφή κώδικα: noise blanker SDR στο πνεύμα του Linrad (Leif Asbrink, SM5BSZ)· άθροιση ασθενών ping FSK441 από το FSK441-PLUS (GW4WND, MIT)· κανόνες αποστολής Club Log από το Club Log Universal Listener (IK2JUB, MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>Βιβλιοθήκες, δεδομένα και υπηρεσίες</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3· Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 ή νεότερη· FFTW &amp;mdash; M. Frigo και S. G. Johnson, GPLv2 ή νεότερη· Boost &amp;mdash; Boost Software License 1.0· QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3· QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (εικόνες CC BY 4.0)· γραμματοσειρές Inter &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1· μεταφράσεις Qt (qtbase), LGPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q και ExtIO (DLL 32 ή 64 bit) ελεγχόμενα από το NBMODES-IC8TEM· τα υπόλοιπα SDR μέσω του SDRangel (F4EXB, GPLv3), ξεχωριστού προγράμματος που δεν περιλαμβάνεται. Το SDRplay API, ο οδηγός FTDI D3XX και τα DLL ExtIO δεν περιλαμβάνονται: εγκαθίστανται από τους κατασκευαστές τους.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>Δεδομένα: cty.dat &amp;mdash; AD1C· CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX· ALLCALL7.TXT και state_data.bin &amp;mdash; JTDX· locators τετραγώνων &amp;mdash; G7VRD· χρήστες LoTW &amp;mdash; ARRL.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>Διαδικτυακές υπηρεσίες (χρησιμοποιούνται, δεν περιλαμβάνονται): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X και άλλα DX cluster, συνομιλία ON4KST, LoTW (ARRL), eQSL, δεδομένα αεροσκαφών από airplanes.live και OpenSky.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>Έργο του IC8TEM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>Όλα τα υπόλοιπα είναι του IC8TEM (κώδικας γραμμένος με τη βοήθεια του Claude, Anthropic): μεταξύ άλλων το Multi Answer με ταυτόχρονες θυρίδες, η καθυστερημένη φάση, το Hunt W&amp;amp;P+, προβολές και διατάξεις, φίλτρα, TCI, θέματα, λήψη SDR, FT8 Activity, αυτόματο Hound, αναμονή κλήσης. Στον πηγαίο κώδικα τα μέρη του IC8TEM σημειώνονται NBMODES-IC8TEM ή IC8TEM· η λίστα ανά αρχείο βρίσκεται στο docs/PROVENIENZA.md.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>Ευχαριστίες στους beta testers</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>Ιδιαίτερες ευχαριστίες στους:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>Testers:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Ιδέες για QO-100 (συχνότητα RX στο log, συχνότητα TX στο παράθυρο Καταγραφή QSO):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>Hunt W&amp;amp;P+: ιδέες και από</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer με ταυτόχρονες θυρίδες: η ίδια ιδέα με</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>και σε όλους τους ραδιοερασιτέχνες που δοκιμάζουν τις δοκιμαστικές εκδόσεις και στέλνουν τα log τους.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>Τα NBMODES-IC8TEM και WSJT-X διανέμονται υπό την</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License έκδοση 3 (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -918,6 +1153,22 @@
     <message>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>Φιλτράρισμα log από ημερομηνία/ώρα (ΕΕΕΕΜΜΗΗΩΩΛΛΔΔ)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>εγγενές CAT</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Οι αλλαγές ισχύουν μετά την επανεκκίνηση του WSJT-X. Κοινές σε όλες τις διαμορφώσεις σταθμού σε αυτή την εγκατάσταση.</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>Το «ήδη δουλεμένο» μετρά μόνο τις επαφές με το Σήμα μου (ADIF STATION_CALLSIGN ή OPERATOR)· οι επαφές χωρίς αυτά τα πεδία μετρούν κι αυτές</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>Τα σήματα κλήσης με τελευταία αποστολή στο LoTW παλαιότερη από αυτή την ημερομηνία δεν μετρούν ως χρήστες LoTW (το πεδίο ημερών αγνοείται)</translation>
     </message>
 </context>
 <context>
@@ -2369,6 +2620,796 @@ Reverted Hamlib will be used after restart</source>
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: 2ος αποκωδικοποιητής (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>κλείσιμο της προηγούμενης σύνδεσης</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>άνοιγμα της θύρας</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>σύνδεση με το πρόγραμμα ή το δίκτυο</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>αναμονή απάντησης</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>ανάγνωση των VFO</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>έλεγχος του βήματος συχνότητας</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>εκκίνηση του ήχου</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>ανάγνωση του ραδιοφώνου</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Σύνδεση με το ραδιόφωνο: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Το ραδιόφωνο συνδέθηκε σε %1 s (μεγαλύτερο βήμα: %2, %3 s)</translation>
+    </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Η απενεργοποίηση του ραδιοφώνου στο κλείσιμο δεν είναι ενεργοποιημένη.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>Το CAT δεν είναι συνδεδεμένο.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>Το NBMODES εκπέμπει ή η TX είναι ενεργοποιημένη: σταματήστε πρώτα την TX.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>Το NBMODES μοιράζεται το ραδιόφωνο με άλλα προγράμματα (διακομιστής Rigctl ή TCI).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>Αυτό το ραδιόφωνο ή η σύνδεση CAT δεν μπορεί να απενεργοποιηθεί από το NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Απενεργοποίηση του ραδιοφώνου όταν κλείνει το NBMODES;</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Όταν επιβεβαιώσετε την έξοδο από το NBMODES, θα απενεργοποιήσει το ραδιόφωνο μέσω CAT.
+
+Ποτέ κατά τη διάρκεια εκπομπής, μετά από σφάλμα CAT ή κατάρρευση, ή ενώ το NBMODES μοιράζεται το ραδιόφωνο (διακομιστής Rigctl ή TCI). Μην το χρησιμοποιείτε αν άλλα προγράμματα φτάνουν στο ραδιόφωνο μέσω εικονικής θύρας COM ή γέφυρας δικτύου (ser2net). Μερικά ραδιόφωνα δεν μπορούν να ενεργοποιηθούν ξανά μέσω CAT: ελέγξτε το δικό σας πριν βασιστείτε σε αυτό.</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>Τρόποι που δεν έχουν δοκιμαστεί ακόμη στον αέρα</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>Δεν έχει δοκιμαστεί ακόμη στον αέρα με το NBMODES: απενεργοποιημένο από προεπιλογή. Επιλεγμένο = ο τρόπος μπορεί να επιλεγεί (πειραματικό). Αναφορές στο ic8tem@gmail.com είναι ευπρόσδεκτες.</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Ενεργοποίηση Q65 (πειραματικό)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>Ενεργοποίηση JT65 (πειραματικό)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>Ενεργοποίηση JTTY (πειραματικό)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>Χρήση DAX</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>Μηχανή: %1</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Οι αλλαγές ισχύουν μετά την επανεκκίνηση του WSJT-X. Κοινές σε όλες τις διαμορφώσεις σταθμού σε αυτή την εγκατάσταση.</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>Το ραδιόφωνο χρησιμοποιείται ήδη</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>Ένα άλλο NBMODES ελέγχει αυτό το ραδιόφωνο: η δοκιμή CAT δεν είναι δυνατή από αυτό το αντίγραφο, που μόνο λαμβάνει τον ήχο. Για να ελέγχετε το ραδιόφωνο από εδώ, κλείστε το άλλο NBMODES και επανεκκινήστε αυτό, ή επιλέξτε άλλο ραδιόφωνο ή θύρα.</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>Το ραδιόφωνο δεν έχει δώσει ακόμη τη συχνότητά του: περιμένετε να πρασινίσει η Δοκιμή CAT ή επιλέξτε μια μπάντα στο κύριο παράθυρο και πατήστε ξανά Δοκιμή PTT.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), προαιρετικός</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), προαιρετικός, απενεργοποιημένος από προεπιλογή. Τρέχει μετά το MSHV στον ίδιο ήχο και ψάχνει ping μόνο στους 4 τόνους, με τον θόρυβο του πιο ήσυχου δευτερολέπτου της περιόδου· τα ευρυζωνικά κλικ απορρίπτονται. CPU: περίπου 20 ms ανά περίοδο 30 s σε πρόσφατο PC, μερικές φορές περισσότερο σε παλιό. Οι γραμμές που βρίσκει μόνο αυτός σημειώνονται (N): εμφανίζονται και καταγράφονται, αλλά δεν προχωρούν την αυτόματη ακολουθία και δεν μετρούν ως ότι ακούστηκε ο DX.</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>Διακοπή TX όταν το SWR μένει πάνω από</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>Χρειάζεται «Ανάγνωση και εμφάνιση PWR και SWR» (Hamlib) ή ραδιόφωνο TCI. Κατά την εκπομπή, αν το SWR μείνει πάνω από το κατώφλι για τα δοσμένα δευτερόλεπτα, το NBMODES σταματά την TX, εμφανίζει προειδοποίηση και γράφει τον λόγο στο αναλυτικό log. Ανενεργό σε μπάντες με transverter. Απενεργοποιημένο από προεπιλογή.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>Κατώφλι SWR (η ίδια τιμή με Εργαλεία › Ισχύς TX και SWR › Διακοπή TX πάνω από SWR)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 μετρήσεις</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>Πόσο πρέπει να μείνει το SWR πάνω από το κατώφλι (0 = δύο υψηλές μετρήσεις στη σειρά, όπως πριν)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>για</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>Προεπιλογή SDR</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>Χρόνος προσωρινής αποθήκευσης ήχου TX TCI που στέλνεται στο πρόγραμμα SDR (tx_stream_audio_buffering). 0 = να μη σταλεί, το πρόγραμμα SDR κρατά τη δική του τιμή. Μην τον χρησιμοποιείτε για διόρθωση της καθυστέρησης RX: το DT του σήματος TX σας θα έβγαινε λάθος.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>Προσωρινή μνήμη ήχου TX:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>Αυτόματη ακολουθία FT8/FT4/FT2: διακοπή της εκπομπής (Ενεργοποίηση TX ανενεργή, το DX call μένει) όταν ο σταθμός που καλείτε δεν αποκωδικοποιήθηκε καθόλου, ούτε προς άλλους σταθμούς, για τόσες συνεχόμενες περιόδους λήψης (0 = ποτέ). Διαφέρει από τις «Επαναλήψεις χωρίς απάντηση»: αυτή αντιλαμβάνεται DX που έσβησε ή έκλεισε.</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>Διακοπή TX αν ο DX δεν αποκωδικοποιηθεί για:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>μετά αναμονή του DX και νέα κλήση όταν αποκωδικοποιηθεί</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Επιλεγμένο: όταν ο DX δεν αποκωδικοποιηθεί για τις παραπάνω περιόδους, η Tx σταματά ως συνήθως και το NBMODES περιμένει αυτόν τον DX (όπως δεξί κλικ στην Ενεργοποίηση TX, πορτοκαλί πλαίσιο): μόλις αποκωδικοποιηθεί ξανά, τον καλεί πάλι, μέχρι να λείψει για ίσες περιόδους ή το πολύ για τον χρόνο του watchdog Tx, και μετά περιμένει ξανά. Μετά από 3 ολόκληρες κλήσεις χωρίς QSO η αναμονή τελειώνει· όσες διακόπηκαν επειδή ο DX δεν αποκωδικοποιούνταν πια δεν μετρούν. Ένα καταγεγραμμένο QSO, η Διακοπή TX, ένα δεξί κλικ στην Ενεργοποίηση TX, η κλήση άλλου σταθμού ή το CQ τελειώνουν την αναμονή. Μη επιλεγμένο (προεπιλογή): η Tx απλώς σταματά.</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>Να επιτρέπεται TX στην ίδια συχνότητα με τον DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: όταν καλείτε τον DX στη δική του συχνότητα και απαντά σε άλλο σταθμό, η Tx δεν σταματά (προεπιλογή). Μη επιλεγμένο: η Tx σταματά, όπως στα WSJT-X και JTDX, για να μην καλυφθεί εκείνο το QSO. Fox/Hound, διαγωνισμοί, Hunt και Multi Answer διατηρούν τη διακοπή.</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>Παύση όσο ο DX δουλεύει άλλο σταθμό</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>Όσο καλείτε τον DX (Tx1/Tx2) κι αυτός δουλεύει άλλο σταθμό, το NBMODES δεν εκπέμπει (η Ενεργοποίηση TX μένει) και συνεχίζει μόνο του όταν τελειώσει εκείνο το QSO (RR73/73/CQ) ή μετά από 4 περιόδους χωρίς να τον ακούσει.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>Κατευθυνόμενο CQ μόνο αν είναι για εμένα</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>Οι αυτόματες απαντήσεις σε CQ (Wait and Pounce, CQ: First/Max Dist...) παραλείπουν κατευθυνόμενα CQ που δεν είναι για εσάς: άλλη ήπειρος (CQ NA από Ευρώπη), CQ DX από τη δική σας ήπειρο, CQ με συχνότητα (CQ 145). Το διπλό κλικ είναι πάντα ελεύθερο.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>Επιπλέον</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>Ήχος στα 12 kHz</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ζητά από το πρόγραμμα SDR ήχο TCI στα 12000 Hz αντί για 48000 Hz: τέσσερις φορές λιγότερα δεδομένα και χωρίς φίλτρο υποδειγματοληψίας, χρήσιμο σε αργά PC. Αν το πρόγραμμα SDR δεν το δεχτεί, το NBMODES συνεχίζει στα 48000 Hz. Ισχύει την επόμενη φορά που ξεκινά ο ήχος TCI.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Διακομιστής TCI για άλλα προγράμματα</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>Τα προγράμματα που μιλούν TCI (logger, πίνακες, skimmer) συνδέονται εδώ: λαμβάνουν τον ήχο RX και την κατάσταση CAT (συχνότητα, τρόπο, split, TX) και, αν επιτρέπεται, ρυθμίζουν τη συχνότητα. Η εκπομπή και ο τρόπος μένουν στο NBMODES. Ανοίξτε τον διακομιστή εδώ ή στα Εργαλεία.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Μείωση Vol TX αν δουλεύει το ALC</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>Αν το ραδιόφωνο αναφέρει το ALC (CAT ή TCI) και αυτό δουλεύει κατά την TX, το NBMODES μειώνει μόνο του το Vol TX: καθαρότερο σήμα. Η ίδια επιλογή με Εργαλεία › Ισχύς TX και SWR.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Προειδοποίηση για ALC πάνω από το μισό</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Κατά την TX, αν το ALC του ραδιοφώνου μείνει πάνω από 50% για 3 δευτερόλεπτα, η γραμμή κατάστασης προειδοποιεί μία φορά ανά εκπομπή: μειώστε το Vol TX (οι ψηφιακοί τρόποι δεν πρέπει να χρησιμοποιούν ALC). Χρειάζονται ισχύς και SWR από CAT</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if power drops under half</source>
+        <translation>Προειδοποίηση αν η ισχύς πέσει κάτω από το μισό</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Κατά την TX, αν η ισχύς από το ραδιόφωνο μείνει κάτω από το μισό της προηγούμενης εκπομπής σε αυτή τη μπάντα για 3 δευτερόλεπτα, η γραμμή κατάστασης προειδοποιεί μία φορά: ελέγξτε κεραία, ενισχυτή και καλώδια</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TX limits per band</source>
+        <translation>Όρια TX ανά μπάντα</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>Το NBMODES προειδοποιεί πριν εκπέμψει εκτός αυτών των ορίων. Προεπιλογή: ολόκληρη η μπάντα (ADIF). Στενέψτε τα σύμφωνα με την άδειά σας· το «Προεπιλογή μπάντας» επαναφέρει ολόκληρη τη μπάντα.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band default</source>
+        <translation>Προεπιλογή μπάντας</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>Μπάντα:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>from</source>
+        <translation>από</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>to</source>
+        <translation>έως</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 και JT6M: CW ID με το 73, ακόμη και με «CW ID μετά το 73» ανενεργό</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>Στα FSK441 και JT6M το μήνυμα 73 φέρει το σήμα σας σε CW στα τελευταία δευτερόλεπτα της περιόδου. Ενεργό από προεπιλογή· ανενεργό = μόνο αν είναι επιλεγμένο το «CW ID μετά το 73»</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>Η συχνότητα RX ακολουθεί τον DX αν μετακινηθεί (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>Αν ο σταθμός στο DX Call εκπέμπει μακριά από τη συχνότητα RX, η συχνότητα RX πηγαίνει σ&apos; αυτόν και η γραμμή του στο δεξί παράθυρο. Η συχνότητα TX δεν αλλάζει</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: QSY μεταξύ 144.360 και 144.370</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>Μπαίνοντας στο FSK441 από το MSK144 στα 144.360, το ραδιόφωνο πάει στα 144.370 και επιστρέφει στα 144.360 όταν γυρίσετε στο MSK144. Διαφορετική συχνότητα (sked) δεν αγγίζεται ποτέ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Φραγή TX αν εκπέμπει άλλη εγκατάσταση</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>Για δύο ή περισσότερα NBMODES (με εκκίνηση --rig-name) που μοιράζονται κεραία, ενισχυτή ή μπάντα: μια εγκατάσταση δεν ξεκινά ποτέ εκπομπή όσο εκπέμπει άλλη της ίδιας ομάδας κλειδώματος. Η ίδια επιλογή με Εργαλεία › Κλείδωμα TX μεταξύ εγκαταστάσεων</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Μόνο οι εγκαταστάσεις της ίδιας ομάδας μπλοκάρουν η μία την άλλη (τα κεφαλαία και τα κενά στα άκρα δεν μετρούν)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Ομάδα κλειδώματος:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Send 73 after RR73</source>
+        <translation>Αποστολή 73 μετά το RR73</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>Αυτόματη ακολουθία FT8/FT4/FT2: μετά το RR73 σας στείλτε και 73 (όπως το WSJT-X). Ανενεργό: το QSO τελειώνει με RR73. Η ίδια επιλογή με Βοηθήματα › FT8/FT4 στο μενού</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>Τέλος του QSO (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TCI server on</source>
+        <translation>Διακομιστής TCI ενεργός στη θύρα</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Ο ίδιος διακόπτης με Εργαλεία › Διακομιστές για άλλα προγράμματα. Αν η θύρα είναι κατειλημμένη, ο διακομιστής μένει κλειστός και το λέει το κύριο παράθυρο</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Other servers for other programs</source>
+        <translation>Άλλοι διακομιστές για άλλα προγράμματα</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>διακομιστής rigctld (Hamlib NET rigctl), θύρα</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>Τα logger και άλλα προγράμματα χρησιμοποιούν το μοντέλο Hamlib 2 (NET rigctl) στο 127.0.0.1: διαβάζουν και ρυθμίζουν τη συχνότητα του NBMODES χωρίς να ανοίγουν τη θύρα CAT του ραδιοφώνου. Το PTT μένει στο NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>Νέα θύρα ισχύει από την επόμενη εκκίνηση του NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>(new port: at the next start)</source>
+        <translation>(νέα θύρα: στην επόμενη εκκίνηση)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>DX cluster server (telnet), port</source>
+        <translation>διακομιστής DX cluster (telnet), θύρα</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Διακομιστής telnet DX cluster: spot «DX de» των σταθμών που αποκωδικοποιούνται εδώ και από το ραδιόφωνο, για N1MM+, DXLog, Log4OM… (συνδέστε το logger στο 127.0.0.1 και σε αυτή τη θύρα). Ο ίδιος σταθμός στην ίδια μπάντα γίνεται spot το πολύ ανά 5 λεπτά</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>και από το δίκτυο</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Μπορούν να συνδεθούν και άλλοι υπολογιστές του τοπικού δικτύου (τα Windows μπορεί να ζητήσουν άδεια στο τείχος προστασίας)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Προειδοποίηση όταν καλείτε ήδη δουλεμένο σταθμό (μπάντα και τρόπο)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Μετά από διπλό κλικ σε αποκωδικοποίηση, η γραμμή κατάστασης λέει αν το σήμα υπάρχει ήδη στο log σε αυτή τη μπάντα και τρόπο. Μόνο προειδοποίηση: η κλήση συνεχίζεται κανονικά</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Ημερήσιο αντίγραφο του log (τελευταίες 14 ημέρες)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Κάθε μέρα, και μετά κάθε ώρα, το log ADIF και το wsjtx.log αντιγράφονται στον φάκελο log-copies (ένας φάκελος την ημέρα, κρατούνται οι 14 τελευταίοι)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>Αποστολή log (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>Αποστολή κάθε QSO στο QRZ Logbook</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Μόλις αποθηκεύσετε ένα QSO, στέλνεται στο QRZ.com. Χρειάζεται το κλειδί του Logbook σας: την πρώτη φορά το NBMODES το ζητά και το κρατά στην κλειδοθήκη του συστήματος</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to Club Log</source>
+        <translation>Αποστολή κάθε QSO στο Club Log</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Μόλις αποθηκεύσετε ένα QSO, στέλνεται στο Club Log. Χρειάζεται τα στοιχεία σύνδεσης Club Log: την πρώτη φορά το NBMODES τα ζητά και τα κρατά στην κλειδοθήκη του συστήματος</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL και ημερήσιες λήψεις</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>found by itself</source>
+        <translation>βρίσκεται μόνο του</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe για την αποστολή του log στο LoTW. Κενό: το NBMODES το βρίσκει μόνο του</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Πού είναι το TQSL (TrustedQSL);</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL program:</source>
+        <translation>Πρόγραμμα TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL station location:</source>
+        <translation>Station location του TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>asked at the first upload</source>
+        <translation>ζητείται στην πρώτη αποστολή</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>Όνομα της Station Location στο TQSL με την οποία υπογράφονται τα QSO που στέλνονται στο LoTW</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Ενημέρωση CALL3.TXT και LoTW κάθε μέρα</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Μία φορά την ημέρα κατεβάζει μόνο του τους locators και τη λίστα χρηστών LoTW.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Συμπλήρωση ελλιπών locators από το G7VRD</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>Για αποκωδικοποιημένα σήματα που λείπουν από το CALL3.TXT ή έχουν μόνο locator 4 χαρακτήρων, ζητά από το δημόσιο API του G7VRD τον locator 6 χαρακτήρων (το πολύ 40 το λεπτό, μία φορά την ημέρα ανά σήμα) και τον γράφει στο CALL3.TXT.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Rotator</source>
+        <translation>Rotator</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>Στροφή της κεραίας με διπλό κλικ σε αποκωδικοποίηση</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>Διπλό κλικ σε αποκωδικοποίηση: ο rotator στρέφει την κεραία στο αζιμούθιο του σταθμού</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Protocol:</source>
+        <translation>Πρωτόκολλο:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Host:</source>
+        <translation>Host:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Port:</source>
+        <translation>Θύρα:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Antenna lobe (half width):</source>
+        <translation>Λοβός κεραίας (μισό πλάτος):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>Μετά τη στροφή, η γραμμή κατάστασης προειδοποιεί αν ο σταθμός είναι εκτός λοβού της κεραίας</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteor scatter: στείλτε τον rotator σε HOT A ή HOT B αντί για την ευθεία διόπτευση</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Στα MSK144, FSK441, JT6M, JTMS και ISCAT στέλνει τον rotator σε HOT A ή HOT B αντί για την ευθεία διόπτευση</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hot spot:</source>
+        <translation>Hot spot:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Αυτόματο (καλύτερη πλευρά για σποραδικούς μετεωρίτες τώρα)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (αριστερά της διαδρομής)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (δεξιά της διαδρομής)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Πίνακας AMS Bulletin 203 (όπως το WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Γεωμετρική: απόσταση από τη γραμμή της διαδρομής</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Method:</source>
+        <translation>Μέθοδος:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Απόσταση των hot spot από το μέσο της διαδρομής, σε ορθή γωνία (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance from the path:</source>
+        <translation>Απόσταση από τη διαδρομή:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Trail height:</source>
+        <translation>Ύψος ίχνους:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Μέσο ύψος των ιχνών των μετεωριτών (στρώμα E): αλλάζει μόνο την εμφανιζόμενη ανύψωση, όχι το αζιμούθιο</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Theme:</source>
+        <translation>Θέμα:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Χρώματα όλου του προγράμματος. Αλλάζει αμέσως, χωρίς επανεκκίνηση. Η ίδια επιλογή με Προβολή › Εμφάνιση › Θέμα</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Country prefix beside the name</source>
+        <translation>Πρόθεμα χώρας δίπλα στο όνομα</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Γράφει το πρόθεμα της χώρας πριν από το όνομα στις αποκωδικοποιημένες γραμμές (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Menu tooltips</source>
+        <translation>Συμβουλές μενού</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Δείχνει αυτές τις εξηγήσεις όταν ο δείκτης μένει πάνω σε μια καταχώριση μενού.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Αυτόματο Hound όταν ακούγεται Fox</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>Σε κανονικό FT8, όταν αποκωδικοποιηθεί Fox DXpedition, περνά σε Hound χωρίς να αλλάξει τη συχνότητα του ραδιοφώνου και επιστρέφει στο κανονικό FT8 όταν τελειώσει το QSO με τον Fox. Η TX δεν ενεργοποιείται ποτέ αυτόματα.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Αναγνώριση SuperFox σε κανονικό FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>Σε κανονικό FT8 δοκιμάζει και τον αποκωδικοποιητή SuperFox στις πρώτες (ζυγές) περιόδους. Χρησιμοποιεί λίγη περισσότερη CPU κάθε 30 δευτερόλεπτα.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NTP server:</source>
+        <translation>Διακομιστής NTP:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>Διακομιστής με τον οποίο συγκρίνεται το ρολόι του PC (το δεξί κλικ στο ρολόι δίνει την ίδια επιλογή)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>Αυτόματη διόρθωση ρολογιού του NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Διορθώνει μόνο του τον χρόνο που χρησιμοποιεί το NBMODES: από NTP ή από το DT των αποκωδικοποιήσεων όταν δεν απαντά διακομιστής NTP. Το ρολόι των Windows δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Waterfall drawing:</source>
+        <translation>Σχεδίαση καταρράκτη:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Αυτόματο (GPU αν είναι κατάλληλη)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the GPU</source>
+        <translation>Πάντα με την GPU</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the CPU</source>
+        <translation>Πάντα με την CPU</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Ποιος σχεδιάζει τον καταρράκτη: η κάρτα γραφικών ή ο επεξεργαστής. Αλλάξτε το μόνο αν ο καταρράκτης κομπιάζει.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Late phase: MSHV engine</source>
+        <translation>Καθυστερημένη φάση: μηχανή MSHV</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>Χρησιμοποιείται μόνο με ενεργή την καθυστερημένη φάση (μενού Αποκωδικοποίηση). Ανενεργό εξοικονομεί CPU σε παλιά PC</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: μέγ. αποκωδικοποιήσεις ανά περίοδο:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>Το JT65 σταματά μετά από τόσες αποκωδικοποιήσεις σε μια περίοδο (όπως το «Max decoded signals» του MSHV): σε αργούς υπολογιστές ο αποκωδικοποιητής τελειώνει εγκαίρως. Όλες = χωρίς όριο</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Χρήση και του ADIF άλλου προγράμματος (μόνο ανάγνωση)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>Τα QSO των WSJT-X, JTDX, MSHV ή του log του σταθμού σας μετρούν κι αυτά ως ήδη δουλεμένα, σε κάθε μπάντα και τρόπο, σύμφωνα με τους κανόνες που διαλέξατε. Το αρχείο μόνο διαβάζεται: τα νέα QSO πηγαίνουν μόνο στο log του NBMODES και τα QSO αυτού του αρχείου δεν στέλνονται ποτέ σε διαδικτυακές υπηρεσίες.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Αρχείο ADIF του άλλου προγράμματος</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Επιλογή αρχείου…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Αυτό είναι το log του NBMODES: χρησιμοποιείται ήδη.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC κλειστό μέσω CAT στους τρόπους MS</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Μπαίνοντας σε MSK144, FSK441, JT6M, JTMS ή ISCAT, το NBMODES στέλνει στο ραδιόφωνο την εντολή να κλείσει το AGC (Hamlib: IC-7300, IC-9700, IC-7610 και άλλα ραδιόφωνα που τη δέχονται). Μη επιλεγμένο: εμφανίζεται αντί γι&apos; αυτό υπενθύμιση, εκτός αν είχε επιλεγεί «Να μην εμφανιστεί ξανά». Η ίδια επιλογή με το κουμπί «Κλείσιμο AGC μέσω CAT» της υπενθύμισης.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: άμεση απάντηση και σε καθυστερημένες</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Όταν μια αποκωδικοποίηση FT4 φτάνει αφού έχει αρχίσει η περίοδος Tx σας. Μη επιλεγμένο (προεπιλογή): η Tx ξεκινά έως 1,8 s μέσα στην περίοδο, αργότερα περιμένει την επόμενη περίοδο Tx, 15 s μετά. Επιλεγμένο: η Tx ξεκινά έως περίπου 2,3 s (λίγο λιγότερο με μεγαλύτερη καθυστέρηση Tx). Λείπει η αρχή του μηνύματος: ένας DX που σας ακούει καλά μπορεί να το αποκωδικοποιήσει, ένας ασθενής ίσως όχι. Ένα RR73 ή 73 που στάλθηκε έτσι επαναλαμβάνεται ολόκληρο στην επόμενη περίοδο Tx.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2820,6 +3861,16 @@ Error: %2 - %3</source>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Αυτή η γραμμή είναι από το προηγούμενο προφίλ: λαμβάνεται μόνο το σήμα κλήσης, δεν εκπέμπεται τίποτα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ Αμφίβολη αποκωδικοποίηση: ο έλεγχος ψευδών αποκωδικοποιήσεων (N2) θεωρεί ότι η γραμμή είναι πιθανόν ψευδής (σήμα, χρονική απόκλιση, σήμα κλήσης, χώρα ή locator δεν ταιριάζουν). Μόνο σημειώνεται, ποτέ δεν αφαιρείται: ελέγξτε την πριν απαντήσετε. Αν ο σταθμός ακουστεί ξανά, ο έλεγχος μαθαίνει ότι ήταν αληθινός.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ Ύποπτη γραμμή: στους τρόπους κειμένου meteor scatter (χωρίς έλεγχο σφαλμάτων) μια γραμμή με λιγότερα από δύο σήματα κλήσης είναι συχνά θόρυβος. Μόνο σημειώνεται, ποτέ δεν αφαιρείται: ελέγξτε την πριν απαντήσετε.</translation>
     </message>
 </context>
 <context>
@@ -4539,6 +5590,15 @@ Error: %2 - %3</source>
         <source>setting PTT off</source>
         <translation>απενεργοποίηση PTT</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. Η θύρα του ραδιοφώνου κρατείται από άλλο πρόγραμμα ή από αντίγραφο του NBMODES που δεν έκλεισε: βγάλτε το καλώδιο USB του ραδιοφώνου για λίγα δευτερόλεπτα (ή επανεκκινήστε τα Windows).</translation>
+    </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>ρύθμιση λειτουργίας δορυφόρου</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -4729,6 +5789,14 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: το ραδιόφωνο αρνήθηκε να εκπέμψει</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: το ραδιόφωνο αρνήθηκε τη λειτουργία δορυφόρου</translation>
+    </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: το split είναι ενεργό στο ραδιόφωνο και αρνείται να το κλείσει</translation>
     </message>
 </context>
 <context>
@@ -5187,6 +6255,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation>Μη αναμενόμενο αποκλειστικό παράθυρο: %1</translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>Έληξε ο χρόνος μετά από 60 δευτερόλεπτα.</translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5622,6 +6694,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation>Μη αναμενόμενο αποκλειστικό παράθυρο: %1</translation>
     </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>Το παράθυρο δεν αντιλήφθηκε ότι έφτανε ήχος λήψης JTTY.</translation>
+    </message>
 </context>
 <context>
     <name>LogQSO</name>
@@ -5957,6 +7033,16 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>Σφάλμα: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>Συχνότητα TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Συχνότητα όπου εκπέμψατε (MHz): το πεδίο FREQ του log. Για δορυφόρους είναι η uplink. Μόνο ανάγνωση.</translation>
     </message>
 </context>
 <context>
@@ -8819,7 +9905,6 @@ Double-click to reset to the standard 73 message</source>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -8870,7 +9955,6 @@ Double-click to reset to the standard 73 message</source>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Διακοπή Tx, εγκατάλειψη QSO, καθαρισμός ουράς επόμενων κλήσεων&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online οδηγός χρήσης (Alt: εκπομπή Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Σημείωση πνευματικών δικαιωμάτων&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Σχετικά με το WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Άνοιγμα παραθύρου ρυθμίσεων (Alt: εκπομπή Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Εμφάνιση συντομεύσεων πληκτρολογίου (Alt: εκπομπή Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -12106,11 +13190,6 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, τάξη OSD 0–3 · πάντα ενεργό</translation>
     </message>
@@ -12416,7 +13495,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3716"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation>Μείωση Vol TX όταν λειτουργεί το ALC του πομποδέκτη</translation>
+        <translation>Μείωση Vol TX αν δουλεύει το ALC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3730"/>
@@ -12514,8 +13593,8 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Για κάθε περίοδο FT8: σύνολο αποκωδικοποιήσεων και πόσες προήλθαν από τα τρία περάσματα του WSJT-X beta8, τον αποκωδικοποιητή SD και το LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Για κάθε περίοδο FT8: σύνολο αποκωδικοποιήσεων και πόσες προήλθαν από τα τρία περάσματα του WSJT-X beta8, τον αποκωδικοποιητή SD και το LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12621,11 +13700,6 @@ There is never an average between different pings or periods.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4323"/>
         <source>Multi Answer options…</source>
         <translation>Επιλογές Multi Answer…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Όψιμη φάση FT8/FT4 (3η αποκωδικοποίηση: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -17558,6 +18632,3796 @@ This cannot be undone.</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
     </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Όψιμη φάση FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, μετρική Bessel (στενά σήματα)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Ρυθμίσεις των προηγούμενων ημερών…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Ελαφρύς ή πλήρης αποκωδικοποιητής FT8…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Ο ήχος έρχεται επίσης από TCI: θα επιστρέψει μόνος του.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
+        <source>TX in %1 s</source>
+        <translation>TX σε %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1880"/>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>Το ραδιόφωνο εκπέμπει, αλλά όχι το NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1882"/>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>Έμεινε ανοιχτό το MOX ή κάποιο άλλο πρόγραμμα; Αν συνεχίσει, το NBMODES σταματά την εκπομπή μετά από 20 δευτερόλεπτα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1884"/>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>Το NBMODES έστειλε τη διακοπή στο ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1885"/>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>Το ραδιόφωνο δεν υπακούει στη διακοπή: επαναφέρετέ το στη λήψη με το χέρι.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>Η εκπομπή δεν ξεκίνησε: το ραδιόφωνο δεν είναι συνδεδεμένο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Other active alerts: %1</source>
+        <translation>Άλλες ενεργές ειδοποιήσεις: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started</source>
+        <translation>Η εκπομπή δεν ξεκίνησε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>το ραδιόφωνο δεν είναι συνδεδεμένο. Ελέγξτε ότι είναι ανοιχτό και τις ρυθμίσεις στο Ρυθμίσεις › Ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>το ραδιόφωνο είναι συνδεδεμένο αλλά δεν δίνει τη συχνότητά του: επιλέξτε τη μπάντα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>the radio is not connected</source>
+        <translation>το ραδιόφωνο δεν είναι συνδεδεμένο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>Το ραδιόφωνο δεν απαντά: αυτή είναι η τελευταία συχνότητα που χρησιμοποιήθηκε. Ελέγξτε την πριν στείλετε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Διπλό: το %1 υπάρχει ήδη στο log στις %2 %3 (πριν από %4 λεπτά). Το QSO καταγράφηκε κανονικά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Το ραδιόφωνο μένει σε %1 και δεν δέχεται %2: η εκπομπή σταμάτησε. Ελέγξτε τον τρόπο στο ραδιόφωνο και πατήστε Ενεργοποίηση TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>Το ραδιόφωνο μένει σε USB και δεν δέχεται DATA: η εκπομπή σταμάτησε. Αν το ραδιόφωνό σας δεν έχει τρόπο DATA, επιλέξτε USB στις Ρυθμίσεις, Ραδιόφωνο, και πατήστε Ενεργοποίηση TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Το ραδιόφωνο ήταν σε %1: το NBMODES το επανέφερε σε %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>ραδιόφωνο εκτός κάθε μπάντας</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>Το ραδιόφωνο είναι στα %1 MHz, εκτός κάθε ραδιοερασιτεχνικής μπάντας: η εκπομπή, το Multi Answer και το Hunt σταμάτησαν. Επιστρέψτε σε μια μπάντα και ενεργοποιήστε τα ξανά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal εκτός ραδιοερασιτεχνικών μπαντών: η εκπομπή σταμάτησε. Το Multi Answer και το Hunt μένουν όπως είναι: επιλέξτε μια μπάντα και πατήστε Ενεργοποίηση TX για να συνεχίσετε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Το ραδιόφωνο ήταν σε τρόπο ακατάλληλο για ψηφιακούς τρόπους: η εκπομπή σταμάτησε και το ραδιόφωνο επανήλθε στον ψηφιακό του τρόπο. Πατήστε Ενεργοποίηση TX για να συνεχίσετε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>Το NBMODES χρησιμοποιούσε πολλή μνήμη (%1 MB): οι παλιότερες γραμμές των πλαισίων αποκωδικοποίησης και η cache της καθυστερημένης αποκωδικοποίησης καθαρίστηκαν. Όλα συνεχίζουν να δουλεύουν.</translation>
+    </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>Ετοιμάζεται η λίστα σημάτων κλήσης…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Cluster Telnet…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / εντολές…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Δεδομένα αεροσκαφών (ανταλλαγή με τις υπηρεσίες)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>Πηγή VHF e Superiori (αρχείο .feed)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Τροφοδοσία ραδιοφώνου</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Ενεργοποίηση του ραδιοφώνου</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>Επανασυνδέει το CAT και ζητά από το ραδιόφωνο να ανοίξει (Hamlib, εγγενές CAT Kenwood/Yaesu, TCI). Πολλά ραδιόφωνα χάνουν τη θύρα USB όταν σβήνουν: τότε δεν μπορεί να λειτουργήσει.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Απενεργοποίηση του ραδιοφώνου…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Σβήνει το ραδιόφωνο μέσω CAT και κλείνει το CAT. Ποτέ κατά την TX ή με ενεργοποιημένη TX, ποτέ όσο το NBMODES μοιράζεται το ραδιόφωνο. Hamlib και εγγενές CAT σε σειριακή ή USB θύρα.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Αυτή η σύνδεση CAT δεν μπορεί να ανοίξει το ραδιόφωνο από το NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Ενεργοποίηση του ραδιοφώνου: το CAT επανασυνδέεται…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Να σβήσει το ραδιόφωνο τώρα;</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>Το CAT θα κλείσει. Για να ξαναχρησιμοποιήσετε το ραδιόφωνο: Εργαλεία › Τροφοδοσία ραδιοφώνου › Ενεργοποίηση του ραδιοφώνου, ή ανοίξτε το με το χέρι και πατήστε OK στις Ρυθμίσεις ή το κουμπί συχνότητας.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Στάλθηκε εντολή απενεργοποίησης στο ραδιόφωνο, το CAT έκλεισε</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>Το ραδιόφωνο είναι ήδη συνδεδεμένο, εκπέμπει ή μοιράζεται με άλλα προγράμματα.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>Το CAT δεν μπόρεσε να ανοίξει ξανά</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>Το ραδιόφωνο δεν σβήστηκε</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: δεν έχει δοκιμαστεί ακόμη στον αέρα με το NBMODES, γι&apos; αυτό είναι προς το παρόν κλειστό. Κλικ για περισσότερα και για ενεργοποίηση παρ&apos; όλα αυτά (πειραματικό).</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>Το %1 δεν έχει δοκιμαστεί ακόμη στον αέρα και είναι κλειστό: μπορείτε να το ενεργοποιήσετε από το μενού Λειτουργία ή στις Ρυθμίσεις &gt; Γενικά</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>Η προβολή EME είναι κλειστή: τα Q65 και JT65 δεν έχουν δοκιμαστεί ακόμη στον αέρα και είναι κλειστά. Μπορείτε να τα ενεργοποιήσετε από το μενού Λειτουργία ή στις Ρυθμίσεις &gt; Γενικά.</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 δεν έχει δοκιμαστεί ακόμη στον αέρα</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Το &lt;b&gt;%1&lt;/b&gt; δεν έχει δοκιμαστεί ακόμη στον αέρα με το NBMODES, γι&apos; αυτό προς το παρόν μένει κλειστό.&lt;/p&gt;&lt;p&gt;Παρακαλούμε κάντε υπομονή: θα ενεργοποιηθεί μόλις δοκιμαστεί στον αέρα. Αν θέλετε να βοηθήσετε, δοκιμάστε το και στείλτε τις αναφορές σας (τι δουλεύει, τι όχι, το αναλυτικό log) στο &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, και στηρίξτε το έργο στο &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Ευχαριστούμε!&lt;/p&gt;&lt;p&gt;Μπορείτε να το ενεργοποιήσετε και τώρα ως πειραματικό τρόπο. Μένει ενεργό· μπορείτε να το ξανακλείσετε στις Ρυθμίσεις &amp;gt; Γενικά.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>Ενεργοποίηση παρ&apos; όλα αυτά (πειραματικό)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>Το %1 είναι ξανά κλειστό (Ρυθμίσεις &gt; Γενικά): αλλαγή σε FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>Το %1 δεν έχει δοκιμαστεί ακόμη στον αέρα και είναι κλειστό: εκκίνηση σε %2. Μπορείτε να το ενεργοποιήσετε από το μενού Λειτουργία ή στις Ρυθμίσεις &gt; Γενικά.</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY στα %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>Το sked τελείωσε μετά από %1 λεπτά: η Tx απενεργοποιήθηκε</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Sked: η περίοδος Tx μένει %1 μέχρι το τέλος του sked (κουμπί Sked στην οθόνη MS)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>μεγάλο</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>σύντομο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>Μακροεντολές MS (όπως το MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>Μακροεντολές</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>Μακροεντολές των τρόπων MS, όπως στο MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>Διαγωνισμός</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>Μετάβαση σε τρόπο JTTY: ελεύθερη πληκτρολόγηση, όπως στο RTTY</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>Σχετικά με το WSJT-X™</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (Αποκωδικοποίηση μετά την καθυστέρηση EME): το Tx4 μένει RRR, το RR73 δεν χρησιμοποιείται στην EME</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: ενεργά το RRR και η Tx μέχρι να ληφθεί 73. Είναι ενεργό το &quot;Απενεργοποίηση Tx μετά την αποστολή 73&quot;: στην EME το 73 μπορεί να χρειαστεί να σταλεί πάνω από μία φορά</translation>
+    </message>
+    <message>
+        <source>Network Error</source>
+        <translation>Σφάλμα δικτύου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>Πίσω στο CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>Πίσω στη συχνότητα CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz, %2, TX %3 Hz / RX %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>Πίσω στη συχνότητα όπου καλέσατε CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>Συχνότητα CQ: %1. Όχι κατά την εκπομπή, το tune ή με ενεργοποιημένη TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>Συχνότητα CQ: %1. Καλέσατε CQ σε άλλη μπάντα: αλλάξτε πρώτα μπάντα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>Συχνότητα CQ: %1. Καλέσατε CQ σε άλλο τρόπο: αλλάξτε πρώτα τρόπο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>Ήδη στη συχνότητα CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>Πίσω στη συχνότητα όπου καλέσατε CQ. Απομνημονεύεται όταν εκπέμπεται CQ: καμία ακόμη</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>Πίσω στη συχνότητα CQ %1 MHz</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Απόκρυψη μηνυμάτων που εκπέμφθηκαν μερικώς</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Πρόθεμα χώρας δίπλα στο όνομα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Κάρτες κατάστασης και επιλογών λήψης σε ξεχωριστό παράθυρο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>Εμφανίζει τις κάρτες Κατάσταση, Ουρές και λίστες και Επιλογές λήψης σε δικό τους παράθυρο, που μπορείτε να μετακινήσετε οπουδήποτε (και στις συμπαγείς, MSHV και JTDX προβολές)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: με 100 Hz η αποκωδικοποίηση είναι ταχύτερη</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: χρησιμοποιήστε 0 εκτός αν το σήμα ολισθαίνει (aircraft scatter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Το Mac έχει λίγη μνήμη: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Ο αποκωδικοποιητής δεν ξεκίνησε μετά από %1 προσπάθειες.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>σχεδιάζεται από την CPU: με την GPU η μνήμη συνέχιζε να αυξάνεται (μέχρι να κλείσει το πρόγραμμα)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>Με την GPU ο καταρράκτης καταλάμβανε συνεχώς μνήμη (%1 MB περισσότερα): τώρα σχεδιάζεται από την CPU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>Καμία συχνότητα για τη μπάντα %1 στο %2: προσθέστε μία στο Αρχείο › Ρυθμίσεις › Συχνότητες.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>Το ραδιόφωνο δεν έχει επιβεβαιώσει τα %1 MHz (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>Το ραδιόφωνο δεν πήγε στα %1 MHz (%2): είναι ακόμη στα %3 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: τα MAIN και SUB δεν μπορούν να είναι στην ίδια μπάντα. Αν το %2 είναι στον δέκτη SUB, αντιμεταθέστε MAIN/SUB στο ραδιόφωνο (ή πηγαίνετε το SUB σε άλλη μπάντα) και κάντε ξανά κλικ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: τα 23 cm χρειάζονται την προαιρετική μονάδα 23 cm· τα MAIN και SUB δεν μπορούν επίσης να είναι στην ίδια μπάντα (αντιμεταθέστε MAIN/SUB στο ραδιόφωνο και κάντε ξανά κλικ).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>Ελέγξτε ότι το ραδιόφωνο έχει αυτή τη μπάντα και τη δέχεται μέσω CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Η Tx δεν ξεκίνησε: το dial Tx %1 MHz απέχει %2 kHz από το dial Rx %3 MHz (όριο %4 kHz). Η συχνότητα Tx στάλθηκε ξανά· ελέγξτε τη Λειτουργία split (Ρυθμίσεις › Ραδιόφωνο) και το VFO B στο rig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Η Tx δεν ξεκίνησε: το dial Tx %1 MHz απέχει %2 kHz από το dial Rx %3 MHz (όριο %4 kHz). Ελέγξτε τη Λειτουργία split (Ρυθμίσεις › Ραδιόφωνο) και το VFO B στο rig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>Το spot %1 δεν λήφθηκε: το Tune είναι ενεργό</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Spot %1: η Ενεργοποίηση TX κλείστηκε πριν από το QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Spot %1: η Ενεργοποίηση TX κλείστηκε· το μήνυμα στον αέρα ολοκληρώνει την περίοδό του και μετά QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10672"/>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>Η Tx δεν ξεκίνησε: στα %1 s δεν μένει χρόνος σε αυτή την περίοδο· ολόκληρο το μήνυμα θα βγει στην επόμενη περίοδο Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10712"/>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>Η Tx ξεκίνησε αργά, στα %1 s της περιόδου: αυτός ο γύρος δύσκολα θα αποκωδικοποιηθεί, ολόκληρο το μήνυμα θα βγει στην επόμενη περίοδο Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>Ο επιλεγμένος σταθμός εκπέμπει σε αυτή την ίδια περίοδο: η Tx σταματά τώρα, το &quot;%1&quot; θα βγει στην επόμενη περίοδο Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="209"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>Η Tx άλλαξε στον αέρα: στέλνεται τώρα &quot;%1&quot;. Πολύ αργά σε αυτή την περίοδο για να αποκωδικοποιηθεί: ολόκληρο το μήνυμα θα βγει στην επόμενη περίοδο Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="212"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>Η Tx άλλαξε στον αέρα: στέλνεται τώρα &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Η εκπομπή σταμάτησε: ενεργοποιήστε την ξανά όταν επιστρέψει ο ήχος.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>Εκπομπή N1MM Logger+</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>Διακομιστής UDP, για JTAlert, GridTracker και τα προγράμματα log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP port already in use</source>
+        <translation>Η θύρα UDP χρησιμοποιείται ήδη</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Η θύρα %1 (%2) χρησιμοποιείται ήδη από άλλο NBMODES ανοιχτό σε αυτό το PC: «%3».
+
+Δύο αντίγραφα στην ίδια θύρα ανακατεύουν τα δεδομένα τους στο πρόγραμμα που τα λαμβάνει. Το NBMODES προτείνει τη θύρα %4, που δεν χρησιμοποιεί κανένα άλλο NBMODES. Αν την αλλάξετε, ρυθμίστε την ίδια θύρα στο πρόγραμμα που λαμβάνει τα δεδομένα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Use port %1</source>
+        <translation>Χρήση της θύρας %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Another port...</source>
+        <translation>Άλλη θύρα...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Keep port %1</source>
+        <translation>Διατήρηση της θύρας %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>New port for: %1</source>
+        <translation>Νέα θύρα για: %1</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>Χάθηκε ήχος: τα τελευταία %1 s της περιόδου έφτασαν αργά και δεν αποκωδικοποιήθηκαν. Αιτίες: PC πολύ απασχολημένο, κάρτα ήχου ή USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>Το ραδιόφωνο δεν απαντά: είναι ανοιχτό; Είναι σωστά το καλώδιο και η θύρα; Χρησιμοποιεί τη θύρα του άλλο πρόγραμμα (Ham Radio Deluxe, Log4OM, N1MM...);</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>Μετά το πρώτο λεπτό δοκιμάζει κάθε 30 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>Ο ήχος λήψης έρχεται από τον ήχο TCI του ραδιοφώνου (Ρυθμίσεις › Ήχος, «TCI audio RX»), οπότε το «Λήψη από το SDR» δεν έχει αποτέλεσμα. Για να αποκωδικοποιήσετε το I/Q του SDR επιλέξτε «Ενεργοποίηση διπλής ακρόασης», ή ανοίξτε Εργαλεία › Ευρεία ακρόαση HF (SDR), ή ξετσεκάρετε το «TCI audio RX».</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>Ο ήχος λήψης είναι σιωπηλός</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>Φτάνει ήχος από %1, αλλά είναι σιωπηλός εδώ και %2 s και δεν μπορεί να αποκωδικοποιηθεί τίποτα. Ελέγξτε το ραδιόφωνο (ανοιχτό, squelch ανοιχτό), το καλώδιο, την είσοδο (η σωστή, όχι σε σίγαση) και ότι τα Vol RX και AGC δεν είναι στο ελάχιστο.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Ελέγξτε και τις ρυθμίσεις συστήματος, Απόρρητο › Μικρόφωνο: πρέπει να επιτρέπεται στα προγράμματα να το χρησιμοποιούν.</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>Τυπ. μηνύματα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>Εκτελείται ήδη εισαγωγή QSO: περιμένετε να τελειώσει</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>Ένα QSO είναι σε εξέλιξη ή η TX είναι ενεργοποιημένη.
+
+Η εισαγωγή εκτελείται στο παρασκήνιο και δεν σταματά την αποκωδικοποίηση ή την TX, αλλά σε αργό PC μπορεί να πάρει χρόνο. Εισαγωγή τώρα;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Importing QSOs from %1…</source>
+        <translation>Εισαγωγή QSO από %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4116"/>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: μακροεντολές για κλήση CQ και δούλεμα των σταθμών που απαντούν (F1-F8, Shift+F1-F8).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4122"/>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4147"/>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: μακροεντολές για απάντηση σε σταθμό που καλεί CQ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4153"/>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4178"/>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: μακροεντολές για μια συνηθισμένη συνομιλία. Προαιρετικά βάζει το σήμα σας μπροστά από μήνυμα που δεν το περιέχει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4184"/>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4231"/>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Μόνο στο ύφος Chat: σε μήνυμα που δεν περιέχει το σήμα σας μπαίνει μπροστά «ΤΟΣΗΜΑΣΑΣ: », ώστε όποιος το διαβάζει να ξέρει ποιος στέλνει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4234"/>
+        <source>MyCall: prefix</source>
+        <translation>MyCall: πρόθεμα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="97"/>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>Εγκαταστάθηκε με το πακέτο .deb: οι ενημερώσεις έρχονται από τη διαχείριση ενημερώσεων της διανομής σας (Update Manager, Software Updater ή «sudo apt update &amp;&amp; sudo apt upgrade») αφού προστεθεί το αποθετήριο του NBMODES, δείτε το εγχειρίδιο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="101"/>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Εγκαταστάθηκε με το πακέτο Arch: οι ενημερώσεις έρχονται με «sudo pacman -Syu» (ή το Pamac) αφού προστεθεί το αποθετήριο του NBMODES, δείτε το εγχειρίδιο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="104"/>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: ενημερώστε το με AppImageUpdate ή Gear Lever</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>Έλεγχος %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>Η έκδοση %1 κατέβηκε και επαληθεύτηκε: αναμένει το OK σας</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>Η έκδοση %1 κατέβηκε και επαληθεύτηκε: ενεργοποιήστε τις αυτόματες ενημερώσεις για να εγκατασταθεί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>Η έκδοση %1 είναι έτοιμη: θα ερωτηθείτε ξανά στην επόμενη εκκίνηση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>Ενημέρωση NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>Το NBMODES %1 κατέβηκε και επαληθεύτηκε (SHA-256).
+
+Εγκατάσταση τώρα; Το NBMODES επανεκκινεί με το ίδιο ραδιόφωνο μόλις δεν εκπέμπετε και η Ενεργοποίηση TX είναι κλειστή για 2 λεπτά.
+
+Αργότερα: θα ερωτηθείτε ξανά στην επόμενη εκκίνηση.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Ποντίκι και πληκτρολόγιο πρέπει επίσης να είναι ακίνητα: το NBMODES σας προειδοποιεί ένα λεπτό πριν επανεκκινήσει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>Σε ένα λεπτό το NBMODES κλείνει και επανεκκινεί μόνο του με την έκδοση %1. Κουνήστε το ποντίκι για αναβολή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>Εγκατάσταση τώρα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>η διεύθυνση δεν επιτρέπεται</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>ήρθε ιστοσελίδα αντί για το πακέτο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>μέγεθος διαφορετικό από του GitHub</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>δεν επαρκεί η μνήμη για το %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>Η έκδοση %1 δεν προετοιμάστηκε: %2 (νέα προσπάθεια αργότερα)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>Δεν υπάρχει αρκετός χώρος στον δίσκο %1 για ασφαλή ενημέρωση: %2 MB ελεύθερα, χρειάζονται %3 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>δεν διαβάζεται το %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>το αρχείο είναι πολύ μεγάλο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>πάρα πολλές ανακατευθύνσεις</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>ελλιπής λήψη</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>κανένα δεδομένο για 60 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>διακόπηκε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>Ένα άλλο παράθυρο NBMODES ετοιμάζει την έκδοση %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>Τα προετοιμασμένα αρχεία της έκδοσης %1 είναι ελλιπή: κατεβαίνουν ξανά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>Έλεγχος, λήψη και επαλήθευση μόνο του, μετά ερώτηση πριν από την εγκατάσταση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Το NBMODES κοιτάζει μόνο τις επίσημες εκδόσεις στο GitHub, στην εκκίνηση και μετά κάθε 24 ώρες, χωρίς κανένα token. Το πακέτο ελέγχεται με το αποτύπωμα SHA-256· μετά το NBMODES ρωτά «Εγκατάσταση τώρα;» (ποτέ κατά την εκπομπή) και επανεκκινεί όταν ο σταθμός είναι αδρανής.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Δοκιμαστική έκδοση: το NBMODES κοιτάζει μόνο τις εκδόσεις ανάπτυξης στο GitHub (με ετικέτα -dev), στην εκκίνηση και μετά κάθε 24 ώρες, χωρίς κανένα token. Το πακέτο ελέγχεται με το αποτύπωμα SHA-256· μετά το NBMODES ρωτά «Εγκατάσταση τώρα;» (ποτέ κατά την εκπομπή) και επανεκκινεί όταν ο σταθμός είναι αδρανής.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Η έκδοση %1 είναι έτοιμη: αναμονή να κλείσουν τα MAP65 και QMAP</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>Η εισαγωγή QSO από %1 διακόπηκε επειδή το NBMODES έκλεισε.
+
+Δεν γράφτηκε τίποτα στο log: εκτελέστε ξανά την εισαγωγή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR μέσω δικτύου, μόνο λήψη· διεύθυνση στο Αρχείο ή DLL, π.χ. 192.168.1.20:5555 rate=48000 gain=10, κενό = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (δέκτης HF μέσω δικτύου, 0-30 MHz, μόνο λήψη, ακολουθεί το ραδιόφωνο· διεύθυνση στο Αρχείο ή DLL, π.χ. kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>Με το KiwiSDR η διόρθωση δεν χρησιμοποιείται: ο δέκτης κρατά σωστό το ρολόι του με GPS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>Ήχος KiwiSDR (USB αποδιαμορφωμένο από τον δέκτη, ελαφρύτερο στο δίκτυο, 0-30 MHz, μόνο λήψη, ακολουθεί το ραδιόφωνο· διεύθυνση στο Αρχείο ή DLL, π.χ. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>Συχνότητα dial — γυρίστε τη ροδέλα του ποντικιού εδώ για αλλαγή: πάνω σε ψηφίο αλλάζει αυτό το ψηφίο, αλλού ±1 kHz. Κλικ στο πάνω μισό ψηφίου για να το αυξήσετε κατά ένα, στο κάτω για να το μειώσετε (το δεξί κλικ το αυξάνει). Κλικ δίπλα στα ψηφία για να πληκτρολογήσετε τη συχνότητα.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Συχνότητα dial</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>Συχνότητα σε MHz (π.χ. 14.074 ή 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>Η συχνότητα δεν έγινε κατανοητή: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>η επιλογή «Διπλό κλικ στο σήμα ενεργοποιεί την Tx» είναι κλειστή (Ρυθμίσεις › Γενικά)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>δεν ζητήθηκε για αυτό το μήνυμα</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>το Tune είναι ενεργό</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>ο τρόπος του rig δεν είναι ακόμη έτοιμος</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>απορρίφθηκε (όρια μπάντας ή rig)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>Διπλό κλικ στο %1: η Ενεργοποίηση TX δεν άνοιξε, %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="21784"/>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>Στα 70 cm η προεπιλογή είναι 60 K, στα 23 cm 40 K.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Πλήρης αμφίδρομη: η λήψη και η αποκωδικοποίηση συνεχίζονται κατά την εκπομπή</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Επόμενο πέρασμα %1-%2 UTC, έως %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Κανένα πέρασμα τις επόμενες δύο ημέρες.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 κάτω από τον ορίζοντα</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Δεν θα σας λάμβανε κανείς: CQ, Multi Answer και Hunt σταμάτησαν. Ενεργοποιήστε τα ξανά όταν ανατείλει ο δορυφόρος. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Εκπέμπετε, αλλά κανείς δεν θα σας λάβει μέσω του δορυφόρου. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: η εκπομπή απορρίφθηκε</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Με τη διόρθωση Doppler το σήμα σας θα έβγαινε από την uplink του δορυφόρου (145.935-145.995 MHz). Χρησιμοποιήστε συχνότητα ήχου TX μεταξύ %1 και %2 Hz, ή μετακινήστε το dial RX.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>χωρίς τροχιακά δεδομένα</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>τροχιακά δεδομένα σημερινά</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>τροχιακά δεδομένα 1 ημέρας</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>τροχιακά δεδομένα %1 ημερών</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Κλικ για τα περάσματα και τα τροχιακά δεδομένα</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · χωρίς Doppler</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>γράψτε τον locator σας στις Ρυθμίσεις › Γενικά</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>ζητούνται τα τροχιακά δεδομένα…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>λείπουν τροχιακά δεδομένα, κλικ εδώ</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: ανύψωση %1°, αζιμούθιο %2°, απόσταση %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Εφαρμόστηκε Doppler: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Αυτό το πέρασμα τελειώνει στις %1 UTC, έως %2° στις %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Ο locator σας έχει μόνο 4 χαρακτήρες: με 6 το Doppler είναι ακριβέστερο</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Πλήρης αμφίδρομη: η λήψη και η αποκωδικοποίηση συνεχίζονται κατά την εκπομπή</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 κάτω από τον ορίζοντα, κανένα πέρασμα τις επόμενες δύο ημέρες</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 κάτω από τον ορίζοντα · επόμενο πέρασμα %1-%2 UTC, έως %3°, από αζιμούθιο %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 κάτω από τον ορίζοντα · επόμενο πέρασμα %1-%2 UTC, έως %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 κάτω από τον ορίζοντα · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 στις %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>μέχρι %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>έως %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>ρυθμίστε TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>ρυθμίστε RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>Δορυφόρος RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>Δορυφόρος RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Δορυφόρος RS-44 σε FT4: λήψη στα 435.612 MHz σε USB, εκπομπή στα 145.993 MHz σε LSB, με διόρθωση Doppler</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Μέγ. ανύψωση</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Επικόλληση…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>Το SDR αν καλύπτει τα 435 MHz, αλλιώς το ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>Το SDR, με την κεραία 70 cm απευθείας πάνω του (χωρίς μετατροπέα)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>Το ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>Το RS-44 λαμβάνεται από</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>Έξοδος από το RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>Τα 435.610-435.670 MHz ξαναγίνονται κανονική συχνότητα 70 cm. Το κουμπί μπάντας RS-44 το ενεργοποιεί ξανά</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Χωρίς τροχιακά δεδομένα δεν υπάρχει διόρθωση Doppler ούτε λίστα περασμάτων.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Γράψτε τον locator σας στις Ρυθμίσεις › Γενικά: χωρίς αυτόν δεν υπάρχει διόρθωση Doppler.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Πάνω από τον ορίζοντα: ανύψωση %1°, αζιμούθιο %2°, απόσταση %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Κάτω από τον ορίζοντα: ανύψωση %1°, αζιμούθιο %2°, απόσταση %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>Το CAT αυτού του ραδιοφώνου δεν μπορεί να ρυθμίσει τον τρόπο του VFO εκπομπής: βάλτε το με το χέρι σε LSB και επιλέξτε Ρυθμίσεις › Ραδιόφωνο › Τρόπος «Κανένα»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>επικολλήθηκαν με το χέρι</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>Η τελευταία ενημέρωση δεν πέτυχε</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>Έρχονται από το CelesTrak (ή την AMSAT), το πολύ μία φορά την ημέρα και μόνο με επιλεγμένο το RS-44. Χωρίς Internet χρησιμοποιούνται τα τελευταία.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Επικόλληση των τροχιακών δεδομένων</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>Οι δύο γραμμές του RS-44 (δορυφόρος 44909), με ή χωρίς το όνομα από πάνω:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Τα τροχιακά δεδομένα δεν έγιναν δεκτά</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Το επικολλημένο κείμενο δεν περιέχει τις δύο γραμμές του RS-44 (δορυφόρος 44909).</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Τέλος</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>πλήρης αμφίδρομη</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>η ηχώ μου %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>η ηχώ μου</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Λήψη από το SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>Το SDR δεν καλύπτει αυτή τη μπάντα: λήψη από το ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+Λαμβάνει το SDR: το ραδιόφωνο μένει στην uplink</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>Ελεύθερο split: η uplink %1 MHz είναι εκτός του αναμεταδότη. Μετακινήστε τη συχνότητα ήχου TX ή το dial RX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · ελεύθερο split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>Ελεύθερο split: βάλτε Ρυθμίσεις › Ραδιόφωνο › Rig σε «Κανένα» με PTT DTR ή RTS στη θύρα COM του rig (ή VOX), αλλιώς η εκπομπή απορρίπτεται (με CAT το πρόγραμμα θα έκλεινε το split του rig και θα εξέπεμπε στη συχνότητα RX).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>Ελεύθερο split: βάλτε Ρυθμίσεις › Ραδιόφωνο › Λειτουργία split σε «Κανένα», αλλιώς η εκπομπή απορρίπτεται (το πρόγραμμα θα μετακινούσε ακόμη τη συχνότητα TX).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+Ελεύθερο split: καμία συχνότητα TX δεν στέλνεται στο rig, ρυθμίστε το με το χέρι (dial rig = dial TX μείον τον ταλαντωτή του up-converter)</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>Γραμμές καταρράκτη και ώρα</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>πολλαπλό FTOL: στενά παράθυρα στο Pile-up και στο RX</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 πολλαπλό FTOL (στενά παράθυρα)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>Και FT4 και Q65 (όχι με μέσο όρο Q65 ή χειροκίνητη επανάληψη).</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Τα προγράμματα που μιλούν μόνο TCI συνδέονται εδώ: διαβάζουν την κατάσταση CAT και τον ήχο RX και, αν επιτρέπεται, ρυθμίζουν τη συχνότητα του NBMODES. Η εκπομπή μένει στο NBMODES. Παράμετροι: Εργαλεία › Διακομιστές για άλλα προγράμματα.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Παράμετροι διακομιστή TCI…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Διακομιστής TCI για άλλα προγράμματα</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Ο διακομιστής ανοίγει και κλείνει στα Εργαλεία › Διακομιστές για άλλα προγράμματα. Οι ίδιες παράμετροι υπάρχουν στις Ρυθμίσεις › Αναφορές.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
+        <source>Decoders</source>
+        <translation>Αποκωδικοποιητές</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>Επιλογές λήψης</translation>
+    </message>
+    <message>
+        <source>Volumes and TX</source>
+        <translation>Εντάσεις και TX</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · ευαίσθητη μηχανή σε παύση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Ευαίσθητη μηχανή (πειραματική)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Front end JTDX rc9 (πειραματικό)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 multithread · βάση JTDX 2.2.160-rc9 και αφαίρεση φέροντος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>Επιπλέον WSJT-X b8 (πειραματικό)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 multithread · επιπλέον γραμμές στην αποκωδικοποίηση αρχείων· στον αέρα η καθυστερημένη φάση τρέχει ήδη b8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · ξαναδοκιμάζει όσα έχασαν οι άλλοι, γραμμές με «?»</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>Και Συχνότητα Rx</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>Οι γραμμές που κρύβονται στη Δραστηριότητα μπάντας από αυτά τα φίλτρα, από CQ/73 ή από τις επιλογές Απόκρυψης εξαφανίζονται και από τη Συχνότητα Rx. Οι γραμμές για εσάς και για τον τρέχοντα DX μένουν.
+Ανενεργό: η Συχνότητα Rx δείχνει και σταθμούς κρυμμένους στη Δραστηριότητα μπάντας, ώστε να βλέπετε ποιος καλεί πάνω στον DX.
+Οι λέξεις-κλειδιά δουλεύουν και στα δύο παράθυρα ακόμη κι όταν αυτό είναι ανενεργό, εκτός από τις γραμμές για εσάς και τον τρέχοντα DX.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Τα Wait and Pounce, Best S+P και Hunt W&amp;P+ δεν καλούν τους σταθμούς που κρύβουν αυτά τα φίλτρα (χώρες, τετράγωνα, ήπειροι, μόνο νέα).
+Ανενεργό: μπορούν να καλούν και σταθμούς που δεν βλέπετε στη Δραστηριότητα μπάντας.
+Δεν αλλάζουν οι σταθμοί που σας καλούν, ο τρέχων DX, η ουρά κυνηγιού, η αυτόματη κλήση των Ζητούμενων, το κλείδωμα κλήσης και οι λέξεις «να περνούν πάντα».</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1· κίτρινες υπογραμμίσεις μόνο από το PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Μετά από δύο αποτυχημένες προσπάθειες στον πρώτο διακομιστή χρησιμοποιείται ο εφεδρικός. Ο πρώτος δοκιμάζεται ξανά κάθε 15 λεπτά, ποτέ κατά την εκπομπή.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>σε παύση κάτω από 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>σε παύση στον QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>Σε παύση: σε αυτή τη μπάντα ο υπολογισμός αεροσκαφών δεν χρειάζεται. Ξεκινά ξανά μόνος του από τα 144 MHz και πάνω.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>Σε παύση: στον QO-100 ο υπολογισμός αεροσκαφών δεν χρειάζεται. Ξεκινά ξανά μόνος του στις άλλες μπάντες από τα 144 MHz και πάνω.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Ο υπολογισμός αεροσκαφών δουλεύει από 144 MHz και πάνω και όχι στον QO-100: σε αυτή τη μπάντα δεν υπάρχουν παράθυρα για αποστολή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>Μηδενισμός όσων έμαθαν τα νευρωνικά δίκτυα…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>Τα δίκτυα (N1 ping μετεωριτών, N2 αμφίβολες αποκωδικοποιήσεις FT8/FT4, N6 κανάλια ευρείας ακρόασης, C15 αλλαγμένοι locators, MS a priori) μαθαίνουν από αυτόν τον σταθμό όσο δουλεύετε. Αυτό διαγράφει όσα έμαθαν και ξαναρχίζει από τα ενσωματωμένα βάρη</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>Νευρωνικά δίκτυα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>Να διαγραφούν όσα έμαθαν τα νευρωνικά δίκτυα σε αυτόν τον σταθμό και να ξαναρχίσουν από τα ενσωματωμένα βάρη;</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP από το SDR…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Επιβεβαιώνει αυτό το παράθυρο και ανοίγει εκείνο που στέλνει το I/Q στα MAP65 και QMAP</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>Έξοδος I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>Απάντηση UDP: επιλέχθηκε σήμα, η TX μένει κλειστή (σταμάτησε λόγω υψηλού SWR), πατήστε Ενεργοποίηση TX για να συνεχίσετε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="216"/>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>Η TX μένει κλειστή μέχρι να πατήσετε Ενεργοποίηση TX: την είχε σταματήσει βλάβη ή αναμονή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>Σφάλμα πηγής SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>Ελέγξτε Αρχείο › Πηγή λήψης SDR. Η κάρτα ήχου δεν εμπλέκεται.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>Ροή I/Q SDR, ενημερώνεται κάθε 2 s. Πράσινο: τα δείγματα φτάνουν στον σωστό ρυθμό, από το σωστό κέντρο. Κίτρινο: εκκίνηση, αναμονή του κέντρου (dds) από τον διακομιστή, ή ακανόνιστη ροή. Κόκκινο: το SDR δεν λαμβάνεται.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>δεν άνοιξε: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>ήχος λήψης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>διπλή ακρόαση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>δεύτερο κανάλι %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>ευρεία ακρόαση ή έξοδος I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s, κέντρο %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(κέντρο παραθύρου, αναμονή του dds από τον διακομιστή)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>δεν συνδέθηκε, επανασυνδέεται μόνο του</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>συνδέθηκε αλλά χωρίς δείγματα I/Q, επανεκκίνηση της ροής</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>ο διακομιστής στέλνει τον δέκτη %1, όχι τον επιλεγμένο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>όλα τα δείγματα είναι μηδέν (είναι ανοιχτός ο δέκτης SDR;)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>σταμάτησε μετά από αρκετές προσπάθειες: ανοίξτε ξανά Αρχείο › Πηγή λήψης SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>εκκίνηση…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>δεν φτάνουν δείγματα I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>λήψη %1 kS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(ακανόνιστη ροή)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>εκπομπή: η ροή δεν ελέγχεται</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>διπλή ακρόαση σε παύση: το δεύτερο κανάλι αποκωδικοποιείται μόνο σε MSK144, FT8 και FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · μόνο S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · μόνο S %2 · μόνο R %3 (%4, από %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Διπλή ακρόαση (S = SDR, R = ραδιόφωνο): γραμμές που ακούστηκαν και από τα δύο (S+R), μόνο από το SDR (σημειωμένες « S») και μόνο από το ραδιόφωνο, σε μπλοκ 15 λεπτών (00, 15, 30, 45), μετρημένες όταν τελειώσει η περίοδος. Το αναλυτικό log έχει μία γραμμή ανά περίοδο και σύνοψη κάθε 15 λεπτά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · μόνο S %2 · μόνο R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>Προηγούμενα 15 λεπτά (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>Από την εκκίνηση του προγράμματος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>Απομακρυσμένος δέκτης: οι γραμμές που ακούστηκαν μόνο από το SDR δεν ξεκινούν αυτόματες απαντήσεις.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>Σημείωση των γραμμών ραδιοφώνου «S+R» (με «S +n dB» όταν το SDR άκουσε καλύτερα) και «R»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>Αποθήκευση του ήχου SDR κάθε περιόδου δίπλα στο WAV του ραδιοφώνου (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>Για σύγκριση των δύο δεκτών αργότερα. Μόνο με Αρχείο › Αποθήκευση › Αποθήκευση όλων, όπως το WAV του ραδιοφώνου. Περίπου 360 kB κάθε 15 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>Η απάντηση UDP απορρίφθηκε: η γραμμή ακούστηκε μόνο από το απομακρυσμένο SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>Το QSO με %1 καταγράφηκε (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>Το QSO με %1 καταγράφηκε στο αρχείο Multi Answer (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Log Multi Answer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Η συνεδρία Multi Answer τελείωσε: %1 QSO βρίσκονται στο ξεχωριστό αρχείο ADIF
+%2
+
+Δεν είναι στο κύριο log: εισαγάγετε το αρχείο στο πρόγραμμα log όποτε θέλετε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>Ο αποκωδικοποιητής επανεκκινήθηκε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Ο αποκωδικοποιητής έκλεισε μόνος του %1 φορές τα τελευταία 10 λεπτά. Το NBMODES τον επανεκκινούσε κάθε φορά και η αποκωδικοποίηση συνεχίζεται.
+
+Αν συνεχίσει να συμβαίνει, δημιουργήστε το πακέτο υποστήριξης (μενού Βοήθεια) και στείλτε το στον IC8TEM μαζί με τα αρχεία WAV &quot;NBMODES-decoder-...wav&quot; που αποθηκεύτηκαν στον ίδιο φάκελο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Ο αποκωδικοποιητής έκλεισε μόνος του: επανεκκινήθηκε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Ο αποκωδικοποιητής δεν ξεκίνησε: νέα προσπάθεια σε %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>Το ALLCALL7.TXT δεν βρέθηκε ή είναι κατεστραμμένο: το FT8 αποκωδικοποιεί χωρίς το φίλτρο σημάτων κλήσης. Εγκαταστήστε ξανά το NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Ο αποκωδικοποιητής δεν μπόρεσε να επανεκκινηθεί (δεν ήταν δυνατή η προετοιμασία της κοινής μνήμης του). Το NBMODES θα κλείσει: ξεκινήστε το ξανά και χρησιμοποιήστε Αναφορά προβλήματος.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Το αρχείο log είναι κλειδωμένο: το QSO με %1 κρατήθηκε στο εφεδρικό αρχείο και θα μπει στο log μόλις ελευθερωθεί το αρχείο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO από το εφεδρικό αρχείο που προστέθηκαν στο log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>ένα DLL που χρειάζεται το %1 (κωδικός Windows %2). Στα Windows 7 μπορεί να λείπει η ενημέρωση KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>Λείπει αρχείο του αποκωδικοποιητή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>Το NBMODES δεν μπορεί να ξεκινήσει τον αποκωδικοποιητή γιατί αυτό το αρχείο λείπει ή είναι μπλοκαρισμένο:
+
+%1
+
+Συχνά το antivirus το έχει μεταφέρει σε καραντίνα. Ανοίξτε το antivirus, κοιτάξτε στην καραντίνα (ή στο ιστορικό προστασίας), επαναφέρετε το αρχείο και επιτρέψτε το, π.χ. προσθέτοντας τον φάκελο του NBMODES στις εξαιρέσεις. Διαφορετικά εγκαταστήστε ξανά το NBMODES.
+
+Μέχρι να επιστρέψει το αρχείο, η αποκωδικοποίηση δεν ξεκινά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>Νέα προσπάθεια</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>Το NBMODES θα κλείσει τώρα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Λείπει ο αποκωδικοποιητής: η αποκωδικοποίηση σταμάτησε. Κλικ εδώ για το τι να κάνετε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Ένα αρχείο του αποκωδικοποιητή λείπει ή είναι μπλοκαρισμένο, συχνά από το antivirus. Κλικ για να δείτε ποιο αρχείο και πώς να το επαναφέρετε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>Ένα αρχείο του αποκωδικοποιητή λείπει ή είναι μπλοκαρισμένο. Κλικ για να δείτε ποιο αρχείο και τι να κάνετε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>Το NBMODES δεν μπορεί να ξεκινήσει τον αποκωδικοποιητή γιατί αυτό το αρχείο λείπει ή είναι μπλοκαρισμένο:
+
+%1
+
+Κλείστε το NBMODES και εγκαταστήστε το ξανά: ανοίξτε το .dmg που κατεβάσατε, σύρετε το NBMODES στον φάκελο Applications, επιλέξτε Replace και ξεκινήστε το από εκεί. Οι ρυθμίσεις και το log σας παραμένουν.
+
+Μέχρι να επιστρέψει το αρχείο, η αποκωδικοποίηση δεν ξεκινά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>Το NBMODES δεν μπορεί να ξεκινήσει τον αποκωδικοποιητή γιατί αυτό το αρχείο λείπει ή είναι μπλοκαρισμένο:
+
+%1
+
+Εγκαταστήστε ξανά το NBMODES: κατεβάστε το πακέτο ή χρησιμοποιήστε την εντολή επανεγκατάστασης του διαχειριστή πακέτων (με apt: sudo apt install --reinstall nbmodes-ic8tem). Οι ρυθμίσεις και το log σας παραμένουν.
+
+Μέχρι να επιστρέψει το αρχείο, η αποκωδικοποίηση δεν ξεκινά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Η αποκωδικοποίηση είναι σταματημένη μέχρι να επιστρέψει το αρχείο. Το παράθυρο μηνύματος εξηγεί ποιο αρχείο λείπει και τι να κάνετε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>είσοδος κάρτας ήχου σε κορεσμό: χαμηλώστε τη στάθμη εγγραφής του ραδιοφώνου ή των Windows, όχι το Vol RX</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>σιωπή: ραδιόφωνο κλειστό, λάθος ή σε σίγαση είσοδος;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>Ένταση λήψης: ανεβάζει ή κατεβάζει τον ήχο μετά την κάρτα ήχου. Αν η είσοδος της κάρτας είναι σε κορεσμό, χαμηλώστε τη στάθμη του ραδιοφώνου ή της εγγραφής των Windows: το Vol RX δεν το διορθώνει</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>Το ελεύθερο κείμενο UDP απορρίφθηκε: ο σταθμός ακούστηκε μόνο από το απομακρυσμένο SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>Το DX call UDP απορρίφθηκε: ο σταθμός ακούστηκε μόνο από το απομακρυσμένο SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>Οθόνη MS, δεύτερο κανάλι</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>Ανοίγει ξανά την οθόνη meteor scatter του δεύτερου καναλιού SDR (Αρχείο › Πηγή λήψης SDR)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>Με διπλή ακρόαση στην ίδια συχνότητα οι γραμμές SDR πηγαίνουν στη Δραστηριότητα μπάντας, σημειωμένες « S»: δεν υπάρχει δεύτερη οθόνη MS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>Το δεύτερο κανάλι είναι κλειστό: ενεργοποιήστε το στο Αρχείο › Πηγή λήψης SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>Διπλή ακρόαση: οι γραμμές που ακούστηκαν μόνο από το SDR σημειώνονται « S» στη Δραστηριότητα μπάντας· οι γραμμές που ακούστηκαν και από το ραδιόφωνο και από το SDR (S+R) κρατούν τη γραμμή του ραδιοφώνου και μόνο μετρώνται εδώ (από την εκκίνηση του προγράμματος).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>DLL ExtIO (32 ή 64 bit)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 άμεσα, θύρα I/Q [USB 2] (οδηγός FTDI D3XX: FTD3XX.dll με τα ίδια bit του προγράμματος· το αρχείο ή ο φάκελός του στο Αρχείο ή DLL, κενό = αυτόματη αναζήτηση)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>Κρύβει τις γραμμές σημάτων κλήσης, τετραγώνων και χωρών πάνω από τη Συχνότητα Rx για περισσότερο χώρο στις αποκωδικοποιήσεις. Τα φίλτρα συνεχίζουν να δουλεύουν· ξετσεκάρετε για να τα επεξεργαστείτε ξανά</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>Λευκή λίστα</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Παράλειψη Tx1: τα QSO ξεκινούν με την αναφορά</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>παραλείφθηκε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>Λίστες: Q65 Pile-up (μενού Αποκωδικοποίηση), Multi Answer (☰ › Αυτοματισμοί) · ουρά Hound όταν είστε Fox</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Πρωτόκολλο:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Διεύθυνση rotator (host:port), κενό για να κλείσει ο rotator:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Σταθμός (rotator, ισχύς, SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Ένα παράθυρο για τον rotator και την ισχύ, το SWR και το ALC από το ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>Η αυτόματη αποστολή στο %1 σταμάτησε: %2.
+
+Τα QSO μένουν στην ουρά και στέλνονται όταν αλλάξουν τα στοιχεία σύνδεσης (κλείστε και ξανανοίξτε την επιλογή αποστολής για να τα εισαγάγετε) ή στην επόμενη εκκίνηση.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>Η αποστολή log %1 σταμάτησε: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>Αποστολή log</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>Εγχειρίδιο NBMODES (Alt: εκπομπή Tx6)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>Κείμενο με FreeType (λιγότερη CPU, μετά από επανεκκίνηση)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>Ενεργό: το κείμενο σχεδιάζεται με FreeType, πολύ λιγότερη CPU σε παλιά PC (γράμματα λίγο πιο λεπτά και πλατιά). Ανενεργό: Windows GDI όπως παλιά. Ισχύει από την επόμενη εκκίνηση του προγράμματος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>Η αλλαγή της σχεδίασης του κειμένου ισχύει από την επόμενη εκκίνηση του προγράμματος.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>Ανενεργό. Όταν είναι ενεργό, απαντά με τη σειρά σε όποιον σας καλεί μετά το CQ σας. Επιλογές: ☰ › Αυτοματισμοί › Επιλογές Multi Answer….</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Μία γραμμή εντολών αντί για την πάνω μπάρα και τα «χάπια», Δραστηριότητα μπάντας σε όλο το ύψος και στενή δεξιά στήλη: δύο NBMODES δίπλα δίπλα σε μία οθόνη</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>Αυτοματισμοί</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ Μενού</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="20926"/>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Αυτά τα αρχεία δεν διαβάζονται: τα QSO τους λείπουν από το απόσπασμα ADIF.
+%1</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>Προβολή JTDX, δύο στήλες</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Διάταξη όπως στο JTDX: Δραστηριότητα μπάντας και συχνότητα RX δίπλα δίπλα σε όλο το πλάτος, οι εντολές σε λωρίδα από κάτω. Αν το παράθυρο είναι πολύ μικρό, χρησιμοποιείται η συνηθισμένη προβολή JTDX</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>Επισημαίνει τις αποκωδικοποιήσεις με αυτά τα σήματα κλήσης (πλάγια κεφαλαία, στο χρώμα που επιλέγετε με το Χρώμα). Χωρίστε με κόμμα ή κενά· * = οποιοιδήποτε χαρακτήρες, π.χ. 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>Επισημαίνει τις αποκωδικοποιήσεις με αυτά τα τετράγωνα στο μήνυμα (πλάγια κεφαλαία, στο χρώμα που επιλέγετε με το Χρώμα), π.χ. JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Επισημαίνει τις αποκωδικοποιήσεις από αυτές τις χώρες (πλάγια κεφαλαία, στο χρώμα που επιλέγετε με το Χρώμα). Ονόματα όπως στη λίστα DXCC ή προθέματα, χωρισμένα με κόμμα, π.χ. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>Κρύβει τις γραμμές σημάτων κλήσης, τετραγώνων και χωρών πάνω από τη Συχνότητα Rx για περισσότερο χώρο στις αποκωδικοποιήσεις. Η επισήμανση συνεχίζει να δουλεύει· ξετσεκάρετε για να τα επεξεργαστείτε ξανά</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Χρώμα</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>Χρώμα των αποκωδικοποιήσεων που επισημαίνονται από τις γραμμές σημάτων, τετραγώνων και χωρών</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Χρώμα των επισημασμένων αποκωδικοποιήσεων</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>Επισήμανση σημάτων, τετραγώνων, χωρών…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Παράκαμψη: τα φίλτρα εμφάνισης δεν κρύβουν πια τίποτα. Η ενεργοποίησή της κλείνει τα Φίλτρα και το CQ/73· η ενεργοποίηση ενός από αυτά κλείνει την Παράκαμψη.</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>Αφαίρεση διόρθωσης</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>Η διόρθωση συνεχίζει με μικρά βήματα, ένα ανά περίοδο, έως %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Η διόρθωση ρολογιού αφαιρέθηκε</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>Το NBMODES χρησιμοποιεί την ώρα του PC όπως είναι. Η αυτόματη διόρθωση είναι κλειστή: ενεργοποιήστε την ξανά πιο κάτω ή με δεξί κλικ στην απόκλιση NTP.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>Το NBMODES χρησιμοποιεί την ώρα του PC όπως είναι.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Διόρθωση ρολογιού %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Αρχίζει στην αρχή της επόμενης περιόδου (ποτέ κατά την εκπομπή).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>Η διόρθωση ρολογιού αφαιρείται στην αρχή της επόμενης περιόδου</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>Η αυτόματη διόρθωση είναι κλειστή: ενεργοποιήστε την ξανά πιο κάτω ή με δεξί κλικ στην απόκλιση NTP.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Το ρολόι του PC προηγείται %1 s: το NBMODES διορθώνει 3 s, το μέγιστο που μπορεί</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Το ρολόι του PC υστερεί %1 s: το NBMODES διορθώνει 3 s, το μέγιστο που μπορεί</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>Το NBMODES διορθώνει το πολύ ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Διορθώστε την ώρα των Windows: Ρυθμίσεις › Ημερομηνία και ώρα › Συγχρονισμός τώρα (στα Windows 7: Ημερομηνία και ώρα › Ώρα Internet › Ενημέρωση τώρα).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>Το ρολόι του PC προηγείται %1 s: διορθώθηκε %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>Το ρολόι του PC υστερεί %1 s: διορθώθηκε %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Κλείσιμο: επανεμφανίζεται μόνο αν αλλάξει η μέτρηση</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Εφαρμογή της διόρθωσης αυτόματα: από NTP όταν απαντά διακομιστής, αλλιώς από το μέσο DT των αποκωδικοποιήσεων FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Μετρημένο με τον διακομιστή NTP %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Μετρημένο με το μέσο DT των αποκωδικοποιήσεων FT8/FT4 (ο διακομιστής NTP λέει ότι το ρολόι του PC είναι σωστό).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Κανένας διακομιστής NTP δεν απαντά: μετρημένο με το μέσο DT των αποκωδικοποιήσεων FT8/FT4.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>Ο διακομιστής NTP λέει ότι το ρολόι του PC είναι σωστό: η καθυστέρηση είναι πιθανόν στον ήχο (κάρτα ήχου ή ραδιόφωνο). Η διόρθωση από τις αποκωδικοποιήσεις μετακινεί και τις εκπομπές σας.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>Τα FT8 και FT4 χρειάζονται ρολόι εντός ±0.5 s.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>Από εδώ και πέρα το NBMODES χρησιμοποιεί την ώρα του PC %1 s για λήψη, εκπομπή και χρονοσήμανση των αποκωδικοποιήσεων· το ρολόι των Windows δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Αφαίρεση διόρθωσης (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>Διακομιστής NTP...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>Ώρα UTC αυτού του PC και απόκλισή της από τον διακομιστή NTP (δεξί κλικ: διόρθωση ρολογιού και διακομιστής)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>Η διόρθωση μετακινεί μόνο τις περιόδους του NBMODES (λήψη, εκπομπή, ώρα UTC των αποκωδικοποιήσεων)· το ρολόι των Windows δεν αλλάζει. Ακόμη καλύτερα: κρατήστε τα Windows συγχρονισμένα (π.χ. Meinberg NTP).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Ανενεργό. Ενεργοποιήστε το εδώ ή από ☰ › Αυτοματισμοί › Multi Answer: τότε η κάρτα δείχνει τις θυρίδες εκπομπής και την ουρά όσων σας καλούν.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>Αυτές οι επιλογές αφορούν τις απαντήσεις στο &lt;b&gt;δικό σας&lt;/b&gt; CQ. Για να καλέσετε έναν σταθμό μόλις αποκωδικοποιηθεί (ακόμη και χωρίς επίβλεψη): γράψτε το σήμα του στο &lt;b&gt;DX Call&lt;/b&gt; και κάντε &lt;b&gt;δεξί κλικ στην Ενεργοποίηση TX&lt;/b&gt;. Για να συνεχίσετε να περιμένετε τον DX όταν δεν αποκωδικοποιείται: Ρυθμίσεις › Γενικά, «μετά αναμονή του DX και νέα κλήση όταν αποκωδικοποιηθεί».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DXCC, ζώνες, απόσταση και QSO στο log του DX call (τα νέα με έντονα) και δεδομένα QRZ.com ή HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>Επιλέξτε το στο ☰ › Αυτοματισμοί › Απάντηση σε CQ (CQ:).</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>Ο %1 δεν αποκωδικοποιήθηκε: Tx κλειστή, αναμονή του %1 (η Tx ξεκινά ξανά μόλις αποκωδικοποιηθεί)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>Κανένα QSO με %1 μετά από %2 κλήσεις: τέλος αναμονής</translation>
+    </message>
+    <message>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Κλείδωμα κλήσης: %1. Μόλις αποκωδικοποιηθεί ο %2 (ακόμη κι αν τον κρύβουν τα φίλτρα της Δραστηριότητας μπάντας), η κλήση ετοιμάζεται όπως με διπλό κλικ και η Tx ενεργοποιείται, το πολύ για τον χρόνο του watchdog Tx· χωρίς απάντηση η Tx σταματά και περιμένει ξανά. Η καταγραφή του QSO, η Διακοπή TX ή άλλο δεξί κλικ το κλείνει.</translation>
+    </message>
+    <message>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Δεξί κλικ: αναμονή του σήματος στο πεδίο DX Call και κλήση του μόλις αποκωδικοποιηθεί.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Ακρόαση εναλλαγής μπαντών (μόνο RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Αλλάζει μπάντα κάθε N περιόδους, με βάση νύχτα, ημέρα και γραμμή λυκόφωτος στον locator σας. Η εκπομπή μένει μπλοκαρισμένη όσο είναι ενεργό.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Ακρόαση εναλλαγής μπαντών (μόνο RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Ακρόαση εναλλαγής μπαντών</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Ορίστε τον locator σας στις Ρυθμίσεις › Γενικά: χρειάζεται για την ανατολή και τη δύση.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Εναλλαγή μπαντών ενεργή: εκπομπή μπλοκαρισμένη</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Εναλλαγή μπαντών κλειστή</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Εναλλαγή μπαντών (μόνο RX): εκπομπή μπλοκαρισμένη</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Ακρόαση εναλλαγής μπαντών: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>μη επιβεβαιωμένο στο LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: το QSO στάλθηκε, %1 ακόμη στην ουρά</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: η αποστολή απέτυχε, %1 QSO στην ουρά — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>μπλοκαρισμένο: ακρόαση εναλλαγής μπαντών (μόνο RX)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>Προεπιλογές Q65 ανά χρήση</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s, υποτρόπος %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. Η συχνότητα του ραδιοφώνου δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, αποκωδικοποίηση μετά την καθυστέρηση EME</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Προεπιλογή Q65: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · ο μέσος όρος χρειάζεται &quot;Ενεργοποίηση λειτουργιών VHF και υποτρόπων&quot; στις Ρυθμίσεις &gt; Γενικά</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Η προεπιλογή Q65 δεν εφαρμόστηκε: τρόπος κλειδωμένος ή εκπομπή σε εξέλιξη</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 για aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Έλεγχος σταθμού…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Έλεγχος μόνο ανάγνωσης: θύρες COM, κάρτες ήχου, άλλα προγράμματα ραδιοφώνου, ρολόι Windows, UDP προς το log και τι άλλαξε από μια συνεδρία που δούλευε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Η Tx μπλοκαρίστηκε: η εγκατάσταση “%1” της ομάδας κλειδώματος “%2” εκπέμπει. Η Tx ξεκινά όταν τελειώσει, αν προλαβαίνει, αλλιώς στην επόμενη περίοδο Tx.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Η Tx σταμάτησε: άλλη εγκατάσταση της ομάδας κλειδώματος “%1” ανέλαβε όσο αυτή είχε κολλήσει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Κλείδωμα TX μεταξύ εγκαταστάσεων</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Για δύο ή περισσότερα NBMODES (με εκκίνηση --rig-name) που μοιράζονται κεραία, ενισχυτή ή μπάντα: μια εγκατάσταση δεν ξεκινά ποτέ εκπομπή όσο εκπέμπει άλλη της ίδιας ομάδας κλειδώματος. Ενεργοποιήστε το σε κάθε εγκατάσταση που πρέπει να συμμετέχει. Αν μια εγκατάσταση κλείσει άσχημα, το κλείδωμα ελευθερώνεται αμέσως· αν κολλήσει, μετά από %1 s. Μόνο σε αυτό το PC, χωρίς δίκτυο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Φραγή TX αν εκπέμπει άλλη εγκατάσταση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Μόνο οι εγκαταστάσεις της ίδιας ομάδας μπλοκάρουν η μία την άλλη (τα κεφαλαία και τα κενά στα άκρα δεν μετρούν)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Ομάδα κλειδώματος:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Τώρα: το κλείδωμα δεν είναι διαθέσιμο σε αυτό το PC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Τώρα: καμία εγκατάσταση της ομάδας “%1” δεν εκπέμπει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Τώρα: αυτή η εγκατάσταση εκπέμπει (ομάδα “%1”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Τώρα: η “%1” εκπέμπει (ομάδα “%2”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Κλείδωμα TX μεταξύ εγκαταστάσεων…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Οι εγκαταστάσεις του NBMODES της ίδιας ομάδας κλειδώματος δεν εκπέμπουν ποτέ ταυτόχρονα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Προσοχή: το κλείδωμα Tx μεταξύ εγκαταστάσεων δεν είναι διαθέσιμο σε αυτό το PC: αυτή η εγκατάσταση δεν ελέγχει τις άλλες.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Η Tx περιμένει: είναι η σειρά της εγκατάστασης %1 της ομάδας κλειδώματος “%2”, αυτή εξέπεμψε τελευταία.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>Απόκρυψη μηνυμάτων με άγνωστο σήμα &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>Κρύβει μηνύματα με σήμα κλήσης που δεν μπόρεσε να αναγνωριστεί (&lt;...&gt;): δεν μπορείτε να τους απαντήσετε. Τα μηνύματα με το σήμα σας μένουν πάντα ορατά.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>Απόκρυψη άγνωστου DXCC</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>Κρύβει μηνύματα από σήμα κλήσης που δεν ανήκει σε καμία οντότητα DXCC του cty.dat (συχνά ψευδής αποκωδικοποίηση). Τα μηνύματα με το σήμα σας και ο DX σε εξέλιξη μένουν πάντα ορατά.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>Εμφάνιση μόνο CQ, RR73 και 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>Δείχνει μόνο CQ/QRZ και τα μηνύματα που τελειώνουν ένα QSO (RR73, 73): ποιος είναι ελεύθερος τώρα ή σε λίγο. Τα μηνύματα με το σήμα σας και ο DX σε εξέλιξη μένουν πάντα ορατά· η «Παράκαμψη» δείχνει όλα.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>Μήνυμα QSY...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>Συντάξτε ένα μήνυμα QSY ελεύθερου κειμένου (π.χ. QSY 14080 FT4) και βάλτε το στο Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>Μήνυμα QSY</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(πολύ μεγάλο)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>Νέα συχνότητα:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Τρόπος:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: αποκωδικοποίηση μόνο εντός του φίλτρου RX του ραδιοφώνου</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>Τα FT8/FT4 ψάχνουν σήματα μόνο εντός του φίλτρου RX που αναφέρει το ραδιόφωνο (ραδιόφωνα TCI: SunSDR, ExpertSDR...): χωρίς υποψηφίους όπου το ραδιόφωνο δεν αφήνει να περάσει τίποτα, λιγότερη CPU σε αργά PC. Ανενεργό από προεπιλογή: με στενό φίλτρο οι σταθμοί εκτός του δεν αποκωδικοποιούνται. Χωρίς φίλτρο από το ραδιόφωνο (το Hamlib CAT δίνει μόνο το πλάτος, όχι τη θέση) αποκωδικοποιεί όπως πριν.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>σήματα &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>άγνωστο DXCC</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>μόνο CQ/RR73/73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>Βαθμονόμηση ALC με Tune…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Εκπέμπει φέρον (Tune) το πολύ 25 s και κινεί το Vol TX μέχρι το ALC του ραδιοφώνου να δείξει τον στόχο των Ρυθμίσεις › Ραδιόφωνο. Χρειάζεται ραδιόφωνο που αναφέρει το ALC μέσω CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>Ιστορικό αποκωδικοποιήσεων (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>Αναζήτηση στις αποκωδικοποιήσεις του ALL.TXT με σήμα κλήσης, μπάντα, τρόπο και ημερομηνίες UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>Είσοδος κάρτας ήχου σε κορεσμό (%1 δείγματα στην πλήρη κλίμακα): χαμηλώστε τη στάθμη USB/AF του ραδιοφώνου ή τη στάθμη εγγραφής των Windows</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>Βαθμονόμηση ALC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>Το ραδιόφωνο δεν είναι συνδεδεμένο μέσω CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>Σταματήστε την εκπομπή και κλείστε πρώτα την Ενεργοποίηση TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>Όχι σε WSPR, FST4W ή Echo: επιλέξτε πρώτα FT8 (ή άλλο τρόπο).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>Το NBMODES θα εκπέμψει φέρον (Tune) στα %1 Hz το πολύ 25 δευτερόλεπτα και θα κινεί το Vol TX μέχρι το ALC του ραδιοφώνου να δείξει %2 %.
+
+Πρέπει να είναι συνδεδεμένη η κεραία ή ένα τεχνητό φορτίο. Μπορείτε να σταματήσετε οποτεδήποτε με Tune ή Διακοπή TX.
+
+Το ALC διαβάζεται μόνο με Ρυθμίσεις › Ραδιόφωνο › Ανάγνωση και εμφάνιση PWR και SWR.
+
+Εκκίνηση;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>Το Tune δεν ξεκίνησε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>Βαθμονόμηση ALC σε εξέλιξη: Tune ενεργό, το Vol TX κινείται μόνο του</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>Έγινε: ALC %1 % με Vol TX %2 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Το Vol TX είναι στο μέγιστο αλλά το ALC είναι ακόμη κάτω από τον στόχο: ανεβάστε τη στάθμη εισόδου USB/ACC του ραδιοφώνου ή χαμηλώστε τον στόχο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Το Vol TX είναι στο ελάχιστο αλλά το ALC είναι ακόμη πάνω από τον στόχο: χαμηλώστε τη στάθμη εισόδου USB/ACC του ραδιοφώνου ή ανεβάστε τον στόχο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>Δεν τελείωσε σε 25 δευτερόλεπτα: το Vol TX επανήλθε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>Καμία ανάγνωση ALC από το ραδιόφωνο: ελέγξτε Ρυθμίσεις › Ραδιόφωνο › Ανάγνωση και εμφάνιση PWR και SWR και ότι το ραδιόφωνο αναφέρει το ALC μέσω CAT. Το Vol TX επανήλθε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>Διακόπηκε: το Vol TX επανήλθε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>Η βαθμονόμηση ALC είναι απενεργοποιημένη με --test-mode: θα έκανε το πραγματικό ραδιόφωνο να εκπέμψει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>Βαθμονόμηση ALC: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>Το ημερολόγιο DXpedition δεν ενημερώθηκε: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>κανένα γεγονός στο αρχείο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>αρχείο μεγαλύτερο από 2 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>Ημερολόγιο DXpedition: %1 αποστολές, %2 σήματα ενεργά σήμερα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>DXpedition ενεργές σήμερα (ημερολόγιο NG3K, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>Προσθήκη στη λίστα DXpedition</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>Λήψη του ημερολογίου μία φορά την ημέρα (περίπου 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>Ενημέρωση τώρα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>Δεν έχει ληφθεί ποτέ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>Ενημερώθηκε %1 UTC. Ενεργοί σήμερα: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>Λήψη…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>Χάρτης PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>Ανοίγει τον χάρτη PSK Reporter στον περιηγητή: ποιος άκουσε το σήμα μου τα τελευταία 15 λεπτά, στην τρέχουσα μπάντα και τρόπο.</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>Εισαγάγετε πρώτα το σήμα σας στις Ρυθμίσεις.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>Πόσο πάνω από το κατώφλι θορύβου πρέπει να είναι ένας παλμός για να αφαιρεθεί. Πιο χαμηλά = αφαιρούνται περισσότεροι παλμοί, αλλά και οι κορυφές των ισχυρών σημάτων· προεπιλογή 14 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>κατώφλι</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>Σφάλμα συχνότητας του κρυστάλλου του SDR. Δεν χρησιμοποιείται με QO-100 (το διορθώνει ο φάρος), με IC-7610 και TCI (βαθμονομήστε το ραδιόφωνο) και με rtl_tcp όταν η διεύθυνση έχει ήδη ppm=.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>Βαθμονόμηση…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>Υπολογίζει τη διόρθωση από σήμα του οποίου γνωρίζετε την πραγματική συχνότητα ήχου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>Διόρθωση συχνότητας</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>Βαθμονόμηση συχνότητας SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>Συντονίστε ένα σήμα του οποίου γνωρίζετε τη συχνότητα (φάρος, φέρον, σταθμός που ακούτε ταυτόχρονα στο ραδιόφωνο).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>Συχνότητα ήχου που δείχνει το SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>Πραγματική συχνότητα ήχου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>Παύση των καναλιών SDR στη μπάντα του ραδιοφώνου κατά την εκπομπή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>Με κοινή κεραία με το ραδιόφωνο, κατά τη δική σας TX το SDR ακούει μόνο το σήμα σας: αυτές οι περίοδοι δεν αποκωδικοποιούνται (λιγότερη CPU, χωρίς ψευδείς γραμμές). Σταματούν μόνο τα ευρεία κανάλια και το δεύτερο κανάλι στη μπάντα του ραδιοφώνου· όχι με QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Ο Ζητούμενος %1 ακούστηκε στα %2 MHz %3 (ευρεία ακρόαση HF)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>Με αυτή την πηγή η διόρθωση δεν χρησιμοποιείται: βαθμονομήστε το ραδιόφωνο ή αλλάξτε το ppm= στη διεύθυνση rtl_tcp.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>Το αποτέλεσμα είναι %1 ppm, πολύ για SDR (%2 Hz σε αυτή τη συχνότητα). Μήπως έχουν αντιστραφεί το «εμφανιζόμενη» και το «πραγματική»; Να χρησιμοποιηθεί παρ&apos; όλα αυτά;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>Ο διακομιστής DX cluster δεν ξεκίνησε στη θύρα %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>Ευρεία ακρόαση προς UDP: ορίστε τον διακομιστή UDP στις Ρυθμίσεις › Αναφορές</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>Έξοδος I/Q για QMAP/MAP65, κέντρο (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>Στέλνει 96 kHz I/Q γύρω από αυτή τη συχνότητα σε μορφή δικτύου Linrad: στο QMAP ή MAP65 επιλέξτε είσοδο δικτύου (θύρα 50004). Για Q65 και JT65 σε EME χωρίς Linrad. Το SDR πρέπει να καλύπτει τη συχνότητα (με transverter βάλτε το offset του στο πάνω πεδίο και αφήστε το offset συχνότητας των QMAP/MAP65 στο 0· QMAP στα 96000 Hz). Στα 192 kS/s η κεντρική γραμμή του SDR πέφτει μέσα στην έξοδο. CPU: λίγα τοις εκατό στα 2,4 MS/s, πολύ περισσότερο στα 10 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>Διεύθυνση IP του υπολογιστή που τρέχει QMAP/MAP65 (127.0.0.1 = αυτός)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>Κέντρο των 96 kHz που στέλνονται στα QMAP/MAP65 (π.χ. 144.125 ή 1296.065 με transverter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>Επεξεργασία…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>Προφίλ (σήμα κλήσης και locator)· οι αποκωδικοποιήσεις μένουν</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>Μέγεθος κειμένου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>Έτσι θα φαίνονται οι αποκωδικοποιήσεις στη Δραστηριότητα μπάντας και στη Συχνότητα Rx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>Αποκωδικοποιήσεις: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>Παράθυρα και κουμπιά: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>Γραμματοσειρά αποκωδικοποιημένου κειμένου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>Γραμματοσειρά παραθύρων και κουμπιών</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>Επιλογή…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>Μικρότερο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>Μεγαλύτερο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>Μπορείτε να τα αλλάξετε αργότερα στις Ρυθμίσεις › Γενικά › Γραμματοσειρά.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Δημιουργία πακέτου υποστήριξης…</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>Εμφάνιση ξανά της οθόνης εκκίνησης</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>Η οθόνη εκκίνησης θα εμφανιστεί ξανά στην επόμενη εκκίνηση του προγράμματος.</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>Η οθόνη εκκίνησης είναι ήδη ενεργή: εμφανίζεται σε κάθε εκκίνηση του προγράμματος.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>Τι νέο στο NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>Τα 10 νέα της έκδοσης %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Όλα εξηγούνται στο εγχειρίδιο: ☰ › Βοήθεια › Εγχειρίδιο NBMODES.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Άνοιγμα του εγχειριδίου</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>Ένα .zip για τον IC8TEM με το αναλυτικό log, τις ρυθμίσεις χωρίς κωδικούς και περιγραφή του PC. Δεν στέλνεται τίποτα.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Activators Parks on the Air (api.pota.app), διαβάζονται κάθε 90 s όσο αυτό το παράθυρο είναι ανοιχτό</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>πράσινες γραμμές = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spot από %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Χαμένα CQ: αυτό το CQ ακούστηκε σε %1, τώρα ο τρόπος είναι %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Χαμένα CQ: αυτό το CQ ακούστηκε στα %1, τώρα η μπάντα είναι %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX στο ελεύθερο κενό: όχι κατά την εκπομπή</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX στο ελεύθερο κενό: μόνο σε FT8 και FT4 (όχι ως Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX στο ελεύθερο κενό: ακόμη καμία αποκωδικοποίηση σε αυτή τη μπάντα</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX στο ελεύθερο κενό: κανένα ελεύθερο κενό τουλάχιστον %1 Hz, η Tx μένει στα %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: μέση του ελεύθερου κενού %2-%3 Hz (αποκωδικοποιήσεις των τελευταίων %4 περιόδων)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX στο πλατύτερο ελεύθερο κενό</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Μετακινεί τη συχνότητα Tx στη μέση του πλατύτερου ελεύθερου διαστήματος μεταξύ 250 και 2950 Hz, κοιτώντας τις αποκωδικοποιήσεις των τελευταίων 4 περιόδων (FT8, FT4). Μόνο όταν το ζητήσετε: ποτέ από μόνο του.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx στο πλατύτερο ελεύθερο κενό (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx στο πλατύτερο ελεύθερο κενό</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Χαμένα CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Ποιος κάλεσε CQ και δεν είναι στο log σε αυτή τη μπάντα: σήμα, μπάντα, τελευταίο SNR, πόσες φορές ακούστηκε, πριν από πόση ώρα. Συλλέγει μόνο όσο το παράθυρο είναι ανοιχτό.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Απόκρυψη σταθερών φερόντων (μαθημένη μάσκα)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Μαθαίνει τις συχνότητες ήχου με σταθερό φέρον (μένει όταν αλλάζετε τη συχνότητα του ραδιοφώνου) και τις σχεδιάζει στη στάθμη θορύβου στον καταρράκτη. Μόνο η σχεδίαση: οι αποκωδικοποιητές παίρνουν τον ήχο αναλλοίωτο. Η μάσκα κλείνει μόνη της όταν φύγει το φέρον και διατηρείται μεταξύ εκκινήσεων.</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: μέγιστες αποκωδικοποιήσεις ανά περίοδο</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>Το JT65 σταματά μετά από τόσες αποκωδικοποιήσεις σε μια περίοδο (όπως το «Max decoded signals» του MSHV): σε αργούς υπολογιστές ο αποκωδικοποιητής τελειώνει εγκαίρως. Όλες = χωρίς όριο</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: γραμμή για περιόδους χωρίς αποκωδικοποιήσεις</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>Στη Δραστηριότητα μπάντας μια διακεκομμένη γραμμή «χωρίς αποκωδικοποιήσεις» σημειώνει κάθε περίοδο λήψης χωρίς τίποτα (όπως το MSHV). Όχι για περιόδους εκπομπής ή εξαιρεμένες από τη λήψη</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Προειδοποίηση όταν καλείτε ήδη δουλεμένο σταθμό (μπάντα και τρόπο)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Μετά από διπλό κλικ σε αποκωδικοποίηση, η γραμμή κατάστασης λέει αν το σήμα υπάρχει ήδη στο log σε αυτή τη μπάντα και τρόπο. Μόνο προειδοποίηση: η κλήση συνεχίζεται κανονικά</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Ημερήσιο αντίγραφο του log (τελευταίες 14 ημέρες)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Κάθε μέρα, και μετά κάθε ώρα, το log ADIF και το wsjtx.log αντιγράφονται στον φάκελο log-copies (ένας φάκελος την ημέρα, κρατούνται οι 14 τελευταίοι)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Άνοιγμα του φακέλου αντιγράφων log</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Άνοιγμα του φακέλου αναφορών κατάρρευσης</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Εξαγωγή ρυθμίσεων NBMODES σε αρχείο…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Γράφει όλες τις ρυθμίσεις σε αρχείο .ini, χωρίς κωδικούς και κλειδιά υπηρεσιών</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Εισαγωγή ρυθμίσεων NBMODES από αρχείο…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Διαβάζει αρχείο φτιαγμένο με «Εξαγωγή ρυθμίσεων NBMODES»: οι τιμές ισχύουν στην επόμενη εκκίνηση</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Προειδοποίηση για ALC πάνω από το μισό</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Κατά την TX, αν το ALC του ραδιοφώνου μείνει πάνω από 50% για 3 δευτερόλεπτα, η γραμμή κατάστασης προειδοποιεί μία φορά ανά εκπομπή: μειώστε το Vol TX (οι ψηφιακοί τρόποι δεν πρέπει να χρησιμοποιούν ALC). Χρειάζονται ισχύς και SWR από CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Προειδοποίηση αν η ισχύς πέσει κάτω από το μισό</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Κατά την TX, αν η ισχύς από το ραδιόφωνο μείνει κάτω από το μισό της προηγούμενης εκπομπής σε αυτή τη μπάντα για 3 δευτερόλεπτα, η γραμμή κατάστασης προειδοποιεί μία φορά: ελέγξτε κεραία, ενισχυτή και καλώδια</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Αποστολή 73 μετά το RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Ενεργό (συνηθισμένο): μετά το R+αναφορά μου και το RR73 του DX στέλνεται ένα 73. Ανενεργό (όπως MSHV): το QSO καταγράφεται στο RR73 και η εκπομπή σταματά χωρίς το 73. FT8, FT4, FT2 και Q65· όχι με ειδικές δραστηριότητες ή Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>Το NBMODES έκλεισε την προηγούμενη φορά από κατάρρευση: αποθηκεύτηκε αναφορά (Αρχείο › Log › Άνοιγμα του φακέλου αναφορών κατάρρευσης)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>χωρίς αποκωδικοποιήσεις</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Εξαγωγή ρυθμίσεων NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Ρυθμίσεις (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Δεν γράφτηκε το %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Εξήχθησαν ρυθμίσεις: %1 τιμές (χωρίς κωδικούς και κλειδιά)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Εισαγωγή ρυθμίσεων NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>Δεν βρέθηκαν ρυθμίσεις στο %1</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Κλείστε και επανεκκινήστε το NBMODES για να ισχύσουν οι ρυθμίσεις.</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>Το φάσμα και η αποκωδικοποίηση θα ξεκινούν από %1 Hz (WideGraph/StartFreq στο αρχείο): αλλάξτε το με το «Start» στο παράθυρο φάσματος.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC στο %1%: μειώστε το Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Ισχύς %1 W, κάτω από το μισό της τελευταίας εκπομπής (%2 W): ελέγξτε κεραία και καλώδια</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>Το %1 υπάρχει ήδη στο log στις %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Ελεύθερο split: το rig χρησιμοποιείται μόνο για PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Το πρόγραμμα δεν στέλνει συχνότητα TX στο rig: επιλέξτε Ρυθμίσεις › Ραδιόφωνο › Rig «Κανένα» με PTT DTR ή RTS στη θύρα COM του rig (ή VOX), Λειτουργία split «Κανένα», και ρυθμίστε το rig με το χέρι. Η συχνότητα που εμφανίζεται και καταγράφεται είναι του ζεύγους, π.χ. QO-100: RX 10489.540, TX 2400.040 MHz (rig στα 432.040 MHz με up-converter 1968 MHz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Ελεύθερο split: το rig είναι μόνο για PTT. Ρυθμίσεις › Ραδιόφωνο: Rig «Κανένα» και PTT DTR ή RTS στη θύρα COM του rig (ή VOX), Λειτουργία split «Κανένα». Το πρόγραμμα δεν στέλνει συχνότητα TX: ρυθμίστε το rig με το χέρι ώστε να εκπέμπει στην uplink %1 MHz στο dial (dial rig = uplink μείον τον ταλαντωτή του up-converter, π.χ. 2400.040 − 1968 = 432.040 MHz). Η συχνότητα που εμφανίζεται είναι η downlink: το “OK και μετάβαση στη συχνότητα RX” τη βάζει στα %2 MHz. Το QSO καταγράφεται στην uplink (FREQ/BAND) με τη downlink στα FREQ_RX/BAND_RX· η εκπομπή απορρίπτεται μόνο αν η uplink πέσει εκτός του αναμεταδότη.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>Υπο-προφίλ σήματος κλήσης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>Διαμορφώσεις (ραδιόφωνο, ήχος, όλα)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Κράτηση συχν. Tx  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>Το ALC δουλεύει: Vol TX μειώθηκε στα %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>Το ALC δουλεύει ακόμη με Vol TX 6 dB χαμηλότερα: μειώστε την οδήγηση ή την ισχύ στο ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>Καταγραφή QSO: πρώτα επιβεβαιώστε ή ακυρώστε το ανοιχτό παράθυρο Καταγραφής QSO του %1</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>Καταγραφή QSO: αυτό το QSO καταγράφεται ήδη</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>Καταγραφή QSO: το επιβεβαιωμένο QSO με %1 είναι ήδη στο log. Πατήστε ξανά για να καταγραφεί ούτως ή άλλως</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Το Tx%1 είναι κενό.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Το Tx%1 «%2» προέρχεται από τις μακροεντολές σας και είναι εκτός μορφής: στέλνεται ως ελεύθερο κείμενο και το Auto Seq δεν το αναγνωρίζει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Το Tx%1 «%2» προέρχεται από τις μακροεντολές σας και είναι εκτός μορφής: ως ελεύθερο κείμενο στέλνεται μόνο «%3» και το Auto Seq δεν το αναγνωρίζει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Το Tx%1 «%2» προέρχεται από τις μακροεντολές σας και δεν είναι το είδος μηνύματος που χρειάζεται αυτή η γραμμή: το Auto Seq δεν το αναγνωρίζει εδώ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>Μήνυμα εκτός μορφής</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>Το Ρυθμίσεις › Μακροεντολή δείχνει πώς να διορθώσετε τη μακροεντολή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Το Tx%1 από τις μακροεντολές σας είναι εκτός μορφής: στάλθηκε το τυπικό μήνυμα «%2» (πατήστε Ενεργοποίηση TX για να επιβεβαιώσετε το δικό σας)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>βορράς</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>ανατολή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>νότος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>δύση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>Rotator: HOT %1 %2° (ευθεία %3°, πλευρά %4· ο DX στρέφεται σε HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>Meteor scatter HOT A/B για τον rotator…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Στα MSK144, FSK441, JT6M, JTMS και ISCAT στέλνει τον rotator σε HOT A ή HOT B αντί για την ευθεία διόπτευση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>Meteor scatter HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Στείλτε τον rotator σε HOT A ή HOT B αντί για την ευθεία διόπτευση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>Μόνο σε MSK144, FSK441, JT6M, JTMS και ISCAT· οι άλλοι τρόποι και το aircraft scatter χρησιμοποιούν την ευθεία διόπτευση.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Αυτόματο (καλύτερη πλευρά για σποραδικούς μετεωρίτες τώρα)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (αριστερά της διαδρομής)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (δεξιά της διαδρομής)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>Hot spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Πίνακας AMS Bulletin 203 (όπως το WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Γεωμετρική: απόσταση από τη γραμμή της διαδρομής</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Απόσταση των hot spot από το μέσο της διαδρομής, σε ορθή γωνία (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Μέσο ύψος των ιχνών των μετεωριτών (στρώμα E): αλλάζει μόνο την εμφανιζόμενη ανύψωση, όχι το αζιμούθιο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>Μέθοδος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>Απόσταση από τη διαδρομή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Ύψος ίχνους</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>Πίνακας: AMS Bulletin 203 (σελίδα W8WN). Πλευρά κατά τοπική ώρα: OZ1RH. Για να κοιτάτε το ίδιο σημείο, ο ανταποκριτής σας χρησιμοποιεί το άλλο γράμμα: το A σας είναι το B του.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>Εισαγάγετε το DX call και τον locator για να δείτε το αζιμούθιο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, ευθεία %4°
+HOT A %5° · HOT B %6° · offset %7° · ανύψωση %8°
+Καλύτερη τώρα για σποραδικούς μετεωρίτες: πλευρά %9 = HOT %10. Στάλθηκε στον rotator: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>Η πλευρά κλείδωσε στην αρχή του sked: HOT %1 μέχρι να αλλάξει ο DX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>εκτός λοβού κεραίας (κεραία %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>Ισχύει για τον rotator που οδηγεί το NBMODES (Εργαλεία › Rotator: rotctld ή PstRotator UDP, και προς YA-ROT). Το YA-ROT 1.0.4 διαβάζει το αζιμούθιο HOT από το nbmodes_status.txt· παλιότερες εκδόσεις παίρνουν μόνο τον locator και υπολογίζουν μόνες τους το HOT.</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>Το %1 είναι σε %2: το ραδιόφωνο δεν μετακινείται σε λειτουργία Fox/Hound</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>Το %1 είναι σε %2: ρυθμίστηκε μόνο η συχνότητα</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Εντολές</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>Δημιουργία μηνυμάτων</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Το ραδιόφωνο δεν είναι συνδεδεμένο (το NBMODES επανασυνδέεται): επιλέχθηκε το %1 και το ραδιόφωνο θα μετακινηθεί εκεί μόλις απαντήσει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Το ραδιόφωνο δεν απαντά (η θύρα του έχει κολλήσει): επιλέχθηκε το %1 και το ραδιόφωνο θα μετακινηθεί εκεί μόλις απαντήσει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>Το ραδιόφωνο δεν απαντά: η σύνδεση έχει κολλήσει μέσα στον οδηγό της θύρας του εδώ και %1 s, οπότε οι αλλαγές μπάντας και συχνότητας δεν φτάνουν σε αυτό. Βγάλτε το καλώδιο USB του ραδιοφώνου για λίγα δευτερόλεπτα (ή σβήστε και ανοίξτε το): το NBMODES επανασυνδέεται μόνο του.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>Το ραδιόφωνο απαντά ξανά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>Η εκπομπή σταμάτησε: ελέγξτε ότι το ραδιόφωνο επέστρεψε στη λήψη και πατήστε Ενεργοποίηση TX όταν απαντήσει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Η εκπομπή σταμάτησε: δεν έχει επιλεγεί κάρτα ήχου εξόδου. Επιλέξτε την στις Ρυθμίσεις › Ήχος και πατήστε Ενεργοποίηση TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Η εκπομπή σταμάτησε: η κάρτα ήχου εξόδου &quot;%1&quot; δεν υπάρχει. Συνδέστε την ξανά και πατήστε Ενεργοποίηση TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>Η TX δεν ξεκίνησε: το ραδιόφωνο δεν απαντά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>Το QSO με %1 ΔΕΝ είναι στο log: δεν γίνεται εγγραφή στο &quot;%2&quot;. Η γραμμή ADIF του είναι στο αναλυτικό log, για να το προσθέσετε με το χέρι.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>Η κάρτα ήχου εξόδου σταμάτησε κατά την εκπομπή: η εκπομπή σταμάτησε. Ελέγξτε το καλώδιό της και πατήστε Ενεργοποίηση TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Η θύρα %1 του ραδιοφώνου εξαφανίστηκε (βγαλμένο καλώδιο USB ή σβηστό ραδιόφωνο;). Το NBMODES ελέγχει κάθε 5 s και επανασυνδέεται μόνο του μόλις επιστρέψει η θύρα· η εκπομπή μένει κλειστή μέχρι να την ενεργοποιήσετε ξανά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Η θύρα %1 του ραδιοφώνου εξαφανίστηκε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Η θύρα %1 του ραδιοφώνου επέστρεψε: επανασύνδεση. Η εκπομπή μένει κλειστή μέχρι να την ενεργοποιήσετε ξανά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>band changed on the radio</source>
+        <translation>η μπάντα άλλαξε στο ραδιόφωνο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Το ραδιόφωνο πήγε από %1 σε %2: η εκπομπή, το Multi Answer και το Hunt σταμάτησαν, οι κλήσεις της παλιάς μπάντας καθαρίστηκαν. Ενεργοποιήστε τα ξανά στη νέα μπάντα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>Η σύνδεση TCI χάθηκε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>Ένα άλλο NBMODES ελέγχει ήδη το ραδιόφωνο «%1» (%2). Αυτό το αντίγραφο ξεκινά χωρίς CAT για αυτή τη συνεδρία: μόνο λαμβάνει τον ήχο, δεν ελέγχει το ραδιόφωνο και δεν εκπέμπει. Οι ρυθμίσεις σας δεν αλλάζουν: για να ελέγχετε το ραδιόφωνο από εδώ, κλείστε το άλλο NBMODES και επανεκκινήστε αυτό.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>Με τον ήχο μέσω TCI αυτό το αντίγραφο δεν λαμβάνει ούτε ήχο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>Το ραδιόφωνο χρησιμοποιείται ήδη</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>μπλοκαρισμένο: το ραδιόφωνο ελέγχεται από άλλο NBMODES (μόνο ακρόαση)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>Μόνο ακρόαση: το ραδιόφωνο ελέγχεται από άλλο NBMODES, χωρίς εκπομπή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>Αυτό το NBMODES ελέγχει ξανά το ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>Το πρόγραμμα SDR (ExpertSDR, Thetis...) σταμάτησε να απαντά, ενώ η σύνδεση TCI είναι ακόμη ανοιχτή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>Το πρόγραμμα SDR (ExpertSDR, Thetis...) έκλεισε τη σύνδεση TCI.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>Το NBMODES επανασυνδέεται μόνο του κάθε 5 s· δεν εκπέμπεται τίποτα μέχρι να επιστρέψει η σύνδεση.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: συνδέθηκε ξανά με το πρόγραμμα SDR μετά από %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: καμία σύνδεση με το πρόγραμμα SDR εδώ και %1 s. Το NBMODES επανασυνδέεται μόνο του κάθε 5 s· καμία εκπομπή μέχρι να επιστρέψει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>Η TX δεν ξεκίνησε: η μπάντα που διαλέξατε δεν έφτασε ακόμη στο ραδιόφωνο. Περιμένετε να απαντήσει ή διαλέξτε ξανά τη μπάντα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Λεπτομέρειες</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Το Hamlib δεν έδωσε άλλες λεπτομέρειες.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Τελευταία μηνύματα από το Hamlib (και στο αναλυτικό log):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>farthest first</source>
+        <translation>πρώτα οι πιο μακρινοί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>latest first</source>
+        <translation>πρώτα οι πιο πρόσφατοι</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Χωρίς πρόσφατα δεδομένα: το PSK Reporter απάντησε τελευταία φορά στις %1 UTC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me</source>
+        <translation>Ποιος με λαμβάνει</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Σειρά: πρώτα οι πρόσφατοι ή πρώτα οι μακρινοί (κλικ για αλλαγή)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the full list in a separate window</source>
+        <translation>Άνοιγμα της πλήρους λίστας σε ξεχωριστό παράθυρο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me · %1</source>
+        <translation>Ποιος με λαμβάνει · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Σταθμοί που σας έλαβαν στα %1 τα τελευταία %2 λεπτά, σύμφωνα με το PSK Reporter (ενημέρωση %3 UTC).
+Σήμα κλήσης, SNR σε dB, απόσταση ή χώρα, πριν από πόσα λεπτά. Το ⧉ ανοίγει την πλήρη λίστα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>Το PSK Reporter δεν διαβάζεται: η κίτρινη υπογράμμιση «με άκουσε» είναι κλειστή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Χωρίς δεδομένα PSK Reporter σε δοκιμαστική λειτουργία.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Αναμονή του PSK Reporter (διαβάζεται κάθε 10 λεπτά)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Κανένας σταθμός δεν σας έχει λάβει ακόμη στα %1 τα τελευταία %2 λεπτά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Σταθμοί που με λαμβάνουν (PSK Reporter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Σταθμοί που με λαμβάνουν (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Κάθε σταθμός που σας έλαβε τα τελευταία 30 λεπτά: σήμα, μπάντα, dB, απόσταση, χώρα, πριν από πόσα λεπτά. Διαβάζει το PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Band</source>
+        <translation>Μπάντα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Minutes ago</source>
+        <translation>Λεπτά πριν</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Κανένας σταθμός δεν σας έλαβε τα τελευταία %1 λεπτά.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n σταθμός τα τελευταία 30 λεπτά · ενημέρωση %1 UTC</numerusform>
+            <numerusform>%n σταθμοί τα τελευταία 30 λεπτά · ενημέρωση %1 UTC</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Η κίτρινη υπογράμμιση «με άκουσε» είναι κλειστή: η λίστα διαβάζεται από το PSK Reporter μόνο όσο αυτό το παράθυρο είναι ανοιχτό, κάθε 5 λεπτά.</translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>Κατευθυνόμενο CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Κατευθυνόμενο CQ σε FT8 και FT4 (CQ DX, CQ NA, CQ POTA...): μπαίνει στο Tx6</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Κάρτα Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Εμφανίζει ή κρύβει την κάρτα Multi Answer σε κάθε προβολή. Η απόκρυψή της δεν κλείνει το Multi Answer: όταν είναι ενεργό, εμφανίζεται πάνω το πράσινο «χάπι» «MA on»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Εμφάνιση</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Ξετσεκάρετε για να κρυφτεί η κάρτα Multi Answer: το Multi Answer μένει ενεργό ή ανενεργό όπως είναι. Για να ξαναεμφανιστεί η κάρτα: Προβολή › Κάρτα Multi Answer, ή το πράσινο «χάπι» «MA on» πάνω</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA on</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Το Multi Answer είναι ενεργό και η κάρτα του κρυμμένη. Κλικ για να εμφανιστεί ξανά</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>ADIF άλλου προγράμματος…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF άλλου προγράμματος</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>Το %1 δεν υπάρχει πια. Τα ήδη διαβασμένα QSO συνεχίζουν να μετρούν.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>Το %1 δεν μπορεί να διαβαστεί. Το NBMODES συνεχίζει με το δικό του log και ξαναδοκιμάζει μόνο του.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>Το %1 δεν περιέχει αναγνώσιμο log. Το NBMODES συνεχίζει με το δικό του.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>Χρήση του ADIF άλλου προγράμματος χωρίς αντιγραφή…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV ή το log του σταθμού σας: το αρχείο μόνο διαβάζεται</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>διακομιστής rigctld: η νέα θύρα ισχύει στην επόμενη εκκίνηση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>Τώρα %1, ορίζεται στις Ρυθμίσεις › Ραδιόφωνο (κλειστό σε μπάντες με transverter)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Πάντα</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Ποτέ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Διπλό κλικ σε αποκωδικοποίηση για να στραφεί η κεραία στο αζιμούθιό της. Ανοίγει Ρυθμίσεις › Επιπλέον › Rotator.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Ο rotator (πρωτόκολλο, διεύθυνση, θύρα, HOT A/B) ορίζεται στις Ρυθμίσεις › Επιπλέον › Rotator.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Rotator settings…</source>
+        <translation>Ρυθμίσεις rotator…</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedition (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>Κλειστό (κανονικό FT8)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>Κανονικό FT8: χωρίς Fox και χωρίς Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Καλώ DXpedition που χρησιμοποιεί λειτουργία Fox</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>Καλώ DXpedition που χρησιμοποιεί την κυματομορφή SuperFox</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>Είμαι η DXpedition: απαντώ σε πολλούς Hound ταυτόχρονα</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>Είμαι η DXpedition και εκπέμπω την κυματομορφή SuperFox</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>Μόνο σε FT8 (αλλάζει σε FT8). Κλείνει την Ενεργοποίηση TX.</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox και Hound: τι είναι τώρα ενεργό· κλικ για επιλογή</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>Το Fox και Hound δεν μπορεί να αλλάξει κατά την εκπομπή. Σταματήστε πρώτα την εκπομπή.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>Η Ενεργοποίηση TX είναι ανοιχτή ή ένα QSO είναι σε εξέλιξη.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>Ένα QSO με %1 είναι σε εξέλιξη.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox είναι ο σταθμός DXpedition: απαντάτε σε πολλούς Hound ταυτόχρονα, μακριά από την κανονική συχνότητα FT8. Χρησιμοποιήστε το μόνο αν είστε η DXpedition.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox είναι ο σταθμός DXpedition με την κυματομορφή SuperFox: οι Hound πρέπει να χρησιμοποιούν SuperHound. Χρησιμοποιήστε το μόνο αν είστε η DXpedition, μακριά από την κανονική συχνότητα FT8.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>Δεν έχει οριστεί κλειδί επαλήθευσης (OTP) στις ρυθμίσεις: οι Hound δεν μπορούν να επαληθεύσουν το σήμα σας.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>Η Ενεργοποίηση TX θα κλείσει. Συνέχεια;</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox και Hound κλειστό. Η Ενεργοποίηση TX είναι κλειστή.</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>Το %1 είναι μόνο για FT8: κλειστό σε %2. Η Ενεργοποίηση TX είναι κλειστή.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 ενεργό. Η Ενεργοποίηση TX είναι κλειστή.</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Το Multi Answer δεν δουλεύει με Fox ή SuperFox: επανέρχεται με κανονικό FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer κλειστό όσο είναι ενεργό το Fox: επανέρχεται με κανονικό FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Το Multi Answer άνοιξε ξανά (Fox κλειστό). Η Ενεργοποίηση TX είναι κλειστή.</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>Ενεργό, δεν φαίνεται εδώ: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Υποτρόπος %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>Αυτές οι εντολές της κανονικής προβολής είναι κρυμμένες σε αυτή την προβολή αλλά συνεχίζουν να δουλεύουν με αυτές τις τιμές. Αλλάξτε τες στην κανονική ή στην προβολή MSHV. Κλικ για απόκρυψη αυτής της σημείωσης.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Το Multi Answer θα κλείσει όσο είναι ενεργό το Fox· επανέρχεται με κανονικό FT8.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Ο δίσκος σχεδόν γέμισε (%1 MB ελεύθερα): διαγράφηκαν %2 αποθηκευμένα αρχεία WAV παλαιότερα της μίας ημέρας (%3 MB). Τα αρχεία WAV της τελευταίας ημέρας διατηρούνται.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Ο δίσκος σχεδόν γέμισε (%1 MB ελεύθερα). Δεν υπάρχουν αποθηκευμένα αρχεία WAV παλαιότερα της μίας ημέρας για διαγραφή: ελευθερώστε χώρο στον δίσκο.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>Η εκπομπή σταμάτησε</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>Το NBMODES δεν ανταποκρίθηκε για πάνω από 15 s κατά την εκπομπή: το PTT και ο ήχος ελευθερώθηκαν και η Ενεργοποίηση TX έκλεισε. Ελέγξτε το ραδιόφωνο και ενεργοποιήστε ξανά την TX με το χέρι.</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>Εμφάνιση των γραμμών Τρόπου και Μπάντας</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP φερόντων (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Σταθερά φέροντα (birdies, spurs) μέσα στη μπάντα ήχου βρίσκονται από το μέσο φάσμα και αφαιρούνται με στενά notch πριν τον αποκωδικοποιητή (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 που αφήνει τα pings (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Μηδενίζονται μόνο σύντομοι παλμοί (έως περίπου 8 ms) πολύ πάνω από τον θόρυβο· μια μεγαλύτερη άνοδος όπως ένα ping μένει ανέπαφη (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2ος αποκωδικοποιητής (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), προαιρετικός, ανενεργός από προεπιλογή</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>Χωρίς κλικ (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: pings μικρότερα από περίπου 25 ms με την ίδια ενέργεια σε όλη τη μπάντα και χωρίς τους 4 τόνους FSK441 (ευρυζωνικά κλικ, π.χ. θερμοστάτης) απορρίπτονται πριν την αποκωδικοποίηση, στο MSHV και στο «N». Ένα κλικ με το ποντίκι αποκωδικοποιεί πάντα. Καθένα γράφεται στο αναλυτικό log ως IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>Το φίλτρο a-priori· στατιστικά και κρατημένες γραμμές στο Εργαλεία › Benchmark a-priori</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (μόνο CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: σύντομα μηνύματα άλλων (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Βάθος αποκωδικοποίησης</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>Γραμμές AP</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Κρατούνται μόνο αποκωδικοποιήσεις a-priori πιο αδύναμες από αυτό</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Ανάκτηση drift</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, από 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Προσαρμογή του αποκωδικοποιητή στο PC</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>ζωντανά</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Αραίωση υποψηφίων (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2ος αποκωδικοποιητής (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Ποιοι αποκωδικοποιητές MSK144 τρέχουν</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: σύντομα μηνύματα άλλων</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>με SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Μόνο μέσα στο φίλτρο RX του ραδιοφώνου</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 με και χωρίς</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, αντιστάθμιση AGC</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2 που αφήνει τα pings</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP φερόντων</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Χωρίς κλικ</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, τετράγωνα, ήπειροι</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Μόνο νέα</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>με τα Φίλτρα ενεργά</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>κλείνει τα Φίλτρα</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>σε αυτή τη μπάντα</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Δουλεμένο = όλη η ομάδα μπαντών</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF και πάνω</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Καθαρισμός σήματος</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Γραμμές προς εμφάνιση</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Προβολή 1024 (βασικό FT8)</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>Για οθόνες 1024x768: Δραστηριότητα μπάντας σε όλο το ύψος με τουλάχιστον 39 γραμμές, δεξιά η συχνότητα RX, DX call και locator, Tx1-Tx6 και τα απαραίτητα κουμπιά. Φάσμα, Multi Answer και οι άλλες εντολές είναι στο μενού ☰ ή σε δικά τους παράθυρα</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>Tune, Αποκωδικοποίηση, Καθαρισμός, Κράτηση συχν. Tx και Δημιουργία τυπικών μηνυμάτων</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Περισσότερα…</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX σε FT4 ενώ είστε σε FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>κλικ: μετάβαση σε FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Ένα κλικ αλλάζει μαζί συχνότητα και mode· η Ενεργοποίηση TX δεν ανάβει ποτέ. Δεξί κλικ: απόκρυψη του σταθμού για 30 λεπτά.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 σε FT4: ολοκληρώστε πρώτα το τρέχον QSO</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Ευαίσθητη μηχανή FT4: αυτόματα</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Ανάβει μόνη της όταν οι αποκωδικοποιήσεις FT4 τελειώνουν γρήγορα σε αυτόν τον υπολογιστή και σβήνει μόλις μία φτάσει αργά. Αν επιλέξετε ή αποεπιλέξετε εσείς την ευαίσθητη μηχανή, αυτό απενεργοποιείται.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call ανενεργό: ο %1 κλήθηκε για όλο τον χρόνο του watchdog Tx</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Μετά από QSO αυτόματη επιστροφή στο CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Στο Q65, αν καλούσατε CQ, μετά το QSO η Ενεργοποίηση TX ανάβει ξανά με CQ. Το πρόγραμμα εκπέμπει μόνο του. Η Διακοπή TX το σταματά και ο επιτηρητής Tx συνεχίζει να μετρά</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Καθαρισμός διακριτικού DX και Tx1-Tx5 μετά το QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Στο Q65, όταν το QSO είναι στο log και έχει κλείσει με 73, το διακριτικό, ο locator και τα Tx1-Tx5 καθαρίζονται μόνα τους</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>Σας καλεί ο %1: διπλό κλικ για απάντηση, ή επιλέξτε «%2» για να απαντά μόνο του το NBMODES</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Περισσότερες αποκωδικοποιήσεις στη μικρή οθόνη</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Πυκνότερες γραμμές</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17804,6 +22668,449 @@ This cannot be undone.</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Αναστρέφων transponder: το uplink πρέπει να εκπέμπεται σε LSB (ορίστε Ρυθμίσεις › Ραδιόφωνο › Λειτουργία σε “Κανένα” και βάλτε το VFO TX σε LSB/LSB-D στον πομποδέκτη), αλλιώς οι τόνοι FT8 φτάνουν ανεστραμμένοι.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>Ευρεία προβολή QO-100</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>Η ευρεία προβολή χρειάζεται λήψη από το SDR: τσεκάρετε «Χρήση QO-100» και «Λήψη από το SDR» στις Ρυθμίσεις › QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>split κλειστό</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>Αποκωδικοποίηση:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>Μόνο FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>Μόνο FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>Μηχανή TX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>TX εδώ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>μόνο ακρόαση · διπλό κλικ για εκπομπή σε %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · ραδιόφωνο %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · φάρος %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Ακρόαση εναλλαγής μπαντών (μόνο RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Αλλάζει μπάντα κάθε N περιόδους, με βάση νύχτα, ημέρα και γραμμή λυκόφωτος στον locator σας. Η εκπομπή μένει μπλοκαρισμένη όσο είναι ενεργό.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Ακρόαση εναλλαγής μπαντών (μόνο RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Ακρόαση εναλλαγής μπαντών</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Ορίστε τον locator σας στις Ρυθμίσεις › Γενικά: χρειάζεται για την ανατολή και τη δύση.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Εναλλαγή μπαντών ενεργή: εκπομπή μπλοκαρισμένη</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Εναλλαγή μπαντών κλειστή</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Εναλλαγή μπαντών (μόνο RX): εκπομπή μπλοκαρισμένη</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Ακρόαση εναλλαγής μπαντών: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>μη επιβεβαιωμένο στο LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: το QSO στάλθηκε, %1 ακόμη στην ουρά</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: η αποστολή απέτυχε, %1 QSO στην ουρά — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Έλεγχος σταθμού…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Έλεγχος μόνο ανάγνωσης: θύρες COM, κάρτες ήχου, άλλα προγράμματα ραδιοφώνου, ρολόι Windows, UDP προς το log και τι άλλαξε από μια συνεδρία που δούλευε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Η Tx μπλοκαρίστηκε: η εγκατάσταση “%1” της ομάδας κλειδώματος “%2” εκπέμπει. Η Tx ξεκινά όταν τελειώσει, αν προλαβαίνει, αλλιώς στην επόμενη περίοδο Tx.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Η Tx σταμάτησε: άλλη εγκατάσταση της ομάδας κλειδώματος “%1” ανέλαβε όσο αυτή είχε κολλήσει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Κλείδωμα TX μεταξύ εγκαταστάσεων</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Για δύο ή περισσότερα NBMODES (με εκκίνηση --rig-name) που μοιράζονται κεραία, ενισχυτή ή μπάντα: μια εγκατάσταση δεν ξεκινά ποτέ εκπομπή όσο εκπέμπει άλλη της ίδιας ομάδας κλειδώματος. Ενεργοποιήστε το σε κάθε εγκατάσταση που πρέπει να συμμετέχει. Αν μια εγκατάσταση κλείσει άσχημα, το κλείδωμα ελευθερώνεται αμέσως· αν κολλήσει, μετά από %1 s. Μόνο σε αυτό το PC, χωρίς δίκτυο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Φραγή TX αν εκπέμπει άλλη εγκατάσταση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Μόνο οι εγκαταστάσεις της ίδιας ομάδας μπλοκάρουν η μία την άλλη (τα κεφαλαία και τα κενά στα άκρα δεν μετρούν)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Ομάδα κλειδώματος:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Τώρα: το κλείδωμα δεν είναι διαθέσιμο σε αυτό το PC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Τώρα: καμία εγκατάσταση της ομάδας “%1” δεν εκπέμπει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Τώρα: αυτή η εγκατάσταση εκπέμπει (ομάδα “%1”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Τώρα: η “%1” εκπέμπει (ομάδα “%2”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Κλείδωμα TX μεταξύ εγκαταστάσεων…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Οι εγκαταστάσεις του NBMODES της ίδιας ομάδας κλειδώματος δεν εκπέμπουν ποτέ ταυτόχρονα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Προσοχή: το κλείδωμα Tx μεταξύ εγκαταστάσεων δεν είναι διαθέσιμο σε αυτό το PC: αυτή η εγκατάσταση δεν ελέγχει τις άλλες.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Η Tx περιμένει: είναι η σειρά της εγκατάστασης %1 της ομάδας κλειδώματος “%2”, αυτή εξέπεμψε τελευταία.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Δημιουργία πακέτου υποστήριξης…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>Ένα .zip για τον IC8TEM με το αναλυτικό log, τις ρυθμίσεις χωρίς κωδικούς και περιγραφή του PC. Δεν στέλνεται τίποτα.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Activators Parks on the Air (api.pota.app), διαβάζονται κάθε 90 s όσο αυτό το παράθυρο είναι ανοιχτό</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>πράσινες γραμμές = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spot από %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Χαμένα CQ: αυτό το CQ ακούστηκε σε %1, τώρα ο τρόπος είναι %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Χαμένα CQ: αυτό το CQ ακούστηκε στα %1, τώρα η μπάντα είναι %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX στο ελεύθερο κενό: όχι κατά την εκπομπή</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX στο ελεύθερο κενό: μόνο σε FT8 και FT4 (όχι ως Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX στο ελεύθερο κενό: ακόμη καμία αποκωδικοποίηση σε αυτή τη μπάντα</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX στο ελεύθερο κενό: κανένα ελεύθερο κενό τουλάχιστον %1 Hz, η Tx μένει στα %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: μέση του ελεύθερου κενού %2-%3 Hz (αποκωδικοποιήσεις των τελευταίων %4 περιόδων)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX στο πλατύτερο ελεύθερο κενό</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Μετακινεί τη συχνότητα Tx στη μέση του πλατύτερου ελεύθερου διαστήματος μεταξύ 250 και 2950 Hz, κοιτώντας τις αποκωδικοποιήσεις των τελευταίων 4 περιόδων (FT8, FT4). Μόνο όταν το ζητήσετε: ποτέ από μόνο του.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx στο πλατύτερο ελεύθερο κενό (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx στο πλατύτερο ελεύθερο κενό</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Χαμένα CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Ποιος κάλεσε CQ και δεν είναι στο log σε αυτή τη μπάντα: σήμα, μπάντα, τελευταίο SNR, πόσες φορές ακούστηκε, πριν από πόση ώρα. Συλλέγει μόνο όσο το παράθυρο είναι ανοιχτό.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Απόκρυψη σταθερών φερόντων (μαθημένη μάσκα)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Μαθαίνει τις συχνότητες ήχου με σταθερό φέρον (μένει όταν αλλάζετε τη συχνότητα του ραδιοφώνου) και τις σχεδιάζει στη στάθμη θορύβου στον καταρράκτη. Μόνο η σχεδίαση: οι αποκωδικοποιητές παίρνουν τον ήχο αναλλοίωτο. Η μάσκα κλείνει μόνη της όταν φύγει το φέρον και διατηρείται μεταξύ εκκινήσεων.</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: μέγιστες αποκωδικοποιήσεις ανά περίοδο</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>Το JT65 σταματά μετά από τόσες αποκωδικοποιήσεις σε μια περίοδο (όπως το «Max decoded signals» του MSHV): σε αργούς υπολογιστές ο αποκωδικοποιητής τελειώνει εγκαίρως. Όλες = χωρίς όριο</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: γραμμή για περιόδους χωρίς αποκωδικοποιήσεις</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>Στη Δραστηριότητα μπάντας μια διακεκομμένη γραμμή «χωρίς αποκωδικοποιήσεις» σημειώνει κάθε περίοδο λήψης χωρίς τίποτα (όπως το MSHV). Όχι για περιόδους εκπομπής ή εξαιρεμένες από τη λήψη</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Προειδοποίηση όταν καλείτε ήδη δουλεμένο σταθμό (μπάντα και τρόπο)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Μετά από διπλό κλικ σε αποκωδικοποίηση, η γραμμή κατάστασης λέει αν το σήμα υπάρχει ήδη στο log σε αυτή τη μπάντα και τρόπο. Μόνο προειδοποίηση: η κλήση συνεχίζεται κανονικά</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Ημερήσιο αντίγραφο του log (τελευταίες 14 ημέρες)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Κάθε μέρα, και μετά κάθε ώρα, το log ADIF και το wsjtx.log αντιγράφονται στον φάκελο log-copies (ένας φάκελος την ημέρα, κρατούνται οι 14 τελευταίοι)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Άνοιγμα του φακέλου αντιγράφων log</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Άνοιγμα του φακέλου αναφορών κατάρρευσης</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Εξαγωγή ρυθμίσεων NBMODES σε αρχείο…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Γράφει όλες τις ρυθμίσεις σε αρχείο .ini, χωρίς κωδικούς και κλειδιά υπηρεσιών</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Εισαγωγή ρυθμίσεων NBMODES από αρχείο…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Διαβάζει αρχείο φτιαγμένο με «Εξαγωγή ρυθμίσεων NBMODES»: οι τιμές ισχύουν στην επόμενη εκκίνηση</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Προειδοποίηση για ALC πάνω από το μισό</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Κατά την TX, αν το ALC του ραδιοφώνου μείνει πάνω από 50% για 3 δευτερόλεπτα, η γραμμή κατάστασης προειδοποιεί μία φορά ανά εκπομπή: μειώστε το Vol TX (οι ψηφιακοί τρόποι δεν πρέπει να χρησιμοποιούν ALC). Χρειάζονται ισχύς και SWR από CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Προειδοποίηση αν η ισχύς πέσει κάτω από το μισό</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Κατά την TX, αν η ισχύς από το ραδιόφωνο μείνει κάτω από το μισό της προηγούμενης εκπομπής σε αυτή τη μπάντα για 3 δευτερόλεπτα, η γραμμή κατάστασης προειδοποιεί μία φορά: ελέγξτε κεραία, ενισχυτή και καλώδια</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Αποστολή 73 μετά το RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Ενεργό (συνηθισμένο): μετά το R+αναφορά μου και το RR73 του DX στέλνεται ένα 73. Ανενεργό (όπως MSHV): το QSO καταγράφεται στο RR73 και η εκπομπή σταματά χωρίς το 73. FT8, FT4, FT2 και Q65· όχι με ειδικές δραστηριότητες ή Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>Το NBMODES έκλεισε την προηγούμενη φορά από κατάρρευση: αποθηκεύτηκε αναφορά (Αρχείο › Log › Άνοιγμα του φακέλου αναφορών κατάρρευσης)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>χωρίς αποκωδικοποιήσεις</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Εξαγωγή ρυθμίσεων NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Ρυθμίσεις (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Δεν γράφτηκε το %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Εξήχθησαν ρυθμίσεις: %1 τιμές (χωρίς κωδικούς και κλειδιά)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Εισαγωγή ρυθμίσεων NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>Δεν βρέθηκαν ρυθμίσεις στο %1</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 τιμές θα εφαρμοστούν στην επόμενη εκκίνηση του NBMODES (κωδικοί, θέσεις παραθύρων, άλλες διαμορφώσεις, φάκελοι, θύρες ραδιοφώνου, κάρτες ήχου, σήμα και locator δεν αγγίζονται). Συνέχεια;</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Κλείστε και επανεκκινήστε το NBMODES για να ισχύσουν οι ρυθμίσεις.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC στο %1%: μειώστε το Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Ισχύς %1 W, κάτω από το μισό της τελευταίας εκπομπής (%2 W): ελέγξτε κεραία και καλώδια</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>Το %1 υπάρχει ήδη στο log στις %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Ελεύθερο split: το rig χρησιμοποιείται μόνο για PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Το πρόγραμμα δεν στέλνει συχνότητα TX στο rig: επιλέξτε Ρυθμίσεις › Ραδιόφωνο › Rig «Κανένα» με PTT DTR ή RTS στη θύρα COM του rig (ή VOX), Λειτουργία split «Κανένα», και ρυθμίστε το rig με το χέρι. Η συχνότητα που εμφανίζεται και καταγράφεται είναι του ζεύγους, π.χ. QO-100: RX 10489.540, TX 2400.040 MHz (rig στα 432.040 MHz με up-converter 1968 MHz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Ελεύθερο split: το rig είναι μόνο για PTT. Ρυθμίσεις › Ραδιόφωνο: Rig «Κανένα» και PTT DTR ή RTS στη θύρα COM του rig (ή VOX), Λειτουργία split «Κανένα». Το πρόγραμμα δεν στέλνει συχνότητα TX: ρυθμίστε το rig με το χέρι ώστε να εκπέμπει στην uplink %1 MHz στο dial (dial rig = uplink μείον τον ταλαντωτή του up-converter, π.χ. 2400.040 − 1968 = 432.040 MHz). Η συχνότητα που εμφανίζεται είναι η downlink: το “OK και μετάβαση στη συχνότητα RX” τη βάζει στα %2 MHz. Το QSO καταγράφεται στην uplink (FREQ/BAND) με τη downlink στα FREQ_RX/BAND_RX· η εκπομπή απορρίπτεται μόνο αν η uplink πέσει εκτός του αναμεταδότη.</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17811,6 +23118,326 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>Καθοδηγούμενη δοκιμή του IC-7300 (HF)…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT μέσω USB</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>Συνδέστε το IC-7300 με το καλώδιο USB. Ρυθμίσεις › Ραδιόφωνο: rig «Icom IC-7300» (Hamlib 3073), η θύρα COM του ραδιοφώνου, 115200 baud· στο ραδιόφωνο: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Πατήστε «Δοκιμή CAT».</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>Το κουμπί «Δοκιμή CAT» γίνεται πράσινο και το κύριο παράθυρο δείχνει τη συχνότητα του ραδιοφώνου.</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>Ανάγνωση συχνότητας (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>Γυρίστε το κύριο κουμπί του ραδιοφώνου στα 14.074 MHz.</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>Η συχνότητα στο κύριο παράθυρο ακολουθεί το κουμπί σε περίπου ένα δευτερόλεπτο.</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>Εγγραφή συχνότητας (40 m και 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>Επιλέξτε 40 m στη λίστα μπαντών του κύριου παραθύρου, μετά 20 m.</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>Το ραδιόφωνο πηγαίνει στα 7.074.00 και μετά στα 14.074.00, χωρίς μήνυμα σφάλματος.</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>Τρόπος USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>Ρυθμίσεις › Ραδιόφωνο › Τρόπος: «Data/Pkt». Αλλάξτε μία φορά μπάντα ώστε να σταλεί ο τρόπος.</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>Η οθόνη του ραδιοφώνου δείχνει USB-D (USB με το D του DATA), όχι σκέτο USB.</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT μέσω CAT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>Συνδέστε τεχνητό φορτίο ή συντονισμένη κεραία και βάλτε χαμηλή ισχύ RF στο ραδιόφωνο (10 %). Ρυθμίσεις › Ραδιόφωνο › Μέθοδος PTT: CAT. Πατήστε εσείς «Δοκιμή PTT» και ξαναπατήστε για διακοπή.</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>Το ραδιόφωνο πάει σε TX (κόκκινη λυχνία TX) και επιστρέφει σε RX όταν ξαναπατήσετε το κουμπί.</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>Δοκιμή PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>Ανάγνωση και ρύθμιση ισχύος RF</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Κοιτάξτε τον ολισθητή «Ισχύς» δίπλα στο Vol TX (εμφανίζεται μόνο όταν το ραδιόφωνο προσφέρει την ισχύ RF). Βάλτε τον στο 10 %.</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>Ο ολισθητής ξεκινά από την τιμή RF POWER του ραδιοφώνου· αφού τον μετακινήσετε, το ραδιόφωνο δείχνει 10 % (δεν χρειάζεται εκπομπή).</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>Στάθμη ήχου RX</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>Ρυθμίσεις › Ήχος › Είσοδος: «USB Audio CODEC» του ραδιοφώνου. Ακούστε τα 14.074 MHz με ανοιχτή μπάντα.</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>Ο δείκτης στάθμης κάτω αριστερά μένει μεταξύ 30 και 60 dB (πράσινο)· ο καταρράκτης δείχνει τα σήματα FT8.</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>Tune με χαμηλή ισχύ σε τεχνητό φορτίο</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>Συνδεδεμένο τεχνητό φορτίο, ισχύς RF 10 %. Πατήστε εσείς «Tune»· ξαναπατήστε για διακοπή.</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>Το ραδιόφωνο στέλνει φέρον περίπου 10 W για τον επιλεγμένο χρόνο και μετά σταματά· SWR κοντά στο 1.</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>Tune</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC στο μηδέν</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>Κατά το Tune, εμφανίστε τον δείκτη ALC στο ραδιόφωνο (πλήκτρο METER). Χαμηλώστε το Vol TX (ή το USB MOD Level του ραδιοφώνου) ώσπου να εξαφανιστεί η μπάρα ALC.</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC στο μηδέν με σταθερή ισχύ: το εκπεμπόμενο σήμα είναι καθαρό.</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>Αποκωδικοποιήσεις FT8 στα 14.074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>Τρόπος FT8, μπάντα 20 m (14.074 MHz), F Tol στο μέγιστο. Περιμένετε δύο περιόδους.</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>Γραμμές εμφανίζονται στη Δραστηριότητα μπάντας μέσα σε 30 δευτερόλεπτα.</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>DT των αποκωδικοποιήσεων</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>Κοιτάξτε τη στήλη DT των αποκωδικοποιημένων γραμμών.</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>Οι περισσότεροι σταθμοί είναι μεταξύ -0,5 και +0,5 s· αν όχι, συγχρονίστε το ρολόι του PC.</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>Πλήρες QSO FT8 με Auto Seq</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Auto Seq ενεργό. Διπλό κλικ σε ένα CQ και πατήστε εσείς «Ενεργοποίηση TX»· απαντήστε ως συνήθως.</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>Η ακολουθία φτάνει μόνη της σε RR73/73 και ανοίγει το παράθυρο Καταγραφή QSO.</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Ενεργοποίηση TX</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>Watchdog TX</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>Ρυθμίσεις › Γενικά › Watchdog Tx: σύντομος χρόνος για τη δοκιμή (π.χ. 2 λεπτά). Καλέστε εσείς CQ με «Ενεργοποίηση TX» και περιμένετε χωρίς να αγγίξετε τίποτα.</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>Όταν περάσει ο χρόνος, η TX σταματά μόνη της και εμφανίζεται το μήνυμα watchdog.</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>Δεξί κλικ στην Ενεργοποίηση TX (κράτηση της κλήσης)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>Με σήμα στο πλαίσιο DX Call, δεξί κλικ στην «Ενεργοποίηση TX».</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>Το σήμα κρατιέται: το καλείτε για τον χρόνο του watchdog, μετά το πρόγραμμα περιμένει ξανά χωρίς να καλεί.</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Fake It</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>Ρυθμίσεις › Ραδιόφωνο › Λειτουργία split: «Rig», μετά «Fake It». Κάθε φορά εκπέμψτε εσείς με «Tune» με συχνότητα TX πάνω από 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>«Rig»: το ραδιόφωνο χρησιμοποιεί το VFO B για TX. «Fake It»: η συχνότητα του ραδιοφώνου μετακινείται κατά την TX. Και στις δύο περιπτώσεις ο τόνος ήχου μένει μεταξύ 1500 και 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>Συχνότητα μετά από αλλαγή μπάντας</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>Πηγαίνετε στα 40 m, μετά 20 m, μετά πίσω στα 40 m με τη λίστα μπαντών.</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>Το ραδιόφωνο επιστρέφει κάθε φορά στα 7.074.00 σε USB-D· όχι λάθος μπάντα, όχι λάθος τρόπος.</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>ΠΕΤΥΧΕ</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>ΑΠΕΤΥΧΕ</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>ΠΑΡΑΛΕΙΦΘΗΚΕ</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>ΔΕΝ ΕΓΙΝΕ</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>Καθοδηγούμενη δοκιμή NBMODES-IC8TEM του IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>Έκδοση: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>Ημερομηνία: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>Πέτυχαν %1, απέτυχαν %2, παραλείφθηκαν %3, δεν έγιναν %4 (από %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>Η δοκιμή δεν εκπέμπει ποτέ από μόνη της: κάθε εκπομπή την ξεκίνησε ο χειριστής.</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>Αναμενόμενο: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>Σημείωση: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>Καθοδηγούμενη δοκιμή του IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>Η δοκιμή δεν ελέγχει το ραδιόφωνο και δεν εκπέμπει ποτέ: κάθε εκπομπή την ξεκινάτε εσείς με το κουμπί που αναφέρεται στο βήμα. Χρησιμοποιήστε τεχνητό φορτίο ή συντονισμένη κεραία και χαμηλή ισχύ.</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>Τι να κάνετε</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Αναμενόμενο αποτέλεσμα</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>Σημείωση (προαιρετική)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>Τι είδατε: θύρα COM, τιμές που διαβάστηκαν, μηνύματα…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>Πέτυχε</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Απέτυχε</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Παράλειψη</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>Αποθήκευση αναφοράς</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>Η αναφορά δεν αποθηκεύτηκε στο %1</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>Αναφορά αποθηκεύτηκε: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>Βήμα %1 από %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>Αυτό το βήμα χρειάζεται εκπομπή. Ξεκινήστε την εσείς με «%1» στο κύριο παράθυρο και σταματήστε την εσείς: η δοκιμή δεν εκπέμπει ποτέ.</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>Εξαρτάται από βήμα που δεν πέτυχε: %1. Μπορείτε να το κάνετε παρ&apos; όλα αυτά ή να το παραλείψετε.</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>Πέτυχαν %1 · απέτυχαν %2 · παραλείφθηκαν %3 · απομένουν %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>η δοκιμή ολοκληρώθηκε</translation>
     </message>
 </context>
 <context>
@@ -17829,6 +23456,16 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(Το CQRLOG πρέπει να είναι ανοιχτό, ή εξάγετε σε ADIF και εισαγάγετε το αρχείο .adi.)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Η εισαγωγή σταμάτησε επειδή το NBMODES κλείνει: δεν γράφτηκε τίποτα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>Το log του NBMODES χρησιμοποιείται από άλλο πρόγραμμα: δεν γράφτηκε τίποτα, ξαναδοκιμάστε.</translation>
     </message>
 </context>
 <context>
@@ -17875,6 +23512,11 @@ This cannot be undone.</source>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>Σφάλματα δικτύου SSL/TLS</translation>
+    </message>
+    <message>
+        <location filename="../Network/NetworkAccessManager.cpp" line="1"/>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Αυτό το αίτημα δεν εκτελέστηκε. Μετά το &quot;Αγνόηση&quot; τα επόμενα περνούν: αν το ζητήσατε εσείς, επαναλάβετέ το.</translation>
     </message>
 </context>
 <context>
@@ -18079,16 +23721,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Κάρτα γραφικών: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>Αποκωδικοποιητής FT8: superldpc, γρήγορη έκδοση AVX2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>Αποκωδικοποιητής FT8: superldpc, έκδοση SSE2 για επεξεργαστές χωρίς AVX2 (ίδιες αποκωδικοποιήσεις, λίγο πιο αργός)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -18298,6 +23930,120 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="224"/>
         <source>click to decode anyway</source>
         <translation>κλικ για αποκωδικοποίηση παρόλα αυτά</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>δεν γίνεται εγγραφή στο %1: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>επιλέξτε τη σειριακή θύρα του ραδιοφώνου στις Ρυθμίσεις &gt; Ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>δεν ανοίγει το %1: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>η σειριακή θύρα είναι κλειστή</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: δεν διαβάζεται το «%1» (παράδειγμα: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, δίκτυο)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: δεν διαβάζεται το «%1» (παράδειγμα: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: γράψτε τη διεύθυνση του δέκτη στο Αρχείο ή DLL (παράδειγμα: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>Ήχος KiwiSDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: πάρα πολλοί χρήστες, όλα τα κανάλια είναι κατειλημμένα· νέα προσπάθεια σε 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: ο κωδικός απορρίφθηκε ή δεν υπάρχει ελεύθερο κανάλι χωρίς κωδικό (pwd= στο Αρχείο ή DLL)· νέα προσπάθεια σε 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: ο δέκτης είναι εκτός ή ενημερώνεται· νέα προσπάθεια σε 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: ο δέκτης στέλνει σε άλλη διεύθυνση (%1): γράψτε την στο Αρχείο ή DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: συμπληρώθηκε το όριο χρόνου του δέκτη (%1)· νέα προσπάθεια σε 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: καθυστέρηση %1 s, πολύ για FT8 (πάνω από 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: ο δέκτης δεν στέλνει ώρα GPS, το DT δεν διορθώθηκε (γράψτε ritardo= στο Αρχείο ή DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: καθυστέρηση δικτύου %1 s, πολύ για FT8 (πάνω από 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: τα %1 MHz είναι εκτός της περιοχής του δέκτη (0-30 MHz)</translation>
+    </message>
+    <message>
+        <source>OOB</source>
+        <translation>OOB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="237"/>
+        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation>σχεδιάζεται από την CPU: λιγότερα από 3 GB RAM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="1"/>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>σχεδιάζεται από την CPU (Αυτόματο στο macOS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>σχεδιάζεται από την CPU: με αυτή την κάρτα γραφικών ο καταρράκτης GPU καταλάμβανε συνεχώς μνήμη</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC μη επιβεβαιωμένο στο LoTW</translation>
     </message>
 </context>
 <context>
@@ -19107,6 +24853,11 @@ Error(%2): %3</source>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>Πληροφορίες εκκίνησης του NBMODES-IC8TEM. Esc για κλείσιμο.</translation>
     </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>Να μην εμφανιστεί ξανά</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -19567,6 +25318,16 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>TCI connection lost during transmission: transmission stopped</source>
         <translation>Η σύνδεση TCI χάθηκε κατά την εκπομπή: η εκπομπή διακόπηκε</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="392"/>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>Ο διακομιστής TCI στο %1 δέχεται τη σύνδεση και την κλείνει αμέσως: ελέγξτε τη θύρα TCI στο ExpertSDR/Thetis ή αν τη χρησιμοποιεί άλλο πρόγραμμα</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: το πρόγραμμα SDR δεν μπόρεσε να ξεκινήσει (πατήστε Start/Power στο ExpertSDR/Thetis)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -19574,6 +25335,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>Απροσδόκητο σφάλμα πομποδέκτη</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>η λειτουργία δορυφόρου είναι ενεργή αλλά δεν υπάρχει συχνότητα εκπομπής</translation>
     </message>
 </context>
 <context>
@@ -20012,6 +25777,64 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Read Palette</source>
         <translation>Ανάγνωση παλέτας</translation>
     </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Σήματα κλήσης πάνω από τα σήματα (FT8 και FT4)</translation>
+    </message>
+    <message>
+        <source>Controls</source>
+        <translation>Χειριστήρια</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="393"/>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: κλικ στην ετικέτα ενός σήματος ρυθμίζει και τη συχνότητα Tx σε αυτό</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="396"/>
+        <source>Tx on call</source>
+        <translation>Tx στο σήμα</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Κλίμακα</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>Κλιμάκωση φάσματος με τη διάμεσο τιμή.</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Γραμμές και ώρα</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>Γραμμές RX και TX στον καταρράκτη και πού γράφεται η ώρα. Και με δεξί κλικ σε αυτή τη μπάρα και στο ☰ › Προβολή.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>Γραμμές RX και TX: σε όλο το ύψος</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>Γραμμές RX και TX: μόνο πάνω</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>Γραμμές RX και TX: καμία, ούτε ετικέτες</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Ώρα: αριστερά</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Ώρα: δεξιά</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Ώρα: καμία</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -20195,6 +26018,16 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>Φόρτωση ιστορικού… Τα προηγούμενα αποτελέσματα παραμένουν σε χρήση μέχρι να ολοκληρωθεί η φόρτωση.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Δεν επαρκεί η μνήμη για την ανάγνωση του log: οι ήδη φορτωμένες επαφές μένουν σε χρήση, νέα προσπάθεια σε %1 λεπτά.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Δεν επαρκεί η μνήμη για την ανάγνωση του log: νέα προσπάθεια σε %1 λεπτά.</translation>
     </message>
 </context>
 <context>
@@ -22347,7 +28180,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation>Υποβάθμιση S/N του αρχείου .wav: </translation>
+        <translation>Υποβάθμιση S/N αρχείου .wav: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
@@ -22440,7 +28273,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation>Παράμετροι αποκωδικοποίησης JT65 σε VHF/UHF/μικροκύματα</translation>
+        <translation>Αποκωδικοποίηση JT65 σε VHF/UHF/μικροκύματα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
@@ -22455,7 +28288,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
         <source>Aggressive decoding level:</source>
-        <translation>Επίπεδο επιθετικής αποκωδικοποίησης:</translation>
+        <translation>Επιθετική αποκωδικοποίηση:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4217"/>
@@ -22465,7 +28298,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4227"/>
         <source>Two-pass decoding</source>
-        <translation>Αποκωδικοποίηση δύο περασμάτων</translation>
+        <translation>Αποκωδικοποίηση σε 2 περάσματα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4252"/>
@@ -22526,7 +28359,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation>Ενεργοποίηση ειδικής δραστηριότητας λειτουργίας</translation>
+        <translation>Ενεργή ειδική δραστηριότητα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4360"/>
@@ -23055,6 +28888,43 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Όταν κλείνετε το NBMODES και επιβεβαιώνετε την έξοδο, να σβήνει το ραδιόφωνο μέσω CAT. Ποτέ κατά την εκπομπή ή με ενεργοποιημένο TX, μετά από σφάλμα CAT ή κατάρρευση, όταν επανεκκινεί το CAT, κατά την αλλαγή προφίλ ή την ενημέρωση, ή όσο το NBMODES μοιράζεται το ραδιόφωνο (server Rigctl ή TCI). Hamlib και ενσωματωμένο CAT σε σειριακή θύρα ή USB· όχι TCI ή ραδιόφωνα δικτύου. Ανενεργό από προεπιλογή.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Άνοιγμα ραδιοφώνου στην εκκίνηση</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Στην πρώτη σύνδεση CAT μετά την εκκίνηση του NBMODES, ανοίγει το ραδιόφωνο μέσω CAT. Hamlib (ραδιόφωνα που το υποστηρίζουν), εγγενές CAT Kenwood/Yaesu και TCI. Πολλά ραδιόφωνα χάνουν τη θύρα USB όταν σβήνουν: τότε μόνο σειριακή θύρα ή σύνδεση δικτύου μπορεί να τα ανοίξει. Ανενεργό από προεπιλογή.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Κλείσιμο ραδιοφώνου στην έξοδο</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Καταγράφει τη συχνότητα dial λήψης (π.χ. 144.174 MHz) αντί για dial + συχνότητα ήχου TX (144.176 MHz). Η ίδια τιμή πηγαίνει στο log ADIF, στο UDP και στα διαδικτυακά log. Τα QSO με δορυφόρο και crossband κρατούν τις συχνότητες uplink και downlink.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Καταγραφή της συχνότητας dial (χωρίς ήχο)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>Ταυτοποίηση ως WSJT-X μέσω UDP</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Στέλνει μηνύματα UDP με όνομα πελάτη WSJT-X αντί για NBMODES-IC8TEM, για προγράμματα log που δέχονται μηνύματα μόνο από WSJT-X (δοκιμάστε το αν το πρόγραμμα log δεν λαμβάνει τίποτα από αυτό το πρόγραμμα). Μην το χρησιμοποιείτε όσο το WSJT-X στέλνει στον ίδιο διακομιστή: τα δύο προγράμματα θα φαίνονταν ένα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>Φράσεις ελεύθερου κειμένου (όπως σήμερα, μενού των γραμμών Tx)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23169,6 +29039,115 @@ Choose Retry after closing the other instance.</source>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
         <translation>Σφάλμα κοινόχρηστης μνήμης</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1804"/>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Ο αποκωδικοποιητής της προηγούμενης συνεδρίας τρέχει ακόμη</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1805"/>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>Το NBMODES έκλεισε χωρίς να τον σταματήσει. Περιμένετε ένα λεπτό και ξεκινήστε ξανά το NBMODES. Αν ξανασυμβεί, επανεκκινήστε τον υπολογιστή.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>Το προηγούμενο %1 κλείνει ακόμη: αναμονή να τελειώσει...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Μην περιμένετε</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>Το %1 εκτελείται ήδη, αλλά αυτό το αντίγραφο δεν απαντά (ίσως κόλλησε στο κλείσιμο).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>Το %1 κλείνει ακόμη: ίσως αποθηκεύει τα αρχεία του ή ολοκληρώνει εισαγωγή QSO.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Περιμένετε ένα λεπτό και ξεκινήστε το ξανά. Αν κλείσει τώρα με το ζόρι, το log μπορεί να μείνει μισογραμμένο.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>Το «Κλείσιμο του κολλημένου αντιγράφου και κανονική εκκίνηση» το κλείνει όπως η Διαχείριση Εργασιών και ξεκινά με τις συνήθεις ρυθμίσεις σας.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>Το «Κλείσιμο του κολλημένου αντιγράφου και κανονική εκκίνηση» το κλείνει και ξεκινά με τις συνήθεις ρυθμίσεις σας.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Το κολλημένο αντίγραφο δεν μπόρεσε να κλείσει. Επανεκκινήστε τον υπολογιστή και ξεκινήστε ξανά το %1.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Αν δεν βλέπετε το παράθυρο του ήδη ανοιχτού αντιγράφου, περιμένετε ένα λεπτό: ίσως ξεκινά ακόμη. Αν δεν εμφανιστεί τίποτα, κλείστε αυτό το μήνυμα, τερματίστε το %1 (διεργασία %2) στη Διαχείριση Εργασιών και ξεκινήστε ξανά το %3.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Αν δεν βλέπετε το παράθυρο του ήδη ανοιχτού αντιγράφου, περιμένετε ένα λεπτό: ίσως ξεκινά ακόμη. Αν δεν εμφανιστεί τίποτα, κλείστε αυτό το μήνυμα, πατήστε Option-Command-Esc, επιλέξτε το %1 στη λίστα, κάντε κλικ στο Force Quit και ξεκινήστε το ξανά.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Αν δεν βλέπετε το παράθυρο του ήδη ανοιχτού αντιγράφου, περιμένετε ένα λεπτό: ίσως ξεκινά ακόμη. Αν δεν εμφανιστεί τίποτα, κλείστε αυτό το μήνυμα, κλείστε τη διεργασία %1 (παρακολούθηση συστήματος ή kill -9 %1) και ξεκινήστε ξανά το %2.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Κλείσιμο του κολλημένου αντιγράφου και κανονική εκκίνηση</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Δεύτερη εγκατάσταση για άλλο ραδιόφωνο...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Τα Windows δεν μπορούν να κλείσουν το κολλημένο αντίγραφο (%1): κρατιέται μέσα στον οδηγό της θύρας του ραδιοφώνου.
+
+Βγάλτε το καλώδιο USB του ραδιοφώνου για λίγα δευτερόλεπτα (ή σβήστε το ραδιόφωνο), ξανασυνδέστε το και ξεκινήστε ξανά το %2. Αν παραμένει κολλημένο, επανεκκινήστε τα Windows.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>Το %1 είναι ήδη ανοιχτό.
+
+Για να χρησιμοποιήσετε ταυτόχρονα άλλο ραδιόφωνο, δώστε όνομα σε αυτή την εγκατάσταση (π.χ. IC9700). Ξεκινά με αντίγραφο των ρυθμίσεών σας, χωρίς το ραδιόφωνο: επιλέξτε το ραδιόφωνό της στις Ρυθμίσεις › Ραδιόφωνο. Την επόμενη φορά μπορείτε να την ξεκινήσετε απευθείας με  -r &lt;name&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Το αρχείο ρυθμίσεων είχε καταστραφεί (μάλλον ο υπολογιστής έσβησε ενώ αποθηκευόταν).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>Το NBMODES επανέφερε μόνο του το τελευταίο καλό αντίγραφο των ρυθμίσεών σας. Ελέγξτε τις ρυθμίσεις ραδιοφώνου και ήχου· αλλαγές μετά από εκείνο το αντίγραφο μπορεί να λείπουν.
+
+Το κατεστραμμένο αρχείο φυλάσσεται ως:
+%1</translation>
     </message>
 </context>
 <context>
@@ -23511,6 +29490,11 @@ Choose Retry after closing the other instance.</source>
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 σήματα κλήσης — %2. Το προηγούμενο βρίσκεται στο CALL3.bak.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="660"/>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>Το %1 δεν μπορεί να διαβαστεί τώρα, ίσως το χρησιμοποιεί άλλο πρόγραμμα. Δεν άλλαξε τίποτα: θα ξαναδοκιμαστεί αργότερα.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -23700,6 +29684,11 @@ Choose Retry after closing the other instance.</source>
         <source>Name</source>
         <translation>Όνομα</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>Δεν βρέθηκε στο QRZ.com</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23751,6 +29740,42 @@ Choose Retry after closing the other instance.</source>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>ο server μπλοκάρει τις συνδέσεις για %1 s: νέα προσπάθεια αργότερα</translation>
     </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>κλείστηκε από τον διακομιστή</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>δεν απαντά</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>δεν απαντά (συνδεδεμένος, αλλά ο διακομιστής σιωπά)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>ο διακομιστής αρνείται τη σύνδεση: δοκιμάστε άλλο cluster</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>χάθηκε η σύνδεση: κανένα δεδομένο από τον διακομιστή</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>Το %1 δεν απαντά: χρησιμοποιείται ο εφεδρικός διακομιστής %2</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(κρυμμένο)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(δεν στάλθηκε: χωρίς σύνδεση)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(δεν στάλθηκε: χωρίς είσοδο)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>
@@ -23761,13 +29786,13 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Μία γραμμή ανά περίοδο FT8: από πού προήλθε κάθε αποκωδικοποίηση. Τα τρία περάσματα του WSJT-X 3.3.0-beta8 υπάρχουν μόνο με τον μονονηματικό αποκωδικοποιητή· τα SD, superldpc, BP+OSD και FT8S μόνο με τον πολυνηματικό αποκωδικοποιητή. «Άλλο» = ανάκτηση ολίσθησης, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Μία γραμμή ανά περίοδο FT8: από πού προήλθε κάθε αποκωδικοποίηση. Τα τρία περάσματα του WSJT-X 3.3.0-beta8 υπάρχουν μόνο με τον μονονηματικό αποκωδικοποιητή· τα SD, BP+OSD και FT8S μόνο με τον πολυνηματικό αποκωδικοποιητή. «Άλλο» = ανάκτηση ολίσθησης, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Οι στήλες ακολουθούν τη σειρά με την οποία μπαίνουν οι αποκωδικοποιητές (1°, 2°…): πολυνηματικός = BP+OSD (JTDX), μετά superldpc (Decodium) όταν αποτύχουν τα BP και OSD, μετά SD (MSHV), μετά FT8S (JTDX, μόνο σε QSO). Σε QSO, τα SD και FT8S ρίχνουν επίσης μια γρήγορη πρώτη ματιά στο σήμα του DX. Οι στήλες του αποκωδικοποιητή που δεν χρησιμοποιείται είναι δεξιά, με «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Οι στήλες ακολουθούν τη σειρά με την οποία μπαίνουν οι αποκωδικοποιητές (1°, 2°…): πολυνηματικός = BP+OSD (JTDX), μετά SD (MSHV), μετά FT8S (JTDX, μόνο σε QSO). Σε QSO, τα SD και FT8S ρίχνουν επίσης μια γρήγορη πρώτη ματιά στο σήμα του DX. Οι στήλες του αποκωδικοποιητή που δεν χρησιμοποιείται είναι δεξιά, με «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23828,11 +29853,6 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
@@ -23911,6 +29931,21 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: νέο DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: νέο στο %2 (δουλεμένο στο %3, επιβεβαιωμένο στο Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: επιβεβαιωμένο στο %2 (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC δουλεμένα %1, επιβεβαιωμένα %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24212,6 +30247,18 @@ Choose Retry after closing the other instance.</source>
         <source>new on the band</source>
         <translation>νέο στη μπάντα</translation>
     </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Ίδιο σκορ: πρώτα η πιο ανοιχτή διαδρομή τώρα (ώρα UTC, μπάντα, απόσταση, ημέρα/νύχτα και στα δύο άκρα)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>Μόνο DXCC μη επιβεβαιωμένα στο LoTW (επιβεβαιώσεις από το log ή την αναφορά LoTW)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>Μικρό μπόνους σε όποιον δυναμώνει, ποινή σε όποιον σβήνει (τάση SNR)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -24325,6 +30372,10 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
         <translation>(αποθηκεύτηκε στην αλυσίδα κλειδιών του συστήματος)</translation>
+    </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>Στο ραδιόφωνο ρυθμίστε την είσοδο διαμόρφωσης του τρόπου DATA σε χρήση σε LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, εργοστασιακή ρύθμιση ACC), αλλιώς εκπέμπει χωρίς ήχο.</translation>
     </message>
 </context>
 <context>
@@ -24838,6 +30889,30 @@ The PTT goes through CAT.</source>
         <source>Users</source>
         <translation type="vanished">Χρήστες</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>Αίτημα sked βρέθηκε στο τελευταίο μήνυμα αυτού του σταθμού: ένα κλικ ορίζει DX call, συχνότητα, τρόπο, περίοδο Tx και ξεκινά το sked στο NBMODES (δεν στέλνεται τίποτα στη συνομιλία)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>εγώ 1st</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>εγώ 2nd</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>Έτοιμο για αποστολή: πατήστε Αποστολή (ή Enter) για να σταλεί ή σβήστε το</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Σήμα</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -24959,6 +31034,41 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>λείπουν διαπιστευτήρια</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>%1 QSO έγιναν δεκτά (το Club Log τα επεξεργάζεται σε ένα λεπτό)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>Το QSO απορρίφθηκε, μπήκε στην άκρη στο uploads-rifiutati.adi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>καμία απάντηση (%1), η ουρά ξαναδοκιμάζει μόνη της</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>τα στοιχεία σύνδεσης απορρίφθηκαν (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>η υπηρεσία ζήτησε να σταματήσει (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>%1 QSO απορρίφθηκαν στη σειρά, ελέγξτε σήμα και ρυθμίσεις (τελευταία απάντηση: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Το Club Log απέρριψε τα QSO του %1: ελέγξτε ότι το σήμα είναι στον λογαριασμό σας, ή τα στοιχεία σύνδεσης (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25328,6 +31438,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>Ημερομηνία UTC YYYYMMDD, προαιρετικά ακολουθούμενη από hhmmss· τα διαχωριστικά αγνοούνται.
 Εμφανίζεται με κόκκινο όταν δεν είναι έγκυρη ημερομηνία: τότε δεν φιλτράρεται τίποτα</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>Απόσπασμα για έναν σταθμό (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>Απόσπασμα για OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>Σήμα του σταθμού (περιλαμβάνονται /P, /M και /QRP· με άλλο πρόθεμα ή επίθημα μόνο εκείνο το σήμα):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>Κανένα QSO με %1 στο log.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSO με %1 (για OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 QSO με %2. Αντιγράψτε τις γραμμές στη φόρμα OQRS του σταθμού (ή του QSL manager του), ή αποθηκεύστε τα σε ADIF ή CSV για να τα ανεβάσετε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>Αποθήκευση ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>Αποθήκευση CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>Αποθήκευση ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>Αποθήκευση CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>Αυτό είναι το ίδιο το αρχείο log: επιλέξτε άλλο όνομα αρχείου.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>Το log χρησιμοποιείται από άλλο πρόγραμμα: δεν άλλαξε τίποτα, ξαναδοκιμάστε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>Δεν μπόρεσε να γραφτεί το αντίγραφο ασφαλείας του log (γεμάτος δίσκος;): το log δεν άλλαξε.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25380,6 +31565,53 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>Δεν ήταν δυνατό το άνοιγμα του εγχειριδίου PDF: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Εγχειρίδιο</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Αναζήτηση στο εγχειρίδιο (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Πληκτρολογήστε μία ή περισσότερες λέξεις, με οποιαδήποτε σειρά. Τα αποτελέσματα ανοίγουν κάτω από αυτή τη γραμμή: Enter ανοίγει το πρώτο, τα βέλη επιλέγουν, Esc κλείνει. Βρίσκει και τις καταχωρίσεις του μενού (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Προηγούμενη θέση σε αυτή τη σελίδα όπου εμφανίζονται οι λέξεις που ψάξατε</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Επόμενη θέση σε αυτή τη σελίδα όπου εμφανίζονται οι λέξεις που ψάξατε</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Προετοιμασία του ευρετηρίου αναζήτησης…</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Μενού</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Δεν βρέθηκε τίποτα για “%1”. Δοκιμάστε λιγότερες ή άλλες λέξεις.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Κανένα αποτέλεσμα · %1 ms</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n αποτέλεσμα για “%1” · Enter ανοίγει, τα βέλη επιλέγουν, Esc κλείνει · %2 ms</numerusform>
+            <numerusform>%n αποτελέσματα για “%1” · Enter ανοίγει, τα βέλη επιλέγουν, Esc κλείνει · %2 ms</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Πού βρίσκεται: ☰ › %1</translation>
     </message>
 </context>
 <context>
@@ -25502,6 +31734,54 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Χωρίς ξεκλείδωμα ισχύουν τα όρια του LZ2HV: μόνο 1 slot στις υπομπάντες HF, στο Q65 και στα VHF Ευρώπης, και μόνο τυπικό πρωτόκολλο. Με ενεργό το «FT8 Activity»: 1 slot και χωρίς SMSG. Με περισσότερα slots (FT8) η ισχύς μοιράζεται μεταξύ τους, όπως στο Fox.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Αυτόματη καταγραφή των QSO Multi Answer, χωρίς το παράθυρο Καταγραφής QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Κάθε QSO μπαίνει στο log όταν τελειώσει (RR73/73), ακόμη και με ενεργό «Να ρωτάει πριν καταγράψει το QSO». Ένα QSO που καταγράφηκε τα τελευταία 10 λεπτά (ίδιο σήμα, μπάντα και τρόπος) δεν καταγράφεται δύο φορές.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>together with the main log</source>
+        <translation>μαζί με το κύριο log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>separate ADIF file</source>
+        <translation>ξεχωριστό αρχείο ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Μαζί: τα QSO του Multi Answer πηγαίνουν στο κύριο log, στο UDP και στα διαδικτυακά log ως συνήθως.
+Ξεχωριστά: πηγαίνουν μόνο σε δικό τους αρχείο ADIF, ένα ανά συνεδρία Multi Answer (φάκελος MultiAnswer δίπλα στο log)· όχι στο κύριο log, UDP, N1MM, Club Log, QRZ, Cloudlog ή eQSL. Συνεχίζουν να μετρούν ως δουλεμένα. Όταν κλείνετε το Multi Answer το πρόγραμμα δείχνει πού είναι το αρχείο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Log Multi Answer</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Ίδιο σκορ: πρώτα η πιο ανοιχτή διαδρομή τώρα (ώρα UTC, μπάντα, απόσταση, ημέρα/νύχτα και στα δύο άκρα)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>Πρώτα τα DXCC που δεν είναι επιβεβαιωμένα στο LoTW (επιβεβαιώσεις από το log ή την αναφορά LoTW)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>Στην ουρά, μικρό μπόνους σε όποιον δυναμώνει και ποινή σε όποιον σβήνει (τάση SNR)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>Τελευταία 4 περάσματα κάθε σταθμού: +3 dB ή περισσότερο ανεβαίνει, -3 dB ή λιγότερο σβήνει. Μόνο μέσα στην ίδια ομάδα: η «απάντηση τώρα» και τα μισοτελειωμένα QSO έχουν ακόμη προτεραιότητα. Όχι με «σειρά άφιξης».</translation>
     </message>
 </context>
 <context>
@@ -25845,6 +32125,10 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>server not found</source>
         <translation>ο server δεν βρέθηκε</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>σφάλμα δικτύου</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26173,6 +32457,97 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1127"/>
         <source>RX excluded</source>
         <translation>RX εξαιρείται</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>Sked</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Sked %1&apos;</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Sked: η περίοδος Tx (1st/2nd) μένει αυτή που επιλέχθηκε τώρα για όλο το sked και μετά τα λεπτά στα δεξιά το sked τελειώνει μόνο του με την Tx κλειστή. Η εγκατάλειψη τυχαίων QSO δεν ισχύει κατά το sked</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>Διάρκεια του sked: η Tx κλείνει όταν τελειώσει</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L {μεγάλο ping (burst, 1 s ή περισσότερο)}</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>S {σύντομο ping (κάτω από 1 s)}</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>ο αριθμός Dec αντιστοιχεί στην κόκκινη γραμμή στο φάσμα· η στήλη ms είναι η διάρκεια του ping, S = σύντομο, L = μεγάλο (1 s ή περισσότερο)· — = ping μη αποκωδικοποιημένο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>Και MSK144</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>Τρέχει και τον αποκωδικοποιητή MSK144 του WSJT-X στον ίδιο ήχο κατά τη λήψη σε αυτόν τον τρόπο (γραμμές MSK144 στη Δραστηριότητα μπάντας). Ανενεργό: λιγότερη CPU, αποκωδικοποιείται μόνο αυτός ο τρόπος. Αποθηκεύεται για κάθε τρόπο· στο JT6M δεν τρέχει ποτέ</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2ος αποκωδικοποιητής (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 (N), προαιρετικός, απενεργοποιημένος από προεπιλογή. Τρέχει μετά το MSHV στον ίδιο ήχο και ψάχνει ping μόνο στους 4 τόνους, με τον θόρυβο του πιο ήσυχου δευτερολέπτου της περιόδου· τα ευρυζωνικά κλικ απορρίπτονται. CPU: περίπου 20 ms ανά περίοδο 30 s σε πρόσφατο PC, μερικές φορές περισσότερο σε παλιό. Οι γραμμές που βρίσκει μόνο αυτός σημειώνονται (N): εμφανίζονται και καταγράφονται, αλλά δεν προχωρούν την αυτόματη ακολουθία και δεν μετρούν ως ότι ακούστηκε ο DX.</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Χωρίς κλικ</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: pings μικρότερα από περίπου 25 ms με την ίδια ενέργεια σε όλη τη μπάντα και χωρίς τους 4 τόνους FSK441 (ευρυζωνικά κλικ, π.χ. θερμοστάτης) απορρίπτονται πριν την αποκωδικοποίηση, στο MSHV και στο «N». Ένα κλικ με το ποντίκι αποκωδικοποιεί πάντα. Καθένα γράφεται στο αναλυτικό log ως IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Μπλε</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Γκρι</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Κλασικό</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>Χρώματα της οθόνης meteor scatter (μόνο σχεδίαση, η αποκωδικοποίηση δεν αλλάζει)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>Πράσινη γραμμή της συχνότητας ήχου Rx (κέντρο του παραθύρου F Tol) στην οθόνη</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>Ελάχιστη ισχύς ping για αποκωδικοποίηση σε αυτόν τον τρόπο («S Limit» του MSHV· ISCAT: «Sync»). Μειώστε την για αδύναμα pings (περισσότερες αποκωδικοποιήσεις και ψευδείς γραμμές), αυξήστε την αν ο θόρυβος δίνει πάρα πολλές γραμμές. Αποθηκεύεται χωριστά για JTMS, ISCAT και JT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26650,6 +33025,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>Ισχύς RF του ραδιοφώνου</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Ισχύς: ορίστε στο ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Αυτό το ραδιόφωνο δεν δέχεται την ισχύ RF μέσω CAT: ορίστε την στο ραδιόφωνο. Με τσεκαρισμένο το &quot;Ανάγνωση και εμφάνιση PWR και SWR&quot; στις Ρυθμίσεις &gt; Ραδιόφωνο, το NBMODES δείχνει την ισχύ εξόδου κατά την εκπομπή, αν την στέλνει το ραδιόφωνο.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
@@ -26672,6 +33055,253 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>Πηγή SDR &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>Δεν βρέθηκε αρχείο I/Q: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>το αρχείο I/Q δεν είναι αρχείο WAV</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>το αρχείο I/Q πρέπει να είναι στερεοφωνικό WAV 16 bit (I αριστερά, Q δεξιά)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>το αρχείο I/Q είναι κενό</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>Δεν βρέθηκε η κάρτα ήχου I/Q &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>η κάρτα ήχου &quot;%1&quot; δεν δέχεται stereo 16 bit στα %2 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>η κάρτα ήχου I/Q δεν ξεκίνησε</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>μη έγκυρη διεύθυνση TCI (π.χ. localhost:40001 ή localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>το DLL ExtIO είναι ακόμη απασχολημένο: κλείστε την άλλη πηγή που το χρησιμοποιεί ή επανεκκινήστε το NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrWorker.hpp" line="1"/>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>ο δέκτης δεν απαντά: κλείστε τα άλλα προγράμματα που τον χρησιμοποιούν ή επανεκκινήστε το NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>το DLL ExtIO δεν απαντά (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>η γέφυρα 32 bit για DLL ExtIO είναι από άλλη έκδοση του NBMODES: εγκαταστήστε ξανά το NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>λείπει άλλο DLL που χρειάζεται (συχνά το Visual C++ runtime)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>το DLL ExtIO διέκοψε τη ροή I/Q: ξεκινήστε την ξανά από το παράθυρό του ή ανοίξτε ξανά την πηγή SDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>ο δέκτης SDRplay αποσυνδέθηκε ή σταμάτησε: ελέγξτε το καλώδιο USB του και ανοίξτε ξανά την πηγή SDR για νέα προσπάθεια</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>λείπει η γέφυρα 32 bit για DLL ExtIO (%1): εγκαταστήστε ξανά το NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>η γέφυρα 32 bit για DLL ExtIO δεν ξεκίνησε: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>το DLL ExtIO σταμάτησε να δουλεύει (σφάλμα 0x%1): ανοίξτε ξανά την πηγή SDR για νέα προσπάθεια</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>αυτό το DLL ExtIO είναι 64 bit και αυτό το NBMODES 32 bit: δεν μπορεί να φορτωθεί (χρησιμοποιήστε το NBMODES 64 bit)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>αυτό το DLL ExtIO είναι για άλλον επεξεργαστή (PE machine 0x%1): δεν μπορεί να φορτωθεί</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>Το DLL ExtIO δεν φορτώθηκε: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>το DLL δεν είναι πλήρες ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: δεν βρέθηκε συσκευή</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>Μη υποστηριζόμενη μορφή I/Q ExtIO %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: αποτυχία ανοίγματος</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: η ροή δεν ξεκίνησε</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>Δεν βρέθηκε ο οδηγός FTDI D3XX (FTD3XX.dll / libftd3xx): εγκαταστήστε το πακέτο Icom USB I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Το FTD3XX.dll στο %1 δεν περιέχει τις συναρτήσεις D3XX (παλιά ή διαφορετική έκδοση): εγκαταστήστε το τρέχον FTD3XX.dll από τον ιστότοπο της FTDI (σελίδα D3XX Drivers) στο %2 ή επιλέξτε τη διαδρομή του στο Αρχείο ή DLL της πηγής λήψης SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Το FTD3XX.dll (%1 bit) στο %2 δεν φορτώθηκε: αντιγράψτε το FTD3XX.dll %1 bit από τον ιστότοπο της FTDI (σελίδα D3XX Drivers) στο %3 ή επιλέξτε τη διαδρομή του στο Αρχείο ή DLL της πηγής λήψης SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Βρέθηκε FTD3XX.dll (%1 bit) στο %2: αυτό το NBMODES είναι %3 bit και χρειάζεται το FTD3XX.dll %3 bit (ιστότοπος FTDI, σελίδα D3XX Drivers). Αντιγράψτε το στο %4 ή επιλέξτε τη διαδρομή του στο Αρχείο ή DLL της πηγής λήψης SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>Δεν βρέθηκε ο οδηγός FTDI D3XX (FTD3XX.dll). 1) Εγκαταστήστε τον οδηγό FTDI D3XX (πακέτο Icom USB I/Q ή ιστότοπος FTDI, σελίδα D3XX Drivers)· 2) αντιγράψτε το FTD3XX.dll %1 bit στο %2 ή επιλέξτε τη διαδρομή του στο Αρχείο ή DLL της πηγής λήψης SDR· 3) συνδέστε τη θύρα [USB 2] του IC-7610 με καλώδιο USB 3.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>καμία συσκευή D3XX: είναι το IC-7610 συνδεδεμένο στη θύρα [USB 2] με καλώδιο USB 3;</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>Ούτε το FTD3XXWU.dll που περιλαμβάνεται στο NBMODES (οδηγός FTDI WinUSB) βλέπει το ραδιόφωνο: με τον οδηγό του πακέτου Icom χρειάζεται FTD3XX.dll.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>Στο Linux ένας απλός χρήστης χρειάζεται και τον κανόνα udev για USB 0c26:0029 (αρχείο 99-icom-ic7610-d3xx.rules, βλ. εγχειρίδιο, «IC-7610 direct»).</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>η θύρα [USB 2] δεν μπόρεσε να ανοίξει</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>το ραδιόφωνο δεν δέχτηκε την ενεργοποίηση του I/Q (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>Δεν βρέθηκε το SDRplay API: εγκαταστήστε το από https://www.sdrplay.com/api/ (δεν περιλαμβάνεται στο NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: η υπηρεσία SDRplay δεν εκτελείται</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>Η έκδοση %1 του SDRplay API είναι πολύ παλιά (χρειάζεται 3.x)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>δεν είναι συνδεδεμένο RSP</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>Το RSP χρησιμοποιείται από άλλο πρόγραμμα</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>Αποτυχία sdrplay_api_GetDeviceParams</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: η ροή δεν ξεκίνησε</translation>
+    </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Τα Windows δεν βλέπουν το IC-7610 στη θύρα [USB 2]: ανοίξτε το ραδιόφωνο και συνδέστε τη θύρα [USB 2] απευθείας σε θύρα USB 3 του PC, χωρίς hub.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Τα Windows βλέπουν το IC-7610 στη θύρα [USB 2] αλλά δεν έχουν οδηγό γι&apos; αυτό. Σβήστε το ραδιόφωνο, βγάλτε το καλώδιο [USB 2], εγκαταστήστε το πακέτο Icom USB I/Q (setup64.exe ή setup32.exe σε Windows 32 bit, στον φάκελο drivers\icom-ic7610-usb-iq του NBMODES), ξανασυνδέστε το καλώδιο και ανοίξτε το ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Δεν βρέθηκε η βιβλιοθήκη FTDI D3XX: κατεβάστε την για αυτό το σύστημα από τον ιστότοπο της FTDI (σελίδα D3XX Drivers) και αντιγράψτε το %1 στο /usr/local/lib ή επιλέξτε τη διαδρομή της στο Αρχείο ή DLL της πηγής λήψης SDR.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>κλείστε το HDSDR ή οποιοδήποτε άλλο πρόγραμμα χρησιμοποιεί το I/Q του IC-7610.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>το ραδιόφωνο απάντησε NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>καμία απάντηση· το IC-7610 χρειάζεται firmware 1.20 ή νεότερο.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: το I/Q σταμάτησε (σβηστό ραδιόφωνο ή βγαλμένο καλώδιο USB;). Το NBMODES ξαναδοκιμάζει κάθε 5 δευτερόλεπτα.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: το I/Q επέστρεψε.</translation>
     </message>
 </context>
 <context>
@@ -27358,6 +33988,24 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (το NBMODES ξεκινά πάντα το MSK144 με %2 Hz)</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>το φάσμα και η αποκωδικοποίηση θα ξεκινούν από %1 Hz: αλλάξτε το με το «Start» στο παράθυρο φάσματος</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>ίδιο ραδιόφωνο με άλλο όνομα στο NBMODES: ελέγξτε το μοντέλο και μετά τσεκάρετέ το</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 χρώματα του άλλου θέματος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>Φίλτρα μηνυμάτων</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27444,6 +34092,22 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Modes: View › Mode buttons</source>
         <translation>Λειτουργίες: Προβολή › Κουμπιά λειτουργιών</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Τρόπος: επιλέξτε από τη λίστα (η γραμμή Τρόπου είναι κρυμμένη· εμφανίστε την ξανά στο Προβολή › Εμφάνιση των γραμμών Τρόπου και Μπάντας)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Μπάντα: επιλέξτε από τη λίστα (η γραμμή Μπάντας είναι κρυμμένη· εμφανίστε την ξανά στο Προβολή › Εμφάνιση των γραμμών Τρόπου και Μπάντας)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Κατάσταση</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>Σε μικρό παράθυρο οι κάρτες Κατάσταση, Ουρές και λίστες και Επιλογές λήψης διπλώνονται για να μείνει χώρος στις αποκωδικοποιήσεις: αυτό το κουμπί τις εμφανίζει ξανά.</translation>
     </message>
 </context>
 <context>
@@ -27627,6 +34291,207 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
         <translation type="vanished">Συχνότητες dial σε MHz χωρισμένες με κόμμα· όλες πρέπει να είναι εντός της μπάντας του SDR</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>Ροή I/Q: χωρίς σύνδεση, επανασύνδεση αυτόματα…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>Ροή I/Q: συνδεδεμένο αλλά χωρίς δείγματα, επανεκκίνηση της ροής…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>Ροή I/Q: ο διακομιστής στέλνει τον δέκτη %1, όχι τον επιλεγμένο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>Ροή I/Q: όλα τα δείγματα είναι μηδέν (είναι ανοιχτός ο δέκτης SDR;)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>Η ροή I/Q σταμάτησε μετά από αρκετές προσπάθειες: κλείστε και ανοίξτε ξανά αυτό το παράθυρο ή την πηγή λήψης SDR για νέα προσπάθεια</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>κανάλι %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>και %1 ακόμη</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>Εκτός της μπάντας SDR (%1-%2 MHz), δεν αποκωδικοποιούνται: %3.</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>Μετακινήστε το κέντρο του SDR ή αυξήστε τον ρυθμό δειγματοληψίας, ή αφαιρέστε τα από τη λίστα.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>Με TCI το κέντρο είναι το DDS του ραδιοφώνου και το NBMODES δεν μπορεί να το μετακινήσει: μετακινήστε το DDS στο ραδιόφωνο ή αυξήστε τον ρυθμό δειγματοληψίας I/Q του TCI, ή αφαιρέστε τα από τη λίστα.</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>Το TCI I/Q προσφέρει μόνο 48000, 96000, 192000 και 384000 S/s: θα ζητηθούν %1 S/s.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>Με TCI το κέντρο είναι το DDS του ραδιοφώνου (το NBMODES δεν μπορεί να το μετακινήσει): στα %1 S/s λαμβάνονται μόνο τα κανάλια με συχνότητα dial από %2 kHz κάτω έως %3 kHz πάνω από το DDS.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>Με TCI το κέντρο είναι το DDS του ραδιοφώνου και το NBMODES δεν μπορεί να το μετακινήσει: μετακινήστε το DDS στο ραδιόφωνο ή αφαιρέστε τα από τη λίστα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="111"/>
+        <source>Source: %1</source>
+        <translation>Πηγή: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="114"/>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>Συχνότητες κλήσης FT2 (dial, USB). Κανένα band plan IARU δεν τις περιλαμβάνει ακόμη: είναι οι προεπιλογές του Decodium (IU8LMC) και του MSHV (LZ2HV). Στα 40 m χρησιμοποιούνται δύο, 7.052 και 7.062</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="117"/>
+        <source>Add</source>
+        <translation>Προσθήκη</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Προσθέτει την επιλεγμένη συχνότητα FT2 στη λίστα, με τρόπο FT2· μετά πατήστε Εφαρμογή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>Συχνότητες dial σε MHz χωρισμένες με κόμμα· όλες πρέπει να πέφτουν μέσα στη μπάντα SDR. Μια συχνότητα μπορεί να ακολουθείται από τους τρόπους της, π.χ. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144· χωρίς τρόπο χρησιμοποιεί τον επιλεγμένο δεξιά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>Διπλό κλικ: συντονίζει το ραδιόφωνο εκεί και βάζει το σήμα στο DX Call · δεξί κλικ: spot στο DX cluster · κόκκινο: κλήση προς εμένα, πορτοκαλί: Ζητούμενος, μωβ: νέο DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>Ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>Εκκαθάριση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>Αδειάζει και τις δύο λίστες</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>Νέο DXCC (ειδοποιήσεις επιφάνειας εργασίας και Telegram, με τους κανόνες των Ρυθμίσεων › Ειδοποιήσεις: το πολύ μία φορά κάθε 10 λεπτά ανά χώρα και μπάντα, μαζί με τη Δραστηριότητα μπάντας) και Ζητούμενοι σταθμοί (γραμμή κατάστασης: μία φορά κάθε 10 λεπτά ανά σταθμό και μπάντα) και από αυτά τα κανάλια</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>Αποστολή σε άλλα προγράμματα:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>Στέλνει αυτές τις αποκωδικοποιήσεις στον διακομιστή UDP των Ρυθμίσεων › Αναφορές (μορφή WSJT-X, για GridTracker και loggers), ως ξεχωριστό πελάτη «… - WIDE» με τη συχνότητα του καναλιού, ώστε να μη φαίνεται να αλλάζει η συχνότητα του ραδιοφώνου. Ο πελάτης εμφανίζεται με την πρώτη ευρεία αποκωδικοποίηση· οι επιπλέον προορισμοί UDP δεν λαμβάνουν αυτές τις γραμμές</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>Αρχείο ALL_WIDE</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>Γράφει αυτές τις αποκωδικοποιήσεις στο ALL_WIDE_yyyymmdd.TXT (ένα αρχείο ανά ημέρα) δίπλα στο ALL.TXT. Με πολλά κανάλια έως 100 MB την ημέρα: αρχεία παλιότερα των 30 ημερών διαγράφονται</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>Διακομιστής DX cluster, θύρα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Διακομιστής telnet DX cluster: spot «DX de» των σταθμών που αποκωδικοποιούνται εδώ και από το ραδιόφωνο, για N1MM+, DXLog, Log4OM… (συνδέστε το logger στο 127.0.0.1 και σε αυτή τη θύρα). Ο ίδιος σταθμός στην ίδια μπάντα γίνεται spot το πολύ ανά 5 λεπτά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>και από το δίκτυο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Μπορούν να συνδεθούν και άλλοι υπολογιστές του τοπικού δικτύου (τα Windows μπορεί να ζητήσουν άδεια στο τείχος προστασίας)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Γιατί</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Ακούστηκε σε</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>Ειδοποιήσεις DX</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Μόνο τα DX που αξίζουν QSO, μία γραμμή ανά σταθμό με κάθε μπάντα και τρόπο όπου ακούγεται, τα σημαντικότερα πρώτα: νέο DXCC, νέα μπάντα, νέος τρόπος, DXpedition, Ζητούμενος. Η γραμμή φεύγει αν ο σταθμός δεν ακουστεί για 15 λεπτά ή όταν καταγραφεί το QSO · διπλό κλικ: συντονίζει το ραδιόφωνο εκεί, στον τρόπο του (FT8/FT4) · δεξί κλικ: spot (πάντα με το παράθυρο επιβεβαίωσης)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>νέο DXCC</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>νέα μπάντα</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>νέος τρόπος</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Ζητούμενος</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>τρόπος</translation>
+    </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>Με το IC-7610 το κέντρο είναι η μπάντα Main του ραδιοφώνου και ο ρυθμός δειγματοληψίας είναι σταθερός: συντονίστε το ραδιόφωνο κοντά τους, ή αφαιρέστε τα από τη λίστα.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27699,6 +34564,1719 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Οι τελευταίες 20 σύντομες ειδοποιήσεις με την ώρα τους: καταγεγραμμένα QSO, απορρίψεις, σφάλματα.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Μόνο Q65: διαβάζει περισσότερα ασθενή σήματα με μικρή διεύρυνση Doppler και άγνωστα από πριν σήματα κλήσης, με σήμανση (B). Λίγο περισσότερη CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Επιστρέφει στις ρυθμίσεις μιας από τις τελευταίες 7 ημέρες.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Αργό PC: με τον ελαφρύ περίπου το ένα τέταρτο της εργασίας και περίπου 5% λιγότερες αποκωδικοποιήσεις.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>Εμφανίζει ή κρύβει τις γραμμές Τρόπου και Μπάντας· κρυφές, η μπλε μπάρα έχει τις λίστες Τρόπου και Μπάντας.</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Διορθώνει μόνο του τον χρόνο που χρησιμοποιεί το NBMODES: από NTP ή από το DT των αποκωδικοποιήσεων όταν δεν απαντά διακομιστής NTP. Το ρολόι των Windows δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Επιστρέφει στην ώρα του PC όπως είναι και κλείνει την αυτόματη διόρθωση.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>Ο διακομιστής NTP με τον οποίο συγκρίνεται το ρολόι του PC. Αν δεν απαντήσει, δοκιμάζονται δημόσιοι εφεδρικοί διακομιστές.</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>Ηχογραφήσεις, log, λίστες, εισαγωγή και Ρυθμίσεις.</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>Ό,τι βλέπετε στην οθόνη: παράθυρα, διάταξη, χρώματα.</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>Τρόπος και λήψη: πόσο βαθιά να αποκωδικοποιεί και ποιες γραμμές να δείχνει.</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>Βοηθήματα FT8/FT4, EME, aircraft scatter, συνομιλία, cluster και ξεχωριστά παράθυρα.</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Crossband, έλεγχος σταθμού, προστασίες εκπομπής, διακομιστές, βαθμονόμηση και δοκιμές.</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>Εγχειρίδια, συντομεύσεις, ενημερώσεις και αναφορές προβλημάτων.</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>Εναλλαγή μεταξύ αποθηκευμένων συνόλων σήματος, ραδιοφώνου και ρυθμίσεων.</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>Τι μπορεί να κάνει το πρόγραμμα μόνο του: να απαντά, να καλεί και να βάζει σταθμούς σε ουρά. Οι αυτόματες ακολουθίες μπορούν να εκπέμπουν.</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>Απαντά σε πολλούς σταθμούς που σας καλούν, τον έναν μετά τον άλλον. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>Πόσους σταθμούς να παρακολουθεί μαζί και πόσες φορές να επαναλαμβάνει.</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>Ψάχνει τους ζητούμενους σταθμούς και τους καλεί μόνο του. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>Τι να κυνηγήσει και πόσο να επιμείνει.</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>Περιμένει έναν επιλεγμένο σταθμό και τον καλεί μόλις ακουστεί. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>Σε ποιον σταθμό να απαντήσει μετά το CQ σας, και ποιον καλεί το Wait and Pounce. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>Μετά το CQ σας απαντά και σε σταθμούς ήδη στο log. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>Παράθυρο με δουλεμένους και ελλείποντες locator και DXCC.</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>Δουλέψτε μια DXpedition (Hound) ή γίνετε η DXpedition (Fox).</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>Κανονικό FT8, χωρίς λειτουργία DXpedition.</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>Καλείτε τον Fox μιας DXpedition.</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>Καλείτε έναν Fox που χρησιμοποιεί SuperFox.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>Είστε η DXpedition και απαντάτε σε πολλούς σταθμούς μαζί. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>Είστε η DXpedition με το σήμα SuperFox. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Ενεργοποιεί μόνο του το Hound όταν ακουστεί Fox.</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>Ψάχνει και σήμα SuperFox ενώ είστε σε κανονικό FT8.</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>Ανοίγει ηχογραφημένο αρχείο WAV και το αποκωδικοποιεί στον τρέχοντα τρόπο.</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>Ανοίγει και αποκωδικοποιεί το WAV που ακολουθεί το τελευταίο, στον ίδιο φάκελο.</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>Αποκωδικοποιεί το ένα μετά το άλλο όλα τα αρχεία WAV που απομένουν στον φάκελο.</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>Ποιες ηχογραφήσεις και αρχεία κειμένου να κρατούνται στον δίσκο.</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>Χωρίς ηχογραφήσεις: λιγότερος χώρος στον δίσκο. Οι αποκωδικοποιήσεις μένουν στο ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>Κρατά το WAV μόνο των περιόδων όπου αποκωδικοποιήθηκε κάτι.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>Κρατά το WAV κάθε περιόδου: καλό για μελέτη σημάτων, αλλά γεμίζει γρήγορα τον δίσκο.</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>Στην εκκίνηση διαγράφει ΟΛΑ τα αρχεία παλαιότερα των 30 ημερών στον φάκελο αποθήκευσης, όχι μόνο τις ηχογραφήσεις.</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>Μετά από πόσες ημέρες διαγράφονται τα αποθηκευμένα αρχεία WAV. Το Για πάντα τα κρατά, εκτός αν είναι τσεκαρισμένη η επιλογή των 30 ημερών.</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>Διαγράφει όλες τις ηχογραφήσεις του φακέλου αποθήκευσης. Δεν μπορούν να ανακτηθούν.</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>Πώς να κρατείται το ALL.TXT, το αρχείο με όλες τις αποκωδικοποιήσεις: ένα αρχείο, ένα ανά έτος ή ένα ανά μήνα.</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Ένα μόνο ALL.TXT: στην αρχή κάθε μήνα (UTC) το παλιό γίνεται ALL-yyyy-mm.TXT και ξεκινά νέο. Δεν διαγράφεται τίποτα.</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>Νέο αρχείο ξεκινά κάθε έτος.</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>Νέο αρχείο ξεκινά κάθε μήνα: συνιστάται αν αποκωδικοποιείτε πολύ.</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>Σταματά η εγγραφή αποκωδικοποιήσεων στον δίσκο: οι νέες δεν μπαίνουν στο ιστορικό αποκωδικοποιήσεων.</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>Διαγράφει το αρχείο ALL.TXT σε χρήση. Αρχεία προηγούμενων μηνών ή ετών μένουν.</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>Πόσα να γράφονται στο εσωτερικό log του προγράμματος.</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>Γράφει μόνο τα σημαντικά συμβάντα.</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>Γράφει πολύ περισσότερες λεπτομέρειες: μόνο για μελέτη προβλήματος.</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>Δεν γράφει τα συμβάντα του προγράμματος.</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>Λήψη από SDR (και μέσω δικτύου) αντί για την κάρτα ήχου.</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>Όλα για το log: παράθυρο, αντίγραφα, εισαγωγή, ανέβασμα, Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>Παράθυρο με τα QSO στο log: αναζήτηση, διόρθωση, αποστολή.</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>Προειδοποίηση όταν καλείτε σταθμό που έχετε ήδη δουλέψει σε αυτή τη μπάντα και τρόπο.</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>Μία φορά την ημέρα κρατά αντίγραφο του log, για τις τελευταίες 14 ημέρες.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>Ανοίγει τον φάκελο με τα ημερήσια αντίγραφα του log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>Ανοίγει τον φάκελο με τις αναφορές που γράφονται όταν το πρόγραμμα κλείνει μόνο του: χρήσιμο για να αναφέρετε το σφάλμα.</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>Ανοίγει τον φάκελο δεδομένων του NBMODES: wsjtx.log, ALL.TXT και τα άλλα αρχεία.</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>Ανοίγει τον φάκελο που περιέχει το log ADIF.</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>Αντιγράφει στο log του NBMODES τα QSO που έγιναν με άλλο πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>Στέλνει μόνο του κάθε QSO στα διαδικτυακά log. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>Μόλις αποθηκεύσετε ένα QSO στέλνεται στο QRZ.com. Χρειάζεται το κλειδί του Logbook σας.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>Μόλις αποθηκεύσετε ένα QSO στέλνεται στο Club Log. Χρειάζεται τα στοιχεία σύνδεσης του Club Log.</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Δουλεμένες και επιβεβαιωμένες χώρες σύμφωνα με το Club Log και ειδοποιήσεις Telegram για όσες λείπουν.</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>Γράφει το log του τρέχοντος contest σε μορφή Cabrillo, για αποστολή στους διοργανωτές.</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>Γράφει το log Cabrillo για το ARRL EME contest.</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>Αδειάζει το log του contest και αρχίζει από την αρχή. Εξαγάγετε πρώτα το Cabrillo αν το χρειάζεστε.</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>Διαγράφει το log ADIF: τα QSO και τα χρώματα «ήδη δουλεμένου» εξαφανίζονται. Μόνο τα ημερήσια αντίγραφα μπορούν να το επαναφέρουν.</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>Διαγράφει το wsjtx.log, την απλή λίστα των QSO. Το log ADIF δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>Λίστες που χρησιμοποιεί το πρόγραμμα: αγνοημένοι σταθμοί, locator, καλούντες.</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>Προσθέστε ή αφαιρέστε τα σήματα που δεν θέλετε να βλέπετε ή να καλείτε.</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>Αδειάζει τη λίστα: οι αγνοημένοι σταθμοί ξαναγίνονται ορατοί.</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>Κατεβάζει τώρα τη λίστα σημάτων και locator που χρησιμοποιείται για απόσταση και διόπτευση. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Μία φορά την ημέρα κατεβάζει μόνο του τους locators και τη λίστα χρηστών LoTW.</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>Αναζητά με G7VRD τους locator των σταθμών που δεν τους στέλνουν.</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>Διαγράφει τα αποθηκευμένα σύνθετα σήματα: χρήσιμο αν το WSPR ή το FST4W δείχνουν λάθος σήμα.</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>Αδειάζει τη λίστα των σταθμών Q65 που ακούστηκαν πρόσφατα.</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>Πόσο από το αναλυτικό log να κρατείται, χρησιμοποιείται για την κατανόηση προβλημάτων.</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>Ημέρες που κρατούνται στο αρχείο σε χρήση: λιγότερες ημέρες, ελαφρύτερο αρχείο.</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>Μετά από πόσες ημέρες διαγράφονται τα αρχειοθετημένα log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>Ανοίγει τον φάκελο όπου βρίσκεται το NBMODES-verbose.log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>Ανοίγει τον φάκελο με τα log προηγούμενων ημερών.</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>Αντιγράφει σήμα, locator, ραδιόφωνο και ήχο από πρόγραμμα ήδη εγκατεστημένο σε αυτό το PC.</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>Αποθηκεύει τις ρυθμίσεις σας του NBMODES σε αρχείο, ως αντίγραφο ή για άλλο PC.</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>Φορτώνει ρυθμίσεις NBMODES αποθηκευμένες παλιότερα σε αρχείο.</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>Σας καθοδηγεί ξανά βήμα βήμα σε σήμα, ραδιόφωνο και ήχο.</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>Σήμα, ραδιόφωνο, ήχος, συχνότητες, χρώματα και όλα τα υπόλοιπα.</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>Κλείνει το NBMODES. Μια εκπομπή σε εξέλιξη σταματά.</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>Αναζήτηση παλιών αποκωδικοποιήσεων στο ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>Ανοίγει το μεγάλο παράθυρο με καταρράκτη και φάσμα.</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>Δείχνει τα pings των τρόπων meteor scatter (MSK144, FSK441…).</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>Δεύτερη οθόνη meteor scatter, για το δεύτερο κανάλι λήψης.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>Εμφανίζει ή κρύβει τα χειριστήρια κέρδους, μηδενός και ταχύτητας του φάσματος.</translation>
+    </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Πράσινες γραμμές RX και κόκκινες TX σε όλο τον καταρράκτη ή μόνο σημάδι πάνω. Ώρα αριστερά ή δεξιά, από την επόμενη περίοδο.</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>Πίνακας με ό,τι είναι γνωστό για το επιλεγμένο σήμα.</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>Μηνύματα για συμφωνία με τον DX σε άλλη συχνότητα.</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>Ετοιμάζει μήνυμα που ζητά από τον DX να αλλάξει συχνότητα ή τρόπο.</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>Λίστα των αιτημάτων QSY που λήφθηκαν.</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>Ανοίγει ειδοποίηση όταν κάποιος σας ζητά να αλλάξετε συχνότητα.</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>Πώς διατάσσονται οι πίνακες του κύριου παραθύρου.</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>Επιλέγει μόνο του τη διάταξη που ταιριάζει καλύτερα στο παράθυρο.</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>Η λίστα αποκωδικοποιήσεων παίρνει όλο το ύψος: φαίνονται περισσότερες γραμμές.</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>Οι δύο λίστες πάνω και οι εντολές κάτω, όπως στο WSJT-X.</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>Όλοι οι πίνακες, για μεγάλο παράθυρο.</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>Μικρό παράθυρο με τα απαραίτητα.</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>Διάταξη όπως στο MSHV, για meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>Διάταξη όπως στο JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Διάταξη όπως στο JTDX, με τις δύο λίστες αποκωδικοποίησης δίπλα δίπλα.</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>Μετακινεί τα κουμπιά μπάντας και τρόπου στη δεξιά πλευρά.</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>Μετακινεί τις κάρτες Κατάσταση και επιλογές λήψης σε ξεχωριστό παράθυρο.</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>Χρώμα για να ξεχωρίζει αυτό το αντίγραφο του προγράμματος από τα άλλα.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>Δείχνει τα κουμπιά για αλλαγή μπάντας HF με ένα κλικ.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>Δείχνει τα κουμπιά των μπαντών από 50 MHz και πάνω.</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>Επιλέξτε ποιους τρόπους και μπάντες θα έχετε ως κουμπιά.</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>Δείχνει κάτω από το πλαίσιο TX τους σταθμούς που σας καλούν.</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>Θέματα, χρώματα και σχεδίαση του καταρράκτη. Η αποκωδικοποίηση δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>Χρώματα όλου του προγράμματος. Αλλάζει αμέσως, χωρίς επανεκκίνηση.</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>Σκούρο φόντο: πιο ξεκούραστο για τα μάτια τη νύχτα.</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>Χρώματα των αποκωδικοποιημένων γραμμών: CQ, νέα χώρα, νέο τετράγωνο, το σήμα μου.</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Ποιος σχεδιάζει τον καταρράκτη: η κάρτα γραφικών ή ο επεξεργαστής. Αλλάξτε το μόνο αν ο καταρράκτης κομπιάζει.</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>Κρύβει τα σταθερά φέροντα που έχει μάθει το πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>Πώς να σημειώνονται σταθμοί ήδη στο log και όσοι σας έλαβαν.</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>Χρωματίζει και αναφορές και χαιρετισμούς, όχι μόνο CQ.</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>Πράσινο φόντο σε σταθμούς ήδη δουλεμένους.</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>Διαγραμμένη γραμμή σε σταθμούς ήδη δουλεμένους, όπως στο JTDX. Αποκλείει την Υπογράμμιση.</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>Υπογραμμισμένη γραμμή σε σταθμούς ήδη δουλεμένους. Αποκλείει τη Διαγραφή.</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>Σημειώνει με κίτρινο όποιον έλαβε το σήμα σας σύμφωνα με το PSK Reporter. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>Σχήμα του σημαδιού «με άκουσε»: το λιγότερο ορατό.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>Σχήμα του σημαδιού «με άκουσε»: ορατό από μακριά.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>Σχήμα του σημαδιού «με άκουσε»: ρόμβος αντί για τη γραμμή.</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>Σημάδι στο τέλος της γραμμής για χρήστες LoTW: το QSO είναι πιθανότερο να επιβεβαιωθεί.</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>Μόνο ακρόαση: κρύβει τις κάτω εντολές για να μεγαλώσουν τα παράθυρα αποκωδικοποίησης.</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>Σχεδιάζει το κείμενο με λιγότερο φορτίο στον επεξεργαστή. Ισχύει από την επόμενη εκκίνηση.</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>Αλλάζει τον τρόπο. Το ραδιόφωνο πηγαίνει στη συχνότητα του νέου τρόπου.</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>Πολύ αδύναμα σήματα σε μακρά και μεσαία κύματα: αργές περίοδοι, από 15 δευτερόλεπτα έως μισή ώρα.</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>Contest και γρήγορα QSO: περίοδοι 7,5 δευτερολέπτων. Λιγότερο ευαίσθητο από το FT8.</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>Το πιο χρησιμοποιούμενο: περίοδοι 15 δευτερολέπτων, ένα QSO σε περίπου ένα λεπτό.</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>Αδύναμα σήματα σε μικροκύματα και EME: περίοδοι 60 δευτερολέπτων.</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>Αδύναμα σήματα σε HF με πολύ στενό εύρος: περίοδοι 60 δευτερολέπτων.</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME και αδύναμα σήματα σε VHF: περίοδοι 60 δευτερολέπτων. Αν είναι κλειδωμένο, ξεκλειδώστε το στις Ρυθμίσεις › Γενικά.</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, τροπο, ionoscatter και aircraft scatter: αντιμετωπίζει αδύναμα ασταθή σήματα. Αν είναι κλειδωμένο, ξεκλειδώστε το στις Ρυθμίσεις › Γενικά.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>Ελεύθερη πληκτρολόγηση, όπως στο RTTY: εκπέμπετε όποτε θέλετε, χωρίς χρονισμένες περιόδους. Αν είναι κλειδωμένο, ξεκλειδώστε το στις Ρυθμίσεις › Γενικά.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteor scatter: πιάνει pings διάρκειας κλασμάτων του δευτερολέπτου. Από 28 MHz και πάνω.</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>Όπως το WSPR αλλά για μακρά και μεσαία κύματα: μετρά τη διάδοση, χωρίς QSO. Μπορεί να εκπέμπει μόνο του.</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>Μετρά τη διάδοση με χαμηλή ισχύ, χωρίς QSO. Μπορεί να εκπέμπει μόνο του.</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>Ακούει την ηχώ σας από τη Σελήνη. Εκπέμπει κατά διαστήματα όταν η TX είναι ενεργή.</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Μόνο Q65 και JT65, aircraft scatter κλειστό· ξανακάντε κλικ για επιστροφή.</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>Μετρά το σφάλμα συχνότητας του ραδιοφώνου με σταθμούς αναφοράς. Δεν εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>Ο ελαφρύτερος: για αργά PC. Χάνει τα πιο αδύναμα σήματα.</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>Συμβιβασμός μεταξύ ταχύτητας και αδύναμων σημάτων.</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>Βρίσκει περισσότερα αδύναμα σήματα, αλλά απασχολεί περισσότερο τον επεξεργαστή.</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>Δοκιμαστικός αποκωδικοποιητής που ψάχνει πιο αδύναμα σήματα: περισσότερη δουλειά για το PC.</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>Δοκιμαστική προετοιμασία σήματος από το JTDX rc9.</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>Τρέχει και τον αποκωδικοποιητή WSJT-X b8: λίγοι σταθμοί ακόμη, περισσότερη δουλειά για το PC.</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>Τρίτο, όψιμο πέρασμα αποκωδικοποίησης: βρίσκει μερικούς ακόμη σταθμούς, χρησιμοποιεί περισσότερο τον επεξεργαστή.</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>Απορρίπτει απίθανες αποκωδικοποιήσεις FT8: λιγότερες επινοημένες γραμμές, χάνονται μερικά αδύναμα σήματα.</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>Ανακτά σήματα που γλιστρούν σε συχνότητα, από 144 MHz και πάνω.</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>Πόσο μακριά σε συχνότητα μπορεί να γλιστρήσει ένα σήμα κατά την αναζήτηση.</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>Ενεργοποιήστε πρώτα την Ανάκτηση drift.</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>Ακούει με το SDR και το ραδιόφωνο μαζί: διπλασιάζει το φορτίο στο PC.</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>Αποκωδικοποιεί μόνο όσα περνούν από το φίλτρο λήψης του ραδιοφώνου.</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>Λεπτές ρυθμίσεις του αποκωδικοποιητή FT8. Σε αργό PC αρκεί η ισχύς PC.</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>Χρησιμοποιεί πολλούς πυρήνες μαζί: αποκωδικοποιεί νωρίτερα. Συνιστάται με 2 ή περισσότερους πυρήνες.</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>Πόσοι πυρήνες για FT8. Το Αυτόματο είναι σχεδόν πάντα καλό.</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>Πόσες φορές να ξαναπερνά την ίδια περίοδο: περισσότεροι κύκλοι, περισσότερα σήματα και περισσότερη δουλειά για το PC.</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>Κύκλοι με κλειστή TX: όταν μόνο ακούτε υπάρχει περισσότερος χρόνος για αποκωδικοποίηση.</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>Πόσο να επιμένει κοντά στη συχνότητα RX, όπου απαντά ο DX.</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>Πόσο αδύναμα σήματα να ψάχνει: πιο ευαίσθητο βρίσκει περισσότερα, αλλά μπορεί να κάνει περισσότερα λάθη.</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>Ψάχνει μόνο σίγουρα σήματα: το γρηγορότερο.</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>Δέχεται πιο αδύναμα σήματα.</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>Χαμηλά κατώφλια και ένα πέρασμα ακόμη: το πιο ευαίσθητο και το πιο αργό.</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>Πότε να ξεκινά η αποκωδικοποίηση. Νωρίς: περισσότερος χρόνος για απάντηση. Αργά: περισσότερα σήματα.</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>Αποκωδικοποιεί δύο φορές: μία νωρίς, μία όταν τελειώσει η περίοδος.</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>Αποκωδικοποιεί τρεις φορές όσο τελειώνει η περίοδος: πρώτες γραμμές νωρίτερα, περισσότερη δουλειά για το PC.</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>Ξεκινά πριν το τέλος της περιόδου: για αργά PC. Μπορεί να χάσει καθυστερημένους σταθμούς.</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>Ξεκινά τη συνηθισμένη στιγμή.</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>Περιμένει περισσότερο: ακούει και σταθμούς με ρολόι που καθυστερεί.</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>Ψάχνει το σήμα του DX Call σε όλη τη μπάντα ήχου, όχι μόνο στη συχνότητα RX.</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>Βοήθεια για αδύναμα σήματα: ήδη γνωστές πληροφορίες (AP) και άθροισμα πολλών περιόδων.</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>Χρησιμοποιεί τους σταθμούς που ακούστηκαν πριν για να τους αποκωδικοποιήσει ξανά όταν είναι πιο αδύναμοι.</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>Δείχνει μια αδύναμη αποκωδικοποίηση AP μόνο όταν την επιβεβαιώσει δεύτερη: λιγότερες ψευδείς γραμμές.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>Χρησιμοποιεί τα ήδη γνωστά (το σήμα σας, τον DX) για να αποκωδικοποιεί πιο αδύναμα σήματα.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>Χρησιμοποιεί τα ήδη γνωστά (το σήμα σας, τον DX) για να αποκωδικοποιεί πιο αδύναμα σήματα JT65.</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>Ψάχνει σκόπιμα το σήμα που γράφεται στο DX Call.</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>Αφαιρεί τις ενδείξεις a1, a2… στο τέλος των γραμμών που αποκωδικοποιήθηκαν με βοήθεια AP.</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>Αθροίζει πολλές περιόδους του ίδιου μηνύματος για να βγουν πολύ αδύναμα σήματα.</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>Συγκρίνει το σήμα με γνωστά σήματα κλήσης: βοηθά στο EME.</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>Μετά από επιτυχή αποκωδικοποίηση το άθροισμα περιόδων ξεκινά ξανά από το μηδέν.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>Αποκωδικοποιητές και βοηθήματα meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>Ποιον αποκωδικοποιητή να χρησιμοποιεί για τα pings MSK144.</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>Αθροίζει τα frames ενός ping: βοηθά με αδύναμα pings.</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>Γράφει γραμμή και για περιόδους χωρίς αποκωδικοποιήσεις, για να φαίνεται ότι η λήψη συνεχίζεται.</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>Δεύτερος αποκωδικοποιητής FSK441 δίπλα στον πρώτο.</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>Δείχνει και τα σύντομα μηνύματα MSK144 μεταξύ άλλων σταθμών.</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>Για αργά PC: πώς να ελαφρύνει ο αποκωδικοποιητής.</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>Αν το PC δεν προλαβαίνει, μειώνει μόνο του την προσπάθεια του αποκωδικοποιητή και την αυξάνει ξανά αργότερα.</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>Εξετάζει λιγότερους υποψηφίους FT8, ώστε ένα αργό PC να προλαβαίνει.</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Noise blanker και άλλος καθαρισμός του ληφθέντος σήματος.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>Αφαιρεί τον παλμικό θόρυβο, αποκωδικοποιώντας με και χωρίς.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>Αφαιρεί τον παλμικό θόρυβο χωρίς να κόβει τα meteor pings.</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>Αφαιρεί τα σταθερά φέροντα πριν αποκωδικοποιήσει MSK144.</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>Αντισταθμίζει τις αλλαγές κέρδους που προκαλεί το AGC του ραδιοφώνου.</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>Αφαιρεί τα κλικ πριν αποκωδικοποιήσει FSK441.</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>Φίλτρα στις αποκωδικοποιημένες γραμμές: κρύβουν, δεν αλλάζουν την αποκωδικοποίηση.</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>Ενεργοποιεί ή απενεργοποιεί τα επιλεγμένα φίλτρα.</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>Επιλέξτε ποιες χώρες, τετράγωνα και ηπείρους θα βλέπετε. Δουλεύουν με τα Φίλτρα ενεργά.</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>Σήματα, τετράγωνα και χώρες που θα εμφανίζονται με πλάγια κεφαλαία, σε χρώμα της επιλογής σας. Δεν κρύβουν τίποτα.</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>Δείχνει τα πάντα προσωρινά, χωρίς να χάνονται οι επιλογές φίλτρων.</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>Δείχνει μόνο γραμμές CQ και 73.</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>Δείχνει μόνο χώρες ή τετράγωνα νέα σε αυτή τη μπάντα.</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>Κρύβει τους σταθμούς που είναι ήδη στο log.</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>Δείχνει μόνο τους σταθμούς που χρησιμοποιούν LoTW.</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>Σταθμός δουλεμένος σε μία μπάντα μετρά ως δουλεμένος σε όλη την ομάδα (HF ή VHF και πάνω).</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>Αν το ίδιο μήνυμα αποκωδικοποιηθεί δύο φορές σε μια περίοδο, το δείχνει μία φορά.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Το μήνυμα άλλαξε εντός 2 s από την αρχή μιας εκπομπής: η γραμμή του μηνύματος που εγκαταλείφθηκε αντικαθίσταται, όπως στο JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Γράφει το πρόθεμα της χώρας πριν από το όνομα στις αποκωδικοποιημένες γραμμές (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>Ένα κλικ στον καταρράκτη δεν μετακινεί πια τις συχνότητες RX και TX.</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>Συνεχίζει να λαμβάνει όσο εκπέμπετε: για δορυφόρους ή δύο κεραίες.</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>Για DXpedition EME: βάζει σε ουρά τους σταθμούς Q65 που καλούν.</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Μόνο Q65: ψάχνει τη μπάντα σε πολλά στενά παράθυρα, για να ακούγονται περισσότεροι αδύναμοι καλούντες στο Pile-up. Σταματά εγκαίρως για την απάντησή σας.</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>Ρυθμίζει το Q65 με ένα κλικ για κάθε χρήση: EME, ionoscatter, τροπο, αεροσκάφη. Η συχνότητα του ραδιοφώνου δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>Μέγιστος αριθμός σταθμών JT65 ανά περίοδο: σε αργά PC ο αποκωδικοποιητής προλαβαίνει.</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>Δραστηριότητα, πολλές απαντήσεις, ζητούμενοι σταθμοί και πρόγραμμα μπαντών για FT8 και FT4.</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>«Ήδη δουλεμένο» μόνο από την αρχή της βραδιάς, για το FT8 Activity.</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>Ώρες, μπάντες και κανόνες της βαθμολογίας.</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>Τα σήματα που ψάχνετε: το πρόγραμμα σας ειδοποιεί όταν τα ακούσει.</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>Σε κάθε ώρα UTC πηγαίνει στη μπάντα FT8 που επιλέχθηκε γι&apos; αυτήν, ποτέ κατά τη διάρκεια QSO.</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>Επιλέξτε τη μπάντα FT8 για κάθε ώρα της ημέρας (UTC).</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>Αλλάζει μπάντα κάθε λίγες περιόδους, μόνο ακρόαση. Η εκπομπή μένει μπλοκαρισμένη.</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>Επιλέξτε τις μπάντες και πόσες περιόδους θα μένει σε καθεμία.</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>Αφού λάβει RR73 στέλνει ένα τελευταίο 73. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>Εργαλεία για επαφές μέσω Σελήνης.</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>Θέση της Σελήνης, Doppler και υποβάθμιση του σήματος.</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>Γράφημα της ηχούς από τη Σελήνη σε λειτουργία Echo.</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>Πότε η Σελήνη είναι ορατή και σε εσάς και στον DX.</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>Ανοίγει τη συνομιλία των χειριστών EME. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>Θερμοκρασία θορύβου του συστήματος λήψης, ανά μπάντα: χρησιμοποιείται για τον υπολογισμό του Dgrd.</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>Επανεγκαθιστά το στοιχείο της Microsoft που χρειάζεται η συνομιλία EME.</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>Επαφές VHF και άνω με ανάκλαση σε αεροσκάφη.</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>Δείχνει πότε ένα αεροσκάφος θα βρίσκεται στο μέσο της διαδρομής μεταξύ εσάς και του DX.</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>Ορίζει Q65-15B με Max Drift 50, κατάλληλο για τις γρήγορες ανακλάσεις από αεροσκάφη.</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>Γράφει για τη συνομιλία KST τις ώρες όπου ένα αεροσκάφος θα είναι στο μέσο: επικολλάτε και στέλνετε.</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>Απόσταση, ύψος και ειδοποιήσεις για αεροσκάφη.</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>Από ποιες υπηρεσίες παίρνονται δεδομένα αεροσκαφών και τι τους στέλνεται.</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>Φορτώνει αρχείο που λέει από πού διαβάζονται οι θέσεις αεροσκαφών.</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX cluster και συνομιλία χειριστών. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>DX spot σε πραγματικό χρόνο. Διπλό κλικ: το ραδιόφωνο πηγαίνει στη συχνότητα.</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>Διεύθυνση, είσοδος και φίλτρα του cluster.</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>Το cluster ως απλό κείμενο, όπου μπορείτε να γράφετε εντολές.</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>Συνομιλία ON4KST για κανονισμό επαφών σε VHF, UHF, μικροκύματα, 6 m και χαμηλές μπάντες.</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>Σήμα, κωδικός και δωμάτιο της συνομιλίας KST.</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>Ξεχωριστά παράθυρα με λίστες και γραφήματα.</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>Λίστα των ενεργών σταθμών τώρα, με βαθμούς και προτεραιότητα.</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>Ποιες περίοδοι αθροίζονται.</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>Χρειάζεται τρόπο JT4 ή JT65 με λειτουργίες VHF.</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>Τα QSO του τρέχοντος contest.</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>Τα QSO που έγιναν όταν είστε ο Fox.</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>Ποιος έλαβε την εκπομπή WSPR σας, με απόσταση και dB. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>Χάρτης και λίστα όσων σας λαμβάνουν σύμφωνα με το PSK Reporter. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>CQ που ακούστηκαν ενώ ήσασταν απασχολημένοι, για να τους ξανακαλέσετε.</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>Εκπομπή σε μία μπάντα και λήψη σε άλλη: δορυφόροι και split.</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>Με SDR ακούει FT8 και FT4 σε πολλές μπάντες HF μαζί. Μόνο λήψη.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Επόμενα περάσματα του δορυφόρου RS-44, τροχιακά δεδομένα για τη διόρθωση Doppler και ποιος λαμβάνει: SDR ή ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>Rotator, ισχύς και SWR του σταθμού σας σε ένα παράθυρο.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Αποκωδικοποιεί όλο το τμήμα moonbounce με τη μία: επιλέξτε SDR και μπάντα, και το MAP65 ή το QMAP ανοίγει ήδη ρυθμισμένο.</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>Στρέφει την κεραία με PstRotator ή rotctld: κάντε κλικ σε αποκωδικοποίηση για να τη στρέψετε εκεί.</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>Δείχνει πού να στρέψετε την κεραία για meteor scatter αυτή την ώρα.</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>Τα έτοιμα μηνύματα για FSK441, JTMS, ISCAT και JT6M.</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>Προστασίες και προειδοποιήσεις όσο εκπέμπετε.</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>Σταματά την TX αν το SWR μείνει πάνω από αυτή την τιμή για λίγα δευτερόλεπτα. Χρειάζεται τον έλεγχο SWR στις Ρυθμίσεις › Ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>Αν το ALC του ραδιοφώνου δουλεύει, χαμηλώνει μόνο του την ένταση TX: καθαρότερο σήμα.</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>Προειδοποίηση αν το ALC μένει πάνω από το μισό της κλίμακας κατά την εκπομπή.</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>Προειδοποίηση αν η εκπεμπόμενη ισχύς πέσει κάτω από το μισό.</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>Πόσο μένει ενεργό το Tune. Το Tune εκπέμπει φέρον.</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>Επιτρέπει στο log και σε άλλα προγράμματα να χρησιμοποιούν το ραδιόφωνο μαζί με το NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>Επιτρέπει σε άλλα προγράμματα αυτού του PC να ελέγχουν το ραδιόφωνο μέσω του NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>Επιτρέπει σε προγράμματα που χρησιμοποιούν TCI να συνδέονται στο NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Θύρα, διεύθυνση, ήχος και CAT του διακομιστή TCI. Αν ο διακομιστής είναι ανοιχτός, επανεκκινείται μόνος του.</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>Άνοιγμα και σβήσιμο του ραδιοφώνου από το PC, αν το μοντέλο το επιτρέπει.</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>Ανοίγει το ραδιόφωνο μέσω του καλωδίου ελέγχου.</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>Σβήνει το ραδιόφωνο, μετά από επιβεβαίωση.</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>Ρυθμίσεις ακριβείας της λήψης: σπάνια χρειάζονται.</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>Διαγράφει τη μέτρηση και επιστρέφει στο αδιόρθωτο φάσμα.</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>Μετρά το φίλτρο του ραδιοφώνου μόνο με θόρυβο: μετά το φάσμα φαίνεται επίπεδο.</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>Μετρά τη φάση του φίλτρου του ραδιοφώνου: βελτιώνει το MSK144.</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>Δείχνει και εφαρμόζει τη μετρημένη διόρθωση φάσης.</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>Σε λειτουργία FreqCal ακούει με τη σειρά τους σταθμούς αναφοράς και μετρά το σφάλμα του ραδιοφώνου. Δεν εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>Υπολογίζει τη διόρθωση από τις μετρήσεις και, αν επιβεβαιώσετε, την εφαρμόζει.</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>Έλεγχοι του προγράμματος και συγκρίσεις με άλλους αποκωδικοποιητές.</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>Ελέγχει μόνο του το πρόγραμμα και το PC και δείχνει περίληψη. Δεν αλλάζει τίποτα.</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>Τρέχει το JTDX στον ίδιο ήχο για σύγκριση των αποκωδικοποιήσεων.</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>Τρέχει το MSHV στον ίδιο ήχο για σύγκριση των αποκωδικοποιήσεων.</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>Τρέχει μόνο του μια σειρά ελέγχων και γράφει αναφορά.</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>Μετρά τι προσθέτει η πληροφορία a-priori σε δείγματα σημάτων.</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>Καθοδηγούμενη δοκιμή με IC-7300 στα HF, βήμα βήμα. Ορισμένα βήματα εκπέμπουν.</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>Χάρτης όσων σας λαμβάνουν και όσων λαμβάνετε σύμφωνα με το PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>Ετοιμάζει μήνυμα για συμφωνία σε άλλη συχνότητα.</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>Με πολλά αντίγραφα ανοιχτά, εμποδίζει να εκπέμπουν μαζί.</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>Ρυθμίζει τη στάθμη ήχου με το Tune και το ALC του ραδιοφώνου. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>Πλήρεις διαμορφώσεις δημιουργούνται στο μενού Διαμορφώσεις.</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>Το εγχειρίδιο του NBMODES.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>Ο οδηγός του WSJT-X στον επίσημο ιστότοπο, στα αγγλικά. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>Ο οδηγός του WSJT-X εγκατεστημένος στο PC: δουλεύει χωρίς Internet.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>Οι σημειώσεις έκδοσης του WSJT-X στον επίσημο ιστότοπο, στα αγγλικά. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>Σύντομοι οδηγοί για μεμονωμένους τρόπους, στα αγγλικά.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>Πώς να δουλέψετε DXpedition: Fox και Hound.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>Πώς να δουλέψετε DXpedition που χρησιμοποιεί SuperFox.</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>Πρώτα βήματα με FST4 και FST4W.</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Πρώτα βήματα με Q65.</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>Για όσους χρησιμοποιούν MAP65 σε EME με ευρυζωνικό δέκτη.</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>Για όσους χρησιμοποιούν QMAP για να βλέπουν όλη τη μπάντα EME.</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>Χρήσιμα αρχεία από το Internet.</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>Δείγματα ηχογραφήσεων για δοκιμή των αποκωδικοποιητών χωρίς ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>Καλές και κακές ημέρες για EME μέσα στο έτος.</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>Όλοι οι συνδυασμοί πλήκτρων.</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Τι κάνουν το κλικ, το διπλό και το δεξί κλικ με Ctrl, Shift και Alt.</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>Προθέματα και επιθήματα που χωρούν σε κανονικό μήνυμα JT65.</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>Προτείνει τις καλύτερες ρυθμίσεις για τον επεξεργαστή, τη μνήμη και την οθόνη αυτού του PC.</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>Πόση μνήμη και πόσο επεξεργαστή χρησιμοποιεί τώρα το NBMODES.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>Ελέγχει για νέα έκδοση και σας αφήνει να επιλέξετε πότε θα εγκατασταθεί. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>Γράφει στον IC8TEM ένα σφάλμα ή μια ιδέα.</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>Συγκεντρώνει log και ρυθμίσεις σε ένα αρχείο για αποστολή και βοήθεια, χωρίς κωδικούς.</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>Η οθόνη εκκίνησης, που κλείστηκε με &quot;Να μην εμφανιστεί ξανά&quot;, εμφανίζεται πάλι στην επόμενη εκκίνηση.</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>Συγγραφείς και άδεια του προγράμματος.</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>Κανόνες χρήσης του ονόματος WSJT-X.</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>Έκδοση, συγγραφείς και ευχαριστίες.</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>Διαγράφει όσα έμαθαν τα νευρωνικά δίκτυα από τα σήματά σας.</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>Ελέγχει ήχο, ραδιόφωνο, ρολόι και ρυθμίσεις και λέει τι να διορθωθεί.</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Δείχνει αυτές τις εξηγήσεις όταν ο δείκτης μένει πάνω σε μια καταχώριση μενού.</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>Συνιστάται: σήμερα χρησιμοποιεί και τους δύο αποκωδικοποιητές.</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>Χρησιμοποιεί πάντα και τους δύο: πιάνει περισσότερα pings.</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Μόνο ένας αποκωδικοποιητής: λιγότερη δουλειά για το PC, λίγα pings λιγότερα.</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Μόνο ο αποκωδικοποιητής MSHV: λιγότερη δουλειά για το PC, λίγα pings λιγότερα.</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>Οι επιλογές ισχύουν από την επόμενη εκκίνηση του προγράμματος.</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>Η διακοπή λόγω SWR δεν δουλεύει σε μπάντες με transverter.</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>Δεν απαντά μόνο του: επιλέγετε εσείς με διπλό κλικ.</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>Απαντά στον πρώτο σταθμό που αποκωδικοποιήθηκε. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>Απαντά στον πιο μακρινό σταθμό. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>Απαντά στο ισχυρότερο σήμα: πιο σίγουρο QSO. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>Απαντά στο πιο αδύναμο σήμα. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>Καλούντες σε τυχαία σειρά.</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>Καλούντες σε σειρά σήματος.</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>Καλούντες σε σειρά locator.</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>Πρώτα τα ισχυρότερα σήματα.</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>Πρώτα οι πιο μακρινοί σταθμοί.</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>Πρώτα οι πιο πρόσφατα ακουσμένοι σταθμοί.</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>Καλούντες ομαδοποιημένοι ανά ήπειρο.</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>Πρώτα η υψηλότερη βαθμολογία.</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>Με σύνθετο σήμα, το πλήρες σήμα μπαίνει στο πρώτο μήνυμα.</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>Το πλήρες σήμα μπαίνει στο μήνυμα της αναφοράς.</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>Το πλήρες σήμα μπαίνει μόνο στο τελικό 73.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>Κρατά τη γραμμή DTR ψηλά: ορισμένα interface το χρειάζονται για τροφοδοσία.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>Κρατά τη γραμμή DTR χαμηλά.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>Κρατά τη γραμμή RTS ψηλά: ορισμένα interface το χρειάζονται για τροφοδοσία.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>Κρατά τη γραμμή RTS χαμηλά.</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>Αλλάζει σε αυτό το προφίλ: σήμα, locator και ρυθμίσεις ραδιοφώνου που αποθηκεύτηκαν μαζί του.</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>Ανοίγει τις Διαμορφώσεις: δημιουργία, αντιγραφή, μετονομασία και διαγραφή.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>Επανεκκινεί το πρόγραμμα με αυτή τη διαμόρφωση: ραδιόφωνο, ήχος και όλα τα υπόλοιπα.</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>Αυτή είναι σε χρήση.</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>Αλλάζει όνομα, σήμα και locator αυτού του προφίλ.</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>Διαγράφει αυτό το προφίλ, μετά από επιβεβαίωση.</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>Τι μπορείτε να κάνετε με αυτή τη διαμόρφωση.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>Επανεκκινεί το πρόγραμμα με αυτή τη διαμόρφωση.</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>Δημιουργεί αντίγραφο αυτής της διαμόρφωσης.</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>Αντιγράφει τις ρυθμίσεις αυτής της διαμόρφωσης πάνω σε άλλη.</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>Επαναφέρει αυτή τη διαμόρφωση στις εργοστασιακές ρυθμίσεις.</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>Αλλάζει το όνομα αυτής της διαμόρφωσης.</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>Διαγράφει αυτή τη διαμόρφωση.</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>Δείχνει το ακατέργαστο κείμενο που στέλνει ο διακομιστής KST.</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>Ζητά ξανά από τον διακομιστή τη λίστα χρηστών.</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>Ξεκινά κενό log, κρατώντας αντίγραφο του παλιού.</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>Αποθηκεύει αντίγραφο του log δίπλα του, με ημερομηνία και ώρα.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>Προσθέτει τα QSO ενός αρχείου ADIF, παραλείποντας όσα υπάρχουν ήδη.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>Προσθέτει τα QSO από τη βάση δεδομένων άλλου προγράμματος log.</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>Γράφει μόνο τα επιλεγμένα QSO σε αρχείο ADIF.</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>Γράφει ολόκληρο το log σε αρχείο ADIF.</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>Γράφει το log σε μορφή Cabrillo για contest.</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>Γράφει το log σε μορφή EDI για contest VHF και UHF.</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>Εξάγει τα QSO με έναν σταθμό, για απάντηση σε αίτημα QSL.</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>Στέλνει τα επιλεγμένα QSO (ή όλα, μετά από επιβεβαίωση) σε αυτή την υπηρεσία. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>Αποκωδικοποιεί ξανά μόνο αυτό το ping, με στενό παράθυρο.</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>Αποκωδικοποιεί ξανά αυτό το ping με παράθυρο διπλάσιο σε μήκος.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>Στέλνει spot αυτού του σταθμού στο DX cluster: το βλέπουν όλοι.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>Στέλνει spot αυτού του σταθμού στο DXSummit: το βλέπουν όλοι.</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>Μετακινεί το ραδιόφωνο στη συχνότητα αυτού του σήματος.</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>Αδειάζει αυτή τη λίστα αποκωδικοποιήσεων. Το αποθηκευμένο log δεν αλλάζει.</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>Σταματά να ακολουθεί αυτόν τον σταθμό.</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>Καλεί ξανά αυτόν τον σταθμό, αρχίζοντας τις προσπάθειες από το μηδέν. Εκπέμπει.</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>Βάζει ξανά αυτόν τον σταθμό στην ουρά.</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>Αφήνει το πρόγραμμα να διορθώνει αυτή την τιμή μόνο του.</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>Για να μειώσετε την ισχύ του Tune κινήστε τον ολισθητή Vol TX.</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>Ανοίγει το παράθυρο με όλα τα φίλτρα στις αποκωδικοποιημένες γραμμές.</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>Προσθέτει συχνότητα στον πίνακα.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>Αφαιρεί τις επιλεγμένες γραμμές από τον πίνακα.</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>Προσθέτει τις προτεινόμενες συχνότητες που λείπουν.</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>Αντικαθιστά τον πίνακα με εκείνον ενός αρχείου.</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>Αποθηκεύει τον πίνακα σε αρχείο.</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>Προσθέτει στον πίνακα τις συχνότητες ενός αρχείου.</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>Επαναφέρει τον πίνακα στις εργοστασιακές συχνότητες.</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>Προσθέτει μπάντα στον πίνακα του σταθμού.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>Αφαιρεί τις επιλεγμένες γραμμές.</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>Αφαιρεί τα επιλεγμένα μηνύματα.</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>Επιλέξτε το χρώμα κειμένου αυτού του είδους γραμμής.</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>Αφήνει το κανονικό χρώμα κειμένου.</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>Επιλέξτε το χρώμα φόντου αυτού του είδους γραμμής.</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>Αφαιρεί το χρώμα φόντου.</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>Επαναφέρει αυτό το στοιχείο στα χρώματα Default 1.</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>Τα αρχικά χρώματα του WSJT-X.</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>Το δεύτερο σύνολο χρωμάτων του WSJT-X.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>Χρώματα NBMODES κατάλληλα για φωτεινά θέματα.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>Χρώματα NBMODES κατάλληλα για σκούρα θέματα.</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>Για όσους συγχέουν κόκκινο και πράσινο.</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>Για όσους συγχέουν μπλε και κίτρινο.</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>Πολύ έντονα χρώματα, ευανάγνωστα από μακριά.</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>Απαλά χρώματα για χαμηλό φωτισμό.</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>Η παλέτα Solarized.</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>Χωρίς χρώματα, μόνο αποχρώσεις του γκρι.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>Επιστρέφει στα χρώματα Default 1. Οι επιλογές σας χάνονται.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>Επιστρέφει στα χρώματα Default 2. Οι επιλογές σας χάνονται.</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Συμβουλές μενού</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Κάθε σταθμός που σας έλαβε τα τελευταία 30 λεπτά, με dB και απόσταση, σύμφωνα με το PSK Reporter. Χρειάζεται Internet.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Εμφανίζει ή κρύβει την κάρτα Multi Answer. Το Multi Answer μένει ενεργό ή ανενεργό όπως είναι.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Χρησιμοποιεί το log άλλου προγράμματος για το «ήδη δουλεμένο»: το αρχείο μόνο διαβάζεται, δεν αντιγράφεται τίποτα.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>Σε FT8, μια γραμμή πάνω από τις αποκωδικοποιήσεις δείχνει DX που σας λείπει σε FT4 (DX cluster ή SDR). Ένα κλικ πάει εκεί.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: το NBMODES ανάβει μόνο του την ευαίσθητη μηχανή σε γρήγορους υπολογιστές και τη σβήνει όταν οι αποκωδικοποιήσεις αργούν.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Λιγότερες σειρές κουμπιών, χαμηλότερος καταρράκτης και φαρδύτερες λίστες. Οι επιλογές σας μένουν· αποεπιλέξτε το για την προηγούμενη διάταξη.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Λιγότερος χώρος ανάμεσα στις αποκωδικοποιήσεις: περισσότερες γραμμές σε κάθε προβολή.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27710,12 +36288,767 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
         <translation>Προφίλ που ζητήθηκε με --config: %1 (δεν εφαρμόζεται από το --view-cfg)</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>Διαδρομές διαμόρφωσης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(δεν έχει δημιουργηθεί ακόμη)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>Εγκατάσταση: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>Φάκελος προγράμματος: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>Αρχείο ρυθμίσεων (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>Φάκελος δεδομένων (ALL.TXT, cty.dat, βάση δεδομένων): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>Log ADIF: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Αναλυτικό log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>Ημερήσια αντίγραφα του αναλυτικού log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>Παλαιότερα αντίγραφα του αναλυτικού log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>Αναφορές σφάλματος (καταρρεύσεις): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>Φάκελος αποθήκευσης WAV: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>Προσωρινός φάκελος (κατά την εκτέλεση): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>Σήμα: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>Locator: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>δεν έχει οριστεί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>Ραδιόφωνο (CAT): κανένα, χωρίς έλεγχο CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>Ραδιόφωνο (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>Διεύθυνση TCI: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>Σειριακή θύρα CAT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>Διεύθυνση δικτύου CAT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>Η ρύθμιση πρώτης εκτέλεσης έγινε: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>ναι</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>όχι</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>Σειριακές θύρες που βρέθηκαν: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>καμία</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>Αυτή η εγκατάσταση δεν έχει ξεκινήσει ποτέ: δεν έχει δημιουργηθεί τίποτα.</translation>
+    </message>
 </context>
 <context>
     <name>NbmStationCheck</name>
     <message>
         <source>Profile in use</source>
         <translation>Προφίλ σε χρήση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>Ραδιόφωνο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>Σειριακή θύρα CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>Ταχύτητα CAT (baud)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>Bit δεδομένων CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>Bit stop CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>Handshake CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT εξαναγκασμός DTR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT εξαναγκασμός RTS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>Διεύθυνση δικτύου CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>Συσκευή USB CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>Διεύθυνση TCI</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>Μέθοδος PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>Θύρα PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>Λειτουργία split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>Πηγή ήχου TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>Διάστημα ελέγχου CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>Είσοδος ήχου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>Κανάλι εισόδου ήχου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>Έξοδος ήχου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>Κανάλι εξόδου ήχου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>Ήχος TCI (RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>Ήχος TCI (TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>Διακομιστής UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>Θύρα διακομιστή UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>Διεπαφές UDP (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>TTL UDP (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>Αποδοχή αιτημάτων UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>Διακομιστής N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>Θύρα διακομιστή N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>Αποστολή στο N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>καμία</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>Δεν έχει οριστεί ραδιόφωνο (CAT: Κανένα): η συχνότητα και το PTT δεν ελέγχονται.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>Αν θέλετε έλεγχο CAT: Ρυθμίσεις › Ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>Ραδιόφωνο μέσω OmniRig (%1): τη θύρα COM την ανοίγει το OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>Ελέγξτε τη θύρα COM στις ρυθμίσεις του OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>Ραδιόφωνο μέσω TCI (%1): δεν χρησιμοποιείται θύρα COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>Ραδιόφωνο μέσω δικτύου (%1, %2): δεν χρησιμοποιείται θύρα COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>Ραδιόφωνο μέσω USB (%1): δεν χρησιμοποιείται θύρα COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>Ραδιόφωνο %1: δεν έχει επιλεγεί θύρα COM για το CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>Επιλέξτε τη σειριακή θύρα στις Ρυθμίσεις › Ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>Θύρα CAT %1: η λίστα των θυρών COM δεν μπόρεσε να διαβαστεί.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>Η θύρα CAT %1 υπάρχει (ραδιόφωνο %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>Η θύρα CAT %1 δεν υπάρχει (θύρες που υπάρχουν: %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>Ξανασυνδέστε το καλώδιο USB και ανοίξτε το ραδιόφωνο, ή επιλέξτε τη σωστή θύρα στις Ρυθμίσεις › Ραδιόφωνο: σε άλλη υποδοχή USB τα Windows μπορεί να δώσουν άλλον αριθμό.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>PTT με VOX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>PTT μέσω CAT αλλά δεν έχει οριστεί ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>Επιλέξτε το ραδιόφωνο στις Ρυθμίσεις › Ραδιόφωνο ή άλλη μέθοδο PTT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>PTT μέσω CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>PTT με %1 στη θύρα CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>Θύρα PTT %1: η λίστα των θυρών COM δεν μπόρεσε να διαβαστεί.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>Η θύρα PTT %1 (%2) υπάρχει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>Η θύρα PTT %1 (%2) δεν υπάρχει (θύρες που υπάρχουν: %3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>Ξανασυνδέστε το interface PTT ή επιλέξτε τη σωστή θύρα στις Ρυθμίσεις › Ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: ήχος TCI (μέσω δικτύου).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: δεν έχει επιλεγεί κάρτα ήχου.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>Επιλέξτε την κάρτα ήχου του ραδιοφώνου στις Ρυθμίσεις › Ήχος.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 «%2»: η λίστα των καρτών ήχου δεν μπόρεσε να διαβαστεί.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 «%2» υπάρχει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1 «%2» δεν υπάρχει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>Ξανασυνδέστε την κάρτα ήχου USB (ή ανοίξτε το ραδιόφωνο), ή επιλέξτε την ξανά στις Ρυθμίσεις › Ήχος. Υπάρχουν: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>Αυτή η εγκατάσταση είναι ήδη ανοιχτή: ο έλεγχος διαβάζει τις αποθηκευμένες ρυθμίσεις της.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>Η εγκατάσταση NBMODES «%1» είναι ανοιχτή και χρησιμοποιεί την ίδια θύρα %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>Μια θύρα COM μπορεί να ανοίξει μόνο ένα πρόγραμμα: δώστε σε κάθε εγκατάσταση δικό της ραδιόφωνο και θύρα, ή κλείστε τη μία.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>Η εγκατάσταση NBMODES «%1» είναι ανοιχτή, με άλλες θύρες.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>Το %1 είναι ανοιχτό: είναι η σύνδεση CAT που επιλέχθηκε για το ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>Το %1 είναι ανοιχτό: αν χρησιμοποιεί το ίδιο ραδιόφωνο, κρατά τη θύρα COM απασχολημένη.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>Κλείστε το ή δώστε του άλλο ραδιόφωνο/θύρα (ο έλεγχος δεν κλείνει τίποτα).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>Η λίστα των προγραμμάτων που τρέχουν δεν μπόρεσε να διαβαστεί.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>Δεν είναι ανοιχτό κανένα άλλο γνωστό πρόγραμμα ραδιοφώνου.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>Απόκλιση ρολογιού PC μετρημένη με NTP: %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>Συγχρονίστε το ρολόι (Windows: Ημερομηνία και ώρα › Ώρα Internet) ή χρησιμοποιήστε πρόγραμμα συγχρονισμού ώρας· το FT8 θέλει να είναι εντός μισού δευτερολέπτου.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>Ο συγχρονισμός ώρας των Windows είναι κλειστός (NoSync).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>Ενεργοποιήστε την ώρα Internet στο Ημερομηνία και ώρα ή χρησιμοποιήστε πρόγραμμα συγχρονισμού ώρας.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>Η υπηρεσία Windows Time εκτελείται.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>Η υπηρεσία Windows Time είναι σταματημένη (στα Windows 7 ξεκινά μόνη της περίπου μία φορά την εβδομάδα).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>Για FT8 καλύτερα ένα πρόγραμμα που συγχρονίζει συχνά, ή βάλτε την υπηρεσία «Windows Time» σε αυτόματη (services.msc).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>Η κατάσταση της υπηρεσίας Windows Time δεν μπόρεσε να διαβαστεί.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>Τελευταίος συγχρονισμός: τα Windows 7 δεν τον δείχνουν χωρίς δικαιώματα διαχειριστή· την απόκλιση του ρολογιού τη μετρά το NBMODES όσο είναι ανοιχτό.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>Η αποστολή σε προγράμματα log μέσω UDP είναι κλειστή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>Για JTAlert, GridTracker ή Log4OM: Ρυθμίσεις › Αναφορές › διακομιστής UDP (συνήθως 127.0.0.1, θύρα 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>Η θύρα UDP «%1» δεν είναι έγκυρη.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>Χρησιμοποιήστε αριθμό μεταξύ 1024 και 65535 (συνήθως 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>Ο διακομιστής UDP «%1» δεν είναι έγκυρη διεύθυνση.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>Γράψτε διεύθυνση όπως 127.0.0.1 (αυτό το PC) ή 224.0.0.1 (multicast).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>Η θύρα UDP %1 είναι θύρα συστήματος (κάτω από 1024).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>Χρησιμοποιήστε τη θύρα του προγράμματος log, συνήθως 2237.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>UDP προς %1 (αυτό το PC).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>UDP multicast προς %1 χωρίς διεπαφή δικτύου.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>Επιλέξτε τις διεπαφές (τουλάχιστον loopback) στις Ρυθμίσεις › Αναφορές.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>UDP multicast προς %1: περισσότερα προγράμματα μπορούν να ακούν μαζί.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>UDP σε άλλο PC (%1).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>Ελέγξτε ότι το τείχος προστασίας εκείνου του PC επιτρέπει τη θύρα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>Το N1MM και ο διακομιστής UDP χρησιμοποιούν την ίδια διεύθυνση και θύρα %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>Δώστε στο N1MM δική του θύρα (συνήθως 2333).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>Δεν βρέθηκαν ρυθμίσεις: αυτή η εγκατάσταση δεν έχει ξεκινήσει ποτέ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>Ξεκινήστε μία φορά το NBMODES με το ίδιο --rig-name και συμπληρώστε τις Ρυθμίσεις.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>Δεν έχει αποθηκευτεί ακόμη αναφορά σύγκρισης: αποθηκεύεται την πρώτη φορά που το NBMODES κλείνει κανονικά.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>Ή πατήστε «Χρήση των τρεχουσών ρυθμίσεων ως αναφορά» όταν όλα δουλεύουν.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>Καμία διαφορά από την αναφορά της %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: ήταν «%2», τώρα «%3» (αναφορά της %4).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>κενό</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>Αν ο σταθμός δούλευε πριν, αυτή η αλλαγή είναι ο πρώτος ύποπτος.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>Ραδιόφωνο και θύρες</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>Κάρτες ήχου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>Άλλα προγράμματα ραδιοφώνου</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>Ρολόι</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>UDP προς τα προγράμματα log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>Τι άλλαξε;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>Έλεγχος σταθμού</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>Έλεγχος σταθμού — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>Αυτός ο έλεγχος μόνο διαβάζει: δεν αλλάζει καμία ρύθμιση, δεν ανοίγει θύρα, δεν κλείνει πρόγραμμα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>Νέος έλεγχος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>Χρήση των τρεχουσών ρυθμίσεων ως αναφορά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>Αποθηκεύει τις ρυθμίσεις ραδιοφώνου, θυρών, ήχου και UDP (ποτέ κωδικούς) ως αναφορά για το «Τι άλλαξε;»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>Αντιγραφή της αναφοράς</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>%1 πράσινα, %2 κίτρινα, %3 κόκκινα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>Ραδιόφωνο %1: το είδος σύνδεσης (θύρα COM ή δίκτυο) δεν μπορεί να διαπιστωθεί από εδώ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>Ανοίξτε τον έλεγχο από το πρόγραμμα (μενού Βοήθεια) για τον πλήρη έλεγχο του ραδιοφώνου.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>PTT με %1 μέσω του προγράμματος ραδιοφώνου.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>PTT με %1: η θύρα δεν μπορεί να διαπιστωθεί από εδώ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>PTT με %1 αλλά δεν υπάρχει θύρα COM γι&apos; αυτό.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>Επιλέξτε τη θύρα PTT στις Ρυθμίσεις › Ραδιόφωνο ή άλλη μέθοδο PTT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>Εκπέμπει: ο έλεγχος περιμένει το τέλος της εκπομπής. Πατήστε τότε «Νέος έλεγχος».</translation>
     </message>
 </context>
 <context>
@@ -27743,6 +37076,14 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>%1 has no AP switch.</source>
         <translation>Το %1 δεν έχει διακόπτη AP.</translation>
+    </message>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>Χωρίς αποτέλεσμα σε %1: δουλεύει σε %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>Χωρίς αποτέλεσμα σε %1.</translation>
     </message>
 </context>
 <context>
@@ -27787,6 +37128,1026 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, μετρική Bessel (στενά σήματα)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>μόνο Q65, σε κάθε περίοδο: περίπου 1 s παραπάνω όταν δεν αποκωδικοποιείται τίποτα (3 s σε αργό PC)</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ελαφρύ</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>μέτριο</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>βαρύ</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>πολύ βαρύ</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>εντάξει</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>με προσοχή</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>δεν συνιστάται</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Όλες οι επιλογές που βαραίνουν την CPU και τη μνήμη (RAM), σε ένα σημείο. Κάθε πλαίσιο είναι το ίδιο με εκείνο στη συνηθισμένη του θέση: ό,τι αλλάξετε εδώ πηγαίνει εκεί όταν πατήσετε OK. Φορτίο = μέσο μερίδιο ΕΝΟΣ πυρήνα παλιού PC (ένας πυρήνας παλιού PC αξίζει περίπου το ένα τρίτο ενός πυρήνα σύγχρονου i7) και MB RAM, που προστίθενται όταν η επιλογή είναι ενεργή.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετριέται τώρα, κάθε 3 δευτερόλεπτα όσο αυτή η καρτέλα είναι ανοιχτή: NBMODES και οι αποκωδικοποιητές του μαζί, οι ίδιοι αριθμοί με το Βοήθεια › Πόροι (RAM και CPU).&lt;/p&gt;&lt;p&gt;RAM σε χρήση = φυσική μνήμη· δεσμευμένη = μνήμη που κρατά το πρόγραμμα (και όση τα Windows έχουν στον δίσκο).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Ελαφρύ προφίλ για παλιά PC…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κλείνει τις βαριές επιλογές που δεν χρειάζονται για QSO (μετά από επιβεβαίωση που τις αναφέρει). Οι επιλογές πηγαίνουν στις συνηθισμένες τους θέσεις όταν πατήσετε OK· η Ακύρωση αφήνει τα πάντα όπως ήταν.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Επιλογή</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Φορτίο</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>ελαφρύ: κάτω από 3% ενός παλιού πυρήνα και κάτω από 20 MB· μέτριο: 3-15% ή 20-60 MB· βαρύ: 15-40% ή 60-150 MB· πολύ βαρύ: πάνω από 40%, πάνω από 150 MB ή μία ακόμη διεργασία αποκωδικοποιητή σε κάθε περίοδο</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Μέσο ποσοστό ΕΝΟΣ πυρήνα παλιού PC, που προστίθεται όταν η επιλογή είναι ενεργή</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB RAM που προστίθενται όταν η επιλογή είναι ενεργή</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Παλιό PC</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Κρίση για παλιό PC: 2 πυρήνες, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Αυτό το PC</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Κρίση για το PC όπου τρέχει τώρα το NBMODES</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Συνηθισμένη θέση: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Πότε βαραίνει: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Μετρημένοι αριθμοί (μελέτες 390-490, σε i7, αναγμένοι σε παλιό πυρήνα).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Αριθμοί εκτιμώμενοι από τον κώδικα.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Αυτό το PC: %1 πυρήνες, %2 GB RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>παλιό ή μικρό PC, κρατήστε κλειστές τις βαριές επιλογές</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>αρκετά ισχυρό για τις περισσότερες επιλογές</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Αυτό το PC: άγνωστο.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Εκτίμηση με αυτές τις επιλογές σε παλιό PC με 2 πυρήνες: περίπου %1% όλου του PC (%2% ενός πυρήνα) και %3 MB RAM, σε FT8 κατά την αποκωδικοποίηση.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Πάρα πολύ: οι αποκωδικοποιήσεις θα αργούν. Χρησιμοποιήστε το ελαφρύ προφίλ.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Υψηλό: κλείστε κάποια βαριά επιλογή.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Επιλογές που δεν μετρήθηκαν (άγνωστη κατάσταση): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Μετρημένο τώρα (όπως στο Βοήθεια › Πόροι): ακόμη μη διαθέσιμο.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Μετρημένο τώρα (όπως στο Βοήθεια › Πόροι): RAM σε χρήση %1 MB (%2% του PC), δεσμευμένη %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% του PC</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Το ελαφρύ προφίλ χρησιμοποιείται ήδη: καμία βαριά επιλογή να κλείσει.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Ελαφρύ προφίλ για παλιά PC</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Αυτές οι επιλογές θα αλλάξουν:
+
+• %1
+
+Η αλλαγή αποθηκεύεται όταν πατήσετε OK στις Ρυθμίσεις· η Ακύρωση αφήνει τα πάντα όπως ήταν.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Καθαρισμός σήματος</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Αποκωδικοποιητής</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Επιπλέον αποκωδικοποιητές και όψιμη φάση</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Δέκτες και διακομιστές</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Οθόνη</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Δίκτυο, log και αρχεία</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Noise blanker NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Γραμμή σήματος › NB2· ☰ › Αποκωδικοποίηση › Καθαρισμός σήματος</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>σε κάθε περίοδο, αλλά μόνο όταν ο ήχος έχει παλμούς· σε FT4 και Q65 δεύτερη πλήρης αποκωδικοποίηση</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Ενεργοποιήστε το μόνο με πραγματικό παλμικό θόρυβο. Σε Q65 σε PC 2 πυρήνων μπορεί να διπλασιάσει τη δουλειά του αποκωδικοποιητή.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>Αντιστάθμιση AGC FT8 (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Γραμμή σήματος › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>μόνο FT8, τελική αποκωδικοποίηση, μόνο όταν η στάθμη αλλάζει 2 dB ή περισσότερο</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP φερόντων (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Αποκωδικοποίηση › Καθαρισμός σήματος</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>μόνο MSK144, σε κάθε μπλοκ ήχου</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 που αφήνει τα pings (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Απόκρυψη σταθερών φερόντων (μαθημένη μάσκα)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Προβολή › Εμφάνιση › Σχεδίαση καταρράκτη και φάσματος</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>σε κάθε γραμμή καταρράκτη</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart στο I/Q του SDR</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Αρχείο › Πηγή λήψης SDR…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>πάντα όσο το SDR λαμβάνει· περισσότερο σε υψηλούς ρυθμούς δειγματοληψίας</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Ευαίσθητη μηχανή (πειραματική)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Αποκωδικοποίηση</translation>
+    </message>
+    <message>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4· σταματά μόνο του όταν το PC είναι στα όριά του</translation>
+    </message>
+    <message>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: περίπου 45% παραπάνω.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Front end JTDX rc9 (πειραματικό)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>σε κάθε αποκωδικοποίηση FT8 multithread· σταματά μόνο του όταν το PC είναι στα όριά του</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Βάθος αποκωδικοποίησης</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Γραμμή σήματος › Βάθος· ☰ › Αποκωδικοποίηση</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>σε κάθε αποκωδικοποίηση: στο FT8 multithread σχεδόν τίποτα, περισσότερο σε FT4, Q65, JT65 και MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Γρήγορη</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Κανονική</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Βαθιά</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>Στο FT8 αφήστε τη Βαθιά: εκεί δεν κοστίζει σχεδόν τίποτα.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>Κύκλοι αποκωδικοποίησης FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Αποκωδικοποίηση › Παράμετροι › Κύκλοι αποκωδικοποίησης</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>σε κάθε αποκωδικοποίηση FT8 multithread (1, 2, 3 κύκλοι = 3, 6, 9 περάσματα)· ο ρυθμιστής φορτίου αφαιρεί έναν όταν το PC καθυστερεί</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 κύκλος</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 κύκλοι</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 κύκλοι</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>Κύκλοι αποκωδικοποίησης FT8 όταν μόνο ακούτε</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Αποκωδικοποίηση › Παράμετροι › Κύκλοι αποκωδικοποίησης › Όταν μόνο ακούτε (TX κλειστή)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>μόνο με κλειστή TX: αντικαθιστά την πάνω γραμμή</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Όπως πάνω</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>Ευαισθησία αποκωδικοποιητή FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Αποκωδικοποίηση › Παράμετροι › Ευαισθησία αποκωδικοποιητή</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>σε κάθε αποκωδικοποίηση FT8 multithread· ο ρυθμιστής φορτίου τη μειώνει πρώτη</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Ελάχιστη</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Χαμηλά κατώφλια</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Χαμηλά κατώφλια + subpass</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>Έναρξη αποκωδικοποιητή FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Αποκωδικοποίηση › Παράμετροι › Έναρξη αποκωδικοποιητή</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>σε κάθε περίοδο FT8: 2-Stage και 3-Stage προσθέτουν μία ή δύο πρώιμες αποκωδικοποιήσεις</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Νωρίς</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Αργά</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>Αραίωση υποψηφίων FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Αποκωδικοποίηση › Ισχύς PC › Αραίωση υποψηφίων FT8</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>σε κάθε αποκωδικοποίηση FT8 multithread</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Αυτόματα</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Κλειστό: όλοι οι υποψήφιοι</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>Σε 40 δοκιμαστικές περιόδους: 40% = 13% λιγότερος χρόνος για 0.2% λιγότερες αποκωδικοποιήσεις.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Προσαρμογή του αποκωδικοποιητή στο PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Αποκωδικοποίηση › Ισχύς PC</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>πάντα: όταν το PC καθυστερεί αφαιρεί υποψηφίους, ευαισθησία και κύκλους, και αποκωδικοποιεί έως τα 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ενεργό</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ανενεργό</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Αφήστε το ενεργό: σε αργό PC είναι αυτό που ελαφρύνει τη δουλειά.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>Ιστορικό AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Αποκωδικοποίηση › AP και μέσος όρος</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Χρήσιμο και φθηνό: καλό και σε παλιό PC.</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>για κάθε αδύναμη γραμμή AP· μερικά αιτήματα στο PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Ενεργοποίηση AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>σε κάθε αποκωδικοποίηση FT8</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Ευρυζωνική αναζήτηση DX Call</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Αποκωδικοποίηση › Παράμετροι</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>σε κάθε αποκωδικοποίηση FT8 multithread με γραμμένο DX call</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Ανάκτηση drift (από 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Αποκωδικοποίηση › Ανάκτηση drift</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 από 144 MHz και πάνω, μόνο στις περιόδους που ο DX δεν αποκωδικοποιείται</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Αναγνώριση SuperFox σε κανονικό FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Αποκωδικοποίηση › Τρόπος</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>μία ακόμη αποκωδικοποίηση SuperFox κάθε 30 s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Ήδη κλειστό από προεπιλογή σε PC με λιγότερα από 4 threads.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Μέσος όρος (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>μόνο Q65 και JT65, σε κάθε περίοδο</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 πολλαπλό FTOL (στενά παράθυρα)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>μόνο Q65, σε κάθε περίοδο: σταματά μετά από 1-3 s όταν μπορείτε να εκπέμψετε, μετά από 4-12 s όταν μόνο ακούτε</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>Σε αργό PC τα τελευταία παράθυρα παραλείπονται: ποτέ δεν καθυστερούν την απάντησή σας.</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Όψιμη φάση (3η αποκωδικοποίηση)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Αποκωδικοποίηση › Όψιμη φάση FT8/FT4</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>σε κάθε περίοδο FT8/FT4 μετά την τελική αποκωδικοποίηση· παραλείπεται μόνη της όταν η τελική αποκωδικοποίηση αργεί</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Λιγότερο από 1% περισσότερες γραμμές σε πολυσύχναστη μπάντα (6 ώρες του log του χειριστή).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Καθυστερημένη φάση: μηχανή MSHV</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced</source>
+        <translation>Ρυθμίσεις › Για προχωρημένους</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>σε κάθε περίοδο, μόνο με ενεργή την όψιμη φάση</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Όταν κλείσει, η ήδη φορτωμένη μηχανή μένει στη μνήμη μέχρι την επανεκκίνηση.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX παράλληλα (σύγκριση)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Εργαλεία › Δοκιμές και συγκρίσεις</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>πάντα όσο είναι ανοιχτό το JTDX: ολόκληρο πρόγραμμα που αποκωδικοποιεί κάθε περίοδο</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Μόνο για δοκιμές.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV παράλληλα (σύγκριση)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>πάντα όσο είναι ανοιχτό το MSHV: ολόκληρο πρόγραμμα που αποκωδικοποιεί κάθε περίοδο</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>Αποκωδικοποιητές MSK144</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Αποκωδικοποίηση › Meteor scatter › Αποκωδικοποιητές MSK144</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>μόνο MSK144, σε κάθε ping· πολύ περισσότερο με πυκνά pings</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Αυτόματα (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Μόνο WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Μόνο MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Μόνο MSHV είναι το ελαφρύτερο, αλλά τότε το WSJT-X δεν αποκωδικοποιεί πια κάθε ping σε πραγματικό χρόνο.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Άθροισμα frames μέσα σε ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>μόνο MSK144, στα pings</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Αφήστε το ενεργό: κλειστό, χάνονται τα αδύναμα pings.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>Οθόνη MS: Auto (νευρωνικό δίκτυο)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>Οθόνη MS › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>στο τέλος κάθε περιόδου MS: έως 4 ζώνες αποκωδικοποιούνται σαν με κλικ</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>Οθόνη MS: Πραγματικός χρόνος</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>Οθόνη MS › Πραγματικός χρόνος</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 με pings: έως 12 pings ανά περίοδο, 2 προσπάθειες το καθένα</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Μένει η αποκωδικοποίηση στο τέλος της περιόδου και εκείνη με το κλικ.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>Οθόνη MS: και MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>Οθόνη MS › Και MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>σε κάθε μπλοκ ήχου, σε FSK441, JTMS και ISCAT με την οθόνη MS</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Μόνο του χρειάζεται πάνω από έναν παλιό πυρήνα.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2ος αποκωδικοποιητής (N)</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Ρυθμίσεις › Για προχωρημένους· ☰ › Αποκωδικοποίηση › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>μόνο FSK441, σε κάθε περίοδο</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Διπλή ακρόαση SDR + ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>πάντα με ανοιχτό το SDR: δεύτερο κανάλι αποκωδικοποιείται σε κάθε περίοδο</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>Δεύτερο κανάλι SDR</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>σε κάθε περίοδο του δεύτερου καναλιού</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Ελαφρύτερο σε FSK441, βαρύτερο σε MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>Ευρεία ακρόαση HF (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Εργαλεία › Ευρεία ακρόαση HF</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>σε κάθε περίοδο κάθε καναλιού· με «Γέμισμα» έως έναν ολόκληρο παλιό πυρήνα</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>Σε παλιό PC το πολύ 2-4 κανάλια FT8· κάθε επιπλέον τρόπος σε ένα κανάλι (FT4, FT2) κοστίζει περίπου άλλο τόσο.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>Έξοδος I/Q για QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Εργαλεία › MAP65 / QMAP από το SDR…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>όσο είναι ανοιχτό το MAP65 ή το QMAP</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Διακομιστής TCI για άλλα προγράμματα</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Εργαλεία › Διακομιστές για άλλα προγράμματα</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>μόνο όσο είναι συνδεδεμένο ένα πρόγραμμα</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>διακομιστής rigctld για άλλα προγράμματα</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>μόνο όταν το ζητά άλλο πρόγραμμα</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Σχεδίαση καταρράκτη και φάσματος</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>πάντα· με την GPU ο οδηγός γραφικών καταλαμβάνει 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Αυτόματο (GPU αν είναι κατάλληλη)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Πάντα με την GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Πάντα με την CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Κάτω από 6 GB RAM το Αυτόματο σχεδιάζει ήδη με την CPU.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Σχεδίαση κειμένου</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Προβολή › Κείμενο με FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>πάντα, σε κάθε κείμενο που σχεδιάζεται· η αλλαγή ισχύει στην επόμενη εκκίνηση</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Προβολή παραθύρου</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Προβολή › Διάταξη του κύριου παραθύρου</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>πάντα, όσο φτάνουν οι αποκωδικοποιήσεις</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Συμπαγής</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Προβολή 1024 (βασικό FT8)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Σταθμοί που με καλούν κάτω από το πλαίσιο TX</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Προβολή</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>πάντα, 4 φορές το δευτερόλεπτο</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Βοηθήματα › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>κάθε 30 s, μόνο από 144 MHz και πάνω και όχι στο QO-100</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Ενημέρωση CALL3.TXT και LoTW κάθε μέρα</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Αρχείο › Λίστες και βάσεις δεδομένων</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>μία φορά την ημέρα: λήψη, συγχώνευση και επανεγγραφή, με σύντομη αιχμή μνήμης</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Η μόνη μεγάλη αιχμή της ημέρας σε PC 4 GB: μπορεί να κλείσει και να ενημερώνεται με το χέρι πότε πότε.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Συμπλήρωση ελλιπών locators από το G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>το πολύ ένα αίτημα το λεπτό</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Κίτρινη υπογράμμιση: με άκουσε (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Προβολή › Εμφάνιση › Ήδη δουλεμένο</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>ένα αίτημα κάθε 10 λεπτά και το cluster DM4X</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>Cluster DM4X PSK Reporter</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>μόνο στο αρχείο ρυθμίσεων (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>πάντα όσο είναι συνδεδεμένο, μόνο με ενεργή την κίτρινη υπογράμμιση</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>Αποστολή spot στο PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Ρυθμίσεις › Αναφορές</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>κάθε αποκωδικοποιημένη γραμμή μπαίνει σε cache, ένα πακέτο κάθε 2 λεπτά</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Αποστολή συχνότητας και τρόπου σε Cloudlog ή Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>ένα αίτημα το δευτερόλεπτο όσο αλλάζει η συχνότητα ή ο τρόπος, αλλιώς ένα το λεπτό</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: ποιος σας άκουσε (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Βοηθήματα › Παράθυρα</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>μόνο WSPR: ένα αίτημα 5 λεπτά μετά από κάθε εκπομπή</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Αποθήκευση αρχείων WAV</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Αρχείο › Αποθήκευση</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>σε κάθε περίοδο: αντίγραφο του ήχου γράφεται σε ένα thread</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Κανένα</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Αποθήκευση αποκωδικοποιημένων</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Αποθήκευση όλων</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Ελαφρύ για την CPU· σε μικρό δίσκο αποθηκεύστε μόνο τα αποκωδικοποιημένα.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Ημερήσιο αντίγραφο του log (τελευταίες 14 ημέρες)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Αρχείο › Log</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>κάθε ώρα, μόνο αν άλλαξε το log</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>Ραδιόφωνο CAT λεπτομερώς στο αναλυτικό log</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Αρχείο › Αναλυτικό log</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>πάντα, μετά την επανεκκίνηση: μια γραμμή για κάθε έλεγχο CAT</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Μόνο για μελέτη προβλήματος του ραδιοφώνου.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Υψηλότερη προτεραιότητα για το NBMODES και τους αποκωδικοποιητές του</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Ρυθμίσεις › Επιπλέον › Αργό PC</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>μια ματιά στις διεργασίες κάθε 10 s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Συνιστάται σε παλιό PC: ένα antivirus ή ένας περιηγητής δεν καθυστερούν πια τις αποκωδικοποιήσεις.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27798,12 +38159,192 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Ανενεργό από προεπιλογή. Αρχείο, Προβολή, Αποκωδικοποίηση και τα υπόλοιπα και δίπλα στο ☰ Μενού στην μπλε γραμμή, στην κανονική προβολή και στην προβολή JTDX. Αν δεν χωρούν όλα, μένει μόνο το ☰ Μενού.</translation>
     </message>
+    <message>
+        <source>Main window</source>
+        <translation>Κύριο παράθυρο</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>Αυτόματα (κρυφές κάτω από 1100 px πλάτος παραθύρου)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Πάντα ορατές</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>Πάντα κρυφές</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>Γραμμές Τρόπου και Μπάντας:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Οι γραμμές Τρόπου και Μπάντας κάτω από την μπλε μπάρα πάνω (κανονική προβολή).&lt;/p&gt;&lt;p&gt;Κρυφές: οι δύο γραμμές φεύγουν, οι αποκωδικοποιήσεις παίρνουν το ύψος και η μπλε μπάρα έχει αντί αυτών τις λίστες Τρόπου και Μπάντας. Ποιοι τρόποι και μπάντες προσφέρονται επιλέγεται ακόμη στο Προβολή › Κουμπιά τρόπων και μπαντών.&lt;/p&gt;&lt;p&gt;Αυτόματα: κρυφές όταν το παράθυρο είναι στενότερο από 1100 px, ορατές όταν είναι πλατύτερο. Επιλογή εδώ ή με το χέρι στο μενού Προβολή ισχύει σε κάθε πλάτος.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>Αργό PC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Υψηλότερη προτεραιότητα για το NBMODES και τους αποκωδικοποιητές του</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Το NBMODES και ο αποκωδικοποιητής τρέχουν με προτεραιότητα «πάνω από το κανονικό», η όψιμη φάση αποκωδικοποίησης με «κάτω από το κανονικό». Σε παλιό PC μια σάρωση antivirus ή ένας περιηγητής δεν καθυστερούν πια τις αποκωδικοποιήσεις.&lt;/p&gt;&lt;p&gt;Ανενεργό: όλα με κανονική προτεραιότητα, όπως πριν.&lt;/p&gt;&lt;p&gt;Σε PC με 2 πυρήνες ή λιγότερους ανεβαίνει μόνο το NBMODES: οι αποκωδικοποιητές μένουν σε κανονική προτεραιότητα, ώστε να μην στερούνται τα προγράμματα CAT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>Στάθμη λήψης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>Αυτόματη ρύθμιση του Vol RX (δείκτης στάθμης κοντά στα 30 dB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μόνο κατά τη λήψη: το πολύ ένα βήμα 3 dB του ολισθητή Vol RX κάθε δύο περιόδους, όταν η μέση στάθμη μένει εκτός 24-36 dB. Περίοδοι με εκπομπή αγνοούνται. Όχι με την επιλογή TCI AGC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>Προειδοποίηση όταν η είσοδος της κάρτας ήχου είναι σε κορεσμό</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μήνυμα στη γραμμή κατάστασης (το πολύ κάθε 5 λεπτά) όταν πολλά δείγματα φτάνουν την πλήρη κλίμακα πριν το Vol RX. Το Vol RX δεν το διορθώνει: χαμηλώστε την έξοδο USB/AF του ραδιοφώνου ή τη στάθμη εγγραφής των Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>Βαθμονόμηση ALC με Tune</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>Ανάγνωση ALC που θέλετε στο τέλος της βαθμονόμησης (Εργαλεία › Βαθμονόμηση ALC με Tune). Μείνετε κάτω από 30 %: πιο πάνω το NBMODES χαμηλώνει μόνο του το Vol TX κατά την εκπομπή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>Στόχος ALC:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>Ξεκινήστε την από Εργαλεία › Βαθμονόμηση ALC με Tune: εκπέμπει φέρον (Tune) το πολύ 25 s και κινεί το Vol TX. Χρειάζεται ραδιόφωνο που αναφέρει το ALC μέσω CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>Επιπλέον προορισμοί UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Έως 3 ακόμη προγράμματα που λαμβάνουν τα ίδια μηνύματα UDP με τον διακομιστή UDP της καρτέλας Αναφορές (π.χ. JTAlert, GridTracker και logger μαζί, χωρίς multicast). Αριθμητική διεύθυνση ή localhost, άνω και κάτω τελεία και η θύρα.&lt;/p&gt;&lt;p&gt;Χρησιμοποιούνται μόνο όταν έχει οριστεί ο κύριος διακομιστής UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>Αδύναμοι σταθμοί (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>Επανάληψη του RR73 μου όταν ο άλλος σταθμός είναι αδύναμος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετά το πρώτο μου RR73 (ή RRR) σε σταθμό στον οποίο έστειλα αναφορά στο κατώφλι ή κάτω, η Ενεργοποίηση TX μένει ανοιχτή και το RR73 ξαναστέλνεται, ώστε ένα χαμένο RR73 να μην αφήσει το QSO μισοτελειωμένο. Σταματά αμέσως αν ο σταθμός στείλει 73 ή RR73, καλέσει άλλον ή καλέσει CQ. Όχι με Multi Answer, Fox και Hound.&lt;/p&gt;&lt;p&gt;Το QSO καταγράφεται μία φορά, στο πρώτο RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>Αναφορά που στάλθηκε στα ή κάτω από</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>επιπλέον RR73:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>Ιδέες από το Decodium 4.0 Core Shannon του IU8LMC (GPLv3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>Καμία.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>Θα χρησιμοποιηθούν: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>Θα χρησιμοποιηθούν: %1 — αγνοήθηκαν (όχι αριθμητική διεύθυνση:θύρα ή πάνω από 3): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>καμία</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Αυτόματα (κρυφές σε αυτή τη μικρή οθόνη)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::listen::Panel</name>
     <message>
         <source>Receive options</source>
         <translation>Επιλογές λήψης</translation>
+    </message>
+    <message>
+        <source>Reception options</source>
+        <translation>Επιλογές λήψης</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Αποκωδικοποίηση</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>πόσο σκληρά δουλεύει ο αποκωδικοποιητής</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Καθαρισμός σήματος</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>αλλάζει τον ήχο πριν τον αποκωδικοποιητή</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Γραμμές προς εμφάνιση</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>δεν αγγίζει ούτε τον ήχο ούτε τον αποκωδικοποιητή</translation>
+    </message>
+    <message>
+        <source>SD decoder: always on</source>
+        <translation>Αποκωδικοποιητής SD: πάντα ενεργός</translation>
     </message>
 </context>
 <context>
@@ -27826,6 +38367,2753 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>Καμία ειδοποίηση ακόμη.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Ρυθμίσεις των προηγούμενων ημερών</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>Το NBMODES κρατά ένα αντίγραφο των ρυθμίσεων για καθεμία από τις τελευταίες 7 ημέρες που χρησιμοποιήθηκε. Η επιστροφή αλλάζει ραδιόφωνο, ήχο, προφίλ και όλες τις επιλογές· το log και το ALL.TXT δεν αλλάζουν.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Ημέρα</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Σήμα κλήσης</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Είσοδος ήχου</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Οι επιλεγμένες ρυθμίσεις θα επανέλθουν στην επόμενη εκκίνηση του NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Επιστροφή σε αυτή την ημέρα…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Διατήρηση των τρεχουσών ρυθμίσεων</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Πριν από την τελευταία επιστροφή</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Σήμερα, πρώτη εκκίνηση (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Επιστροφή σε αυτές τις ρυθμίσεις: %1;
+
+Το NBMODES κλείνει τώρα: ανοίξτε το ξανά και θα τις βρείτε. Οι τρέχουσες ρυθμίσεις διατηρούνται και μένουν σε αυτή τη λίστα.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Κλείσιμο του NBMODES και επιστροφή</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Δεν είναι δυνατή η εγγραφή του αρχείου ρυθμίσεων: δεν άλλαξε τίποτα.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Αυτό το PC έχει %1 πυρήνες και %2 GB μνήμης.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Με τον πλήρη αποκωδικοποιητή FT8 οι αποκωδικοποιήσεις μπορεί να αργούν.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Ελαφρύς: περίπου το ένα τέταρτο της εργασίας, περίπου 5% λιγότερες αποκωδικοποιήσεις σε γεμάτη μπάντα.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Πλήρης: όλες οι αποκωδικοποιήσεις. Αν το PC δεν προλαβαίνει, το NBMODES μειώνει μόνο του την εργασία.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Σε χρήση τώρα: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>πλήρης</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ελαφρύς</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>δικές σας ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Μπορείτε να το αλλάξετε οποτεδήποτε: ☰ › Αποκωδικοποίηση › Ισχύς Η/Υ › Ελαφρύς ή πλήρης αποκωδικοποιητής FT8…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Ελαφρύς ή πλήρης αποκωδικοποιητής FT8</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Ελαφρύς αποκωδικοποιητής</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Πλήρης αποκωδικοποιητής</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Να μείνει ως έχει</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Αποθήκευση</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Αποθήκευση όλων</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ναι</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ναι σε ό&amp;λα</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>Ό&amp;χι</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Όχι σε &amp;όλα</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Ματαίωση</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Επανάληψη</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Αγνόηση</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Απόρριψη</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Βοήθεια</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Εφαρμογή</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Επαναφορά</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Επαναφορά προεπιλογών</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>εγγενές CAT: PTT στην RTS της θύρας CAT δεν δουλεύει με Handshake Hardware, επιλέξτε Κανένα</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>εγγενές CAT: το ραδιόφωνο δεν είναι συνδεδεμένο</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>εγγενές CAT: split στο ραδιόφωνο δεν υποστηρίζεται, επιλέξτε Λειτουργία split &quot;Fake It&quot;</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>εγγενές CAT: το split είναι ενεργό στο ραδιόφωνο και αρνείται να το κλείσει</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>Μακροεντολές MS (όπως MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>Μακροεντολές ανά περιοχή:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Περιοχή %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>Επιλογή μακροεντολών για JTMS, FSK441, ISCAT, JT6M:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Αναφορά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Τετράγωνο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ και αύξων αριθμός</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Το σήμα μου = %M   Το σήμα του = %T   Αναφορά (RST ή RSQ) = %R
+Locator 4 χαρακτήρων = %G4   Locator 6 χαρακτήρων = %G6
+Τυχαία QRG = %QRG   Αύξων αριθμός = %N
+Το επίθημά μου = %O   Το επίθημά του = %H
+Ψηφίο διαχωρισμού + το επίθημά μου = %SO   Ψηφίο διαχωρισμού + το επίθημά του = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Ορισμός προεπιλεγμένων μακροεντολών</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Μακροεντολές για JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>Μακροεντολές για MSKMS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>Τιμές που χρησιμοποιούν οι μακροεντολές</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R με &quot;RSQ και αύξων αριθμός&quot;: αναγνωσιμότητα 1-5, ισχύς και ποιότητα 1-9 (όπως MSHV, προεπιλογή 599).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>TX RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N, στέλνεται με 3 ψηφία (001)· αυξάνεται κατά ένα σε κάθε καταγεγραμμένο QSO με &quot;RSQ και αύξων αριθμός&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>Αύξων αριθμός:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>dial</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: τα 3 ψηφία kHz όπου ακούτε (π.χ. 370 για 144.370). Κενό: τα ψηφία kHz της τρέχουσας συχνότητας.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>Το NBMODES έχει έξι γραμμές Tx: η Tx7 (CQ με το QRG, όπως στο MSHV) κρατιέται εδώ· για CQ με QRG βάλτε εκείνη τη μακροεντολή στο Tx6. Η αυτόματη ακολουθία του NBMODES ακολουθεί τα μηνύματα αυτών των μακροεντολών (αναφορά, RSQ ή locator).</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>Αυτό δεν είναι έγκυρο όνομα υπολογιστή ή διεύθυνση IP.</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>Αυτή η διεύθυνση IPv4 δεν είναι έγκυρη: χρειάζονται τέσσερις αριθμοί από 0 έως 255, π.χ. 192.168.1.10.</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>Αυτή η διεύθυνση IPv6 δεν είναι έγκυρη.</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>Γράψτε τη διεύθυνση IPv6 σε αγκύλες: [διεύθυνση]:θύρα.</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>Γράψτε τη διεύθυνση χωρίς αγκύλες.</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>Η θύρα πρέπει να είναι αριθμός από 1 έως 65535.</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>Γράψτε εδώ μόνο τη διεύθυνση· η θύρα έχει δικό της πεδίο.</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>Λείπει το όνομα ή η διεύθυνση του διακομιστή.</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>Εδώ χρειάζεται διεύθυνση IP: τα ονόματα δεν δουλεύουν (αυτός ο υπολογιστής: 127.0.0.1).</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>Αυτή είναι ομάδα multicast: εδώ χρειάζεται η διεύθυνση ενός υπολογιστή.</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>Αυτή η ομάδα multicast δεν υποστηρίζεται (αμφίσημη διεύθυνση Ethernet). Επιλέξτε άλλη, π.χ. 239.255.0.1.</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>Δεν μπορεί να σταλεί τίποτα σε αυτή τη διεύθυνση.</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>Μετά το # γράψτε τον αριθμό του δέκτη, π.χ. #2.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Αν ο διακομιστής είναι ανοιχτός, επανεκκινείται μόνος του με τις νέες παραμέτρους. Η εκπομπή και ο ήχος TX από τα άλλα προγράμματα μένουν μπλοκαρισμένα.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Αποστολή του ήχου RX στα προγράμματα που τον ζητούν</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Προεπιλογή 41001. Όχι η θύρα του διακομιστή TCI του ραδιοφώνου (ExpertSDR 40001, Thetis 50001) ούτε του διακομιστή rigctld.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Θύρα:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Μόνο αυτό το PC (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Τοπικό δίκτυο (τα PC του οικιακού σας δικτύου)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Το «Μόνο αυτό το PC» είναι η ασφαλής επιλογή. Το τοπικό δίκτυο επιτρέπει και σε logger ή skimmer σε άλλο PC του σπιτιού να συνδεθεί.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Ακρόαση σε:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Προσοχή: κάθε PC του τοπικού δικτύου σας μπορεί να συνδεθεί χωρίς κωδικό, να λαμβάνει τον ήχο RX και, αν επιτραπεί πιο κάτω, να αλλάζει τη συχνότητα. Οι δημόσιες διευθύνσεις απορρίπτονται, αλλά ποτέ μην ανοίξετε αυτή τη θύρα στο router. Τα Windows ίσως ζητήσουν να επιτρέψετε το NBMODES στο τείχος προστασίας: επιτρέψτε το μόνο για ιδιωτικά δίκτυα.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Τα προγράμματα που ζητούν audio_start λαμβάνουν τον ήχο που λαμβάνει το NBMODES, στη μορφή που επιλέγουν.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Μόνο ανάγνωση (συχνότητα, τρόπος, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Ανάγνωση και αλλαγή της συχνότητας</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Η εκπομπή, ο ήχος TX, ο τρόπος και το split μένουν στο NBMODES και στις δύο περιπτώσεις.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>ακέραιος 16 bit</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>ακέραιος 24 bit</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>ακέραιος 32 bit</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>float 32 bit</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Προεπιλεγμένος ήχος:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Η μορφή που λαμβάνει ένα πρόγραμμα μέχρι να ζητήσει άλλη. Τα περισσότερα προγράμματα TCI διαλέγουν τη δική τους· 48000 Hz, float 32 bit, stereo είναι του ExpertSDR.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Η θύρα %1 δεν είναι μεταξύ %2 και %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Η θύρα %1 είναι η θύρα του διακομιστή TCI του ραδιοφώνου: επιλέξτε άλλη (προεπιλογή 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Η θύρα %1 χρησιμοποιείται ήδη από τον διακομιστή rigctld του NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Η θύρα %1 χρησιμοποιείται ήδη από άλλο πρόγραμμα σε αυτόν τον υπολογιστή.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>Διακομιστής TCI για άλλα προγράμματα (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>Διακομιστής TCI για άλλα προγράμματα (ws://%1:%2, τοπικό δίκτυο)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <location filename="../widgets/NbmSafeResult.hpp" line="1"/>
+        <source>Not enough memory</source>
+        <translation>Δεν επαρκεί η μνήμη</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>DLL ExtIO</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 (θύρα [USB 2])</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>κενό = αυτόματη αναζήτηση</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR μέσω δικτύου (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Στερεοφωνική κάρτα ήχου (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>Αρχείο WAV I/Q</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 και QMAP από το SDR</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Δέκτης</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Ο προτεινόμενος ρυθμός αρκεί: μεγαλύτερος απλώς χρησιμοποιεί περισσότερη CPU</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Ρυθμός δειγματοληψίας</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Αναζήτηση…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>Παράθυρο DLL</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Δείχνει το παράθυρο του DLL, όπου ρυθμίζονται το κέρδος και η κεραία</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Μπάντα</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Κέντρο</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>Τα MAP65 και QMAP λαμβάνουν 43 kHz κάτω και πάνω</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Συχνότητα στον αέρα μείον συχνότητα του δέκτη: 116 για transverter 144 σε 28 MHz. 0 = χωρίς transverter</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Ταλαντωτής transverter (0 = κανένας)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Προγράμματα</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>Άνοιγμα QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>Άνοιγμα MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>Αποστολή του I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Στέλνει 96 kHz I/Q γύρω από το κέντρο στα MAP65 και QMAP όσο κάποιο είναι ανοιχτό, και με αυτό το παράθυρο κλειστό. Ενεργοποιείται μόνο του όταν τα ανοίγετε από εδώ</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Σταθερή στάθμη, για μέτρηση του θορύβου Ήλιου και Σελήνης</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Κανονικά η στάθμη ακολουθεί τον θόρυβο, ώστε τα MAP65 και QMAP να δουλεύουν πάντα στο καλύτερό τους, αλλά ο θόρυβος που δείχνουν δεν αλλάζει ποτέ</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>Αυτόν</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>Άλλον, διεύθυνση IP:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Υπολογιστής</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>Αρχείο ή DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Κάρτα ήχου</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Διεύθυνση</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>δέκτης στα %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>πολύ υψηλή για αυτή τη μπάντα</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>Σε εκείνον τον υπολογιστή: είσοδος από το δίκτυο, θύρα %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>Είναι ανοιχτό</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Ήδη ανοιχτό (ή η θύρα %1 χρησιμοποιείται από άλλο πρόγραμμα)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>Οι σταθμοί του έρχονται στους «Ενεργούς Σταθμούς» μόνο με το NBMODES σε Q65</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>Το MAP65 είναι ήδη ανοιχτό, αλλά όχι από εδώ: κλείστε το και πατήστε ξανά</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>Δεν βρέθηκε στον φάκελο NBMODES</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>Δεν ξεκίνησε: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>Άνοιγμα…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Έτοιμο</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Ανενεργό: ξεκινά όταν ανοίξετε MAP65 ή QMAP.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Έτοιμο: ο δέκτης ανοίγει μαζί με το MAP65 ή το QMAP.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Γράψτε τη διεύθυνση IP του άλλου υπολογιστή, π.χ. 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>Εκτελείται: %1, %2, κέντρο %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, θόρυβος %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 πακέτα/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>Αρχείο › Πηγή λήψης SDR</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>στο παράθυρο του DLL</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= στη διεύθυνση</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Πολύ χαμηλός θόρυβος: αυξήστε το κέρδος του δέκτη (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Πολύ υψηλός θόρυβος: μειώστε το κέρδος του δέκτη (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>Το %1 δίνει μόνο %2: τα MAP65 και QMAP χρειάζονται τουλάχιστον 96 kS/s. Επιλέξτε μεγαλύτερο ρυθμό δειγματοληψίας.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>Για νέα προσπάθεια πατήστε «Άνοιγμα MAP65» ή «Άνοιγμα QMAP».</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>Το NBMODES εκπέμπει: ο δέκτης ανοίγει μόλις τελειώσει.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>Το ραδιόφωνο δεν απαντά (CAT): το NBMODES δεν γνωρίζει τη συχνότητά του και δεν στέλνει τίποτα στα MAP65 και QMAP.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>Το ραδιόφωνο δεν είναι συνδεδεμένο (CAT): αυτή η συχνότητα μπορεί να είναι λάθος.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Εκτός μπάντας: το ραδιόφωνο είναι στα %1. Συντονίστε το στα %2, το πολύ %3 kHz μακριά.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Εκτός μπάντας: ο δέκτης είναι στα %1 και δεν φτάνει τα %2. Είτε τον χρησιμοποιεί η κύρια λήψη ή η ευρεία ακρόαση HF, είτε λείπει ο ταλαντωτής transverter.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>Η διεύθυνση του άλλου υπολογιστή δεν είναι έγκυρη: γράψτε τη διεύθυνση IP του.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>Αναμονή των δειγμάτων του δέκτη…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Επιλέξτε το DLL ExtIO του δέκτη σας: το παρέχει ο κατασκευαστής (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Το αρχείο δεν υπάρχει.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>DLL %1 bit: το NBMODES το ανοίγει απευθείας.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>DLL 32 bit: το NBMODES το ανοίγει με το πρόγραμμά του nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>DLL 32 bit: χρειάζεται το πρόγραμμα nbm-extio32.exe του NBMODES, που λείπει. Εγκαταστήστε ξανά το NBMODES.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>DLL 64 bit: χρειάζεται το NBMODES 64 bit.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>Αυτό το αρχείο δεν είναι DLL για αυτόν τον υπολογιστή.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>Βρέθηκε SDRplay API.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>Δεν βρέθηκε SDRplay API: εγκαταστήστε το SDRplay API 3.x από %1 και επιστρέψτε εδώ.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>Βρέθηκε οδηγός I/Q (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>Δεν βρέθηκε το FTD3XX.dll: εγκαταστήστε το πακέτο Icom USB I/Q (φάκελος drivers\icom-ic7610-usb-iq του NBMODES).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Από μόνο του το IC-7610 λαμβάνει μόνο HF και 50 MHz: για αυτή τη μπάντα γράψτε πιο κάτω τον ταλαντωτή transverter.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Κρατήστε το Main του ραδιοφώνου εντός %1 kHz από τα %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Το κέντρο είναι του ραδιοφώνου: συντονίστε το (DDS) εντός %1 kHz από τα %2.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Ξεκινήστε πρώτα το rtl_tcp. Χωρίς διεύθυνση: αυτός ο υπολογιστής, θύρα 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Ξεκινήστε πρώτα το SpyServer. Χωρίς διεύθυνση: αυτός ο υπολογιστής, θύρα 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Γράψτε το όνομα της κάρτας ήχου ή μέρος του.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>Το NBMODES δεν συντονίζει αυτόν τον δέκτη: συντονίστε τον στα %1 με το δικό του πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>Εγγραφή I/Q, για δοκιμές: επιλέξτε πραγματικό δέκτη για να χρησιμοποιήσετε MAP65 και QMAP.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>Αυτός ο δέκτης είναι πολύ στενός για MAP65 και QMAP: επιλέξτε άλλον.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Σταθμός</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotator</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Τώρα</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Αζιμούθιο</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Στροφή</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Διακοπή</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Μετρητής ισχύος (από το ραδιόφωνο)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Ισχύς</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Rotator κλειστός.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Ρυθμίσεις rotator…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Ενισχυτής και διακόπτης κεραιών: στην επόμενη φάση.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Ο rotator δεν απαντά: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>Προς DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Long path (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>Δεν έχει επιλεγεί DX</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, χωρίς locator</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Αναγνώσεις κλειστές: Ρυθμίσεις › Ραδιόφωνο › «Ανάγνωση και εμφάνιση PWR και SWR».</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Τιμές μόνο σε TX. ALC αν το στέλνει το ραδιόφωνο.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>τα στοιχεία σύνδεσης απορρίφθηκαν από το Club Log: ελέγξτε τα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>περιμένετε μερικά λεπτά πριν κατεβάσετε ξανά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>κανένας διακομιστής σε δοκιμαστική λειτουργία</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>το σήμα μου δεν έχει οριστεί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>Λείπουν τα στοιχεία σύνδεσης του Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>σφάλμα δικτύου %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>ακατανόητη απάντηση (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>απορρίφθηκε από το Club Log (HTTP %1): ελέγξτε τα στοιχεία σύνδεσης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>Λήψη…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>Τελευταία λήψη: %1 UTC — %2 DXCC δουλεμένα, %3 επιβεβαιωμένα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>Δεν έχει ληφθεί ποτέ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>Τελευταία προσπάθεια: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(αποθηκευμένο στην κλειδοθήκη του συστήματος)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>Κατάσταση DXCC Club Log και ειδοποιήσεις Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>Κατάσταση DXCC Club Log και ειδοποιήσεις Telegram…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>Κατάσταση DXCC από το Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>Λήψη της κατάστασης DXCC από το Club Log (στην εκκίνηση και κάθε 6 ώρες)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>Δουλεμένα και επιβεβαιωμένα DXCC ανά μπάντα, με χάρτινες QSL και QSO από άλλα προγράμματα, ενωμένα με το τοπικό log για τις ειδοποιήσεις ATNO και νέας μπάντας. Χρησιμοποιεί τα στοιχεία σύνδεσης του Club Log για το ανέβασμα του log (e-mail, κωδικός εφαρμογής, κλειδί API) ή token του Club Log API.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>Λήψη τώρα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>Στοιχεία σύνδεσης Club Log…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>Ειδοποιήσεις Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>Αποστολή των ειδοποιήσεων DXCC στο Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>Νέο DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>DXCC νέο στη μπάντα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (από τον @BotFather)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>ο αριθμός χρήστη σας ή @κανάλι</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>Token του bot:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Chat ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>Δημιουργήστε ένα bot με τον @BotFather και στείλτε του ένα μήνυμα μία φορά· το chat ID είναι ο αριθμός χρήστη σας στο Telegram. Το token φυλάσσεται μόνο στην κλειδοθήκη του συστήματος, ποτέ στο αρχείο ρυθμίσεων ή στο log.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>Δοκιμή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>Διαγραφή token</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>Χωρίς κλειδοθήκη συστήματος: τα στοιχεία σύνδεσης ισχύουν μόνο για αυτή τη συνεδρία.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>Το token αφαιρέθηκε από την κλειδοθήκη.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>Το token του bot δεν είναι έγκυρο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>Το chat ID δεν είναι έγκυρο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>Κανένας διακομιστής Telegram σε δοκιμαστική λειτουργία.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>Αποστολή…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>Δοκιμαστικό μήνυμα: οι ειδοποιήσεις DXCC θα έρχονται εδώ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>Δοκιμή: το μήνυμα στάλθηκε.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>Η δοκιμή απέτυχε: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>Στοιχεία σύνδεσης Club Log (κλειδοθήκη συστήματος)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>E-mail:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>Κωδικός εφαρμογής:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>Κλειδί API εφαρμογής:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API token (cl_…, προαιρετικό):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>Τα ίδια στοιχεία χρησιμοποιούνται για το ανέβασμα QSO στο Club Log. Τα κενά πεδία κρατούν την αποθηκευμένη τιμή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>Η κλειδοθήκη του συστήματος δεν δέχτηκε τα στοιχεία σύνδεσης.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>Η κλειδοθήκη του συστήματος δεν δέχτηκε το token του bot.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>Οι ειδοποιήσεις Telegram χρειάζονται έγκυρο token bot και chat ID.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>μη έγκυρο token bot ή chat ID</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>η ουρά είναι γεμάτη, ξαναδοκιμάστε αργότερα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>στάλθηκε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>σφάλμα δικτύου %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>κανένας διακομιστής σε δοκιμαστική λειτουργία</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>Αναμονή</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>Το NBMODES δεν ανταποκρίνεται</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>Η εκπομπή σταμάτησε (PTT και ήχος ελευθερώθηκαν). Δεν θα ξεκινήσει ξανά μόνη της: η Ενεργοποίηση TX κλείνει όταν συνέλθει το NBMODES.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>ΠΡΟΣΟΧΗ: προσπάθησα να σταματήσω την εκπομπή αλλά το ραδιόφωνο δεν το επιβεβαίωσε. Βάλτε το ραδιόφωνο σε λήψη με το χέρι τώρα.</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>Το NBMODES δεν ανταποκρίνεται εδώ και %1 s.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Ετοίμασα το πακέτο υποστήριξης στο:
+%1
+Στείλτε το στον IC8TEM με λίγα λόγια για το τι κάνατε.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>Δεν μπόρεσα να ετοιμάσω το πακέτο υποστήριξης (μενού Βοήθεια, όταν το NBMODES δουλέψει ξανά).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>ΠΡΟΣΟΧΗ: ζητήθηκε από το ραδιόφωνο να εκπέμψει. Πριν το κλείσιμο, το NBMODES προσπαθεί να ελευθερώσει το PTT· αν το ραδιόφωνο μείνει σε εκπομπή, βάλτε το σε λήψη με το χέρι.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>Κλείσιμο του προγράμματος;
+
+Κλείσιμο: το NBMODES κλείνει τώρα (οι τελευταίες αλλαγές στο παράθυρο, μπάντα και τρόπο μπορεί να μην αποθηκευτούν).
+Αναμονή: δώστε του περισσότερο χρόνο· αυτό το μήνυμα φεύγει μόνο του αν συνέλθει το NBMODES.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>Δεν μπόρεσα να επιβεβαιώσω ότι το PTT ελευθερώθηκε: το ραδιόφωνο ίσως εκπέμπει ακόμη.
+
+Βάλτε το ραδιόφωνο σε λήψη με το χέρι (ή σβήστε το) τώρα.</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>Δεν γίνεται εγγραφή στο %1</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>ρυθμίσεις, χωρίς κωδικούς, κλειδιά API, token και διευθύνσεις e-mail</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>έκδοση προγράμματος, Windows, RAM, CPU, οθόνες, κάρτες ήχου, ραδιόφωνο και θύρες</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>επιλογές του αναλυτικού log</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>στιγμιότυπο μνήμης μιας κατάρρευσης (τι έκανε το πρόγραμμα εκείνη τη στιγμή)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>Το στιγμιότυπο μνήμης είναι η εξαίρεση: δεν μπορεί να φιλτραριστεί και μπορεί να περιέχει κομμάτια από όσα ήταν στη μνήμη, και κωδικούς.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Συμπερίληψη του στιγμιότυπου μνήμης της κατάρρευσης (μπορεί να περιέχει κωδικούς)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>αναφορά κατάρρευσης</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>αναλυτικό log</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1, μόνο τα τελευταία %2)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>Δεν περιλαμβάνονται: log ADIF, ηχογραφήσεις WAV, ALL.TXT, βάση δεδομένων, κωδικοί και κλειδιά. Ο φάκελος χρήστη των Windows γράφεται ως %USERPROFILE%. Δεν στέλνεται τίποτα: το αρχείο το στέλνετε εσείς.</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>Πακέτο υποστήριξης</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>Ένα αρχείο .zip που θα στείλετε στον IC8TEM όταν κάτι δεν δουλεύει. Θα περιέχει:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>Αρχείο: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>Αλλαγή φακέλου…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>Δημιουργία πακέτου</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>Φάκελος για το πακέτο υποστήριξης</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>Έτοιμο. Στείλτε αυτό το αρχείο στον IC8TEM (δεν στάλθηκε τίποτα):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Άνοιγμα φακέλου</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>Προετοιμασία του πακέτου υποστήριξης…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>μη αναγνώσιμη απάντηση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: αποτυχία λήψης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: μη έγκυρο αρχείο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 νέα)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>CALL3.TXT του NBMODES: %1 (%2 νέα)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>πηγές απρόσιτες ή πολύ μικρές: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>από το προηγούμενο CALL3.TXT: %1 (+%2 με 6 χαρακτήρες)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>locator που μαθεύτηκαν στον αέρα: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>διορθωμένοι locator: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>η εγγραφή του CALL3.TXT απέτυχε</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 σήματα — %2. Το προηγούμενο είναι στο CALL3.bak.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Ακρόαση εναλλαγής μπαντών (μόνο RX)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>Για ακρόαση χωρίς επίβλεψη (π.χ. τη νύχτα, με spot στο PSK Reporter): η μπάντα αλλάζει κάθε N περιόδους, επιλεγμένη από νύχτα, ημέρα και γραμμή λυκόφωτος στον locator σας. Ιδέα του BANDHOPPER του SQ5WBW.</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>νύχτα</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>γραμμή λυκόφωτος ανατολής</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>ημέρα</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>γραμμή λυκόφωτος δύσης</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>Locator %1: ο ήλιος σήμερα δεν ανατέλλει ούτε δύει. Τώρα: %2.</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>Locator %1: ανατολή %2 UTC, δύση %3 UTC. Τώρα: %4.</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Ορίστε τον locator σας στις Ρυθμίσεις › Γενικά: χρειάζεται για την ανατολή και τη δύση.</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>Περίοδοι σε κάθε μπάντα</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>Γραμμή λυκόφωτος γύρω από ανατολή και δύση</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> λεπτά</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>Νύχτα</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Ανατολή</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Ημέρα</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>Δύση</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>Όσο η ακρόαση εναλλαγής μπαντών είναι ενεργή, η εκπομπή είναι μπλοκαρισμένη: Ενεργοποίηση TX, Tune και CQ κλειστά. Η μπάντα αλλάζει μόνο μετά την τελευταία αποκωδικοποίηση της περιόδου, ποτέ κατά την εκπομπή.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>Το QSO απορρίφθηκε: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>Χαμένα CQ</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>Ποιος κάλεσε CQ και δεν είναι στο log σε αυτή τη μπάντα (συλλέγεται μόνο όσο το παράθυρο είναι ανοιχτό, το πολύ %1). Διπλό κλικ: καλέστε τον, όπως με διπλό κλικ στην αποκωδικοποιημένη γραμμή.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Σήμα</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Μπάντα</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>Ακούστηκε</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>Τελευταία ακρόαση</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Εκκαθάριση</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n σταθμός</numerusform>
+            <numerusform>%n σταθμοί</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>Τρόποι</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Όνομα (log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Δεν βρέθηκε στο %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>Όνομα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>Διεύθυνση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>Πρόσβαση QRZ.com…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>Χρήστης και κωδικός της συνδρομής XML του QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>Πρόσβαση QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Όνομα, διεύθυνση και locator προέρχονται από την υπηρεσία XML του QRZ.com, που χρειάζεται συνδρομή XML. Ο κωδικός φυλάσσεται στην κλειδοθήκη του συστήματος, ποτέ στο αρχείο ρυθμίσεων.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>το σήμα σας στο QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>αποθηκευμένος – αφήστε κενό για να διατηρηθεί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>κωδικός QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>Χρήστης:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>Κωδικός:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>Κενός χρήστης και Αποθήκευση: η πρόσβαση QRZ.com αφαιρείται.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>Η κλειδοθήκη του συστήματος δεν είναι διαθέσιμη: ο κωδικός δεν μπορεί να αποθηκευτεί.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>Αφαίρεση πρόσβασης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>Περισσότερα στο Προβολή › Πληροφορίες σήματος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Πρόσβαση HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Χρήστης και κωδικός του HamQTH.com (δωρεάν), χρησιμοποιείται όταν το QRZ.com δεν έχει ρυθμιστεί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Πρόσβαση HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Όνομα, διεύθυνση και locator προέρχονται από το HamQTH.com (δωρεάν λογαριασμός), όταν το QRZ.com δεν έχει ρυθμιστεί. Ο κωδικός φυλάσσεται στην κλειδοθήκη του συστήματος, ποτέ στο αρχείο ρυθμίσεων.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>το όνομα χρήστη σας στο HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>κωδικός HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Κενός χρήστης και Αποθήκευση: η πρόσβαση HamQTH αφαιρείται.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>δεν έχει ρυθμιστεί</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>καμία απάντηση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>Η πρόσβαση HamQTH απορρίφθηκε: %1</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: νέο στο %2 (δουλεμένο στο %3, επιβεβαιωμένο στο LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: νέο στο %2 (δουλεμένο στο %3, μη επιβεβαιωμένο)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: επιβεβαιωμένο στο LoTW στο %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: δουλεμένο στο %2, μη επιβεβαιωμένο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC δουλεμένα %1, επιβεβαιωμένα στο LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: νέο DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m ionoscatter (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP ionoscatter (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m ionoscatter (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m και 2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1.25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz τροπο και rain scatter (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>Το σήμα TX φτάνει τα %1 Hz: πάνω από ~%2 Hz το φίλτρο SSB του ραδιοφώνου κόβει τους ανώτερους τόνους, χαμηλώστε το Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 με 15 s πάνω από 5 GHz: το Doppler του aircraft scatter χρειάζεται Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>Περίοδοι 15 s δεν συνιστώνται σε EME: χρησιμοποιήστε 60 s</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz είναι πλατύ για αυτό το PC: η αποκωδικοποίηση διαρκεί περισσότερο, συνήθως αρκούν 100-200 Hz</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>Αναζήτηση στις ρυθμίσεις (π.χ. PTT, σειριακή θύρα, UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>Πληκτρολογήστε μία ή περισσότερες λέξεις: η λίστα δείχνει τις ρυθμίσεις που ταιριάζουν· επιλέξτε μία για να ανοίξει η καρτέλα της και να αναβοσβήσει το πεδίο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(δεν βρέθηκε τίποτα)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>Ιστορικό αποκωδικοποιήσεων (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>σήμα (ολόκληρη λέξη) ή λέξεις του μηνύματος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>Σήμα ή κείμενο:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>Όλες οι μπάντες</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>Μπάντα:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>Κενό = όλοι οι τρόποι. Το «Q65» βρίσκει και Q65-60A, Q65-30B...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>Τρόπος:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>Από (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>έως:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>Μόνο γραμμές λήψης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>Αναζήτηση</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>Εξαγωγή CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>Διαβάζει το ALL.TXT μόνο όταν πατάτε Αναζήτηση.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>Μπάντα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>Τρόπος</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>Μήνυμα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>Δεν υπάρχει ALL.TXT στο %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>Διακοπή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>Αναζήτηση…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>%1 γραμμές βρέθηκαν σε %2 αρχεία, διαβάστηκαν %3 γραμμές</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — εμφανίζονται: οι τελευταίες %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — από %1 έως %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — καλύτερο σήμα %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (σταμάτησε)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>Εξαγωγή CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>Αρχεία CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>Δεν γίνεται εγγραφή στο %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>%1 γραμμές γράφτηκαν στο %2</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: το κανάλι DAX που αναθέτει το SmartSDR στο slice σας πρέπει να είναι αυτό της συσκευής &quot;DAX RX&quot;, και μια συσκευή DAX δεν πρέπει να είναι η προεπιλεγμένη συσκευή ήχου των Windows.</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>Κάρτες ήχου SmartSDR DAX που βρέθηκαν: %1.</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: δεν βρέθηκαν κάρτες ήχου DAX. Ξεκινήστε SmartSDR και DAX και πατήστε Ανανέωση.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>Μονάδα απόστασης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>Χιλιόμετρα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>Μίλια</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(το ίδιο πλαίσιο με τα Γενικά)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>Μακροεντολές ανά περιοχή</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Περιοχή %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Επιλογή μακροεντολών για JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Αναφορά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Τετράγωνο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ και αύξων αριθμός</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>TX RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ που στέλνεται με «RSQ και αύξων αριθμός» (%R), όπως MSHV: R 1-5, S και Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>Αριθμός</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>Αύξων αριθμός (%N)· αυξάνεται κατά ένα σε κάθε QSO που καταγράφεται με «RSQ και αύξων αριθμός»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Επιλογή μακροεντολών για MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>Τύπος δραστηριότητας</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>Τυπικός</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Ανταλλαγή Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Ανταλλαγή Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>Η ίδια επιλογή με Για προχωρημένους › Ειδική δραστηριότητα λειτουργίας (μία ρύθμιση, σε δύο σημεία). Fox και Hound μένουν στο πρόγραμμα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>Δεσμευτικά θέσης</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Το σήμα μου = %M   Το σήμα του = %T   Αναφορά (RST ή RSQ) = %R   Locator 4 χαρακτήρων = %G4
+Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG) = %QRG   Αύξων αριθμός = %N
+Το επίθημά μου = %O   Το επίθημά του = %H   Ψηφίο διαχωρισμού + το επίθημά μου = %SO   Ψηφίο διαχωρισμού + το επίθημά του = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>Δημιουργία των μηνυμάτων</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>Δείχνει ξανά τα μηνύματα των μακροεντολών με K1ABC ως τον άλλο σταθμό</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Μακροεντολές για JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Ορισμός προεπιλεγμένων μακροεντολών</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Μακροεντολές για MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>Με Fox ή Hound τα μηνύματα συντάσσονται από το πρόγραμμα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>Η γραμμή μένει κενή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>Μερικοί χαρακτήρες δεν στέλνονται σε FSK441, JT6M, JTMS ή ISCAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Το Tx%1 είναι κενό: η γραμμή μένει κενή.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Το Tx%1 είναι εκτός μορφής σε FT8: γίνεται ελεύθερο κείμενο και το Auto Seq δεν το αναγνωρίζει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Το Tx%1 είναι εκτός μορφής σε FT8: γίνεται ελεύθερο κείμενο 13 χαρακτήρων («%2») και το Auto Seq δεν το αναγνωρίζει.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Το Tx%1 είναι τυπικό μήνυμα αλλά όχι του είδους που χρειάζεται αυτή η γραμμή (Tx2 αναφορά, Tx3 R + αναφορά, Tx4 RRR ή RR73, Tx5 73, Tx6 και Tx7 CQ): το Auto Seq δεν το αναγνωρίζει εδώ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>Μπορείτε να το αποθηκεύσετε, αλλά στο κύριο παράθυρο η γραμμή Tx μένει με κόκκινο περίγραμμα και εμφανίζεται προειδοποίηση πριν εκπεμφθεί.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Εντολή:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>π.χ. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Αποστολή</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Διακοπή κύλισης</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Διπλό κλικ σε γραμμή «DX de»: QSY και DX call, ποτέ TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Εκκαθάριση</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(αναμονή της σύνδεσης)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>συνδεδεμένο</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>αποσυνδεδεμένο</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Αποσύνδεση</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Σύνδεση</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(κρυμμένο)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Δεδομένα αεροσκαφών</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Δεδομένα αεροσκαφών: ανταλλαγή με airplanes.live, VHF e Superiori και OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Υπηρεσία</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Αίτημα</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ώρα</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Byte</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Υπόλοιπο ορίου</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Κωδικός</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Πτήση</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Τύπος</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Θέση</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Ύψος ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Ταχύτητα kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Πορεία</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Ηλικία</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Αποτέλεσμα</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Πίνακας ελέγχου</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Ληφθέν κείμενο</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>Τα airplanes.live και OpenSky χρησιμοποιούν HTTPS: τα δεδομένα ταξιδεύουν κρυπτογραφημένα, αλλά το πρόγραμμα τα διαβάζει σε απλό κείμενο (απλό JSON). Το VHF e Superiori χρησιμοποιεί HTTP: τίποτα δεν κρυπτογραφείται. Το μόνο μη αναγνώσιμο είναι το token πρόσβασης του OpenSky· token, κωδικοί και μυστικά κρύβονται πάντα εδώ.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Μόνο τα χρησιμοποιούμενα</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Διακοπή</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Διατήρηση όσων φαίνονται· νέες ανταλλαγές δεν προστίθενται</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Εκκαθάριση</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>Αναμονή της επόμενης ανταλλαγής (κάθε 30 s όσο είναι ενεργό το aircraft scatter).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(κενή απάντηση)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… κόπηκε στα 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>χρησιμοποιήθηκε</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>χρησιμοποιήθηκε: παράθυρο στις %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>απορρίφθηκε: χωρίς θέση</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>απορρίφθηκε: στο έδαφος</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>απορρίφθηκε: χωρίς ύψος</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>απορρίφθηκε: κάτω από 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>απορρίφθηκε: κάτω από 60 kt</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Κανένα αεροσκάφος: κενή απάντηση</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Κανένα αεροσκάφος: η απάντηση δεν διαβάζεται (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 αεροσκάφη στην απάντηση, %2 χρησιμοποιήθηκαν για τα παράθυρα%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (εμφανίζονται τα πρώτα %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: πηγή αεροσκαφών</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: πηγή αεροσκαφών (αρχείο .feed του AirScout)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Δεν εισήχθη.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Εισήχθη: διακομιστής %1, χρήστης %2, κωδικός %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>λείπει</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Χρησιμοποιείται μόνο ως εφεδρεία: όταν το airplanes.live δεν απαντά για 2 λεπτά, μετά το OpenSky. Ο κωδικός φυλάσσεται μόνο στην κλειδοθήκη του συστήματος, ποτέ στις ρυθμίσεις ή στο log.&lt;br&gt;&lt;b&gt;Προσοχή:&lt;/b&gt; αυτός ο διακομιστής χρησιμοποιεί HTTP χωρίς κρυπτογράφηση, οπότε ο κωδικός ταξιδεύει αναγνώσιμος στο δίκτυο. Μη χρησιμοποιείτε κωδικό που χρησιμοποιείτε αλλού.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Εισαγωγή αρχείου .feed…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Αφαίρεση</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>Αρχείο feed του VHF e Superiori</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>Feed AirScout (*.feed);;Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Το αρχείο δεν διαβάζεται.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Αυτό δεν είναι έγκυρο αρχείο .feed του Virtual Radar Server (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>λείπει χρήστης</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Εισήχθη. Το αρχείο .feed δεν χρειάζεται πια στο NBMODES· κρατήστε το ιδιωτικό.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Εισήχθη μόνο για αυτή τη συνεδρία: δεν υπάρχει κλειδοθήκη συστήματος.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Το aircraft scatter είναι κλειστό (Βοηθήματα › Aircraft scatter): καμία ανταλλαγή.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Το aircraft scatter δουλεύει από 144 MHz και πάνω: καμία ανταλλαγή σε αυτή τη μπάντα.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Το aircraft scatter είναι σε παύση στο QO-100: καμία ανταλλαγή.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Λείπει ο locator μου (Ρυθμίσεις): καμία ανταλλαγή.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>Λείπει ο locator του DX: καμία ανταλλαγή μέχρι να εισαχθεί.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Ανταλλαγή κάθε 30 s. Σειρά: airplanes.live, μετά VHF e Superiori, μετά OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Ανταλλαγή κάθε 30 s. Σειρά: airplanes.live, μετά OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>Επισήμανση σημάτων, τετραγώνων και χωρών</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>Οι αποκωδικοποιήσεις που ταιριάζουν γράφονται με πλάγια κεφαλαία, στο χρώμα που επιλέγεται πιο κάτω, σε κάθε προβολή. Οι γραμμές που με καλούν μένουν κόκκινες.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>Η λίστα ενεργοποιήθηκε</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Σήματα κλήσης</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>Χωρίστε με κόμμα ή κενά· * = οποιοιδήποτε χαρακτήρες, π.χ. 3Y*, */P. Το IC8TEM ταιριάζει και με IC8TEM/P και EA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Τετράγωνα</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>Το τετράγωνο που γράφεται στο μήνυμα, π.χ. JN*, KN05. Ένα τετράγωνο 6 χαρακτήρων ταιριάζει και με το τετράγωνο 4 χαρακτήρων του, γιατί τα μηνύματα FT8 έχουν μόνο 4 χαρακτήρες</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>Χώρες</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Ονόματα όπως στη λίστα DXCC ή προθέματα, χωρισμένα με κόμμα, π.χ. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>Χρώμα…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Χρώμα των επισημασμένων αποκωδικοποιήσεων</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>Πώς φαίνεται μια επισημασμένη αποκωδικοποίηση</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Σήμα</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Γραμμές</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Φίλτρα</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Παράκαμψη</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Περισσότερα…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Βάθος</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Βάθος αποκωδικοποίησης</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Περισσότερα (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Όλες οι άλλες επιλογές λήψης· ο αριθμός λέει πόσες διαφέρουν από την προεπιλογή</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Δορυφόροι: ο QO-100 είναι τώρα μπάντα όπως οι άλλες, σε full duplex αν το ραδιόφωνο μπορεί. Νέα μπάντα RS-44 σε FT4 με αυτόματο Doppler (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>Δύο είδη προφίλ: τα ελαφριά, όπως πριν, και τα πλήρη, που αλλάζουν και ραδιόφωνο, ήχο και όλες τις ρυθμίσεις (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>Αλλαγή σταθμού εν κινήσει στο FT8: το κλικ σας βγαίνει στον αέρα αμέσως, χωρίς το όριο των 4,5 δευτερολέπτων. Με το Multi Answer ενεργό, ο σταθμός που κάνετε κλικ έχει προτεραιότητα (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Log: τα QSO του Multi Answer μπορούν να αποθηκεύονται χωρίς το παράθυρο Καταγραφής QSO, και σε ξεχωριστό αρχείο ADIF (DK5EW). Το NBMODES μπορεί να διαβάσει το log άλλου προγράμματος για να ξέρει ποιους έχετε ήδη δουλέψει (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Ραδιόφωνο ή ήχος δεν απαντά: το Monitor ανοίγει παρ&apos; όλα αυτά, η κάρτα ήχου επανεκκινείται μόνη της και οι ειδοποιήσεις φαίνονται σε κάθε προβολή (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>Σε κάθε προβολή: κουμπί Εκκαθάριση DX, το Tx1 που παραλείφθηκε μένει παραλειμμένο, γραμμές RX και TX του καταρράκτη όπως τις θέλετε (CE3SX). Το F1 ανοίγει το εγχειρίδιο NBMODES, με αναζήτηση κειμένου.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO και IC-7610 και για MAP65 και QMAP. Q65: διορθώθηκαν οι αναφορές σήματος και γίνεται ακρόαση σε πολλά στενά παράθυρα μαζί (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: διορθώθηκαν οι αιτίες που βρήκαμε για το κλείσιμο του NBMODES από μόνο του (DV6YDG, IK0LYL). Αν συμβαίνει ακόμη, στείλτε μας την αναφορά του macOS.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Ελαφρύτερο: οι αποκωδικοποιητές MSHV χρησιμοποιούν περίπου 30% λιγότερη CPU με τις ίδιες αποκωδικοποιήσεις, και το Decodium ξεκινά μόνο όταν χρειάζεται.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>Τα αποθηκευμένα αρχεία WAV διαγράφονται πλέον πραγματικά μετά από 7 ημέρες. Για να τα κρατήσετε: ☰ › Αρχείο › Αποθήκευση › Διατήρηση αποθηκευμένων αρχείων WAV › Για πάντα.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF άλλου προγράμματος</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>Το log του NBMODES είναι ακόμη κενό. Έχετε ήδη τα QSO σας σε WSJT-X, JTDX, MSHV ή στο log του σταθμού σας;</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>Το NBMODES μπορεί να χρησιμοποιεί και εκείνο το αρχείο ADIF για το «ήδη δουλεμένο», για τα χρώματα, για νέα DXCC και τετράγωνα, για τα φίλτρα, για το Multi Answer και για το κυνήγι.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Αρχείο ADIF του άλλου προγράμματος</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Επιλογή αρχείου…</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Χρήση του: το αρχείο μόνο διαβάζεται, δεν αλλάζει ποτέ. Τα νέα QSO πηγαίνουν μόνο στο log του NBMODES, και τα QSO αυτού του αρχείου δεν στέλνονται ποτέ σε Club Log, eQSL, LoTW ή άλλες υπηρεσίες.
+Εισαγωγή του: τα QSO του αντιγράφονται μία φορά στο log του NBMODES, χωρίς διπλότυπα.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Αυτή η ερώτηση γίνεται μόνο μία φορά. Θα τη βρείτε ξανά στο Αρχείο › Log και στις Ρυθμίσεις › Log και LoTW.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Χρήση του</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>Εισαγωγή του</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>Όχι, ευχαριστώ</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Να μη χρησιμοποιείται πια</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Αυτό είναι το log του NBMODES: χρησιμοποιείται ήδη.</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>Δεν βρέθηκε log άλλου προγράμματος σε αυτόν τον υπολογιστή: επιλέξτε το αρχείο ADIF.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Το αρχείο δεν είναι τώρα εκεί. Το NBMODES το διαβάζει μόλις επιστρέψει.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, τελευταία εγγραφή %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>Σε χρήση τώρα.</translation>
     </message>
 </context>
 </TS>

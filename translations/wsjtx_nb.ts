@@ -367,6 +367,241 @@
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>Program for smalbåndede digitale moduser for radioamatører.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Bygg: commit %1, gren %2, %3, bygg %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>Basert på WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>versjon endret av IC8TEM siden 26/11/2026.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>Dette er ikke den offisielle WSJT-X: meld problemer til IC8TEM, ikke til WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; er et varemerke som tilhører WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>FT8- og FT4-protokollene, med LDPC(174,91)-koden, CRC-14 og BP+OSD-dekoderen: Steve Franke, K9AN, Bill Somerville, G4WJS, og Joe Taylor, K1JT (QEX, juli/august 2020).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX, september/oktober 2005), Reed-Solomon (63,12)-kode; Franke-Taylor soft-decision-dekoder av Steve Franke, K9AN, og K1JT (QEX, mai/juni 2016), bygget på Berlekamp-Massey-dekoderen til Phil Karn, KA9Q.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007), WSPR (2008) og JT9 (2012): K1JT; konvolusjonskode K=32, r=1/2 og Fano sekvensiell dekoder av Phil Karn, KA9Q; WSPR-dekoderen (wsprd) i stor grad av K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021, etter QRA64 fra 2016): K1JT, G4WJS, K9AN og Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA)-koder og dekoderen deres av IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 og FST4W (2020): K9AN, G4WJS og K1JT; LDPC (240,101)- og (240,74)-koder og BP+OSD-dekoder av K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN og K1JT (QEX, september/oktober 2017); LDPC (128,90)-kode av K9AN, LDPC (32,16)-koden for korte meldinger (MSK40) av K9AN og K1JT, belief-propagation-dekoder av K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT og K9AN; Q-ary polarkode (127,50) og dekoderen av Nico Palermo, IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (måling av egne ekko fra månen): K1JT (QEX, september/oktober 2016); utvidet i WSJT-X 2.6 av KA1GT, DL3WDG og K1JT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS og ISCAT (2010) av K1JT (WSJT), uten FEC; FSK315 (2015), FSK441 med 315 baud for 10 m, av ND0B; MSKMS: første versjon av MSK144 (LDPC (128,80)-kode av K9AN og K1JT) med meteor scatter-rapporter i dB, fra MSHV. Dekoderne for disse modusene er skrevet om i C++ av Hrisimir Hristov, LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), synkvektor av Klaus, DJ5HG; konvolusjonskoden til JT4 med Fano-dekoderen til KA9Q; dekoderen skrevet om i C++ av LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), med LDPC(174,91)-koden til FT8/FT4; dekoderen skrevet om i C++ av LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>Kode og ideer fra andre programmer, med forfattere og lisenser</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA og JTDX-teamet, GPLv3: flertrådet FT8-dekoder (ft8var), farger, filtre og regler for auto-sekvens.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>Oversettelser av grensesnittet (fr, pt, pt-BR, sv, tr, et, hr, lv og deler av de øvrige) av oversetterne av JTDX 2.2.160-rc9, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (mappen mshv/): meteor scatter-modusene JTMS, FSK441, FSK315, ISCAT, JT6M, MS-visning, noise blanker, FT8/FT4-dekoder for SDR-kanalene, idé og grenser for Multi Answer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, og Salvatore Raccampo, 9H1SR, GPLv3: ideer, skrevet om for NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algoritme og DSP-rutiner for driftgjenvinningen i FT8/FT4; takk til IZ6NNH også for deling av ideer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE og bidragsytere, GPLv3: ideer til W&amp;amp;P+ Hunt (Pounce, prioritetskø, Auto CQ, Auto Answer, Auto Call Next), skrevet om for NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Porteringer av Manoj Kumar R, VU2CPL (mshv-macos-port og jtdx-vu, GPLv3): grunnfunksjoner og ideer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protokoll.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>Icoms nettverksprotokoll slik den er dokumentert av wfview (W6EL, M0VSE og bidragsytere, GPLv3) og kappanhang (HA2NON, MIT); ingen kode kopiert.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>Støyverktøy for MSK144 (MSHV-IC8TEM): blanker med lineær prediksjon portert fra alt_noise_blanking() i UHSDR-fastvaren av Michael Wild, DL2FW (GPLv3); impulsblanker etter NB2 i WDSP (Warren Pratt, NR0V, GPLv2 eller nyere).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>Signalfiltre (Signal-raden), kode skrevet for NBMODES: NB2 følger NB2 noise blanker i WDSP (Warren Pratt, NR0V, GPLv2 eller nyere), med den andre passeringen «med og uten» fra MSHV-IC8TEM (IC8TEM, på MSHV av LZ2HV) og valgfri reparasjon med lineær prediksjon som i UHSDR-blankeren (Michael Wild, DL2FW, GPLv3); ZAP følger ZAP i gamle WSJT (Joe Taylor, K1JT, og WSJT Development Group).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>Ideer fra JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) skrevet om i C++ uten å kopiere kode: pause i SDR-dekodingene under TX, ppm-korreksjon, blankerterskel, farger og varsler for bredbåndet, DX cluster/UDP-utganger, I/Q-utgang for QMAP/MAP65.</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>Ideer skrevet om uten å kopiere kode: SDR noise blanker i Linrads ånd (Leif Asbrink, SM5BSZ); summering av svake FSK441-ping fra FSK441-PLUS (GW4WND, MIT); Club Logs sendingsregler fra Club Log Universal Listener (IK2JUB, MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>Biblioteker, data og tjenester</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 eller nyere; FFTW &amp;mdash; M. Frigo og S. G. Johnson, GPLv2 eller nyere; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (bilder CC BY 4.0); Inter-skriftene &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt-oversettelser (qtbase), LGPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q og ExtIO (32- eller 64-biters DLL-er) styrt av NBMODES-IC8TEM; de andre SDR-ene via SDRangel (F4EXB, GPLv3), et separat program som ikke følger med. SDRplay API, FTDI D3XX-driver og ExtIO-DLL-er følger ikke med: de installeres fra produsentene.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT og state_data.bin &amp;mdash; JTDX; lokatorer &amp;mdash; G7VRD; LoTW-brukere &amp;mdash; ARRL.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>Nettjenester (brukt, ikke inkludert): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster og andre DX-clustere, ON4KST-chat, LoTW (ARRL), eQSL, flydata fra airplanes.live og OpenSky.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>IC8TEMs arbeid</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>Alt annet er av IC8TEM (kode skrevet med hjelp av Claude, Anthropic): blant annet Multi Answer med samtidige slots, sen fase, W&amp;amp;P+ Hunt, visninger og oppsett, filtre, TCI, temaer, SDR-mottak, FT8 Activity, automatisk Hound, anropsarmering. I kildekoden er IC8TEMs deler merket NBMODES-IC8TEM eller IC8TEM; listen fil for fil står i docs/PROVENIENZA.md.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>Takk til betatesterne</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>Spesiell takk til:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>Testere:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Ideer for QO-100 (RX-frekvens i loggen, TX-frekvens i vinduet Logg QSO):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>W&amp;amp;P+ Hunt: ideer også fra</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer med samtidige slots: samme idé som</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>og til alle radioamatørene som prøver testversjonene og sender inn loggene sine.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM og WSJT-X distribueres under</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License versjon 3 (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -918,6 +1153,22 @@
     <message>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>Filtrer loggbok fra dato/tid (ÅÅÅÅMMDDTTMMSS)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>native CAT</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Endringene gjelder etter omstart av WSJT-X. Deles mellom stasjonskonfigurasjonene i denne instansen.</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>«Kontaktet før» teller bare kontakter gjort med Mitt kallesignal (ADIF STATION_CALLSIGN eller OPERATOR); kontakter uten disse feltene telles fortsatt</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>Kallesignaler hvis siste LoTW-opplasting er eldre enn denne datoen, telles ikke som LoTW-brukere (dagfeltet ignoreres)</translation>
     </message>
 </context>
 <context>
@@ -2369,6 +2620,796 @@ Den tilbakestilte Hamlib brukes etter omstart</translation>
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: 2. dekoder (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>lukker forrige tilkobling</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>åpner porten</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>kobler til programmet eller nettverket</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>venter på svar</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>leser VFO-ene</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>kontrollerer frekvenstrinnet</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>starter lyden</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>leser radioen</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Kobler til radioen: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Radio tilkoblet på %1 s (lengste trinn: %2, %3 s)</translation>
+    </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Avslåing av radioen ved lukking er ikke aktivert.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>CAT er ikke tilkoblet.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES sender eller TX er aktivert: stopp TX først.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES deler radioen med andre programmer (Rigctl- eller TCI-server).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>Denne radioen eller CAT-tilkoblingen kan ikke slås av fra NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Slå av radioen når NBMODES lukkes?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Når du bekrefter avslutning av NBMODES, slås radioen av via CAT.
+
+Aldri under en sending, etter en CAT-feil eller et krasj, eller mens NBMODES deler radioen (Rigctl- eller TCI-server). Ikke bruk dette hvis andre programmer når radioen gjennom en virtuell COM-port eller en nettverksbro (ser2net). Noen radioer kan ikke slås på igjen via CAT: kontroller din før du stoler på det.</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>Moduser som ennå ikke er testet på lufta</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>Ennå ikke testet på lufta med NBMODES: av som standard. Avkrysset = modusen kan velges (eksperimentell). Rapporter til ic8tem@gmail.com er velkomne.</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Aktiver Q65 (eksperimentell)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>Aktiver JT65 (eksperimentell)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>Aktiver JTTY (eksperimentell)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>Bruk DAX</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>Motor: %1</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Endringene gjelder etter omstart av WSJT-X. Deles mellom stasjonskonfigurasjonene i denne instansen.</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>Radioen er allerede i bruk</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>En annen NBMODES styrer denne radioen: CAT-testen er ikke mulig fra denne kopien, som bare mottar lyden. For å styre radioen herfra, lukk den andre NBMODES og start denne på nytt, eller velg en annen radio eller port.</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>Radioen har ennå ikke oppgitt frekvensen: vent til Test CAT blir grønn, eller velg et bånd i hovedvinduet, og trykk deretter Test PTT på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>Andre FSK441-dekoder (N), valgfri</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Andre FSK441-dekoder (N), valgfri, av som standard. Den kjører etter MSHV på samme lyd og leter etter ping bare på de 4 tonene, med støyen fra periodens roligste sekund; bredbåndede klikk forkastes. CPU: ca. 20 ms per 30 s periode på en ny PC, noen ganger mer på en gammel. Linjer som bare den finner, merkes (N): de vises og logges, men driver ikke auto-sekvensen og teller ikke som hørt DX.</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>Stopp Tx når SWR holder seg over</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>Krever «Read and display PWR and SWR» (Hamlib) eller en TCI-radio. Hvis SWR under en sending holder seg over terskelen i det angitte antall sekunder, stopper NBMODES TX, viser en advarsel og skriver årsaken i den detaljerte loggen. Av på bånd med transverter. Av som standard.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>SWR-terskel (samme verdi som Verktøy › TX-effekt og SWR › Stopp TX over SWR)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 avlesninger</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>Hvor lenge SWR må holde seg over terskelen (0 = to høye avlesninger på rad, som før)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>i</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>SDR-standard</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>Bufringstid for TCI TX-lyd sendt til SDR-programmet (tx_stream_audio_buffering). 0 = ikke send, SDR-programmet beholder sin egen verdi. Ikke bruk det til å rette RX-forsinkelsen: DT for TX-signalet ditt ville bli feil.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>TX-lydbuffer:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>Auto-sekvens FT8/FT4/FT2: stopp sendingen (Aktiver TX av, DX Call beholdes) når stasjonen du kaller ikke har blitt dekodet i det hele tatt, heller ikke mot andre stasjoner, i så mange mottaksperioder på rad (0 = aldri). Forskjellig fra «Gjentakelser uten svar»: denne oppdager en DX som har fadet ut eller gått QRT.</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>Stopp TX hvis DX ikke dekodes i:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>vent så på DX og kall igjen når dekodet</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Avkrysset: når DX ikke er dekodet i periodene ovenfor, stopper Tx som vanlig, og NBMODES venter deretter på den DX-en (som høyreklikk på Aktiver Tx, oransje ramme): så snart den dekodes igjen, kalles den på nytt, til den mangler i like mange perioder eller høyst i Tx-vakthundens tid, deretter venter NBMODES igjen. Etter 3 hele anrop uten QSO avsluttes ventingen; anrop som ble avbrutt fordi DX ikke lenger ble dekodet, teller ikke. En logget QSO, Stopp Tx, høyreklikk på Aktiver Tx, anrop til en annen stasjon eller CQ avslutter ventingen. Ikke avkrysset (standard): Tx bare stopper.</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>Tillat TX på samme frekvens som DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: når du kaller DX på hans egen frekvens og han svarer en annen stasjon, stoppes ikke Tx (standard). Ikke avkrysset: Tx stopper, som i WSJT-X og JTDX, for ikke å forstyrre den QSO-en. Fox/Hound, contester, Hunt og Multi Answer beholder stoppen.</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>Pause mens DX kjører en annen stasjon</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>Mens du kaller DX (Tx1/Tx2) og han kjører en annen stasjon, sender ikke NBMODES (Aktiver TX forblir på) og fortsetter av seg selv når den QSO-en slutter (RR73/73/CQ), eller etter 4 perioder uten å høre den.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>Rettet CQ bare hvis den gjelder meg</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>Automatiske svar på CQ (Wait and Pounce, CQ: First/Max Dist ...) hopper over rettede CQ som ikke gjelder deg: et annet kontinent (CQ NA fra Europa), CQ DX fra ditt eget kontinent, CQ med en frekvens (CQ 145). Dobbeltklikk er alltid fritt.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>Ekstra</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>Lyd på 12 kHz</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Be SDR-programmet om TCI-lyd på 12000 Hz i stedet for 48000 Hz: fire ganger mindre data og ingen nedsamplingsfilter, nyttig på trege PC-er. Hvis SDR-programmet ikke godtar det, fortsetter NBMODES på 48000 Hz. Gjelder neste gang TCI-lyden starter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server for andre programmer</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>Programmer som snakker TCI (loggprogrammer, paneler, skimmere) kobler til her: de mottar RX-lyden og CAT-status (frekvens, modus, split, TX) og kan, hvis tillatt, stille frekvensen. Sending og modus blir hos NBMODES. Slå serveren på her eller i Verktøy.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Senk Vol TX når radioens ALC virker</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>Hvis radioen rapporterer ALC (CAT eller TCI) og den slår inn under TX, senker NBMODES Vol TX av seg selv: renere signal. Samme valg som Verktøy › TX-effekt og SWR.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Varsle hvis ALC holder seg over halv skala</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Hvis radioens ALC under TX holder seg over 50 % i 3 sekunder, varsler statuslinjen én gang per sending: senk Vol TX (digitale moduser bør ikke bruke ALC). Krever effekt og SWR fra CAT</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if power drops under half</source>
+        <translation>Varsle hvis effekten faller under halvparten</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Hvis effekten lest fra radioen under TX holder seg under halvparten av forrige sending på dette båndet i 3 sekunder, varsler statuslinjen én gang: kontroller antenne, forsterker og kabler</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TX limits per band</source>
+        <translation>TX-grenser per bånd</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>NBMODES varsler før det sendes utenfor disse grensene. Standard: hele båndet (ADIF). Snevre dem inn til din lisens; «Båndstandard» går tilbake til hele båndet.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band default</source>
+        <translation>Båndstandard</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>Bånd:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>from</source>
+        <translation>fra</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>to</source>
+        <translation>til</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 og JT6M: CW-ID med 73, selv med «CW ID etter 73» av</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>I FSK441 og JT6M har 73-meldingen kallesignalet ditt i CW de siste sekundene av perioden. På som standard; av = bare hvis «CW ID etter 73» er avkrysset</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>RX-frekvensen følger DX hvis den flytter seg (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>Hvis stasjonen i DX Call sender langt fra RX-frekvensen, flyttes RX-frekvensen dit, og linjen går til høyre vindu. TX-frekvensen endres ikke</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: QSY mellom 144.360 og 144.370</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>Når du går til FSK441 fra MSK144 på 144.360, går radioen til 144.370, og tilbake til 144.360 når du går tilbake til MSK144. En annen frekvens (en sked) røres aldri</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokker TX hvis en annen instans sender</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>For to eller flere NBMODES-instanser (startet med --rig-name) som deler antenne, forsterker eller bånd: en instans starter aldri å sende mens en annen instans i samme låsegruppe sender. Samme valg som Verktøy › Lås TX mellom instanser</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Bare instanser med samme gruppe blokkerer hverandre (store bokstaver og mellomrom på slutten teller ikke)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Låsegruppe:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Send 73 after RR73</source>
+        <translation>Send 73 etter RR73</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>Auto-sekvens FT8/FT4/FT2: etter din RR73 sendes også en 73 (som WSJT-X). Av: QSO-en slutter med RR73. Samme valg som Tilbehør › FT8/FT4 i menyen</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>Slutten på QSO (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TCI server on</source>
+        <translation>TCI-server på</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Samme bryter som Verktøy › Servere for andre programmer. Hvis porten er opptatt, forblir serveren av og hovedvinduet sier fra</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Other servers for other programs</source>
+        <translation>Andre servere for andre programmer</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>rigctld-server (Hamlib NET rigctl), port</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>Loggprogrammer og andre programmer bruker Hamlib-modell 2 (NET rigctl) på 127.0.0.1: de leser og stiller NBMODES&apos; frekvens uten å åpne radioens CAT-port. PTT blir hos NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>En ny port gjelder ved neste start av NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>(new port: at the next start)</source>
+        <translation>(ny port: ved neste start)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>DX cluster server (telnet), port</source>
+        <translation>DX cluster-server (telnet), port</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX cluster-server: «DX de»-spot av stasjonene dekodet her og av radioen, for N1MM+, DXLog, Log4OM… (koble loggprogrammet til 127.0.0.1 og denne porten). Samme stasjon på samme bånd spottes høyst hvert 5. minutt</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>også fra nettverket</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Også andre datamaskiner i lokalnettet kan koble til (Windows kan be om å tillate det i brannmuren)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Varsle ved anrop til en stasjon som allerede er kontaktet (bånd og modus)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Etter dobbeltklikk på en dekoding sier statuslinjen om kallesignalet allerede er i loggen på dette båndet og denne modusen. Bare et varsel: anropet går som vanlig</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Daglig kopi av loggen (siste 14 dager)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Hver dag, og deretter hver time, kopieres ADIF-loggen og wsjtx.log til mappen log-copies (én mappe per dag, de 14 siste beholdes)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>Loggopplasting (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>Last opp hver QSO til QRZ Logbook</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Så snart du lagrer en QSO, sendes den til QRZ.com. Krever nøkkelen til loggboken din: første gang ber NBMODES om den og lagrer den i systemets nøkkelring</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to Club Log</source>
+        <translation>Last opp hver QSO til Club Log</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Så snart du lagrer en QSO, sendes den til Club Log. Krever Club Log-innloggingen din: første gang ber NBMODES om den og lagrer den i systemets nøkkelring</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL og daglige nedlastinger</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>found by itself</source>
+        <translation>funnet automatisk</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe brukes til å sende loggen til LoTW. Tom: NBMODES finner den selv</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Hvor er TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL program:</source>
+        <translation>TQSL-program:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL station location:</source>
+        <translation>TQSL-stasjonssted:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>asked at the first upload</source>
+        <translation>spørres ved første opplasting</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>Navnet på Station Location i TQSL som brukes til å signere QSO-er sendt til LoTW</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Oppdater CALL3.TXT og LoTW hver dag</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Laster ned lokatorene og listen over LoTW-brukere selv én gang om dagen.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Fyll ut manglende lokatorer fra G7VRD</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>For dekodede kallesignaler som mangler i CALL3.TXT eller bare har en 4-tegns lokator, spørres det offentlige G7VRD-API-et om 6-tegns lokator (høyst 40 per minutt, én gang om dagen per kallesignal), og den skrives til CALL3.TXT.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Rotator</source>
+        <translation>Rotor</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>Drei antennen ved dobbeltklikk på en dekoding</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>Dobbeltklikk på en dekoding: rotoren dreier antennen til stasjonens asimut</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Protocol:</source>
+        <translation>Protokoll:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Host:</source>
+        <translation>Vert:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Antenna lobe (half width):</source>
+        <translation>Antennelobe (halv bredde):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>Etter dreiing varsler statuslinjen hvis stasjonen er utenfor antenneloben</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteor scatter: send rotoren til HOT A eller HOT B i stedet for direkte peiling</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>I MSK144, FSK441, JT6M, JTMS og ISCAT sendes rotoren til HOT A eller HOT B i stedet for direkte peiling</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hot spot:</source>
+        <translation>Hot spot:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatisk (beste side for sporadiske meteorer nå)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (venstre for banen)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (høyre for banen)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Tabell fra AMS Bulletin 203 (som WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrisk: avstand fra banelinjen</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Method:</source>
+        <translation>Metode:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Avstanden til hot spot-ene fra midten av banen, i rett vinkel (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance from the path:</source>
+        <translation>Avstand fra banen:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Trail height:</source>
+        <translation>Sporhøyde:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Gjennomsnittshøyden på meteorsporene (E-laget): den endrer bare vist elevasjon, ikke asimut</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Theme:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Farger i hele programmet. Endres straks, uten omstart. Samme valg som Vis › Utseende › Tema</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Country prefix beside the name</source>
+        <translation>Landprefiks ved siden av navnet</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Skriver landprefikset foran landnavnet på de dekodede linjene (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Menu tooltips</source>
+        <translation>Verktøytips i menyene</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Viser disse forklaringene når pekeren hviler på en menyoppføring.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Automatisk Hound når en Fox høres</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>I vanlig FT8: når en DXpedisjons-Fox dekodes, bytt til Hound uten å endre radiofrekvensen, og gå tilbake til vanlig FT8 når QSO-en med Fox er over. TX aktiveres aldri automatisk.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Gjenkjenn SuperFox i vanlig FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>I vanlig FT8 prøves også SuperFox-dekoderen i de første (partalls-) periodene. Bruker litt mer CPU hvert 30. sekund.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NTP server:</source>
+        <translation>NTP-server:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>Server å sammenligne PC-klokken med (høyreklikk på klokken gir samme valg)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>Korriger klokken NBMODES bruker automatisk</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Korrigerer tiden NBMODES bruker selv: fra NTP, eller fra DT i dekodingene når ingen NTP-server svarer. Windows-klokken endres ikke.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Waterfall drawing:</source>
+        <translation>Tegning av fossefallet:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatisk (GPU hvis egnet)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the GPU</source>
+        <translation>Alltid med GPU</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the CPU</source>
+        <translation>Alltid med CPU</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Hvem som tegner fossefallet: grafikkort eller prosessor. Endre bare hvis fossefallet hakker.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Late phase: MSHV engine</source>
+        <translation>Sen fase: MSHV-motor</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>Brukes bare med sen fase på (menyen Dekod). Av sparer CPU på gamle PC-er</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: maks. dekodinger per periode:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 stopper etter så mange dekodinger i én periode (som MSHV «Max decoded signals»): på trege maskiner blir dekoderen ferdig i tide. Alle = ingen grense</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Bruk også ADIF fra et annet program (skrivebeskyttet)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>QSO-ene i WSJT-X, JTDX, MSHV eller stasjonsloggen din teller også som kontaktet før, på alle bånd og moduser, etter reglene du har valgt. Filen leses bare: nye QSO-er går bare i NBMODES-loggen, og QSO-ene i denne filen sendes aldri til nettjenester.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>ADIF-fil fra det andre programmet</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Velg fil…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Dette er NBMODES-loggen: den brukes allerede.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC av via CAT i MS-moduser</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Når du går til MSK144, FSK441, JT6M, JTMS eller ISCAT, sender NBMODES radioen kommandoen for å slå av AGC (Hamlib: IC-7300, IC-9700, IC-7610 og andre radioer som godtar den). Ikke avkrysset: en påminnelse vises i stedet, med mindre «Ikke vis igjen» var avkrysset. Samme valg som knappen «Slå av AGC via CAT» i påminnelsen.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: svar straks også på sene dekodinger</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Når en FT4-dekoding kommer etter at Tx-perioden din har begynt. Ikke avkrysset (standard): Tx starter opptil 1,8 s inn i perioden, senere venter den på din neste Tx-periode, 15 s senere. Avkrysset: Tx starter opptil ca. 2,3 s inn i perioden (litt mindre med lengre Tx-forsinkelse). Begynnelsen av meldingen mangler: en DX som hører deg godt, kan likevel dekode den, en svak kanskje ikke. En RR73 eller 73 sendt slik gjentas i sin helhet i neste Tx-periode.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2820,6 +3861,16 @@ Feil: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Denne linjen er fra den forrige profilen: bare kallesignalet hentes, ingenting sendes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ Tvilsom dekoding: kontrollen for falske dekodinger (N2) mener at denne linjen trolig er falsk (signal, tidsavvik, kallesignal, land eller lokator stemmer ikke). Den blir bare merket, aldri fjernet: kontroller før du svarer. Hvis stasjonen høres igjen, lærer kontrollen at den var ekte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ Mistenkelig linje: i meteor scatter-tekstmodusene (uten feilkontroll) er en linje med færre enn to kallesignaler ofte støy. Den blir bare merket, aldri fjernet: kontroller før du svarer.</translation>
     </message>
 </context>
 <context>
@@ -4539,6 +5590,15 @@ Feil: %2 - %3</translation>
         <source>setting PTT off</source>
         <translation>setting av PTT av</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. Radioens port holdes av et annet program, eller av en kopi av NBMODES som ikke ble lukket: trekk ut radioens USB-kabel i noen sekunder (eller start Windows på nytt).</translation>
+    </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>setter satellittmodus</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -4729,6 +5789,14 @@ Feil: %2 - %3</translation>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: radioen nektet å sende</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: radioen avviste satellittmodusen</translation>
+    </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: split er på i radioen, og den nekter å slå den av</translation>
     </message>
 </context>
 <context>
@@ -5187,6 +6255,10 @@ Feil: %2 - %3</translation>
         <source>Unexpected modal window: %1</source>
         <translation>Uventet modalt vindu: %1</translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>Tidsavbrudd etter 60 sekunder.</translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5622,6 +6694,10 @@ Feil: %2 - %3</translation>
         <source>Unexpected modal window: %1</source>
         <translation>Uventet modalt vindu: %1</translation>
     </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>Vinduet merket ikke at JTTY-mottakslyd ankom.</translation>
+    </message>
 </context>
 <context>
     <name>LogQSO</name>
@@ -5957,6 +7033,16 @@ Feil: %2 - %3</translation>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>Feil: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>TX-frekvens</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Frekvensen du sendte på (MHz): FREQ-feltet i loggen. For satellitter er det opplinken. Skrivebeskyttet.</translation>
     </message>
 </context>
 <context>
@@ -8819,7 +9905,6 @@ Dobbeltklikk for å tilbakestille til standard 73-melding</translation>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -8870,7 +9955,6 @@ Dobbeltklikk for å tilbakestille til standard 73-melding</translation>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stopp Tx, avbryt QSO, tøm køen for neste anrop&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Brukerveiledning på nett (Alt: send Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Opphavsrettsmerknad&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Om WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Åpne innstillingsvinduet (Alt: send Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vis hurtigtaster (Alt: send Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -12106,11 +13190,6 @@ Dobbeltklikk: tilbake til automatisk bredde.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD-rekkefølge 0–3 · alltid på</translation>
     </message>
@@ -12514,8 +13593,8 @@ Dobbeltklikk: tilbake til automatisk bredde.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>For hver FT8-periode: totalt antall dekodinger og hvor mange som kom fra de tre WSJT-X beta8-passeringene, SD-dekoderen og LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>For hver FT8-periode: totalt antall dekodinger og hvor mange som kom fra de tre WSJT-X beta8-passeringene, SD-dekoderen og LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12621,11 +13700,6 @@ Det tas aldri gjennomsnitt mellom ulike ping eller perioder.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4323"/>
         <source>Multi Answer options…</source>
         <translation>Multi Answer-alternativer…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 sen fase (3. dekoding: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -17558,6 +18632,3796 @@ Dette kan ikke angres.</translation>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
     </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 sen fase</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrikk (smale signaler)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Innstillinger fra de siste dagene…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lett eller full FT8-dekoder…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Lyden kommer også fra TCI: den kommer tilbake av seg selv.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
+        <source>TX in %1 s</source>
+        <translation>TX om %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1880"/>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>Radioen sender, men NBMODES gjør det ikke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1882"/>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX stående på, eller et annet program? Hvis det fortsetter, stopper NBMODES sendingen etter 20 sekunder.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1884"/>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES har sendt stoppkommandoen til radioen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1885"/>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>Radioen adlyder ikke stoppkommandoen: sett den tilbake til mottak for hånd.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>Sendingen ble ikke startet: radioen er ikke tilkoblet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Other active alerts: %1</source>
+        <translation>Andre aktive varsler: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started</source>
+        <translation>Sendingen ble ikke startet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>radioen er ikke tilkoblet. Kontroller at den er slått på, og innstillingene i Innstillinger › Radio.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>radioen er tilkoblet, men oppgir ikke frekvensen: velg bånd.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>the radio is not connected</source>
+        <translation>radioen er ikke tilkoblet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>Radioen svarer ikke: dette er sist brukte frekvens. Kontroller den før du sender.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikat: %1 er allerede i loggen på %2 %3 (for %4 min siden). QSO-en ble likevel logget.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radioen forblir i %1 og godtar ikke %2: sendingen er stoppet. Kontroller modusen på radioen og trykk deretter Aktiver Tx.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>Radioen forblir i USB og godtar ikke DATA: sendingen er stoppet. Hvis radioen ikke har DATA-modus, velg USB i Innstillinger, Radio, og trykk deretter Aktiver Tx.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radioen sto i %1: NBMODES satte den tilbake til %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>radioen utenfor alle bånd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>Radioen står på %1 MHz, utenfor alle amatørbånd: sending, Multi Answer og Hunt stoppet. Gå tilbake til et bånd og slå dem på igjen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal utenfor amatørbåndene: sendingen er stoppet. Multi Answer og Hunt forblir som de er: velg et bånd og trykk deretter Aktiver Tx for å fortsette.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radioen sto i en modus som ikke passer digitale moduser: sendingen er stoppet og radioen satt tilbake til digital modus. Trykk Aktiver Tx for å fortsette.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES brukte mye minne (%1 MB): eldre linjer i dekodingsrutene og mellomlageret for sen dekoding ble tømt. Alt virker fortsatt.</translation>
+    </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>Forbereder listen over kallesignaler…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet cluster…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / kommandoer…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Flydata (utveksling med tjenestene)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>VHF e Superiori-kilde (.feed-fil)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Radio på/av</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Slå på radioen</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>Kobler til CAT på nytt og ber radioen slå seg på (Hamlib, native Kenwood/Yaesu CAT, TCI). Mange radioer mister USB-porten når de er av: da kan det ikke virke.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Slå av radioen…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Slår av radioen via CAT og lukker CAT. Aldri under TX eller med TX aktivert, aldri mens NBMODES deler radioen. Hamlib og native CAT på serie- eller USB-port.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Denne CAT-tilkoblingen kan ikke slå på radioen fra NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Slår på radioen: CAT kobler til på nytt…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Slå av radioen nå?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>CAT blir lukket. For å bruke radioen igjen: Verktøy › Radio på/av › Slå på radioen, eller slå den på for hånd og trykk OK i Innstillinger eller frekvensknappen.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Avslåingskommando sendt til radioen, CAT lukket</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>Radioen er allerede tilkoblet, sender eller deles med andre programmer.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>CAT kunne ikke åpnes igjen</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>Radioen ble ikke slått av</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: ennå ikke testet på lufta med NBMODES, så den er av foreløpig. Klikk for å lese mer og aktivere den likevel (eksperimentell).</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 er ennå ikke testet på lufta og er av: du kan aktivere den fra Modus-menyen eller i Innstillinger &gt; Generelt</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>EME-visning av: Q65 og JT65 er ennå ikke testet på lufta og er av. Du kan aktivere dem fra Modus-menyen eller i Innstillinger &gt; Generelt.</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 er ennå ikke testet på lufta</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; er ennå ikke testet på lufta med NBMODES, så foreløpig forblir den av.&lt;/p&gt;&lt;p&gt;Vær tålmodig: den aktiveres så snart den er testet på lufta. Hvis du vil hjelpe, prøv den og send rapportene dine (hva virker, hva virker ikke, den detaljerte loggen) til &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, og støtt prosjektet på &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Takk!&lt;/p&gt;&lt;p&gt;Du kan aktivere den likevel som en eksperimentell modus. Den forblir aktivert; du kan slå den av igjen i Innstillinger &amp;gt; Generelt.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>Aktiver likevel (eksperimentell)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 er av igjen (Innstillinger &gt; Generelt): byttet til FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 er ennå ikke testet på lufta og er av: startet i %2. Du kan aktivere den fra Modus-menyen eller i Innstillinger &gt; Generelt.</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY til %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>Sked avsluttet etter %1 min: Tx deaktivert</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Sked: Tx-perioden forblir %1 til skeden slutter (Sked-knappen i MS-visningen)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>lang</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>kort</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>MS-makroer (som MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>Makroer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>Makroer for MS-modusene, som i MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>Contest</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>Bytt til JTTY-modus: fri skriving fra tastaturet, som i RTTY</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>Om WSJT-X™</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (Decode after EME delay): Tx4 forblir RRR, RR73 brukes ikke på EME</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR og Tx til 73 mottas er på. «Deaktiver Tx etter sendt 73» er på: på EME kan det være nødvendig å sende 73 mer enn én gang</translation>
+    </message>
+    <message>
+        <source>Network Error</source>
+        <translation>Nettverksfeil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>Tilbake til CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>Tilbake til CQ-frekvensen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz, %2, TX %3 Hz / RX %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>Tilbake til frekvensen der du kalte CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>CQ-frekvens: %1. Ikke under sending, tuning eller med Aktiver Tx på</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>CQ-frekvens: %1. Du kalte CQ på et annet bånd: bytt bånd først</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>CQ-frekvens: %1. Du kalte CQ i en annen modus: bytt modus først</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>Allerede på CQ-frekvensen: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>Tilbake til frekvensen der du kalte CQ. Den huskes når en CQ sendes: ingen ennå</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>Tilbake til CQ-frekvensen %1 MHz</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Skjul delvis sendte meldinger</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Landprefiks ved siden av navnet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Status- og mottaksvalgkort i et eget vindu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>Vis kortene Status, Køer og lister og Mottaksvalg i et eget vindu, som du kan flytte hvor som helst (også i visningene kompakt, MSHV og JTDX)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: 100 Hz dekoder raskere</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: bruk 0 med mindre signalet driver (aircraft scatter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Mac-en har for lite minne: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Dekoderen startet ikke etter %1 forsøk.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>tegnet av CPU: med GPU fortsatte minnet å vokse (til programmet lukkes)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>Med GPU fortsatte fossefallet å bruke minne (%1 MB mer): nå tegnet av CPU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>Ingen frekvens for båndet %1 i %2: legg til en i Fil › Innstillinger › Frekvenser.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>Radioen har ikke bekreftet %1 MHz (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>Radioen gikk ikke til %1 MHz (%2): den står fortsatt på %3 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN og SUB kan ikke være på samme bånd. Hvis %2 er på SUB-mottakeren, bytt MAIN/SUB på radioen (eller flytt SUB til et annet bånd) og klikk igjen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: 23 cm krever den valgfrie 23 cm-enheten; MAIN og SUB kan heller ikke være på samme bånd (bytt MAIN/SUB på radioen og klikk igjen).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>Kontroller at radioen har dette båndet og godtar det via CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx ikke startet: Tx-frekvensen %1 MHz er %2 kHz unna Rx-frekvensen %3 MHz (grense %4 kHz). Tx-frekvensen er sendt på nytt; kontroller Split-drift (Innstillinger › Radio) og VFO B på radioen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx ikke startet: Tx-frekvensen %1 MHz er %2 kHz unna Rx-frekvensen %3 MHz (grense %4 kHz). Kontroller Split-drift (Innstillinger › Radio) og VFO B på radioen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>Spot %1 ikke tatt: Tune er på</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Spot %1: Aktiver Tx slått av før QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Spot %1: Aktiver Tx slått av; meldingen på lufta fullfører perioden sin, så QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10672"/>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>Tx ikke startet: ved %1 s er det ikke tid igjen i denne perioden; hele meldingen går ut i neste Tx-periode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10712"/>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>Tx startet sent, %1 s ut i perioden: denne runden blir neppe dekodet, hele meldingen går ut i neste Tx-periode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>Valgt stasjon sender i samme periode: Tx stopper nå, «%1» går ut i neste Tx-periode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="209"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>Tx endret på lufta: sender nå «%1». For sent i perioden til å bli dekodet: hele meldingen går ut i neste Tx-periode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="212"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>Tx endret på lufta: sender nå «%1»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Sendingen er stoppet: aktiver den igjen når lyden er tilbake.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>N1MM Logger+-kringkasting</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP-server, for JTAlert, GridTracker og loggprogrammene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP port already in use</source>
+        <translation>UDP-porten er allerede i bruk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Port %1 (%2) brukes allerede av en annen NBMODES som er åpen på denne PC-en: «%3».
+
+To kopier på samme port blander dataene i programmet som mottar dem. NBMODES foreslår port %4, som ingen annen NBMODES bruker. Hvis du endrer den, angi samme port i programmet som mottar dataene.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Use port %1</source>
+        <translation>Bruk port %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Another port...</source>
+        <translation>En annen port...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Keep port %1</source>
+        <translation>Behold port %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>New port for: %1</source>
+        <translation>Ny port for: %1</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>Lyd tapt: de siste %1 s av perioden kom for sent og ble ikke dekodet. Årsaker: PC for opptatt, lydkort eller USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>Radioen svarer ikke: er den slått på? Er kabelen og porten riktig? Bruker et annet program (Ham Radio Deluxe, Log4OM, N1MM...) radioens port?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>Etter det første minuttet prøver den hvert 30. s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>Mottakslyden kommer fra radioens TCI-lyd (Innstillinger › Lyd, «TCI audio RX»), så «Motta fra SDR» har ingen virkning. For å dekode SDR I/Q, velg «Aktiver dobbel lytting», eller åpne Verktøy › HF bredbåndslytting (SDR), eller fjern krysset for «TCI audio RX».</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>Mottakslyden er stille</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>Lyd kommer fra %1, men den har vært stille i %2 s og ingenting kan dekodes. Kontroller radioen (på, squelch åpen), kabelen, inngangen (den riktige, ikke dempet), og at Vol RX og AGC ikke står på minimum.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Kontroller også systeminnstillingene, Personvern › Mikrofon: programmer må ha lov til å bruke den.</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>Std-meld.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>En QSO-import kjører allerede: vent til den er ferdig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>En QSO pågår eller TX er aktivert.
+
+Importen kjører i bakgrunnen og stopper verken dekoding eller TX, men på en treg PC kan det ta en stund. Importere nå?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Importing QSOs from %1…</source>
+        <translation>Importerer QSO-er fra %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4116"/>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: makroer for å kalle CQ og kjøre stasjonene som svarer (F1-F8, Shift+F1-F8).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4122"/>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4147"/>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: makroer for å svare en stasjon som kaller CQ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4153"/>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4178"/>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: makroer for en vanlig samtale. Setter eventuelt kallesignalet ditt foran en melding som ikke inneholder det.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4184"/>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4231"/>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Bare chat-stil: en melding som ikke inneholder kallesignalet ditt, får «DITTKALL: » foran seg, så den som leser vet hvem som sender.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4234"/>
+        <source>MyCall: prefix</source>
+        <translation>MyCall: prefiks</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="97"/>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>Installert med .deb-pakken: oppdateringer kommer fra oppdateringsbehandleren i distribusjonen din (Update Manager, Software Updater eller «sudo apt update &amp;&amp; sudo apt upgrade») når NBMODES-pakkekilden er lagt til, se håndboken</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="101"/>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Installert med Arch-pakken: oppdateringer kommer med «sudo pacman -Syu» (eller Pamac) når NBMODES-pakkekilden er lagt til, se håndboken</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="104"/>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: oppdater den med AppImageUpdate eller Gear Lever</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>Sjekker %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>Versjon %1 lastet ned og verifisert: venter på ditt OK</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>Versjon %1 lastet ned og verifisert: slå på automatiske oppdateringer for å installere den</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>Versjon %1 klar: du blir spurt igjen ved neste start</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>NBMODES-oppdatering</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 er lastet ned og verifisert (SHA-256).
+
+Installere nå? NBMODES starter på nytt med samme radio så snart du ikke sender og Aktiver Tx har vært av i 2 minutter.
+
+Senere: du blir spurt igjen ved neste start.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Mus og tastatur må også være i ro: NBMODES varsler deg ett minutt før den starter på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>Om ett minutt lukkes NBMODES og starter selv på nytt med versjon %1. Flytt musen for å utsette.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>Installer nå</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>adressen er ikke tillatt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>det kom en nettside i stedet for pakken</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>størrelsen avviker fra GitHub</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>ikke nok minne til %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>Versjon %1 ikke klargjort: %2 (prøver igjen senere)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>Ikke nok diskplass på %1 til å oppdatere trygt: %2 MB ledig, %3 MB kreves</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>kan ikke lese %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>filen er for stor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>for mange omdirigeringer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>ufullstendig nedlasting</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>ingen data på 60 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>avbrutt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>Et annet NBMODES-vindu klargjør versjon %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>De klargjorte filene for versjon %1 er ufullstendige: laster dem ned på nytt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>Sjekk, last ned og verifiser automatisk, spør så før installering</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES ser bare på de offisielle utgivelsene på GitHub, ved oppstart og deretter hver 24. time, uten token. Pakken kontrolleres med SHA-256-fingeravtrykket; så spør NBMODES «Installere nå?» (aldri under sending) og starter på nytt når stasjonen er ledig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Utviklingsbygg: NBMODES ser bare på utviklingsutgivelsene på GitHub (merket -dev), ved oppstart og deretter hver 24. time, uten token. Pakken kontrolleres med SHA-256-fingeravtrykket; så spør NBMODES «Installere nå?» (aldri under sending) og starter på nytt når stasjonen er ledig.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Versjon %1 klar: venter til MAP65 og QMAP er lukket</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>QSO-importen fra %1 ble avbrutt fordi NBMODES ble lukket.
+
+Ingenting ble skrevet til loggen: kjør importen på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR via nettverk, bare mottak; adresse i File eller DLL, f.eks. 192.168.1.20:5555 rate=48000 gain=10, tom = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (HF-mottaker via nettverk, 0-30 MHz, bare mottak, følger radioen; adresse i File eller DLL, f.eks. kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>Med KiwiSDR brukes ikke korreksjonen: mottakeren holder klokken riktig med GPS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR-lyd (USB demodulert av mottakeren, letteste for nettverket, 0-30 MHz, bare mottak, følger radioen; adresse i File eller DLL, f.eks. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>Frekvensskala — drei musehjulet her for å endre den: over et siffer endrer det sifferet, ellers ±1 kHz. Klikk på øvre halvdel av et siffer for å øke det med én, på nedre halvdel for å senke det (høyreklikk øker det). Klikk ved siden av sifrene for å skrive inn frekvensen.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Frekvensskala</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>Frekvens i MHz (f.eks. 14.074 eller 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>Frekvensen ble ikke forstått: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>valget «Dobbeltklikk på kallesignal aktiverer Tx» er av (Innstillinger › Generelt)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>ikke forespurt for denne meldingen</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>Tune er på</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>radiomodusen er ikke klar ennå</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>avvist (båndgrenser eller radio)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>Dobbeltklikk på %1: Aktiver TX ikke slått på, %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="21784"/>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>På 70 cm er standarden 60 K, på 23 cm 40 K.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Full dupleks: mottak og dekoding fortsetter under sending</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Neste passering %1-%2 UTC, opptil %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Ingen passering de neste to dagene.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 under horisonten</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Ingen ville motta deg: CQ, Multi Answer og Hunt er stoppet. Slå dem på igjen når satellitten står opp. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Du sender, men ingen vil motta deg gjennom satellitten. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: sending avvist</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Med Doppler-korreksjonen ville signalet ditt gå utenfor satellittens opplink (145.935-145.995 MHz). Bruk en TX-lydfrekvens mellom %1 og %2 Hz, eller flytt RX-frekvensen.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>ingen banedata</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>banedata fra i dag</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>banedata 1 dag gamle</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>banedata %1 dager gamle</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Klikk for passeringene og banedataene</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · ingen Doppler</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>skriv lokatoren din i Innstillinger › Generelt</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>henter banedataene…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>banedata mangler, klikk her</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: elevasjon %1°, asimut %2°, avstand %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Doppler brukt: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Denne passeringen slutter kl. %1 UTC, opptil %2° kl. %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Lokatoren din har bare 4 tegn: med 6 blir Doppler mer nøyaktig</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Full dupleks: mottak og dekoding fortsetter under sending</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 under horisonten, ingen passering de neste to dagene</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 under horisonten · neste passering %1-%2 UTC, opptil %3°, fra asimut %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 under horisonten · neste passering %1-%2 UTC, opptil %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 under horisonten · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 kl. %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>til %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>opptil %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>sett TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>sett RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>RS-44-satellitt</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>RS-44-satellitt…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>RS-44-satellitten i FT4: motta på 435.612 MHz i USB, send på 145.993 MHz i LSB, med Doppler-korreksjon</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Maks. elevasjon</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Lim inn…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR hvis den dekker 435 MHz, ellers radioen</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR, med 70 cm-antennen rett på (ingen konverter)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>Radioen</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 mottas av</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>Forlat RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435.610-435.670 MHz blir igjen en vanlig 70 cm-frekvens. RS-44-båndknappen slår den på igjen</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Uten banedata blir det ingen Doppler-korreksjon og ingen liste over passeringer.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Skriv lokatoren din i Innstillinger › Generelt: uten den blir det ingen Doppler-korreksjon.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Over horisonten: elevasjon %1°, asimut %2°, avstand %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Under horisonten: elevasjon %1°, asimut %2°, avstand %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>CAT på denne radioen kan ikke stille modusen på sende-VFO-en: sett den i LSB for hånd og velg Innstillinger › Radio › Modus «None»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>limt inn for hånd</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>Siste oppdatering lyktes ikke</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>De kommer fra CelesTrak (eller AMSAT), høyst én gang om dagen og bare når RS-44 er valgt. Uten internett brukes de siste.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Lim inn banedataene</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>De to linjene for RS-44 (satellitt 44909), med eller uten navnet over:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Banedata ikke godtatt</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Den innlimte teksten inneholder ikke de to linjene for RS-44 (satellitt 44909).</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Slutt</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>full dupleks</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>mitt ekko %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>mitt ekko</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Mottar fra SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR dekker ikke dette båndet: mottar fra radioen</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+SDR mottar: radioen blir på opplinken</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>Fri split: opplinken %1 MHz er utenfor transponderen. Flytt TX-lydfrekvensen eller RX-frekvensen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · fri split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>Fri split: sett Innstillinger › Radio › Radio til «None» med PTT DTR eller RTS på radioens COM-port (eller VOX), ellers avvises sending (med CAT ville programmet slå av radioens split og sende på RX-frekvensen).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>Fri split: sett Innstillinger › Radio › Split-drift til «None», ellers avvises sending (programmet ville fortsatt flytte TX-frekvensen).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+Fri split: ingen TX-frekvens sendes til radioen, still den for hånd (radioens skala = TX-skalaen minus oscillatoren i oppkonverteren)</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>Fossefallinjer og tid</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>flere FTOL: smale vinduer på Pile-up og RX</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 flere FTOL (smale vinduer)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>Også FT4 og Q65 (ikke med Q65-midling eller manuell gjentakelse).</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Programmer som bare snakker TCI kobler til her: de leser CAT-status og RX-lyden og kan, hvis tillatt, stille NBMODES&apos; frekvens. Sendingen blir hos NBMODES. Parametere: Verktøy › Servere for andre programmer.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Parametere for TCI-server…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server for andre programmer</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Serveren slås av og på i Verktøy › Servere for andre programmer. De samme parameterne finnes i Innstillinger › Rapportering.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
+        <source>Decoders</source>
+        <translation>Dekodere</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>Mottaksvalg</translation>
+    </message>
+    <message>
+        <source>Volumes and TX</source>
+        <translation>Volum og TX</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · følsom motor på pause</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Følsom motor (eksperimentell)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 front-end (eksperimentell)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 flertrådet · JTDX 2.2.160-rc9 grunnlinje og fjerning av bærebølger</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>WSJT-X b8 i tillegg (eksperimentelt)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 flertrådet · ekstra linjer ved dekoding av filer; på lufta kjører allerede sen fase b8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · prøver igjen det de andre gikk glipp av, linjer med «?»</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>Også Rx-frekvens</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>Linjene som skjules i Båndaktivitet av disse filtrene, av CQ/73 eller av Skjul-valgene, forsvinner også fra Rx-frekvens. Linjer til deg og til gjeldende DX blir.
+Av: Rx-frekvens viser også stasjoner som er skjult i Båndaktivitet, så du kan se hvem som kaller oppå DX-en.
+Nøkkelord virker i begge vinduer selv når dette er av, unntatt for linjer til deg og gjeldende DX.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P og Hunt W&amp;P+ kaller ikke stasjoner som skjules av disse filtrene (land, lokatorer, kontinenter, bare nye).
+Av: de kan også kalle stasjoner du ikke ser i Båndaktivitet.
+Stasjoner som kaller deg, gjeldende DX, jaktkøen, automatisk anrop av Wanted, anropslåsen og ordene i «slipp alltid gjennom» endres ikke.</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; gule understrekinger bare fra PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Etter to mislykkede forsøk på første server brukes reserveserveren. Første server prøves igjen hvert 15. minutt, aldri under sending.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>på pause under 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>på pause på QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>På pause: på dette båndet trengs ikke flyberegningen. Den starter av seg selv igjen fra 144 MHz og opp.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>På pause: på QO-100 trengs ikke flyberegningen. Den starter av seg selv igjen på de andre båndene fra 144 MHz og opp.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Flyberegningen virker fra 144 MHz og opp og ikke på QO-100: på dette båndet er det ingen vinduer å sende.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>Tilbakestill det de nevrale nettverkene har lært…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>Nettverkene (N1 meteor-ping, N2 tvilsomme FT8/FT4-dekodinger, N6 kanaler for bredbåndslytting, C15 endrede lokatorer, MS a priori) lærer av denne stasjonen mens du kjører. Dette sletter det de har lært og starter igjen fra de innebygde vektene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>Nevrale nettverk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>Slette det de nevrale nettverkene har lært på denne stasjonen og starte igjen fra de innebygde vektene?</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP fra SDR…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Bekrefter dette vinduet og åpner det som sender I/Q til MAP65 og QMAP</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>I/Q-utgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>UDP-svar: kallesignal valgt, TX forblir av (stoppet på grunn av høy SWR), trykk Aktiver Tx for å fortsette</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="216"/>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>TX forblir av til du trykker Aktiver Tx: en feil eller standby hadde stoppet den</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>Feil i SDR-kilde</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>Sjekk Fil › SDR-mottakskilde. Lydkortet er ikke involvert.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>SDR I/Q-strøm, oppdateres hvert 2. s. Grønt: samples kommer i riktig takt, fra riktig senter. Gult: starter, venter på senteret (dds) fra serveren, eller uregelmessig strøm. Rødt: SDR mottas ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>ikke åpen: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>mottakslyd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>dobbel lytting</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>andre kanal %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>bredbåndslytting eller I/Q-utgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s, senter %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(vindussenter, venter på dds fra serveren)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>ikke tilkoblet, kobler til igjen av seg selv</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>tilkoblet, men ingen I/Q-samples, starter strømmen på nytt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>serveren sender mottaker %1, ikke den valgte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>alle samples er null (er SDR-mottakeren på?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>stoppet etter flere forsøk: åpne Fil › SDR-mottakskilde på nytt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>starter…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>ingen I/Q-samples kommer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>mottar %1 kS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(uregelmessig strøm)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>sender: strømmen kontrolleres ikke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>dobbel lytting på pause: den andre kanalen dekodes bare i MSK144, FT8 og FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · bare S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · bare S %2 · bare R %3 (%4, fra %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dobbel lytting (S = SDR, R = radio): linjer hørt av begge (S+R), bare av SDR (merket « S») og bare av radioen, i blokker på 15 minutter (00, 15, 30, 45), telt når perioden er over. Den detaljerte loggen har en linje per periode og en oppsummering hvert 15. minutt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · bare S %2 · bare R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>Forrige 15 minutter (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>Siden programmet startet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>Fjernmottaker: linjer hørt bare av SDR starter ikke automatiske svar.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>Merk radiolinjene «S+R» (med «S +n dB» når SDR hørte bedre) og «R»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>Lagre SDR-lyden for hver periode ved siden av radioens WAV (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>For å sammenligne de to mottakerne senere. Bare med Fil › Lagre › Lagre alle, som radioens WAV. Omtrent 360 kB hvert 15. s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>UDP-svar avvist: linjen ble hørt bare av fjern-SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>QSO med %1 logget (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>QSO med %1 logget i Multi Answer-filen (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer-logg</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Multi Answer-økten er over: %1 QSO-er ligger i den separate ADIF-filen
+%2
+
+De er ikke i hovedloggen: importer filen i loggprogrammet ditt når du vil.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>Dekoderen startet på nytt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Dekoderen lukket seg selv %1 ganger de siste 10 minuttene. NBMODES startet den på nytt hver gang, og dekodingen fortsetter.
+
+Hvis det fortsetter, lag støttepakken (Hjelp-menyen) og send den til IC8TEM sammen med WAV-filene «NBMODES-decoder-...wav» lagret i samme mappe.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Dekoderen lukket seg selv: startet på nytt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Dekoderen startet ikke: nytt forsøk om %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT ble ikke funnet eller er skadet: FT8 dekoder uten kallesignalfilteret. Installer NBMODES på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Dekoderen kunne ikke startes på nytt (det delte minnet kunne ikke klargjøres). NBMODES lukkes: start det igjen og bruk Rapporter et problem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Loggfilen er låst: QSO med %1 beholdt i reservefilen, den går inn i loggen så snart filen er ledig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO-er fra reservefilen lagt til i loggen: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>en DLL som trengs av %1 (Windows-kode %2). På Windows 7 kan Windows-oppdateringen KB2999226 (Universal C Runtime) mangle.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>Dekoderfil mangler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kan ikke starte dekoderen fordi denne filen mangler eller er blokkert:
+
+%1
+
+Ofte har antivirusprogrammet flyttet den til karantene. Åpne antivirusprogrammet, se i karantenen (eller beskyttelsesloggen), gjenopprett filen og tillat den, for eksempel ved å legge NBMODES-mappen til i unntakene. Ellers installer NBMODES på nytt.
+
+Så lenge filen mangler, starter ikke dekodingen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>Prøv igjen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES lukkes nå.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Dekoder mangler: dekodingen er stoppet. Klikk her for å se hva du gjør</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>En dekoderfil mangler eller er blokkert, ofte av antivirus. Klikk for å se hvilken fil og hvordan du gjenoppretter den.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>En dekoderfil mangler eller er blokkert. Klikk for å se hvilken fil og hva du gjør.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kan ikke starte dekoderen fordi denne filen mangler eller er blokkert:
+
+%1
+
+Avslutt NBMODES og installer det på nytt: åpne den nedlastede .dmg-filen, dra NBMODES til Programmer-mappen og velg Erstatt, og start det derfra. Innstillingene og loggen blir bevart.
+
+Så lenge filen mangler, starter ikke dekodingen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kan ikke starte dekoderen fordi denne filen mangler eller er blokkert:
+
+%1
+
+Installer NBMODES på nytt: last ned pakken, eller bruk pakkebehandlerens kommando for ny installering (med apt: sudo apt install --reinstall nbmodes-ic8tem). Innstillingene og loggen blir bevart.
+
+Så lenge filen mangler, starter ikke dekodingen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Dekodingen er stoppet til filen er tilbake. Meldingsvinduet forklarer hvilken fil som mangler og hva du gjør.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>lydkortinngangen er mettet: senk radioens eller Windows&apos; opptaksnivå, ikke Vol RX</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>stille: radioen av, feil eller dempet inngang?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>Mottaksvolum: øker eller senker lyden etter lydkortet. Hvis lydkortinngangen er mettet, senk radioens eller Windows&apos; opptaksnivå: Vol RX kan ikke rette det opp</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>UDP-fritekst avvist: stasjonen ble hørt bare av fjern-SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>UDP DX-anrop avvist: stasjonen ble hørt bare av fjern-SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>MS-visning, andre kanal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>Åpner meteor scatter-visningen for SDR-ens andre kanal igjen (Fil › SDR-mottakskilde)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>Med dobbel lytting på samme frekvens går SDR-linjene til Båndaktivitet, merket « S»: det er ingen andre MS-visning.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>Den andre kanalen er av: slå den på i Fil › SDR-mottakskilde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>Dobbel lytting: linjene som bare SDR har hørt, merkes « S» i Båndaktivitet; linjene hørt av både radio og SDR (S+R) beholder radiolinjen og telles bare her (siden programmet startet).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO-DLL (32 eller 64 bit)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 direkte, [USB 2] I/Q-port (FTDI D3XX-driver: FTD3XX.dll med samme antall biter som programmet; fil eller mappe i File eller DLL, tom = automatisk søk)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>Skjul radene for kallesignaler, lokatorer og land over RX-frekvens for å gi mer plass til dekodingene. Filtrene virker fortsatt; fjern krysset for å redigere dem igjen</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>Whitelist</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Hopp over Tx1: QSO-er starter med rapporten</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>hoppet over</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>Lister: Q65 Pile-up (menyen Dekod), Multi Answer (☰ › Automatisering) · Hound-kø når du er Fox</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokoll:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Rotoradresse (vert:port), tom for å slå av rotoren:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Stasjon (rotor, effekt, SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Ett vindu for rotoren og effekten, SWR og ALC lest fra radioen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>Automatisk opplasting til %1 stoppet: %2.
+
+QSO-ene blir stående i køen og sendes når innloggingsopplysningene endres (slå opplastingsvalget av og på igjen for å angi dem) eller ved neste start.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>Loggopplasting %1 stoppet: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>Loggopplasting</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>NBMODES-håndbok (Alt: send Tx6)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>Tekst med FreeType (mindre CPU, etter omstart)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>På: tekst tegnes med FreeType, mye mindre CPU på gamle PC-er (bokstavene litt lysere og bredere). Av: Windows GDI som før. Gjelder fra neste start av programmet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>Endringen i teksttegningen gjelder fra neste start av programmet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>Av. Når den er på, svarer den etter tur alle som kaller deg etter CQ-en din. Valg: ☰ › Automatisering › Multi Answer-alternativer….</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Én kommandorad i stedet for topplinjen og knappene, Båndaktivitet i full høyde og en smal høyre kolonne: to NBMODES side om side på én skjerm</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>Automatisering</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ Meny</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="20926"/>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Disse filene kan ikke leses: QSO-ene deres mangler i ADIF-utdraget.
+%1</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>JTDX-visning, to kolonner</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Oppsett som i JTDX: Båndaktivitet og RX-frekvens side om side i full bredde, kommandoene i en stripe under. Hvis vinduet er for lite, brukes vanlig JTDX-visning</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>Uthev dekodinger med disse kallesignalene (kursive versaler, i fargen valgt med Farge). Skill med komma eller mellomrom; * = vilkårlige tegn, f.eks. 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>Uthev dekodinger med disse lokatorene i meldingen (kursive versaler, i fargen valgt med Farge), f.eks. JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Uthev dekodinger fra disse landene (kursive versaler, i fargen valgt med Farge). Navn som i DXCC-listen eller prefikser, skilt med komma, f.eks. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>Skjul radene for kallesignaler, lokatorer og land over RX-frekvens for å gi mer plass til dekodingene. Uthevingen virker fortsatt; fjern krysset for å redigere dem igjen</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Farge</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>Farge på dekodingene utheved av radene for kallesignaler, lokatorer og land</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Farge på uthevede dekodinger</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>Uthev kallesignaler, lokatorer, land…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Forbigå: visningsfiltrene skjuler ikke lenger noe. Å slå det på slår av Filtre og CQ/73; å slå på et av dem slår av Forbigå.</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>Fjern korreksjonen</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>Korreksjonen går i små trinn, ett per periode, opptil %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Klokkekorreksjonen er fjernet</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES bruker PC-tiden som den er. Automatisk korreksjon er av: slå den på igjen nedenfor eller med høyreklikk på NTP-avviket.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES bruker PC-tiden som den er.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Klokkekorreksjon %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Den starter ved begynnelsen av neste periode (aldri under sending).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>Klokkekorreksjonen fjernes ved begynnelsen av neste periode</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>Automatisk korreksjon er av: slå den på igjen nedenfor eller med høyreklikk på NTP-avviket.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ PC-klokken %1 s foran: NBMODES korrigerer 3 s, det meste den kan</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ PC-klokken %1 s etter: NBMODES korrigerer 3 s, det meste den kan</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES korrigerer høyst ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Rett Windows-tiden: Innstillinger › Dato og klokkeslett › Synkroniser nå (på Windows 7: Dato og klokkeslett › Internett-tid › Oppdater nå).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>PC-klokken %1 s foran: korrigert %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>PC-klokken %1 s etter: korrigert %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Lukk: den kommer bare tilbake hvis målingen endres</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Bruk korreksjonen automatisk: fra NTP når en server svarer, ellers fra gjennomsnittlig DT i FT8/FT4-dekodingene</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Målt med NTP-serveren %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Målt med gjennomsnittlig DT i FT8/FT4-dekodingene (NTP-serveren sier at PC-klokken er riktig).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Ingen NTP-server svarer: målt med gjennomsnittlig DT i FT8/FT4-dekodingene.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>NTP-serveren sier at PC-klokken er riktig: forsinkelsen ligger trolig i lyden (lydkort eller radio). Korreksjon fra dekodingene flytter også sendingene dine.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 og FT4 krever klokken innenfor ±0,5 s.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>Fra nå av bruker NBMODES PC-tiden %1 s til mottak, sending og tidsstempling av dekodingene; Windows-klokken endres ikke.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Fjern korreksjonen (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>NTP-server...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>UTC-tid for denne PC-en og avviket fra NTP-serveren (høyreklikk: klokkekorreksjon og server)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>Korreksjonen flytter bare NBMODES&apos; perioder (mottak, sending, UTC-tid for dekodingene); Windows-klokken endres ikke. Enda bedre: hold Windows synkronisert (f.eks. Meinberg NTP).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Av. Slå den på her eller fra ☰ › Automatisering › Multi Answer: dette kortet viser da sendeslotene og køen av dem som kaller deg.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>Disse valgene gjelder svarene på &lt;b&gt;din&lt;/b&gt; CQ. For å kalle én stasjon så snart den dekodes (også uten tilsyn): skriv kallesignalet i &lt;b&gt;DX Call&lt;/b&gt; og &lt;b&gt;høyreklikk på Aktiver Tx&lt;/b&gt;. For å fortsette å vente på DX når den ikke dekodes: Innstillinger › Generelt, «vent så på DX og kall igjen når dekodet».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DXCC, soner, avstand og QSO-er i loggen for DX Call (nye i fet skrift), og data fra QRZ.com eller HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>Velg det i ☰ › Automatisering › Svar på CQ (CQ:).</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 ikke dekodet: Tx av, venter på %1 (Tx starter igjen så snart den dekodes)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>Ingen QSO med %1 etter %2 anrop: venter ikke lenger</translation>
+    </message>
+    <message>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Anropslås: %1. Så snart %2 dekodes (selv om den er skjult av filtrene i Båndaktivitet), klargjøres anropet som med dobbeltklikk, og Tx aktiveres, i høyst Tx-vakthundens tid; uten svar stopper Tx og den venter igjen. Logging av QSO, Stopp Tx eller et nytt høyreklikk slår den av.</translation>
+    </message>
+    <message>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Høyreklikk: vent på kallesignalet i DX Call-feltet og kall det så snart det dekodes.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Båndrotasjonslytting (bare RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Bytter bånd hver N. periode, etter natt, dag og gråsone på lokatoren din. Sending er sperret så lenge den er på.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Båndrotasjonslytting (bare RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Båndrotasjonslytting</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Angi lokatoren din i Innstillinger › Generelt: den trengs for soloppgang og solnedgang.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Båndrotasjonslytting på: sending sperret</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Båndrotasjonslytting av</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Båndrotasjonslytting (bare RX): sending sperret</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Båndrotasjonslytting: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>ikke bekreftet på LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO sendt, %1 står fortsatt i køen</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: opplasting mislyktes, %1 QSO i køen — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>sperret: båndrotasjonslytting (bare RX)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>Q65-forhåndsinnstillinger etter bruk</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s, undermodus %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. Radiofrekvensen endres ikke.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, Decode after EME delay</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Q65-forhåndsinnstilling: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · midling krever «Enable VHF and submode features» i Innstillinger &gt; Generelt</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Q65-forhåndsinnstillingen ikke brukt: modus låst eller sender</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 for aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Stasjonskontroll…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Skrivebeskyttet kontroll: COM-porter, lydkort, andre radioprogrammer, Windows-klokken, UDP til loggen, og hva som er endret siden en økt som virket</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx sperret: instansen «%1» i låsegruppen «%2» sender. Tx starter når den er ferdig, hvis det fortsatt er tid, ellers i neste Tx-periode.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx stoppet: en annen instans i låsegruppen «%1» tok over mens denne var fastlåst.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Lås TX mellom instanser</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>For to eller flere NBMODES-instanser (startet med --rig-name) som deler antenne, forsterker eller bånd: en instans starter aldri å sende mens en annen instans i samme låsegruppe sender. Slå det på i alle instanser som skal delta. Hvis en instans avsluttes unormalt, frigis låsen straks; hvis den henger, etter %1 s. Bare på denne PC-en, uten nettverk.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokker TX hvis en annen instans sender</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Bare instanser med samme gruppe blokkerer hverandre (store bokstaver og mellomrom på slutten teller ikke)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Låsegruppe:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Nå: låsen er ikke tilgjengelig på denne PC-en.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Nå: ingen instans i gruppen «%1» sender.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Nå: denne instansen sender (gruppe «%1»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Nå: «%1» sender (gruppe «%2»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Lås TX mellom instanser…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>NBMODES-instanser i samme låsegruppe sender aldri samtidig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Advarsel: Tx-låsen mellom instanser er ikke tilgjengelig på denne PC-en: denne instansen sjekker ikke de andre.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx venter: det er instansen %1 i låsegruppen «%2» sin tur, denne sendte sist.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>Skjul meldinger med ukjent kallesignal &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>Skjuler meldinger med et kallesignal som ikke kunne løses (&lt;...&gt;): du kan ikke svare dem. Meldinger med ditt kallesignal vises alltid.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>Skjul ukjent DXCC</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>Skjuler meldinger fra et kallesignal som ikke finnes i noen DXCC-enhet i cty.dat (ofte en falsk dekoding). Meldinger med ditt kallesignal og pågående DX vises alltid.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>Vis bare CQ, RR73 og 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>Viser bare CQ/QRZ og meldingene som avslutter en QSO (RR73, 73): hvem som er ledig nå eller om et øyeblikk. Meldinger med ditt kallesignal og pågående DX vises alltid; «Forbigå» viser alt.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>QSY-melding...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>Skriv en fritekstmelding for QSY (for eksempel QSY 14080 FT4) og legg den i Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>QSY-melding</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(for lang)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>Ny frekvens:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Modus:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: dekod bare innenfor radioens RX-filter</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 søker etter signaler bare innenfor RX-filteret radioen oppgir (TCI-radioer: SunSDR, ExpertSDR...): ingen kandidater der radioen ikke slipper noe gjennom, mindre CPU på trege PC-er. Av som standard: med et smalt filter dekodes ikke stasjonene utenfor. Uten filter fra radioen (Hamlib CAT oppgir bare bredden, ikke hvor det ligger) dekodes det som før.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>&lt;...&gt;-kallesignaler</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>ukjent DXCC</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>bare CQ/RR73/73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>Kalibrer ALC med Tune…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Sender en bærebølge (Tune) i høyst 25 s og flytter Vol TX til radioens ALC viser målet i Innstillinger › Radio. Krever en radio som rapporterer ALC via CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>Dekodingshistorikk (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>Søk i dekodingene lagret i ALL.TXT etter kallesignal, bånd, modus og UTC-datoer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>Lydkortinngangen mettet (%1 samples på full skala): senk radioens USB/AF-nivå eller Windows&apos; opptaksnivå</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>ALC-kalibrering</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>Radioen er ikke tilkoblet via CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>Stopp sendingen og slå av Aktiver Tx først.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>Ikke i WSPR, FST4W eller Echo: velg FT8 (eller en annen modus) først.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>NBMODES vil sende en bærebølge (Tune) på %1 Hz i høyst 25 sekunder og flytte Vol TX til radioens ALC viser %2 %.
+
+Antennen eller en kunstlast må være tilkoblet. Du kan stoppe når som helst med Tune eller Stopp Tx.
+
+ALC leses bare med Innstillinger › Radio › Read and display PWR and SWR.
+
+Starte?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>Tune startet ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>ALC-kalibrering pågår: Tune på, Vol TX flytter seg av seg selv</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>Ferdig: ALC %1 % med Vol TX %2 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX er på maksimum, men ALC er fortsatt under målet: øk USB/ACC-inngangsnivået på radioen, eller senk målet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX er på minimum, men ALC er fortsatt over målet: senk USB/ACC-inngangsnivået på radioen, eller øk målet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>Ikke ferdig innen 25 sekunder: Vol TX gjenopprettet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>Ingen ALC-avlesning fra radioen: kontroller Innstillinger › Radio › Read and display PWR and SWR og at radioen rapporterer ALC via CAT. Vol TX gjenopprettet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>Stoppet: Vol TX gjenopprettet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>ALC-kalibrering er deaktivert med --test-mode: den ville nøkle den ekte radioen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>ALC-kalibrering: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>DXpedisjonskalenderen ikke oppdatert: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>ingen hendelser i filen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>filen er større enn 2 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>DXpedisjonskalender: %1 operasjoner, %2 kallesignaler aktive i dag</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>DXpedisjoner aktive i dag (NG3K-kalenderen, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>Legg dem til i DXpedisjonslisten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>Last ned kalenderen én gang om dagen (omtrent 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>Oppdater nå</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>Aldri lastet ned.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>Oppdatert %1 UTC. Aktive i dag: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>Laster ned…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>PSK Reporter-kart</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>Åpne PSK Reporter-kartet i nettleseren: hvem som har hørt mitt kallesignal de siste 15 minuttene, på gjeldende bånd og modus.</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>Skriv inn kallesignalet ditt i Innstillinger først.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>Hvor langt over støygulvet en puls må være for å fjernes. Lavere = flere pulser fjernes, men også toppene på sterke signaler; 14 dB er standard.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>terskel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>Frekvensfeilen til SDR-krystallen. Brukes ikke med QO-100 (beaconen korrigerer), med IC-7610 og TCI (kalibrer radioen) og med rtl_tcp når adressen allerede har ppm=.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>Kalibrer…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>Beregner korreksjonen ut fra et signal med kjent ekte lydfrekvens</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>Frekvenskorreksjon</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>Kalibrering av SDR-frekvensen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>Still inn et signal med kjent frekvens (en beacon, en bærebølge, en stasjon hørt på radioen samtidig).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>Lydfrekvens vist av SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>Ekte lydfrekvens</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>Pause SDR-kanalene på radioens bånd under sending</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>Når antennen deles med radioen, hører SDR under din egen TX bare ditt signal: de periodene dekodes ikke (mindre CPU, ingen falske linjer). Bare bredbåndskanalene og den andre kanalen på radioens bånd settes på pause; ikke med QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Wanted %1 hørt på %2 MHz %3 (HF bredbåndslytting)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>Med denne kilden brukes ikke korreksjonen: kalibrer radioen, eller endre ppm= i rtl_tcp-adressen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>Resultatet er %1 ppm, mye for en SDR (%2 Hz på denne frekvensen). Er «vist» og «ekte» kanskje byttet om? Bruke det likevel?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>DX cluster-serveren startet ikke på port %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>Bredbåndslytting til UDP: sett UDP-serveren i Innstillinger › Rapportering</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>I/Q-utgang for QMAP/MAP65, senter (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>Sender 96 kHz I/Q rundt denne frekvensen i Linrad-nettverksformat: i QMAP eller MAP65 velger du nettverksinngangen (port 50004). For Q65 og JT65 i EME uten Linrad. SDR må dekke frekvensen (med transverter, sett dens forskyvning i feltet over, og la frekvensforskyvningen i QMAP/MAP65 stå på 0; QMAP ved 96000 Hz). Ved 192 kS/s faller SDR-ens senterlinje inne i utgangen. CPU: noen få prosent ved 2,4 MS/s, mye mer ved 10 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>IP-adressen til datamaskinen som kjører QMAP/MAP65 (127.0.0.1 = denne)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>Senter for de 96 kHz som sendes til QMAP/MAP65 (f.eks. 144.125, eller 1296.065 med transverter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>Rediger…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>Profil (kallesignal og lokator); dekodingene blir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>Tekststørrelse</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>Slik vil dekodingene se ut i Båndaktivitet og Rx-frekvens</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>Dekodinger: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>Vinduer og knapper: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>Skrift for dekodet tekst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>Skrift for vinduer og knapper</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>Velg…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>Mindre</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>Større</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>Du kan endre dem igjen senere i Innstillinger › Generelt › Skrift.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Lag støttepakke…</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>Vis startskjermen igjen</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>Startskjermen vises igjen ved neste start av programmet.</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>Startskjermen er allerede på: den vises ved hver start av programmet.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>Nytt i NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>De 10 nyhetene i versjon %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Alt er forklart i håndboken: ☰ › Hjelp › NBMODES-håndbok.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Åpne håndboken</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>En .zip til IC8TEM med den detaljerte loggen, innstillingene uten passord og en beskrivelse av PC-en. Ingenting sendes.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air-aktivatorer (api.pota.app), leses hvert 90. s så lenge dette vinduet er åpent</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>grønne rader = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA-spot av %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Tapte CQ: den CQ-en ble hørt i %1, nå er modusen %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Tapte CQ: den CQ-en ble hørt på %1, nå er båndet %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX i ledig hull: ikke under sending</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX i ledig hull: bare i FT8 og FT4 (ikke som Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX i ledig hull: ingen dekodinger ennå på dette båndet</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX i ledig hull: ingen ledig plass på minst %1 Hz, Tx blir på %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: midten av ledig hull %2-%3 Hz (dekodinger fra de siste %4 periodene)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX i det bredeste ledige hullet</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Flytter Tx-frekvensen til midten av det bredeste ledige strekket mellom 250 og 2950 Hz, ut fra dekodingene i de siste 4 periodene (FT8, FT4). Bare når du ber om det: aldri av seg selv.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx i det bredeste ledige hullet (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx i det bredeste ledige hullet</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Tapte CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Hvem som kalte CQ og ikke er i loggen på det båndet: kallesignal, bånd, siste SNR, antall ganger hørt, hvor lenge siden. Samler bare mens vinduet er åpent.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Skjul faste bærebølger (innlært maske)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Lærer lydfrekvensene med fast bærebølge (den blir værende når du bytter radiofrekvens) og tegner dem på støynivå i fossefallet. Bare tegningen: dekoderne får lyden uendret. Masken slår seg av selv når bærebølgen forsvinner, og beholdes mellom oppstarter.</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: maks. dekodinger per periode</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 stopper etter så mange dekodinger i én periode (som MSHV «Max decoded signals»): på trege maskiner blir dekoderen ferdig i tide. Alle = ingen grense</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: linje for perioder uten dekodinger</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>I Båndaktivitet merker en stiplet linje «ingen dekodinger» hver mottaksperiode uten noe dekodet (som MSHV). Ikke for sendeperioder eller perioder utelatt fra mottak</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Varsle ved anrop til en stasjon som allerede er kontaktet (bånd og modus)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Etter dobbeltklikk på en dekoding sier statuslinjen om kallesignalet allerede er i loggen på dette båndet og denne modusen. Bare et varsel: anropet går som vanlig</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Daglig kopi av loggen (siste 14 dager)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Hver dag, og deretter hver time, kopieres ADIF-loggen og wsjtx.log til mappen log-copies (én mappe per dag, de 14 siste beholdes)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Åpne mappen med loggkopier</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Åpne mappen med krasjrapporter</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Eksporter NBMODES-innstillinger til fil…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Skriver alle innstillinger til en .ini-fil, uten passord og tjenestenøkler</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Importer NBMODES-innstillinger fra fil…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Leser en fil laget med «Eksporter NBMODES-innstillinger»: verdiene gjelder ved neste start</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Varsle hvis ALC holder seg over halv skala</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Hvis radioens ALC under TX holder seg over 50 % i 3 sekunder, varsler statuslinjen én gang per sending: senk Vol TX (digitale moduser bør ikke bruke ALC). Krever effekt og SWR fra CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Varsle hvis effekten faller under halvparten</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Hvis effekten lest fra radioen under TX holder seg under halvparten av forrige sending på dette båndet i 3 sekunder, varsler statuslinjen én gang: kontroller antenne, forsterker og kabler</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Send 73 etter RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>På (vanlig): etter min R+rapport og DX-ens RR73 sendes én 73. Av (som MSHV): QSO-en logges ved RR73, og sendingen stopper uten 73. FT8, FT4, FT2 og Q65; ikke ved spesielle aktiviteter eller Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>NBMODES lukket med krasj sist: rapport lagret (Fil › Logg › Åpne mappen med krasjrapporter)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>ingen dekodinger</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Eksporter NBMODES-innstillinger</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Innstillinger (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Kunne ikke skrive %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Innstillinger eksportert: %1 verdier (passord og nøkler utelatt)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Importer NBMODES-innstillinger</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>Ingen innstillinger funnet i %1</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Lukk og start NBMODES på nytt for å ta i bruk innstillingene.</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>Spektrum og dekoding starter fra %1 Hz (WideGraph/StartFreq i filen): endre det med «Start» i spektrumvinduet.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC på %1%: senk Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Effekt %1 W, under halvparten av forrige sending (%2 W): kontroller antenne og kabler</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 er allerede i loggen på %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Fri split: radioen brukes bare til PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Programmet sender ingen TX-frekvens til radioen: velg Innstillinger › Radio › Radio «None» med PTT DTR eller RTS på radioens COM-port (eller VOX), Split-drift «None», og still radioen for hånd. Frekvensen som vises og logges, er den i paret, f.eks. QO-100: RX 10489.540, TX 2400.040 MHz (radio på 432.040 MHz med en 1968 MHz oppkonverter).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Fri split: radioen er bare PTT. Innstillinger › Radio: Radio «None» og PTT DTR eller RTS på radioens COM-port (eller VOX), Split-drift «None». Programmet sender ingen TX-frekvens: still radioen for hånd slik at den sender på opplinken %1 MHz på skalaen (radioens skala = opplink minus oscillatoren i oppkonverteren, f.eks. 2400.040 − 1968 = 432.040 MHz). Frekvensen som vises, er nedlinken: «OK og gå til RX-frekvens» setter den på %2 MHz. QSO-en logges på opplinken (FREQ/BAND) med nedlinken i FREQ_RX/BAND_RX; sending avvises bare hvis opplinken faller utenfor transponderen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>Kallesignal-underprofiler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>Konfigurasjoner (radio, lyd, alt)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Hold Tx-frekv.  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC i arbeid: Vol TX senket til %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC fortsatt i arbeid med Vol TX 6 dB lavere: reduser drivnivået eller effekten på radioen</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>Logg QSO: bekreft eller avbryt først det åpne vinduet Logg QSO for %1</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>Logg QSO: denne QSO-en blir allerede logget</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>Logg QSO: den bekreftede QSO-en med %1 er allerede i loggen. Trykk igjen for å logge den likevel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 er tom.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» kommer fra makroene dine og har feil format: den sendes som fritekst, og Auto Seq gjenkjenner den ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» kommer fra makroene dine og har feil format: som fritekst sendes bare «%3», og Auto Seq gjenkjenner den ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 «%2» kommer fra makroene dine og er ikke den typen melding denne linjen trenger: Auto Seq gjenkjenner den ikke her.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>Melding med feil format</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>Innstillinger › Makro viser hvordan du retter makroen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Tx%1 fra makroene dine har feil format: standardmeldingen «%2» ble sendt (trykk Aktiver Tx for å bekrefte din)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>nord</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>øst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>sør</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>vest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>Rotor: HOT %1 %2° (direkte %3°, %4 side; DX-en peker mot HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>Meteor scatter HOT A/B for rotoren…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>I MSK144, FSK441, JT6M, JTMS og ISCAT sendes rotoren til HOT A eller HOT B i stedet for direkte peiling</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>Meteor scatter HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Send rotoren til HOT A eller HOT B i stedet for direkte peiling</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>Bare i MSK144, FSK441, JT6M, JTMS og ISCAT; andre moduser og aircraft scatter bruker direkte peiling.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatisk (beste side for sporadiske meteorer nå)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (venstre for banen)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (høyre for banen)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>Hot spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Tabell fra AMS Bulletin 203 (som WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrisk: avstand fra banelinjen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Avstanden til hot spot-ene fra midten av banen, i rett vinkel (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Gjennomsnittshøyden på meteorsporene (E-laget): den endrer bare vist elevasjon, ikke asimut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>Metode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>Avstand fra banen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Sporhøyde</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>Tabell: AMS Bulletin 203 (W8WN-siden). Side etter lokal tid: OZ1RH. For å se mot samme punkt bruker korrespondenten den andre bokstaven: din A er hans B.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>Skriv inn DX-kallesignal og lokator for å se asimuten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, direkte %4°
+HOT A %5° · HOT B %6° · forskyvning %7° · elevasjon %8°
+Best nå for sporadiske meteorer: %9 side = HOT %10. Sendt til rotoren: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>Siden låst ved starten av skeden: HOT %1 til DX endres.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>utenfor antenneloben (antenne %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>Gjelder rotoren styrt av NBMODES (Verktøy › Rotor: rotctld eller PstRotator UDP, også mot YA-ROT). YA-ROT 1.0.4 leser HOT-asimuten fra nbmodes_status.txt; eldre versjoner får bare lokatoren og beregner HOT selv.</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 er i %2: radioen flyttes ikke i Fox/Hound-modus</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 er i %2: bare frekvensen ble stilt</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Kommandoer</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>Generer meldinger</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Radioen er ikke tilkoblet (NBMODES kobler til på nytt): %1 er valgt, og radioen flyttes dit så snart den svarer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Radioen svarer ikke (porten er blokkert): %1 er valgt, og radioen flyttes dit så snart den svarer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>Radioen svarer ikke: tilkoblingen har vært blokkert inne i driveren for porten i %1 s, så bånd- og frekvensendringer kan ikke nå den. Trekk ut radioens USB-kabel i noen sekunder (eller slå radioen av og på): NBMODES kobler til igjen av seg selv.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>Radioen svarer igjen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>Sendingen er stoppet: kontroller at radioen er tilbake i mottak, og trykk Aktiver Tx når den svarer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Sendingen stoppet: ingen lydkortutgang er valgt. Velg den i Innstillinger › Lyd, og trykk deretter Aktiver Tx.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Sendingen stoppet: lydkortutgangen «%1» finnes ikke. Koble den til igjen, og trykk deretter Aktiver Tx.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX ikke startet: radioen svarer ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>QSO med %1 er IKKE i loggen: kan ikke skrive til «%2». ADIF-linjen ligger i den detaljerte loggen, for å legge den til for hånd.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>Lydkortutgangen stoppet under sendingen: sendingen er stoppet. Kontroller kabelen og trykk Aktiver Tx.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Radioens port %1 er forsvunnet (USB-kabelen trukket ut, eller radioen slått av?). NBMODES sjekker hvert 5. s og kobler til igjen av seg selv så snart porten er tilbake; sendingen forblir av til du aktiverer den igjen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Radioens port %1 er forsvunnet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Radioens port %1 er tilbake: kobler til igjen. Sendingen forblir av til du aktiverer den igjen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>band changed on the radio</source>
+        <translation>bånd endret på radioen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radioen gikk fra %1 til %2: sending, Multi Answer og Hunt stoppet, anrop på det gamle båndet slettet. Slå dem på igjen på det nye båndet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>TCI-tilkoblingen tapt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>En annen NBMODES styrer allerede radioen «%1» (%2). Denne kopien starter uten CAT i denne økten: den mottar bare lyden, styrer ikke radioen og sender ikke. Innstillingene dine endres ikke: for å styre radioen herfra, lukk den andre NBMODES og start denne på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>Med lyden via TCI mottar denne kopien heller ingen lyd.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>Radioen er allerede i bruk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>sperret: radioen styres av en annen NBMODES (bare lytting)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>Bare lytting: radioen styres av en annen NBMODES, ingen sending.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>Denne NBMODES styrer radioen igjen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>SDR-programmet (ExpertSDR, Thetis...) sluttet å svare mens TCI-tilkoblingen fortsatt var åpen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>SDR-programmet (ExpertSDR, Thetis...) lukket TCI-tilkoblingen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES kobler til igjen av seg selv hvert 5. s; ingenting sendes før tilkoblingen er tilbake.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: tilkoblet SDR-programmet igjen etter %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: ingen forbindelse med SDR-programmet på %1 s. NBMODES kobler til igjen av seg selv hvert 5. s; ingen sending før den er tilbake.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX ikke startet: båndet du valgte, har ennå ikke nådd radioen. Vent til radioen svarer, eller velg båndet på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Detaljer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib ga ingen flere detaljer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Siste meldinger fra Hamlib (også i den detaljerte loggen):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>farthest first</source>
+        <translation>lengst først</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>latest first</source>
+        <translation>nyeste først</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Ingen ferske data: PSK Reporter svarte sist kl. %1 UTC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me</source>
+        <translation>Hvem mottar meg</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Rekkefølge: nyeste først eller lengst først (klikk for å bytte)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the full list in a separate window</source>
+        <translation>Åpne hele listen i et eget vindu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me · %1</source>
+        <translation>Hvem mottar meg · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Stasjoner som har mottatt deg på %1 de siste %2 minuttene ifølge PSK Reporter (oppdatert %3 UTC).
+Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele listen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter leses ikke: den gule understrekingen «har kopiert meg» er av.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Ingen PSK Reporter-data i testmodus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Venter på PSK Reporter (leses hvert 10. minutt)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Ingen stasjon har mottatt deg ennå på %1 de siste %2 minuttene.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Stasjoner som mottar meg (PSK Reporter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Stasjoner som mottar meg (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Alle stasjoner som har mottatt deg de siste 30 minuttene: kallesignal, bånd, dB, avstand, land, minutter siden. Leser PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Band</source>
+        <translation>Bånd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Minutes ago</source>
+        <translation>Minutter siden</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Ingen stasjon har mottatt deg de siste %1 minuttene.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n stasjon de siste 30 minuttene · oppdatert %1 UTC</numerusform>
+            <numerusform>%n stasjoner de siste 30 minuttene · oppdatert %1 UTC</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Den gule understrekingen «har kopiert meg» er av: listen leses fra PSK Reporter bare mens dette vinduet er åpent, hvert 5. minutt.</translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>Rettet CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Rettet CQ i FT8 og FT4 (CQ DX, CQ NA, CQ POTA ...): den går inn i Tx6</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer-kort</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Viser eller skjuler Multi Answer-kortet i alle visninger. Å skjule det slår ikke av Multi Answer: når den er på, vises den grønne pillen «MA på» øverst</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Fjern krysset for å skjule Multi Answer-kortet: Multi Answer forblir på eller av som den er. For å vise kortet igjen: Vis › Multi Answer-kort, eller den grønne pillen «MA på» øverst</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA på</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer er på, og kortet er skjult. Klikk for å vise kortet igjen</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>ADIF fra et annet program…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF fra et annet program</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 finnes ikke lenger. QSO-ene som allerede er lest, teller fortsatt.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 kan ikke leses. NBMODES fortsetter med sin egen logg og prøver igjen av seg selv.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 inneholder ingen lesbar logg. NBMODES fortsetter med sin egen.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>Bruk ADIF fra et annet program uten å kopiere den…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV eller stasjonsloggen din: filen leses bare</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>rigctld-server: den nye porten gjelder ved neste start</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>Nå %1, angitt i Innstillinger › Radio (av på bånd med transverter)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Alltid</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Aldri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Dobbeltklikk på en dekoding for å dreie antennen til dens asimut. Åpner Innstillinger › Ekstra › Rotor.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotoren (protokoll, adresse, port, HOT A/B) angis i Innstillinger › Ekstra › Rotor.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Rotator settings…</source>
+        <translation>Rotorinnstillinger…</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedisjon (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>Av (vanlig FT8)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>Vanlig FT8: ingen Fox og ingen Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Jeg kaller en DXpedisjon som bruker Fox-modus</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>Jeg kaller en DXpedisjon som bruker SuperFox-bølgeformen</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>Jeg er DXpedisjonen: jeg svarer flere Hounds samtidig</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>Jeg er DXpedisjonen og sender SuperFox-bølgeformen</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>Bare i FT8 (bytter til FT8). Slår av Aktiver Tx.</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox og Hound: hva som er på nå; klikk for å velge</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>Fox og Hound kan ikke endres under sending. Stopp sendingen først.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>Aktiver Tx er på, eller en QSO pågår.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>En QSO med %1 pågår.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox er DXpedisjonsstasjonen: du svarer flere Hounds samtidig, borte fra den vanlige FT8-frekvensen. Bruk den bare hvis du er DXpedisjonen.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox er DXpedisjonsstasjonen med SuperFox-bølgeformen: Hounds må bruke SuperHound. Bruk den bare hvis du er DXpedisjonen, borte fra den vanlige FT8-frekvensen.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>Ingen verifiseringsnøkkel (OTP) er satt i innstillingene: Hounds kan ikke verifisere signalet ditt.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>Aktiver Tx blir slått av. Fortsette?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox og Hound av. Aktiver Tx er av.</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 er bare for FT8: av i %2. Aktiver Tx er av.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 på. Aktiver Tx er av.</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Multi Answer virker ikke med Fox eller SuperFox: den slås på igjen med vanlig FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer av mens Fox er på: den slås på igjen med vanlig FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer på igjen (Fox av). Aktiver Tx er av.</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>Aktivt, vises ikke her: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Undermodus %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>Disse kommandoene fra vanlig visning er skjult i denne visningen, men virker fortsatt med disse verdiene. Endre dem i vanlig visning eller MSHV-visningen. Klikk for å skjule denne merknaden.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Multi Answer slås av mens Fox er på; den slås på igjen med vanlig FT8.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Disken nesten full (%1 MB ledig): %2 lagrede WAV-filer eldre enn én dag ble slettet (%3 MB). WAV-filene fra det siste døgnet beholdes.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Disken nesten full (%1 MB ledig). Det finnes ingen lagrede WAV-filer eldre enn én dag å slette: frigjør plass på disken.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>Sendingen er stoppet</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>NBMODES svarte ikke på mer enn 15 s under sendingen: PTT og lyd ble frigitt og Aktiver TX slått av. Kontroller radioen, og aktiver så TX igjen for hånd.</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>Vis modus- og båndlinjene</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP bærebølger (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Faste bærebølger (birdies, spurs) inne i lydbåndet finnes fra gjennomsnittsspekteret og fjernes med smale notch-filtre før dekoderen (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 som sparer pingene (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Bare korte impulser (opptil ca. 8 ms) langt over støyen blankes; en lengre stigning som et ping blir urørt (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Andre FSK441-dekoder (N), valgfri, av som standard</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>Ingen klikk (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: ping kortere enn omtrent 25 ms med samme energi over hele båndet og uten de 4 FSK441-tonene (bredbåndede klikk, f.eks. en termostat) forkastes før dekoding, i MSHV og i «N». Et museklikk dekoder alltid. Hver og en skrives i den detaljerte loggen som IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>A priori-filteret; statistikk og tilbakeholdte linjer finnes i Verktøy › A priori-benchmark</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (bare CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: korte meldinger fra andre (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodingsdybde</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>AP-linjer</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Bare a priori-dekodinger svakere enn dette holdes tilbake</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Driftgjenvinning</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, fra 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Tilpass dekoderen til PC-en</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>direkte</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Kandidatuttynning (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Hvilke MSK144-dekodere som kjører</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: korte meldinger fra andre</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>med SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Bare innenfor radioens RX-filter</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 med og uten</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, AGC-kompensasjon</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2 som sparer pingene</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP bærebølger</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Ingen klikk</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, lokatorer, kontinenter</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Bare nye</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>med Filtre på</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>slår av Filtre</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>på dette båndet</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Kontaktet = hele båndgruppen</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF og opp</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signalrensing</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Linjer som vises</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-visning (det viktigste for FT8)</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>For 1024x768-skjermer: Båndaktivitet i full høyde med minst 39 linjer, til høyre RX-frekvens, DX Call og lokator, Tx1-Tx6 og de viktigste knappene. Spektrum, Multi Answer og de andre kommandoene ligger i ☰-menyen eller i egne vinduer</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>Tune, Dekod, Slett, Hold Tx-frekv. og Generer standardmeldinger</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Mer…</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX i FT4 mens du er i FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klikk: gå dit i FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Ett klikk bytter frekvens og modus samtidig; Aktiver Tx slås aldri på. Høyreklikk: skjul denne stasjonen i 30 minutter.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 i FT4: fullfør pågående QSO først</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Følsom FT4-motor: automatisk</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Slår seg på selv når FT4-dekodinger blir raskt ferdige på denne PC-en, og av så snart en kommer for sent. Krysser du av eller fjerner krysset for den følsomme motoren selv, slås dette av.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call av: %1 kalt i hele Tx-vakthundens tid</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Gå selv tilbake til CQ etter en QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>I Q65: hvis du kalte CQ, slås Aktiver Tx på igjen med CQ etter QSO-en. Programmet sender av seg selv. Stopp Tx stopper det, og Tx-vakthunden teller videre</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Tøm DX-kallesignal og Tx1-Tx5 etter QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>I Q65: når QSO-en er i loggen og avsluttet med 73, tømmes kallesignal, lokator og Tx1-Tx5 av seg selv</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 kaller deg: dobbeltklikk for å svare, eller velg «%2», så svarer NBMODES selv</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Flere dekodinger på den lille skjermen</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Tettere linjer</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17804,6 +22668,449 @@ Dette kan ikke angres.</translation>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Inverterende transponder: opplinken må sendes i LSB (sett Innstillinger › Radio › Modus til «Ingen» og sett TX-VFO-en i LSB/LSB-D på riggen), ellers kommer FT8-tonene opp ned.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>QO-100 bred visning</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>Den brede visningen krever mottak fra SDR: kryss av «Bruk QO-100» og «Motta fra SDR» i Innstillinger › QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>split av</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>Dekoding:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>Bare FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>Bare FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>TX-motor:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>TX her</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>bare lytting · dobbeltklikk for å sende i %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · radio %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · beacon %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Båndrotasjonslytting (bare RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Bytter bånd hver N. periode, etter natt, dag og gråsone på lokatoren din. Sending er sperret så lenge den er på.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Båndrotasjonslytting (bare RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Båndrotasjonslytting</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Angi lokatoren din i Innstillinger › Generelt: den trengs for soloppgang og solnedgang.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Båndrotasjonslytting på: sending sperret</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Båndrotasjonslytting av</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Båndrotasjonslytting (bare RX): sending sperret</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Båndrotasjonslytting: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>ikke bekreftet på LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO sendt, %1 står fortsatt i køen</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: opplasting mislyktes, %1 QSO i køen — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Stasjonskontroll…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Skrivebeskyttet kontroll: COM-porter, lydkort, andre radioprogrammer, Windows-klokken, UDP til loggen, og hva som er endret siden en økt som virket</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx sperret: instansen «%1» i låsegruppen «%2» sender. Tx starter når den er ferdig, hvis det fortsatt er tid, ellers i neste Tx-periode.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx stoppet: en annen instans i låsegruppen «%1» tok over mens denne var fastlåst.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Lås TX mellom instanser</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>For to eller flere NBMODES-instanser (startet med --rig-name) som deler antenne, forsterker eller bånd: en instans starter aldri å sende mens en annen instans i samme låsegruppe sender. Slå det på i alle instanser som skal delta. Hvis en instans avsluttes unormalt, frigis låsen straks; hvis den henger, etter %1 s. Bare på denne PC-en, uten nettverk.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokker TX hvis en annen instans sender</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Bare instanser med samme gruppe blokkerer hverandre (store bokstaver og mellomrom på slutten teller ikke)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Låsegruppe:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Nå: låsen er ikke tilgjengelig på denne PC-en.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Nå: ingen instans i gruppen «%1» sender.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Nå: denne instansen sender (gruppe «%1»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Nå: «%1» sender (gruppe «%2»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Lås TX mellom instanser…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>NBMODES-instanser i samme låsegruppe sender aldri samtidig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Advarsel: Tx-låsen mellom instanser er ikke tilgjengelig på denne PC-en: denne instansen sjekker ikke de andre.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx venter: det er instansen %1 i låsegruppen «%2» sin tur, denne sendte sist.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Lag støttepakke…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>En .zip til IC8TEM med den detaljerte loggen, innstillingene uten passord og en beskrivelse av PC-en. Ingenting sendes.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air-aktivatorer (api.pota.app), leses hvert 90. s så lenge dette vinduet er åpent</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>grønne rader = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA-spot av %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Tapte CQ: den CQ-en ble hørt i %1, nå er modusen %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Tapte CQ: den CQ-en ble hørt på %1, nå er båndet %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX i ledig hull: ikke under sending</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX i ledig hull: bare i FT8 og FT4 (ikke som Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX i ledig hull: ingen dekodinger ennå på dette båndet</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX i ledig hull: ingen ledig plass på minst %1 Hz, Tx blir på %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: midten av ledig hull %2-%3 Hz (dekodinger fra de siste %4 periodene)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX i det bredeste ledige hullet</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Flytter Tx-frekvensen til midten av det bredeste ledige strekket mellom 250 og 2950 Hz, ut fra dekodingene i de siste 4 periodene (FT8, FT4). Bare når du ber om det: aldri av seg selv.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx i det bredeste ledige hullet (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx i det bredeste ledige hullet</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Tapte CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Hvem som kalte CQ og ikke er i loggen på det båndet: kallesignal, bånd, siste SNR, antall ganger hørt, hvor lenge siden. Samler bare mens vinduet er åpent.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Skjul faste bærebølger (innlært maske)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Lærer lydfrekvensene med fast bærebølge (den blir værende når du bytter radiofrekvens) og tegner dem på støynivå i fossefallet. Bare tegningen: dekoderne får lyden uendret. Masken slår seg av selv når bærebølgen forsvinner, og beholdes mellom oppstarter.</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: maks. dekodinger per periode</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 stopper etter så mange dekodinger i én periode (som MSHV «Max decoded signals»): på trege maskiner blir dekoderen ferdig i tide. Alle = ingen grense</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: linje for perioder uten dekodinger</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>I Båndaktivitet merker en stiplet linje «ingen dekodinger» hver mottaksperiode uten noe dekodet (som MSHV). Ikke for sendeperioder eller perioder utelatt fra mottak</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Varsle ved anrop til en stasjon som allerede er kontaktet (bånd og modus)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Etter dobbeltklikk på en dekoding sier statuslinjen om kallesignalet allerede er i loggen på dette båndet og denne modusen. Bare et varsel: anropet går som vanlig</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Daglig kopi av loggen (siste 14 dager)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Hver dag, og deretter hver time, kopieres ADIF-loggen og wsjtx.log til mappen log-copies (én mappe per dag, de 14 siste beholdes)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Åpne mappen med loggkopier</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Åpne mappen med krasjrapporter</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Eksporter NBMODES-innstillinger til fil…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Skriver alle innstillinger til en .ini-fil, uten passord og tjenestenøkler</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Importer NBMODES-innstillinger fra fil…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Leser en fil laget med «Eksporter NBMODES-innstillinger»: verdiene gjelder ved neste start</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Varsle hvis ALC holder seg over halv skala</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Hvis radioens ALC under TX holder seg over 50 % i 3 sekunder, varsler statuslinjen én gang per sending: senk Vol TX (digitale moduser bør ikke bruke ALC). Krever effekt og SWR fra CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Varsle hvis effekten faller under halvparten</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Hvis effekten lest fra radioen under TX holder seg under halvparten av forrige sending på dette båndet i 3 sekunder, varsler statuslinjen én gang: kontroller antenne, forsterker og kabler</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Send 73 etter RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>På (vanlig): etter min R+rapport og DX-ens RR73 sendes én 73. Av (som MSHV): QSO-en logges ved RR73, og sendingen stopper uten 73. FT8, FT4, FT2 og Q65; ikke ved spesielle aktiviteter eller Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>NBMODES lukket med krasj sist: rapport lagret (Fil › Logg › Åpne mappen med krasjrapporter)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>ingen dekodinger</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Eksporter NBMODES-innstillinger</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Innstillinger (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Kunne ikke skrive %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Innstillinger eksportert: %1 verdier (passord og nøkler utelatt)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Importer NBMODES-innstillinger</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>Ingen innstillinger funnet i %1</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 verdier tas i bruk ved neste start av NBMODES (passord, vindusposisjoner, andre konfigurasjoner, mapper, radioporter, lydkort, kallesignal og lokator røres ikke). Fortsette?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Lukk og start NBMODES på nytt for å ta i bruk innstillingene.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC på %1%: senk Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Effekt %1 W, under halvparten av forrige sending (%2 W): kontroller antenne og kabler</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 er allerede i loggen på %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Fri split: radioen brukes bare til PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Programmet sender ingen TX-frekvens til radioen: velg Innstillinger › Radio › Radio «None» med PTT DTR eller RTS på radioens COM-port (eller VOX), Split-drift «None», og still radioen for hånd. Frekvensen som vises og logges, er den i paret, f.eks. QO-100: RX 10489.540, TX 2400.040 MHz (radio på 432.040 MHz med en 1968 MHz oppkonverter).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Fri split: radioen er bare PTT. Innstillinger › Radio: Radio «None» og PTT DTR eller RTS på radioens COM-port (eller VOX), Split-drift «None». Programmet sender ingen TX-frekvens: still radioen for hånd slik at den sender på opplinken %1 MHz på skalaen (radioens skala = opplink minus oscillatoren i oppkonverteren, f.eks. 2400.040 − 1968 = 432.040 MHz). Frekvensen som vises, er nedlinken: «OK og gå til RX-frekvens» setter den på %2 MHz. QSO-en logges på opplinken (FREQ/BAND) med nedlinken i FREQ_RX/BAND_RX; sending avvises bare hvis opplinken faller utenfor transponderen.</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17811,6 +23118,326 @@ Dette kan ikke angres.</translation>
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>Veiledet test av IC-7300 (HF)…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT over USB</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>Koble IC-7300 til med USB-kabelen. Innstillinger › Radio: radio «Icom IC-7300» (Hamlib 3073), radioens COM-port, 115200 baud; på radioen: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Trykk «Test CAT».</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>Knappen «Test CAT» blir grønn, og hovedvinduet viser radioens frekvens.</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>Lesing av frekvens (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>Drei radioens hovedknapp til 14.074 MHz.</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>Frekvensen i hovedvinduet følger knappen innen omtrent ett sekund.</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>Skriving av frekvens (40 m og 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>Velg 40 m i båndlisten i hovedvinduet, så 20 m.</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>Radioen går til 7.074.00 og så til 14.074.00, uten feilmelding.</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>Modus USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>Innstillinger › Radio › Modus: «Data/Pkt». Bytt bånd én gang så modusen sendes.</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>Radioens display viser USB-D (USB med D for DATA), ikke vanlig USB.</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT over CAT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>Koble til en kunstlast eller avstemt antenne, og sett radioens RF-effekt lavt (10 %). Innstillinger › Radio › PTT-metode: CAT. Trykk «Test PTT» selv, og trykk igjen for å stoppe.</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>Radioen går til TX (rødt TX-lys) og tilbake til RX når du trykker på knappen igjen.</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>Test PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>Lese og stille RF-effekt</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Se på glideren «Effekt» ved siden av Vol TX (vises bare når radioen oppgir RF-effekten). Flytt den til 10 %.</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>Glideren starter på radioens RF POWER-verdi; etter at du har flyttet den, viser radioen 10 % (ingen sending trengs).</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>RX-lydnivå</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>Innstillinger › Lyd › Inngang: radioens «USB Audio CODEC». Lytt på 14.074 MHz når båndet er åpent.</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>Nivåmåleren nede til venstre holder seg mellom 30 og 60 dB (grønn); fossefallet viser FT8-signalene.</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>Tune med lav effekt i en kunstlast</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>Kunstlast tilkoblet, RF-effekt 10 %. Trykk «Tune» selv; trykk igjen for å stoppe.</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>Radioen sender en bærebølge på omtrent 10 W i valgt tid og stopper så; SWR nær 1.</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>Tune</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC på null</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>Vis ALC-måleren på radioen (METER-tasten) under Tune. Senk Vol TX (eller radioens USB MOD Level) til ALC-søylen forsvinner.</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC på null med stabil effekt: det sendte signalet er rent.</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>FT8-dekodinger på 14.074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>Modus FT8, bånd 20 m (14.074 MHz), F Tol på maksimum. Vent to perioder.</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>Linjer vises i Båndaktivitet innen 30 sekunder.</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>DT for dekodingene</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>Se på DT-kolonnen i de dekodede linjene.</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>De fleste stasjoner ligger mellom -0,5 og +0,5 s; hvis ikke, synkroniser PC-klokken.</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>Fullstendig FT8-QSO med Auto Seq</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Auto Seq på. Dobbeltklikk en CQ og trykk «Aktiver Tx» selv; svar som vanlig.</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>Sekvensen når RR73/73 av seg selv, og vinduet Logg QSO åpnes.</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Aktiver Tx</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>TX-vakthund</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>Innstillinger › Generelt › Tx-vakthund: kort tid for testen (f.eks. 2 min). Kall CQ med «Aktiver Tx» selv og vent uten å røre noe.</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>Når tiden er ute, stopper TX av seg selv, og vakthundmeldingen vises.</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>Høyreklikk på Aktiver Tx (hold anropet)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>Med et kallesignal i DX Call-feltet, høyreklikk «Aktiver Tx».</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>Kallesignalet holdes: du kaller det i vakthundens tid, deretter venter programmet igjen uten å kalle.</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Fake It</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>Innstillinger › Radio › Split-drift: «Rig», så «Fake It». Send selv hver gang med «Tune» med TX-frekvensen over 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>«Rig»: radioen bruker VFO B til TX. «Fake It»: radiofrekvensen flytter seg under TX. I begge tilfeller holder lydtonen seg mellom 1500 og 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>Frekvens etter båndbytte</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>Gå til 40 m, så 20 m, så tilbake til 40 m med båndlisten.</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>Radioen kommer tilbake til 7.074.00 i USB-D hver gang; ikke feil bånd, ikke feil modus.</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>BESTÅTT</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>IKKE BESTÅTT</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>HOPPET OVER</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>IKKE GJORT</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>Veiledet test av IC-7300 (HF) i NBMODES-IC8TEM</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>Versjon: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>Dato: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>Bestått %1, ikke bestått %2, hoppet over %3, ikke gjort %4 (av %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>Testen sender aldri av seg selv: hver sending ble startet av operatøren.</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>Forventet: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>Merknad: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>Veiledet test av IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>Testen styrer ikke radioen og sender aldri: hver sending starter du med knappen nevnt i trinnet. Bruk en kunstlast eller avstemt antenne og lav effekt.</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>Hva du skal gjøre</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Forventet resultat</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>Merknad (valgfri)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>Hva du så: COM-port, avleste verdier, meldinger…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>Bestått</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Ikke bestått</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Hopp over</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>Lagre rapport</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>Rapporten kunne ikke lagres i %1</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>Rapport lagret: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>Trinn %1 av %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>Dette trinnet krever sending. Start den selv med «%1» i hovedvinduet, og stopp den selv: testen sender aldri.</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>Avhenger av et trinn som ikke ble bestått: %1. Du kan gjøre det likevel eller hoppe over.</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>Bestått %1 · ikke bestått %2 · hoppet over %3 · gjenstår %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>testen er fullført</translation>
     </message>
 </context>
 <context>
@@ -17829,6 +23456,16 @@ Dette kan ikke angres.</translation>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(CQRLOG må være åpen, eller eksporter til ADIF og importer .adi-filen i stedet.)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Importen stoppet fordi NBMODES lukkes: ingenting ble skrevet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>NBMODES-loggen er i bruk av et annet program: ingenting ble skrevet, prøv igjen.</translation>
     </message>
 </context>
 <context>
@@ -17875,6 +23512,11 @@ Dette kan ikke angres.</translation>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>SSL/TLS-feil i nettverket</translation>
+    </message>
+    <message>
+        <location filename="../Network/NetworkAccessManager.cpp" line="1"/>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Denne forespørselen ble ikke utført. Etter «Ignorer» går de neste gjennom: hvis du ba om den selv, gjenta den.</translation>
     </message>
 </context>
 <context>
@@ -18079,16 +23721,6 @@ Dette kan ikke angres.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafikkort: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8-dekoder: superldpc, rask AVX2-bygg</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8-dekoder: superldpc, SSE2-bygg for prosessorer uten AVX2 (samme dekodinger, litt tregere)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -18298,6 +23930,120 @@ Dette kan ikke angres.</translation>
         <location filename="../widgets/NbmPingDisplay.cpp" line="224"/>
         <source>click to decode anyway</source>
         <translation>klikk for å dekode likevel</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>kan ikke skrive til %1: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>velg radioens serieport i Innstillinger &gt; Radio</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>kan ikke åpne %1: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>serieporten er lukket</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: kan ikke lese «%1» (eksempel: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, nettverk)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: kan ikke lese «%1» (eksempel: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: skriv mottakerens adresse i File eller DLL (eksempel: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR-lyd</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: for mange brukere, alle kanaler er opptatt; nytt forsøk om 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: passordet avvist, eller ingen ledig kanal uten passord (pwd= i File eller DLL); nytt forsøk om 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: mottakeren er nede eller oppdateres; nytt forsøk om 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: mottakeren sender til en annen adresse (%1): skriv den i File eller DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: tidsgrensen til mottakeren er nådd (%1); nytt forsøk om 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: forsinkelse %1 s er for mye for FT8 (over 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: mottakeren sender ingen GPS-tid, DT ikke korrigert (skriv ritardo= i File eller DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: nettverksforsinkelse %1 s er for mye for FT8 (over 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz er utenfor mottakerens område (0-30 MHz)</translation>
+    </message>
+    <message>
+        <source>OOB</source>
+        <translation>OOB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="237"/>
+        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation>tegnet av CPU: mindre enn 3 GB RAM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="1"/>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>tegnet av CPU (Auto på macOS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>tegnet av CPU: med dette grafikkortet fortsatte GPU-fossefallet å bruke mer minne</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC ikke bekreftet på LoTW</translation>
     </message>
 </context>
 <context>
@@ -19107,6 +24853,11 @@ Feil(%2): %3</translation>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>Oppstartsinformasjon for NBMODES-IC8TEM. Esc for å lukke.</translation>
     </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>Ikke vis dette igjen</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -19567,6 +25318,16 @@ Eksempel: radio på 144 MHz for å vise 10368 MHz → offset −10224 MHz.</tran
         <source>TCI connection lost during transmission: transmission stopped</source>
         <translation>TCI-forbindelsen gikk tapt under sending: sendingen stoppet</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="392"/>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>TCI-serveren på %1 godtar tilkoblingen og lukker den straks: kontroller TCI-porten i ExpertSDR/Thetis, eller om et annet program bruker den</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: SDR-programmet kunne ikke startes (trykk Start/Power i ExpertSDR/Thetis)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -19574,6 +25335,10 @@ Eksempel: radio på 144 MHz for å vise 10368 MHz → offset −10224 MHz.</tran
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>Uventet riggfeil</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>satellittmodus er på, men det er ingen sendefrekvens</translation>
     </message>
 </context>
 <context>
@@ -20012,6 +25777,64 @@ Eksempel: radio på 144 MHz for å vise 10368 MHz → offset −10224 MHz.</tran
         <source>Read Palette</source>
         <translation>Les palett</translation>
     </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Kallesignaler over signalene (FT8 og FT4)</translation>
+    </message>
+    <message>
+        <source>Controls</source>
+        <translation>Kontroller</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="393"/>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: et klikk på en kallesignaletikett setter også Tx-frekvensen til det signalet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="396"/>
+        <source>Tx on call</source>
+        <translation>Tx ved anrop</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Skala</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>Skaler spekteret etter medianverdien.</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Linjer og tid</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>RX- og TX-linjer på fossefallet, og hvor tiden skrives. Også med høyreklikk på denne linjen og i ☰ › Vis.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>RX- og TX-linjer: full høyde</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>RX- og TX-linjer: bare øverst</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>RX- og TX-linjer: ingen, heller ingen etiketter</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Tid: til venstre</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Tid: til høyre</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Tid: ingen</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -20195,6 +26018,16 @@ Eksempel: radio på 144 MHz for å vise 10368 MHz → offset −10224 MHz.</tran
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>Laster historikk… Tidligere resultater brukes til lastingen er ferdig.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Ikke nok minne til å lese loggen: kontaktene som allerede er lastet, forblir i bruk, nytt forsøk om %1 min.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Ikke nok minne til å lese loggen: nytt forsøk om %1 min.</translation>
     </message>
 </context>
 <context>
@@ -23055,6 +28888,43 @@ Høyreklikk for å sette inn og slette.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Når du lukker NBMODES og bekrefter avslutningen, slås radioen av via CAT. Aldri under en sending eller med TX aktivert, etter en CAT-feil eller et krasj, når CAT starter på nytt, ved bytte av profil eller oppdatering, eller mens NBMODES deler radioen (Rigctl- eller TCI-server). Hamlib og innebygd CAT på en seriell port eller USB-port; ikke TCI eller nettverksradioer. Av som standard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Slå på radioen ved oppstart</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ved den første CAT-tilkoblingen etter at NBMODES har startet, slås radioen på via CAT. Hamlib (radioer som støtter det), native Kenwood/Yaesu CAT og TCI. Mange radioer mister USB-porten når de er av: da kan bare en serieport eller en nettverksforbindelse slå dem på. Av som standard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Slå av radioen ved lukking</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Logg mottaksfrekvensen på skalaen (for eksempel 144.174 MHz) i stedet for skala + TX-lydfrekvens (144.176 MHz). Samme verdi går til ADIF-loggen, UDP og nettloggene. Satellitt- og crossband-QSO-er beholder opplink- og nedlinkfrekvensen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Logg skalafrekvensen (uten lyd)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>Identifiser som WSJT-X over UDP</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP-meldinger med klientnavnet WSJT-X i stedet for NBMODES-IC8TEM, for loggprogrammer som bare godtar meldinger fra WSJT-X (prøv hvis loggprogrammet ikke mottar noe fra dette programmet). Ikke bruk det mens WSJT-X sender til samme server: de to programmene ville se ut som ett.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>Fritekstfraser (som i dag, menyen for Tx-linjene)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23169,6 +29039,115 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
         <translation>Feil i delt minne</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1804"/>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Dekoderen fra forrige økt kjører fortsatt</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1805"/>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES lukket uten å stoppe den. Vent ett minutt og start NBMODES igjen. Hvis det skjer igjen, start datamaskinen på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>Forrige %1 lukker fortsatt: venter til den er ferdig...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Ikke vent</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 kjører allerede, men den kopien svarer ikke (den kan ha hengt seg under lukking).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 lukker fortsatt: den kan holde på å lagre filene sine eller fullføre en QSO-import.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Vent ett minutt og start den så igjen. Å tvinge den lukket nå kan etterlate loggen halvskrevet.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«Lukk den fastlåste kopien og start normalt» lukker den slik Oppgavebehandling ville gjort og starter med dine vanlige innstillinger.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«Lukk den fastlåste kopien og start normalt» lukker den og starter med dine vanlige innstillinger.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Den fastlåste kopien kunne ikke lukkes. Start datamaskinen på nytt, og start så %1 igjen.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Hvis du ikke ser vinduet til kopien som allerede er åpen, vent ett minutt: den kan fortsatt holde på å starte. Hvis ingenting vises, lukk denne meldingen, avslutt %1 (prosess %2) i Oppgavebehandling og start %3 igjen.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Hvis du ikke ser vinduet til kopien som allerede er åpen, vent ett minutt: den kan fortsatt holde på å starte. Hvis ingenting vises, lukk denne meldingen, trykk Option-Command-Esc, velg %1 i listen, klikk Tving avslutning og start den igjen.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Hvis du ikke ser vinduet til kopien som allerede er åpen, vent ett minutt: den kan fortsatt holde på å starte. Hvis ingenting vises, lukk denne meldingen, avslutt prosess %1 (systemovervåker, eller kill -9 %1) og start %2 igjen.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Lukk den fastlåste kopien og start normalt</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Ny instans for en annen radio...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows kan ikke lukke den fastlåste kopien (%1): den holdes inne i driveren for radioens port.
+
+Trekk ut radioens USB-kabel i noen sekunder (eller slå radioen av), koble den til igjen og start %2 på nytt. Hvis den fortsatt henger, start Windows på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 er allerede åpen.
+
+For å bruke en annen radio samtidig, gi denne instansen et navn (f.eks. IC9700). Den starter med en kopi av innstillingene dine, uten radio: velg radio i Innstillinger › Radio. Neste gang kan du starte den direkte med  -r &lt;name&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Innstillingsfilen var skadet (trolig ble PC-en slått av mens den ble lagret).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES har selv satt tilbake den siste gode kopien av innstillingene dine. Kontroller radio- og lydinnstillingene; endringer gjort etter den kopien kan mangle.
+
+Den skadde filen er beholdt som:
+%1</translation>
     </message>
 </context>
 <context>
@@ -23511,6 +29490,11 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 kallesignaler — %2. Den forrige ligger i CALL3.bak.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="660"/>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>%1 kan ikke leses nå, kanskje bruker et annet program den. Ingenting ble endret: det prøves igjen senere.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -23700,6 +29684,11 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <source>Name</source>
         <translation>Navn</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>Ikke funnet på QRZ.com</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23751,6 +29740,42 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>serveren blokkerer innlogginger i %1 s: prøver igjen senere</translation>
     </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>lukket av serveren</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>svarer ikke</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>svarer ikke (tilkoblet, men serveren er taus)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>serveren avviser tilkoblingen: prøv et annet cluster</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>tilkoblingen tapt: ingen data fra serveren</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 svarer ikke: bruker reserveserveren %2</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(skjult)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(ikke sendt: ikke tilkoblet)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(ikke sendt: ikke innlogget)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>
@@ -23761,13 +29786,13 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Én rad per FT8-periode: hvor hver dekoding kom fra. De tre gjennomgangene i WSJT-X 3.3.0-beta8 finnes bare med den entrådede dekoderen; SD, superldpc, BP+OSD og FT8S bare med den flertrådede dekoderen. «Andre» = driftgjenoppretting, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Én rad per FT8-periode: hvor hver dekoding kom fra. De tre gjennomgangene i WSJT-X 3.3.0-beta8 finnes bare med den entrådede dekoderen; SD, BP+OSD og FT8S bare med den flertrådede dekoderen. «Andre» = driftgjenoppretting, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Kolonnene følger rekkefølgen dekoderne trer inn i (1°, 2°…): flertrådet = BP+OSD (JTDX), deretter superldpc (Decodium) når BP og OSD feiler, deretter SD (MSHV), deretter FT8S (JTDX, bare i en QSO). I en QSO tar SD og FT8S også en rask første titt på DX-signalet. Kolonnene for dekoderen som ikke er i bruk, står til høyre, med «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Kolonnene følger rekkefølgen dekoderne trer inn i (1°, 2°…): flertrådet = BP+OSD (JTDX), deretter SD (MSHV), deretter FT8S (JTDX, bare i en QSO). I en QSO tar SD og FT8S også en rask første titt på DX-signalet. Kolonnene for dekoderen som ikke er i bruk, står til høyre, med «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23828,11 +29853,6 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
@@ -23911,6 +29931,21 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: ny DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: ny på %2 (kontaktet på %3, bekreftet på Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: bekreftet på %2 (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC kontaktet %1, bekreftet %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24212,6 +30247,18 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <source>new on the band</source>
         <translation>ny på båndet</translation>
     </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Lik poengsum: først den banen som er mest åpen nå (UTC-tid, bånd, avstand, dag/natt i begge ender)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>Bare DXCC som ikke er bekreftet på LoTW (bekreftelser lest fra loggen eller LoTW-rapporten)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>Liten bonus til den som blir sterkere, trekk til den som fader ut (SNR-trend)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -24325,6 +30372,10 @@ PTT går via CAT.</translation>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
         <translation>(lagret i systemnøkkelringen)</translation>
+    </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>Sett modulasjonsinngangen for DATA-modusen i bruk til LAN på radioen (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, fabrikkinnstilling ACC), ellers sender den uten lyd.</translation>
     </message>
 </context>
 <context>
@@ -24838,6 +30889,30 @@ PTT går via CAT.</translation>
         <source>Users</source>
         <translation type="vanished">Brukere</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>Skedforespørsel funnet i siste melding fra denne stasjonen: ett klikk setter DX Call, frekvens, modus, Tx-periode og starter skeden i NBMODES (ingenting sendes i chatten)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>jeg 1.</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>jeg 2.</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>Klar til sending: trykk Send (eller Enter) for å sende, eller tøm den</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Kall</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -24959,6 +31034,41 @@ PTT går via CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>legitimasjon mangler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>%1 QSO-er godtatt (Club Log behandler dem innen ett minutt)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>QSO avvist, lagt til side i uploads-rifiutati.adi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>ikke noe svar (%1), køen prøver igjen av seg selv</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>innloggingsopplysninger avvist (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>tjenesten ba om å stoppe (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>%1 QSO-er avvist på rad, kontroller kallesignal og innstillinger (siste svar: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log avviste QSO-ene til %1: kontroller at kallesignalet ligger på kontoen din, eller innloggingsopplysningene (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25328,6 +31438,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>UTC-dato ÅÅÅÅMMDD, eventuelt etterfulgt av ttmmss; skilletegn ignoreres.
 Vises i rødt når det ikke er en gyldig dato: da filtreres ingenting</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>Utdrag for én stasjon (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>Utdrag for OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>Stasjonens kallesignal (/P, /M og /QRP inkludert; med et annet prefiks eller suffiks bare det kallesignalet):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>Ingen QSO med %1 i loggen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSO-er med %1 (for OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 QSO-er med %2. Kopier linjene inn i stasjonens OQRS-skjema (eller QSL-managerens), eller lagre dem i ADIF eller CSV for å laste dem opp.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>Lagre ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>Lagre CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>Lagre ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>Lagre CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>Dette er selve loggfilen: velg et annet filnavn.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>Loggen brukes av et annet program: ingenting er endret, prøv igjen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>Sikkerhetskopien av loggen kunne ikke skrives (disken full?): loggen er ikke endret.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25380,6 +31565,53 @@ Vises i rødt når det ikke er en gyldig dato: da filtreres ingenting</translati
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF-manualen kunne ikke åpnes: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Håndbok</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Søk i håndboken (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Skriv ett eller flere ord, i hvilken som helst rekkefølge. Resultatene åpnes under denne linjen: Enter åpner det første, piltastene velger, Esc lukker. Den finner også menyoppføringene (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Forrige sted på denne siden der søkeordene forekommer</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Neste sted på denne siden der søkeordene forekommer</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Forbereder søkeindeksen…</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Meny</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Ingenting funnet for «%1». Prøv færre eller andre ord.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Ingen treff · %1 ms</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n treff for «%1» · Enter åpner, piltastene velger, Esc lukker · %2 ms</numerusform>
+            <numerusform>%n treff for «%1» · Enter åpner, piltastene velger, Esc lukker · %2 ms</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Hvor det er: ☰ › %1</translation>
     </message>
 </context>
 <context>
@@ -25502,6 +31734,54 @@ Vises i rødt når det ikke er en gyldig dato: da filtreres ingenting</translati
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Uten opplåsing gjelder grensene til LZ2HV: bare 1 spor i HF-delbåndene, i Q65 og på VHF i Europa, og bare standardprotokoll. Med «FT8 Activity» på: 1 spor og ingen SMSG. Med flere spor (FT8) deles effekten mellom dem, som hos Fox.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Logg Multi Answer-QSO-er automatisk, uten vinduet Logg QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Hver QSO går inn i loggen når den avsluttes (RR73/73), selv med «Spør meg om å logge QSO» på. En QSO logget de siste 10 minuttene (samme kallesignal, bånd og modus) logges ikke to ganger.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>together with the main log</source>
+        <translation>sammen med hovedloggen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>separate ADIF file</source>
+        <translation>egen ADIF-fil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Sammen: Multi Answer-QSO-er går inn i hovedloggen, UDP og nettloggene som vanlig.
+Atskilt: de går bare inn i en egen ADIF-fil, én per Multi Answer-økt (mappen MultiAnswer ved siden av loggen); ikke i hovedloggen, UDP, N1MM, Club Log, QRZ, Cloudlog eller eQSL. De teller fortsatt som kontaktet. Når du slår av Multi Answer, viser programmet hvor filen er.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer-logg</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Lik poengsum: først den banen som er mest åpen nå (UTC-tid, bånd, avstand, dag/natt i begge ender)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>DXCC som ikke er bekreftet på LoTW først (bekreftelser lest fra loggen eller LoTW-rapporten)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>I køen, en liten bonus til den som blir sterkere og trekk til den som fader ut (SNR-trend)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>De siste 4 passeringene for hver stasjon: +3 dB eller mer er stigende, -3 dB eller mindre er fading. Bare innen samme gruppe: «svar nå» og halvferdige QSO-er kommer fortsatt først. Ikke med «ankomstrekkefølge».</translation>
     </message>
 </context>
 <context>
@@ -25845,6 +32125,10 @@ Vises i rødt når det ikke er en gyldig dato: da filtreres ingenting</translati
         <source>server not found</source>
         <translation>server ikke funnet</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>nettverksfeil</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26173,6 +32457,97 @@ Vises i rødt når det ikke er en gyldig dato: da filtreres ingenting</translati
         <location filename="../widgets/NbmPingDisplay.cpp" line="1127"/>
         <source>RX excluded</source>
         <translation>RX utelatt</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>Sked</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Sked %1&apos;</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Sked: Tx-perioden (1./2.) forblir den som er valgt nå hele skeden, og etter minuttene til høyre slutter skeden av seg selv med Tx deaktivert. Oppgivelsen for tilfeldige QSO-er gjelder ikke under en sked</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>Skedens lengde: Tx deaktiveres når den slutter</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>Dec-nummeret svarer til den røde linjen på spekteret; ms-kolonnen er lengden på pinget, S = kort ping, L = langt ping (1 s eller mer); — = pinget ikke dekodet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>Også MSK144</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>Kjør også WSJT-X MSK144-dekoderen på samme lyd under mottak av denne modusen (MSK144-linjer i Båndaktivitet). Av: mindre CPU, bare denne modusen dekodes. Lagres per modus; i JT6M kjører den aldri</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Andre FSK441-dekoder (N), valgfri, av som standard. Den kjører etter MSHV på samme lyd og leter etter ping bare på de 4 tonene, med støyen fra periodens roligste sekund; bredbåndede klikk forkastes. CPU: ca. 20 ms per 30 s periode på en ny PC, noen ganger mer på en gammel. Linjer som bare den finner, merkes (N): de vises og logges, men driver ikke auto-sekvensen og teller ikke som hørt DX.</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Ingen klikk</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: ping kortere enn omtrent 25 ms med samme energi over hele båndet og uten de 4 FSK441-tonene (bredbåndede klikk, f.eks. en termostat) forkastes før dekoding, i MSHV og i «N». Et museklikk dekoder alltid. Hver og en skrives i den detaljerte loggen som IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blå</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Grå</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Klassisk</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>Farger i meteor scatter-visningen (bare tegningen, dekodingen endres ikke)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>Grønn linje for Rx-lydfrekvensen (midten av F Tol-vinduet) i visningen</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>Minste pingstyrke for dekoding i denne modusen (MSHV «S Limit»; ISCAT: «Sync»). Senk den for svake ping (flere dekodinger og flere falske linjer), øk den hvis støy gir for mange linjer. Lagres separat for JTMS, ISCAT og JT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26650,6 +33025,14 @@ Vises i rødt når det ikke er en gyldig dato: da filtreres ingenting</translati
         <source>Radio RF power</source>
         <translation>Radioens RF-effekt</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Effekt: stilles på radioen</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Denne radioen godtar ikke RF-effekten via CAT: still den på radioen. Med «Read and display PWR and SWR» avkrysset i Innstillinger &gt; Radio viser NBMODES utgangseffekten under sending, hvis radioen sender den.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
@@ -26672,6 +33055,253 @@ Vises i rødt når det ikke er en gyldig dato: da filtreres ingenting</translati
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>SDR-kilde «%1»: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>I/Q-fil ikke funnet: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>I/Q-filen er ikke en WAV-fil</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>I/Q-filen må være en 16-biters stereo WAV (I venstre, Q høyre)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>I/Q-filen er tom</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>I/Q-lydkortet «%1» ikke funnet</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>lydkortet «%1» godtar ikke 16-biters stereo ved %2 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>I/Q-lydkortet startet ikke</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>ugyldig TCI-adresse (f.eks. localhost:40001 eller localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>ExtIO-DLL-en er fortsatt opptatt: lukk den andre kilden som bruker den, eller start NBMODES på nytt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrWorker.hpp" line="1"/>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>mottakeren svarer ikke: lukk de andre programmene som bruker den, eller start NBMODES på nytt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>ExtIO-DLL-en svarer ikke (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>32-biters-broen for ExtIO-DLL-er er fra en annen NBMODES-versjon: installer NBMODES på nytt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>en annen DLL den trenger, mangler (ofte Visual C++-runtime)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>ExtIO-DLL-en stoppet I/Q-strømmen: start den igjen fra vinduet, eller åpne SDR-kilden på nytt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDRplay-mottakeren ble trukket ut eller har stoppet: kontroller USB-kabelen, og åpne SDR-kilden på nytt for å prøve igjen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>32-biters-broen for ExtIO-DLL-er mangler (%1): installer NBMODES på nytt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>32-biters-broen for ExtIO-DLL-er startet ikke: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>ExtIO-DLL-en sluttet å virke (feil 0x%1): åpne SDR-kilden på nytt for å prøve igjen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>denne ExtIO-DLL-en er 64-biters og denne NBMODES er 32-biters: den kan ikke lastes (bruk 64-biters NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>denne ExtIO-DLL-en er for en annen prosessor (PE-maskin 0x%1): den kan ikke lastes</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>ExtIO-DLL ikke lastet: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>DLL-en er ikke en komplett ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: enheten ikke funnet</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>ExtIO I/Q-format %1 støttes ikke</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: åpning mislyktes</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: strømmen startet ikke</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>FTDI D3XX-driver ikke funnet (FTD3XX.dll / libftd3xx): installer Icoms USB I/Q-pakke</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll i %1 inneholder ikke D3XX-funksjonene (gammel eller annen versjon): installer gjeldende FTD3XX.dll fra FTDI-nettstedet (siden D3XX Drivers) i %2, eller velg stien i File eller DLL for SDR-mottakskilden.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll (%1-bit) i %2 kunne ikke lastes: kopier %1-bit FTD3XX.dll fra FTDI-nettstedet (siden D3XX Drivers) til %3, eller velg stien i File eller DLL for SDR-mottakskilden.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Fant FTD3XX.dll (%1-bit) i %2: denne NBMODES er %3-bit og trenger %3-bit FTD3XX.dll (FTDI-nettstedet, siden D3XX Drivers). Kopier den til %4, eller velg stien i File eller DLL for SDR-mottakskilden.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>FTDI D3XX-driver ikke funnet (FTD3XX.dll). 1) Installer FTDI D3XX-driveren (Icoms USB I/Q-pakke eller FTDI-nettstedet, siden D3XX Drivers); 2) kopier %1-bit FTD3XX.dll til %2, eller velg stien i File eller DLL for SDR-mottakskilden; 3) koble IC-7610-porten [USB 2] med en USB 3-kabel.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>ingen D3XX-enhet: er IC-7610 koblet til porten [USB 2] med en USB 3-kabel?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>FTD3XXWU.dll som følger med NBMODES (FTDIs WinUSB-driver), ser heller ikke radioen: med driveren fra Icom-pakken trengs FTD3XX.dll.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>På Linux trenger en vanlig bruker også udev-regelen for USB 0c26:0029 (filen 99-icom-ic7610-d3xx.rules, se håndboken, «IC-7610 direct»).</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>porten [USB 2] kunne ikke åpnes</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>radioen godtok ikke å slå på I/Q (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>SDRplay API ikke funnet: installer den fra https://www.sdrplay.com/api/ (den følger ikke med NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: SDRplay-tjenesten kjører ikke</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>SDRplay API versjon %1 er for gammel (3.x trengs)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>ingen RSP tilkoblet</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP opptatt av et annet program</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams mislyktes</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: strømmen startet ikke</translation>
+    </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows ser ikke IC-7610 på porten [USB 2]: slå på radioen og koble porten [USB 2] direkte til en USB 3-port på PC-en, uten hub.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows ser IC-7610 på porten [USB 2], men har ingen driver for den. Slå av radioen, trekk ut [USB 2]-kabelen, installer Icoms USB I/Q-pakke (setup64.exe, eller setup32.exe på 32-biters Windows, i mappen drivers\icom-ic7610-usb-iq i NBMODES), koble til kabelen igjen og slå på radioen.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX-biblioteket ikke funnet: last det ned for dette systemet fra FTDI-nettstedet (siden D3XX Drivers) og kopier %1 til /usr/local/lib, eller velg stien i File eller DLL for SDR-mottakskilden.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>lukk HDSDR eller andre programmer som bruker I/Q fra IC-7610.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>radioen svarte NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>ikke noe svar; IC-7610 trenger fastvare 1.20 eller nyere.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q har stoppet (radioen av eller USB-kabelen trukket ut?). NBMODES prøver igjen hvert 5. sekund.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q er tilbake.</translation>
     </message>
 </context>
 <context>
@@ -27358,6 +33988,24 @@ Radioen kobles til på nytt når du trykker OK: sjekk PTT før du sender.</trans
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES starter alltid MSK144 med %2 Hz)</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>spektrum og dekoding starter fra %1 Hz: endre det med «Start» i spektrumvinduet</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>samme radio under et annet navn i NBMODES: kontroller modellen, og kryss så av</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 farger fra det andre temaet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>Meldingsfiltre</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27444,6 +34092,22 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Modes: View › Mode buttons</source>
         <translation>Moduser: Vis › Modusknapper</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Modus: velg fra listen (moduslinjen er skjult; vis den igjen i Vis › Vis modus- og båndlinjene)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Bånd: velg fra listen (båndlinjen er skjult; vis den igjen i Vis › Vis modus- og båndlinjene)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>I et lite vindu brettes kortene Status, Køer og lister og Mottaksvalg sammen for å gi plass til dekodingene: denne knappen viser dem igjen.</translation>
     </message>
 </context>
 <context>
@@ -27627,6 +34291,207 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
         <translation type="vanished">Dialfrekvenser i MHz adskilt med komma; alle må ligge innenfor SDR-båndet</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>I/Q-strøm: ikke tilkoblet, kobler til igjen av seg selv…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>I/Q-strøm: tilkoblet, men ingen samples, starter strømmen på nytt…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>I/Q-strøm: serveren sender mottaker %1, ikke den valgte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>I/Q-strøm: alle samples er null (er SDR-mottakeren på?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>I/Q-strømmen stoppet etter flere forsøk: lukk og åpne dette vinduet, eller SDR-mottakskilden, for å prøve igjen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>kanal %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>og %1 til</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>Utenfor SDR-båndet (%1-%2 MHz), ikke dekodet: %3.</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>Flytt SDR-senteret eller øk samplingsraten, eller fjern dem fra listen.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>Med TCI er senteret radioens DDS, og NBMODES kan ikke flytte det: flytt DDS på radioen eller øk TCI I/Q-samplingsraten, eller fjern dem fra listen.</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>TCI I/Q tilbyr bare 48000, 96000, 192000 og 384000 S/s: %1 S/s blir forespurt.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>Med TCI er senteret radioens DDS (NBMODES kan ikke flytte det): ved %1 S/s mottas bare kanaler med skalafrekvens fra %2 kHz under til %3 kHz over DDS.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>Med TCI er senteret radioens DDS, og NBMODES kan ikke flytte det: flytt DDS på radioen, eller fjern dem fra listen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="111"/>
+        <source>Source: %1</source>
+        <translation>Kilde: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="114"/>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>FT2-anropsfrekvenser (skala, USB). Ingen IARU-båndplan har dem ennå: de er standardene til Decodium (IU8LMC) og MSHV (LZ2HV). 40 m har to i bruk, 7.052 og 7.062</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="117"/>
+        <source>Add</source>
+        <translation>Legg til</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Legger den valgte FT2-frekvensen til i listen, med modusen FT2; trykk så Bruk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>Skalafrekvenser i MHz adskilt med komma; alle må ligge innenfor SDR-båndet. En frekvens kan følges av sine moduser, f.eks. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; uten modus brukes modusen valgt til høyre</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>Dobbeltklikk: still radioen dit og legg kallesignalet i DX Call · høyreklikk: spot til DX-clusteret · rødt: et anrop til meg, oransje: Wanted, fiolett: ny DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>Varsler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>Tøm</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>Tømmer begge listene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>Nye DXCC (skrivebords- og Telegram-varsler, etter reglene i Innstillinger › Varsler: høyst én gang hvert 10. minutt per land og bånd, sammen med Båndaktivitet) og Wanted-stasjoner (statuslinjen: én gang hvert 10. minutt per stasjon og bånd) også fra disse kanalene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>Send til andre programmer:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>Sender disse dekodingene til UDP-serveren i Innstillinger › Rapportering (WSJT-X-format, for GridTracker og loggprogrammer), som en egen klient «… - WIDE» med kanalfrekvensen, så radiofrekvensen ikke ser ut til å endre seg. Klienten vises med den første brede dekodingen; de ekstra UDP-destinasjonene får ikke disse linjene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>ALL_WIDE-fil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>Skriver disse dekodingene til ALL_WIDE_yyyymmdd.TXT (én fil per dag) ved siden av ALL.TXT. Med mange kanaler opptil 100 MB per dag: filer eldre enn 30 dager slettes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>DX cluster-server, port</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX cluster-server: «DX de»-spot av stasjonene dekodet her og av radioen, for N1MM+, DXLog, Log4OM… (koble loggprogrammet til 127.0.0.1 og denne porten). Samme stasjon på samme bånd spottes høyst hvert 5. minutt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>også fra nettverket</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Også andre datamaskiner i lokalnettet kan koble til (Windows kan be om å tillate det i brannmuren)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Hvorfor</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Hørt på</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>DX-varsler</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Bare DX som er verdt en QSO, én rad per stasjon med alle bånd og moduser den høres på, de viktigste først: ny DXCC, nytt bånd, ny modus, DXpedisjon, Wanted. En rad forsvinner etter 15 minutter uten å høre stasjonen, eller når QSO-en logges · dobbeltklikk: still radioen dit, i dens modus (FT8/FT4) · høyreklikk: spot den (alltid med bekreftelsesvinduet)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>ny DXCC</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>nytt bånd</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>ny modus</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedisjon</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Wanted</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>modus</translation>
+    </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>Med IC-7610 er senteret radioens Main-bånd, og samplingsraten er fast: still radioen nær dem, eller fjern dem fra listen.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27699,6 +34564,1719 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>De siste 20 korte varslene med klokkeslett: loggførte QSO-er, avslag, feil.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Bare Q65: leser flere svake signaler med liten Doppler-spredning og kallesignaler som ikke er kjent på forhånd, merket (B). Bruker litt mer CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Går tilbake til innstillingene fra en av de siste 7 dagene.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Treg PC: med den lette omtrent en fjerdedel av arbeidet og omtrent 5 % færre dekodinger.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>Viser eller skjuler modus- og båndlinjene; skjult har den blå linjen Modus- og Bånd-listene.</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Korrigerer tiden NBMODES bruker selv: fra NTP, eller fra DT i dekodingene når ingen NTP-server svarer. Windows-klokken endres ikke.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Går tilbake til PC-tiden som den er og slår av automatisk korreksjon.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>NTP-serveren PC-klokken sammenlignes med. Hvis den ikke svarer, prøves offentlige reserveservere.</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>Opptak, logger, lister, import og Innstillinger.</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>Det du ser på skjermen: vinduer, oppsett, farger.</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>Modus og mottak: hvor dypt det dekodes og hvilke linjer som vises.</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>FT8/FT4-hjelpemidler, EME, aircraft scatter, chat, cluster og separate vinduer.</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Crossband, stasjonsstyring, sendebeskyttelse, servere, kalibrering og tester.</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>Håndbøker, snarveier, oppdateringer og problemrapporter.</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>Bytt mellom lagrede sett av kallesignal, radio og innstillinger.</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>Hva programmet kan gjøre av seg selv: svare, kalle og sette stasjoner i kø. Automatiske sekvenser kan sende.</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>Svarer flere stasjoner som kaller deg, én etter en. Sender.</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>Hvor mange stasjoner som følges samtidig og hvor mange ganger det gjentas.</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>Ser etter ønskede stasjoner og kaller dem av seg selv. Sender.</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>Hva det skal jaktes på og hvor lenge det skal insisteres.</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>Venter på en valgt stasjon og kaller den så snart den høres. Sender.</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>Hvilken stasjon som besvares etter CQ-en din, og hvilken Wait and Pounce kaller. Sender.</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>Svarer etter CQ-en din også stasjoner som allerede er i loggen. Sender.</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>Vindu med kontaktede og manglende lokatorer og DXCC.</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>Kjør en DXpedisjon (Hound) eller vær DXpedisjonen (Fox).</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>Vanlig FT8, uten DXpedisjonsmodus.</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>Du kaller Fox i en DXpedisjon.</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>Du kaller en Fox som bruker SuperFox.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>Du er DXpedisjonen og svarer flere stasjoner samtidig. Sender.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>Du er DXpedisjonen med SuperFox-signalet. Sender.</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Slår på Hound av seg selv når en Fox høres.</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>Ser også etter et SuperFox-signal mens du er i vanlig FT8.</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>Åpner en innspilt WAV-fil og dekoder den i gjeldende modus.</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>Åpner og dekoder WAV-filen som følger den forrige, i samme mappe.</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>Dekoder etter hverandre alle WAV-filene som er igjen i mappen.</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>Hvilke lydopptak og tekstfiler som beholdes på disken.</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>Ingen opptak: mindre diskplass. Dekodingene blir i ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>Beholder WAV bare for perioder der noe ble dekodet.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>Beholder WAV for hver periode: godt til å studere signaler, men fyller disken raskt.</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>Ved start slettes ALLE filer eldre enn 30 dager i lagringsmappen, ikke bare opptak.</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>Etter hvor mange dager lagrede WAV-filer slettes. For alltid beholder dem, med mindre 30-dagers-oppføringen er avkrysset.</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>Sletter alle opptakene i lagringsmappen. De kan ikke gjenopprettes.</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>Hvordan ALL.TXT, filen med alle dekodinger, oppbevares: én fil, én per år eller én per måned.</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Én ALL.TXT: ved begynnelsen av hver måned (UTC) blir den gamle til ALL-yyyy-mm.TXT og en ny starter. Ingenting slettes.</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>En ny fil starter hvert år.</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>En ny fil starter hver måned: anbefalt hvis du dekoder mye.</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>Slutter å skrive dekodinger til disk: nye kommer ikke inn i dekodingshistorikken.</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>Sletter ALL.TXT-filen som er i bruk. Filer fra tidligere måneder eller år blir.</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>Hvor mye som skrives i programmets interne logg.</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>Skriver bare de viktige hendelsene.</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>Skriver mange flere detaljer: bare for å studere et problem.</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>Skriver ikke programmets hendelser.</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>Motta fra en SDR (også over nettverket) i stedet for lydkortet.</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>Alt om loggen: vindu, kopier, import, opplasting, Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>Vindu med QSO-ene i loggen: søk, rett, send.</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>En advarsel når du kaller en stasjon som allerede er kontaktet på dette båndet og denne modusen.</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>Tar en kopi av loggen én gang om dagen, for de siste 14 dagene.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>Åpner mappen med de daglige loggkopiene.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>Åpner mappen med rapportene som skrives når programmet lukker seg av seg selv: nyttig for å melde feilen.</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>Åpner NBMODES&apos; datamappe: wsjtx.log, ALL.TXT og de andre filene.</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>Åpner mappen som inneholder ADIF-loggen.</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>Kopierer QSO-er gjort med et annet program inn i NBMODES-loggen.</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>Sender hver QSO til nettloggene av seg selv. Krever internett.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>Så snart du lagrer en QSO, sendes den til QRZ.com. Krever nøkkelen til loggboken din.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>Så snart du lagrer en QSO, sendes den til Club Log. Krever Club Log-innloggingen din.</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Kontaktede og bekreftede land ifølge Club Log, og Telegram-varsler for de som mangler.</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>Skriver loggen for gjeldende contest i Cabrillo-format, til å sende til arrangøren.</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>Skriver Cabrillo-loggen for ARRL EME-contesten.</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>Tømmer contestloggen og starter på nytt. Eksporter Cabrillo først hvis du trenger den.</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>Sletter ADIF-loggen: QSO-ene og fargene for kontaktet-før forsvinner. Bare de daglige kopiene kan hente dem tilbake.</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>Sletter wsjtx.log, den enkle QSO-listen. ADIF-loggen endres ikke.</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>Lister brukt av programmet: ignorerte stasjoner, lokatorer, oppringere.</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>Legg til eller fjern kallesignaler du ikke vil se eller kalle.</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>Tømmer listen: ignorerte stasjoner blir synlige igjen.</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>Laster nå ned listen over kallesignaler og lokatorer brukt til avstand og peiling. Krever internett.</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Laster ned lokatorene og listen over LoTW-brukere selv én gang om dagen.</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>Slår opp hos G7VRD lokatorene til stasjonene som ikke sender den.</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>Sletter de lagrede sammensatte kallesignalene: nyttig hvis WSPR eller FST4W viser feil kallesignal.</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>Tømmer listen over nylig hørte Q65-stasjoner.</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>Hvor mye av den detaljerte loggen som beholdes, brukt til å forstå problemer.</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>Dager som beholdes i filen i bruk: færre dager, lettere fil.</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>Etter hvor mange dager arkiverte logger slettes.</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>Åpner mappen der NBMODES-verbose.log ligger.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>Åpner mappen med logger fra tidligere dager.</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>Kopierer kallesignal, lokator, radio og lyd fra et program som allerede er installert på denne PC-en.</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>Lagrer NBMODES-innstillingene dine til en fil, som kopi eller til en annen PC.</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>Laster NBMODES-innstillinger lagret tidligere i en fil.</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>Veileder deg trinn for trinn gjennom kallesignal, radio og lyd på nytt.</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>Kallesignal, radio, lyd, frekvenser, farger og alt annet.</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>Lukker NBMODES. En pågående sending stopper.</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>Søk i tidligere dekodinger i ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>Åpner det store vinduet med fossefall og spekter.</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>Viser pingene i meteor scatter-modusene (MSK144, FSK441…).</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>En andre meteor scatter-visning, for den andre mottakskanalen.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>Viser eller skjuler kontrollene for forsterkning, nullpunkt og hastighet i spekteret.</translation>
+    </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Grønne RX- og røde TX-linjer langs hele fossefallet eller bare et merke øverst. Tiden til venstre eller høyre, fra neste periode.</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>Panel med det som er kjent om valgt kallesignal.</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>Meldinger for å avtale en annen frekvens med DX.</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>Lager en melding som ber DX flytte til en annen frekvens eller modus.</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>Liste over mottatte QSY-forespørsler.</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>Åpner et varsel når noen ber deg bytte frekvens.</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>Hvordan panelene i hovedvinduet er lagt ut.</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>Velger selv oppsettet som passer vinduet best.</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>Dekodingslisten tar hele høyden: flere linjer synlige.</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>De to listene øverst og kontrollene under, som i WSJT-X.</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>Alle paneler, for et stort vindu.</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>Lite vindu med det viktigste.</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>Oppsett som MSHV, for meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>Oppsett som JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Oppsett som JTDX, med de to dekodingslistene side om side.</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>Flytter bånd- og modusknappene til høyre side.</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>Flytter kortene Status og Mottaksvalg til et eget vindu.</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>En farge for å skille denne kopien av programmet fra de andre.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>Viser knappene for å bytte HF-bånd med ett klikk.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>Viser knappene for båndene fra 50 MHz og opp.</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>Velg hvilke moduser og bånd du vil ha som knapper.</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>Viser under TX-boksen stasjonene som kaller deg.</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>Temaer, farger og tegning av fossefallet. Dekodingen endres ikke.</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>Farger i hele programmet. Endres straks, uten omstart.</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>Mørk bakgrunn: mer behagelig for øynene om natten.</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>Farger på de dekodede linjene: CQ, nytt land, ny lokator, mitt kallesignal.</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Hvem som tegner fossefallet: grafikkort eller prosessor. Endre bare hvis fossefallet hakker.</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>Skjuler de faste bærebølgene programmet har lært.</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>Hvordan stasjoner som er i loggen og som har mottatt deg, merkes.</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>Fargelegger også rapporter og hilsener, ikke bare CQ.</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>Grønn bakgrunn på stasjoner som allerede er kontaktet.</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>Gjennomstreket linje på kontaktede stasjoner, som i JTDX. Utelukker Understrek.</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>Understreket linje på kontaktede stasjoner. Utelukker Gjennomstrek.</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>Merker med gult hvem som har mottatt signalet ditt ifølge PSK Reporter. Krever internett.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>Form på merket «har kopiert meg»: minst synlig.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>Form på merket «har kopiert meg»: synlig på lang avstand.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>Form på merket «har kopiert meg»: en rombe i stedet for linjen.</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>Et merke i slutten av linjen for LoTW-brukere: QSO-en blir mer sannsynlig bekreftet.</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>Bare lytting: skjuler de nedre kontrollene for å gjøre dekodingsvinduene større.</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>Tegner tekst med mindre prosessorbelastning. Gjelder fra neste start.</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>Bytter modus. Radioen går til frekvensen for den nye modusen.</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>Svært svake signaler på lang- og mellombølge: trege perioder, fra 15 sekunder til en halv time.</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>Contester og raske QSO-er: perioder på 7,5 sekunder. Mindre følsom enn FT8.</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>Den mest brukte: perioder på 15 sekunder, en QSO på omtrent et minutt.</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>Svake signaler på mikrobølger og EME: perioder på 60 sekunder.</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>Svake signaler på HF med svært smal båndbredde: perioder på 60 sekunder.</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME og svake signaler på VHF: perioder på 60 sekunder. Hvis låst, lås opp i Innstillinger › Generelt.</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, tropo, ionoscatter og aircraft scatter: tåler svake ustabile signaler. Hvis låst, lås opp i Innstillinger › Generelt.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>Fri skriving fra tastaturet, som i RTTY: du sender når du vil, ingen faste perioder. Hvis låst, lås opp i Innstillinger › Generelt.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteor scatter: fanger ping som varer brøkdeler av et sekund. Fra 28 MHz og opp.</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>Som WSPR, men for lang- og mellombølge: måler utbredelse, ingen QSO-er. Kan sende av seg selv.</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>Måler utbredelse med lav effekt, ingen QSO-er. Kan sende av seg selv.</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>Lytter etter ekkoet ditt fra månen. Sender med mellomrom når TX er aktivert.</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Bare Q65 og JT65, aircraft scatter av; klikk igjen for å gå tilbake.</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>Måler radioens frekvensfeil med referansestasjoner. Sender ikke.</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>Den letteste: for trege PC-er. Går glipp av de svakeste signalene.</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>Et kompromiss mellom hastighet og svake signaler.</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>Finner flere svake signaler, men holder prosessoren mer opptatt.</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>Prøvedekoder som ser etter svakere signaler: mer arbeid for PC-en.</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>Prøveforbehandling av signalet hentet fra JTDX rc9.</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>Kjører også WSJT-X b8-dekoderen: noen få stasjoner til, mer arbeid for PC-en.</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>Et tredje, senere dekodingspass: finner noen flere stasjoner, bruker prosessoren mer.</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>Forkaster usannsynlige FT8-dekodinger: færre oppdiktede linjer, noen svake signaler tapes.</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>Gjenvinner signaler som glir i frekvens, fra 144 MHz og opp.</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>Hvor langt i frekvens et signal kan gli mens det søkes.</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>Slå på Driftgjenvinning først.</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>Lytter med SDR og radio samtidig: dobler belastningen på PC-en.</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>Dekoder bare det som går gjennom radioens mottaksfilter.</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>Finjustering av FT8-dekoderen. På en treg PC er PC-ytelse nok.</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>Bruker flere prosessorkjerner samtidig: dekoder raskere. Anbefalt med 2 kjerner eller flere.</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>Hvor mange kjerner FT8 skal bruke. Auto er nesten alltid greit.</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>Hvor mange ganger samme periode gjennomgås: flere sykluser, flere signaler og mer arbeid for PC-en.</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>Sykluser med TX av: når du bare lytter, er det mer tid til å dekode.</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>Hvor mye det insisteres nær RX-frekvensen din, der DX svarer.</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>Hvor svake signaler det letes etter: mer følsom finner mer, men kan ta mer feil.</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>Ser bare etter sikre signaler: den raskeste.</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>Godtar svakere signaler.</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>Lave terskler og ett pass til: den mest følsomme og den tregeste.</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>Når dekodingen starter. Tidlig: mer tid til å svare. Sent: flere signaler.</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>Dekoder to ganger: én gang tidlig, én gang når perioden er over.</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>Dekoder tre ganger mens perioden går mot slutten: de første linjene tidligere, mer arbeid for PC-en.</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>Starter før slutten av perioden: for trege PC-er. Kan gå glipp av sene stasjoner.</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>Starter til vanlig tid.</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>Venter lenger: hører også stasjoner med klokken etter.</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>Ser etter kallesignalet i DX Call over hele lydbåndet, ikke bare på RX-frekvensen.</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>Hjelp for svake signaler: allerede kjent informasjon (AP) og summering av flere perioder.</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>Bruker tidligere hørte stasjoner til å dekode dem igjen når de er svakere.</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>Viser en svak AP-dekoding bare når en andre bekrefter den: færre falske linjer.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>Bruker det som allerede er kjent (ditt kallesignal, DX) til å dekode svakere signaler.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>Bruker det som allerede er kjent (ditt kallesignal, DX) til å dekode svakere JT65-signaler.</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>Ser målrettet etter kallesignalet skrevet i DX Call.</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>Fjerner merkene a1, a2… på slutten av linjer dekodet med AP-hjelp.</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>Summerer flere perioder av samme melding for å få frem svært svake signaler.</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>Sammenligner signalet med kjente kallesignaler: hjelper i EME.</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>Etter en vellykket dekoding starter summen av perioder på nytt fra null.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>Meteor scatter-dekodere og hjelpemidler.</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>Hvilken dekoder som brukes for MSK144-ping.</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>Summerer rammene i ett ping: hjelper med svake ping.</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>Skriver en linje også for perioder uten dekodinger, for å se at mottaket fortsetter.</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>En andre FSK441-dekoder ved siden av den første.</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>Viser også de korte MSK144-meldingene mellom andre stasjoner.</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>For trege PC-er: hvordan gjøre dekoderen lettere.</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>Hvis PC-en ikke rekker det i tide, senker den selv dekoderens innsats og øker den igjen senere.</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>Undersøker færre FT8-kandidater, så en treg PC rekker det i tide.</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Noise blanker og annen rensing av det mottatte signalet.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>Fjerner impulsstøy, med dekoding både med og uten.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>Fjerner impulsstøy uten å kutte meteor-ping.</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>Fjerner faste bærebølger før dekoding av MSK144.</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>Kompenserer forsterkningsendringer forårsaket av radioens AGC.</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>Fjerner klikk før dekoding av FSK441.</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>Filtre på de dekodede linjene: de skjuler, de endrer ikke dekodingen.</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>Slår de valgte filtrene på eller av.</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>Velg hvilke land, lokatorer og kontinenter du vil se. De virker med Filtre på.</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>Kallesignaler, lokatorer og land som skal vises med kursive versaler, i en farge du velger. De skjuler ingenting.</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>Viser alt et øyeblikk, uten å miste filtervalgene.</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>Viser bare CQ- og 73-linjer.</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>Viser bare land eller lokatorer som er nye på dette båndet.</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>Skjuler stasjonene som allerede er i loggen.</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>Viser bare stasjonene som bruker LoTW.</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>En stasjon kontaktet på ett bånd regnes som kontaktet på hele gruppen (HF eller VHF og opp).</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>Hvis samme melding dekodes to ganger i en periode, vises den bare én gang.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Melding endret innen 2 s etter starten av en sending: linjen for den forkastede meldingen erstattes, som i JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Skriver landprefikset foran landnavnet på de dekodede linjene (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>Et klikk på fossefallet flytter ikke lenger RX- og TX-frekvensen.</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>Fortsetter å motta mens du sender: for satellitter eller to antenner.</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>For en EME-DXpedisjon: setter Q65-stasjonene som kaller i kø.</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Bare Q65: søker gjennom båndet i mange smale vinduer, for å høre flere svake som kaller i Pile-up. Den stopper i tide for svaret ditt.</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>Setter Q65 med ett klikk for hver bruk: EME, ionoscatter, tropo, fly. Radiofrekvensen endres ikke.</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>Største antall JT65-stasjoner per periode: på trege PC-er blir dekoderen ferdig i tide.</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>Activity, flere svar, ønskede stasjoner og båndplan for FT8 og FT4.</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>Kontaktet før bare fra kveldens start, for FT8 Activity.</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>Tider, bånd og regler for poengene.</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>Kallesignalene du ser etter: programmet varsler når det hører dem.</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>Ved hver UTC-time går den til FT8-båndet valgt for timen, aldri under en QSO.</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>Velg FT8-bånd for hver time i døgnet (UTC).</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>Bytter bånd med noen perioders mellomrom, bare lytting. Sending forblir sperret.</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>Velg båndene og hvor mange perioder som blir på hvert.</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>Etter mottatt RR73 sendes en siste 73. Sender.</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>Verktøy for kontakter via månen.</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>Månens posisjon, Doppler og signalforringelse.</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>Graf over ekkoet fra månen i Echo-modus.</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>Når månen er synlig både for deg og DX.</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>Åpner chatten for EME-operatører. Krever internett.</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>Støytemperaturen til mottakssystemet ditt, bånd for bånd: brukes til å beregne Dgrd.</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>Installerer på nytt Microsoft-komponenten som EME-chatten trenger.</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>Kontakter på VHF og høyere ved refleksjon på fly.</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>Viser når et fly vil være midtveis mellom deg og DX.</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>Setter Q65-15B med Max Drift 50, egnet for de raske refleksjonene fra fly.</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>Skriver for KST-chatten tidspunktene når et fly er midtveis: du limer inn og sender.</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>Avstand, høyde og varsler for fly.</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>Hvilke tjenester flydata hentes fra, og hva som sendes til dem.</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>Laster en fil som sier hvor flyposisjonene skal leses.</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX cluster og operatørchat. Krever internett.</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>DX-spot i sanntid. Dobbeltklikk: radioen går til frekvensen.</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>Clusteradresse, innlogging og filtre.</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>Clusteret som ren tekst, der du kan skrive kommandoer.</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>ON4KST-chat for å avtale kontakter på VHF, UHF, mikrobølger, 6 m og lave bånd.</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>Kallesignal, passord og rom for KST-chatten.</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>Separate vinduer med lister og grafer.</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>Liste over stasjonene som er aktive nå, med poeng og prioritet.</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>Hvilke perioder som summeres.</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>Krever modus JT4 eller JT65 med VHF-funksjoner.</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>QSO-ene gjort i gjeldende contest.</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>QSO-ene gjort når du er Fox.</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>Hvem som mottok WSPR-sendingen din, med avstand og dB. Krever internett.</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>Kart og liste over hvem som mottar deg ifølge PSK Reporter. Krever internett.</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>CQ-er hørt mens du var opptatt, for å kalle tilbake.</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>Send på ett bånd og motta på et annet: satellitter og split.</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>Med en SDR lyttes det til FT8 og FT4 på flere HF-bånd samtidig. Bare mottak.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Neste passeringer av satellitten RS-44, banedata for Doppler-korreksjonen og hvem som mottar: SDR eller radio.</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>Rotor, effekt og SWR for stasjonen din i ett vindu.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Dekoder hele EME-segmentet på én gang: velg SDR og bånd, så åpnes MAP65 eller QMAP ferdig innstilt.</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>Dreier antennen med PstRotator eller rotctld: klikk på en dekoding for å peke den dit.</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>Viser hvor antennen skal pekes for meteor scatter på dette tidspunktet.</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>De ferdige meldingene for FSK441, JTMS, ISCAT og JT6M.</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>Beskyttelse og varsler mens du sender.</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>Stopper TX hvis SWR holder seg over denne verdien i noen sekunder. Krever kontroll av SWR i Innstillinger › Radio.</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>Hvis radioens ALC virker, senkes TX-volumet av seg selv: renere signal.</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>Et varsel hvis ALC holder seg over halv skala under sending.</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>Et varsel hvis sendt effekt faller under halvparten.</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>Hvor lenge Tune er på. Tune sender en bærebølge.</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>Lar loggen og andre programmer bruke radioen sammen med NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>Lar andre programmer på denne PC-en styre radioen gjennom NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>Lar programmer som bruker TCI, koble til NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Port, adresse, lyd og CAT for TCI-serveren. Hvis serveren er på, starter den på nytt av seg selv.</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>Slå radioen av og på fra PC-en, hvis modellen tillater det.</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>Slår på radioen gjennom styrekabelen.</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>Slår av radioen etter bekreftelse.</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>Presisjonsjusteringer av mottaket: sjelden nødvendig.</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>Sletter målingen og går tilbake til ukorrigert spektrum.</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>Måler radioens filter bare på støy: da ser spekteret flatt ut.</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>Måler fasen til radioens filter: forbedrer MSK144.</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>Viser og bruker den målte fasekorreksjonen.</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>I FreqCal-modus lyttes det til referansestasjonene etter tur og radioens feil måles. Sender ikke.</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>Beregner korreksjonen fra målingene og, hvis du bekrefter, bruker den.</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>Kontroller av programmet og sammenligninger med andre dekodere.</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>Kontrollerer programmet og PC-en selv og viser et sammendrag. Endrer ingenting.</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>Kjører JTDX på samme lyd for å sammenligne dekodingene.</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>Kjører MSHV på samme lyd for å sammenligne dekodingene.</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>Kjører en serie kontroller selv og skriver en rapport.</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>Måler hva a priori-informasjonen tilfører på eksempelsignaler.</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>Veiledet test med en IC-7300 på HF, trinn for trinn. Noen trinn sender.</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>Kart over hvem som mottar deg og hvem du mottar ifølge PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>Lager en melding for å avtale en annen frekvens.</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>Med flere kopier åpne hindrer det at de sender samtidig.</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>Stiller lydnivået med Tune og radioens ALC. Sender.</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>Komplette konfigurasjoner opprettes i Konfigurasjoner-menyen.</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>NBMODES-håndboken.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>WSJT-X-veiledningen på det offisielle nettstedet, på engelsk. Krever internett.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>WSJT-X-veiledningen installert på PC-en: virker uten internett.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>WSJT-X-versjonsnotatene på det offisielle nettstedet, på engelsk. Krever internett.</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>Korte veiledninger for enkeltmoduser, på engelsk.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>Hvordan kjøre en DXpedisjon: Fox og Hound.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>Hvordan kjøre en DXpedisjon som bruker SuperFox.</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>Kom i gang med FST4 og FST4W.</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Kom i gang med Q65.</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>For dem som bruker MAP65 i EME med en bredbåndsmottaker.</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>For dem som bruker QMAP for å se hele EME-båndet.</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>Nyttige filer fra internett.</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>Eksempelopptak for å prøve dekoderne uten radio.</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>Gode og dårlige dager for EME gjennom året.</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>Alle tastekombinasjonene.</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Hva klikk, dobbeltklikk og høyreklikk gjør med Ctrl, Shift og Alt.</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>Prefikser og suffikser som får plass i en vanlig JT65-melding.</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>Foreslår de beste innstillingene for prosessor, minne og skjerm på denne PC-en.</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>Hvor mye minne og prosessor NBMODES bruker nå.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>Ser etter ny versjon og lar deg velge når den skal installeres. Krever internett.</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>Skriv til IC8TEM om en feil eller en idé.</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>Samler logger og innstillinger i én fil du kan sende for hjelp, uten passord.</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>Startskjermen, slått av med «Ikke vis dette igjen», vises igjen ved neste start.</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>Forfattere og lisens for programmet.</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>Regler for bruk av navnet WSJT-X.</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>Versjon, forfattere og takk.</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>Sletter det de nevrale nettverkene har lært av signalene dine.</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>Kontrollerer lyd, radio, klokke og innstillinger og sier hva som skal rettes.</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Viser disse forklaringene når pekeren hviler på en menyoppføring.</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>Anbefalt: i dag brukes begge dekoderne.</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>Bruker alltid begge: flere ping fanges.</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Bare én dekoder: mindre arbeid for PC-en, noen få ping færre.</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Bare MSHV-dekoderen: mindre arbeid for PC-en, noen få ping færre.</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>Valgene gjelder fra neste start av programmet.</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>SWR-stoppen virker ikke på bånd med transverter.</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>Svarer ikke av seg selv: du velger med dobbeltklikk.</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>Svarer den første dekodede stasjonen. Sender.</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>Svarer den fjerneste stasjonen. Sender.</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>Svarer det sterkeste signalet: en sikrere QSO. Sender.</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>Svarer det svakeste signalet. Sender.</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>Oppringere i tilfeldig rekkefølge.</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>Oppringere i kallesignalrekkefølge.</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>Oppringere i lokatorrekkefølge.</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>Sterkeste signaler først.</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>Fjerneste stasjoner først.</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>Sist hørte stasjoner først.</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>Oppringere gruppert etter kontinent.</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>Høyest poengsum først.</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>Med sammensatt kallesignal går hele kallesignalet i den første meldingen.</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>Hele kallesignalet går i rapportmeldingen.</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>Hele kallesignalet går bare i den avsluttende 73.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>Holder DTR-linjen høy: noen grensesnitt trenger det for å få strøm.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>Holder DTR-linjen lav.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>Holder RTS-linjen høy: noen grensesnitt trenger det for å få strøm.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>Holder RTS-linjen lav.</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>Bytter til denne profilen: kallesignal, lokator og radioinnstillinger lagret med den.</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>Åpner Konfigurasjoner: opprett, kopier, gi nytt navn og slett dem.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>Starter programmet på nytt med denne konfigurasjonen: radio, lyd og alt annet.</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>Dette er den i bruk.</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>Endrer navn, kallesignal og lokator for denne profilen.</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>Sletter denne profilen, etter bekreftelse.</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>Hva du kan gjøre med denne konfigurasjonen.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>Starter programmet på nytt med denne konfigurasjonen.</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>Lager en kopi av denne konfigurasjonen.</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>Kopierer innstillingene i denne konfigurasjonen over en annen.</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>Setter denne konfigurasjonen tilbake til fabrikkinnstillingene.</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>Endrer navnet på denne konfigurasjonen.</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>Sletter denne konfigurasjonen.</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>Viser råteksten sendt av KST-serveren.</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>Ber serveren om brukerlisten på nytt.</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>Starter en tom logg og beholder en kopi av den gamle.</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>Lagrer en kopi av loggen ved siden av den, med dato og klokkeslett.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>Legger til QSO-ene i en ADIF-fil, og hopper over dem som allerede finnes.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>Legger til QSO-ene fra databasen til et annet loggprogram.</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>Skriver bare de valgte QSO-ene til en ADIF-fil.</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>Skriver hele loggen til en ADIF-fil.</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>Skriver loggen i Cabrillo-format for en contest.</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>Skriver loggen i EDI-format for VHF- og UHF-contester.</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>Trekker ut QSO-ene med én stasjon, for å svare på en QSL-forespørsel.</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>Sender de valgte QSO-ene (eller alle, etter bekreftelse) til denne tjenesten. Krever internett.</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>Dekoder bare dette pinget på nytt, med et smalt vindu.</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>Dekoder dette pinget på nytt med et dobbelt så langt vindu.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>Sender en spot av denne stasjonen til DX-clusteret: alle ser den.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>Sender en spot av denne stasjonen til DXSummit: alle ser den.</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>Flytter radioen til frekvensen for dette signalet.</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>Tømmer denne listen over dekodinger. Den lagrede loggen endres ikke.</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>Slutter å følge denne stasjonen.</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>Kaller denne stasjonen på nytt og teller forsøkene fra null. Sender.</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>Legger denne stasjonen tilbake i køen.</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>Lar programmet korrigere denne verdien selv.</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>For å senke Tune-effekten, flytt Vol TX-glideren.</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>Åpner vinduet med alle filtrene på de dekodede linjene.</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>Legger til en frekvens i tabellen.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>Fjerner de valgte radene fra tabellen.</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>Legger til de foreslåtte frekvensene som mangler.</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>Erstatter tabellen med den fra en fil.</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>Lagrer tabellen til en fil.</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>Legger frekvensene fra en fil til tabellen.</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>Setter tabellen tilbake til fabrikkfrekvensene.</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>Legger til et bånd i stasjonstabellen.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>Fjerner de valgte radene.</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>Fjerner de valgte meldingene.</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>Velg tekstfargen for denne typen linje.</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>Beholder den vanlige tekstfargen.</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>Velg bakgrunnsfargen for denne typen linje.</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>Fjerner bakgrunnsfargen.</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>Setter dette elementet tilbake til fargene i Standard 1.</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>De opprinnelige fargene i WSJT-X.</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>Det andre fargesettet i WSJT-X.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>NBMODES-farger som passer lyse temaer.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>NBMODES-farger som passer mørke temaer.</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>For dem som forveksler rødt og grønt.</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>For dem som forveksler blått og gult.</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>Svært sterke farger, lesbare på avstand.</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>Myke farger for et mørkt rom.</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>Solarized-paletten.</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>Ingen farger, bare gråtoner.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>Går tilbake til fargene i Standard 1. Valgene dine går tapt.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>Går tilbake til fargene i Standard 2. Valgene dine går tapt.</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Verktøytips i menyene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Alle stasjoner som har mottatt deg de siste 30 minuttene, med dB og avstand, ifølge PSK Reporter. Krever internett.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Viser eller skjuler Multi Answer-kortet. Multi Answer forblir på eller av som den er.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Bruker loggen til et annet program for kontaktet-før: filen leses bare, ingenting kopieres.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>I FT8 viser en linje over dekodingene et ønsket DX hørt i FT4 (DX cluster eller SDR). Ett klikk går dit.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES slår selv på den følsomme motoren på raske PC-er, og av når dekodinger kommer sent.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Færre knapperader, lavere fossefall og bredere lister. Dine egne valg beholdes; fjern krysset for å gå tilbake til det forrige oppsettet.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mindre avstand mellom dekodingene: flere linjer i alle visninger.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27710,12 +36288,767 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
         <translation>Profil angitt med --config: %1 (tas ikke i bruk av --view-cfg)</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>Konfigurasjonsstier</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(ikke laget ennå)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>Instans: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>Programmappe: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>Innstillingsfil (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>Datamappe (ALL.TXT, cty.dat, database): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>ADIF-logg: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Detaljert logg: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>Daglige kopier av den detaljerte loggen: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>Eldre kopier av den detaljerte loggen: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>Feilrapporter (krasj): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>Mappe for WAV-lagring: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>Midlertidig mappe (under kjøring): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>Kallesignal: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>Lokator: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>ikke angitt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>Radio (CAT): ingen, ingen CAT-styring</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>Radio (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>TCI-adresse: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>CAT-serieport: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>CAT-nettverksadresse: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>Førstegangsoppsett gjort: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>ja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>nei</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>Serieporter funnet: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>ingen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>Denne instansen har aldri vært startet: ingenting er laget.</translation>
+    </message>
 </context>
 <context>
     <name>NbmStationCheck</name>
     <message>
         <source>Profile in use</source>
         <translation>Profil i bruk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>CAT-serieport</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>CAT-hastighet (baud)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>CAT databiter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>CAT stoppbiter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>CAT-handshake</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT tving DTR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT tving RTS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>CAT-nettverksadresse</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>CAT USB-enhet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>TCI-adresse</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>PTT-metode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>PTT-port</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>Split-drift</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>TX-lydkilde</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>CAT-avspørringsintervall</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>Lydinngang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>Lydinngangskanal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>Lydutgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>Lydutgangskanal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>TCI-lyd (RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>TCI-lyd (TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>UDP-server</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>UDP-serverport</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>UDP-grensesnitt (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>UDP TTL (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>Godta UDP-forespørsler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>N1MM-server</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>N1MM-serverport</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>Send til N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>ingen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>Ingen radio satt (CAT: None): frekvens og PTT styres ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>Hvis du vil ha CAT-styring: Innstillinger › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>Radio gjennom OmniRig (%1): COM-porten åpnes av OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>Kontroller COM-porten i OmniRig-innstillingene.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>Radio gjennom TCI (%1): ingen COM-port brukes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>Radio gjennom nettverket (%1, %2): ingen COM-port brukes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>Radio gjennom USB (%1): ingen COM-port brukes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>Radio %1: ingen COM-port valgt for CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>Velg serieporten i Innstillinger › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>CAT-port %1: listen over COM-porter kunne ikke leses.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>CAT-port %1 finnes (radio %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>CAT-port %1 finnes ikke (porter som finnes: %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>Koble til USB-kabelen igjen og slå på radioen, eller velg riktig port i Innstillinger › Radio: i en annen USB-kontakt kan Windows gi et annet nummer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>PTT med VOX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>PTT via CAT, men ingen radio er satt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>Velg radio i Innstillinger › Radio, eller en annen PTT-metode.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>PTT via CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>PTT med %1 på CAT-porten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>PTT-port %1: listen over COM-porter kunne ikke leses.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>PTT-port %1 (%2) finnes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>PTT-port %1 (%2) finnes ikke (porter som finnes: %3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>Koble til PTT-grensesnittet igjen eller velg riktig port i Innstillinger › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: TCI-lyd (gjennom nettverket).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: intet lydkort valgt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>Velg radioens lydkort i Innstillinger › Lyd.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 «%2»: listen over lydkort kunne ikke leses.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 «%2» finnes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1 «%2» finnes ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>Koble til USB-lydkortet igjen (eller slå på radioen), eller velg det på nytt i Innstillinger › Lyd. Finnes: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>Denne instansen er allerede åpen: kontrollen leser de lagrede innstillingene.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>NBMODES-instansen «%1» er åpen og bruker samme port %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>En COM-port kan bare åpnes av ett program: gi hver instans sin egen radio og port, eller lukk en.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>NBMODES-instansen «%1» er åpen, med andre porter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 er åpen: den er CAT-forbindelsen valgt for radioen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 er åpen: hvis den bruker samme radio, holder den COM-porten opptatt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>Lukk den, eller gi den en annen radio/port (ingenting lukkes av denne kontrollen).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>Listen over kjørende programmer kunne ikke leses.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>Ingen andre kjente radioprogrammer er åpne.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>PC-klokkens avvik målt med NTP: %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>Synkroniser klokken (Windows: Dato og klokkeslett › Internett-tid) eller bruk et program for tidssynkronisering; FT8 vil ha den innenfor et halvt sekund.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>Windows tidssynkronisering er slått av (NoSync).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>Slå på Internett-tid i Dato og klokkeslett, eller bruk et program for tidssynkronisering.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>Windows Time-tjenesten kjører.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>Windows Time-tjenesten er stoppet (på Windows 7 starter den av seg selv omtrent en gang i uken).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>For FT8 er det bedre med et program som synkroniserer ofte, eller sett tjenesten «Windows Time» til automatisk (services.msc).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>Tilstanden til Windows Time-tjenesten kunne ikke leses.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>Siste synkronisering: Windows 7 viser den ikke uten administratorrettigheter; klokkeavviket måles av NBMODES mens det er åpent.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>Sending til loggprogrammer via UDP er av.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>For å bruke JTAlert, GridTracker eller Log4OM: Innstillinger › Rapportering › UDP-server (vanligvis 127.0.0.1, port 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>UDP-port «%1» er ikke gyldig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>Bruk et tall mellom 1024 og 65535 (vanligvis 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>UDP-server «%1» er ikke en gyldig adresse.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>Skriv en adresse som 127.0.0.1 (denne PC-en) eller 224.0.0.1 (multicast).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>UDP-port %1 er en systemport (under 1024).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>Bruk porten til loggprogrammet, vanligvis 2237.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>UDP til %1 (denne PC-en).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>UDP multicast til %1 uten nettverksgrensesnitt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>Velg grensesnittene (minst loopback) i Innstillinger › Rapportering.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>UDP multicast til %1: flere programmer kan lytte samtidig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>UDP til en annen PC (%1).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>Kontroller at brannmuren på den PC-en slipper inn porten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>N1MM og UDP-serveren bruker samme adresse og port %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>Gi N1MM sin egen port (vanligvis 2333).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>Innstillinger ikke funnet: denne instansen har aldri vært startet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>Start NBMODES én gang med samme --rig-name og fyll ut Innstillinger.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>Ingen referanse lagret ennå: den lagres når NBMODES lukkes normalt første gang.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>Eller trykk «Bruk gjeldende innstillinger som referanse» når alt virker.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>Ingen forskjell fra referansen fra %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: var «%2», nå «%3» (referanse fra %4).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>tom</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>Hvis stasjonen virket før, er denne endringen den første mistenkte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>Radio og porter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>Lydkort</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>Andre radioprogrammer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>Klokke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>UDP til loggprogrammene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>Hva har endret seg?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>Stasjonskontroll</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>Stasjonskontroll — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>Denne kontrollen bare leser: den endrer ingen innstilling, åpner ingen port og lukker ingen programmer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>Sjekk igjen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>Bruk gjeldende innstillinger som referanse</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>Lagrer radio-, port-, lyd- og UDP-innstillingene (aldri passord) som referanse for «Hva har endret seg?»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>Kopier rapporten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>%1 grønne, %2 gule, %3 røde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>Radio %1: typen tilkobling (COM-port eller nettverk) kan ikke avgjøres herfra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>Åpne kontrollen fra programmet (Hjelp-menyen) for full kontroll av radioen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>PTT med %1 gjennom radioprogrammet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>PTT med %1: porten kan ikke avgjøres herfra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>PTT med %1, men det er ingen COM-port til den.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>Velg PTT-port i Innstillinger › Radio, eller en annen PTT-metode.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>Sender: kontrollen venter til sendingen er ferdig. Trykk da «Sjekk igjen».</translation>
     </message>
 </context>
 <context>
@@ -27743,6 +37076,14 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>%1 has no AP switch.</source>
         <translation>%1 har ingen AP-bryter.</translation>
+    </message>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>Ingen virkning i %1: den virker i %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>Ingen virkning i %1.</translation>
     </message>
 </context>
 <context>
@@ -27787,6 +37128,1026 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrikk (smale signaler)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>bare Q65, hver periode: omtrent 1 s mer når ingenting dekodes (3 s på en treg PC)</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lett</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>middels</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>tung</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>svært tung</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>fint</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>med forsiktighet</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>ikke anbefalt</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Alle alternativene som belaster CPU og minne (RAM), på ett sted. Hver boks er den samme som den på sitt vanlige sted: det du endrer her, går dit når du trykker OK. Belastning = gjennomsnittlig andel av ÉN kjerne på en gammel PC (en kjerne på en gammel PC er verdt omtrent en tredjedel av en kjerne på en moderne i7) og MB RAM, lagt til når alternativet er på.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Målt nå, hvert 3. sekund mens denne fanen er åpen: NBMODES og dekoderne samlet, samme tall som Hjelp › Ressurser (RAM og CPU).&lt;/p&gt;&lt;p&gt;RAM i bruk = fysisk minne; committed = minne reservert av programmet (også det Windows har på disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Lett profil for gamle PC-er…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slår av de tunge alternativene som ikke trengs for å gjøre QSO-er (etter en bekreftelse som lister dem). Valgene går til sine vanlige steder når du trykker OK; Avbryt lar alt være som det var.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Alternativ</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Belastning</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>lett: under 3 % av en gammel kjerne og under 20 MB; middels: 3-15 % eller 20-60 MB; tung: 15-40 % eller 60-150 MB; svært tung: over 40 %, over 150 MB, eller en ekstra dekoderprosess hver periode</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Gjennomsnittlig prosent av ÉN kjerne på en gammel PC, lagt til når alternativet er på</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB RAM lagt til når alternativet er på</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Gammel PC</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Vurdering for en gammel PC: 2 kjerner, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Denne PC-en</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Vurdering for PC-en NBMODES kjører på nå</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Vanlig sted: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Når den belaster: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Målte tall (studiene 390-490, på en i7, overført til en gammel kjerne).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Tall anslått fra koden.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Denne PC-en: %1 kjerner, %2 GB RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>en gammel eller liten PC, la de tunge alternativene være av</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>sterk nok for de fleste alternativene</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Denne PC-en: ikke kjent.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Anslag med disse valgene på en gammel PC med 2 kjerner: omtrent %1% av hele PC-en (%2% av én kjerne) og %3 MB RAM, i FT8 under dekoding.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>For mye: dekodingene kommer for sent. Bruk den lette profilen.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Høyt: slå av noen tunge alternativer.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Alternativer ikke talt (tilstand ukjent): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Målt nå (som i Hjelp › Ressurser): ikke tilgjengelig ennå.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Målt nå (som i Hjelp › Ressurser): RAM i bruk %1 MB (%2% av PC-en), committed %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% av PC-en</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Den lette profilen er allerede i bruk: ingen tunge alternativer å slå av.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Lett profil for gamle PC-er</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Disse alternativene blir endret:
+
+• %1
+
+Endringen lagres når du trykker OK i Innstillinger; Avbryt lar alt være som det var.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signalrensing</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Dekoder</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Ekstra dekodere og sen fase</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Mottakere og servere</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Visning</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Nettverk, logg og filer</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Noise blanker NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Signal-raden › NB2; ☰ › Dekoding › Signalrensing</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>hver periode, men bare når lyden har impulser; i FT4 og Q65 en ny full dekoding</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Slå den på bare med ekte impulsstøy. I Q65 på en PC med 2 kjerner kan den doble dekoderarbeidet.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC-kompensasjon (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Signal-raden › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>bare FT8, siste dekoding, bare når nivået endres med 2 dB eller mer</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP bærebølger (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Dekoding › Signalrensing</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>bare MSK144, ved hver lydblokk</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 som sparer pingene (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Skjul faste bærebølger (innlært maske)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Vis › Utseende › Tegning av fossefall og spekter</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>ved hver fossefallinje</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart på SDR I/Q</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Fil › SDR-mottakskilde…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>alltid mens SDR mottar; mer ved høye samplingsrater</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Følsom motor (eksperimentell)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Dekoding</translation>
+    </message>
+    <message>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; den pauser av seg selv når PC-en er på grensen</translation>
+    </message>
+    <message>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: omtrent 45 % mer.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 front-end (eksperimentell)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>hver FT8 flertrådsdekoding; den pauser av seg selv når PC-en er på grensen</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodingsdybde</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Signal-raden › Dybde; ☰ › Dekoding</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>hver dekoding: i FT8 flertråd nesten ingenting, mer i FT4, Q65, JT65 og MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Rask</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Dyp</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>I FT8 la Dyp stå på: der koster det nesten ingenting.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8-dekodingssykluser</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Dekoding › Parametere › Dekodingssykluser</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>hver FT8 flertrådsdekoding (1, 2, 3 sykluser = 3, 6, 9 pass); belastningsregulatoren fjerner en når PC-en henger etter</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 syklus</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 sykluser</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 sykluser</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>FT8-dekodingssykluser ved bare lytting</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Dekoding › Parametere › Dekodingssykluser › Ved bare lytting (TX av)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>bare med TX av: den erstatter raden over</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Samme som over</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8-dekoderfølsomhet</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Dekoding › Parametere › Dekoderfølsomhet</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>hver FT8 flertrådsdekoding; belastningsregulatoren senker den først</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Minimum</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Lave terskler</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Lave terskler + subpass</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8-dekoderstart</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Dekoding › Parametere › Dekoderstart</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>hver FT8-periode: 2-trinns og 3-trinns legger til en eller to tidlige dekodinger</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-trinns</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-trinns</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Tidlig</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Sent</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8-kandidatuttynning</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Dekoding › PC-ytelse › FT8-kandidatuttynning</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>hver FT8 flertrådsdekoding</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisk</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Av: alle kandidater</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>På 40 testperioder: 40 % = 13 % mindre tid for 0,2 % færre dekodinger.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Tilpass dekoderen til PC-en</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Dekoding › PC-ytelse</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>alltid: når PC-en henger etter, fjerner den kandidater, følsomhet og sykluser, og dekoder opp til 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>På</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Av</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>La den være på: på en treg PC er det den som letter arbeidet.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP-historikk</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Dekoding › AP og midling</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Nyttig og billig: fint også på en gammel PC.</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>for hver svak AP-linje; noen få forespørsler til PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Aktiver AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>hver FT8-dekoding</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Bredbåndssøk etter DX Call</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Dekoding › Parametere</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>hver FT8 flertrådsdekoding med et DX Call skrevet</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Driftgjenvinning (fra 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Dekoding › Driftgjenvinning</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 fra 144 MHz og opp, bare i periodene der DX ikke dekodes</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Gjenkjenn SuperFox i vanlig FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Dekoding › Modus</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>en ekstra SuperFox-dekoding hvert 30. s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Allerede av som standard på PC-er med færre enn 4 tråder.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Midling (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>bare Q65 og JT65, hver periode</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 flere FTOL (smale vinduer)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>bare Q65, hver periode: den stopper etter 1-3 s når du kan sende, etter 4-12 s ved bare lytting</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>På en treg PC hoppes de siste vinduene over: de forsinker aldri svaret ditt.</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Sen fase (3. dekoding)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Dekoding › FT8/FT4 sen fase</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>hver FT8/FT4-periode etter siste dekoding; den hoppes over av seg selv når siste dekoding er sen</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Mindre enn 1 % flere linjer på et travelt bånd (6 timer av operatørens logg).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Sen fase: MSHV-motor</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced</source>
+        <translation>Innstillinger › Avansert</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>hver periode, bare med sen fase på</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Slått av blir motoren som allerede er lastet, i minnet til omstarten.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX parallelt (sammenligning)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Verktøy › Tester og sammenligninger</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>alltid mens JTDX er åpen: et helt program som dekoder hver periode</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Bare for testing.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV parallelt (sammenligning)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>alltid mens MSHV er åpen: et helt program som dekoder hver periode</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144-dekodere</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Dekoding › Meteor scatter › MSK144-dekodere</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>bare MSK144, ved hvert ping; mye mer med tette ping</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatisk (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Bare WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Bare MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Bare MSHV er lettest, men da dekoder ikke WSJT-X lenger hvert ping i sanntid.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Summer rammer i et ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>bare MSK144, på pingene</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>La den være på: av går de svake pingene tapt.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS-visning: Auto (nevralt nettverk)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS-visning › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>slutten av hver MS-periode: opptil 4 soner dekodet som et klikk</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS-visning: Sanntid</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS-visning › Sanntid</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 med ping: opptil 12 ping per periode, 2 forsøk hver</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Dekodingen på slutten av perioden og den med klikk blir.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS-visning: også MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS-visning › Også MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>ved hver lydblokk, i FSK441, JTMS og ISCAT med MS-visningen</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Alene krever den mer enn en gammel kjerne.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Innstillinger › Avansert; ☰ › Dekoding › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>bare FSK441, hver periode</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Dobbel lytting SDR + radio</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>alltid med SDR på: en andre kanal dekodet hver periode</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR andre kanal</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>hver periode for den andre kanalen</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Lettere i FSK441, tyngre i MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF bredbåndslytting (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Verktøy › HF bredbåndslytting</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>hver periode for hver kanal; med «Fill» opptil en hel gammel kjerne</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>På en gammel PC høyst 2-4 FT8-kanaler; hver ekstra modus på en kanal (FT4, FT2) koster omtrent like mye igjen.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>I/Q-utgang for QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Verktøy › MAP65 / QMAP fra SDR…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>mens MAP65 eller QMAP er åpen</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server for andre programmer</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Verktøy › Servere for andre programmer</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>bare mens et program er tilkoblet</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>rigctld-server for andre programmer</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>bare når et annet program spør</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Tegning av fossefall og spekter</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>alltid; med GPU bruker videodriveren 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatisk (GPU hvis egnet)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Alltid med GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Alltid med CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Under 6 GB RAM tegner Automatisk allerede med CPU.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Tegning av tekst</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Vis › Tekst med FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>alltid, ved hver tekst som tegnes; endringen gjelder fra neste start</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Vindusvisning</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Vis › Oppsett av hovedvinduet</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>alltid, mens dekodingene kommer</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Kompakt</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-visning (det viktigste for FT8)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Stasjoner som kaller meg under TX-boksen</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Vis</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>alltid, 4 ganger i sekundet</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Tilbehør › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>hvert 30. s, bare fra 144 MHz og opp og ikke på QO-100</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Oppdater CALL3.TXT og LoTW hver dag</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Fil › Lister og databaser</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>én gang om dagen: last ned, slå sammen og skriv på nytt, med en kort minnetopp</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Den eneste store toppen i løpet av dagen på en 4 GB-PC: den kan slås av og oppdateres for hånd av og til.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Fyll ut manglende lokatorer fra G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>høyst én forespørsel i minuttet</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Gul understreking: har kopiert meg (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Vis › Utseende › Kontaktet før</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>en forespørsel hvert 10. minutt og DM4X-clusteret</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter-cluster</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>bare i innstillingsfilen (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>alltid mens tilkoblet, bare med den gule understrekingen på</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporter-spotting</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Innstillinger › Rapportering</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>hver dekodede linje går i en buffer, en pakke hvert 2. minutt</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Send frekvens og modus til Cloudlog eller Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>en forespørsel i sekundet mens frekvens eller modus endres, ellers én i minuttet</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: hvem som kopierte deg (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Tilbehør › Vinduer</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>bare WSPR: en forespørsel 5 minutter etter hver sending</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Lagre WAV-filer</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Fil › Lagre</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>hver periode: en kopi av lyden skrevet i en tråd</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ingen</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Lagre dekodede</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Lagre alle</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Lett for CPU-en; på en liten disk lagre bare de dekodede.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Daglig kopi av loggen (siste 14 dager)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Fil › Logg</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>hver time, bare hvis loggen er endret</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>Radio-CAT i detalj i den detaljerte loggen</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Fil › Detaljert logg</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>alltid, etter omstarten: en linje for hver CAT-avspørring</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Bare for å studere et radioproblem.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Høyere prioritet for NBMODES og dekoderne</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Innstillinger › Ekstra › Treg PC</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>et blikk på prosessene hvert 10. s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Anbefalt på en gammel PC: en antivirus eller en nettleser gjør ikke lenger dekodingene sene.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27798,12 +38159,192 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Av som standard. Fil, Vis, Dekod og de andre menyene også ved siden av ☰ Meny i den blå linjen, i normal visning og JTDX-visning. Hvis ikke alle får plass, blir bare ☰ Meny stående.</translation>
     </message>
+    <message>
+        <source>Main window</source>
+        <translation>Hovedvindu</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>Automatisk (skjult under 1100 px vindusbredde)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Alltid vist</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>Alltid skjult</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>Modus- og båndlinjene:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Modus- og båndlinjene under den blå linjen øverst (vanlig visning).&lt;/p&gt;&lt;p&gt;Skjult: de to linjene forsvinner, dekodingene får høyden, og den blå linjen har Modus- og Bånd-listene i stedet. Hvilke moduser og bånd som tilbys, velges fortsatt i Vis › Modus- og båndknapper.&lt;/p&gt;&lt;p&gt;Automatisk: skjult når vinduet er smalere enn 1100 px, vist når det er bredere. Et valg gjort her, eller for hånd i Vis-menyen, gjelder for alle bredder.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>Treg PC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Høyere prioritet for NBMODES og dekoderne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES og dekoderen kjører med prioritet «over normal», sen dekodingsfase med «under normal». På en gammel PC får ikke lenger en antivirussjekk eller en nettleser dekodingene til å komme for sent.&lt;/p&gt;&lt;p&gt;Av: alt med normal prioritet, som før.&lt;/p&gt;&lt;p&gt;På en PC med 2 kjerner eller færre heves bare NBMODES: dekoderne blir på normal prioritet, så CAT-programmene ikke blir sultet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>Mottaksnivå</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>Juster Vol RX automatisk (nivåmåler nær 30 dB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bare under mottak: høyst ett 3 dB-trinn på Vol RX-glideren hver andre periode, når gjennomsnittsnivået holder seg utenfor 24-36 dB. Perioder med sending ignoreres. Ikke med TCI AGC-valget.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>Varsle når lydkortinngangen er mettet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;En melding i statuslinjen (høyst hvert 5. minutt) når mange samples når full skala før Vol RX. Vol RX kan ikke rette det: senk radioens USB/AF-utgang eller Windows&apos; opptaksnivå.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>ALC-kalibrering med Tune</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>ALC-verdien ønsket på slutten av kalibreringen (Verktøy › Kalibrer ALC med Tune). Hold deg under 30 %: over det senker NBMODES Vol TX av seg selv under sending.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>ALC-mål:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>Start den fra Verktøy › Kalibrer ALC med Tune: den sender en bærebølge (Tune) i høyst 25 s og flytter Vol TX. Krever en radio som rapporterer ALC via CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>Ekstra UDP-destinasjoner</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opptil 3 programmer til som mottar de samme UDP-meldingene som UDP-serveren på fanen Rapportering (f.eks. JTAlert, GridTracker og et loggprogram samtidig, uten multicast). Numerisk adresse eller localhost, et kolon og porten.&lt;/p&gt;&lt;p&gt;De brukes bare når hovedserveren for UDP er satt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>Svake stasjoner (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>Gjenta min RR73 når den andre stasjonen er svak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Etter min første RR73 (eller RRR) til en stasjon jeg sendte en rapport på eller under terskelen, forblir Aktiver Tx på og RR73 sendes på nytt, slik at en tapt RR73 ikke etterlater QSO-en halvferdig. Den stopper straks hvis stasjonen sender 73 eller RR73, kaller noen andre eller kaller CQ. Ikke med Multi Answer, Fox og Hound.&lt;/p&gt;&lt;p&gt;QSO-en logges bare én gang, ved første RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>Rapport sendt på eller under</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>ekstra RR73:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>Idéer fra Decodium 4.0 Core Shannon av IU8LMC (GPLv3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>Ingen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>Vil bli brukt: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>Vil bli brukt: %1 — ignorert (ikke en numerisk adresse:port, eller mer enn 3): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>ingen</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatisk (skjult på denne lille skjermen)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::listen::Panel</name>
     <message>
         <source>Receive options</source>
         <translation>Mottaksvalg</translation>
+    </message>
+    <message>
+        <source>Reception options</source>
+        <translation>Mottaksvalg</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Dekoding</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>hvor hardt dekoderen jobber</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signalrensing</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>endrer lyden før dekoderen</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Linjer som vises</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>rører verken lyd eller dekoder</translation>
+    </message>
+    <message>
+        <source>SD decoder: always on</source>
+        <translation>SD-dekoder: alltid på</translation>
     </message>
 </context>
 <context>
@@ -27826,6 +38367,2753 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>No notices yet.</source>
         <translation>Ingen varsler ennå.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Innstillinger fra de siste dagene</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES tar vare på en kopi av innstillingene for hver av de siste 7 dagene det ble brukt. Når du går tilbake, endres radio, lyd, profiler og alle valg; loggen og ALL.TXT røres ikke.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dag</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kallesignal</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Lydinngang</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>De valgte innstillingene er tilbake neste gang NBMODES starter.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Gå tilbake til denne dagen…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Behold de nåværende innstillingene</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Før du sist gikk tilbake</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>I dag, første start (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Gå tilbake til disse innstillingene: %1?
+
+NBMODES lukkes nå: åpne det igjen, så finner du dem. De nåværende innstillingene tas vare på og blir i denne listen.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Lukk NBMODES og gå tilbake</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Kan ikke skrive til innstillingsfilen: ingenting er endret.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Denne PC-en har %1 kjerner og %2 GB minne.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Med den fulle FT8-dekoderen kan dekodingene komme for sent.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lett: omtrent en fjerdedel av arbeidet, omtrent 5 % færre dekodinger på et travelt bånd.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Full: alle dekodinger. Hvis PC-en ikke henger med, letter NBMODES arbeidet selv.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>I bruk nå: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>full</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lett</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>dine egne innstillinger</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Du kan endre det når som helst: ☰ › Dekod › PC-effekt › Lett eller full FT8-dekoder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lett eller full FT8-dekoder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lett dekoder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Full dekoder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>La det være som det er</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Lagre</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Lagre alle</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Åpne</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ja til &amp;alle</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nei</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;ei til alle</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Avbryt handlingen</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Prøv igjen</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorer</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Forkast</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hjelp</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Bruk</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Tilbakestill</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Gjenopprett standardverdier</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>native CAT: PTT på RTS på CAT-porten virker ikke med Handshake Hardware, velg None</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>native CAT: radioen er ikke tilkoblet</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>native CAT: split på radioen støttes ikke, velg Split-drift «Fake It»</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>native CAT: split er på i radioen, og den nekter å slå den av</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>MS-makroer (som MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>Makroer etter region:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Region %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>Makrovalg for JTMS, FSK441, ISCAT, JT6M:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Rapport</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ og serienummer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Mitt kallesignal = %M   Hans kallesignal = %T   Rapport (RST eller RSQ) = %R
+4-tegns lokator = %G4   6-tegns lokator = %G6
+Tilfeldig QRG = %QRG   Serienummer = %N
+Mitt suffiks = %O   Hans suffiks = %H
+Skilletegn (tall) + mitt suffiks = %SO   Skilletegn (tall) + hans suffiks = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Sett standardmakroer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makroer for JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>Makroer for MSKMS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>Verdier brukt av makroene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R med «RSQ og serienummer»: lesbarhet 1-5, styrke og kvalitet 1-9 (som MSHV, standard 599).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>TX RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N, sendt med 3 sifre (001); øker med én for hver logget QSO med «RSQ og serienummer».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>Serienummer:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>skala</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: de 3 kHz-sifrene der du lytter (f.eks. 370 for 144.370). Tom: kHz-sifrene i gjeldende frekvens.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES har seks Tx-linjer: Tx7 (CQ med QRG, som i MSHV) beholdes her; for å kalle CQ med QRG legg den makroen i Tx6. Den automatiske sekvensen i NBMODES følger meldingene i disse makroene (rapport, RSQ eller lokator).</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>Dette er ikke et gyldig datamaskinnavn eller en gyldig IP-adresse.</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>Denne IPv4-adressen er ikke gyldig: fire tall fra 0 til 255 trengs, f.eks. 192.168.1.10.</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>Denne IPv6-adressen er ikke gyldig.</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>Skriv en IPv6-adresse i hakeparenteser: [adresse]:port.</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>Skriv adressen uten hakeparenteser.</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>Porten må være et tall fra 1 til 65535.</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>Skriv bare adressen her; porten har sitt eget felt.</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>Servernavnet eller adressen mangler.</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>Her trengs en IP-adresse: navn virker ikke (denne maskinen: 127.0.0.1).</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>Dette er en multicast-gruppe: her trengs adressen til én datamaskin.</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>Denne multicast-gruppen støttes ikke (tvetydig Ethernet-adresse). Velg en annen, f.eks. 239.255.0.1.</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>Ingenting kan sendes til denne adressen.</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>Etter # skriver du mottakernummeret, f.eks. #2.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Hvis serveren er på, starter den selv på nytt med de nye parameterne. Sending og TX-lyd fra andre programmer forblir sperret.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Send RX-lyden til programmene som ber om den</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Standard 41001. Ikke porten til radioens TCI-server (ExpertSDR 40001, Thetis 50001) eller til rigctld-serveren.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Bare denne PC-en (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Lokalnett (PC-ene i hjemmenettet)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Bare denne PC-en er det trygge valget. Lokalnett lar også et loggprogram eller en skimmer på en annen PC i huset koble til.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Lytt på:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Advarsel: alle PC-er i lokalnettet ditt kan koble til uten passord, motta RX-lyden og, hvis tillatt nedenfor, endre frekvensen. Offentlige adresser avvises, men åpne aldri denne porten på ruteren. Windows kan be om å slippe NBMODES gjennom brannmuren: tillat det bare for private nettverk.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Programmer som ber om audio_start, mottar lyden NBMODES mottar, i formatet de velger.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Skrivebeskyttet (frekvens, modus, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Les og endre frekvensen</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Sending, TX-lyd, modus og split blir hos NBMODES i begge tilfeller.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-biters heltall</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-biters heltall</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-biters heltall</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-biters flyttall</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Standard lyd:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Formatet et program mottar til det ber om et annet. De fleste TCI-programmer velger sitt eget; 48000 Hz, 32-biters flyttall, stereo er ExpertSDR sitt.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Port %1 er ikke mellom %2 og %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Port %1 er porten til radioens TCI-server: velg en annen (standard 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Port %1 brukes allerede av NBMODES&apos; rigctld-server.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Port %1 brukes allerede av et annet program på denne datamaskinen.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI-server for andre programmer (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI-server for andre programmer (ws://%1:%2, lokalnett)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <location filename="../widgets/NbmSafeResult.hpp" line="1"/>
+        <source>Not enough memory</source>
+        <translation>Ikke nok minne</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO-DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 (porten [USB 2])</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>tom = automatisk søk</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR via nettverk (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Stereolydkort (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV-fil</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 og QMAP fra SDR</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Mottaker</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Den foreslåtte raten er nok: en høyere bruker bare mer CPU</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Samplingsrate</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Bla gjennom…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>DLL-vindu</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Viser vinduet til DLL-en, der forsterkning og antenne stilles</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bånd</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Senter</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 og QMAP mottar 43 kHz under og over</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Frekvens på lufta minus frekvens på mottakeren: 116 for en 144 til 28 MHz transverter. 0 = ingen transverter</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Transverteroscillator (0 = ingen)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programmer</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>Åpne QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>Åpne MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>Send I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Sender 96 kHz I/Q rundt senteret til MAP65 og QMAP mens en av dem er åpen, også med dette vinduet lukket. Den slås på av seg selv når du åpner dem herfra</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Fast nivå, for å måle støyen fra sol og måne</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Normalt følger nivået støyen, så MAP65 og QMAP virker alltid best, men støyen de viser endrer seg aldri</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>Denne</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>En annen, IP-adresse:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Datamaskin</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>Fil eller DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Lydkort</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>mottaker på %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>for høy for dette båndet</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>På den datamaskinen: inngang fra nettverket, port %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>Den er åpen</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Allerede åpen (eller port %1 brukes av et annet program)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>Stasjonene dens kommer i «Active Stations» bare med NBMODES i Q65</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 er allerede åpen, men ikke herfra: lukk den og trykk igjen</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>Ikke funnet i NBMODES-mappen</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>Den startet ikke: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>Åpner…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Klar</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Av: den starter når du åpner MAP65 eller QMAP.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Klar: mottakeren åpnes sammen med MAP65 eller QMAP.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Skriv IP-adressen til den andre datamaskinen, for eksempel 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>Kjører: %1, %2, senter %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, støy %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 pakker/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>Fil › SDR-mottakskilde</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>i vinduet til DLL-en</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= i adressen</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Støyen for lav: øk mottakerens forsterkning (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Støyen for høy: senk mottakerens forsterkning (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 gir bare %2: MAP65 og QMAP trenger minst 96 kS/s. Velg en høyere samplingsrate.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>For å prøve igjen, trykk «Åpne MAP65» eller «Åpne QMAP».</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES sender: mottakeren åpnes så snart den er ferdig.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>Radioen svarer ikke (CAT): NBMODES kjenner ikke frekvensen og sender ingenting til MAP65 og QMAP.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>Radioen er ikke tilkoblet (CAT): denne frekvensen kan være feil.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Utenfor båndet: radioen står på %1. Still den til %2, høyst %3 kHz unna.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Utenfor båndet: mottakeren er på %1 og når ikke %2. Enten bruker hovedmottaket eller HF bredbåndslytting den, eller transverteroscillatoren mangler.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>Adressen til den andre datamaskinen er ikke gyldig: skriv IP-adressen.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>Venter på samples fra mottakeren…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Velg ExtIO-DLL-en for mottakeren din: produsenten leverer den (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Filen finnes ikke.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1-bit DLL: NBMODES åpner den direkte.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32-bit DLL: NBMODES åpner den med programmet nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32-bit DLL: den trenger NBMODES-programmet nbm-extio32.exe, som mangler. Installer NBMODES på nytt.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64-bit DLL: den trenger 64-biters NBMODES.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>Denne filen er ikke en DLL for denne datamaskinen.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>SDRplay API funnet.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>SDRplay API ikke funnet: installer SDRplay API 3.x fra %1, og kom så tilbake hit.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>I/Q-driver funnet (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll ikke funnet: installer Icoms USB I/Q-pakke (mappen drivers\icom-ic7610-usb-iq i NBMODES).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>IC-7610 mottar selv bare HF og 50 MHz: for dette båndet skriver du transverteroscillatoren nedenfor.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Hold radioens Main innen %1 kHz fra %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Senteret er radioens: still det inn (DDS) innen %1 kHz fra %2.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Start rtl_tcp først. Uten adresse: denne datamaskinen, port 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Start SpyServer først. Uten adresse: denne datamaskinen, port 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Skriv navnet på lydkortet, eller en del av det.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES stiller ikke inn denne mottakeren: still den til %1 med dens eget program.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>Et I/Q-opptak, for testing: velg en ekte mottaker for å bruke MAP65 og QMAP.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>Denne mottakeren er for smal for MAP65 og QMAP: velg en annen.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Stasjon</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotor</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Nå</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Asimut</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Drei</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Effektmåler (fra radioen)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Effekt</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Rotor av.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotorinnstillinger…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Forsterker- og antennebryter: i neste fase.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Rotoren svarer ikke: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>Til DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Lang vei (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>Ingen DX valgt</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, ingen lokator</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Avlesninger av: Innstillinger › Radio › «Read and display PWR and SWR».</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Verdier bare i TX. ALC hvis radioen sender det.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>innloggingsopplysningene avvist av Club Log: kontroller dem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>vent noen minutter før du laster ned igjen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>ingen server i testmodus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>mitt kallesignal er ikke satt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>Club Log-innloggingsopplysninger mangler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>nettverksfeil %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>svaret ble ikke forstått (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>avvist av Club Log (HTTP %1): kontroller innloggingsopplysningene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>Laster ned…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>Siste nedlasting: %1 UTC — %2 DXCC kontaktet, %3 bekreftet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>Aldri lastet ned</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>Siste forsøk: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(lagret i systemets nøkkelring)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>Club Log DXCC-status og Telegram-varsler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>Club Log DXCC-status og Telegram-varsler…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>DXCC-status fra Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>Last ned DXCC-status fra Club Log (ved oppstart og hver 6. time)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>Kontaktede og bekreftede DXCC per bånd, papir-QSL og QSO-er gjort med andre programmer inkludert, slått sammen med den lokale loggen for ATNO- og nytt bånd-varsler. Den bruker Club Log-innloggingsopplysningene for loggopplasting (e-post, applikasjonspassord, API-nøkkel) eller et Club Log API-token.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>Last ned nå</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>Club Log-innloggingsopplysninger…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>Telegram-varsler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>Send DXCC-varslene til Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>Ny DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>DXCC ny på båndet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (fra @BotFather)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>ditt brukernummer, eller @kanal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>Bot-token:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Chat-ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>Lag en bot med @BotFather og send den en melding én gang; chat-ID-en er ditt Telegram-brukernummer. Tokenet oppbevares bare i systemets nøkkelring, aldri i innstillingsfilen eller i loggen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>Test</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>Glem token</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>Ingen systemnøkkelring: innloggingsopplysningene varer bare denne økten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>Token fjernet fra nøkkelringen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>Bot-tokenet er ikke gyldig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>Chat-ID-en er ikke gyldig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>Ingen Telegram-server i testmodus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>Sender…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>Testmelding: DXCC-varslene kommer hit.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>Test: melding sendt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>Testen mislyktes: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>Club Log-innloggingsopplysninger (systemets nøkkelring)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>E-post:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>Applikasjonspassord:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>API-nøkkel for applikasjon:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API-token (cl_…, valgfritt):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>De samme innloggingsopplysningene brukes til QSO-opplasting til Club Log. Tomme felt beholder lagret verdi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>Systemets nøkkelring godtok ikke innloggingsopplysningene.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>Systemets nøkkelring godtok ikke bot-tokenet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>Telegram-varsler krever et gyldig bot-token og en gyldig chat-ID.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>ugyldig bot-token eller chat-ID</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>køen er full, prøv igjen senere</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>sendt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>nettverksfeil %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>ingen server i testmodus</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>Vent</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES svarer ikke</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>Sendingen ble stoppet (PTT og lyd frigitt). Den starter ikke av seg selv igjen: Aktiver TX slås av når NBMODES kommer til seg selv.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>ADVARSEL: jeg prøvde å stoppe sendingen, men radioen bekreftet det ikke. Sett radioen til mottak for hånd nå.</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES har ikke svart på %1 s.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Jeg har laget støttepakken i:
+%1
+Send den til IC8TEM med noen ord om hva du holdt på med.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>Jeg kunne ikke lage støttepakken (Hjelp-menyen, når NBMODES virker igjen).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>ADVARSEL: radioen ble bedt om å sende. Før lukking prøver NBMODES å slippe PTT; hvis radioen blir stående i sending, sett den til mottak for hånd.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>Lukke programmet?
+
+Lukk: NBMODES lukkes nå (de siste endringene av vindu, bånd og modus lagres kanskje ikke).
+Vent: gi den mer tid; denne meldingen forsvinner av seg selv hvis NBMODES kommer til seg selv.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>Jeg kunne ikke bekrefte at PTT ble frigitt: radioen kan fortsatt sende.
+
+Sett radioen til mottak for hånd (eller slå den av) nå.</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>Kan ikke skrive %1</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>innstillinger, uten passord, API-nøkler, tokens og e-postadresser</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>programversjon, Windows, RAM, CPU, skjermer, lydkort, radio og porter</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>alternativer for den detaljerte loggen</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>minneøyeblikksbilde av et krasj (hva programmet gjorde i det øyeblikket)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>Minneøyeblikksbildet er unntaket: det kan ikke filtreres og kan inneholde biter av det som lå i minnet, passord inkludert.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Ta med minneøyeblikksbildet av krasjet (det kan inneholde passord)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>krasjrapport</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>detaljert logg</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1, bare de siste %2)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>Ikke med: ADIF-logg, WAV-opptak, ALL.TXT, database, passord og nøkler. Windows-brukermappen din skrives som %USERPROFILE%. Ingenting sendes: du sender filen.</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>Støttepakke</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>En .zip-fil du sender til IC8TEM når noe ikke virker. Den vil inneholde:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>Fil: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>Bytt mappe…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>Lag pakke</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>Mappe for støttepakken</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>Klar. Send denne filen til IC8TEM (ingenting er sendt):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Åpne mappe</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>Forbereder støttepakken…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>uleselig svar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: nedlasting mislyktes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: ugyldig fil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 nye)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (%2 nye)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>kilder utilgjengelige eller for små: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>fra forrige CALL3.TXT: %1 (+%2 med 6 tegn)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>lokatorer lært på lufta: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>faste lokatorer: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>skriving av CALL3.TXT mislyktes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 kallesignaler — %2. Den forrige ligger i CALL3.bak.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Båndrotasjonslytting (bare RX)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>For lytting uten tilsyn (for eksempel om natten, med spot på PSK Reporter): båndet byttes hver N. periode, valgt etter natt, dag og gråsone på lokatoren din. Idé fra BANDHOPPER av SQ5WBW.</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>natt</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>gråsone ved soloppgang</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>dag</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>gråsone ved solnedgang</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>Lokator %1: sola står verken opp eller ned i dag. Nå: %2.</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>Lokator %1: soloppgang %2 UTC, solnedgang %3 UTC. Nå: %4.</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Angi lokatoren din i Innstillinger › Generelt: den trengs for soloppgang og solnedgang.</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>Perioder på hvert bånd</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>Gråsone rundt soloppgang og solnedgang</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>Natt</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Soloppgang</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dag</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>Solnedgang</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>Mens båndrotasjonslytting er på, er sending sperret: Aktiver Tx, Tune og CQ er av. Båndet byttes bare etter periodens siste dekoding, aldri under sending.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>QSO forkastet: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>Tapte CQ</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>Hvem som kalte CQ og ikke er i loggen på det båndet (samles bare mens dette vinduet er åpent, høyst %1). Dobbeltklikk: kall den, som dobbeltklikk på den dekodede linjen.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Kall</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bånd</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>Hørt</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>Sist hørt</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Tøm</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n stasjon</numerusform>
+            <numerusform>%n stasjoner</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>Moduser</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Navn (logg)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Ikke funnet på %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-post</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>QRZ.com-tilgang…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>Bruker og passord for QRZ.com XML-abonnementet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>QRZ.com-tilgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Navn, adresse og lokator kommer fra QRZ.com XML-tjenesten, som krever et QRZ.com XML-abonnement. Passordet oppbevares i systemets nøkkelring, aldri i innstillingsfilen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>ditt kallesignal på QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>lagret – la stå tomt for å beholde det</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com-passord</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>Bruker:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>Passord:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>Tom bruker og Lagre: QRZ.com-tilgangen fjernes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>Systemets nøkkelring er ikke tilgjengelig: passordet kan ikke lagres.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>Fjern tilgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>Mer i Vis › Kallesignalinfo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH-tilgang…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Bruker og passord for HamQTH.com (gratis), brukt når QRZ.com ikke er satt opp</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH-tilgang</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Navn, adresse og lokator kommer fra HamQTH.com (gratis konto), brukt når QRZ.com ikke er satt opp. Passordet oppbevares i systemets nøkkelring, aldri i innstillingsfilen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>brukernavnet ditt på HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH-passord</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Tom bruker og Lagre: HamQTH-tilgangen fjernes.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>ikke satt opp</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>ikke noe svar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>HamQTH-tilgang avvist: %1</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: ny på %2 (kontaktet på %3, bekreftet på LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: ny på %2 (kontaktet på %3, ikke bekreftet)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: bekreftet på LoTW på %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: kontaktet på %2, ikke bekreftet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC kontaktet %1, bekreftet på LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: ny DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m ionoscatter (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP ionoscatter (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m ionoscatter (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m og 2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1,25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz tropo og regnspredning (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>TX-signalet når %1 Hz: over ~%2 Hz kutter radioens SSB-filter de øvre tonene, senk Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 med 15 s over 5 GHz: Doppler ved aircraft scatter krever Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>15 s-perioder anbefales ikke på EME: bruk 60 s</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz er bredt for denne PC-en: dekodingen tar lengre tid, 100-200 Hz er vanligvis nok</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>Søk i innstillingene (f.eks. PTT, serieport, UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>Skriv ett eller flere ord: listen viser innstillingene som passer; velg en for å åpne fanen og se feltet blinke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(ingenting funnet)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>Dekodingshistorikk (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>kallesignal (helt ord) eller ord fra meldingen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>Kallesignal eller tekst:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>Alle bånd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>Bånd:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>Tom = alle moduser. «Q65» finner også Q65-60A, Q65-30B...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>Modus:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>Fra (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>til:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>Bare mottatte linjer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>Søk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>Eksporter CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>Leser ALL.TXT bare når du trykker Søk.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>Bånd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>Modus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>Melding</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>Ingen ALL.TXT i %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>Søker…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>%1 linjer funnet i %2 fil(er), %3 linjer lest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — vist: de siste %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — fra %1 til %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — beste signal %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (stoppet)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>Eksporter CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV-filer (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>Kan ikke skrive %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>%1 linjer skrevet til %2</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: DAX-kanalen som SmartSDR tildeler din slice, må være den til enheten «DAX RX», og en DAX-enhet må ikke være Windows&apos; standard lydenhet.</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>SmartSDR DAX-lydkort funnet: %1.</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: DAX-lydkort ikke funnet. Start SmartSDR og DAX, og trykk Oppdater.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>Avstandsenhet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>Kilometer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>Miles</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(samme boks som Generelt)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>Makroer etter region</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Region %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makrovalg for JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Rapport</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ og serienummer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>TX RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ sendt med «RSQ og serienummer» (%R), som MSHV: R 1-5, S og Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>Nummer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>Serienummer (%N); øker med én for hver QSO logget med «RSQ og serienummer»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Makrovalg for MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>Aktivitetstype</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Field Day-utveksling</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Roundup-utveksling</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>Samme valg som Avansert › Spesiell driftsaktivitet (én innstilling, to steder). Fox og Hound blir hos programmet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>Plassholdere</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Mitt kallesignal = %M   Hans kallesignal = %T   Rapport (RST eller RSQ) = %R   4-tegns lokator = %G4
+6-tegns lokator = %G6   Lyttefrekvens (QRG) = %QRG   Serienummer = %N
+Mitt suffiks = %O   Hans suffiks = %H   Skilletegn (tall) + mitt suffiks = %SO   Skilletegn (tall) + hans suffiks = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>Generer meldingene</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>Viser meldingene fra makroene på nytt med K1ABC som den andre stasjonen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makroer for JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Sett standardmakroer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Makroer for MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>Med Fox eller Hound settes meldingene sammen av programmet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>Linjen forblir tom.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>Noen tegn sendes ikke i FSK441, JT6M, JTMS eller ISCAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 er tom: linjen forblir tom.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 har feil format i FT8: den blir fritekst, og Auto Seq gjenkjenner den ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 har feil format i FT8: den blir fritekst på 13 tegn («%2»), og Auto Seq gjenkjenner den ikke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 er en standardmelding, men ikke av den typen denne linjen trenger (Tx2 en rapport, Tx3 R + rapport, Tx4 RRR eller RR73, Tx5 73, Tx6 og Tx7 CQ): Auto Seq gjenkjenner den ikke her.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>Du kan lagre den, men i hovedvinduet forblir Tx-linjen innrammet i rødt, og en advarsel vises før den sendes.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Kommando:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>f.eks. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Send</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Stopp rulling</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Dobbeltklikk på en «DX de»-linje: QSY og DX Call, aldri TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Tøm</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(venter på tilkoblingen)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>tilkoblet</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>frakoblet</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Koble fra</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Koble til</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(skjult)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Flydata</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Flydata: utveksling med airplanes.live, VHF e Superiori og OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Tjeneste</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Forespørsel</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tid</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Byte</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Gjenstående grense</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Feil</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Kode</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Flyvning</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posisjon</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Høyde ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Fart kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Kurs</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Alder</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultat</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Kontrolltabell</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Mottatt tekst</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live og OpenSky bruker HTTPS: dataene går kryptert, men programmet leser dem i klartekst (ren JSON). VHF e Superiori bruker HTTP: ingenting er kryptert. Det eneste uleselige elementet er tilgangstokenet til OpenSky; tokens, passord og hemmeligheter er alltid skjult her.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Bare brukte</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Behold det som vises; nye utvekslinger legges ikke til</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Tøm</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>Venter på neste utveksling (hvert 30. s mens Aircraft scatter er på).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(tomt svar)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… kuttet ved 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>brukt</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>brukt: vindu kl. %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>forkastet: ingen posisjon</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>forkastet: på bakken</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>forkastet: ingen høyde</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>forkastet: under 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>forkastet: under 60 kt</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Ingen fly: tomt svar</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Ingen fly: svaret kan ikke leses (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 fly i svaret, %2 brukt til vinduene%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (første %1 vist)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: flykilde</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: flykilde (.feed-fil fra AirScout)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Ikke importert.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Importert: server %1, bruker %2, passord %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mangler</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Brukes bare som reserve: når airplanes.live ikke har svart på 2 minutter, så OpenSky. Passordet oppbevares bare i systemets nøkkelring, aldri i innstillingene eller i loggen.&lt;br&gt;&lt;b&gt;Advarsel:&lt;/b&gt; denne serveren bruker HTTP uten kryptering, så passordet går leselig over nettverket. Ikke bruk et passord du bruker andre steder.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Importer .feed-fil…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>VHF e Superiori feed-fil</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>AirScout-feed (*.feed);;Alle filer (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Filen kan ikke leses.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Dette er ikke en gyldig .feed-fil for Virtual Radar Server (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>bruker mangler</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Importert. NBMODES trenger ikke lenger .feed-filen; hold den privat.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Importert bare for denne økten: det er ingen systemnøkkelring.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Aircraft scatter er av (Tilbehør › Aircraft scatter): ingen utveksling.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Aircraft scatter virker fra 144 MHz og opp: ingen utveksling på dette båndet.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Aircraft scatter er på pause på QO-100: ingen utveksling.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Min lokator mangler (Innstillinger): ingen utveksling.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>DX-lokator mangler: ingen utveksling før en DX-lokator er skrevet inn.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Utveksling hvert 30. s. Rekkefølge: airplanes.live, så VHF e Superiori, så OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Utveksling hvert 30. s. Rekkefølge: airplanes.live, så OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>Uthev kallesignaler, lokatorer og land</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>Dekodinger som passer, skrives med kursive versaler, i fargen valgt nedenfor, i alle visninger. Linjene som kaller meg, forblir røde.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>Listen slått på</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Kallesignaler</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>Skill med komma eller mellomrom; * = vilkårlige tegn, f.eks. 3Y*, */P. IC8TEM passer også IC8TEM/P og EA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Lokatorer</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>Lokatoren skrevet i meldingen, f.eks. JN*, KN05. En 6-tegns lokator passer også sin 4-tegns rute, fordi FT8-meldinger bare har 4 tegn</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>Land</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Navn som i DXCC-listen eller prefikser, skilt med komma, f.eks. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>Farge…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Farge på uthevede dekodinger</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>Slik ser en uthevet dekoding ut</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Signal</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Linjer</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtre</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Forbigå</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Mer…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Dybde</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodingsdybde</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Mer (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Alle de andre mottaksvalgene; tallet sier hvor mange som avviker fra standard</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Satellitter: QO-100 er nå et bånd som de andre, i full dupleks hvis radioen kan. Nytt bånd RS-44 i FT4 med automatisk Doppler (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>To typer profiler: de lette, som før, og de fulle, som også bytter radio, lyd og alle innstillingene (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>Bytt stasjon i farten i FT8: klikket ditt går på lufta straks, uten grensen på 4,5 sekunder. Med Multi Answer på kommer stasjonen du klikker først (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Logg: Multi Answer-QSO-er kan lagres uten vinduet Logg QSO, også i en egen ADIF-fil (DK5EW). NBMODES kan lese loggen til et annet program for å vite hvem du allerede har kontaktet (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Radio eller lyd svarer ikke: Monitor slås på likevel, lydkortet starter på nytt av seg selv og varslene ses i alle visninger (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>I alle visninger: knappen Tøm DX, hoppet Tx1 forblir hoppet, RX- og TX-linjene på fossefallet slik du vil ha dem (CE3SX). F1 åpner NBMODES-håndboken med tekstsøk.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO og IC-7610 også for MAP65 og QMAP. Q65: signalrapporter rettet, og lytting i flere smale vinduer samtidig (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: rettet årsakene vi fant til at NBMODES lukket seg av seg selv (DV6YDG, IK0LYL). Hvis det fortsatt skjer, send oss macOS-rapporten.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Lettere: MSHV-dekoderne bruker omtrent 30 % mindre CPU med samme dekodinger, og Decodium starter bare når den trengs.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>Lagrede WAV-filer slettes nå virkelig etter 7 dager. For å beholde dem: ☰ › Fil › Lagre › Behold lagrede WAV-filer › For alltid.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF fra et annet program</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>NBMODES-loggen er fortsatt tom. Har du allerede QSO-ene dine i WSJT-X, JTDX, MSHV eller i stasjonsloggen din?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES kan også bruke den ADIF-filen for «kontaktet før», for fargene, for nye DXCC og lokatorer, for filtrene, for Multi Answer og for jakten.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>ADIF-fil fra det andre programmet</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Velg fil…</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Bruk den: filen leses bare, endres aldri. Nye QSO-er går bare i NBMODES-loggen, og QSO-ene i denne filen sendes aldri til Club Log, eQSL, LoTW eller andre tjenester.
+Importer den: QSO-ene kopieres én gang inn i NBMODES-loggen, uten duplikater.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Dette spørsmålet stilles bare én gang. Du finner det igjen i Fil › Logg og i Innstillinger › Logg og LoTW.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Bruk den</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>Importer den</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>Nei takk</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Ikke bruk den mer</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Alle filer (*)</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Dette er NBMODES-loggen: den brukes allerede.</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>Ingen logg fra et annet program funnet på denne datamaskinen: velg ADIF-filen.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Filen er ikke der nå. NBMODES leser den så snart den kommer tilbake.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, sist skrevet %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>I bruk nå.</translation>
     </message>
 </context>
 </TS>

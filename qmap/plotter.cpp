@@ -81,6 +81,11 @@ void CPlotter::applySize()
   }
   SetCenterFreq(-1);
   DrawOverlay();      // recomputes m_binsPerPixel/m_fSpan for the new width
+  if(changed && m_nkhz>0) {
+    // voce 730, da WSJT-X cb5b5e7a6: larghezza nuova, bordo sinistro nuovo, prima di ricostruire la storia
+    double const df=m_fSample/double(m_nfft);
+    SetStartFreq(m_nkhz - 0.5*m_WaterfallPixmap.width()*m_binsPerPixel*df/1000.0);
+  }
   if(changed) {
     // Repaint both rows from the raw data that survived, now that
     // DrawOverlay() above has updated m_fSpan/m_binsPerPixel to match
@@ -125,8 +130,10 @@ void CPlotter::paintEvent(QPaintEvent *)                    // paintEvent()
 
   QPainter painter1(&m_WaterfallPixmap);
   QPainter painter2(&m_ZoomWaterfallPixmap);
+  // voce 730: vicino ai bordi lo zoom esce dalla banda campionata; i punti che non ci sono sono neri
+  auto const inBand = [this] (int k) {return k>=0 && k<m_nfft;};
   for(int i=0; i<w; i++) {                      //Paint the top row
-    painter2.setPen(m_ColorTbl[m_zwf[x0+i]]);
+    painter2.setPen(inBand(x0+i) ? m_ColorTbl[m_zwf[x0+i]] : QColor(Qt::black));
     painter2.drawPoint(i,0);
   }
   if(m_paintAllZoom or (x0 != x00 and x00 != -99)) {
@@ -136,7 +143,7 @@ void CPlotter::paintEvent(QPaintEvent *)                    // paintEvent()
       k += m_nfft;
       if(x0 != x00 and x00 != -99) {
         for(int i=0; i<w; i++) {
-          painter2.setPen(m_ColorTbl[m_zwf[i+k]]);
+          painter2.setPen(inBand(x0+i) ? m_ColorTbl[m_zwf[i+k]] : QColor(Qt::black));
           painter2.drawPoint(i,j);
         }
       }
@@ -563,7 +570,9 @@ int CPlotter::XfromFreq(float f)                               //XfromFreq()
 float CPlotter::FreqfromX(int x)                               //FreqfromX()
 {
   float w = m_WaterfallPixmap.width();
-  double f =m_CenterFreq - 0.5*m_fSpan + m_fSpan * x/w;
+  // IC8TEM-Claude (23/12, voce 730, da WSJT-X 1cd49d0d6): dal bordo sinistro di scala e cascata. m_CenterFreq va a passi di
+  // 5 kHz, e il clic finiva fino a 2,5 kHz lontano da quello che si leggeva sulla scala
+  double f =m_StartFreq + m_fSpan * x/w;
   return f;
 }
 
@@ -690,14 +699,14 @@ qint64 CPlotter::centerFreq()                             //centerFreq()
   return m_CenterFreq;
 }
 
-void CPlotter::SetStartFreq(quint64 f)                    //SetStartFreq()
+void CPlotter::SetStartFreq(double f)                    //SetStartFreq()
 {
   m_StartFreq=f;
 //    resizeEvent(NULL);
   DrawOverlay();
 }
 
-qint64 CPlotter::startFreq()                              //startFreq()
+double CPlotter::startFreq()                              //startFreq()
 {
   return m_StartFreq;
 }
@@ -854,7 +863,7 @@ void CPlotter::applySpan(int n)                                 //applySpan()
   // rebuilt below lines up with the scale.
   DrawOverlay();
   double const df=m_fSample/double(m_nfft);
-  qint64 const sf=m_nkhz - 0.5*w*m_binsPerPixel*df/1000.0;
+  double const sf=m_nkhz - 0.5*w*m_binsPerPixel*df/1000.0;
   SetStartFreq(sf);                                //Redraws the overlay
   rebuildWideFromHistory();
   m_paintAllZoom=true;

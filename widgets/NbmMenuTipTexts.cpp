@@ -88,6 +88,7 @@ namespace nbm
         {"nbmMenuVerboseArchive", QT_TRANSLATE_NOOP ("NbmMenuTips", "After how many days archived logs are deleted."), nullptr, true, false},
         {"nbmActVerboseFolder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder where NBMODES-verbose.log is."), nullptr, false, false},
         {"nbmActVerboseArchiveFolder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder with the logs of past days."), nullptr, false, false},
+        {"nbmActIniCopies", QT_TRANSLATE_NOOP ("NbmMenuTips", "Goes back to the settings of one of the last 7 days."), nullptr, false, false},   // voce 739
         {"nbmActImportSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Copies callsign, locator, radio and audio from a program already installed on this PC."), nullptr, false, false},
         {"nbmActExportOwnSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Saves your NBMODES settings to a file, as a copy or for another PC."), nullptr, false, false},
         {"nbmActImportOwnSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Loads NBMODES settings saved before to a file."), nullptr, false, false},
@@ -123,6 +124,8 @@ namespace nbm
         {"nbmActModeBandButtons", QT_TRANSLATE_NOOP ("NbmMenuTips", "Choose which modes and bands to have as buttons."), nullptr, false, false},
         {"nbmActMenuRow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them."), nullptr, false, false},   // voce 568
         {"nbmActModeBandRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists."), nullptr, false, false},
+        {"nbmActSmallMore", QT_TRANSLATE_NOOP ("NbmMenuTips", "Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before."), nullptr, false, false},   // voce 740
+        {"nbmActTightLines", QT_TRANSLATE_NOOP ("NbmMenuTips", "Less space between one decode and the next: more lines in every view."), nullptr, false, false},   // voce 740
         {"nbmActTxCallsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows under the TX box the stations that are calling you."), nullptr, false, false},
         {"nbmMenuAppearance", QT_TRANSLATE_NOOP ("NbmMenuTips", "Themes, colours and waterfall drawing. Decoding does not change."), nullptr, false, false},
         {"nbmMenuTheme", QT_TRANSLATE_NOOP ("NbmMenuTips", "Colours of the whole program. Changes at once, without restart."), nullptr, true, false},
@@ -161,10 +164,10 @@ namespace nbm
         {"actionMediumDecode", QT_TRANSLATE_NOOP ("NbmMenuTips", "A compromise between speed and weak signals."), nullptr, false, false},
         {"actionDeepestDecode", QT_TRANSLATE_NOOP ("NbmMenuTips", "Finds more weak signals, but keeps the processor busier."), nullptr, false, false},
         {"nbmActSensitive", QT_TRANSLATE_NOOP ("NbmMenuTips", "Trial decoder that looks for weaker signals: more work for the PC."), nullptr, false, false},
+        {"nbmActSensitiveAuto", QT_TRANSLATE_NOOP ("NbmMenuTips", "FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late."), nullptr, false, false},
         {"nbmActRc9", QT_TRANSLATE_NOOP ("NbmMenuTips", "Trial signal preparation taken from JTDX rc9."), nullptr, false, false},
         {"nbmActB8Extra", QT_TRANSLATE_NOOP ("NbmMenuTips", "Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC."), nullptr, false, false},
         {"nbmActLatePhase", QT_TRANSLATE_NOOP ("NbmMenuTips", "A third, later decoding pass: finds some more stations, uses the processor more."), nullptr, false, false},
-        {"nbmMenuLateDecodium", QT_TRANSLATE_NOOP ("NbmMenuTips", "Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines."), nullptr, true, false},
         {"actionReduce_false_decodes", QT_TRANSLATE_NOOP ("NbmMenuTips", "Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost."), nullptr, false, false},
         {"nbmActDriftRecovery", QT_TRANSLATE_NOOP ("NbmMenuTips", "Recovers signals that slide in frequency, from 144 MHz up."), nullptr, false, false},
         {"nbmMenuDriftMax", QT_TRANSLATE_NOOP ("NbmMenuTips", "How far in frequency a signal may slide while it is searched."), QT_TRANSLATE_NOOP ("NbmMenuTips", "Turn on Drift recovery first."), true, false},
@@ -209,6 +212,7 @@ namespace nbm
         {"nbmActFsk441N", QT_TRANSLATE_NOOP ("NbmMenuTips", "A second FSK441 decoder next to the first one."), nullptr, false, false},
         {"nbmActSwl", QT_TRANSLATE_NOOP ("NbmMenuTips", "Also shows the short MSK144 messages between other stations."), nullptr, false, false},
         {"nbmMenuPcPower", QT_TRANSLATE_NOOP ("NbmMenuTips", "For slow PCs: how to lighten the decoder."), nullptr, false, false},
+        {"nbmActFt8Light", QT_TRANSLATE_NOOP ("NbmMenuTips", "Slow PC: about a quarter of the work and about 5% fewer decodes with the light one."), nullptr, false, false},   // voce 742
         {"nbmActAdaptLoad", QT_TRANSLATE_NOOP ("NbmMenuTips", "If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later."), nullptr, false, false},
         {"nbmMenuThinning", QT_TRANSLATE_NOOP ("NbmMenuTips", "Examines fewer FT8 candidates, so a slow PC finishes in time."), nullptr, true, false},
         {"nbmMenuClean", QT_TRANSLATE_NOOP ("NbmMenuTips", "Noise blanker and other cleaning of the received signal."), nullptr, false, false},
@@ -236,6 +240,7 @@ namespace nbm
         {"nbmActQ65Pileup", QT_TRANSLATE_NOOP ("NbmMenuTips", "For an EME DXpedition: queues the Q65 stations that call."), nullptr, false, false},
         // IC8TEM-Claude (22/12, voce 564)
         {"nbmActQ65MultiFtol", QT_TRANSLATE_NOOP ("NbmMenuTips", "Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer."), nullptr, false, false},
+        {"nbmActQ65Bessel", QT_TRANSLATE_NOOP ("NbmMenuTips", "Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU."), nullptr, false, false},   // voce 716
         {"nbmQ65PresetsMenu", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change."), nullptr, true, false},
         {"nbmMenuJt65Max", QT_TRANSLATE_NOOP ("NbmMenuTips", "Largest number of JT65 stations per period: on slow PCs the decoder finishes in time."), nullptr, true, false},
         {"nbmMenuFt8", QT_TRANSLATE_NOOP ("NbmMenuTips", "Activity, several answers, wanted stations and band schedule for FT8 and FT4."), nullptr, false, false},
@@ -265,6 +270,7 @@ namespace nbm
         {"nbmActCluster", QT_TRANSLATE_NOOP ("NbmMenuTips", "DX spots in real time. Double click: the radio goes to the frequency."), nullptr, false, false},
         {"nbmActClusterSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Cluster address, login and filters."), nullptr, false, false},
         {"nbmActTelnet", QT_TRANSLATE_NOOP ("NbmMenuTips", "The cluster as plain text, where you can type commands."), nullptr, false, false},
+        {"nbmActFt4Alert", QT_TRANSLATE_NOOP ("NbmMenuTips", "While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there."), nullptr, false, false},
         {"nbmActKst", QT_TRANSLATE_NOOP ("NbmMenuTips", "ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands."), nullptr, false, false},
         {"nbmActKstSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Callsign, password and room of the KST chat."), nullptr, false, false},
         {"nbmMenuWindows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Separate windows with lists and graphs."), nullptr, false, false},
@@ -309,7 +315,6 @@ namespace nbm
         {"nbmActJtdxParallel", QT_TRANSLATE_NOOP ("NbmMenuTips", "Runs JTDX on the same audio to compare the decodes."), nullptr, false, false},
         {"nbmActMshvParallel", QT_TRANSLATE_NOOP ("NbmMenuTips", "Runs MSHV on the same audio to compare the decodes."), nullptr, false, false},
         {"nbmActAutoTest", QT_TRANSLATE_NOOP ("NbmMenuTips", "Runs a series of checks by itself and writes a report."), nullptr, false, false},
-        {"nbmApBenchmarkAction", QT_TRANSLATE_NOOP ("NbmMenuTips", "Measures what the a-priori information adds on sample signals."), nullptr, false, false},
         {"nbmActIc7300Checkup", QT_TRANSLATE_NOOP ("NbmMenuTips", "Guided test with an IC-7300 on HF, step by step. Some steps transmit."), nullptr, false, false},
         {"nbmActPskMap", QT_TRANSLATE_NOOP ("NbmMenuTips", "Map of who receives you and whom you receive according to PSK Reporter."), nullptr, false, false},
         {"nbmActQsyMsg", QT_TRANSLATE_NOOP ("NbmMenuTips", "Prepares a message to agree on another frequency."), nullptr, false, false},

@@ -248,15 +248,16 @@ private:
   }
 
 private slots:
-  // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): 2000 righe sui PC con 4 GB o meno
+  // voce 481 A14, poi voce 738 (IC8TEM: «1000 sui PC da 4 GB»): 1000 righe sui PC con 4 GB o meno
   void panelLinesFollowRam ()
   {
-    QCOMPARE (nbm::panelMaxLines (3263, false), 2000);    // 4 GB, Windows 7 a 32 bit
-    QCOMPARE (nbm::panelMaxLines (4007, false), 2000);    // 4 GB con scheda integrata
+    QCOMPARE (nbm::panelMaxLines (3263, false), 1000);    // 4 GB, Windows 7 a 32 bit
+    QCOMPARE (nbm::panelMaxLines (4007, false), 1000);    // 4 GB con scheda integrata
     QCOMPARE (nbm::panelMaxLines (5978, false), 5000);    // 6 GB
     QCOMPARE (nbm::panelMaxLines (16310, false), 5000);
     QCOMPARE (nbm::panelMaxLines (0, false), 5000);       // RAM non nota
-    // IC8TEM (18/12): «Sì, sempre 2000 nella x86», qualunque sia la RAM
+    QCOMPARE (nbm::panelMaxLines (3263, true), 1000);     // voce 738: 4 GB, anche a 32 bit
+    // IC8TEM (18/12): «Sì, sempre 2000 nella x86», sopra i 4 GB
     QCOMPARE (nbm::panelMaxLines (16310, true), 2000);
     QCOMPARE (nbm::panelMaxLines (0, true), 2000);
     QCOMPARE (nbm::panelMaxLines (16310), sizeof (void *) == 4 ? 2000 : 5000);   // questa compilazione
@@ -264,10 +265,10 @@ private slots:
     DisplayText::setNbmMaxLines (nbm::panelMaxLines (4007, false));
     {
       DisplayText display;
-      QCOMPARE (display.document ()->maximumBlockCount (), 2000);
+      QCOMPARE (display.document ()->maximumBlockCount (), 1000);
       QTextCursor cursor {display.document ()};
       for (int i = 0; i < 2500; ++i) cursor.insertText (QStringLiteral ("riga %1\n").arg (i));
-      QCOMPARE (display.document ()->blockCount (), 2000);
+      QCOMPARE (display.document ()->blockCount (), 1000);
       QVERIFY (display.document ()->lastBlock ().previous ().text ().startsWith (QStringLiteral ("riga 2499")));
     }
     DisplayText::setNbmMaxLines (nbm::kPanelLinesDefault);
@@ -552,6 +553,57 @@ private slots:
         int const st = c.block ().userState ();
         QVERIFY (st <= 0 || !(st & 32));   // niente segno a fine riga
       }
+    style = nbm::WorkedStyle {};
+  }
+
+  // IC8TEM-Claude (23/12, voce 755, IK0NHT: «la barratura delle decodifiche di stazioni non avviene più»): barrato,
+  // sottolineato e sfondo del «già lavorato» valgono anche con «colora ogni riga» spento, com'è di serie
+  void workedStruckWithoutEveryLine_data ()
+  {
+    QTest::addColumn<bool> ("novelties");
+    QTest::newRow ("tutte le novita' accese") << true;
+    QTest::newRow ("tutte le novita' spente") << false;   // chi non e' a log non va barrato comunque
+  }
+
+  void workedStruckWithoutEveryLine ()
+  {
+    QFETCH (bool, novelties);
+    createConfigurationAllHighlights ();
+    if (!novelties)
+      {
+        auto items = DecodeHighlightingModel::default_items ();
+        for (auto& h : items) h.enabled_ = false;
+        configuration_.reset ();
+        settings_->setValue ("Configuration/DecodeHighlighting", QVariant::fromValue (items));
+        settings_->sync ();
+        configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+      }
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    QVERIFY (logbook.add ("TA2ABC", "KN40", "20m", "FT4", QByteArray {}));
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.everyLine = false;
+    style.background = false;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    int second {0};
+    auto row = [&] (char const * text, char const * band = "20m") {
+        auto const line = QStringLiteral ("0605%1 -10  0.3  815 ~  %2").arg (second++, 2, 10, QChar {'0'}).arg (text);
+        [&] {QVERIFY (display.displayDecodedText (DecodedText {line}, "W1AAA", "FT4", true, logbook, band));} ();
+        return lastBlockOf (display);
+      };
+    QVERIFY (row ("CQ TA2ABC KN40").blockCharFormat ().fontStrikeOut ());          // gia' a log: barrato
+    QVERIFY (!row ("CQ VK2XYZ QF56").blockCharFormat ().fontStrikeOut ());         // mai lavorato
+    QVERIFY (!row ("CQ TA2ABC KN40", "40m").blockCharFormat ().fontStrikeOut ());  // a log su un'altra banda
+    QVERIFY (!row ("K1ABC TA2ABC -12").blockCharFormat ().fontStrikeOut ());       // rapporto: solo con «ogni riga»
+    QVERIFY (!row ("W1AAA TA2ABC -12").blockCharFormat ().fontStrikeOut ());       // chi chiama me mai
+    style.strike = false;
+    QVERIFY (!row ("CQ TA2ABC KN40").blockCharFormat ().fontStrikeOut ());         // spento dall'operatore
+    style.background = true;
+    QCOMPARE (lineBg (row ("CQ TA2ABC KN40")), style.color);
     style = nbm::WorkedStyle {};
   }
 
@@ -1462,6 +1514,18 @@ private slots:
       QVERIFY (t.mid (t.indexOf (QChar::Nbsp)).contains (QStringLiteral ("a3 d")));   // nelle aggiunte, non nel messaggio
       QVERIFY (!t.left (t.indexOf (QChar::Nbsp)).contains ("a3"));
     }
+    // voce 716: «q0 (B)» del Q65 nelle aggiunte; con le sigle nascoste resta «(B)», che dice quale metrica ha letto la riga
+    for (bool hide : {false, true})
+      {
+        style.hideHint = hide;
+        QVERIFY (display.displayDecodedText (DecodedText {"0606 -27  2.5  815 :  K1ABC VK2XYZ -12                      q0 (B)"},
+                                             "W1AAA", "Q65", true, logbook, "2m"));
+        auto const t = lastBlockOf (display).block ().text ();
+        QVERIFY (t.indexOf (QChar::Nbsp) > 0);
+        QVERIFY (!t.left (t.indexOf (QChar::Nbsp)).contains ("(B)"));
+        QVERIFY (t.mid (t.indexOf (QChar::Nbsp)).contains ("(B)"));
+        QCOMPARE (t.contains ("q0"), !hide);
+      }
     style = nbm::WorkedStyle {};
   }
 

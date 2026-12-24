@@ -44,7 +44,8 @@ contains
     ! IC8TEM-Claude (12/12): 108 dalla voce MSHV 233 (max_decodes in engine_jt65_options e decoder_jt65_options, 1.9.0)
     call check_size(c_sizeof(request%jt65),108_c_size_t,'jt65')
     ! IC8TEM-Claude (22/12, voce 564): 112 con windows e window_budget_ms (engine_q65_options e decoder_q65_options)
-    call check_size(c_sizeof(request%q65),112_c_size_t,'q65')
+    ! IC8TEM-Claude (23/12, voce 716): 116 con bessel
+    call check_size(c_sizeof(request%q65),116_c_size_t,'q65')
     call check_size(c_sizeof(request%fst4),80_c_size_t,'fst4')
     call check_size(c_sizeof(request%jt4),68_c_size_t,'jt4')
     call check_size(c_sizeof(request%wspr),20_c_size_t,'wspr')
@@ -102,6 +103,7 @@ contains
         if(period==60.d0) options%nsubmode=3
         if(period==30.d0) options%nexp_decode=7+128+768                  ! voce 564: qui il blanker, non le finestre
         if(period==60.d0) options%nexp_decode=ior(ishft(1,16),ishft(32,17))   ! finestre strette, al massimo 3,2 s
+        if(period==60.d0) options%nexp_decode=ior(options%nexp_decode,ishft(1,24))   ! voce 716: metrica di Bessel
       case(240)
         options%ndepth=3
         options%nrxfreq=1331
@@ -232,6 +234,8 @@ contains
       call check(actual%q65%now_seconds == expected%q65%now_seconds, 'q65%now_seconds')
       call check(actual%q65%windows == expected%q65%windows, 'q65%windows')
       call check(actual%q65%window_budget_ms == expected%q65%window_budget_ms, 'q65%window_budget_ms')
+      call check(actual%q65%bessel == expected%q65%bessel, 'q65%bessel')
+      call check(actual%q65%bessel == merge(1,0,variant==2.and.period==60.d0), 'metrica di Bessel del Q65')
       if(variant==2.and.period==60.d0) then
         call check(actual%q65%windows==1.and.actual%q65%window_budget_ms==3200, 'finestre strette del Q65')
       else

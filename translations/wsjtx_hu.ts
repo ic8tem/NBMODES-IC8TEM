@@ -498,18 +498,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC és Salvatore Raccampo, 9H1SR, GPLv3: superldpc (IU8LMC által írt extra LDPC menet, SSE2 változatban is; külön AVX2 egység, NEON változat és javítás AVX2 nélküli CPU-khoz: 9H1SR) és a késői FT8/FT4 fázis jt9 programja (94c6f44 commit, külön fut a decodium mappában, Qt6, Windows 10 vagy újabb).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Az NBMODES-hoz való igazítás (AVX2/SSE2 választás, többszálú dekóder csatlakozás, AP ellenőrzés, minimális build javítás): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>Az LDPC táblázatok ellenőrizve a Karlis Goba, YL3JG ft8_lib könyvtárával (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC és Salvatore Raccampo, 9H1SR, GPLv3: ötletek, az NBMODES számára újraírva.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -2798,8 +2788,8 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <translation>majd várjon a DX-re, és hívja újra, amikor dekódolja</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Bejelölve: ha a DX-et a fenti periódusokon át nem dekódolta, a Tx a szokásos módon leáll, majd az NBMODES vár erre a DX-re (mint jobb kattintás a TX engedélyezése gombon, narancssárga keret): amint újra dekódolja, ismét hívja legfeljebb a Tx watchdog idejéig, aztán az NBMODES újra vár, legfeljebb 3 alkalommal. Egy naplózott QSO, a TX leállítása, jobb kattintás a TX engedélyezése gombon, egy másik állomás hívása vagy CQ befejezi a várakozást. Bejelölés nélkül (alapértelmezés): a Tx egyszerűen leáll.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Bejelölve: ha a DX-et a fenti periódusokon át nem dekódolta, a Tx a szokásos módon leáll, majd az NBMODES vár erre a DX-re (mint jobb kattintás a TX engedélyezése gombon, narancssárga keret): amint újra dekódolja, ismét hívja, amíg ugyanennyi perióduson át nem hiányzik, vagy legfeljebb a Tx watchdog idejéig, aztán az NBMODES újra vár. 3 teljes, QSO nélküli hívás után a várakozás véget ér; a DX dekódolásának elmaradása miatt megszakadt hívások nem számítanak. Egy naplózott QSO, a TX leállítása, jobb kattintás a TX engedélyezése gombon, egy másik állomás hívása vagy CQ befejezi a várakozást. Bejelölés nélkül (alapértelmezés): a Tx egyszerűen leáll.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3319,14 +3309,6 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <translation>Csak bekapcsolt késői fázissal használatos (Dekódolás menü). Kikapcsolva CPU-t takarít meg a régi PC-ken</translation>
     </message>
     <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Késői fázis: Decodium motor</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Csak bekapcsolt késői fázissal használatos (Dekódolás menü), Windows 10-től. Kikapcsolva CPU-t takarít meg a régi PC-ken</translation>
-    </message>
-    <message>
         <source>JT65: maximum decodes per period:</source>
         <translation>JT65: dekódolások legnagyobb száma periódusonként:</translation>
     </message>
@@ -3361,6 +3343,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>MSK144, FSK441, JT6M, JTMS vagy ISCAT módba lépéskor az NBMODES parancsot küld a rádiónak az AGC kikapcsolására (Hamlib: IC-7300, IC-9700, IC-7610 és más rádiók, amelyek elfogadják). Ha nincs bejelölve: helyette emlékeztető jelenik meg, hacsak a «Ne mutassa többé» nincs bejelölve. Ugyanaz a beállítás, mint az emlékeztető gombja.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: azonnali válasz a késői dekódolásokra is</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Ha egy FT4 dekódolás a saját Tx periódusod kezdete után érkezik. Bejelölés nélkül (alapértelmezés): a Tx a periódus kezdetétől 1,8 s-ig indul, később a következő Tx periódusra vár, 15 s múlva. Bejelölve: a Tx kb. 2,3 s-ig indul (hosszabb Tx késleltetésnél kicsit kevesebb). Az üzenet eleje hiányzik: a téged jól halló DX így is dekódolhatja, a gyenge talán nem. Az így küldött RR73 vagy 73 a következő Tx periódusban teljes egészében megismétlődik.</translation>
     </message>
 </context>
 <context>
@@ -12320,11 +12310,6 @@ Change CQ: None to another option.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD rend 0–3 · mindig be</translation>
     </message>
@@ -12754,11 +12739,6 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4323"/>
         <source>Multi Answer options…</source>
         <translation>Multi Answer beállítások…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 késői fázis (3. dekódolás: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -15899,7 +15879,6 @@ UDP szerver %2:%3</translation>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -15950,7 +15929,6 @@ UDP szerver %2:%3</translation>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx leállítása, QSO megszakítása, a következő hívások sorának törlése&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online felhasználói kézikönyv (Alt: Tx6 adása)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Szerzői jogi nyilatkozat&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;A WSJT-X névjegye&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Beállítások ablak megnyitása (Alt: Tx2 adása)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Billentyűparancsok megjelenítése (Alt: Tx3 adása)&lt;/td&gt;&lt;/tr&gt;
@@ -17476,8 +17454,8 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Minden FT8 periódusra: összes dekódolás, és ebből mennyi jött a WSJT-X beta8 három menetéből, az SD dekóderből és az LDPC-ből (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Minden FT8 periódusra: összes dekódolás, és ebből mennyi jött a WSJT-X beta8 három menetéből, az SD dekóderből és az LDPC-ből (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19388,8 +19366,8 @@ Szabad split: a rádió nem kap TX frekvenciát, hangolja kézzel (rádióskála
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 többszálú/FT4 · újrapróbálja, amit a többiek elvétettek, „?” jelű sorok</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · újrapróbálja, amit a többiek elvétettek, „?” jelű sorok</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22669,40 +22647,12 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <translation>Most %1, itt beállítva: Beállítások › Rádió (transzverteres sávokon kikapcsolva)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium motor (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Mindig</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Soha</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Mindig (ebben a munkamenetben ki: hibák)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automatikus (ebben a munkamenetben ki: hibák)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automatikus (ebben a munkamenetben ki: %1% több sor)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automatikus (%1% többletsor alatt kikapcsol)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>A Decodiumhoz Windows 10 vagy újabb szükséges.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Ez a csomag nem tartalmazza a Decodiumot.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -22727,6 +22677,74 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
     <message>
         <source>Rotator settings…</source>
         <translation>Forgató beállításai…</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrika (keskeny jelek)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Az elmúlt napok beállításai…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Könnyű vagy teljes FT8-dekóder…</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX FT4-ben FT8 közben</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>kattintás: odamegy FT4-ben</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Egy kattintás együtt váltja a frekvenciát és az üzemmódot; a TX engedélyezése soha nem kapcsol be. Jobb kattintás: az állomás elrejtése 30 percre.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4-ben: előbb fejezze be a folyó QSO-t</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Érzékeny FT4 motor: automatikus</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Magától bekapcsol, ha az FT4 dekódolások gyorsan elkészülnek ezen a PC-n, és kikapcsol, amint egy késve érkezik. Ha te jelölöd be vagy törlöd az érzékeny motort, ez kikapcsol.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call kikapcsolva: %1 hívva a Tx watchdog teljes idejéig</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO után magától vissza CQ-ra (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65-ben, ha CQ-t hívtál, a QSO után a TX engedélyezése CQ-val újra bekapcsol. A program magától ad. A TX leállítása megállítja, a Tx watchdog tovább számol</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>DX hívójel és Tx1-Tx5 törlése a QSO után (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65-ben, ha a QSO a naplóban van és 73-mal lezárult, a hívójel, a lokátor és a Tx1-Tx5 magától törlődik</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 hív téged: válaszhoz kattints duplán, vagy válaszd ezt: «%2», és az NBMODES magától válaszol</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Több dekódolás a kis képernyőn</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Sűrűbb sorok</translation>
     </message>
 </context>
 <context>
@@ -24022,16 +24040,6 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Videokártya: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekóder: superldpc, gyors AVX2 változat</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekóder: superldpc, SSE2 változat AVX2 nélküli processzorokhoz (ugyanazok a dekódolások, kicsit lassabb)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -26170,6 +26178,10 @@ Példa: a rádió 144 MHz-en, hogy 10368 MHz látsszon -&gt; eltolás -10224 MHz
     <message>
         <source>Time: none</source>
         <translation>Idő: nincs</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Hívójelek a jelek fölött (FT8 és FT4)</translation>
     </message>
 </context>
 <context>
@@ -30278,8 +30290,8 @@ A sérült fájl ezen a néven maradt meg:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Egy sor FT8 periódusonként: honnan jött az egyes dekódolás. A WSJT-X 3.3.0-beta8 három menete csak az egyszálú dekóderrel létezik; SD, superldpc, BP+OSD és FT8S csak a többszálúval. «Egyéb» = drift-visszaállítás, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Egy sor FT8 periódusonként: honnan jött az egyes dekódolás. A WSJT-X 3.3.0-beta8 három menete csak az egyszálú dekóderrel létezik; SD, BP+OSD és FT8S csak a többszálúval. «Egyéb» = drift-visszaállítás, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30343,11 +30355,6 @@ A sérült fájl ezen a néven maradt meg:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30383,12 +30390,8 @@ A sérült fájl ezen a néven maradt meg:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Az oszlopok a dekóderek belépési sorrendjét követik (1., 2. …): többszálú = BP+OSD (JTDX), majd superldpc (Decodium), ha a BP és az OSD sikertelen, majd SD (MSHV), majd FT8S (JTDX, csak QSO közben). QSO közben az SD és az FT8S előbb gyorsan rá is néz a DX jelére. A nem használt dekóder oszlopai jobbra vannak, «—» jellel.</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Az érzékeny motor sorai („?”) a superldpc-nél számítanak.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Az oszlopok a dekóderek belépési sorrendjét követik (1., 2. …): többszálú = BP+OSD (JTDX), majd SD (MSHV), majd FT8S (JTDX, csak QSO közben). QSO közben az SD és az FT8S előbb gyorsan rá is néz a DX jelére. A nem használt dekóder oszlopai jobbra vannak, «—» jellel.</translation>
     </message>
 </context>
 <context>
@@ -37053,6 +37056,10 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Alapból ki. A Fájl, Nézet, Dekódolás és a többi menü a ☰ Menü mellett is megjelenik a kék sávban, a normál és a JTDX nézetben. Ha nem fér el mind, csak a ☰ Menü marad.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatikus (rejtett ezen a kis képernyőn)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -37912,8 +37919,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>sem a hangot, sem a dekódert nem érinti</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc és SD dekóder: mindig be</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD dekóder: mindig be</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39702,8 +39709,32 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez: a fájlt csak olvassa, semmit sem másol.</translation>
     </message>
     <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>A késői fázis harmadik motorja. Automatikus: erre a munkamenetre kikapcsol, ha 10 periódus után 3%-nál kevesebb többletsort talál.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Csak Q65: több gyenge, kis Doppler-szórású, előre nem ismert hívójelű jelet olvas ki, (B) jelöléssel. Kicsit több CPU-t használ.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Visszaállítja az utolsó 7 nap egyikének beállításait.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Lassú PC: a könnyűvel a munka kb. negyede és kb. 5%-kal kevesebb dekódolás.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8-ban a dekódolások feletti sor mutatja az FT4-ben hallott, hiányzó DX-et (DX cluster vagy SDR). Egy kattintás odavisz.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: az NBMODES gyors PC-n magától bekapcsolja az érzékeny motort, és kikapcsolja, ha a dekódolások késnek.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Kevesebb gombsor, alacsonyabb vízesés és szélesebb listák. A saját választásaid megmaradnak; a korábbi elrendezéshez vedd ki a pipát.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Kevesebb hely a dekódolások között: több sor minden nézetben.</translation>
     </message>
 </context>
 <context>
@@ -40100,12 +40131,12 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <translation>☰ › Dekódolás</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 többszálú végső dekódolás és FT4; magától szünetel, ha a PC a határán van</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; magától szünetel, ha a PC a határán van</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: kb. 4%-kal több dekódermunka; FT4: kb. 45%-kal több.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: kb. 45%-kal több.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40390,22 +40421,6 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Kikapcsolás után a már betöltött motor az újraindításig a memóriában marad.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Késői fázis: Decodium motor</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Beállítások › Haladó; ☰ › Dekódolás › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>minden periódusban, csak bekapcsolt késői fázissal és Windows 10 vagy újabb rendszeren</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7-en soha nem fut.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>
@@ -40902,6 +40917,14 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
     <message>
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>30 s-onként, csak 144 MHz-től felfelé, a QO-100-on nem</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrika (keskeny jelek)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>csak Q65, minden periódusban: kb. 1 másodperccel több, ha semmi sem dekódolódik (lassú PC-n 3 s)</translation>
     </message>
 </context>
 <context>
@@ -41402,6 +41425,128 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>A mentett WAV fájlok mostantól valóban törlődnek 7 nap után. A megtartásukhoz: ☰ › Fájl › Mentés › Mentett WAV fájlok megtartása › Örökre.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Az elmúlt napok beállításai</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>Az NBMODES minden olyan napról megőrzi a beállítások másolatát, amikor használták, az utolsó 7 napig. A visszatérés megváltoztatja a rádiót, a hangot, a profilokat és az összes beállítást; a naplót és az ALL.TXT fájlt nem érinti.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Nap</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Rádió</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Hangbemenet</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>A kiválasztott beállítások az NBMODES következő indításakor térnek vissza.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Visszatérés ehhez a naphoz…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>A jelenlegi beállítások megtartása</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>A legutóbbi visszatérés előtt</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Ma, első indítás (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Visszatér ezekhez a beállításokhoz: %1?
+
+Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beállítások megmaradnak ebben a listában.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Az NBMODES bezárása és visszatérés</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>A beállításfájl nem írható: semmi sem változott.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Ebben a PC-ben %1 mag és %2 GB memória van.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>A teljes FT8-dekóderrel a dekódolások késhetnek.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Könnyű: a munka kb. negyede, kb. 5%-kal kevesebb dekódolás zsúfolt sávon.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Teljes: minden dekódolás. Ha a PC nem bírja, az NBMODES magától csökkenti a munkát.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Jelenleg használt: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>teljes</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>könnyű</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>saját beállítások</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Bármikor megváltoztatható: ☰ › Dekódolás › A PC teljesítménye › Könnyű vagy teljes FT8-dekóder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Könnyű vagy teljes FT8-dekóder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Könnyű dekóder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Teljes dekóder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Maradjon így</translation>
     </message>
 </context>
 </TS>

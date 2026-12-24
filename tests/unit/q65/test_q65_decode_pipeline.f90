@@ -77,12 +77,25 @@ program test_q65_decode_pipeline
   enddo
 
   iwave=0_int16
+  ! voce 730: la lista full-AP deve restare intera, primo candidato compreso
+  mycall='W1AW'
+  hiscall='K1ABC'
   call run_direct_decode(decoder,iwave,0,0,ntrperiod=30)
+  block
+    integer :: candidates(63,Q65_MAX_CODEWORDS),count
+    call q65_set_list(mycall,hiscall,hisgrid,candidates,count)
+    if(count<1.or.decoder%state%ncw/=count) error stop 'Q65 decoder lost full-AP candidates'
+    if(any(decoder%state%codewords(:,:count)/=candidates(:,:count))) &
+         error stop 'Q65 decoder changed the full-AP codewords'
+  end block
+  mycall=' '
+  hiscall=' '
   if(decoder%state%jz0.ne.(30*12000-30*120)/(30*120/8)+1) then
      error stop 'Q65 spectra do not cover every complete input window'
   endif
 
   call check_q65_drift_compensation()
+  call check_q65_dec0_submode_f()
 
   ! The direct decoder loop owns exhaustive submode coverage. MAP65 is a thin
   ! handoff, so exercise both ends of its forwarded submode range.
@@ -102,6 +115,40 @@ program test_q65_decode_pipeline
   write(*,'(a)') 'Q65 raw decoder and MAP65 handoff tests passed'
 
 contains
+
+  ! voce 730: sottomodo F in q65_dec_q012
+  subroutine check_q65_dec0_submode_f()
+    use q65, only: q65_dec0,q65_select,q65_work,q65_state, &
+         s1a,iseq,iz0,jz0,j0,NSTEP,df,ncw,max_drift,mode_q65
+    use q65_test_fixture, only: q65_tones
+    type(q65_state), pointer :: previous_state
+    integer :: k,i,j,dat4(13),idec
+    real :: xdt,f0,snr1,width,snr2
+
+    iwave=0_int16
+    call run_direct_decode(decoder,iwave,5,0,ntrperiod=120)
+    previous_state=>q65_work
+    call q65_select(decoder%state)
+    q65_work%avg_on=.true.          ! voce 194: s1a esiste solo con la media accesa
+    if(.not.associated(s1a)) then
+       allocate(s1a(iz0,jz0,0:1))
+       q65_work%s1a=>s1a
+    endif
+    ncw=0
+    max_drift=0
+    s1a(:,:,iseq)=1.0
+    do k=1,85
+       j=j0+NSTEP*(k-1)+1
+       i=nint(1000.0/df)+mode_q65*q65_tones(k)
+       s1a(i,j,iseq)=100.0
+    enddo
+    ! iavg=2 passa da q65_dec_q012 senza q65_loops
+    call q65_dec0(2,iwave,120,1000,20,lclearave,2.5, &
+         xdt,f0,snr1,width,dat4,snr2,idec,0)
+    if(idec.ne.0) error stop 'q65_dec_q012 failed to decode submode F'
+    call q65_select(previous_state)
+    lclearave=.true.
+  end subroutine check_q65_dec0_submode_f
 
   subroutine check_q65_drift_compensation()
     use q65, only: q65_dec0,q65_select,q65_work,q65_state, &

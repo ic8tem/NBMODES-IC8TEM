@@ -35,6 +35,7 @@ Decode decodeOf (QJsonObject const& event)
   decode.q = event.value ("q").toInt (-1);
   decode.avg = event.value ("avg").toInt ();
   decode.copied = event.value ("copied").toBool ();
+  decode.bessel = event.value ("bessel").toBool ();
   decode.period = event.value ("period").toInt ();
   decode.hasSpread = event.contains ("spread");
   decode.spread = static_cast<float> (event.value ("spread").toDouble ());
@@ -334,6 +335,14 @@ private slots:
     row ("q65 q3#", q65, "0151 -26  0.2 1002 :  VK7MO VK7PD QE38                      q3#");
     q65.avg = 4;
     row ("q65 q34#", q65, "0151 -26  0.2 1002 :  VK7MO VK7PD QE38                      q34#");
+    // voce 716: riga letta con la metrica di Bessel
+    q65.bessel = true;
+    row ("q65 q34# (B)", q65, "0151 -26  0.2 1002 :  VK7MO VK7PD QE38                      q34# (B)");
+    q65.q = 0;
+    q65.avg = 1;
+    q65.copied = false;
+    row ("q65 q0 (B)", q65, "0151 -26  0.2 1002 :  VK7MO VK7PD QE38                      q0 (B)");
+    q65.bessel = false;
     q65.q = 12;
     q65.avg = 12;
     q65.copied = false;
@@ -460,8 +469,8 @@ private slots:
     row ("q65-120d", {q65 + "120D_Rainscatter_10_GHz/210117_0920.wav"},
          {"--q65", "-b", "D", "-p", "120", "-f", "1000", "-d", "3"}, 120,
          {{"mode", "Q65"}, {"trperiod", 120}, {"submode", 3}, {"rxfreq", 1000}, {"depth", 3}});
-    // No settings tried decode these two; the row compares the counts only.
-    row ("q65-120e-seq-avg-counts", range (q65 + "120E_Ionoscatter_6m/210130_%1.wav", {"1438", "1442"}),
+    // IC8TEM-Claude (23/12, voce 717): the second file now gives "KB7IJ N0AN 73" (this period is searched, not only the average).
+    row ("q65-120e-seq-avg", range (q65 + "120E_Ionoscatter_6m/210130_%1.wav", {"1438", "1442"}),
          {"--q65", "-b", "E", "-p", "120", "-f", "1000", "-d", "19"}, 120,
          {{"mode", "Q65"}, {"trperiod", 120}, {"submode", 4}, {"rxfreq", 1000}, {"depth", 19}});
     row ("q65-300a", {q65 + "300A_Optical_Scatter/201210_0505.wav"}, {"--q65", "-p", "300", "-f", "1000", "-d", "3"},

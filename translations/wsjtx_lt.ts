@@ -368,6 +368,241 @@
         <source>OK</source>
         <translation>Gerai</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>Siaurajuosčių skaitmeninių rūšių programa radijo mėgėjams.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Versija: commit %1, šaka %2, %3, build %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>Sukurta remiantis WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>versiją nuo 26/11/2026 modifikuoja IC8TEM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>Tai ne oficiali WSJT-X: apie problemas praneškite IC8TEM, ne WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; yra WSJT Development Team prekės ženklas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>FT8 ir FT4 protokolai su LDPC(174,91) kodu, CRC-14 ir BP+OSD dekoderiu: Steve Franke, K9AN, Bill Somerville, G4WJS, ir Joe Taylor, K1JT (QEX, 2020 m. liepa/rugpjūtis).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX, 2005 m. rugsėjis/spalis), Reed-Solomon (63,12) kodas; Franke-Taylor minkštojo sprendimo dekoderis, kurį sukūrė Steve Franke, K9AN, ir K1JT (QEX, 2016 m. gegužė/birželis), pagrįstas Phil Karn, KA9Q, Berlekamp-Massey dekoderiu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007), WSPR (2008) ir JT9 (2012): K1JT; sąsūkinis kodas K=32, r=1/2 ir Phil Karn, KA9Q, nuoseklusis Fano dekoderis; WSPR dekoderį (wsprd) daugiausia sukūrė K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021, po 2016 m. QRA64): K1JT, G4WJS, K9AN ir Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) kodai ir jų dekoderis – IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 ir FST4W (2020): K9AN, G4WJS ir K1JT; LDPC (240,101) ir (240,74) kodai bei BP+OSD dekoderis – K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN ir K1JT (QEX, 2017 m. rugsėjis/spalis); LDPC (128,90) kodas – K9AN, trumpųjų pranešimų (MSK40) LDPC (32,16) kodas – K9AN ir K1JT, belief-propagation dekoderis – K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT ir K9AN; Q-ary poliarinis kodas (127,50) ir jo dekoderis – Nico Palermo, IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (savo aido nuo Mėnulio matavimas): K1JT (QEX, 2016 m. rugsėjis/spalis); WSJT-X 2.6 išplėtė KA1GT, DL3WDG ir K1JT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteoritinis ryšys: FSK441 (2001), JT6M (2003), JTMS ir ISCAT (2010) – K1JT (WSJT), be FEC; FSK315 (2015), FSK441 315 bodų greičiu 10 m diapazonui – ND0B; MSKMS: pirmoji MSK144 versija (K9AN ir K1JT LDPC (128,80) kodas) su meteoritinio ryšio raportais dB, iš MSHV. Šių rūšių dekoderius C++ kalba perrašė Hrisimir Hristov, LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (švyturiai): Bo Hansen, OZ2M (Next Generation Beacons), sinchronizacijos vektorius – Klaus, DJ5HG; JT4 sąsūkinis kodas su KA9Q Fano dekoderiu; dekoderį C++ kalba perrašė LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), su FT8/FT4 LDPC(174,91) kodu; dekoderį C++ kalba perrašė LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>Kodas ir idėjos iš kitų programų, su jų autoriais ir licencijomis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA ir JTDX komanda, GPLv3: daugiagijis FT8 dekoderis (ft8var), spalvos, filtrai ir automatinės sekos taisyklės.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>Sąsajos vertimai (fr, pt, pt-BR, sv, tr, et, hr, lv ir dalis kitų) – JTDX 2.2.160-rc9 vertėjai, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (aplankas mshv/): meteoritinio ryšio rūšys JTMS, FSK441, FSK315, ISCAT, JT6M, MS ekranas, trikdžių slopintuvas, FT8/FT4 dekoderis SDR kanalams, Multi Answer idėja ir ribos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, ir Salvatore Raccampo, 9H1SR, GPLv3: idėjos, perrašytos NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: FT8/FT4 dreifo atkūrimo algoritmas ir DSP procedūros; dėkojame IZ6NNH ir už dalijimąsi idėjomis.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE ir bendraautoriai, GPLv3: W&amp;amp;P+ Hunt idėjos (Pounce, prioritetinė eilė, Auto CQ, Auto Answer, Auto Call Next), perrašytos NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Manoj Kumar R, VU2CPL, perkėlimai (mshv-macos-port ir jtdx-vu, GPLv3): pagrindinės funkcijos ir idėjos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protokolas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>Icom tinklo protokolas, kaip jį aprašė wfview (W6EL, M0VSE ir bendraautoriai, GPLv3) ir kappanhang (HA2NON, MIT); kodas nekopijuotas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>MSK144 triukšmo įrankiai (MSHV-IC8TEM): tiesinės prognozės slopintuvas, perkeltas iš Michael Wild, DL2FW, UHSDR mikroprogramos alt_noise_blanking() (GPLv3); impulsų slopintuvas pagal WDSP NB2 (Warren Pratt, NR0V, GPLv2 ar naujesnė).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>Signalo filtrai (eilutė „Signal“), kodas parašytas NBMODES: NB2 remiasi WDSP NB2 triukšmo slopintuvu (Warren Pratt, NR0V, GPLv2 ar naujesnė), antrasis praėjimas „su ir be“ – iš MSHV-IC8TEM (IC8TEM, ant LZ2HV MSHV), o pasirenkamas tiesinės prognozės taisymas – kaip UHSDR slopintuve (Michael Wild, DL2FW, GPLv3); ZAP remiasi senosios WSJT ZAP (Joe Taylor, K1JT, ir WSJT Development Group).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>Idėjos iš JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3), perrašytos C++ kalba nekopijuojant kodo: SDR dekodavimo pauzė TX metu, ppm pataisa, slopintuvo slenkstis, plačiajuosčio diapazono spalvos ir įspėjimai, DX klasterio/UDP išvestys, I/Q išvestis QMAP/MAP65.</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>Idėjos, perrašytos nekopijuojant kodo: SDR triukšmo slopintuvas Linrad dvasia (Leif Asbrink, SM5BSZ); silpnų FSK441 signalų sumavimas iš FSK441-PLUS (GW4WND, MIT); Club Log siuntimo taisyklės iš Club Log Universal Listener (IK2JUB, MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>Bibliotekos, duomenys ir paslaugos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 ar naujesnė; FFTW &amp;mdash; M. Frigo ir S. G. Johnson, GPLv2 ar naujesnė; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (paveikslėliai CC BY 4.0); Inter šriftai &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt vertimai (qtbase), LGPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q ir ExtIO (32 ar 64 bitų DLL), valdomi NBMODES-IC8TEM; kiti SDR – per SDRangel (F4EXB, GPLv3), atskirą programą, kuri neįtraukta. SDRplay API, FTDI D3XX tvarkyklė ir ExtIO DLL neįtraukti: juos įdiekite iš gamintojų.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>Duomenys: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT ir state_data.bin &amp;mdash; JTDX; kvadratai &amp;mdash; G7VRD; LoTW naudotojai &amp;mdash; ARRL.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>Internetinės paslaugos (naudojamos, neįtrauktos): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X klasteris ir kiti DX klasteriai, ON4KST pokalbiai, LoTW (ARRL), eQSL, orlaivių duomenys iš airplanes.live ir OpenSky.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>IC8TEM darbas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>Visa kita – IC8TEM darbas (kodas parašytas padedant Claude, Anthropic): tarp kitų dalykų Multi Answer su vienalaikiais laiko tarpais, vėlyvoji fazė, W&amp;amp;P+ Hunt, rodiniai ir išdėstymai, filtrai, TCI, temos, SDR priėmimas, FT8 Activity, automatinis Hound, šaukimo paruošimas. Pirminiame kode IC8TEM dalys pažymėtos NBMODES-IC8TEM arba IC8TEM; sąrašas pagal failus – docs/PROVENIENZA.md.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>Ačiū beta testuotojams</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>Ypatinga padėka:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>Testuotojai:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Idėjos QO-100 (RX dažnis žurnale, TX dažnis lange „Įrašyti QSO“):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>W&amp;amp;P+ Hunt: idėjos taip pat iš</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer su vienalaikiais laiko tarpais: ta pati idėja kaip</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>ir visiems radijo mėgėjams, kurie išbando bandomąsias versijas ir siunčia savo žurnalus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM ir WSJT-X platinamos pagal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU bendrąją viešąją licenciją, 3 versiją (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -919,6 +1154,22 @@
     <message>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>Filtruoti žurnalą nuo datos/laiko (YYYYMMDDHHMMSS)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>native CAT</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Pakeitimai įsigalios paleidus WSJT-X iš naujo. Bendri visoms šio egzemplioriaus stoties konfigūracijoms.</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>„Jau dirbta“ skaičiuojami tik ryšiai, atlikti su Mano šaukiniu (ADIF STATION_CALLSIGN arba OPERATOR); ryšiai be šių laukų vis tiek skaičiuojami</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>Šaukiniai, kurių paskutinis LoTW įkėlimas senesnis už šią datą, nelaikomi LoTW naudotojais (dienų laukas ignoruojamas)</translation>
     </message>
 </context>
 <context>
@@ -2370,6 +2621,796 @@ Grąžinta Hamlib bus naudojama paleidus iš naujo</translation>
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: 2-as dekoderis (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>uždaromas ankstesnis ryšys</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>atveriamas prievadas</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>jungiamasi prie programos ar tinklo</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>laukiama atsakymo</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>skaitomi VFO</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>tikrinamas dažnio žingsnis</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>paleidžiamas garsas</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>skaitomas radijas</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Jungiamasi prie radijo: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Radijas prijungtas per %1 s (ilgiausias žingsnis: %2, %3 s)</translation>
+    </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Radijo išjungimas uždarant neįjungtas.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>CAT neprijungtas.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES siunčia arba TX įjungtas: pirmiausia sustabdykite TX.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES dalijasi radiju su kitomis programomis (Rigctl ar TCI serveris).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>Šio radijo ar CAT ryšio negalima išjungti iš NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Išjungti radiją uždarant NBMODES?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Kai patvirtinsite išėjimą iš NBMODES, ji per CAT išjungs radiją.
+
+Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju (Rigctl ar TCI serveris). Nenaudokite, jei kitos programos pasiekia radiją per virtualų COM prievadą ar tinklo tiltą (ser2net). Kai kurių radijų per CAT vėl įjungti negalima: prieš pasikliaudami patikrinkite savąjį.</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>Eteryje dar neišbandytos rūšys</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>Su NBMODES eteryje dar neišbandyta: pagal nutylėjimą išjungta. Pažymėta = rūšį galima pasirinkti (eksperimentinė). Laukiame pranešimų adresu ic8tem@gmail.com.</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Įjungti Q65 (eksperimentinė)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>Įjungti JT65 (eksperimentinė)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>Įjungti JTTY (eksperimentinė)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>Naudoti DAX</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>Variklis: %1</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Pakeitimai įsigalios paleidus WSJT-X iš naujo. Bendri visoms šio egzemplioriaus stoties konfigūracijoms.</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>Radijas jau naudojamas</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>Šį radiją valdo kita NBMODES: iš šios kopijos, kuri tik priima garsą, CAT patikra negalima. Norėdami valdyti radiją iš čia, uždarykite kitą NBMODES ir paleiskite šią iš naujo arba pasirinkite kitą radiją ar prievadą.</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>Radijas dar nepranešė savo dažnio: palaukite, kol „Tikrinti CAT“ taps žalias, arba pagrindiniame lange pasirinkite diapazoną, tada vėl spauskite „Testuoti PTT“.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>Antrasis FSK441 dekoderis (N), neprivalomas</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Antrasis FSK441 dekoderis (N), neprivalomas, pagal nutylėjimą išjungtas. Veikia po MSHV su tuo pačiu garsu ir ieško signalų tik 4 tonuose, su tyliausios periodo sekundės triukšmu; plačiajuosčiai spragtelėjimai atmetami. CPU: apie 20 ms per 30 s periodą naujame kompiuteryje, sename – kelis kartus daugiau. Tik jo rastos eilutės žymimos (N): jos rodomos ir registruojamos, bet nepastumia automatinės sekos ir nelaikomos išgirstu DX.</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>Stabdyti Tx, kai SWR lieka didesnis nei</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>Reikia „Read and display PWR and SWR“ (Hamlib) arba TCI radijo. Jei siuntimo metu SWR nurodytą sekundžių skaičių lieka virš slenksčio, NBMODES sustabdo TX, parodo įspėjimą ir priežastį įrašo į išsamų žurnalą. Išjungta diapazonuose su transverteriu. Pagal nutylėjimą išjungta.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>SWR slenkstis (ta pati reikšmė kaip Įrankiai › TX galia ir SWR › Stabdyti TX virš SWR)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 rodmenys</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>Kiek laiko SWR turi likti virš slenksčio (0 = du aukšti rodmenys iš eilės, kaip anksčiau)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>per</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>SDR numatytasis</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>TCI TX garso buferio trukmė, siunčiama SDR programai (tx_stream_audio_buffering). 0 = nesiųsti, SDR programa palieka savo reikšmę. Nenaudokite RX vėlinimui taisyti: jūsų TX signalo DT taptų neteisingas.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>TX garso buferis:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>FT8/FT4/FT2 automatinė seka: nutraukti siuntimą (Įjungti TX išjungta, DX šaukinys lieka), kai šaukiama stotis visai nedekoduota, net šaukianti kitus, tiek priėmimo periodų iš eilės (0 = niekada). Skiriasi nuo „Kartojimai be atsakymo“: ši pastebi išblukusį ar QRT išėjusį DX.</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>Stabdyti TX, jei DX nedekoduojamas:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>tada laukti DX ir šaukti vėl, kai dekoduotas</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Pažymėta: kai DX nedekoduotas nurodytą periodų skaičių, Tx sustoja kaip įprastai, o NBMODES toliau laukia to DX (kaip dešiniuoju spustelėjus „Įjungti Tx“, oranžinis rėmelis): vos vėl dekodavus, jis vėl šaukiamas, kol jo nebus tiek pat periodų arba ilgiausiai Tx sargybinio laiką, tada NBMODES vėl laukia. Po 3 pilnų šaukimų be QSO laukimas baigiasi; šaukimai, nutrūkę, nes DX nebebuvo dekoduojamas, neskaičiuojami. Įrašytas QSO, „Stabdyti Tx“, dešinysis spustelėjimas ant „Įjungti Tx“, kitos stoties šaukimas ar CQ baigia laukimą. Nepažymėta (numatyta): Tx tiesiog sustoja.</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>Leisti TX tuo pačiu dažniu kaip DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: kai šaukiate DX jo paties dažniu, o jis atsako kitai stočiai, Tx nestabdomas (numatyta). Nepažymėta: Tx sustabdomas, kaip WSJT-X ir JTDX, kad neuždengtų to QSO. Fox/Hound, varžybos, Hunt ir Multi Answer stabdymą palieka.</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>Pauzė, kol DX dirba su kita stotimi</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>Kai šaukiate DX (Tx1/Tx2), o jis dirba su kita stotimi, NBMODES nesiunčia (Įjungti TX lieka įjungta) ir pati pratęsia, kai tas QSO baigiasi (RR73/73/CQ), arba po 4 periodų jo negirdėjus.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>Kryptingas CQ tik jei man</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>Automatiniai atsakymai į CQ (Wait and Pounce, CQ: First/Max Dist...) praleidžia kryptingus CQ, skirtus ne jums: kitam žemynui (CQ NA iš Europos), CQ DX iš jūsų paties žemyno, CQ su dažniu (CQ 145). Dukart spustelėjus galima visada.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>Papildomai</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>12 kHz garsas</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Prašyti SDR programos TCI garso 12000 Hz vietoj 48000 Hz: keturis kartus mažiau duomenų ir nereikia dažnio mažinimo filtro, naudinga lėtuose kompiuteriuose. Jei SDR programa to nepriima, NBMODES toliau dirba 48000 Hz. Galioja nuo kito TCI garso paleidimo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI serveris kitoms programoms</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>Čia jungiasi TCI kalbančios programos (žurnalai, pultai, skimeriai): jos gauna RX garsą ir CAT būseną (dažnį, rūšį, split, TX) ir, jei leista, nustato dažnį. Siuntimas ir rūšis lieka NBMODES. Serverį įjunkite čia arba meniu „Įrankiai“.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Mažinti Vol TX, kai veikia radijo ALC</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>Jei radijas praneša ALC (CAT ar TCI) ir ji suveikia TX metu, NBMODES pati sumažina Vol TX: švaresnis signalas. Tas pats pasirinkimas kaip Įrankiai › TX galia ir SWR.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Įspėti, jei ALC lieka virš pusės skalės</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Jei TX metu radijo ALC 3 sekundes lieka virš 50 %, būsenos juosta vieną kartą per siuntimą įspėja: sumažinkite Vol TX (skaitmeninėse rūšyse ALC neturėtų veikti). Reikia galios ir SWR iš CAT</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if power drops under half</source>
+        <translation>Įspėti, jei galia nukrinta žemiau pusės</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Jei TX metu iš radijo nuskaityta galia 3 sekundes lieka mažesnė nei pusė ankstesnio siuntimo šiame diapazone, būsenos juosta vieną kartą įspėja: patikrinkite anteną, stiprintuvą ir kabelius</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TX limits per band</source>
+        <translation>TX ribos pagal diapazoną</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>NBMODES įspėja prieš siunčiant už šių ribų. Numatyta: visas diapazonas (ADIF). Susiaurinkite pagal savo licenciją; „Diapazono numatytosios“ grąžina visą diapazoną.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band default</source>
+        <translation>Diapazono numatytosios</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>Diapazonas:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>from</source>
+        <translation>nuo</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>to</source>
+        <translation>iki</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 ir JT6M: CW ID su 73, net kai „CW ID after 73“ išjungta</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>FSK441 ir JT6M rūšyse 73 pranešimas paskutinėmis periodo sekundėmis neša jūsų šaukinį CW. Pagal nutylėjimą įjungta; išjungta = tik jei pažymėta „CW ID after 73“</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>RX dažnis seka DX, jei šis pasislenka (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>Jei „DX šaukinys“ stotis siunčia toli nuo RX dažnio, RX dažnis persikelia prie jos, o jos eilutė patenka į dešinį langą. TX dažnis nesikeičia</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: QSY tarp 144.360 ir 144.370</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>Pereinant iš MSK144 į FSK441 ties 144.360, radijas pereina į 144.370, o grįžus į MSK144 – atgal į 144.360. Kitas dažnis (sked) niekada neliečiamas</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokuoti TX, jei siunčia kitas egzempliorius</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>Dviem ar daugiau NBMODES egzempliorių (paleistų su --rig-name), kurie dalijasi antena, stiprintuvu ar diapazonu: egzempliorius niekada nepradeda siųsti, kol siunčia kitas tos pačios blokavimo grupės egzempliorius. Tas pats pasirinkimas kaip Įrankiai › Blokuoti TX tarp egzempliorių</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Vienas kitą blokuoja tik tos pačios grupės egzemplioriai (didžiosios raidės ir tarpai gale nesvarbūs)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Blokavimo grupė:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Send 73 after RR73</source>
+        <translation>Siųsti 73 po RR73</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>FT8/FT4/FT2 automatinė seka: po jūsų RR73 siunčiamas ir 73 (kaip WSJT-X). Išjungta: QSO baigiasi su RR73. Tas pats pasirinkimas kaip meniu Priedai › FT8/FT4</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>QSO pabaiga (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TCI server on</source>
+        <translation>TCI serveris įjungtas</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Tas pats jungiklis kaip Įrankiai › Serveriai kitoms programoms. Jei prievadas užimtas, serveris lieka išjungtas ir pagrindinis langas apie tai praneša</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Other servers for other programs</source>
+        <translation>Kiti serveriai kitoms programoms</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>rigctld serveris (Hamlib NET rigctl), prievadas</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>Žurnalai ir kitos programos naudoja Hamlib 2 modelį (NET rigctl) adresu 127.0.0.1: jos skaito ir nustato NBMODES dažnį neatverdamos radijo CAT prievado. PTT lieka NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>Naujas prievadas galios kitą kartą paleidus NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>(new port: at the next start)</source>
+        <translation>(naujas prievadas: kitą kartą paleidus)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>DX cluster server (telnet), port</source>
+        <translation>DX klasterio serveris (telnet), prievadas</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX klasterio serveris: čia ir radijo dekoduotų stočių „DX de“ pranešimai, skirti N1MM+, DXLog, Log4OM… (žurnalą junkite prie 127.0.0.1 ir šio prievado). Ta pati stotis tame pačiame diapazone skelbiama ne dažniau kaip kas 5 minutes</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>taip pat iš tinklo</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Jungtis gali ir kiti vietinio tinklo kompiuteriai (Windows gali paprašyti leisti tai ugniasienėje)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Įspėti šaukiant jau dirbtą stotį (diapazonas ir rūšis)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Dukart spustelėjus dekodavimą, būsenos juosta pasako, ar šaukinys jau yra žurnale šiame diapazone ir šia rūšimi. Tik įspėjimas: šaukimas vyksta kaip įprasta</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Kasdienė žurnalo kopija (14 paskutinių dienų)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Kasdien, o vėliau kas valandą ADIF žurnalas ir wsjtx.log kopijuojami į aplanką log-copies (po vieną aplanką dienai, saugoma 14 paskutinių)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>Žurnalo įkėlimas (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>Įkelti kiekvieną QSO į QRZ Logbook</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Vos įrašius QSO, jis siunčiamas į QRZ.com. Reikia jūsų žurnalo rakto: pirmą kartą NBMODES jo paprašo ir saugo sistemos raktų saugykloje</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to Club Log</source>
+        <translation>Įkelti kiekvieną QSO į Club Log</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Vos įrašius QSO, jis siunčiamas į Club Log. Reikia jūsų Club Log prisijungimo: pirmą kartą NBMODES jo paprašo ir saugo sistemos raktų saugykloje</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL ir kasdieniai atsisiuntimai</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>found by itself</source>
+        <translation>rasta automatiškai</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe, naudojama žurnalui siųsti į LoTW. Tuščia: NBMODES suranda pati</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Kur yra TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL program:</source>
+        <translation>TQSL programa:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL station location:</source>
+        <translation>TQSL stoties vieta:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>asked at the first upload</source>
+        <translation>klausiama per pirmą įkėlimą</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>Station Location pavadinimas TQSL, naudojamas pasirašyti į LoTW siunčiamus QSO</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Atnaujinti CALL3.TXT ir LoTW kasdien</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Kartą per dieną pati atsisiunčia kvadratus ir LoTW naudotojų sąrašą.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Užpildyti trūkstamus kvadratus iš G7VRD</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>Dekoduotiems šaukiniams, kurių nėra CALL3.TXT arba kurie turi tik 4 ženklų kvadratą, viešosios G7VRD API klausia 6 ženklų kvadrato (ne daugiau kaip 40 per minutę, kartą per dieną šaukiniui) ir įrašo jį į CALL3.TXT.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Rotator</source>
+        <translation>Rotatorius</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>Pasukti anteną dukart spustelėjus dekodavimą</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>Dukart spustelėjus dekodavimą: rotatorius pasuka anteną stoties azimutu</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Protocol:</source>
+        <translation>Protokolas:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Host:</source>
+        <translation>Kompiuteris:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Port:</source>
+        <translation>Prievadas:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Antenna lobe (half width):</source>
+        <translation>Antenos skiautė (pusė pločio):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>Po pasukimo būsenos juosta įspėja, jei stotis yra už antenos skiautės ribų</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteoritinis ryšys: sukti rotatorių į HOT A ar HOT B vietoj tiesioginės krypties</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>MSK144, FSK441, JT6M, JTMS ir ISCAT rūšyse rotatorius siunčiamas į HOT A ar HOT B vietoj tiesioginės krypties</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hot spot:</source>
+        <translation>Karštasis taškas:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatiškai (šiuo metu geriausia pusė pavieniams meteorams)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (kelio kairėje)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (kelio dešinėje)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS biuletenio 203 lentelė (kaip WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrinis: atstumas nuo kelio linijos</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Method:</source>
+        <translation>Metodas:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Karštųjų taškų atstumas nuo kelio vidurio stačiu kampu (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance from the path:</source>
+        <translation>Atstumas nuo kelio:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Trail height:</source>
+        <translation>Pėdsako aukštis:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Vidutinis meteorų pėdsakų aukštis (E sluoksnis): keičia tik rodomą pakilimo kampą, ne azimutą</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Theme:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Visos programos spalvos. Keičiasi iš karto, be paleidimo iš naujo. Tas pats pasirinkimas kaip Rodymas › Išvaizda › Tema</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Country prefix beside the name</source>
+        <translation>Šalies priešdėlis šalia pavadinimo</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Dekoduotose eilutėse prieš šalies pavadinimą rašo šalies priešdėlį (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Menu tooltips</source>
+        <translation>Meniu patarimai</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Rodo šiuos paaiškinimus, kai žymeklis sustoja ant meniu punkto.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Automatinis Hound išgirdus Fox</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>Įprastame FT8, dekodavus ekspedicijos Fox, perjungti į Hound nekeičiant radijo dažnio ir grįžti į įprastą FT8, kai QSO su Fox baigiasi. TX niekada neįjungiamas automatiškai.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Atpažinti SuperFox įprastame FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>Įprastame FT8 pirmuosiuose (lyginiuose) perioduose bandomas ir SuperFox dekoderis. Kas 30 sekundžių naudoja šiek tiek daugiau CPU.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NTP server:</source>
+        <translation>NTP serveris:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>Serveris, su kuriuo lyginamas kompiuterio laikrodis (dešinysis spustelėjimas ant laikrodžio siūlo tą patį)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>Automatiškai taisyti NBMODES naudojamą laikrodį</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Pati taiso NBMODES naudojamą laiką: pagal NTP arba pagal dekodavimų DT, kai joks NTP serveris neatsako. Windows laikrodis nekeičiamas.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Waterfall drawing:</source>
+        <translation>Krioklio piešimas:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatiškai (GPU, jei tinka)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the GPU</source>
+        <translation>Visada su GPU</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the CPU</source>
+        <translation>Visada su CPU</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Kas piešia krioklį: vaizdo plokštė ar procesorius. Keiskite tik jei krioklys trūkčioja.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Late phase: MSHV engine</source>
+        <translation>Vėlyvoji fazė: MSHV variklis</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>Naudojamas tik įjungus vėlyvąją fazę (meniu „Dekoduoti“). Išjungta taupo CPU senuose kompiuteriuose</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: daugiausia dekodavimų per periodą:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 sustoja po tiek dekodavimų per periodą (kaip MSHV „Max decoded signals“): lėtuose kompiuteriuose dekoderis spėja. Visi = be ribos</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Naudoti ir kitos programos ADIF (tik skaitymui)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>WSJT-X, JTDX, MSHV ar jūsų stoties žurnalo QSO taip pat skaičiuojami kaip jau dirbti, visuose diapazonuose ir rūšyse, pagal jūsų pasirinktas taisykles. Failas tik skaitomas: nauji QSO patenka tik į NBMODES žurnalą, o šio failo QSO niekada nesiunčiami į internetines paslaugas.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Kitos programos ADIF failas</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Pasirinkti failą…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Tai NBMODES žurnalas: jis jau naudojamas.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC išjungimas per CAT MS rūšyse</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Įjungus MSK144, FSK441, JT6M, JTMS ar ISCAT, NBMODES siunčia radijui komandą išjungti AGC (Hamlib: IC-7300, IC-9700, IC-7610 ir kiti ją priimantys radijai). Nepažymėta: vietoj to rodomas priminimas, nebent buvo pažymėta „Daugiau nerodyti“. Tas pats pasirinkimas kaip priminimo mygtukas „Išjungti AGC per CAT“.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: iškart atsakyti ir į vėlyvus dekodavimus</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Kai FT4 dekodavimas gaunamas jau prasidėjus jūsų Tx periodui. Nepažymėta (numatyta): Tx pradedamas iki 1,8 s nuo periodo pradžios, vėliau laukiama kito jūsų Tx periodo, po 15 s. Pažymėta: Tx pradedamas iki maždaug 2,3 s (šiek tiek mažiau, jei Tx delsa ilgesnė). Trūksta pranešimo pradžios: gerai jus girdintis DX vis tiek gali jį dekoduoti, silpnas gal ir ne. Taip išsiųstas RR73 ar 73 kitame Tx periode pakartojamas visas.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2821,6 +3862,16 @@ Klaida: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Ši eilutė yra iš anksčiau naudoto profilio: paimamas tik šaukinys, nieko nesiunčiama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ Abejotinas dekodavimas: klaidingų dekodavimų tikrinimas (N2) mano, kad ši eilutė tikriausiai klaidinga (nesutampa signalas, laiko poslinkis, šaukinys, šalis ar kvadratas). Ji tik pažymima, niekada nepašalinama: prieš atsakydami patikrinkite. Vėl išgirdus stotį, tikrinimas išmoksta, kad ji tikra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ Įtartina eilutė: meteoritinio ryšio teksto rūšyse (be klaidų tikrinimo) eilutė su mažiau nei dviem šaukiniais dažnai būna triukšmas. Ji tik pažymima, niekada nepašalinama: prieš atsakydami patikrinkite.</translation>
     </message>
 </context>
 <context>
@@ -4540,6 +5591,15 @@ Klaida: %2 - %3</translation>
         <source>setting PTT off</source>
         <translation>išjungiant PTT</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. Radijo prievadą laiko kita programa arba neužsidariusi NBMODES kopija: keliolikai sekundžių atjunkite radijo USB kabelį (arba paleiskite Windows iš naujo).</translation>
+    </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>nustatoma palydovo rūšis</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -4730,6 +5790,14 @@ Klaida: %2 - %3</translation>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: radijas atsisakė perduoti</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: radijas atmetė palydovo rūšį</translation>
+    </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: radijuje įjungtas split ir jis atsisako jį išjungti</translation>
     </message>
 </context>
 <context>
@@ -5188,6 +6256,10 @@ Klaida: %2 - %3</translation>
         <source>Unexpected modal window: %1</source>
         <translation>Netikėtas modalinis langas: %1</translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>Laikas baigėsi po 60 sekundžių.</translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5623,6 +6695,10 @@ Klaida: %2 - %3</translation>
         <source>Unexpected modal window: %1</source>
         <translation>Netikėtas modalinis langas: %1</translation>
     </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>Langas nepastebėjo, kad atėjo JTTY priėmimo garsas.</translation>
+    </message>
 </context>
 <context>
     <name>LogQSO</name>
@@ -5958,6 +7034,16 @@ Klaida: %2 - %3</translation>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>Klaida: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>TX dažnis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Dažnis, kuriuo siuntėte (MHz): žurnalo laukas FREQ. Palydovams – uplink. Tik skaitymui.</translation>
     </message>
 </context>
 <context>
@@ -8820,7 +9906,6 @@ Dukart spustelėkite, kad atkurtumėte standartinį 73 pranešimą</translation>
         <source>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx, abort QSO, clear next-call queue&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online User&apos;s Guide (Alt: transmit Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright Notice&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;About WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Open settings window (Alt: transmit Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Display keyboard shortcuts (Alt: transmit Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -8871,7 +9956,6 @@ Dukart spustelėkite, kad atkurtumėte standartinį 73 pranešimą</translation>
         <translation>&lt;table cellspacing=1&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stabdyti Tx, nutraukti QSO, išvalyti kito šaukimo eilę&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Internetinis naudotojo vadovas (Alt: perduoti Tx6)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Autorių teisių pranešimas&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apie WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atidaryti nustatymų langą (Alt: perduoti Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rodyti sparčiųjų klavišų sąrašą (Alt: perduoti Tx3)&lt;/td&gt;&lt;/tr&gt;
@@ -12107,11 +13191,6 @@ Dvigubas spustelėjimas: grįžti prie automatinio pločio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD eilė 0–3 · visada įjungta</translation>
     </message>
@@ -12515,8 +13594,8 @@ Dvigubas spustelėjimas: grįžti prie automatinio pločio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Kiekvienam FT8 periodui: iš viso dekodavimų ir kiek jų gauta iš trijų WSJT-X beta8 praėjimų, SD dekoderio ir LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Kiekvienam FT8 periodui: iš viso dekodavimų ir kiek jų gauta iš trijų WSJT-X beta8 praėjimų, SD dekoderio ir LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12622,11 +13701,6 @@ Vidurkis tarp skirtingų pingų ar periodų niekada neskaičiuojamas.</translati
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4323"/>
         <source>Multi Answer options…</source>
         <translation>Multi Answer parinktys…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 vėlyvoji fazė (3-ias dekodavimas: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
@@ -17560,6 +18634,3797 @@ This cannot be undone.</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
     </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 vėlyvoji fazė</translation>
+    </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Beselio metrika (siauri signalai)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Praėjusių dienų nustatymai…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lengvas arba pilnas FT8 dekoderis…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Garsas taip pat ateina iš TCI: jis grįš pats.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
+        <source>TX in %1 s</source>
+        <translation>TX po %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1880"/>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>Radijas siunčia, o NBMODES – ne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1882"/>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>Liko įjungtas MOX ar kita programa? Jei tai tęsis, po 20 sekundžių NBMODES sustabdys siuntimą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1884"/>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES išsiuntė radijui stabdymo komandą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1885"/>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>Radijas neklauso stabdymo: perjunkite jį į priėmimą ranka.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>Siuntimas nepradėtas: radijas neprijungtas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Other active alerts: %1</source>
+        <translation>Kiti aktyvūs įspėjimai: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started</source>
+        <translation>Siuntimas nepradėtas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>radijas neprijungtas. Patikrinkite, ar jis įjungtas, ir nustatymus Nustatymai › Radijas.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>radijas prijungtas, bet nepraneša dažnio: pasirinkite diapazoną.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>the radio is not connected</source>
+        <translation>radijas neprijungtas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>Radijas neatsako: tai paskutinis naudotas dažnis. Patikrinkite jį prieš siųsdami.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Dublikatas: %1 jau yra žurnale %2 %3 (prieš %4 min). QSO vis tiek įrašytas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radijas lieka %1 ir nepriima %2: siuntimas sustabdytas. Patikrinkite radijo rūšį, tada spauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>Radijas lieka USB ir nepriima DATA: siuntimas sustabdytas. Jei jūsų radijas neturi DATA rūšies, pasirinkite USB Nustatymai, Radijas, tada spauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radijas buvo %1: NBMODES grąžino į %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>radijas už visų diapazonų ribų</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>Radijas yra %1 MHz, už visų mėgėjų diapazonų: siuntimas, Multi Answer ir Hunt sustabdyti. Grįžkite į diapazoną ir įjunkite juos vėl.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal už mėgėjų diapazonų: siuntimas sustabdytas. Multi Answer ir Hunt lieka kaip buvo: pasirinkite diapazoną, tada spauskite „Įjungti Tx“, kad tęstumėte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radijas buvo skaitmeninėms rūšims netinkamoje rūšyje: siuntimas sustabdytas, radijas grąžintas į skaitmeninę rūšį. Spauskite „Įjungti Tx“, kad tęstumėte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES naudojo daug atminties (%1 MB): išvalytos senesnės dekodavimo skydelių eilutės ir vėlyvojo dekodavimo podėlis. Viskas toliau veikia.</translation>
+    </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>Rengiamas šaukinių sąrašas…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet klasteris…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / komandos…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Orlaivių duomenys (mainai su paslaugomis)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>VHF e Superiori šaltinis (.feed failas)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Radijo maitinimas</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Įjungti radiją</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>Iš naujo prijungia CAT ir prašo radijo įsijungti (Hamlib, native Kenwood/Yaesu CAT, TCI). Daugelis radijų išjungti praranda USB prievadą: tada tai negali veikti.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Išjungti radiją…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Per CAT išjungia radiją ir uždaro CAT. Niekada TX metu ar įjungus TX, niekada, kol NBMODES dalijasi radiju. Hamlib ir native CAT nuosekliajame ar USB prievade.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Šis CAT ryšys negali įjungti radijo iš NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Įjungiamas radijas: CAT jungiasi iš naujo…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Išjungti radiją dabar?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>CAT bus uždarytas. Norėdami vėl naudoti radiją: Įrankiai › Radijo maitinimas › Įjungti radiją arba įjunkite jį ranka ir spauskite OK nustatymuose ar dažnio mygtuką.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Radijui išsiųsta išjungimo komanda, CAT uždarytas</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>Radijas jau prijungtas, siunčia arba dalijamas su kitomis programomis.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>Nepavyko iš naujo atverti CAT</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>Radijas neišjungtas</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: su NBMODES eteryje dar neišbandyta, todėl kol kas išjungta. Spustelėkite, kad perskaitytumėte daugiau ir vis tiek įjungtumėte (eksperimentinė).</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 eteryje dar neišbandyta ir išjungta: galite įjungti per meniu „Režimas“ arba Nustatymai &gt; Bendri</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>EME rodinys išjungtas: Q65 ir JT65 eteryje dar neišbandytos ir išjungtos. Galite jas įjungti per meniu „Režimas“ arba Nustatymai &gt; Bendri.</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 eteryje dar neišbandyta</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; su NBMODES eteryje dar neišbandyta, todėl kol kas lieka išjungta.&lt;/p&gt;&lt;p&gt;Būkite kantrūs: ji bus įjungta, kai tik bus išbandyta eteryje. Jei norite padėti, išbandykite ją ir atsiųskite pranešimus (kas veikia, kas ne, išsamų žurnalą) adresu &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt; ir paremkite projektą &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Ačiū!&lt;/p&gt;&lt;p&gt;Vis tiek galite ją įjungti kaip eksperimentinę rūšį. Ji liks įjungta; vėl išjungti galite Nustatymai &amp;gt; Bendri.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>Vis tiek įjungti (eksperimentinė)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 vėl išjungta (Nustatymai &gt; Bendri): perjungta į FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 eteryje dar neišbandyta ir išjungta: paleista %2. Galite ją įjungti per meniu „Režimas“ arba Nustatymai &gt; Bendri.</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY į %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>Sked baigėsi po %1 min: Tx išjungtas</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Sked: Tx periodas lieka %1, kol sked baigsis (mygtukas „Sked“ MS ekrane)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>ilgas</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>trumpas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>MS makrokomandos (kaip MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>Makrokomandos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>MS rūšių makrokomandos, kaip MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>Varžybos</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>Perjungti į JTTY: laisvas rašymas klaviatūra, kaip RTTY</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>Apie WSJT-X™</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (Decode after EME delay): Tx4 lieka RRR, RR73 EME nenaudojamas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR ir Tx, kol gaunamas 73, įjungta. „Išjungti Tx išsiuntus 73“ įjungta: EME gali tekti 73 siųsti daugiau nei kartą</translation>
+    </message>
+    <message>
+        <source>Network Error</source>
+        <translation>Tinklo klaida</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>Atgal į CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>Atgal į CQ dažnį</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz, %2, TX %3 Hz / RX %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>Atgal į dažnį, kuriuo šaukėte CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>CQ dažnis: %1. Ne siuntimo, derinimo metu ar įjungus Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>CQ dažnis: %1. CQ šaukėte kitame diapazone: pirma pakeiskite diapazoną</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>CQ dažnis: %1. CQ šaukėte kita rūšimi: pirma pakeiskite rūšį</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>Jau esate CQ dažnyje: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>Atgal į dažnį, kuriuo šaukėte CQ. Įsimenamas, kai siunčiamas CQ: dar nėra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>Atgal į CQ dažnį %1 MHz</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Slėpti iš dalies perduotus pranešimus</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Šalies priešdėlis šalia pavadinimo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Būsenos ir priėmimo parinkčių kortelės atskirame lange</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>Rodyti korteles „Būsena“, „Eilės ir sąrašai“ ir „Priėmimo parinktys“ atskirame lange, kurį galima perkelti bet kur (taip pat kompaktiškame, MSHV ir JTDX rodiniuose)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: su 100 Hz dekoduoja greičiau</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: naudokite 0, nebent signalas dreifuoja (orlaivių sklaida)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Mac trūksta atminties: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Dekoderis nepasileido po %1 bandymų.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>piešia CPU: su GPU atmintis vis augo (kol programa uždaryta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>Su GPU krioklys vis ėmė atminties (%1 MB daugiau): dabar piešia CPU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>%2 nėra dažnio %1 diapazonui: pridėkite jį Failas › Nustatymai › Dažniai.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>Radijas nepatvirtino %1 MHz (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>Radijas nepersijungė į %1 MHz (%2): jis vis dar %3 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN ir SUB negali būti tame pačiame diapazone. Jei %2 yra SUB imtuve, radijuje sukeiskite MAIN/SUB (arba perkelkite SUB į kitą diapazoną) ir spustelėkite vėl.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: 23 cm reikia pasirenkamo 23 cm bloko; MAIN ir SUB taip pat negali būti tame pačiame diapazone (radijuje sukeiskite MAIN/SUB ir spustelėkite vėl).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>Patikrinkite, ar radijas turi šį diapazoną ir priima jį per CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx nepradėtas: Tx dažnis %1 MHz yra %2 kHz nuo Rx dažnio %3 MHz (riba %4 kHz). Tx dažnis išsiųstas iš naujo; patikrinkite padalytąjį režimą (Nustatymai › Radijas) ir radijo VFO B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx nepradėtas: Tx dažnis %1 MHz yra %2 kHz nuo Rx dažnio %3 MHz (riba %4 kHz). Patikrinkite padalytąjį režimą (Nustatymai › Radijas) ir radijo VFO B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>Spot %1 nepaimtas: įjungtas „Derinti“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Spot %1: „Įjungti Tx“ išjungta prieš QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Spot %1: „Įjungti Tx“ išjungta; eteryje esantis pranešimas baigia periodą, tada QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10672"/>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>Tx nepradėtas: %1 s šiame periode laiko nebėra; visas pranešimas išeis kitame Tx periode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10712"/>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>Tx pradėtas vėlai, %1 s nuo periodo pradžios: šį kartą vargu ar dekoduos, visas pranešimas išeis kitame Tx periode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>Pasirinkta stotis siunčia tame pačiame periode: Tx dabar stabdomas, „%1“ išeis kitame Tx periode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="209"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>Tx pakeistas eteryje: dabar siunčiama „%1“. Per vėlu šiame periode, kad būtų dekoduota: visas pranešimas išeis kitame Tx periode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="212"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>Tx pakeistas eteryje: dabar siunčiama „%1“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Siuntimas sustabdytas: vėl įjunkite, kai grįš garsas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>N1MM Logger+ transliacija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP serveris JTAlert, GridTracker ir žurnalo programoms</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP port already in use</source>
+        <translation>UDP prievadas jau naudojamas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Prievadą %1 (%2) jau naudoja kita šiame kompiuteryje atverta NBMODES: „%3“.
+
+Dvi kopijos tame pačiame prievade sumaišo duomenis juos gaunančioje programoje. NBMODES siūlo prievadą %4, kurio nenaudoja jokia kita NBMODES. Jei pakeisite, tą patį prievadą nustatykite duomenis gaunančioje programoje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Use port %1</source>
+        <translation>Naudoti prievadą %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Another port...</source>
+        <translation>Kitas prievadas...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Keep port %1</source>
+        <translation>Palikti prievadą %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>New port for: %1</source>
+        <translation>Naujas prievadas: %1</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>Garsas prarastas: paskutinės %1 s periodo atėjo per vėlai ir nebuvo dekoduotos. Priežastys: kompiuteris per daug užimtas, garso plokštė ar USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>Radijas neatsako: ar įjungtas? Ar kabelis ir prievadas teisingi? Ar kita programa (Ham Radio Deluxe, Log4OM, N1MM...) naudoja radijo prievadą?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>Po pirmos minutės bandoma kas 30 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>Priėmimo garsas ateina iš radijo TCI garso (Nustatymai › Garsas, „TCI audio RX“), todėl „Priimti iš SDR“ neveikia. Norėdami dekoduoti SDR I/Q, pasirinkite „Įjungti dvigubą klausymą“, atverkite Įrankiai › HF platus klausymas (SDR) arba nuimkite „TCI audio RX“.</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>Priėmimo garsas tylus</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>Garsas ateina iš %1, bet %2 s tylus ir nieko negalima dekoduoti. Patikrinkite radiją (įjungtas, squelch atviras), kabelį, įvestį (teisingą, neužtildytą) ir ar Vol RX bei AGC nėra ties minimumu.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Taip pat patikrinkite sistemos nustatymus, Privatumas › Mikrofonas: programoms turi būti leista jį naudoti.</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>Std. praneš.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>QSO importavimas jau vyksta: palaukite, kol baigsis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>Vyksta QSO arba įjungtas TX.
+
+Importavimas vyksta fone ir nestabdo nei dekodavimo, nei TX, bet lėtame kompiuteryje gali užtrukti. Importuoti dabar?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Importing QSOs from %1…</source>
+        <translation>Importuojami QSO iš %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4116"/>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: makrokomandos CQ šaukti ir atsakančioms stotims aptarnauti (F1-F8, Shift+F1-F8).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4122"/>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4147"/>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: makrokomandos atsakyti CQ šaukiančiai stočiai.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4153"/>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4178"/>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: makrokomandos įprastam pokalbiui. Pasirinktinai prideda jūsų šaukinį prieš pranešimą, kuriame jo nėra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4184"/>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4231"/>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Tik pokalbio stilius: prieš pranešimą be jūsų šaukinio pridedama „JŪSŲŠAUKINYS: “, kad skaitantis žinotų, kas siunčia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4234"/>
+        <source>MyCall: prefix</source>
+        <translation>MyCall: priešdėlis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="97"/>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>Įdiegta .deb paketu: atnaujinimai ateina iš distribucijos atnaujinimų tvarkyklės (Update Manager, Software Updater arba „sudo apt update &amp;&amp; sudo apt upgrade“), kai pridėta NBMODES saugykla, žr. vadovą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="101"/>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Įdiegta Arch paketu: atnaujinimai ateina su „sudo pacman -Syu“ (arba Pamac), kai pridėta NBMODES saugykla, žr. vadovą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="104"/>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: atnaujinkite su AppImageUpdate ar Gear Lever</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>Tikrinama %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>Versija %1 atsisiųsta ir patikrinta: laukiama jūsų sutikimo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>Versija %1 atsisiųsta ir patikrinta: įjunkite automatinius atnaujinimus, kad įdiegtumėte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>Versija %1 paruošta: kitą kartą paleidus būsite paklausti vėl</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>NBMODES atnaujinimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 atsisiųsta ir patikrinta (SHA-256).
+
+Diegti dabar? NBMODES pasileis iš naujo su tuo pačiu radiju, kai tik nesiųsite ir „Įjungti Tx“ 2 minutes bus išjungta.
+
+Vėliau: būsite paklausti kitą kartą paleidus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Pelė ir klaviatūra taip pat turi būti ramios: NBMODES įspės minutę prieš paleisdama iš naujo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>Po minutės NBMODES užsidarys ir pati pasileis su versija %1. Pajudinkite pelę, kad atidėtumėte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>Diegti dabar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>adresas neleidžiamas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>vietoj paketo atėjo tinklalapis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>dydis skiriasi nuo GitHub</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>nepakanka atminties %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>Versija %1 neparuošta: %2 (bandoma vėliau)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>%1 nepakanka vietos saugiam atnaujinimui: %2 MB laisva, reikia %3 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>negalima perskaityti %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>failas per didelis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>per daug peradresavimų</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>nebaigtas atsisiuntimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>60 s nėra duomenų</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>nutraukta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>Versiją %1 ruošia kitas NBMODES langas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>Paruošti versijos %1 failai nepilni: atsisiunčiama iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>Tikrinti, atsisiųsti ir patvirtinti automatiškai, tada paklausti prieš diegiant</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES žiūri tik į oficialius leidimus GitHub, paleidimo metu ir vėliau kas 24 valandas, be jokio žetono. Paketas tikrinamas pagal SHA-256 atspaudą; tada NBMODES klausia „Diegti dabar?“ (niekada siunčiant) ir pasileidžia iš naujo, kai stotis laisva.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Kūrimo versija: NBMODES žiūri tik į kūrimo leidimus GitHub (žymėtus -dev), paleidimo metu ir vėliau kas 24 valandas, be jokio žetono. Paketas tikrinamas pagal SHA-256 atspaudą; tada NBMODES klausia „Diegti dabar?“ (niekada siunčiant) ir pasileidžia iš naujo, kai stotis laisva.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Versija %1 paruošta: laukiama, kol bus uždarytos MAP65 ir QMAP</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>QSO importavimas iš %1 nutrauktas, nes NBMODES užsidarė.
+
+Į žurnalą nieko neįrašyta: importuokite iš naujo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR per tinklą, tik priėmimas; adresas „File“ arba „DLL“, pvz. 192.168.1.20:5555 rate=48000 gain=10, tuščia = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (HF imtuvas per tinklą, 0-30 MHz, tik priėmimas, seka radiją; adresas „File“ arba „DLL“, pvz. kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>Su KiwiSDR pataisa nenaudojama: imtuvas laikrodį tikslina pagal GPS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR garsas (USB demoduliuoja imtuvas, lengviausia tinklui, 0-30 MHz, tik priėmimas, seka radiją; adresas „File“ arba „DLL“, pvz. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>Dažnio skalė — keiskite sukdami pelės ratuką: virš skaitmens keičiamas tas skaitmuo, kitur ±1 kHz. Spustelėjus viršutinę skaitmens pusę jis padidėja vienetu, apatinę – sumažėja (dešinysis spustelėjimas padidina). Spustelėkite šalia skaitmenų, kad įvestumėte dažnį.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Dažnio skalė</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>Dažnis MHz (pvz. 14.074 arba 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>Dažnis nesuprastas: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>parinktis „Dukart spustelėjus šaukinį įjungti Tx“ išjungta (Nustatymai › Bendri)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>šiam pranešimui neprašyta</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>įjungtas „Derinti“</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>radijo rūšis dar neparuošta</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>atmesta (diapazono ribos ar radijas)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>Dukart spustelėjimas ant %1: „Įjungti TX“ neįjungta, %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="21784"/>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>70 cm numatyta 60 K, 23 cm – 40 K.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Pilnasis dupleksas: priėmimas ir dekodavimas tęsiasi siunčiant</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Kitas praskridimas %1-%2 UTC, iki %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Kitas dvi dienas praskridimų nėra.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 po horizontu</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Niekas jūsų negautų: CQ, Multi Answer ir Hunt sustabdyti. Įjunkite vėl, kai palydovas patekės. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Siunčiate, bet per palydovą niekas jūsų negaus. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: siuntimas atmestas</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Su Doplerio pataisa jūsų signalas išeitų už palydovo uplink ribų (145.935-145.995 MHz). Naudokite TX garso dažnį tarp %1 ir %2 Hz arba perstumkite RX skalę.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>nėra orbitos duomenų</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>šiandienos orbitos duomenys</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>1 dienos senumo orbitos duomenys</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>%1 dienų senumo orbitos duomenys</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Spustelėkite praskridimams ir orbitos duomenims</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · be Doplerio</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>įrašykite savo kvadratą Nustatymai › Bendri</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>prašoma orbitos duomenų…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>trūksta orbitos duomenų, spustelėkite čia</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: pakilimas %1°, azimutas %2°, atstumas %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Pritaikytas Dopleris: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Šis praskridimas baigiasi %1 UTC, iki %2° %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Jūsų kvadratas tik 4 ženklų: su 6 Dopleris tikslesnis</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Pilnasis dupleksas: priėmimas ir dekodavimas tęsiasi siunčiant</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 po horizontu, kitas dvi dienas praskridimų nėra</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 po horizontu · kitas praskridimas %1-%2 UTC, iki %3°, iš azimuto %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 po horizontu · kitas praskridimas %1-%2 UTC, iki %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 po horizontu · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>iki %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>iki %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>nustatyti TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>nustatyti RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>Palydovas RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>Palydovas RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Palydovas RS-44 FT4 rūšyje: priimkite 435.612 MHz USB, siųskite 145.993 MHz LSB, su Doplerio pataisa</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Didžiausias pakilimas</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Įklijuoti…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR, jei dengia 435 MHz, kitaip radijas</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR su 70 cm antena tiesiogiai (be konverterio)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>Radijas</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 priima</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>Palikti RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435.610-435.670 MHz vėl tampa įprastu 70 cm dažniu. RS-44 diapazono mygtukas vėl jį įjungia</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Be orbitos duomenų nėra Doplerio pataisos ir praskridimų sąrašo.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Įrašykite savo kvadratą Nustatymai › Bendri: be jo nėra Doplerio pataisos.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Virš horizonto: pakilimas %1°, azimutas %2°, atstumas %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Po horizontu: pakilimas %1°, azimutas %2°, atstumas %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>Šio radijo CAT negali nustatyti siuntimo VFO rūšies: ranka nustatykite LSB ir pasirinkite Nustatymai › Radijas › Rūšis „None“</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>įklijuota ranka</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>Paskutinis atnaujinimas nepavyko</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>Jie gaunami iš CelesTrak (ar AMSAT), ne dažniau kaip kartą per dieną ir tik pasirinkus RS-44. Be interneto naudojami paskutiniai.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Įklijuoti orbitos duomenis</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>Dvi RS-44 (palydovas 44909) eilutės, su pavadinimu viršuje ar be jo:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Orbitos duomenys nepriimti</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Įklijuotame tekste nėra dviejų RS-44 (palydovas 44909) eilučių.</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Pabaiga</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>pilnasis dupleksas</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>mano aidas %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>mano aidas</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Priimama iš SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR nedengia šio diapazono: priimama iš radijo</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+SDR priima: radijas lieka uplink dažnyje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>Laisvas split: uplink %1 MHz yra už transponderio ribų. Perstumkite TX garso dažnį arba RX skalę.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · laisvas split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>Laisvas split: Nustatymai › Radijas › Radijas nustatykite „None“ su PTT DTR ar RTS radijo COM prievade (arba VOX), kitaip siuntimas atmetamas (su CAT programa išjungtų radijo split ir siųstų RX dažniu).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>Laisvas split: Nustatymai › Radijas › Padalytasis režimas nustatykite „None“, kitaip siuntimas atmetamas (programa vis tiek keistų TX dažnį).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+Laisvas split: TX dažnis radijui nesiunčiamas, derinkite ranka (radijo skalė = TX skalė minus aukštinančio konverterio generatorius)</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>Krioklio linijos ir laikas</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>keli FTOL: siauri langai Pile-up ir RX</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 keli FTOL (siauri langai)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>Taip pat FT4 ir Q65 (ne su Q65 vidurkinimu ar rankiniu kartojimu).</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Čia jungiasi tik TCI kalbančios programos: jos skaito CAT būseną ir RX garsą ir, jei leista, nustato NBMODES dažnį. Siuntimas lieka NBMODES. Parametrai: Įrankiai › Serveriai kitoms programoms.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>TCI serverio parametrai…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI serveris kitoms programoms</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Serveris įjungiamas ir išjungiamas per Įrankiai › Serveriai kitoms programoms. Tie patys parametrai yra Nustatymai › Pranešimai.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
+        <source>Decoders</source>
+        <translation>Dekoderiai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>Priėmimo parinktys</translation>
+    </message>
+    <message>
+        <source>Volumes and TX</source>
+        <translation>Garsumai ir TX</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · jautrusis variklis pristabdytas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Jautrusis variklis (eksperimentinis)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 priekinė grandis (eksperimentinė)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 daugiagijis · JTDX 2.2.160-rc9 bazinė linija ir nešlių šalinimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>Papildomai WSJT-X b8 (eksperimentinis)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 daugiagijis · papildomos eilutės dekoduojant failus; eteryje vėlyvoji fazė jau vykdo b8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · kartoja tai, ko kiti nepagavo, eilutės su „?“</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>Taip pat Rx dažnis</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>Eilutės, kurias Diapazono veikloje slepia šie filtrai, CQ/73 ar „Slėpti“ pasirinkimai, dingsta ir iš Rx dažnio. Eilutės jums ir dabartiniam DX lieka.
+Išjungta: Rx dažnis rodo ir Diapazono veikloje paslėptas stotis, todėl matyti, kas šaukia ant DX.
+Raktažodžiai veikia abiejuose languose, net kai tai išjungta, išskyrus eilutes jums ir dabartiniam DX.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P ir Hunt W&amp;P+ nešaukia šiais filtrais paslėptų stočių (šalys, kvadratai, žemynai, tik naujos).
+Išjungta: jos gali šaukti ir stotis, kurių Diapazono veikloje nematote.
+Jus šaukiančios stotys, dabartinis DX, medžioklės eilė, automatinis Wanted šaukimas, šaukimo užraktas ir „visada praleisti“ žodžiai nesikeičia.</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; geltoni pabraukimai tik iš PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Po dviejų nesėkmingų bandymų pirmame serveryje naudojamas atsarginis. Pirmasis bandomas vėl kas 15 minučių, niekada siunčiant.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>pristabdyta žemiau 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>pristabdyta QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>Pristabdyta: šiame diapazone orlaivių skaičiavimo nereikia. Jis pats vėl prasidės nuo 144 MHz.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>Pristabdyta: QO-100 orlaivių skaičiavimo nereikia. Jis pats vėl prasidės kituose diapazonuose nuo 144 MHz.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Orlaivių skaičiavimas veikia nuo 144 MHz ir ne QO-100: šiame diapazone langų siųsti nėra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>Atstatyti, ko išmoko neuroniniai tinklai…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>Tinklai (N1 meteorų signalai, N2 abejotini FT8/FT4 dekodavimai, N6 plataus klausymo kanalai, C15 pasikeitę kvadratai, MS a priori) mokosi iš šios stoties, kol dirbate. Tai ištrina, ko jie išmoko, ir pradeda iš įtaisytų svorių</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>Neuroniniai tinklai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>Ištrinti, ko neuroniniai tinklai išmoko šioje stotyje, ir pradėti iš įtaisytų svorių?</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP iš SDR…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Patvirtina šį langą ir atveria tą, kuris siunčia I/Q į MAP65 ir QMAP</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>I/Q išvestis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>UDP atsakymas: šaukinys pasirinktas, TX lieka išjungtas (sustabdytas dėl didelio SWR), norėdami tęsti spauskite „Įjungti Tx“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="216"/>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>TX lieka išjungtas, kol paspausite „Įjungti Tx“: jį sustabdė gedimas ar budėjimo režimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>SDR šaltinio klaida</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>Patikrinkite Failas › SDR priėmimo šaltinis. Garso plokštė nedalyvauja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>SDR I/Q srautas, atnaujinamas kas 2 s. Žalia: atskaitos ateina tinkamu greičiu, iš tinkamo centro. Geltona: paleidžiama, laukiama centro (dds) iš serverio arba netolygus srautas. Raudona: SDR nepriimamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>neatverta: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>priėmimo garsas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>dvigubas klausymas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>antrasis kanalas %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>platus klausymas arba I/Q išvestis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s, centras %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(lango centras, laukiama dds iš serverio)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>neprijungta, jungiamasi iš naujo savaime</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>prijungta, bet nėra I/Q atskaitų, srautas paleidžiamas iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>serveris siunčia imtuvą %1, ne pasirinktą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>visos atskaitos lygios nuliui (ar SDR imtuvas įjungtas?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>sustabdyta po kelių bandymų: iš naujo atverkite Failas › SDR priėmimo šaltinis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>paleidžiama…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>I/Q atskaitos neateina</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>priimama %1 kS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(netolygus srautas)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>siunčiama: srautas netikrinamas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>dvigubas klausymas pristabdytas: antrasis kanalas dekoduojamas tik MSK144, FT8 ir FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · tik S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · tik S %2 · tik R %3 (%4, nuo %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dvigubas klausymas (S = SDR, R = radijas): eilutės, girdėtos abiejų (S+R), tik SDR (pažymėtos „ S“) ir tik radijo, 15 minučių blokais (00, 15, 30, 45), skaičiuojama periodui pasibaigus. Išsamiame žurnale – po eilutę periodui ir suvestinė kas 15 minučių.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · tik S %2 · tik R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>Ankstesnės 15 minučių (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>Nuo programos paleidimo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>Nutolęs imtuvas: tik SDR girdėtos eilutės nepradeda automatinių atsakymų.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>Žymėti radijo eilutes „S+R“ (su „S +n dB“, kai SDR girdėjo geriau) ir „R“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>Įrašyti SDR kiekvieno periodo garsą šalia radijo WAV (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>Vėlesniam dviejų imtuvų palyginimui. Tik su Failas › Saugoti › Saugoti viską, kaip ir radijo WAV. Apie 360 kB kas 15 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>UDP atsakymas atmestas: eilutę girdėjo tik nutolęs SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>QSO su %1 įrašytas (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>QSO su %1 įrašytas Multi Answer faile (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer žurnalas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Multi Answer seansas baigtas: %1 QSO yra atskirame ADIF faile
+%2
+
+Pagrindiniame žurnale jų nėra: kai norėsite, importuokite failą į savo žurnalo programą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>Dekoderis paleistas iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Dekoderis per paskutines 10 minučių %1 kartus užsidarė pats. NBMODES kaskart jį paleido iš naujo ir dekodavimas tęsiasi.
+
+Jei tai kartosis, sukurkite pagalbos paketą (meniu „Pagalba“) ir nusiųskite jį IC8TEM kartu su WAV failais „NBMODES-decoder-...wav“, įrašytais tame pačiame aplanke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Dekoderis užsidarė pats: paleistas iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Dekoderis nepasileido: naujas bandymas po %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT nerastas arba sugadintas: FT8 dekoduoja be šaukinių filtro. Įdiekite NBMODES iš naujo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Nepavyko iš naujo paleisti dekoderio (nepavyko paruošti bendrosios atminties). NBMODES užsidarys: paleiskite ją vėl ir naudokite „Pranešti apie problemą“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Žurnalo failas užrakintas: QSO su %1 laikomas atsarginiame faile, į žurnalą pateks, kai tik failas atsilaisvins</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO iš atsarginio failo pridėti į žurnalą: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>%1 reikalinga DLL (Windows kodas %2). Windows 7 gali trūkti Windows naujinimo KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>Trūksta dekoderio failo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES negali paleisti dekoderio, nes šio failo trūksta arba jis užblokuotas:
+
+%1
+
+Dažnai antivirusinė jį perkelia į karantiną. Atverkite antivirusinę, pažiūrėkite karantiną (ar apsaugos istoriją), atkurkite failą ir leiskite jį, pavyzdžiui, pridėdami NBMODES aplanką prie išimčių. Kitaip įdiekite NBMODES iš naujo.
+
+Kol failo nebus, dekodavimas neprasidės.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>Bandyti vėl</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES dabar užsidarys.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Trūksta dekoderio: dekodavimas sustabdytas. Spustelėkite čia, ką daryti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Dekoderio failo trūksta arba jis užblokuotas, dažnai antivirusinės. Spustelėkite, kad pamatytumėte, kuris failas ir kaip jį atkurti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>Dekoderio failo trūksta arba jis užblokuotas. Spustelėkite, kad pamatytumėte, kuris failas ir ką daryti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES negali paleisti dekoderio, nes šio failo trūksta arba jis užblokuotas:
+
+%1
+
+Uždarykite NBMODES ir įdiekite iš naujo: atverkite atsisiųstą .dmg, nutempkite NBMODES į aplanką „Programos“, pasirinkite „Pakeisti“ ir paleiskite iš ten. Jūsų nustatymai ir žurnalas lieka.
+
+Kol failo nebus, dekodavimas neprasidės.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES negali paleisti dekoderio, nes šio failo trūksta arba jis užblokuotas:
+
+%1
+
+Įdiekite NBMODES iš naujo: atsisiųskite paketą arba naudokite paketų tvarkyklės diegimo iš naujo komandą (su apt: sudo apt install --reinstall nbmodes-ic8tem). Jūsų nustatymai ir žurnalas lieka.
+
+Kol failo nebus, dekodavimas neprasidės.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Dekodavimas sustabdytas, kol failas grįš. Pranešimo lange paaiškinta, kurio failo trūksta ir ką daryti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>garso plokštės įvestis perpildyta: sumažinkite radijo ar Windows įrašymo lygį, ne Vol RX</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>tyla: radijas išjungtas, neteisinga ar užtildyta įvestis?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>Priėmimo garsumas: didina ar mažina garsą po garso plokštės. Jei garso plokštės įvestis perpildyta, mažinkite radijo ar Windows įrašymo lygį: Vol RX to neištaisys</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>UDP laisvas tekstas atmestas: stotį girdėjo tik nutolęs SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>UDP DX šaukimas atmestas: stotį girdėjo tik nutolęs SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>MS ekranas, antrasis kanalas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>Iš naujo atveria SDR antrojo kanalo meteoritinio ryšio ekraną (Failas › SDR priėmimo šaltinis)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>Su dvigubu klausymu tame pačiame dažnyje SDR eilutės patenka į Diapazono veiklą, pažymėtos „ S“: antro MS ekrano nėra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>Antrasis kanalas išjungtas: įjunkite per Failas › SDR priėmimo šaltinis.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>Dvigubas klausymas: tik SDR girdėtos eilutės Diapazono veikloje žymimos „ S“; abiejų – radijo ir SDR – girdėtos (S+R) palieka radijo eilutę ir čia tik skaičiuojamos (nuo programos paleidimo).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO DLL (32 ar 64 bitų)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 tiesiogiai, [USB 2] I/Q prievadas (FTDI D3XX tvarkyklė: FTD3XX.dll to paties bitų skaičiaus kaip programa; failas ar aplankas „File“ arba „DLL“, tuščia = automatinė paieška)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>Paslėpti šaukinių, kvadratų ir šalių eilutes virš RX dažnio, kad dekodavimams liktų daugiau vietos. Filtrai veikia toliau; nuimkite žymą, kad vėl redaguotumėte</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>Whitelist</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Praleisti Tx1: QSO pradedami raportu</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>praleista</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>Sąrašai: Q65 Pile-up (meniu „Dekoduoti“), Multi Answer (☰ › Automatika) · Hound eilė, kai esate Fox</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokolas:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Rotatoriaus adresas (kompiuteris:prievadas), tuščia – rotatorius išjungtas:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Stotis (rotatorius, galia, SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Vienas langas rotatoriui ir iš radijo nuskaitytai galiai, SWR ir ALC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>Automatinis įkėlimas į %1 sustabdytas: %2.
+
+QSO lieka eilėje ir išsiunčiami, kai pasikeičia prisijungimo duomenys (išjunkite ir vėl įjunkite įkėlimo parinktį, kad juos įvestumėte) arba kitą kartą paleidus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>Žurnalo įkėlimas į %1 sustabdytas: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>Žurnalo įkėlimas</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>NBMODES vadovas (Alt: siųsti Tx6)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>Tekstas su FreeType (mažiau CPU, po paleidimo iš naujo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>Įjungta: tekstas piešiamas su FreeType, sename kompiuteryje daug mažiau CPU (raidės kiek šviesesnės ir platesnės). Išjungta: Windows GDI, kaip anksčiau. Galioja nuo kito programos paleidimo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>Teksto piešimo pakeitimas galios nuo kito programos paleidimo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>Išjungta. Įjungus, paeiliui atsako visiems, kurie jus šaukia po jūsų CQ. Parinktys: ☰ › Automatika › Multi Answer parinktys….</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Viena komandų eilutė vietoj viršutinės juostos ir mygtukų, Diapazono veikla per visą aukštį ir siauras dešinysis stulpelis: dvi NBMODES greta viename ekrane</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>Automatika</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ Meniu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="20926"/>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Šių failų negalima perskaityti: jų QSO nėra ADIF išraše.
+%1</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>JTDX rodinys, du stulpeliai</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Išdėstymas kaip JTDX: Diapazono veikla ir RX dažnis greta per visą plotį, komandos juostoje apačioje. Jei langas per mažas, naudojamas įprastas JTDX rodinys</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>Paryškinti dekodavimus su šiais šaukiniais (kursyvinės didžiosios, „Spalva“ pasirinkta spalva). Skirkite kableliais ar tarpais; * = bet kokie ženklai, pvz. 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>Paryškinti dekodavimus, kurių pranešime yra šie kvadratai (kursyvinės didžiosios, „Spalva“ pasirinkta spalva), pvz. JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Paryškinti dekodavimus iš šių šalių (kursyvinės didžiosios, „Spalva“ pasirinkta spalva). Pavadinimai kaip DXCC sąraše arba priešdėliai, atskirti kableliais, pvz. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>Paslėpti šaukinių, kvadratų ir šalių eilutes virš RX dažnio, kad dekodavimams liktų daugiau vietos. Paryškinimas veikia toliau; nuimkite žymą, kad vėl redaguotumėte</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Spalva</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>Dekodavimų, paryškintų šaukinių, kvadratų ir šalių eilutėmis, spalva</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Paryškintų dekodavimų spalva</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>Paryškinti šaukinius, kvadratus, šalis…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Apeiti: rodymo filtrai nieko nebeslepia. Įjungus išjungiami „Filtrai“ ir CQ/73; įjungus vieną iš jų išjungiama „Apeiti“.</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>Pašalinti pataisą</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>Pataisa taikoma mažais žingsniais, po vieną per periodą, iki %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Laikrodžio pataisa pašalinta</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES naudoja kompiuterio laiką tokį, koks jis yra. Automatinė pataisa išjungta: vėl įjunkite žemiau arba dešiniuoju spustelėjimu ant NTP poslinkio.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES naudoja kompiuterio laiką tokį, koks jis yra.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Laikrodžio pataisa %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Pradeda veikti nuo kito periodo pradžios (niekada siunčiant).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>Laikrodžio pataisa pašalinama nuo kito periodo pradžios</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>Automatinė pataisa išjungta: vėl įjunkite žemiau arba dešiniuoju spustelėjimu ant NTP poslinkio.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Kompiuterio laikrodis skuba %1 s: NBMODES taiso 3 s, daugiausia, kiek gali</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Kompiuterio laikrodis vėluoja %1 s: NBMODES taiso 3 s, daugiausia, kiek gali</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES taiso daugiausiai ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Sutvarkykite Windows laiką: Parametrai › Data ir laikas › Sinchronizuoti dabar (Windows 7: Data ir laikas › Interneto laikas › Atnaujinti dabar).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>Kompiuterio laikrodis skuba %1 s: pataisyta %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>Kompiuterio laikrodis vėluoja %1 s: pataisyta %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Uždaryti: grįš tik pasikeitus matavimui</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Pataisą taikyti automatiškai: pagal NTP, kai serveris atsako, kitaip pagal vidutinį FT8/FT4 dekodavimų DT</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Išmatuota pagal NTP serverį %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Išmatuota pagal vidutinį FT8/FT4 dekodavimų DT (NTP serveris sako, kad kompiuterio laikrodis teisingas).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Joks NTP serveris neatsako: išmatuota pagal vidutinį FT8/FT4 dekodavimų DT.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>NTP serveris sako, kad kompiuterio laikrodis teisingas: vėlinimas tikriausiai yra garse (garso plokštėje ar radijuje). Taisant pagal dekodavimus pasislenka ir jūsų siuntimai.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 ir FT4 reikia, kad laikrodis būtų ±0,5 s ribose.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>Nuo dabar NBMODES priėmimui, siuntimui ir dekodavimų laiko žymoms naudoja kompiuterio laiką %1 s; Windows laikrodis nekeičiamas.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Pašalinti pataisą (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>NTP serveris...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>Šio kompiuterio UTC laikas ir jo poslinkis nuo NTP serverio (dešinysis spustelėjimas: laikrodžio pataisa ir serveris)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>Pataisa perstumia tik NBMODES periodus (priėmimą, siuntimą, dekodavimų UTC laiką); Windows laikrodis nekeičiamas. Dar geriau: laikykite Windows sinchronizuotą (pvz. Meinberg NTP).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Išjungta. Įjunkite čia arba per ☰ › Automatika › Multi Answer: ši kortelė tada rodo siuntimo tarpus ir jus šaukiančiųjų eilę.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>Šie pasirinkimai skirti atsakymams į &lt;b&gt;jūsų&lt;/b&gt; CQ. Norėdami pašaukti vieną stotį, kai tik ji dekoduojama (net neprižiūrint): įrašykite jos šaukinį lauke &lt;b&gt;DX šaukinys&lt;/b&gt; ir &lt;b&gt;dešiniuoju spustelėkite „Įjungti Tx“&lt;/b&gt;. Kad būtų laukiama DX, kai jis nedekoduojamas: Nustatymai › Bendri, „tada laukti DX ir šaukti vėl, kai dekoduotas“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DX šaukinio DXCC, zonos, atstumas ir QSO žurnale (nauji paryškinti) bei QRZ.com ar HamQTH duomenys</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>Pasirinkite ☰ › Automatika › Atsakymas į CQ (CQ:).</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 nedekoduotas: Tx išjungtas, laukiama %1 (Tx vėl prasidės, kai tik jis bus dekoduotas)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>Po %2 šaukimų jokio QSO su %1: nebelaukiama</translation>
+    </message>
+    <message>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>Šaukimo užraktas: %1. Vos dekodavus %2 (net jei paslėptas Diapazono veiklos filtrais), šaukimas paruošiamas kaip dukart spustelėjus ir įjungiamas Tx, ne ilgiau nei Tx sargybinio laikas; neatsakius Tx sustoja ir vėl laukiama. Įrašius QSO, paspaudus „Stabdyti Tx“ ar dar kartą dešiniuoju spustelėjus išjungiama.</translation>
+    </message>
+    <message>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>Dešinysis spustelėjimas: laukti šaukinio, įrašyto lauke „DX šaukinys“, ir pašaukti jį vos dekodavus.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Diapazonų kaitos klausymas (tik RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Keičia diapazoną kas N periodų, pagal naktį, dieną ir pilkąją liniją jūsų kvadrate. Kol įjungta, siuntimas užblokuotas.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Diapazonų kaitos klausymas (tik RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Diapazonų kaitos klausymas</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Nustatymai › Bendri įrašykite savo kvadratą: jo reikia saulėtekiui ir saulėlydžiui.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Diapazonų kaitos klausymas įjungtas: siuntimas užblokuotas</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Diapazonų kaitos klausymas išjungtas</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Diapazonų kaitos klausymas (tik RX): siuntimas užblokuotas</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Diapazonų kaitos klausymas: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>nepatvirtinta LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO išsiųstas, eilėje dar %1</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: įkelti nepavyko, eilėje %1 QSO — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>užblokuota: diapazonų kaitos klausymas (tik RX)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>Q65 nuostatos pagal paskirtį</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s, porūšis %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. Radijo dažnis nekeičiamas.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, Decode after EME delay</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Q65 nuostata: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · vidurkinimui reikia „Enable VHF and submode features“ Nustatymai &gt; Bendri</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Q65 nuostata nepritaikyta: rūšis užrakinta arba siunčiama</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 orlaivių sklaidai (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Stoties patikra…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Patikra tik skaitant: COM prievadai, garso plokštės, kitos radijo programos, Windows laikrodis, UDP į žurnalą ir kas pasikeitė po veikusio seanso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx užblokuotas: siunčia blokavimo grupės „%2“ egzempliorius „%1“. Tx prasidės, kai jis baigs, jei dar bus laiko, kitaip kitame Tx periode.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx sustabdytas: kol šis strigo, perėmė kitas blokavimo grupės „%1“ egzempliorius.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Blokuoti TX tarp egzempliorių</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Dviem ar daugiau NBMODES egzempliorių (paleistų su --rig-name), kurie dalijasi antena, stiprintuvu ar diapazonu: egzempliorius niekada nepradeda siųsti, kol siunčia kitas tos pačios blokavimo grupės egzempliorius. Įjunkite kiekviename dalyvaujančiame egzemplioriuje. Jei egzempliorius užsidaro netvarkingai, užraktas atlaisvinamas iškart; jei stringa – po %1 s. Tik šiame kompiuteryje, be tinklo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokuoti TX, jei siunčia kitas egzempliorius</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Vienas kitą blokuoja tik tos pačios grupės egzemplioriai (didžiosios raidės ir tarpai gale nesvarbūs)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Blokavimo grupė:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Dabar: užraktas šiame kompiuteryje neprieinamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Dabar: joks grupės „%1“ egzempliorius nesiunčia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Dabar: šis egzempliorius siunčia (grupė „%1“).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Dabar: siunčia „%1“ (grupė „%2“).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Blokuoti TX tarp egzempliorių…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Tos pačios blokavimo grupės NBMODES egzemplioriai niekada nesiunčia vienu metu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Įspėjimas: Tx užraktas tarp egzempliorių šiame kompiuteryje neprieinamas: šis egzempliorius kitų netikrina.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx laukia: blokavimo grupėje „%2“ eilė egzemplioriui %1, šis siuntė paskutinis.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>Slėpti pranešimus su nežinomu šaukiniu &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>Slepia pranešimus su šaukiniu, kurio nepavyko iššifruoti (&lt;...&gt;): į juos atsakyti negalite. Pranešimai su jūsų šaukiniu visada matomi.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>Slėpti nežinomus DXCC</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>Slepia pranešimus nuo šaukinio, kurio nėra jokiame cty.dat DXCC (dažnai klaidingas dekodavimas). Pranešimai su jūsų šaukiniu ir vykstantis DX visada matomi.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>Rodyti tik CQ, RR73 ir 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>Rodo tik CQ/QRZ ir QSO baigiančius pranešimus (RR73, 73): kas laisvas dabar ar netrukus. Pranešimai su jūsų šaukiniu ir vykstantis DX visada matomi; „Apeiti“ parodo viską.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>QSY pranešimas...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>Sukurti laisvo teksto QSY pranešimą (pvz. QSY 14080 FT4) ir įdėti į Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>QSY pranešimas</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(per ilgas)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>Naujas dažnis:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Rūšis:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: dekoduoti tik radijo RX filtro ribose</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 ieško signalų tik radijo pranešamo RX filtro ribose (TCI radijai: SunSDR, ExpertSDR...): nėra kandidatų ten, kur radijas nieko nepraleidžia, mažiau CPU lėtuose kompiuteriuose. Pagal nutylėjimą išjungta: su siauru filtru už jo esančios stotys nedekoduojamos. Be filtro iš radijo (Hamlib CAT duoda tik plotį, ne vietą) dekoduojama kaip anksčiau.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>&lt;...&gt; šaukiniai</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>nežinomas DXCC</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>tik CQ/RR73/73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>Kalibruoti ALC su „Derinti“…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Ne ilgiau kaip 25 s siunčia nešlį („Derinti“) ir keičia Vol TX, kol radijo ALC pasiekia tikslą iš Nustatymai › Radijas. Reikia radijo, kuris praneša ALC per CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>Dekodavimų istorija (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>Ieškoti ALL.TXT išsaugotų dekodavimų pagal šaukinį, diapazoną, rūšį ir UTC datas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>Garso plokštės įvestis perpildyta (%1 atskaitų pilnoje skalėje): sumažinkite radijo USB/AF lygį arba Windows įrašymo lygį</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>ALC kalibravimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>Radijas neprijungtas per CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>Pirma sustabdykite siuntimą ir išjunkite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>Ne WSPR, FST4W ar Echo rūšyse: pirma pasirinkite FT8 (ar kitą rūšį).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>NBMODES ne ilgiau kaip 25 sekundes siųs nešlį („Derinti“) %1 Hz ir keis Vol TX, kol radijo ALC rodys %2 %.
+
+Turi būti prijungta antena arba dirbtinė apkrova. Bet kada galite sustabdyti su „Derinti“ arba „Stabdyti Tx“.
+
+ALC nuskaitomas tik su Nustatymai › Radijas › Read and display PWR and SWR.
+
+Pradėti?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>„Derinti“ neprasidėjo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>Vyksta ALC kalibravimas: „Derinti“ įjungta, Vol TX keičiasi pats</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>Atlikta: ALC %1 % su Vol TX %2 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX maksimume, bet ALC vis dar žemiau tikslo: padidinkite radijo USB/ACC įvesties lygį arba sumažinkite tikslą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX minimume, bet ALC vis dar virš tikslo: sumažinkite radijo USB/ACC įvesties lygį arba padidinkite tikslą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>Nebaigta per 25 sekundes: Vol TX atkurtas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>Iš radijo nėra ALC rodmens: patikrinkite Nustatymai › Radijas › Read and display PWR and SWR ir ar radijas praneša ALC per CAT. Vol TX atkurtas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>Sustabdyta: Vol TX atkurtas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>ALC kalibravimas išjungtas su --test-mode: jis įjungtų tikrą radiją.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>ALC kalibravimas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>DX ekspedicijų kalendorius neatnaujintas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>faile nėra įvykių</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>failas didesnis nei 2 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>DX ekspedicijų kalendorius: %1 operacijų, šiandien aktyvūs %2 šaukiniai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>Šiandien aktyvios DX ekspedicijos (NG3K kalendorius, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>Pridėti jas į DX ekspedicijų sąrašą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>Kartą per dieną atsisiųsti kalendorių (apie 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>Atnaujinti dabar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>Niekada neatsisiųsta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>Atnaujinta %1 UTC. Šiandien aktyvūs: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>Atsisiunčiama…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>PSK Reporter žemėlapis</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>Atverti PSK Reporter žemėlapį naršyklėje: kas girdėjo mano šaukinį per paskutines 15 minučių dabartiniame diapazone ir rūšyje.</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>Pirma įrašykite savo šaukinį nustatymuose.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>Kiek virš triukšmo lygio turi būti impulsas, kad būtų pašalintas. Mažiau = pašalinama daugiau impulsų, bet ir stiprių signalų viršūnės; numatyta 14 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>slenkstis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>SDR kvarco dažnio paklaida. Nenaudojama su QO-100 (taiso švyturys), su IC-7610 ir TCI (kalibruokite radiją) ir su rtl_tcp, kai adrese jau yra ppm=.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>Kalibruoti…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>Apskaičiuoja pataisą pagal signalą, kurio tikrą garso dažnį žinote</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>Dažnio pataisa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>SDR dažnio kalibravimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>Nustatykite signalą, kurio dažnį žinote (švyturį, nešlį, tuo pat metu radijuje girdimą stotį).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>SDR rodomas garso dažnis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>Tikras garso dažnis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>Siunčiant pristabdyti SDR kanalus radijo diapazone</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>Kai antena bendra su radiju, jūsų TX metu SDR girdi tik jūsų signalą: tie periodai nedekoduojami (mažiau CPU, nėra klaidingų eilučių). Pristabdomi tik platūs kanalai ir antrasis kanalas radijo diapazone; ne su QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Wanted %1 girdėtas %2 MHz %3 (HF platus klausymas)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>Su šiuo šaltiniu pataisa nenaudojama: kalibruokite radiją arba pakeiskite ppm= rtl_tcp adrese.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>Rezultatas %1 ppm, SDR tai daug (%2 Hz šiame dažnyje). Gal sukeisti „rodomas“ ir „tikras“? Vis tiek naudoti?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>DX klasterio serveris nepaleistas prievade %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>Plataus klausymo siuntimas UDP: nustatykite UDP serverį Nustatymai › Pranešimai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>I/Q išvestis QMAP/MAP65, centras (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>Siunčia 96 kHz I/Q aplink šį dažnį Linrad tinklo formatu: QMAP ar MAP65 pasirinkite tinklo įvestį (prievadas 50004). Q65 ir JT65 EME be Linrad. SDR turi dengti dažnį (su transverteriu nustatykite jo poslinkį lauke viršuje, o QMAP/MAP65 dažnio poslinkį palikite 0; QMAP 96000 Hz). Su 192 kS/s SDR centrinė linija patenka į išvesties vidų. CPU: keli procentai su 2,4 MS/s, daug daugiau su 10 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>Kompiuterio, kuriame veikia QMAP/MAP65, IP adresas (127.0.0.1 = šis)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>96 kHz, siunčiamų į QMAP/MAP65, centras (pvz. 144.125 arba 1296.065 su transverteriu)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>Redaguoti…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>Profilis (šaukinys ir kvadratas); dekodavimai lieka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>Teksto dydis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>Taip atrodys dekodavimai Diapazono veikloje ir Rx dažnyje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>Dekodavimai: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>Langai ir mygtukai: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>Dekoduoto teksto šriftas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>Langų ir mygtukų šriftas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>Pasirinkti…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>Mažesnis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>Didesnis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>Vėliau juos galite pakeisti Nustatymai › Bendri › Šriftas.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Sukurti pagalbos paketą…</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>Vėl rodyti pradžios ekraną</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>Pradžios ekranas vėl pasirodys kitą kartą paleidus programą.</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>Pradžios ekranas jau įjungtas: rodomas kiekvieną kartą paleidus programą.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>Kas naujo NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>10 versijos %1 naujienų:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Viskas paaiškinta vadove: ☰ › Pagalba › NBMODES vadovas.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Atverti vadovą</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>.zip IC8TEM su išsamiu žurnalu, nustatymais be slaptažodžių ir kompiuterio aprašymu. Niekas nesiunčiama.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air aktyvatoriai (api.pota.app), skaitoma kas 90 s, kol šis langas atvertas</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 pranešimų, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>žalios eilutės = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spot nuo %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Praleisti CQ: tas CQ girdėtas %1, dabar rūšis %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Praleisti CQ: tas CQ girdėtas %1, dabar diapazonas %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX laisvame tarpe: ne siunčiant</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX laisvame tarpe: tik FT8 ir FT4 (ne kaip Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX laisvame tarpe: šiame diapazone dar nėra dekodavimų</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX laisvame tarpe: nėra bent %1 Hz laisvo tarpo, Tx lieka %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: laisvo tarpo %2-%3 Hz vidurys (paskutinių %4 periodų dekodavimai)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX plačiausiame laisvame tarpe</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Perkelia Tx dažnį į plačiausio laisvo ruožo tarp 250 ir 2950 Hz vidurį, pagal paskutinių 4 periodų dekodavimus (FT8, FT4). Tik paprašius: niekada savaime.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx plačiausiame laisvame tarpe (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx plačiausiame laisvame tarpe</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Praleisti CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Kas šaukė CQ ir nėra žurnale tame diapazone: šaukinys, diapazonas, paskutinis SNR, kiek kartų girdėtas, prieš kiek laiko. Kaupiama tik kol langas atvertas.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Slėpti pastovius nešlius (išmokta kaukė)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Išmoksta garso dažnius su pastoviu nešliu (jis lieka pakeitus radijo dažnį) ir krioklyje piešia juos triukšmo lygiu. Tik piešimas: dekoderiai gauna nepakeistą garsą. Kaukė išsijungia pati, kai nešlys dingsta, ir išsaugoma tarp paleidimų.</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: daugiausia dekodavimų per periodą</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 sustoja po tiek dekodavimų per periodą (kaip MSHV „Max decoded signals“): lėtuose kompiuteriuose dekoderis spėja. Visi = be ribos</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteoritinis ryšys: eilutė periodams be dekodavimų</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>Diapazono veikloje punktyrinė linija „dekodavimų nėra“ pažymi kiekvieną priėmimo periodą, kuriame nieko nedekoduota (kaip MSHV). Ne siuntimo ar iš priėmimo išskirtiems periodams</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Įspėti šaukiant jau dirbtą stotį (diapazonas ir rūšis)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Dukart spustelėjus dekodavimą, būsenos juosta pasako, ar šaukinys jau yra žurnale šiame diapazone ir šia rūšimi. Tik įspėjimas: šaukimas vyksta kaip įprasta</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Kasdienė žurnalo kopija (14 paskutinių dienų)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Kasdien, o vėliau kas valandą ADIF žurnalas ir wsjtx.log kopijuojami į aplanką log-copies (po vieną aplanką dienai, saugoma 14 paskutinių)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Atverti žurnalo kopijų aplanką</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Atverti gedimų ataskaitų aplanką</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Eksportuoti NBMODES nustatymus į failą…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Įrašo visus nustatymus į .ini failą, be slaptažodžių ir paslaugų raktų</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Importuoti NBMODES nustatymus iš failo…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Perskaito „Eksportuoti NBMODES nustatymus“ sukurtą failą: reikšmės galios kitą kartą paleidus</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Įspėti, jei ALC lieka virš pusės skalės</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Jei TX metu radijo ALC 3 sekundes lieka virš 50 %, būsenos juosta vieną kartą per siuntimą įspėja: sumažinkite Vol TX (skaitmeninėse rūšyse ALC neturėtų veikti). Reikia galios ir SWR iš CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Įspėti, jei galia nukrinta žemiau pusės</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Jei TX metu iš radijo nuskaityta galia 3 sekundes lieka mažesnė nei pusė ankstesnio siuntimo šiame diapazone, būsenos juosta vieną kartą įspėja: patikrinkite anteną, stiprintuvą ir kabelius</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Siųsti 73 po RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Įjungta (įprasta): po mano R+raporto ir DX RR73 siunčiamas vienas 73. Išjungta (kaip MSHV): QSO įrašomas ties RR73 ir siuntimas sustoja be 73. FT8, FT4, FT2 ir Q65; ne su specialiąja veikla ar Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>Praėjusį kartą NBMODES užsidarė dėl gedimo: ataskaita įrašyta (Failas › Žurnalas › Atverti gedimų ataskaitų aplanką)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>dekodavimų nėra</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Eksportuoti NBMODES nustatymus</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Nustatymai (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Nepavyko įrašyti %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Nustatymai eksportuoti: %1 reikšmių (slaptažodžiai ir raktai praleisti)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Importuoti NBMODES nustatymus</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>%1 nustatymų nerasta</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Uždarykite ir iš naujo paleiskite NBMODES, kad nustatymai būtų pritaikyti.</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>Spektras ir dekodavimas prasidės nuo %1 Hz (WideGraph/StartFreq faile): pakeiskite su „Start“ spektro lange.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC %1%: sumažinkite Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Galia %1 W, mažiau nei pusė paskutinio siuntimo (%2 W): patikrinkite anteną ir kabelius</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 jau yra žurnale %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Laisvas split: radijas naudojamas tik PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Programa radijui nesiunčia TX dažnio: pasirinkite Nustatymai › Radijas › Radijas „None“ su PTT DTR ar RTS radijo COM prievade (arba VOX), padalytąjį režimą „None“ ir derinkite radiją ranka. Rodomas ir registruojamas poros dažnis, pvz. QO-100: RX 10489.540, TX 2400.040 MHz (radijas 432.040 MHz su 1968 MHz aukštinančiu konverteriu).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Laisvas split: radijas tik PTT. Nustatymai › Radijas: Radijas „None“ ir PTT DTR ar RTS radijo COM prievade (arba VOX), padalytasis režimas „None“. Programa nesiunčia TX dažnio: derinkite radiją ranka, kad jis siųstų uplink %1 MHz skalėje (radijo skalė = uplink minus aukštinančio konverterio generatorius, pvz. 2400.040 − 1968 = 432.040 MHz). Rodomas dažnis yra downlink: „OK ir pereiti į RX dažnį“ nustato %2 MHz. QSO įrašomas uplink (FREQ/BAND), downlink – FREQ_RX/BAND_RX; siuntimas atmetamas tik jei uplink išeina už transponderio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>Šaukinių antriniai profiliai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>Konfigūracijos (radijas, garsas, viskas)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Laikyti Tx dažnį  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC veikia: Vol TX sumažintas iki %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC vis dar veikia sumažinus Vol TX 6 dB: sumažinkite radijo žadinimą ar galią</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>Įrašyti QSO: pirma patvirtinkite arba atšaukite atvertą %1 langą „Įrašyti QSO“</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>Įrašyti QSO: šis QSO jau įrašomas</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>Įrašyti QSO: patvirtintas QSO su %1 jau žurnale. Paspauskite dar kartą, kad vis tiek įrašytumėte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 tuščias.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 „%2“ yra iš jūsų makrokomandų ir netinkamo formato: siunčiamas kaip laisvas tekstas, o Auto Seq jo neatpažįsta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 „%2“ yra iš jūsų makrokomandų ir netinkamo formato: kaip laisvas tekstas siunčiama tik „%3“, o Auto Seq jo neatpažįsta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 „%2“ yra iš jūsų makrokomandų ir nėra šiai eilutei reikalingo tipo pranešimas: Auto Seq čia jo neatpažįsta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>Netinkamo formato pranešimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>Nustatymai › Makrokomandos parodo, kaip pataisyti makrokomandą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Tx%1 iš jūsų makrokomandų netinkamo formato: išsiųstas standartinis pranešimas „%2“ (spauskite „Įjungti Tx“, kad patvirtintumėte savąjį)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>šiaurė</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>rytai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>pietūs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>vakarai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>Rotatorius: HOT %1 %2° (tiesioginis %3°, %4 pusė; DX nukreipia į HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>Meteoritinio ryšio HOT A/B rotatoriui…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>MSK144, FSK441, JT6M, JTMS ir ISCAT rūšyse rotatorius siunčiamas į HOT A ar HOT B vietoj tiesioginės krypties</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>Meteoritinio ryšio HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Siųsti rotatorių į HOT A ar HOT B vietoj tiesioginės krypties</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>Tik MSK144, FSK441, JT6M, JTMS ir ISCAT; kitos rūšys ir orlaivių sklaida naudoja tiesioginę kryptį.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatiškai (šiuo metu geriausia pusė pavieniams meteorams)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (kelio kairėje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (kelio dešinėje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>Karštasis taškas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS biuletenio 203 lentelė (kaip WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrinis: atstumas nuo kelio linijos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Karštųjų taškų atstumas nuo kelio vidurio stačiu kampu (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Vidutinis meteorų pėdsakų aukštis (E sluoksnis): keičia tik rodomą pakilimo kampą, ne azimutą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>Metodas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>Atstumas nuo kelio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Pėdsako aukštis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>Lentelė: AMS biuletenis 203 (W8WN puslapis). Pusė pagal vietos laiką: OZ1RH. Norint žiūrėti į tą patį tašką, korespondentas naudoja kitą raidę: jūsų A yra jo B.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>Įrašykite DX šaukinį ir kvadratą, kad pamatytumėte azimutą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, tiesioginis %4°
+HOT A %5° · HOT B %6° · poslinkis %7° · pakilimas %8°
+Dabar geriausia pavieniams meteorams: %9 pusė = HOT %10. Rotatoriui išsiųsta: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>Pusė nustatyta sked pradžioje: HOT %1, kol pasikeis DX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>už antenos skiautės (antena %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>Galioja NBMODES valdomam rotatoriui (Įrankiai › Rotatorius: rotctld ar PstRotator UDP, taip pat į YA-ROT). YA-ROT 1.0.4 skaito HOT azimutą iš nbmodes_status.txt; senesnės versijos gauna tik kvadratą ir HOT skaičiuoja pačios.</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 yra %2: radijas nejudinamas Fox/Hound režime</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 yra %2: nustatytas tik dažnis</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Komandos</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>Kurti pranešimus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Radijas neprijungtas (NBMODES jungiasi iš naujo): %1 pasirinktas, radijas ten bus perkeltas, kai tik atsakys.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Radijas neatsako (jo prievadas užblokuotas): %1 pasirinktas, radijas ten bus perkeltas, kai tik atsakys.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>Radijas neatsako: ryšys %1 s užstrigęs jo prievado tvarkyklėje, todėl diapazono ir dažnio pakeitimai jo nepasiekia. Keliolikai sekundžių atjunkite radijo USB kabelį (arba išjunkite ir įjunkite radiją): NBMODES prisijungs pati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>Radijas vėl atsako.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>Siuntimas sustabdytas: patikrinkite, ar radijas grįžo į priėmimą, tada, kai jis atsakys, spauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Siuntimas sustabdytas: nepasirinkta išvesties garso plokštė. Pasirinkite ją Nustatymai › Garsas, tada spauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Siuntimas sustabdytas: išvesties garso plokštės „%1“ nėra. Prijunkite ją vėl, tada spauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX nepradėtas: radijas neatsako.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>QSO su %1 NĖRA žurnale: negalima rašyti į „%2“. Jo ADIF eilutė yra išsamiame žurnale – pridėkite ranka.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>Išvesties garso plokštė sustojo siuntimo metu: siuntimas sustabdytas. Patikrinkite kabelį, tada spauskite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Radijo prievadas %1 dingo (ištrauktas USB kabelis ar išjungtas radijas?). NBMODES tikrina kas 5 s ir pati prisijungs, kai tik prievadas grįš; siuntimas lieka išjungtas, kol vėl įjungsite.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Radijo prievadas %1 dingo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Radijo prievadas %1 grįžo: jungiamasi iš naujo. Siuntimas lieka išjungtas, kol vėl įjungsite.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>band changed on the radio</source>
+        <translation>diapazonas pakeistas radijuje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radijas perėjo iš %1 į %2: siuntimas, Multi Answer ir Hunt sustabdyti, seno diapazono šaukimai išvalyti. Įjunkite juos vėl naujame diapazone.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>TCI ryšys nutrūko</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>Kita NBMODES jau valdo radiją „%1“ (%2). Šiam seansui ši kopija paleidžiama be CAT: ji tik priima garsą, nevaldo radijo ir nesiunčia. Jūsų nustatymai nekeičiami: norėdami valdyti radiją iš čia, uždarykite kitą NBMODES ir paleiskite šią iš naujo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>Kai garsas per TCI, ši kopija negauna ir garso.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>Radijas jau naudojamas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>užblokuota: radiją valdo kita NBMODES (tik klausymas)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>Tik klausymas: radiją valdo kita NBMODES, siuntimo nėra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>Ši NBMODES vėl valdo radiją.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>SDR programa (ExpertSDR, Thetis...) nustojo atsakyti, nors TCI ryšys tebėra atviras.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>SDR programa (ExpertSDR, Thetis...) uždarė TCI ryšį.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES pati jungiasi iš naujo kas 5 s; kol ryšys negrįš, niekas nesiunčiama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: po %1 s vėl prisijungta prie SDR programos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: %1 s nėra ryšio su SDR programa. NBMODES pati jungiasi iš naujo kas 5 s; kol ryšys negrįš, nesiunčiama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX nepradėtas: jūsų pasirinktas diapazonas radijo dar nepasiekė. Palaukite, kol radijas atsakys, arba pasirinkite diapazoną vėl.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Išsamiau</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib daugiau informacijos nepateikė.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Paskutiniai Hamlib pranešimai (taip pat išsamiame žurnale):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>farthest first</source>
+        <translation>tolimiausi pirma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>latest first</source>
+        <translation>naujausi pirma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Naujų duomenų nėra: PSK Reporter paskutinį kartą atsakė %1 UTC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me</source>
+        <translation>Kas mane priima</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Tvarka: naujausi pirma ar tolimiausi pirma (spustelėkite, kad pakeistumėte)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the full list in a separate window</source>
+        <translation>Atverti visą sąrašą atskirame lange</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me · %1</source>
+        <translation>Kas mane priima · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Stotys, pagal PSK Reporter priėmusios jus %1 diapazone per paskutines %2 minučių (atnaujinta %3 UTC).
+Šaukinys, SNR dB, atstumas ar šalis, prieš kiek minučių. ⧉ atveria visą sąrašą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter neskaitomas: geltonas pabraukimas „mane nukopijavo“ išjungtas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Bandymo režime PSK Reporter duomenų nėra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Laukiama PSK Reporter (skaitoma kas 10 minučių)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Per paskutines %2 minučių %1 diapazone dar nė viena stotis jūsų nepriėmė.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Mane priimančios stotys (PSK Reporter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Mane priimančios stotys (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Visos stotys, priėmusios jus per paskutines 30 minučių: šaukinys, diapazonas, dB, atstumas, šalis, prieš kiek minučių. Skaito PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Band</source>
+        <translation>Diapazonas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Minutes ago</source>
+        <translation>Prieš minučių</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Per paskutines %1 minučių nė viena stotis jūsų nepriėmė.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n stotis per paskutines 30 minučių · atnaujinta %1 UTC</numerusform>
+            <numerusform>%n stotys per paskutines 30 minučių · atnaujinta %1 UTC</numerusform>
+            <numerusform>%n stočių per paskutines 30 minučių · atnaujinta %1 UTC</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Geltonas pabraukimas „mane nukopijavo“ išjungtas: sąrašas iš PSK Reporter skaitomas tik kol šis langas atvertas, kas 5 minutes.</translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>Kryptingas CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Kryptingas CQ FT8 ir FT4 (CQ DX, CQ NA, CQ POTA...): patenka į Tx6</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer kortelė</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Rodo ar slepia Multi Answer kortelę visuose rodiniuose. Paslėpus Multi Answer neišsijungia: kai įjungta, viršuje atsiranda žalias mygtukas „MA įj.“</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Rodyti</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Nuimkite žymą, kad paslėptumėte Multi Answer kortelę: Multi Answer lieka įjungta ar išjungta kaip buvo. Kad kortelė vėl būtų rodoma: Rodymas › Multi Answer kortelė arba žalias mygtukas „MA įj.“ viršuje</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA įj.</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer įjungta, o jos kortelė paslėpta. Spustelėkite, kad kortelė vėl būtų rodoma</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>Kitos programos ADIF…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>Kitos programos ADIF</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 ten nebėra. Jau perskaityti QSO vis dar skaičiuojami.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 negalima perskaityti. NBMODES dirba su savo žurnalu ir pati bando vėl.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 nėra skaitomo žurnalo. NBMODES dirba su savuoju.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>Naudoti kitos programos ADIF jo nekopijuojant…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV ar jūsų stoties žurnalas: failas tik skaitomas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>rigctld serveris: naujas prievadas galios kitą kartą paleidus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>Dabar %1, nustatyta Nustatymai › Radijas (išjungta diapazonuose su transverteriu)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Visada</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Niekada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Dukart spustelėkite dekodavimą, kad antena pasisuktų jo azimutu. Atveria Nustatymai › Papildomai › Rotatorius.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotatorius (protokolas, adresas, prievadas, HOT A/B) nustatomas Nustatymai › Papildomai › Rotatorius.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Rotator settings…</source>
+        <translation>Rotatoriaus nustatymai…</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DX ekspedicija (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>Išjungta (įprastas FT8)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>Įprastas FT8: be Fox ir be Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Šaukiu DX ekspediciją, naudojančią Fox rūšį</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>Šaukiu DX ekspediciją, naudojančią SuperFox bangos formą</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>Esu DX ekspedicija: atsakau keliems Hound vienu metu</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>Esu DX ekspedicija ir siunčiu SuperFox bangos formą</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>Tik FT8 (perjungia į FT8). Išjungia „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox ir Hound: kas dabar įjungta; spustelėkite, kad pasirinktumėte</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>Siuntimo metu Fox ir Hound keisti negalima. Pirma sustabdykite siuntimą.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>„Įjungti Tx“ įjungta arba vyksta QSO.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>Vyksta QSO su %1.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox yra DX ekspedicijos stotis: atsakote keliems Hound vienu metu, toliau nuo įprasto FT8 dažnio. Naudokite tik jei esate DX ekspedicija.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox yra DX ekspedicijos stotis su SuperFox bangos forma: Hound turi naudoti SuperHound. Naudokite tik jei esate DX ekspedicija, toliau nuo įprasto FT8 dažnio.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>Nustatymuose nenustatytas tikrinimo raktas (OTP): Hound negali patikrinti jūsų signalo.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>„Įjungti Tx“ bus išjungta. Tęsti?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox ir Hound išjungti. „Įjungti Tx“ išjungta.</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 veikia tik FT8: išjungta %2. „Įjungti Tx“ išjungta.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 įjungta. „Įjungti Tx“ išjungta.</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Multi Answer neveikia su Fox ar SuperFox: vėl įsijungs su įprastu FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer išjungta, kol įjungtas Fox: vėl įsijungs su įprastu FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer vėl įjungta (Fox išjungtas). „Įjungti Tx“ išjungta.</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>Aktyvu, čia nerodoma: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Porūšis %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>Šios įprasto rodymo komandos šiame rodyme paslėptos, bet vis tiek veikia su šiomis reikšmėmis. Keiskite jas įprastame ar MSHV rodyme. Spustelėkite, kad paslėptumėte pastabą.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Multi Answer bus išjungta, kol įjungtas Fox; vėl įsijungs su įprastu FT8.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Diskas beveik pilnas (laisva %1 MB): ištrinta %2 įrašytų WAV failų, senesnių nei viena diena (%3 MB). Paskutinės dienos WAV failai paliekami.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Diskas beveik pilnas (laisva %1 MB). Nėra senesnių nei viena diena įrašytų WAV failų, kuriuos būtų galima ištrinti: atlaisvinkite vietos diske.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>Siuntimas sustabdytas</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>Siuntimo metu NBMODES neatsakė ilgiau nei 15 s: PTT ir garsas atleisti, „Įjungti TX“ išjungta. Patikrinkite radiją, tada vėl įjunkite TX ranka.</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>Rodyti rūšių ir diapazonų eilutes</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP nešliams (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Fiksuoti nešliai (birdies, spurs) garso juostoje randami pagal vidutinį spektrą ir prieš dekoderį pašalinami siaurais filtrais (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2, tausojantis pingus (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Nutildomi tik trumpi impulsai (iki apie 8 ms), gerokai viršijantys triukšmą; ilgesnis kilimas, kaip pingas, neliečiamas (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2-as dekoderis (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Antrasis FSK441 dekoderis (N), nebūtinas, įprastai išjungtas</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>Be spragtelėjimų (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: trumpesni nei apie 25 ms signalai su ta pačia energija visoje juostoje ir be 4 FSK441 tonų (plačiajuosčiai spragtelėjimai, pvz. termostatas) atmetami prieš dekoduojant, MSHV ir „N“. Spustelėjimas pele visada dekoduoja. Kiekvienas įrašomas į išsamų žurnalą kaip IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>A-priori filtras; statistika ir sulaikytos eilutės yra Įrankiai › A-priori testas</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (tik CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: kitų trumpieji pranešimai (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodavimo gylis</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>AP eilutės</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Sulaikomi tik silpnesni už šį a-priori dekodavimai</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Dreifo atstatymas</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, nuo 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Pritaikyti dekoderį kompiuteriui</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>tiesiogiai</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Kandidatų retinimas (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2-as dekoderis (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Kurie MSK144 dekoderiai veikia</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: kitų trumpieji pranešimai</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>su SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Tik radijo RX filtro ribose</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 su ir be</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, AGC kompensacija</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2, tausojantis pingus</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP nešliams</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Be spragtelėjimų</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, kvadratai, žemynai</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Tik nauji</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>su įjungtais filtrais</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>išjungia filtrus</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>šiame diapazone</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Dirbta = visa diapazonų grupė</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF ir aukščiau</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteoritinis ryšys</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signalo valymas</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Rodomos eilutės</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 rodymas (esminis FT8)</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>1024x768 ekranams: Diapazono veikla visu aukščiu su bent 39 eilutėmis, dešinėje Rx dažnis, DX šaukinys ir kvadratas, Tx1-Tx6 ir esminiai mygtukai. Spektras, Multi Answer ir kitos komandos yra ☰ meniu ar atskiruose languose</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>Derinti, Dekoduoti, Išvalyti, Laikyti Tx dažnį ir Sukurti standartinius pranešimus</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Daugiau…</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX FT4, kai dirbama FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>spustelėkite: eiti ten FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Vienas spustelėjimas kartu pakeičia dažnį ir režimą; „Įjungti Tx“ niekada neįsijungia. Dešinysis: slėpti šią stotį 30 minučių.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4: pirmiausia užbaikite vykstantį QSO</translation>
+    </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Jautrusis FT4 variklis: automatinis</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Įsijungia pats, kai FT4 dekodavimas šiame kompiuteryje baigiasi greitai, ir išsijungia, kai tik kuris nors vėluoja. Jei jautrųjį variklį pažymite ar atžymite patys, tai išsijungia.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call išjungtas: %1 šauktas visą Tx sargybinio laiką</translation>
+    </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Po QSO pačiam grįžti prie CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65 režime, jei šaukėte CQ, po QSO „Įjungti Tx“ vėl įsijungia su CQ. Programa siunčia pati. „Stabdyti Tx“ tai sustabdo, o Tx sargas skaičiuoja toliau</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Po QSO išvalyti DX šaukinį ir Tx1-Tx5 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65 režime, kai QSO yra žurnale ir užbaigtas 73, šaukinys, lokatorius ir Tx1-Tx5 išsivalo patys</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 jus šaukia: dukart spustelėkite, kad atsakytumėte, arba pasirinkite «%2», kad NBMODES atsakytų pats</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Daugiau dekodavimų mažame ekrane</translation>
+    </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Glaudesnės eilutės</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17806,6 +22671,449 @@ This cannot be undone.</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertuojantis transponderis: aukštynkryptis signalas turi būti perduodamas LSB (nustatykite Nustatymai › Radijas › Režimas į „Nėra“ ir radijo TX VFO perjunkite į LSB/LSB-D), kitaip FT8 tonai ateis apversti.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>QO-100 platus rodinys</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>Plačiam rodiniui reikia priėmimo iš SDR: Nustatymai › QO-100 pažymėkite „Naudoti QO-100“ ir „Priimti iš SDR“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>split išjungtas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>Dekodavimas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>Tik FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>Tik FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>TX variklis:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>TX čia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>tik klausymas · dukart spustelėkite, kad siųstumėte %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · radijas %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · švyturys %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Diapazonų kaitos klausymas (tik RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Keičia diapazoną kas N periodų, pagal naktį, dieną ir pilkąją liniją jūsų kvadrate. Kol įjungta, siuntimas užblokuotas.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Diapazonų kaitos klausymas (tik RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Diapazonų kaitos klausymas</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Nustatymai › Bendri įrašykite savo kvadratą: jo reikia saulėtekiui ir saulėlydžiui.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Diapazonų kaitos klausymas įjungtas: siuntimas užblokuotas</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Diapazonų kaitos klausymas išjungtas</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Diapazonų kaitos klausymas (tik RX): siuntimas užblokuotas</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Diapazonų kaitos klausymas: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>nepatvirtinta LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO išsiųstas, eilėje dar %1</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: įkelti nepavyko, eilėje %1 QSO — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Stoties patikra…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Patikra tik skaitant: COM prievadai, garso plokštės, kitos radijo programos, Windows laikrodis, UDP į žurnalą ir kas pasikeitė po veikusio seanso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx užblokuotas: siunčia blokavimo grupės „%2“ egzempliorius „%1“. Tx prasidės, kai jis baigs, jei dar bus laiko, kitaip kitame Tx periode.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx sustabdytas: kol šis strigo, perėmė kitas blokavimo grupės „%1“ egzempliorius.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Blokuoti TX tarp egzempliorių</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Dviem ar daugiau NBMODES egzempliorių (paleistų su --rig-name), kurie dalijasi antena, stiprintuvu ar diapazonu: egzempliorius niekada nepradeda siųsti, kol siunčia kitas tos pačios blokavimo grupės egzempliorius. Įjunkite kiekviename dalyvaujančiame egzemplioriuje. Jei egzempliorius užsidaro netvarkingai, užraktas atlaisvinamas iškart; jei stringa – po %1 s. Tik šiame kompiuteryje, be tinklo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokuoti TX, jei siunčia kitas egzempliorius</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Vienas kitą blokuoja tik tos pačios grupės egzemplioriai (didžiosios raidės ir tarpai gale nesvarbūs)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Blokavimo grupė:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Dabar: užraktas šiame kompiuteryje neprieinamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Dabar: joks grupės „%1“ egzempliorius nesiunčia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Dabar: šis egzempliorius siunčia (grupė „%1“).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Dabar: siunčia „%1“ (grupė „%2“).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Blokuoti TX tarp egzempliorių…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Tos pačios blokavimo grupės NBMODES egzemplioriai niekada nesiunčia vienu metu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Įspėjimas: Tx užraktas tarp egzempliorių šiame kompiuteryje neprieinamas: šis egzempliorius kitų netikrina.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx laukia: blokavimo grupėje „%2“ eilė egzemplioriui %1, šis siuntė paskutinis.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Sukurti pagalbos paketą…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>.zip IC8TEM su išsamiu žurnalu, nustatymais be slaptažodžių ir kompiuterio aprašymu. Niekas nesiunčiama.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air aktyvatoriai (api.pota.app), skaitoma kas 90 s, kol šis langas atvertas</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 pranešimų, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>žalios eilutės = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spot nuo %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Praleisti CQ: tas CQ girdėtas %1, dabar rūšis %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Praleisti CQ: tas CQ girdėtas %1, dabar diapazonas %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX laisvame tarpe: ne siunčiant</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX laisvame tarpe: tik FT8 ir FT4 (ne kaip Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX laisvame tarpe: šiame diapazone dar nėra dekodavimų</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX laisvame tarpe: nėra bent %1 Hz laisvo tarpo, Tx lieka %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: laisvo tarpo %2-%3 Hz vidurys (paskutinių %4 periodų dekodavimai)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX plačiausiame laisvame tarpe</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Perkelia Tx dažnį į plačiausio laisvo ruožo tarp 250 ir 2950 Hz vidurį, pagal paskutinių 4 periodų dekodavimus (FT8, FT4). Tik paprašius: niekada savaime.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx plačiausiame laisvame tarpe (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx plačiausiame laisvame tarpe</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Praleisti CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Kas šaukė CQ ir nėra žurnale tame diapazone: šaukinys, diapazonas, paskutinis SNR, kiek kartų girdėtas, prieš kiek laiko. Kaupiama tik kol langas atvertas.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Slėpti pastovius nešlius (išmokta kaukė)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Išmoksta garso dažnius su pastoviu nešliu (jis lieka pakeitus radijo dažnį) ir krioklyje piešia juos triukšmo lygiu. Tik piešimas: dekoderiai gauna nepakeistą garsą. Kaukė išsijungia pati, kai nešlys dingsta, ir išsaugoma tarp paleidimų.</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: daugiausia dekodavimų per periodą</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 sustoja po tiek dekodavimų per periodą (kaip MSHV „Max decoded signals“): lėtuose kompiuteriuose dekoderis spėja. Visi = be ribos</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteoritinis ryšys: eilutė periodams be dekodavimų</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>Diapazono veikloje punktyrinė linija „dekodavimų nėra“ pažymi kiekvieną priėmimo periodą, kuriame nieko nedekoduota (kaip MSHV). Ne siuntimo ar iš priėmimo išskirtiems periodams</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Įspėti šaukiant jau dirbtą stotį (diapazonas ir rūšis)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Dukart spustelėjus dekodavimą, būsenos juosta pasako, ar šaukinys jau yra žurnale šiame diapazone ir šia rūšimi. Tik įspėjimas: šaukimas vyksta kaip įprasta</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Kasdienė žurnalo kopija (14 paskutinių dienų)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Kasdien, o vėliau kas valandą ADIF žurnalas ir wsjtx.log kopijuojami į aplanką log-copies (po vieną aplanką dienai, saugoma 14 paskutinių)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Atverti žurnalo kopijų aplanką</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Atverti gedimų ataskaitų aplanką</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Eksportuoti NBMODES nustatymus į failą…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Įrašo visus nustatymus į .ini failą, be slaptažodžių ir paslaugų raktų</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Importuoti NBMODES nustatymus iš failo…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Perskaito „Eksportuoti NBMODES nustatymus“ sukurtą failą: reikšmės galios kitą kartą paleidus</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Įspėti, jei ALC lieka virš pusės skalės</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Jei TX metu radijo ALC 3 sekundes lieka virš 50 %, būsenos juosta vieną kartą per siuntimą įspėja: sumažinkite Vol TX (skaitmeninėse rūšyse ALC neturėtų veikti). Reikia galios ir SWR iš CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Įspėti, jei galia nukrinta žemiau pusės</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Jei TX metu iš radijo nuskaityta galia 3 sekundes lieka mažesnė nei pusė ankstesnio siuntimo šiame diapazone, būsenos juosta vieną kartą įspėja: patikrinkite anteną, stiprintuvą ir kabelius</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Siųsti 73 po RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Įjungta (įprasta): po mano R+raporto ir DX RR73 siunčiamas vienas 73. Išjungta (kaip MSHV): QSO įrašomas ties RR73 ir siuntimas sustoja be 73. FT8, FT4, FT2 ir Q65; ne su specialiąja veikla ar Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>Praėjusį kartą NBMODES užsidarė dėl gedimo: ataskaita įrašyta (Failas › Žurnalas › Atverti gedimų ataskaitų aplanką)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>dekodavimų nėra</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Eksportuoti NBMODES nustatymus</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Nustatymai (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Nepavyko įrašyti %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Nustatymai eksportuoti: %1 reikšmių (slaptažodžiai ir raktai praleisti)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Importuoti NBMODES nustatymus</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>%1 nustatymų nerasta</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 reikšmės bus pritaikytos kitą kartą paleidus NBMODES (slaptažodžiai, langų padėtys, kitos konfigūracijos, aplankai, radijo prievadai, garso plokštės, šaukinys ir kvadratas neliečiami). Tęsti?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Uždarykite ir iš naujo paleiskite NBMODES, kad nustatymai būtų pritaikyti.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC %1%: sumažinkite Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Galia %1 W, mažiau nei pusė paskutinio siuntimo (%2 W): patikrinkite anteną ir kabelius</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 jau yra žurnale %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Laisvas split: radijas naudojamas tik PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Programa radijui nesiunčia TX dažnio: pasirinkite Nustatymai › Radijas › Radijas „None“ su PTT DTR ar RTS radijo COM prievade (arba VOX), padalytąjį režimą „None“ ir derinkite radiją ranka. Rodomas ir registruojamas poros dažnis, pvz. QO-100: RX 10489.540, TX 2400.040 MHz (radijas 432.040 MHz su 1968 MHz aukštinančiu konverteriu).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Laisvas split: radijas tik PTT. Nustatymai › Radijas: Radijas „None“ ir PTT DTR ar RTS radijo COM prievade (arba VOX), padalytasis režimas „None“. Programa nesiunčia TX dažnio: derinkite radiją ranka, kad jis siųstų uplink %1 MHz skalėje (radijo skalė = uplink minus aukštinančio konverterio generatorius, pvz. 2400.040 − 1968 = 432.040 MHz). Rodomas dažnis yra downlink: „OK ir pereiti į RX dažnį“ nustato %2 MHz. QSO įrašomas uplink (FREQ/BAND), downlink – FREQ_RX/BAND_RX; siuntimas atmetamas tik jei uplink išeina už transponderio.</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17813,6 +23121,326 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>Vedamas IC-7300 (HF) patikrinimas…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT per USB</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>Prijunkite IC-7300 USB kabeliu. Nustatymai › Radijas: radijas „Icom IC-7300“ (Hamlib 3073), radijo COM prievadas, 115200 bodų; radijuje: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Spauskite „Tikrinti CAT“.</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>Mygtukas „Tikrinti CAT“ tampa žalias, o pagrindiniame lange rodomas radijo dažnis.</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>Dažnio skaitymas (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>Radijo pagrindine rankenėle nustatykite 14.074 MHz.</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>Dažnis pagrindiniame lange pasikeičia paskui rankenėlę maždaug per sekundę.</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>Dažnio rašymas (40 m ir 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>Pagrindinio lango diapazonų sąraše pasirinkite 40 m, tada 20 m.</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>Radijas pereina į 7.074.00, tada į 14.074.00, be klaidos pranešimo.</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>Rūšis USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>Nustatymai › Radijas › Rūšis: „Data/Pkt“. Vieną kartą pakeiskite diapazoną, kad rūšis būtų išsiųsta.</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>Radijo ekranas rodo USB-D (USB su DATA raide D), ne paprastą USB.</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT per CAT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>Prijunkite dirbtinę apkrovą ar suderintą anteną ir radijo RF galią nustatykite mažą (10 %). Nustatymai › Radijas › PTT būdas: CAT. Patys paspauskite „Testuoti PTT“, tada dar kartą, kad sustotų.</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>Radijas pereina į TX (raudona TX lemputė) ir grįžta į RX, kai vėl paspaudžiate mygtuką.</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>Testuoti PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>RF galios skaitymas ir nustatymas</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Žiūrėkite į slankiklį „Galia“ šalia Vol TX (atsiranda tik kai radijas pateikia savo RF galią). Perstumkite į 10 %.</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>Slankiklis prasideda nuo radijo RF POWER reikšmės; jį perstūmus radijas rodo 10 % (siųsti nereikia).</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>RX garso lygis</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>Nustatymai › Garsas › Įvestis: radijo „USB Audio CODEC“. Klausykite 14.074 MHz, kai diapazonas atviras.</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>Lygio matuoklis apačioje kairėje lieka tarp 30 ir 60 dB (žalia); krioklyje matyti FT8 signalai.</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>„Derinti“ maža galia į dirbtinę apkrovą</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>Dirbtinė apkrova prijungta, RF galia 10 %. Patys paspauskite „Derinti“; paspauskite dar kartą, kad sustotų.</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>Radijas pasirinktą laiką siunčia apie 10 W nešlį, tada sustoja; SWR arti 1.</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>Derinti</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC ties nuliu</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>„Derinti“ metu radijuje rodykite ALC matuoklį (mygtukas METER). Mažinkite Vol TX (arba radijo USB MOD Level), kol ALC juosta dings.</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC ties nuliu, o galia vis dar pastovi: siunčiamas signalas švarus.</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>FT8 dekodavimai 14.074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>Rūšis FT8, diapazonas 20 m (14.074 MHz), F Tol maksimumas. Palaukite du periodus.</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>Per 30 sekundžių Diapazono veikloje atsiranda eilučių.</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>Dekodavimų DT</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>Žiūrėkite į dekoduotų eilučių DT stulpelį.</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>Dauguma stočių yra tarp -0,5 ir +0,5 s; jei ne, sinchronizuokite kompiuterio laikrodį.</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>Visas FT8 QSO su Auto Seq</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Auto Seq įjungta. Dukart spustelėkite CQ ir patys paspauskite „Įjungti Tx“; atsakykite kaip įprasta.</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>Seka pati pasiekia RR73/73 ir atsiveria langas „Įrašyti QSO“.</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Įjungti Tx</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>TX sargybinis</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>Nustatymai › Bendri › Tx sargybinis: trumpas laikas testui (pvz. 2 min). Patys paspauskite „Įjungti Tx“ CQ šaukti ir laukite nieko neliesdami.</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>Laikui pasibaigus TX sustoja pats ir parodomas sargybinio pranešimas.</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>Dešinysis spustelėjimas ant „Įjungti Tx“ (šaukimo laikymas)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>Lauke „DX šaukinys“ įrašę šaukinį, dešiniuoju spustelėkite „Įjungti Tx“.</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>Šaukinys laikomas: jį šaukiate sargybinio laiką, tada programa vėl laukia nešaukdama.</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Fake It</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>Nustatymai › Radijas › Padalytasis režimas: „Rig“, tada „Fake It“. Kaskart patys siųskite su „Derinti“, TX dažniui esant virš 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>„Rig“: radijas TX naudoja VFO B. „Fake It“: radijo dažnis TX metu pasislenka. Abiem atvejais garso tonas lieka tarp 1500 ir 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>Dažnis po diapazono keitimo</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>Diapazonų sąrašu pereikite į 40 m, tada 20 m, tada atgal į 40 m.</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>Radijas kaskart grįžta į 7.074.00 USB-D; jokio neteisingo diapazono ar rūšies.</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>IŠLAIKYTA</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>NEIŠLAIKYTA</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>PRALEISTA</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>NEATLIKTA</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>NBMODES-IC8TEM IC-7300 (HF) vedamas testas</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>Versija: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>Data: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>Išlaikyta %1, neišlaikyta %2, praleista %3, neatlikta %4 (iš %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>Testas niekada nesiunčia pats: kiekvieną siuntimą pradėjo operatorius.</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>Tikėtasi: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>Pastaba: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>IC-7300 (HF) vedamas testas</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>Testas nevaldo radijo ir niekada nesiunčia: kiekvieną siuntimą pradedate jūs žingsnyje nurodytu mygtuku. Naudokite dirbtinę apkrovą ar suderintą anteną ir mažą galią.</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>Ką daryti</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Laukiamas rezultatas</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>Pastaba (nebūtina)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>Ką matėte: COM prievadą, nuskaitytas reikšmes, pranešimus…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>Išlaikyta</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Neišlaikyta</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Praleisti</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>Įrašyti ataskaitą</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>Nepavyko įrašyti ataskaitos į %1</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>Ataskaita įrašyta: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>Žingsnis %1 iš %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>Šiam žingsniui reikia siuntimo. Pradėkite jį patys su „%1“ pagrindiniame lange ir patys sustabdykite: testas niekada nesiunčia.</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>Priklauso nuo neišlaikyto žingsnio: %1. Galite vis tiek atlikti arba praleisti.</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>Išlaikyta %1 · neišlaikyta %2 · praleista %3 · liko %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>testas baigtas</translation>
     </message>
 </context>
 <context>
@@ -17831,6 +23459,16 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(CQRLOG turi būti atidarytas arba eksportuokite į ADIF ir importuokite .adi.)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Importavimas nutrauktas, nes NBMODES užsidaro: nieko neįrašyta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>NBMODES žurnalą naudoja kita programa: nieko neįrašyta, bandykite vėl.</translation>
     </message>
 </context>
 <context>
@@ -17877,6 +23515,11 @@ This cannot be undone.</source>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>Tinklo SSL/TLS klaidos</translation>
+    </message>
+    <message>
+        <location filename="../Network/NetworkAccessManager.cpp" line="1"/>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Ši užklausa nebuvo atlikta. Po „Ignoruoti“ kitos praeina: jei jos prašėte patys, pakartokite.</translation>
     </message>
 </context>
 <context>
@@ -18081,16 +23724,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Vaizdo plokštė: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekoderis: superldpc, greitas AVX2 variantas</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekoderis: superldpc, SSE2 versija procesoriams be AVX2 (tie patys dekodavimai, šiek tiek lėčiau)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -18300,6 +23933,120 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="224"/>
         <source>click to decode anyway</source>
         <translation>spustelėkite, kad vis tiek dekoduotumėte</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>negalima įrašyti į %1: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>pasirinkite radijo nuoseklųjį prievadą Nustatymai &gt; Radijas</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>negalima atverti %1: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>nuoseklusis prievadas uždarytas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: negalima perskaityti „%1“ (pavyzdys: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, tinklas)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: negalima perskaityti „%1“ (pavyzdys: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: įrašykite imtuvo adresą „File“ arba „DLL“ (pavyzdys: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR garsas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: per daug naudotojų, visi kanalai užimti; naujas bandymas po 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: slaptažodis atmestas arba be slaptažodžio nėra laisvo kanalo (pwd= „File“ arba „DLL“); naujas bandymas po 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: imtuvas neveikia arba atnaujinamas; naujas bandymas po 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: imtuvas nukreipia į kitą adresą (%1): įrašykite jį „File“ arba „DLL“</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: pasiekta imtuvo laiko riba (%1); naujas bandymas po 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: %1 s vėlinimas per didelis FT8 (virš 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: imtuvas nesiunčia GPS laiko, DT netaisomas (įrašykite ritardo= „File“ arba „DLL“)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: %1 s tinklo vėlinimas per didelis FT8 (virš 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz už imtuvo ribų (0-30 MHz)</translation>
+    </message>
+    <message>
+        <source>OOB</source>
+        <translation>OOB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="237"/>
+        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation>piešia CPU: mažiau nei 3 GB RAM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="1"/>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>piešia CPU (Auto macOS sistemoje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>piešia CPU: su šia vaizdo plokšte GPU krioklys vis ėmė daugiau atminties</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC nepatvirtinta LoTW</translation>
     </message>
 </context>
 <context>
@@ -19109,6 +24856,11 @@ Klaida(%2): %3</translation>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>NBMODES-IC8TEM paleidimo informacija. Esc uždaryti.</translation>
     </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>Daugiau šito nerodyti</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -19569,6 +25321,16 @@ Pavyzdys: radijas ties 144 MHz, kad būtų rodoma 10368 MHz -&gt; poslinkis -102
         <source>TCI connection lost during transmission: transmission stopped</source>
         <translation>TCI ryšys nutrūko perdavimo metu: perdavimas sustabdytas</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="392"/>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>TCI serveris %1 priima ryšį ir iškart jį uždaro: patikrinkite TCI prievadą ExpertSDR/Thetis arba ar jo nenaudoja kita programa</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: nepavyko paleisti SDR programos (ExpertSDR/Thetis paspauskite Start/Power)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -19576,6 +25338,10 @@ Pavyzdys: radijas ties 144 MHz, kad būtų rodoma 10368 MHz -&gt; poslinkis -102
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>Netikėta radijo klaida</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>palydovo rūšis įjungta, bet nėra siuntimo dažnio</translation>
     </message>
 </context>
 <context>
@@ -20014,6 +25780,64 @@ Pavyzdys: radijas ties 144 MHz, kad būtų rodoma 10368 MHz -&gt; poslinkis -102
         <source>Read Palette</source>
         <translation>Skaityti paletę</translation>
     </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Šaukiniai virš signalų (FT8 ir FT4)</translation>
+    </message>
+    <message>
+        <source>Controls</source>
+        <translation>Valdikliai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="393"/>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: spustelėjus šaukinio etiketę Tx dažnis taip pat nustatomas į tą signalą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="396"/>
+        <source>Tx on call</source>
+        <translation>Tx šaukiant</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Skalė</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>Spektrą mastelinti pagal medianą.</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Linijos ir laikas</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>RX ir TX linijos krioklyje ir kur rašyti laiką. Taip pat dešiniuoju spustelėjimu ant šios juostos ir ☰ › Rodymas.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>RX ir TX linijos: per visą aukštį</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>RX ir TX linijos: tik viršuje</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>RX ir TX linijos: jokių, ir etikečių nėra</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Laikas: kairėje</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Laikas: dešinėje</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Laikas: nėra</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -20197,6 +26021,16 @@ Pavyzdys: radijas ties 144 MHz, kad būtų rodoma 10368 MHz -&gt; poslinkis -102
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>Įkeliama istorija… Ankstesni rezultatai naudojami, kol įkėlimas baigsis.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Nepakanka atminties žurnalui perskaityti: jau įkelti ryšiai lieka naudojami, naujas bandymas po %1 min.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Nepakanka atminties žurnalui perskaityti: naujas bandymas po %1 min.</translation>
     </message>
 </context>
 <context>
@@ -23057,6 +28891,43 @@ Dešiniuoju spustelėjimu – įterpimo ir trynimo parinktys.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kai uždarote NBMODES ir patvirtinate išėjimą, radijas išjungiamas per CAT. Niekada neišjungiamas perdavimo metu arba kai TX įjungtas, po CAT klaidos ar programos strigties, kai CAT paleidžiamas iš naujo, keičiant profilį arba atnaujinant programą, taip pat kol NBMODES dalijasi radiju (Rigctl arba TCI serveris). Hamlib ir įtaisytasis CAT per nuoseklųjį arba USB prievadą; ne TCI ir ne tinklo radijai. Pagal nutylėjimą išjungta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Įjungti radiją paleidžiant</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Per pirmąjį CAT ryšį po NBMODES paleidimo įjungti radiją per CAT. Hamlib (tai palaikantys radijai), native Kenwood/Yaesu CAT ir TCI. Daugelis radijų išjungti praranda USB prievadą: tada įjungti gali tik nuoseklusis prievadas ar tinklo ryšys. Pagal nutylėjimą išjungta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Išjungti radiją uždarant</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registruoti priėmimo skalės dažnį (pvz. 144.174 MHz) vietoj skalės + TX garso dažnio (144.176 MHz). Ta pati reikšmė patenka į ADIF žurnalą, UDP ir internetinius žurnalus. Palydovų ir crossband QSO išlaiko uplink ir downlink dažnius.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Registruoti skalės dažnį (be garso)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>Per UDP prisistatyti kaip WSJT-X</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Siųsti UDP pranešimus kliento vardu WSJT-X vietoj NBMODES-IC8TEM, skirta žurnalo programoms, priimančioms tik WSJT-X pranešimus (išbandykite, jei žurnalo programa iš šios programos nieko negauna). Nenaudokite, kol WSJT-X siunčia į tą patį serverį: abi programos atrodytų kaip viena.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>Laisvo teksto frazės (kaip dabar, Tx eilučių meniu)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23171,6 +29042,115 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
         <translation>Bendrosios atminties klaida</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1804"/>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Vis dar veikia ankstesnio seanso dekoderis</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1805"/>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES užsidarė jo nesustabdžiusi. Palaukite minutę ir vėl paleiskite NBMODES. Jei pasikartos, paleiskite kompiuterį iš naujo.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>Ankstesnė %1 dar užsidaro: laukiama, kol baigs...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Nelaukti</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 jau veikia, bet ta kopija neatsako (galbūt užstrigo užsidarydama).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 dar užsidaro: ji gali įrašinėti savo failus ar baigti QSO importavimą.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Palaukite minutę, tada paleiskite vėl. Priverstinai uždarius dabar, žurnalas galėtų likti įrašytas tik iš dalies.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>„Uždaryti užstrigusią kopiją ir paleisti įprastai“ ją uždaro kaip Užduočių tvarkytuvė ir paleidžia su įprastais jūsų nustatymais.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>„Uždaryti užstrigusią kopiją ir paleisti įprastai“ ją uždaro ir paleidžia su įprastais jūsų nustatymais.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Nepavyko uždaryti užstrigusios kopijos. Paleiskite kompiuterį iš naujo, tada vėl paleiskite %1.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Jei nematote jau atvertos kopijos lango, palaukite minutę: ji dar gali pasileisti. Jei niekas neatsiranda, uždarykite šį pranešimą, Užduočių tvarkytuvėje nutraukite %1 (procesas %2) ir vėl paleiskite %3.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Jei nematote jau atvertos kopijos lango, palaukite minutę: ji dar gali pasileisti. Jei niekas neatsiranda, uždarykite šį pranešimą, paspauskite Option-Command-Esc, sąraše pasirinkite %1, spustelėkite „Force Quit“ ir paleiskite vėl.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Jei nematote jau atvertos kopijos lango, palaukite minutę: ji dar gali pasileisti. Jei niekas neatsiranda, uždarykite šį pranešimą, nutraukite procesą %1 (sistemos monitoriumi arba kill -9 %1) ir vėl paleiskite %2.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Uždaryti užstrigusią kopiją ir paleisti įprastai</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Antras egzempliorius kitam radijui...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows negali uždaryti užstrigusios kopijos (%1): ją laiko radijo prievado tvarkyklė.
+
+Keliolikai sekundžių atjunkite radijo USB kabelį (arba išjunkite radiją), vėl prijunkite ir paleiskite %2. Jei vis tiek stringa, paleiskite Windows iš naujo.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 jau atverta.
+
+Norėdami vienu metu naudoti kitą radiją, suteikite šiam egzemplioriui vardą (pvz. IC9700). Jis pasileidžia su jūsų nustatymų kopija, be radijo: pasirinkite radiją Nustatymai › Radijas. Kitą kartą galite paleisti tiesiogiai su  -r &lt;name&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Nustatymų failas sugadintas (tikriausiai kompiuteris buvo išjungtas, kai jis buvo įrašomas).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES pati grąžino paskutinę gerą jūsų nustatymų kopiją. Patikrinkite radijo ir garso nustatymus; vėlesnių pakeitimų gali trūkti.
+
+Sugadintas failas saugomas kaip:
+%1</translation>
     </message>
 </context>
 <context>
@@ -23513,6 +29493,11 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 šaukinių — %2. Ankstesnis yra CALL3.bak.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="660"/>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>Dabar %1 negalima perskaityti, galbūt jį naudoja kita programa. Niekas nepakeista: bus bandoma vėliau.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -23702,6 +29687,11 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <source>Name</source>
         <translation>Vardas</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>QRZ.com nerasta</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23753,6 +29743,42 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>serveris blokuoja prisijungimus %1 s: bandoma vėliau</translation>
     </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>uždarė serveris</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>neatsako</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>neatsako (prisijungta, bet serveris tyli)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>serveris atmeta ryšį: išbandykite kitą klasterį</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>ryšys nutrūko: iš serverio nėra duomenų</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 neatsako: naudojamas atsarginis serveris %2</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(paslėpta)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(neišsiųsta: neprisijungta)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(neišsiųsta: neprisiregistruota)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DecoderBench</name>
@@ -23763,13 +29789,13 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Po vieną eilutę kiekvienam FT8 periodui: iš kur atsirado kiekvienas dekodavimas. Trys WSJT-X 3.3.0-beta8 praėjimai yra tik su vienagijiu dekoderiu; SD, superldpc, BP+OSD ir FT8S – tik su daugiagijiu dekoderiu. «Kiti» = dreifo atkūrimas, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Po vieną eilutę kiekvienam FT8 periodui: iš kur atsirado kiekvienas dekodavimas. Trys WSJT-X 3.3.0-beta8 praėjimai yra tik su vienagijiu dekoderiu; SD, BP+OSD ir FT8S – tik su daugiagijiu dekoderiu. «Kiti» = dreifo atkūrimas, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Stulpeliai eina ta tvarka, kuria įsijungia dekoderiai (1°, 2°…): daugiagijis = BP+OSD (JTDX), tada superldpc (Decodium), kai BP ir OSD nepavyksta, tada SD (MSHV), tada FT8S (JTDX, tik QSO metu). QSO metu SD ir FT8S taip pat greitai pirmi peržiūri DX signalą. Nenaudojamo dekoderio stulpeliai yra dešinėje, su «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Stulpeliai eina ta tvarka, kuria įsijungia dekoderiai (1°, 2°…): daugiagijis = BP+OSD (JTDX), tada SD (MSHV), tada FT8S (JTDX, tik QSO metu). QSO metu SD ir FT8S taip pat greitai pirmi peržiūri DX signalą. Nenaudojamo dekoderio stulpeliai yra dešinėje, su «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23830,11 +29856,6 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
@@ -23913,6 +29934,21 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: naujas DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: naujas %2 (dirbtas %3, patvirtintas Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: patvirtintas %2 (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC dirbta %1, patvirtinta %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24214,6 +30250,18 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <source>new on the band</source>
         <translation>nauja diapazone</translation>
     </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Taškai vienodi: pirma dabar atviriausias kelias (UTC laikas, diapazonas, atstumas, diena/naktis abiejuose galuose)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>Tik LoTW nepatvirtinti DXCC (patvirtinimai iš žurnalo ar LoTW ataskaitos)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>Nedidelis priedas stiprėjantiems, nuobauda silpstantiems (SNR tendencija)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -24327,6 +30375,10 @@ PTT veikia per CAT.</translation>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
         <translation>(įrašyta sistemos raktų saugykloje)</translation>
+    </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>Radijuje naudojamos DATA rūšies moduliacijos įvestį nustatykite į LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, gamyklinis ACC), kitaip siunčiama be garso.</translation>
     </message>
 </context>
 <context>
@@ -24840,6 +30892,30 @@ PTT veikia per CAT.</translation>
         <source>Users</source>
         <translation type="vanished">Naudotojai</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>Paskutiniame šios stoties pranešime rastas sked prašymas: vienu spustelėjimu nustatomi DX šaukinys, dažnis, rūšis, Tx periodas ir NBMODES paleidžiamas sked (į pokalbį nieko nesiunčiama)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>aš 1-as</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>aš 2-as</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>Paruošta siųsti: spauskite „Siųsti“ (ar Enter), kad išsiųstumėte, arba išvalykite</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Šaukti</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -24961,6 +31037,41 @@ PTT veikia per CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>trūksta prisijungimo duomenų</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>Priimta %1 QSO (Club Log juos apdoroja per minutę)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>QSO atmestas, atidėtas į uploads-rifiutati.adi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>nėra atsakymo (%1), eilė bando pati</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>prisijungimo duomenys atmesti (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>paslauga paprašė sustoti (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>%1 QSO iš eilės atmesta, patikrinkite šaukinį ir nustatymus (paskutinis atsakymas: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log atmetė %1 QSO: patikrinkite, ar šaukinys yra jūsų paskyroje, arba prisijungimo duomenis (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25330,6 +31441,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>UTC data YYYYMMDD, pasirinktinai po jos hhmmss; skyrikliai ignoruojami.
 Rodoma raudonai, kai data netinkama: tada niekas nefiltruojama</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>Išrašas vienai stočiai (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>Išrašas OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>Stoties šaukinys (įskaitant /P, /M ir /QRP; su kitu priešdėliu ar priesaga – tik tas šaukinys):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>Žurnale nėra QSO su %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSO su %1 (OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 QSO su %2. Nukopijuokite eilutes į stoties (ar jos QSL vadybininko) OQRS formą arba įrašykite ADIF ar CSV, kad įkeltumėte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>Įrašyti ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>Įrašyti CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>Įrašyti ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>Įrašyti CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>Tai pats žurnalo failas: pasirinkite kitą failo vardą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>Žurnalą naudoja kita programa: niekas nepakeista, bandykite vėl.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>Nepavyko įrašyti atsarginės žurnalo kopijos (pilnas diskas?): žurnalas nepakeistas.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25382,6 +31568,54 @@ Rodoma raudonai, kai data netinkama: tada niekas nefiltruojama</translation>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>Nepavyko atverti PDF vadovo: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Vadovas</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Ieškoti vadove (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Įrašykite vieną ar kelis žodžius bet kokia tvarka. Rezultatai atsiveria po šia eilute: Enter atveria pirmą, rodyklių klavišais renkamasi, Esc uždaro. Randa ir meniu punktus (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Ankstesnė šio puslapio vieta, kur yra ieškoti žodžiai</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Kita šio puslapio vieta, kur yra ieškoti žodžiai</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Rengiamas paieškos rodyklė…</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Meniu</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>„%1“ nieko nerasta. Bandykite mažiau ar kitus žodžius.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Rezultatų nėra · %1 ms</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n rezultatas „%1“ · Enter atveria, rodyklės renkasi, Esc uždaro · %2 ms</numerusform>
+            <numerusform>%n rezultatai „%1“ · Enter atveria, rodyklės renkasi, Esc uždaro · %2 ms</numerusform>
+            <numerusform>%n rezultatų „%1“ · Enter atveria, rodyklės renkasi, Esc uždaro · %2 ms</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Kur tai: ☰ › %1</translation>
     </message>
 </context>
 <context>
@@ -25504,6 +31738,54 @@ Rodoma raudonai, kai data netinkama: tada niekas nefiltruojama</translation>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Neatrakinus galioja LZ2HV apribojimai: tik 1 lizdas HF subdiapazonuose, Q65 ir Europos VHF, ir tik standartinis protokolas. Įjungus «FT8 Activity»: 1 lizdas ir jokio SMSG. Su daugiau lizdų (FT8) galia padalijama tarp jų, kaip Fox.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Multi Answer QSO registruoti automatiškai, be lango „Įrašyti QSO“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Kiekvienas QSO įrašomas į žurnalą jam pasibaigus (RR73/73), net kai įjungta „Paraginti įrašyti QSO“. Per paskutines 10 minučių jau įrašytas QSO (tas pats šaukinys, diapazonas, rūšis) antrą kartą neįrašomas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>together with the main log</source>
+        <translation>kartu su pagrindiniu žurnalu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>separate ADIF file</source>
+        <translation>atskiras ADIF failas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Kartu: Multi Answer QSO patenka į pagrindinį žurnalą, UDP ir internetinius žurnalus kaip įprasta.
+Atskirai: jie patenka tik į atskirą ADIF failą, po vieną kiekvienam Multi Answer seansui (aplankas MultiAnswer šalia žurnalo); ne į pagrindinį žurnalą, UDP, N1MM, Club Log, QRZ, Cloudlog ar eQSL. Vis tiek skaičiuojami kaip dirbti. Išjungus Multi Answer, programa parodo, kur failas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer žurnalas</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Taškai vienodi: pirma dabar atviriausias kelias (UTC laikas, diapazonas, atstumas, diena/naktis abiejuose galuose)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>Pirma LoTW nepatvirtinti DXCC (patvirtinimai iš žurnalo ar LoTW ataskaitos)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>Eilėje – nedidelis priedas stiprėjantiems ir nuobauda silpstantiems (SNR tendencija)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>Paskutiniai 4 kiekvienos stoties periodai: +3 dB ar daugiau – stiprėja, -3 dB ar mažiau – silpsta. Tik toje pačioje grupėje: „atsakyti dabar“ ir pusiau baigti QSO vis tiek pirmiau. Netaikoma su „atėjimo tvarka“.</translation>
     </message>
 </context>
 <context>
@@ -25847,6 +32129,10 @@ Rodoma raudonai, kai data netinkama: tada niekas nefiltruojama</translation>
         <source>server not found</source>
         <translation>serveris nerastas</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>tinklo klaida</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26175,6 +32461,97 @@ Rodoma raudonai, kai data netinkama: tada niekas nefiltruojama</translation>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1127"/>
         <source>RX excluded</source>
         <translation>RX neįtrauktas</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>Sked</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Sked %1&apos;</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Sked: Tx periodas (1/2) visą sked lieka dabar pasirinktas, o po dešinėje nurodytų minučių sked pats baigiasi ir Tx išjungiamas. Atsitiktinių QSO atsisakymas sked metu netaikomas</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>Sked trukmė: jam pasibaigus Tx išjungiamas</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>Dec numeris atitinka raudoną liniją spektre; ms stulpelis – signalo trukmė, S = trumpas, L = ilgas (1 s ar daugiau); — = signalas nedekoduotas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>Taip pat MSK144</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>Priimant šią rūšį, tame pačiame garse paleisti ir WSJT-X MSK144 dekoderį (MSK144 eilutės Diapazono veikloje). Išjungta: mažiau CPU, dekoduojama tik ši rūšis. Įsimenama kiekvienai rūšiai; JT6M niekada neveikia</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2-as dekoderis (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Antrasis FSK441 dekoderis (N), neprivalomas, pagal nutylėjimą išjungtas. Veikia po MSHV su tuo pačiu garsu ir ieško signalų tik 4 tonuose, su tyliausios periodo sekundės triukšmu; plačiajuosčiai spragtelėjimai atmetami. CPU: apie 20 ms per 30 s periodą naujame kompiuteryje, sename – kelis kartus daugiau. Tik jo rastos eilutės žymimos (N): jos rodomos ir registruojamos, bet nepastumia automatinės sekos ir nelaikomos išgirstu DX.</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Be spragtelėjimų</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: trumpesni nei apie 25 ms signalai su ta pačia energija visoje juostoje ir be 4 FSK441 tonų (plačiajuosčiai spragtelėjimai, pvz. termostatas) atmetami prieš dekoduojant, MSHV ir „N“. Spustelėjimas pele visada dekoduoja. Kiekvienas įrašomas į išsamų žurnalą kaip IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Mėlyna</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Pilka</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Klasikinė</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>Meteoritinio ryšio ekrano spalvos (tik piešimas, dekodavimas nesikeičia)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>Žalia Rx garso dažnio (F Tol lango centro) linija ekrane</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>Mažiausias signalo stiprumas dekodavimui šia rūšimi (MSHV „S Limit“; ISCAT: „Sync“). Sumažinkite silpniems signalams (daugiau dekodavimų ir klaidingų eilučių), padidinkite, jei triukšmas duoda per daug eilučių. Įsimenama atskirai JTMS, ISCAT ir JT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26652,6 +33029,14 @@ Rodoma raudonai, kai data netinkama: tada niekas nefiltruojama</translation>
         <source>Radio RF power</source>
         <translation>Radijo RF galia</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Galia: nustatyti radijuje</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Šis radijas nepriima RF galios per CAT: nustatykite radijuje. Pažymėjus „Read and display PWR and SWR“ Nustatymai &gt; Radijas, NBMODES siuntimo metu rodo išvesties galią, jei radijas ją siunčia.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
@@ -26674,6 +33059,253 @@ Rodoma raudonai, kai data netinkama: tada niekas nefiltruojama</translation>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>SDR šaltinis „%1“: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>I/Q failas nerastas: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>I/Q failas nėra WAV failas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>I/Q failas turi būti 16 bitų stereo WAV (I kairėje, Q dešinėje)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>I/Q failas tuščias</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>I/Q garso plokštė „%1“ nerasta</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>garso plokštė „%1“ nepriima 16 bitų stereo %2 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>I/Q garso plokštė nepasileido</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>netinkamas TCI adresas (pvz. localhost:40001 arba localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>ExtIO DLL dar užimta: uždarykite kitą ją naudojantį šaltinį arba paleiskite NBMODES iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrWorker.hpp" line="1"/>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>imtuvas neatsako: uždarykite kitas jį naudojančias programas arba paleiskite NBMODES iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>ExtIO DLL neatsako (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>32 bitų tiltas ExtIO DLL yra iš kitos NBMODES versijos: įdiekite NBMODES iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>trūksta kitos jai reikalingos DLL (dažnai Visual C++ vykdymo bibliotekos)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>ExtIO DLL sustabdė I/Q srautą: paleiskite jį vėl iš jos lango arba iš naujo atverkite SDR šaltinį</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDRplay imtuvas atjungtas arba sustojo: patikrinkite USB kabelį, tada iš naujo atverkite SDR šaltinį</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>trūksta 32 bitų tilto ExtIO DLL (%1): įdiekite NBMODES iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>32 bitų tiltas ExtIO DLL nepasileido: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>ExtIO DLL nustojo veikti (klaida 0x%1): iš naujo atverkite SDR šaltinį</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>ši ExtIO DLL yra 64 bitų, o NBMODES – 32 bitų: jos įkelti negalima (naudokite 64 bitų NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>ši ExtIO DLL skirta kitam procesoriui (PE mašina 0x%1): jos įkelti negalima</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>ExtIO DLL neįkelta: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>DLL nėra visavertis ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: įrenginys nerastas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>ExtIO I/Q formatas %1 nepalaikomas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: nepavyko atverti</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: srautas nepaleistas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>FTDI D3XX tvarkyklė nerasta (FTD3XX.dll / libftd3xx): įdiekite Icom USB I/Q paketą</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll aplanke %1 neturi D3XX funkcijų (sena ar kita versija): įdiekite dabartinę FTD3XX.dll iš FTDI svetainės (D3XX Drivers puslapis) į %2 arba nurodykite kelią SDR priėmimo šaltinio „File“ arba „DLL“.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll (%1 bitų) iš %2 neįkeliama: nukopijuokite %1 bitų FTD3XX.dll iš FTDI svetainės (D3XX Drivers puslapis) į %3 arba nurodykite kelią SDR priėmimo šaltinio „File“ arba „DLL“.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Rasta FTD3XX.dll (%1 bitų) aplanke %2: ši NBMODES yra %3 bitų ir reikia %3 bitų FTD3XX.dll (FTDI svetainė, D3XX Drivers puslapis). Nukopijuokite į %4 arba nurodykite kelią SDR priėmimo šaltinio „File“ arba „DLL“.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>FTDI D3XX tvarkyklė nerasta (FTD3XX.dll). 1) Įdiekite FTDI D3XX tvarkyklę (Icom USB I/Q paketas arba FTDI svetainė, D3XX Drivers puslapis); 2) nukopijuokite %1 bitų FTD3XX.dll į %2 arba nurodykite kelią SDR priėmimo šaltinio „File“ arba „DLL“; 3) IC-7610 [USB 2] prievadą prijunkite USB 3 kabeliu.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>nėra D3XX įrenginio: ar IC-7610 prijungtas prie [USB 2] prievado USB 3 kabeliu?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>Su NBMODES pateikiama FTD3XXWU.dll (FTDI WinUSB tvarkyklė) radijo irgi nemato: su Icom paketo tvarkykle reikia FTD3XX.dll.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>Linux paprastam naudotojui dar reikia udev taisyklės USB 0c26:0029 (failas 99-icom-ic7610-d3xx.rules, žr. vadovą, „IC-7610 tiesiogiai“).</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>nepavyko atverti [USB 2] prievado</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>radijas nepriėmė I/Q įjungimo (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>SDRplay API nerasta: įdiekite ją iš https://www.sdrplay.com/api/ (NBMODES ji neįtraukta)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: SDRplay paslauga neveikia</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>SDRplay API versija %1 per sena (reikia 3.x)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>neprijungtas joks RSP</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP užimtas kita programa</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams nepavyko</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: srautas nepaleistas</translation>
+    </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows nemato IC-7610 [USB 2] prievade: įjunkite radiją ir jo [USB 2] prievadą junkite tiesiogiai prie kompiuterio USB 3 prievado, be šakotuvo.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows mato IC-7610 [USB 2] prievade, bet neturi jam tvarkyklės. Išjunkite radiją, atjunkite [USB 2] kabelį, įdiekite Icom USB I/Q paketą (setup64.exe arba setup32.exe 32 bitų Windows, NBMODES aplanke drivers\icom-ic7610-usb-iq), vėl prijunkite kabelį ir įjunkite radiją.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX biblioteka nerasta: atsisiųskite ją šiai sistemai iš FTDI svetainės (D3XX Drivers puslapis) ir nukopijuokite %1 į /usr/local/lib arba nurodykite kelią SDR priėmimo šaltinio „File“ arba „DLL“.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>uždarykite HDSDR ar kitą programą, naudojančią IC-7610 I/Q.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>radijas atsakė NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>nėra atsakymo; IC-7610 reikia 1.20 ar naujesnės mikroprogramos.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q sustojo (radijas išjungtas ar ištrauktas USB kabelis?). NBMODES bando vėl kas 5 sekundes.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q grįžo.</translation>
     </message>
 </context>
 <context>
@@ -27362,6 +33994,24 @@ Paspaudus OK radijas prijungiamas iš naujo: prieš perduodami patikrinkite PTT.
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES visada pradeda MSK144 nuo %2 Hz)</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>spektras ir dekodavimas prasidės nuo %1 Hz: pakeiskite su „Start“ spektro lange</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>tas pats radijas NBMODES kitu pavadinimu: patikrinkite modelį, tada pažymėkite</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 kitos temos spalvos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>Pranešimų filtrai</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27448,6 +34098,22 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Modes: View › Mode buttons</source>
         <translation>Rūšys: Rodymas › Rūšių mygtukai</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Rūšis: pasirinkite iš sąrašo (rūšių eilutė paslėpta; vėl rodykite per Rodymas › Rodyti rūšių ir diapazonų eilutes)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Diapazonas: pasirinkite iš sąrašo (diapazonų eilutė paslėpta; vėl rodykite per Rodymas › Rodyti rūšių ir diapazonų eilutes)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Būsena</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>Mažame lange kortelės „Būsena“, „Eilės ir sąrašai“ ir „Priėmimo parinktys“ suskleidžiamos, kad liktų vietos dekodavimams: šis mygtukas jas vėl parodo.</translation>
     </message>
 </context>
 <context>
@@ -27631,6 +34297,207 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
         <translation type="vanished">Kableliais atskirti skalės dažniai MHz; visi turi patekti į SDR juostą</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>I/Q srautas: neprijungta, jungiamasi iš naujo savaime…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>I/Q srautas: prijungta, bet nėra atskaitų, srautas paleidžiamas iš naujo…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>I/Q srautas: serveris siunčia imtuvą %1, ne pasirinktą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>I/Q srautas: visos atskaitos nulinės (ar SDR imtuvas įjungtas?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>I/Q srautas sustabdytas po kelių bandymų: uždarykite ir vėl atverkite šį langą arba SDR priėmimo šaltinį</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>kanalas %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>ir dar %1</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>Už SDR juostos (%1-%2 MHz), nedekoduota: %3.</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>Perstumkite SDR centrą ar padidinkite diskretizavimo dažnį arba pašalinkite juos iš sąrašo.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>Su TCI centras yra radijo DDS ir NBMODES jo perstumti negali: perstumkite DDS radijuje ar padidinkite TCI I/Q diskretizavimo dažnį arba pašalinkite juos iš sąrašo.</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>TCI I/Q siūlo tik 48000, 96000, 192000 ir 384000 S/s: bus prašoma %1 S/s.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>Su TCI centras yra radijo DDS (NBMODES jo perstumti negali): su %1 S/s priimami tik kanalai, kurių skalės dažnis nuo %2 kHz žemiau iki %3 kHz aukščiau DDS.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>Su TCI centras yra radijo DDS ir NBMODES jo perstumti negali: perstumkite DDS radijuje arba pašalinkite juos iš sąrašo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="111"/>
+        <source>Source: %1</source>
+        <translation>Šaltinis: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="114"/>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>FT2 šaukimo dažniai (skalė, USB). Jokiame IARU juostų plane jų dar nėra: tai Decodium (IU8LMC) ir MSHV (LZ2HV) numatytieji. 40 m naudojami du: 7.052 ir 7.062</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="117"/>
+        <source>Add</source>
+        <translation>Pridėti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Pridėti pasirinktą FT2 dažnį į sąrašą su FT2 rūšimi; tada spauskite „Taikyti“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>Skalės dažniai MHz, atskirti kableliais; visi turi būti SDR juostoje. Po dažnio galima nurodyti jo rūšis, pvz. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; be rūšies naudojama dešinėje pasirinkta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>Dukart spustelėjus: radijas derinamas ten, šaukinys įrašomas į DX šaukinį · dešinysis spustelėjimas: spot į DX klasterį · raudona: šaukimas man, oranžinė: Wanted, violetinė: naujas DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>Įspėjimai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>Išvalyti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>Ištuština abu sąrašus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>Nauji DXCC (darbalaukio ir Telegram pranešimai pagal Nustatymai › Pranešimai taisykles: ne dažniau kaip kartą per 10 minučių šaliai ir diapazonui, kartu su Diapazono veikla) ir Wanted stotys (būsenos juosta: kartą per 10 minučių stočiai ir diapazonui) taip pat iš šių kanalų</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>Siųsti į kitas programas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>Siunčia šiuos dekodavimus į Nustatymai › Pranešimai UDP serverį (WSJT-X formatu, GridTracker ir žurnalams) kaip atskirą klientą „… - WIDE“ su kanalo dažniu, todėl neatrodo, kad radijo dažnis keičiasi. Klientas atsiranda su pirmu plačiu dekodavimu; papildomos UDP paskirtys šių eilučių negauna</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>ALL_WIDE failas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>Rašo šiuos dekodavimus į ALL_WIDE_yyyymmdd.TXT (vienas failas per dieną) šalia ALL.TXT. Su daug kanalų iki 100 MB per dieną: senesni nei 30 dienų failai ištrinami</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>DX klasterio serveris, prievadas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX klasterio serveris: čia ir radijo dekoduotų stočių „DX de“ pranešimai, skirti N1MM+, DXLog, Log4OM… (žurnalą junkite prie 127.0.0.1 ir šio prievado). Ta pati stotis tame pačiame diapazone skelbiama ne dažniau kaip kas 5 minutes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>taip pat iš tinklo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Jungtis gali ir kiti vietinio tinklo kompiuteriai (Windows gali paprašyti leisti tai ugniasienėje)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Kodėl</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Girdėta</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>DX įspėjimai</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Tik QSO verti DX, po eilutę stočiai su visais diapazonais ir rūšimis, kuriose ji girdima, svarbiausi pirmi: naujas DXCC, naujas diapazonas, nauja rūšis, ekspedicija, Wanted. Eilutė dingsta po 15 minučių negirdėjus stoties arba įrašius QSO · dukart spustelėjus: radijas derinamas ten, jos rūšimi (FT8/FT4) · dešinysis spustelėjimas: spot (visada su patvirtinimo langu)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>naujas DXCC</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>naujas diapazonas</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>nauja rūšis</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DX ekspedicija</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Wanted</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>rūšis</translation>
+    </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>Su IC-7610 centras yra radijo pagrindinis diapazonas, diskretizavimo dažnis fiksuotas: nustatykite radiją netoli jų arba pašalinkite iš sąrašo.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27703,6 +34570,1719 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Paskutiniai 20 trumpų pranešimų su laiku: įrašyti QSO, atmetimai, klaidos.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Tik Q65: perskaito daugiau silpnų signalų su mažu Doplerio išplitimu ir iš anksto nežinomais šaukiniais, pažymėti (B). Naudoja kiek daugiau CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Grąžina vienos iš paskutinių 7 dienų nustatymus.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Lėtas kompiuteris: su lengvu maždaug ketvirtadalis darbo ir maždaug 5 % mažiau dekodavimų.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>Rodo ar paslepia rūšių ir diapazonų eilutes; paslėpus, mėlynoje juostoje yra rūšių ir diapazonų sąrašai.</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Pati taiso NBMODES naudojamą laiką: pagal NTP arba pagal dekodavimų DT, kai joks NTP serveris neatsako. Windows laikrodis nekeičiamas.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Grąžina kompiuterio laiką, koks jis yra, ir išjungia automatinį taisymą.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>NTP serveris, su kuriuo lyginamas kompiuterio laikrodis. Jei neatsako, bandomi vieši atsarginiai serveriai.</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>Įrašai, žurnalai, sąrašai, importas ir nustatymai.</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>Ką matote ekrane: langai, išdėstymas, spalvos.</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>Rūšis ir priėmimas: kaip giliai dekoduoti ir kurias eilutes rodyti.</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>FT8/FT4 pagalbinės priemonės, EME, lėktuvų sklaida, pokalbiai, klasteris ir atskiri langai.</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Crossband, stoties valdymas, siuntimo apsaugos, serveriai, kalibravimas ir testai.</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>Vadovai, sparčiieji klavišai, naujinimai ir pranešimai apie problemas.</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>Perjungti tarp įrašytų šaukinio, radijo ir nustatymų rinkinių.</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>Ką programa gali daryti pati: atsakyti, šaukti ir rikiuoti stotis į eilę. Automatinės sekos gali siųsti.</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>Atsako kelioms jus šaukiančioms stotims vienai po kitos. Siunčia.</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>Kiek stočių sekti kartu ir kiek kartų kartoti.</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>Ieško norimų stočių ir pati jas šaukia. Siunčia.</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>Ko medžioti ir kiek ilgai atkakliai bandyti.</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>Laukia pasirinktos stoties ir pašaukia, vos ją išgirdus. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>Kuriai stočiai atsakyti po jūsų CQ ir kurią šaukia „Wait and Pounce“. Siunčia.</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>Po jūsų CQ atsako ir žurnale jau esančioms stotims. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>Langas su dirbtais ir trūkstamais kvadratais bei DXCC.</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>Dirbti su DX ekspedicija (Hound) arba būti DX ekspedicija (Fox).</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>Įprastas FT8, be DX ekspedicijos rūšies.</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>Šaukiate DX ekspedicijos Fox.</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>Šaukiate Fox, naudojantį SuperFox.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>Jūs esate DX ekspedicija ir atsakote kelioms stotims kartu. Siunčia.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>Jūs esate DX ekspedicija su SuperFox signalu. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Pats įjungia Hound, išgirdus Fox.</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>Ieško SuperFox signalo ir tada, kai esate įprastame FT8.</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>Atveria įrašytą WAV failą ir dekoduoja dabartine rūšimi.</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>Atveria ir dekoduoja WAV, einantį po paskutinio tame pačiame aplanke.</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>Iš eilės dekoduoja visus aplanke likusius WAV failus.</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>Kuriuos garso įrašus ir teksto failus laikyti diske.</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>Be įrašų: mažiau vietos diske. Dekodavimai lieka ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>Palieka WAV tik tų periodų, kuriuose kas nors dekoduota.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>Palieka kiekvieno periodo WAV: gera signalams tirti, bet greitai užpildo diską.</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>Paleidžiant ištrina VISUS įrašymo aplanko failus, senesnius nei 30 dienų, ne tik įrašus.</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>Po kiek dienų ištrinami įrašyti WAV failai. „Visada“ juos palieka, nebent pažymėtas 30 dienų punktas.</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>Ištrina visus įrašymo aplanko įrašus. Jų atkurti nepavyks.</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>Kaip laikyti ALL.TXT – failą su visais dekodavimais: vieną failą, po vieną per metus ar po vieną per mėnesį.</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Vienas ALL.TXT: kiekvieno mėnesio (UTC) pradžioje senasis tampa ALL-yyyy-mm.TXT ir pradedamas naujas. Niekas neištrinama.</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>Naujas failas pradedamas kasmet.</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>Naujas failas pradedamas kas mėnesį: patartina, jei daug dekoduojate.</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>Nebeberašo dekodavimų į diską: nauji nepatenka į dekodavimų istoriją.</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>Ištrina naudojamą ALL.TXT failą. Ankstesnių mėnesių ar metų failai lieka.</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>Kiek rašyti į vidinį programos žurnalą.</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>Rašo tik svarbius įvykius.</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>Rašo daug daugiau smulkmenų: tik problemai tirti.</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>Programos įvykių nerašo.</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>Priimti iš SDR (ir per tinklą) vietoj garso plokštės.</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>Viskas apie žurnalą: langas, kopijos, importas, įkėlimas, Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>Langas su žurnalo QSO: paieška, taisymas, siuntimas.</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>Įspėjimas, kai šaukiate šiame diapazone ir šia rūšimi jau dirbtą stotį.</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>Kartą per dieną laiko žurnalo kopiją, paskutines 14 dienų.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>Atveria aplanką su kasdienėmis žurnalo kopijomis.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>Atveria aplanką su ataskaitomis, rašomomis, kai programa užsidaro pati: naudinga pranešant apie gedimą.</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>Atveria NBMODES duomenų aplanką: wsjtx.log, ALL.TXT ir kitus failus.</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>Atveria aplanką, kuriame yra ADIF žurnalas.</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>Nukopijuoja į NBMODES žurnalą kita programa atliktus QSO.</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>Pati siunčia kiekvieną QSO į internetinius žurnalus. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>Vos įrašius QSO, jis siunčiamas į QRZ.com. Reikia jūsų Logbook rakto.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>Vos įrašius QSO, jis siunčiamas į Club Log. Reikia jūsų Club Log prisijungimo.</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Dirbtos ir patvirtintos šalys pagal Club Log ir Telegram įspėjimai apie trūkstamas.</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>Įrašo dabartinių varžybų žurnalą Cabrillo formatu, kad nusiųstumėte organizatoriams.</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>Įrašo ARRL EME varžybų Cabrillo žurnalą.</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>Ištuština varžybų žurnalą ir pradeda iš naujo. Jei reikia, pirma eksportuokite Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>Ištrina ADIF žurnalą: dingsta QSO ir „jau dirbta“ spalvos. Atkurti galima tik iš kasdienių kopijų.</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>Ištrina wsjtx.log, paprastą QSO sąrašą. ADIF žurnalas nesikeičia.</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>Programos naudojami sąrašai: nepaisomos stotys, kvadratai, šaukėjai.</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>Pridėti ar pašalinti šaukinius, kurių nenorite matyti ar šaukti.</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>Ištuština sąrašą: nepaisytos stotys vėl matomos.</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>Dabar atsisiunčia šaukinių ir kvadratų sąrašą, naudojamą atstumui ir krypčiai. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Kartą per dieną pati atsisiunčia kvadratus ir LoTW naudotojų sąrašą.</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>Per G7VRD suranda stočių, kurios jų nesiunčia, kvadratus.</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>Ištrina išsaugotus sudėtinius šaukinius: naudinga, jei WSPR ar FST4W rodo neteisingą šaukinį.</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>Ištuština neseniai girdėtų Q65 stočių sąrašą.</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>Kiek laikyti išsamaus žurnalo, naudojamo problemoms suprasti.</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>Dienų skaičius naudojamame faile: mažiau dienų – lengvesnis failas.</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>Po kiek dienų ištrinami archyvuoti žurnalai.</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>Atveria aplanką, kuriame yra NBMODES-verbose.log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>Atveria aplanką su praėjusių dienų žurnalais.</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>Nukopijuoja šaukinį, kvadratą, radiją ir garsą iš šiame kompiuteryje jau įdiegtos programos.</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>Įrašo jūsų NBMODES nustatymus į failą – kopijai ar kitam kompiuteriui.</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>Įkelia anksčiau į failą įrašytus NBMODES nustatymus.</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>Vėl žingsnis po žingsnio veda per šaukinį, radiją ir garsą.</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>Šaukinys, radijas, garsas, dažniai, spalvos ir visa kita.</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>Uždaro NBMODES. Vykstantis siuntimas sustoja.</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>Ieškoti ankstesnių dekodavimų faile ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>Atveria didelį langą su kriokliu ir spektru.</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>Rodo meteoritinio ryšio rūšių pingus (MSK144, FSK441…).</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>Antras meteoritinio ryšio ekranas antrajam priėmimo kanalui.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>Rodo ar paslepia spektro stiprinimo, nulio ir greičio valdiklius.</translation>
+    </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Žalia RX ir raudona TX linijos per visą krioklį arba tik žymė viršuje. Laikas kairėje arba dešinėje, nuo kito periodo.</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>Skydelis su tuo, kas žinoma apie pasirinktą šaukinį.</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>Pranešimai susitarti su DX dėl kito dažnio.</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>Paruošia pranešimą, prašantį DX pereiti į kitą dažnį ar rūšį.</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>Gautų QSY prašymų sąrašas.</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>Atveria pranešimą, kai kas nors prašo pakeisti dažnį.</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>Kaip išdėstyti pagrindinio lango skydeliai.</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>Pats parenka geriausiai langui tinkantį išdėstymą.</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>Dekodavimų sąrašas užima visą aukštį: matyti daugiau eilučių.</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>Du sąrašai viršuje ir valdikliai apačioje, kaip WSJT-X.</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>Visi skydeliai, dideliam langui.</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>Mažas langas su tik būtiniausiais dalykais.</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>Išdėstymas kaip MSHV, meteoritiniam ryšiui.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>Išdėstymas kaip JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Išdėstymas kaip JTDX, su dviem dekodavimų sąrašais greta.</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>Perkelia diapazonų ir rūšių mygtukus į dešinę pusę.</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>Perkelia korteles „Būsena“ ir „Priėmimo parinktys“ į atskirą langą.</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>Spalva šiai programos kopijai atskirti nuo kitų.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>Rodo mygtukus HF diapazonui pakeisti vienu spustelėjimu.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>Rodo diapazonų nuo 50 MHz ir aukščiau mygtukus.</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>Pasirinkti, kurias rūšis ir diapazonus turėti kaip mygtukus.</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>Po TX laukeliu rodo jus šaukiančias stotis.</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>Temos, spalvos ir krioklio piešimas. Dekodavimas nesikeičia.</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>Visos programos spalvos. Keičiasi iškart, be paleidimo iš naujo.</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>Tamsus fonas: naktį mažiau vargina akis.</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>Dekoduotų eilučių spalvos: CQ, nauja šalis, naujas kvadratas, mano šaukinys.</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Kas piešia krioklį: vaizdo plokštė ar procesorius. Keiskite tik jei krioklys trūkčioja.</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>Paslepia pastovius nešlius, kuriuos programa išmoko.</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>Kaip žymėti stotis, jau esančias žurnale, ir tas, kurios jus priėmė.</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>Nuspalvina ir raportus bei pasisveikinimus, ne tik CQ.</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>Žalias fonas jau dirbtoms stotims.</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>Perbraukta eilutė jau dirbtoms stotims, kaip JTDX. Negalima kartu su pabraukimu.</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>Pabraukta eilutė jau dirbtoms stotims. Negalima kartu su perbraukimu.</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>Geltonai pažymi, kas priėmė jūsų signalą pagal PSK Reporter. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>Žymės „mane priėmė“ forma: mažiausiai matoma.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>Žymės „mane priėmė“ forma: matoma iš toli.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>Žymės „mane priėmė“ forma: rombas vietoj linijos.</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>Žymė eilutės gale LoTW naudotojams: QSO tikėtiniau bus patvirtintas.</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>Tik klausymas: paslepia apatinius valdiklius, kad padidintų dekodavimų langus.</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>Piešia tekstą su mažesne procesoriaus apkrova. Galioja nuo kito paleidimo.</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>Keičia rūšį. Radijas pereina į naujos rūšies dažnį.</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>Labai silpni signalai ilgosiomis ir vidutinėmis bangomis: lėti periodai, nuo 15 sekundžių iki pusvalandžio.</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>Varžybos ir greiti QSO: 7,5 sekundės periodai. Mažiau jautri nei FT8.</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>Dažniausiai naudojama: 15 sekundžių periodai, QSO apie minutę.</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>Silpni signalai mikrobangose ir EME: 60 sekundžių periodai.</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>Silpni signalai HF su labai siaura juosta: 60 sekundžių periodai.</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME ir silpni signalai VHF: 60 sekundžių periodai. Jei užrakinta, atrakinkite: Nustatymai › Bendri.</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, troposfera, jonosferos ir lėktuvų sklaida: susidoroja su silpnais nestabiliais signalais. Jei užrakinta, atrakinkite: Nustatymai › Bendri.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>Laisvas rašymas klaviatūra, kaip RTTY: siunčiate kada norite, be laiko periodų. Jei užrakinta, atrakinkite: Nustatymai › Bendri.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteoritinis ryšys: pagauna pingus, trunkančius sekundės dalį. Nuo 28 MHz ir aukščiau.</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>Kaip WSPR, bet ilgosioms ir vidutinėms bangoms: matuoja sklidimą, be QSO. Gali siųsti pati.</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>Matuoja sklidimą maža galia, be QSO. Gali siųsti pati.</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>Klauso jūsų aido nuo Mėnulio. Siunčia kas tam tikrą laiką, kai TX įjungta.</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Tik Q65 ir JT65, lėktuvų sklaida išjungta; norėdami grįžti, spustelėkite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>Matuoja radijo dažnio paklaidą pagal atskaitos stotis. Nesiunčia.</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>Lengviausia: lėtiems kompiuteriams. Praleidžia silpniausius signalus.</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>Kompromisas tarp greičio ir silpnų signalų.</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>Randa daugiau silpnų signalų, bet labiau apkrauna procesorių.</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>Bandomasis dekoderis, ieškantis silpnesnių signalų: daugiau darbo kompiuteriui.</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>Bandomasis signalo paruošimas, paimtas iš JTDX rc9.</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>Paleidžia ir WSJT-X b8 dekoderį: keliomis stotimis daugiau, daugiau darbo kompiuteriui.</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>Trečias, vėlesnis dekodavimo praėjimas: randa dar kelias stotis, labiau apkrauna procesorių.</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>Atmeta mažai tikėtinus FT8 dekodavimus: mažiau išgalvotų eilučių, kai kurie silpni signalai prarandami.</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>Atstato dažniu slystančius signalus, nuo 144 MHz ir aukščiau.</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>Kiek dažniu signalas gali nuslysti, kol jo ieškoma.</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>Pirma įjunkite dreifo atstatymą.</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>Klauso kartu su SDR ir radiju: dvigubai apkrauna kompiuterį.</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>Dekoduoja tik tai, kas praeina pro radijo priėmimo filtrą.</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>Tikslūs FT8 dekoderio nustatymai. Lėtame kompiuteryje užtenka kompiuterio našumo parinkties.</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>Naudoja kelis procesoriaus branduolius kartu: dekoduoja greičiau. Patartina turint 2 ar daugiau branduolių.</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>Kiek branduolių naudoti FT8. „Auto“ beveik visada tinka.</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>Kiek kartų pereiti tą patį periodą: daugiau ciklų – daugiau signalų ir daugiau darbo kompiuteriui.</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>Ciklai, naudojami su išjungtu TX: kai tik klausoma, dekoduoti yra daugiau laiko.</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>Kaip atkakliai ieškoti netoli jūsų RX dažnio, kur atsako DX.</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>Kaip silpnų signalų ieškoti: jautresnis randa daugiau, bet gali daugiau klysti.</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>Ieško tik patikimų signalų: greičiausia.</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>Priima silpnesnius signalus.</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>Žemi slenksčiai ir dar vienas praėjimas: jautriausia ir lėčiausia.</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>Kada pradėti dekoduoti. Anksti: daugiau laiko atsakyti. Vėlai: daugiau signalų.</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>Dekoduoja du kartus: kartą anksti, kartą pasibaigus periodui.</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>Kol baigiasi periodas, dekoduoja tris kartus: pirmos eilutės greičiau, daugiau darbo kompiuteriui.</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>Pradeda prieš periodo pabaigą: lėtiems kompiuteriams. Gali praleisti vėlyvas stotis.</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>Pradeda įprastu metu.</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>Laukia ilgiau: girdi ir stotis, kurių laikrodis vėluoja.</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>DX šaukinio laukelio šaukinio ieško visoje garso juostoje, ne tik ties RX dažniu.</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>Pagalba silpniems signalams: jau žinoma informacija (AP) ir kelių periodų sumavimas.</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>Naudoja anksčiau girdėtas stotis, kad vėl jas dekoduotų, kai silpnesnės.</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>Silpną AP dekodavimą rodo tik kai jį patvirtina antras: mažiau klaidingų eilučių.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>Naudoja tai, kas jau žinoma (jūsų šaukinys, DX), silpnesniems signalams dekoduoti.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>Naudoja tai, kas jau žinoma (jūsų šaukinys, DX), silpnesniems JT65 signalams dekoduoti.</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>Tikslingai ieško DX šaukinio laukelyje įrašyto šaukinio.</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>Pašalina a1, a2… žymes eilučių, dekoduotų su AP pagalba, gale.</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>Susumuoja kelis to paties pranešimo periodus, kad išryškintų labai silpnus signalus.</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>Lygina signalą su žinomais šaukiniais: padeda EME.</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>Sėkmingai dekodavus, periodų suma vėl pradedama nuo nulio.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>Meteoritinio ryšio dekoderiai ir pagalbinės priemonės.</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>Kurį dekoderį naudoti MSK144 pingams.</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>Susumuoja vieno pingo kadrus: padeda esant silpniems pingams.</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>Rašo eilutę ir periodams be dekodavimų, kad būtų matyti, jog priėmimas vyksta.</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>Antrasis FSK441 dekoderis šalia pirmojo.</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>Rodo ir trumpus MSK144 pranešimus tarp kitų stočių.</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>Lėtiems kompiuteriams: kaip palengvinti dekoderį.</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>Jei kompiuteris nespėja laiku, dekoderio pastangas sumažina pats, o vėliau vėl padidina.</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>Nagrinėja mažiau FT8 kandidatų, kad lėtas kompiuteris baigtų laiku.</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Triukšmo slopintuvas ir kitas priimto signalo valymas.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>Pašalina impulsinį triukšmą, dekoduodamas su juo ir be jo.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>Pašalina impulsinį triukšmą nenukirpdamas meteorų pingų.</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>Prieš dekoduojant MSK144 pašalina pastovius nešlius.</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>Kompensuoja stiprinimo pokyčius, kuriuos sukelia radijo AGC.</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>Prieš dekoduojant FSK441 pašalina spragtelėjimus.</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>Dekoduotų eilučių filtrai: jie slepia, dekodavimo nekeičia.</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>Įjungia ar išjungia pasirinktus filtrus.</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>Pasirinkti, kurias šalis, kvadratus ir žemynus matyti. Veikia įjungus filtrus.</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>Šaukiniai, kvadratai ir šalys, rodomi pasvirusiomis didžiosiomis raidėmis jūsų pasirinkta spalva. Nieko neslepia.</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>Trumpam parodo viską, neprarandant filtrų pasirinkimų.</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>Rodo tik CQ ir 73 eilutes.</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>Rodo tik šiame diapazone naujas šalis ar kvadratus.</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>Paslepia stotis, jau esančias žurnale.</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>Rodo tik stotis, naudojančias LoTW.</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>Viename diapazone dirbta stotis laikoma dirbta visoje grupėje (HF arba VHF ir aukščiau).</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>Jei tas pats pranešimas per periodą dekoduojamas du kartus, rodo jį tik kartą.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Pranešimas pakeistas per 2 s nuo siuntimo pradžios: atšaukto pranešimo eilutė pakeičiama, kaip JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Dekoduotose eilutėse prieš šalies pavadinimą rašo šalies priešdėlį (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>Spustelėjimas krioklyje nebeperkelia RX ir TX dažnių.</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>Tęsia priėmimą jums siunčiant: palydovams ar dviem antenoms.</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>EME DX ekspedicijai: šaukiančias Q65 stotis rikiuoja į eilę.</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Tik Q65: diapazoną apieško daugybe siaurų langų, kad Pile-up išgirstų daugiau silpnų šaukėjų. Sustoja laiku jūsų atsakymui.</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>Vienu spustelėjimu nustato Q65 kiekvienam atvejui: EME, jonosferos sklaida, troposfera, lėktuvai. Radijo dažnis nesikeičia.</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>Didžiausias JT65 stočių skaičius per periodą: lėtuose kompiuteriuose dekoderis baigia laiku.</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>FT8 ir FT4 veikla, keli atsakymai, norimos stotys ir diapazonų tvarkaraštis.</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>FT8 veiklai: „dirbta anksčiau“ skaičiuojama tik nuo vakaro pradžios.</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>Taškų laikai, diapazonai ir taisyklės.</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>Jūsų ieškomi šaukiniai: programa įspėja, kai juos išgirsta.</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>Kiekvieną UTC valandą pereina į jai parinktą FT8 diapazoną, niekada QSO metu.</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>Pasirinkite FT8 diapazoną kiekvienai paros valandai (UTC).</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>Keičia diapazoną kas kelis periodus, tik klausant. Siuntimas lieka užblokuotas.</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>Pasirinkite diapazonus ir kiek periodų kiekviename būti.</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>Gavus RR73, išsiunčia paskutinį 73. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>Priemonės ryšiams per Mėnulį.</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>Mėnulio padėtis, Dopleris ir signalo pablogėjimas.</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>Aido nuo Mėnulio grafikas Echo rūšyje.</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>Kada Mėnulis matomas ir jums, ir DX.</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>Atveria EME operatorių pokalbius. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>Priėmimo sistemos triukšmo temperatūra pagal diapazonus: naudojama Dgrd skaičiuoti.</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>Iš naujo įdiegia EME pokalbiams reikalingą Microsoft komponentą.</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>VHF ir aukštesnių dažnių ryšiai atsispindint nuo lėktuvų.</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>Rodo, kada lėktuvas bus pusiaukelėje tarp jūsų ir DX.</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>Nustato Q65-15B su Max Drift 50, tinkančią greitiems atspindžiams nuo lėktuvų.</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>Įrašo KST pokalbiams laikus, kada lėktuvas bus pusiaukelėje: įklijuojate ir išsiunčiate.</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>Lėktuvų atstumas, aukštis ir įspėjimai.</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>Iš kurių paslaugų gauti lėktuvų duomenis ir ką joms siųsti.</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>Įkelia failą, nurodantį, iš kur skaityti lėktuvų padėtis.</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX klasteris ir operatorių pokalbiai. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>DX spot tikruoju laiku. Dukart spustelėjus: radijas pereina į tą dažnį.</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>Klasterio adresas, prisijungimas ir filtrai.</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>Klasteris paprastu tekstu, kuriame galima rašyti komandas.</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>ON4KST pokalbiai ryšiams susitarti VHF, UHF, mikrobangose, 6 m ir žemuosiuose diapazonuose.</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>KST pokalbių šaukinys, slaptažodis ir kambarys.</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>Atskiri langai su sąrašais ir grafikais.</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>Dabar aktyvių stočių sąrašas su taškais ir prioritetu.</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>Kurie periodai sumuojami.</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>Reikia JT4 ar JT65 rūšies su VHF funkcijomis.</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>Dabartinėse varžybose atlikti QSO.</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>QSO, atlikti, kai esate Fox.</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>Kas priėmė jūsų WSPR siuntimą, su atstumu ir dB. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>Žemėlapis ir sąrašas, kas jus priima pagal PSK Reporter. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>CQ, girdėti, kol buvote užsiėmę, kad galėtumėte atsakyti.</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>Siųsti viename diapazone, priimti kitame: palydovai ir split.</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>Su SDR klauso FT8 ir FT4 keliuose HF diapazonuose kartu. Tik priėmimas.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Kiti RS-44 palydovo praskridimai, orbitos duomenys Doplerio taisymui ir kas priima: SDR ar radijas.</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>Jūsų stoties rotatorius, galia ir SWR viename lange.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Iškart dekoduoja visą atspindžių nuo Mėnulio segmentą: pasirinkite SDR ir diapazoną, tada MAP65 ar QMAP atsiveria jau nustatyta.</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>Su PstRotator ar rotctld suka anteną: spustelėkite dekodavimą, kad ją ten nukreiptumėte.</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>Rodo, kur šią valandą nukreipti anteną meteoritiniam ryšiui.</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>Paruošti pranešimai FSK441, JTMS, ISCAT ir JT6M.</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>Apsaugos ir įspėjimai siunčiant.</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>Sustabdo TX, jei SWR kelias sekundes viršija šią reikšmę. Reikia tikrinti SWR: Nustatymai › Radijas.</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>Jei veikia radijo ALC, TX garsumą sumažina pati: švaresnis signalas.</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>Įspėja, jei siunčiant ALC lieka virš pusės skalės.</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>Įspėja, jei siunčiama galia nukrenta žemiau pusės.</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>Kiek laiko „Derinti“ lieka įjungtas. „Derinti“ siunčia nešlį.</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>Leidžia žurnalui ir kitoms programoms naudotis radiju kartu su NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>Leidžia kitoms šio kompiuterio programoms valdyti radiją per NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>Leidžia TCI naudojančioms programoms jungtis prie NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>TCI serverio prievadas, adresas, garsas ir CAT. Jei serveris įjungtas, jis pats pasileidžia iš naujo.</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>Įjungti ir išjungti radiją iš kompiuterio, jei modelis leidžia.</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>Įjungia radiją per valdymo kabelį.</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>Išjungia radiją, gavus patvirtinimą.</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>Tikslūs priėmimo derinimai: retai prireikia.</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>Ištrina matavimą ir grįžta prie netaisyto spektro.</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>Matuoja radijo filtrą tik triukšmu: tada spektras atrodo lygus.</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>Matuoja radijo filtro fazę: pagerina MSK144.</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>Parodo ir pritaiko išmatuotą fazės pataisą.</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>FreqCal rūšyje iš eilės klauso atskaitos stočių ir matuoja radijo paklaidą. Nesiunčia.</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>Iš matavimų apskaičiuoja pataisą ir, jums patvirtinus, ją pritaiko.</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>Programos patikros ir palyginimai su kitais dekoderiais.</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>Pati patikrina programą ir kompiuterį ir parodo santrauką. Nieko nekeičia.</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>Paleidžia JTDX su tuo pačiu garsu dekodavimams palyginti.</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>Paleidžia MSHV su tuo pačiu garsu dekodavimams palyginti.</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>Pati atlieka eilę patikrų ir parašo ataskaitą.</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>Matuoja, kiek a-priori informacija duoda bandomuose signaluose.</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>Vedamas testas su IC-7300 HF, žingsnis po žingsnio. Kai kurie žingsniai siunčia.</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>Žemėlapis, kas jus priima ir ką priimate jūs pagal PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>Paruošia pranešimą susitarti dėl kito dažnio.</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>Atvėrus kelias kopijas, neleidžia joms siųsti kartu.</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>Nustato garso lygį naudodamas „Derinti“ ir radijo ALC. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>Pilnos konfigūracijos kuriamos meniu „Konfigūracijos“.</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>NBMODES vadovas.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>WSJT-X vadovas oficialioje svetainėje, anglų kalba. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>Kompiuteryje įdiegtas WSJT-X vadovas: veikia be interneto.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>WSJT-X leidimo pastabos oficialioje svetainėje, anglų kalba. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>Trumpi atskirų rūšių vadovai, anglų kalba.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>Kaip dirbti su DX ekspedicija: Fox ir Hound.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>Kaip dirbti su DX ekspedicija, naudojančia SuperFox.</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>Kaip pradėti su FST4 ir FST4W.</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Kaip pradėti su Q65.</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>Tiems, kurie EME naudoja MAP65 su plačiajuosčiu imtuvu.</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>Tiems, kurie su QMAP nori matyti visą EME diapazoną.</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>Naudingi failai iš interneto.</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>Pavyzdiniai įrašai dekoderiams išbandyti be radijo.</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>Geros ir blogos EME dienos per metus.</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>Visos klavišų kombinacijos.</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Ką daro spustelėjimas, dvigubas ir dešinysis spustelėjimas su Ctrl, Shift ir Alt.</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>Priešdėliai ir priesagos, telpantys į įprastą JT65 pranešimą.</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>Siūlo geriausius šio kompiuterio procesoriaus, atminties ir ekrano nustatymus.</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>Kiek atminties ir procesoriaus dabar naudoja NBMODES.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>Patikrina, ar yra nauja versija, ir leidžia pasirinkti, kada ją įdiegti. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>Rašo IC8TEM apie gedimą ar idėją.</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>Surenka žurnalus ir nustatymus į vieną failą, kurį galima nusiųsti pagalbai, be slaptažodžių.</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>Pradžios ekranas, išjungtas su „Daugiau nerodyti“, vėl pasirodys kitą kartą paleidus.</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>Programos autoriai ir licencija.</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>WSJT-X pavadinimo naudojimo taisyklės.</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>Versija, autoriai ir padėkos.</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>Ištrina, ką neuroniniai tinklai išmoko iš jūsų signalų.</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>Patikrina garsą, radiją, laikrodį ir nustatymus ir pasako, ką taisyti.</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Rodo šiuos paaiškinimus, kai žymeklis sustoja ant meniu punkto.</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>Rekomenduojama: šiuo metu naudoja abu dekoderius.</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>Visada naudoja abu: pagaunama daugiau pingų.</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Tik vienas dekoderis: mažiau darbo kompiuteriui, keliais pingais mažiau.</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Tik MSHV dekoderis: mažiau darbo kompiuteriui, keliais pingais mažiau.</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>Pasirinkimai galioja nuo kito programos paleidimo.</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>SWR stabdymas neveikia diapazonuose su transverteriu.</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>Pati neatsako: pasirenkate dukart spustelėdami.</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>Atsako pirmai dekoduotai stočiai. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>Atsako tolimiausiai stočiai. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>Atsako stipriausiam signalui: patikimesnis QSO. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>Atsako silpniausiam signalui. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>Šaukėjai atsitiktine tvarka.</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>Šaukėjai pagal šaukinį.</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>Šaukėjai pagal kvadratą.</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>Pirma stipriausi signalai.</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>Pirma tolimiausios stotys.</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>Pirma vėliausiai girdėtos stotys.</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>Šaukėjai sugrupuoti pagal žemynus.</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>Pirma daugiausia taškų.</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>Su sudėtiniu šaukiniu pilnas šaukinys eina pirmame pranešime.</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>Pilnas šaukinys eina raporto pranešime.</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>Pilnas šaukinys eina tik paskutiniame 73.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>Laiko DTR liniją aukštą: kai kurioms sąsajoms to reikia maitinimui.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>Laiko DTR liniją žemą.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>Laiko RTS liniją aukštą: kai kurioms sąsajoms to reikia maitinimui.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>Laiko RTS liniją žemą.</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>Perjungia į šį profilį: su juo įrašytus šaukinį, kvadratą ir radijo nustatymus.</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>Atveria konfigūracijas: kurti, kopijuoti, pervadinti ir ištrinti.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>Paleidžia programą iš naujo su šia konfigūracija: radijas, garsas ir visa kita.</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>Ši dabar naudojama.</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>Keičia šio profilio vardą, šaukinį ir kvadratą.</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>Ištrina šį profilį, gavus patvirtinimą.</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>Ką galite daryti su šia konfigūracija.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>Paleidžia programą iš naujo su šia konfigūracija.</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>Sukuria šios konfigūracijos kopiją.</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>Nukopijuoja šios konfigūracijos nustatymus ant kitos.</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>Grąžina šią konfigūraciją į gamyklinius nustatymus.</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>Keičia šios konfigūracijos pavadinimą.</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>Ištrina šią konfigūraciją.</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>Rodo neapdorotą KST serverio siunčiamą tekstą.</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>Vėl prašo serverio naudotojų sąrašo.</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>Pradeda tuščią žurnalą, palikdama senojo kopiją.</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>Šalia įrašo žurnalo kopiją su data ir laiku.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>Prideda ADIF failo QSO, praleisdama jau esančius.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>Prideda QSO iš kitos žurnalo programos duomenų bazės.</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>Įrašo tik pažymėtus QSO į ADIF failą.</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>Įrašo visą žurnalą į ADIF failą.</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>Įrašo žurnalą Cabrillo formatu varžyboms.</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>Įrašo žurnalą EDI formatu VHF ir UHF varžyboms.</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>Išrenka QSO su viena stotimi, kad būtų atsakyta į QSL prašymą.</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>Išsiunčia pažymėtus QSO (ar visus, gavus patvirtinimą) į šią paslaugą. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>Iš naujo dekoduoja tik šį pingą siauru langu.</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>Iš naujo dekoduoja šį pingą dvigubai ilgesniu langu.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>Išsiunčia šios stoties spot į DX klasterį: jį mato visi.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>Išsiunčia šios stoties spot į DXSummit: jį mato visi.</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>Perkelia radiją į šio signalo dažnį.</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>Ištuština šį dekodavimų sąrašą. Įrašytas žurnalas nesikeičia.</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>Nustoja sekti šią stotį.</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>Vėl šaukia šią stotį, bandymus skaičiuodama iš naujo. Siunčia.</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>Grąžina šią stotį į eilę.</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>Leidžia programai pačiai taisyti šią reikšmę.</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>„Derinti“ galiai sumažinti perstumkite Vol TX slankiklį.</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>Atveria langą su visais dekoduotų eilučių filtrais.</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>Prideda dažnį į lentelę.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>Pašalina pažymėtas lentelės eilutes.</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>Prideda trūkstamus siūlomus dažnius.</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>Lentelę pakeičia failo lentele.</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>Įrašo lentelę į failą.</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>Prideda į lentelę failo dažnius.</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>Grąžina lentelei gamyklinius dažnius.</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>Prideda diapazoną į stoties lentelę.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>Pašalina pažymėtas eilutes.</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>Pašalina pažymėtus pranešimus.</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>Pasirinkite šios rūšies eilučių teksto spalvą.</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>Palieka įprastą teksto spalvą.</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>Pasirinkite šios rūšies eilučių fono spalvą.</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>Pašalina fono spalvą.</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>Grąžina šį elementą į „Default 1“ spalvas.</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>Originalios WSJT-X spalvos.</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>Antrasis WSJT-X spalvų rinkinys.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>NBMODES spalvos, tinkančios šviesioms temoms.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>NBMODES spalvos, tinkančios tamsioms temoms.</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>Tiems, kurie painioja raudoną ir žalią.</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>Tiems, kurie painioja mėlyną ir geltoną.</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>Labai ryškios spalvos, įskaitomos iš toli.</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>Švelnios spalvos prietemai.</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>Solarized paletė.</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>Be spalvų, tik pilki atspalviai.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>Grįžta prie „Default 1“ spalvų. Jūsų pasirinkimai prarandami.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>Grįžta prie „Default 2“ spalvų. Jūsų pasirinkimai prarandami.</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Meniu patarimai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Visos stotys, priėmusios jus per paskutines 30 minučių, su dB ir atstumu pagal PSK Reporter. Reikia interneto.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Rodo ar paslepia „Multi Answer“ kortelę. Multi Answer lieka įjungta ar išjungta, kaip yra.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Žymėjimui „jau dirbta“ naudoja kitos programos žurnalą: failas tik skaitomas, niekas nekopijuojama.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8 režimu eilutė virš dekodavimų rodo reikalingą DX, girdėtą FT4 (DX cluster arba SDR). Vienas spustelėjimas ten nuveda.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: greituose kompiuteriuose NBMODES pats įjungia jautrųjį variklį ir išjungia, kai dekodavimai vėluoja.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Mažiau mygtukų eilučių, žemesnis krioklys ir platesni sąrašai. Jūsų pasirinkimai lieka; nuimkite žymę, kad grįžtumėte prie ankstesnio išdėstymo.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mažiau vietos tarp dekodavimų: daugiau eilučių visuose rodiniuose.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27714,12 +36294,767 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
         <translation>Su --config nurodytas profilis: %1 (--view-cfg jo nepritaiko)</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>Konfigūracijos keliai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(dar nesukurta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>Egzempliorius: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>Programos aplankas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>Nustatymų failas (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>Duomenų aplankas (ALL.TXT, cty.dat, duomenų bazė): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>ADIF žurnalas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Išsamus žurnalas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>Kasdienės išsamaus žurnalo kopijos: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>Senesnės išsamaus žurnalo kopijos: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>Klaidų ataskaitos (gedimai): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>WAV įrašymo aplankas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>Laikinasis aplankas (veikiant): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>Šaukinys: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>Kvadratas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>nenustatyta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>Radijas (CAT): nėra, CAT valdymo nėra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>Radijas (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>TCI adresas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>CAT nuoseklusis prievadas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>CAT tinklo adresas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>Pirmojo paleidimo sąranka atlikta: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>taip</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>ne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>Rasti nuoseklieji prievadai: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>nėra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>Šis egzempliorius niekada nebuvo paleistas: niekas nesukurta.</translation>
+    </message>
 </context>
 <context>
     <name>NbmStationCheck</name>
     <message>
         <source>Profile in use</source>
         <translation>Naudojamas profilis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>Radijas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>CAT nuoseklusis prievadas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>CAT sparta (bodai)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>CAT duomenų bitai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>CAT stabdos bitai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>CAT ryšio derinimas (handshake)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT priverstinis DTR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT priverstinis RTS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>CAT tinklo adresas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>CAT USB įrenginys</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>TCI adresas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>PTT būdas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>PTT prievadas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>Padalytasis režimas (split)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>TX garso šaltinis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>CAT apklausos intervalas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>Garso įvestis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>Garso įvesties kanalas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>Garso išvestis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>Garso išvesties kanalas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>TCI garsas (RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>TCI garsas (TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>UDP serveris</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>UDP serverio prievadas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>UDP sąsajos (grupinis siuntimas)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>UDP TTL (grupinis siuntimas)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>Priimti UDP užklausas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>N1MM serveris</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>N1MM serverio prievadas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>Siųsti į N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>nėra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>Radijas nenustatytas (CAT: None): dažnis ir PTT nevaldomi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>Jei norite CAT valdymo: Nustatymai › Radijas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>Radijas per OmniRig (%1): COM prievadą atveria OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>Patikrinkite COM prievadą OmniRig nustatymuose.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>Radijas per TCI (%1): COM prievadas nenaudojamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>Radijas per tinklą (%1, %2): COM prievadas nenaudojamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>Radijas per USB (%1): COM prievadas nenaudojamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>Radijas %1: CAT nepasirinktas COM prievadas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>Pasirinkite nuoseklųjį prievadą: Nustatymai › Radijas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>CAT prievadas %1: nepavyko nuskaityti COM prievadų sąrašo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>CAT prievadas %1 yra (radijas %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>CAT prievado %1 nėra (esami prievadai: %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>Vėl prijunkite USB kabelį ir įjunkite radiją arba pasirinkite tinkamą prievadą: Nustatymai › Radijas: kitame USB lizde Windows gali duoti kitą numerį.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>PTT su VOX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>PTT per CAT, bet radijas nenustatytas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>Pasirinkite radiją (Nustatymai › Radijas) arba kitą PTT būdą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>PTT per CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>PTT su %1 per CAT prievadą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>PTT prievadas %1: nepavyko nuskaityti COM prievadų sąrašo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>PTT prievadas %1 (%2) yra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>PTT prievado %1 (%2) nėra (esami prievadai: %3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>Vėl prijunkite PTT sąsają arba pasirinkite tinkamą prievadą: Nustatymai › Radijas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: TCI garsas (per tinklą).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: nepasirinkta garso plokštė.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>Pasirinkite radijo garso plokštę: Nustatymai › Garsas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 „%2“: nepavyko nuskaityti garso plokščių sąrašo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 „%2“ yra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1 „%2“ nėra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>Vėl prijunkite USB garso plokštę (arba įjunkite radiją) arba pasirinkite ją iš naujo: Nustatymai › Garsas. Esančios: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>Šis egzempliorius jau atvertas: patikra skaito jo įrašytus nustatymus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>NBMODES egzempliorius „%1“ atvertas ir naudoja tą patį prievadą %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>COM prievadą gali atverti tik viena programa: kiekvienam egzemplioriui duokite savo radiją ir prievadą arba vieną uždarykite.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>NBMODES egzempliorius „%1“ atvertas, su kitais prievadais.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 atverta: tai radijui pasirinkta CAT jungtis.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 atverta: jei naudoja tą patį radiją, laiko užėmusi COM prievadą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>Uždarykite ją arba duokite kitą radiją/prievadą (ši patikra nieko neuždaro).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>Nepavyko nuskaityti veikiančių programų sąrašo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>Kitos žinomos radijo programos neatvertos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>Kompiuterio laikrodžio nuokrypis, išmatuotas NTP: %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>Sinchronizuokite laikrodį (Windows: Data ir laikas › Interneto laikas) arba naudokite laiko sinchronizavimo programą; FT8 reikia pusės sekundės tikslumo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>Windows laiko sinchronizavimas išjungtas (NoSync).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>Įjunkite interneto laiką (Data ir laikas) arba naudokite laiko sinchronizavimo programą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>Windows laiko paslauga veikia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>Windows laiko paslauga sustabdyta (Windows 7 ji pati pasileidžia maždaug kartą per savaitę).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>FT8 geriau programa, kuri sinchronizuoja dažnai, arba nustatykite paslaugą „Windows Time“ į automatinę (services.msc).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>Nepavyko nuskaityti Windows laiko paslaugos būsenos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>Paskutinis sinchronizavimas: Windows 7 be administratoriaus teisių jo nerodo; laikrodžio nuokrypį NBMODES matuoja, kol atverta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>Siuntimas žurnalo programoms per UDP išjungtas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>Norėdami naudoti JTAlert, GridTracker ar Log4OM: Nustatymai › Pranešimai › UDP serveris (paprastai 127.0.0.1, prievadas 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>UDP prievadas „%1“ netinkamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>Naudokite skaičių nuo 1024 iki 65535 (paprastai 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>UDP serveris „%1“ nėra tinkamas adresas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>Įrašykite adresą, pvz. 127.0.0.1 (šis kompiuteris) arba 224.0.0.1 (grupinis siuntimas).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>UDP prievadas %1 yra sisteminis (mažiau nei 1024).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>Naudokite žurnalo programos prievadą, paprastai 2237.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>UDP į %1 (šis kompiuteris).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>UDP grupinis siuntimas į %1 be tinklo sąsajos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>Pasirinkite sąsajas (bent loopback): Nustatymai › Pranešimai.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>UDP grupinis siuntimas į %1: klausytis gali kelios programos kartu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>UDP į kitą kompiuterį (%1).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>Patikrinkite, ar to kompiuterio užkarda įleidžia šį prievadą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>N1MM ir UDP serveris naudoja tą patį adresą ir prievadą %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>Duokite N1MM atskirą prievadą (paprastai 2333).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>Nustatymai nerasti: šis egzempliorius niekada nebuvo paleistas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>Vieną kartą paleiskite NBMODES su tuo pačiu --rig-name ir užpildykite nustatymus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>Atskaitos dar neįrašyta: ji įrašoma, kai NBMODES pirmą kartą normaliai uždaroma.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>Arba, kai viskas veikia, spauskite „Dabartinius nustatymus naudoti kaip atskaitą“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>Nuo %1 atskaitos skirtumų nėra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: buvo „%2“, dabar „%3“ (%4 atskaita).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>tuščia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>Jei stotis anksčiau veikė, šis pakeitimas yra pirmas įtariamasis.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>Radijas ir prievadai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>Garso plokštės</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>Kitos radijo programos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>Laikrodis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>UDP į žurnalo programas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>Kas pasikeitė?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>Stoties patikra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>Stoties patikra — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>Ši patikra tik skaito: nekeičia nustatymų, neatveria prievadų, neuždaro programų.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>Tikrinti iš naujo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>Dabartinius nustatymus naudoti kaip atskaitą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>Įrašo radijo, prievadų, garso ir UDP nustatymus (niekada slaptažodžių) kaip atskaitą „Kas pasikeitė?“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>Kopijuoti ataskaitą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>Žalių %1, geltonų %2, raudonų %3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>Radijas %1: iš čia negalima nustatyti ryšio rūšies (COM prievadas ar tinklas).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>Pilnai radijo patikrai atverkite ją iš programos (meniu „Pagalba“).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>PTT su %1 per radijo programą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>PTT su %1: prievado iš čia nustatyti negalima.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>PTT su %1, bet nėra jam skirto COM prievado.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>Pasirinkite PTT prievadą (Nustatymai › Radijas) arba kitą PTT būdą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>Vyksta siuntimas: patikra laukia jo pabaigos. Tada spauskite „Tikrinti iš naujo“.</translation>
     </message>
 </context>
 <context>
@@ -27747,6 +37082,14 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>%1 has no AP switch.</source>
         <translation>%1 neturi AP jungiklio.</translation>
+    </message>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>%1 neveikia: veikia %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>%1 neveikia.</translation>
     </message>
 </context>
 <context>
@@ -27791,6 +37134,1026 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Beselio metrika (siauri signalai)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>tik Q65, kiekvienu periodu: maždaug 1 s ilgiau, kai nieko nedekoduojama (3 s lėtame kompiuteryje)</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lengva</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>vidutinė</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>sunki</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>labai sunki</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>gerai</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>atsargiai</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>nerekomenduojama</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Visos CPU ir atmintį (RAM) apkraunančios parinktys vienoje vietoje. Kiekvienas langelis toks pat kaip įprastoje vietoje: ką pakeisite čia, paspaudus OK pateks ten. Apkrova = vidutinė VIENO seno kompiuterio branduolio dalis (seno kompiuterio branduolys maždaug vertas trečdalio šiuolaikinio i7 branduolio) ir MB RAM, pridedami, kai parinktis įjungta.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Matuojama dabar, kas 3 sekundes, kol atverta ši kortelė: NBMODES ir jos dekoderiai kartu, tie patys skaičiai kaip Pagalba › Ištekliai (RAM ir CPU).&lt;/p&gt;&lt;p&gt;Naudojama RAM = fizinė atmintis; rezervuota = programos rezervuota atmintis (taip pat tai, ką Windows laiko diske).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Lengvas profilis seniems kompiuteriams…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Išjungia sunkias parinktis, kurių QSO nereikia (gavus patvirtinimą su jų sąrašu). Pasirinkimai pateks į įprastas vietas paspaudus OK; „Atšaukti“ viską palieka, kaip buvo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Parinktis</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Apkrova</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>lengva: mažiau nei 3% seno branduolio ir mažiau nei 20 MB; vidutinė: 3-15% arba 20-60 MB; sunki: 15-40% arba 60-150 MB; labai sunki: virš 40%, virš 150 MB arba dar vienas dekoderio procesas kiekviename periode</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Vidutinė VIENO seno kompiuterio branduolio dalis procentais, pridedama, kai parinktis įjungta</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB RAM, pridedami, kai parinktis įjungta</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Senas kompiuteris</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Vertinimas senam kompiuteriui: 2 branduoliai, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Šis kompiuteris</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Vertinimas kompiuteriui, kuriame dabar veikia NBMODES</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Įprasta vieta: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Kada apkrauna: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Išmatuoti skaičiai (tyrimai 390-490, su i7, perskaičiuota senam branduoliui).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Skaičiai įvertinti pagal kodą.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Šis kompiuteris: %1 branduolių, %2 GB RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>senas ar mažas kompiuteris, sunkias parinktis palikite išjungtas</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>pakankamai stiprus daugeliui parinkčių</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Šis kompiuteris: nežinomas.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Įvertis su šiais pasirinkimais senam 2 branduolių kompiuteriui: apie %1% viso kompiuterio (%2% vieno branduolio) ir %3 MB RAM, FT8 dekoduojant.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Per daug: dekodavimai vėluos. Naudokite lengvą profilį.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Didelė: išjunkite kokią nors sunkią parinktį.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Neįskaičiuotos parinktys (būsena nežinoma): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Matuojama dabar (kaip Pagalba › Ištekliai): dar nėra.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Matuojama dabar (kaip Pagalba › Ištekliai): naudojama RAM %1 MB (%2% kompiuterio), rezervuota %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% kompiuterio</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Lengvas profilis jau naudojamas: nėra sunkių parinkčių, kurias išjungti.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Lengvas profilis seniems kompiuteriams</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Šios parinktys pasikeis:
+
+• %1
+
+Pakeitimas įrašomas nustatymuose paspaudus OK; „Atšaukti“ viską palieka, kaip buvo.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signalo valymas</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Dekoderis</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Papildomi dekoderiai ir vėlyvoji fazė</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Imtuvai ir serveriai</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Rodymas</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Tinklas, žurnalas ir failai</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Triukšmo slopintuvas NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Signalo eilutė › NB2; ☰ › Dekoduoti › Signalo valymas</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>kiekvieną periodą, bet tik kai garse yra impulsų; FT4 ir Q65 – antras pilnas dekodavimas</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Įjunkite tik esant tikram impulsiniam triukšmui. Q65 2 branduolių kompiuteryje dekoderio darbas gali padvigubėti.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC kompensacija (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Signalo eilutė › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>tik FT8, galutinis dekodavimas, tik kai lygis pasikeičia 2 dB ar daugiau</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP nešliams (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Dekoduoti › Signalo valymas</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>tik MSK144, kiekviename garso bloke</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2, tausojantis pingus (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Slėpti pastovius nešlius (išmokta kaukė)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Rodymas › Išvaizda › Krioklio ir spektro piešimas</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>kiekvienoje krioklio eilutėje</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart SDR I/Q signalui</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Failas › SDR priėmimo šaltinis…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>visada, kol SDR priima; daugiau esant dideliam diskretizavimo dažniui</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Jautrusis variklis (eksperimentinis)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Dekoduoti</translation>
+    </message>
+    <message>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; pats pristabdo, kai kompiuteris ties savo riba</translation>
+    </message>
+    <message>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: apie 45% daugiau.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 priekinė grandis (eksperimentinė)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>kiekvienas FT8 daugiagijis dekodavimas; pats pristabdo, kai kompiuteris ties savo riba</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodavimo gylis</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Signalo eilutė › Gylis; ☰ › Dekoduoti</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>kiekvienas dekodavimas: FT8 daugiagijis beveik nieko, daugiau FT4, Q65, JT65 ir MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Greitas</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Įprastas</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Gilus</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>FT8 palikite „Gilus“: ten jis beveik nieko nekainuoja.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 dekodavimo ciklai</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Dekoduoti › Parametrai › Dekodavimo ciklai</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>kiekvienas FT8 daugiagijis dekodavimas (1, 2, 3 ciklai = 3, 6, 9 praėjimai); apkrovos reguliatorius vieną pašalina, kai kompiuteris vėluoja</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 ciklas</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 ciklai</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 ciklai</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>FT8 dekodavimo ciklai tik klausant</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Dekoduoti › Parametrai › Dekodavimo ciklai › Tik klausant (TX išjungtas)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>tik su išjungtu TX: pakeičia aukščiau esančią eilutę</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Kaip aukščiau</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8 dekoderio jautrumas</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Dekoduoti › Parametrai › Dekoderio jautrumas</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>kiekvienas FT8 daugiagijis dekodavimas; apkrovos reguliatorius mažina pirmiausia jį</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Mažiausias</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Žemi slenksčiai</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Žemi slenksčiai + papildomas praėjimas</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8 dekoderio paleidimas</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Dekoduoti › Parametrai › Dekoderio paleidimas</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>kiekvienas FT8 periodas: „2-Stage“ ir „3-Stage“ prideda vieną ar du ankstyvus dekodavimus</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Anksti</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Vėlai</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8 kandidatų retinimas</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Dekoduoti › Kompiuterio galia › FT8 kandidatų retinimas</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>kiekvienas FT8 daugiagijis dekodavimas</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatinis</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Išjungta: visi kandidatai</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>40 bandomųjų periodų: 40% = 13% mažiau laiko, 0,2% mažiau dekodavimų.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Pritaikyti dekoderį kompiuteriui</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Dekoduoti › Kompiuterio galia</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>visada: kai kompiuteris vėluoja, mažina kandidatus, jautrumą ir ciklus, dekoduoja iki 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Įjungta</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Išjungta</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Palikite įjungtą: lėtame kompiuteryje būtent jis palengvina darbą.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP istorija</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Dekoduoti › AP ir vidurkinimas</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Naudinga ir pigi: tinka ir senam kompiuteriui.</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>kiekvienai silpnai AP eilutei; kelios užklausos į PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Įjungti AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>kiekvienas FT8 dekodavimas</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Plačiajuostė DX šaukinio paieška</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Dekoduoti › Parametrai</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>kiekvienas FT8 daugiagijis dekodavimas su įrašytu DX šaukiniu</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Dreifo atstatymas (nuo 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Dekoduoti › Dreifo atstatymas</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 nuo 144 MHz ir aukščiau, tik periodais, kai DX nedekoduojamas</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Atpažinti SuperFox įprastame FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Dekoduoti › Rūšis</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>dar vienas SuperFox dekodavimas kas 30 s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Jau įprastai išjungta kompiuteriuose, turinčiuose mažiau nei 4 gijas.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Vidurkinimas (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>tik Q65 ir JT65, kiekvieną periodą</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 keli FTOL (siauri langai)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>tik Q65, kiekvieną periodą: sustoja po 1-3 s, kai galite siųsti, po 4-12 s – tik klausant</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>Lėtame kompiuteryje paskutiniai langai praleidžiami: jie niekada nevėlina jūsų atsakymo.</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Vėlyvoji fazė (3-ias dekodavimas)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Dekoduoti › FT8/FT4 vėlyvoji fazė</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>kiekvieną FT8/FT4 periodą po galutinio dekodavimo; pati praleidžia, kai galutinis dekodavimas vėluoja</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Judriame diapazone mažiau nei 1% daugiau eilučių (6 valandos operatoriaus žurnalo).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Vėlyvoji fazė: MSHV variklis</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced</source>
+        <translation>Nustatymai › Išplėstiniai</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>kiekvieną periodą, tik įjungus vėlyvąją fazę</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Išjungus, jau įkeltas variklis lieka atmintyje iki paleidimo iš naujo.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX lygiagrečiai (palyginimas)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Įrankiai › Testai ir palyginimai</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>visada, kol atverta JTDX: visa programa, dekoduojanti kiekvieną periodą</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Tik testams.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV lygiagrečiai (palyginimas)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>visada, kol atverta MSHV: visa programa, dekoduojanti kiekvieną periodą</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 dekoderiai</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Dekoduoti › Meteoritinis ryšys › MSK144 dekoderiai</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>tik MSK144, prie kiekvieno pingo; daug daugiau, kai pingai tankūs</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatiškai (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Tik WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Tik MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Tik MSHV yra lengviausia, bet tada WSJT-X nebedekoduoja kiekvieno pingo realiu laiku.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Sumuoti vieno pingo kadrus (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>tik MSK144, pingams</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Palikite įjungtą: išjungus silpni pingai prarandami.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS ekranas: Auto (neuroninis tinklas)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS ekranas › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>kiekvieno MS periodo pabaigoje: iki 4 zonų dekoduojamos kaip spustelėjus</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS ekranas: realiuoju laiku</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS ekranas › Realiuoju laiku</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 su pingais: iki 12 pingų per periodą, po 2 bandymus</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Dekodavimas periodo pabaigoje ir spustelėjus lieka.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS ekranas: taip pat MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS ekranas › Taip pat MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>kiekviename garso bloke, FSK441, JTMS ir ISCAT su MS ekranu</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Viena pati užima daugiau nei vieną seną branduolį.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2-as dekoderis (N)</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Nustatymai › Išplėstiniai; ☰ › Dekoduoti › Meteoritinis ryšys</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>tik FSK441, kiekvieną periodą</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Dvigubas klausymas SDR + radijas</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>visada su įjungtu SDR: antras kanalas dekoduojamas kiekvieną periodą</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR antrasis kanalas</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>kiekvienas antrojo kanalo periodas</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Lengviau FSK441, sunkiau MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF platus klausymas (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Įrankiai › HF platus klausymas</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>kiekvieno kanalo kiekvienas periodas; su „Fill“ iki viso seno branduolio</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>Senam kompiuteriui daugiausia 2-4 FT8 kanalai; kiekviena papildoma rūšis kanale (FT4, FT2) kainuoja maždaug tiek pat.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>I/Q išvestis QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Įrankiai › MAP65 / QMAP iš SDR…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>kol atverta MAP65 ar QMAP</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI serveris kitoms programoms</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Įrankiai › Serveriai kitoms programoms</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>tik kol programa prisijungusi</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>rigctld serveris kitoms programoms</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>tik kai prašo kita programa</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Krioklio ir spektro piešimas</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>visada; su GPU vaizdo tvarkyklė užima 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatiškai (GPU, jei tinka)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Visada su GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Visada su CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Turint mažiau nei 6 GB RAM, „Automatiškai“ jau piešia su CPU.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Teksto piešimas</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Rodymas › Tekstas su FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>visada, kiekvieną piešiamą tekstą; pakeitimas įsigalioja kitą kartą paleidus</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Lango rodymas</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Rodymas › Pagrindinio lango išdėstymas</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>visada, kol ateina dekodavimai</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Glaustas</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 rodymas (esminis FT8)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Mane šaukiančios stotys po TX laukeliu</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Rodymas</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>visada, 4 kartus per sekundę</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Lėktuvų sklaida</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Priedai › Lėktuvų sklaida</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>kas 30 s, tik nuo 144 MHz ir aukščiau, ne QO-100</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Atnaujinti CALL3.TXT ir LoTW kasdien</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Failas › Sąrašai ir duomenų bazės</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>kartą per dieną: atsisiunčiama, sujungiama ir perrašoma, trumpam padidėjant atminties naudojimui</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Vienintelis didelis dienos pikas 4 GB kompiuteryje: galima išjungti ir retkarčiais atnaujinti ranka.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Užpildyti trūkstamus kvadratus iš G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>ne daugiau kaip viena užklausa per minutę</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Geltonas pabraukimas: mane priėmė (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Rodymas › Išvaizda › Jau dirbta</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>užklausa kas 10 minučių ir DM4X klasteris</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter klasteris</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>tik nustatymų faile (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>visada, kol prisijungta, tik įjungus geltoną pabraukimą</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>Spot į PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Nustatymai › Pranešimai</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>kiekviena dekoduota eilutė patenka į podėlį, paketas kas 2 minutes</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Siųsti dažnį ir rūšį į Cloudlog ar Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>užklausa per sekundę, kol keičiasi dažnis ar rūšis, kitaip viena per minutę</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: kas jus priėmė (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Priedai › Langai</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>tik WSPR: užklausa praėjus 5 minutėms po kiekvieno siuntimo</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Įrašyti WAV failus</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Failas › Saugoti</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>kiekvieną periodą: garso kopija įrašoma atskiroje gijoje</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nieko</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Saugoti dekoduotus</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Saugoti visus</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Lengva procesoriui; mažame diske saugokite tik dekoduotus.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Kasdienė žurnalo kopija (14 paskutinių dienų)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Failas › Žurnalas</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>kas valandą, tik jei žurnalas pasikeitė</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>Radijo CAT smulkiai išsamiame žurnale</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Failas › Išsamus žurnalas</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>visada, po paleidimo iš naujo: eilutė kiekvienai CAT apklausai</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Tik radijo problemai tirti.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Didesnis NBMODES ir jos dekoderių prioritetas</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Nustatymai › Papildomai › Lėtas kompiuteris</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>procesų patikra kas 10 s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Rekomenduojama senam kompiuteriui: antivirusinė ar naršyklė nebevėlina dekodavimų.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27802,12 +38165,192 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Pagal numatymą išjungta. Failas, Rodymas, Dekoduoti ir kiti meniu rodomi ir šalia ☰ Meniu mėlynoje juostoje, įprastame ir JTDX rodinyje. Jei visi netelpa, lieka tik ☰ Meniu.</translation>
     </message>
+    <message>
+        <source>Main window</source>
+        <translation>Pagrindinis langas</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>Automatiškai (paslėpta, kai lango plotis mažesnis nei 1100 px)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Visada rodoma</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>Visada paslėpta</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>Rūšių ir diapazonų eilutės:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rūšių ir diapazonų eilutės po mėlyna juosta viršuje (įprastas rodymas).&lt;/p&gt;&lt;p&gt;Paslėptos: abi eilutės dingsta, dekodavimai gauna aukštį, o mėlynoje juostoje atsiranda rūšių ir diapazonų sąrašai. Kurios rūšys ir diapazonai siūlomi, vis tiek renkamasi per Rodymas › Rūšių ir diapazonų mygtukai.&lt;/p&gt;&lt;p&gt;Automatiškai: paslėpta, kai langas siauresnis nei 1100 px, rodoma, kai platesnis. Čia ar ranka meniu „Rodymas“ atliktas pasirinkimas galioja bet kokiam pločiui.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>Lėtas kompiuteris</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Didesnis NBMODES ir jos dekoderių prioritetas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES ir dekoderis veikia „aukštesnio nei įprastas“ prioritetu, vėlyvoji dekodavimo fazė – „žemesnio nei įprastas“. Sename kompiuteryje antivirusinės patikra ar naršyklė nebevėlina dekodavimų.&lt;/p&gt;&lt;p&gt;Išjungta: viskas įprastu prioritetu, kaip anksčiau.&lt;/p&gt;&lt;p&gt;Kompiuteryje su 2 ar mažiau branduolių kyla tik NBMODES: dekoderiai lieka įprasto prioriteto, kad CAT programos nebadautų.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>Priėmimo lygis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>Automatiškai reguliuoti Vol RX (lygio matuoklis apie 30 dB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tik priimant: ne daugiau kaip vienas 3 dB Vol RX slankiklio žingsnis kas du periodus, kai vidutinis lygis lieka už 24-36 dB ribų. Periodai su siuntimu nepaisomi. Ne su TCI AGC parinktimi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>Įspėti, kai garso plokštės įvestis persotinta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pranešimas būsenos juostoje (ne dažniau kaip kas 5 minutes), kai daug atskaitų pasiekia pilną skalę prieš Vol RX. Vol RX to nepataisys: sumažinkite radijo USB/AF išvestį arba Windows įrašymo lygį.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>ALC kalibravimas su „Derinti“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>Norimas ALC rodmuo kalibravimo pabaigoje (Įrankiai › ALC kalibravimas su „Derinti“). Neviršykite 30 %: virš to NBMODES siuntimo metu pati mažina Vol TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>ALC tikslas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>Paleidžiama per Įrankiai › ALC kalibravimas su „Derinti“: ne ilgiau kaip 25 s siunčia nešlį (Tune) ir judina Vol TX. Reikia radijo, pranešančio ALC per CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>Papildomos UDP paskirtys</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Iki 3 papildomų programų, gaunančių tuos pačius UDP pranešimus kaip kortelės „Pranešimai“ UDP serveris (pvz. JTAlert, GridTracker ir žurnalas kartu, be grupinio siuntimo). Skaitinis adresas arba localhost, dvitaškis ir prievadas.&lt;/p&gt;&lt;p&gt;Naudojamos tik nustačius pagrindinį UDP serverį.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>Silpnos stotys (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>Kartoti mano RR73, kai kita stotis silpna</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Po pirmo mano RR73 (ar RRR) stočiai, kuriai siunčiau slenksčio ar žemesnį raportą, „Įjungti Tx“ lieka įjungta ir RR73 siunčiamas dar kartą, kad dėl pamesto RR73 QSO neliktų pusiau baigtas. Sustoja iškart, jei stotis siunčia 73 ar RR73, šaukia kitą ar šaukia CQ. Ne su Multi Answer, Fox ir Hound.&lt;/p&gt;&lt;p&gt;QSO į žurnalą įrašomas tik kartą, ties pirmu RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>Siųstas raportas ne didesnis kaip</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>papildomų RR73:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>IU8LMC programos Decodium 4.0 Core Shannon idėjos (GPLv3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>Nėra.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>Bus naudojama: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>Bus naudojama: %1 — nepaisoma (ne skaitinis adresas:prievadas arba daugiau kaip 3): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>nėra</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatiškai (paslėpta šiame mažame ekrane)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::listen::Panel</name>
     <message>
         <source>Receive options</source>
         <translation>Priėmimo parinktys</translation>
+    </message>
+    <message>
+        <source>Reception options</source>
+        <translation>Priėmimo parinktys</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Dekodavimas</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>kaip stipriai dirba dekoderis</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signalo valymas</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>keičia garsą prieš dekoderį</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Rodomos eilutės</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>neliečia nei garso, nei dekoderio</translation>
+    </message>
+    <message>
+        <source>SD decoder: always on</source>
+        <translation>SD dekoderis: visada įjungtas</translation>
     </message>
 </context>
 <context>
@@ -27830,6 +38373,2754 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>No notices yet.</source>
         <translation>Pranešimų dar nėra.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Praėjusių dienų nustatymai</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES saugo nustatymų kopiją už kiekvieną iš paskutinių 7 dienų, kai buvo naudojama. Grįžus pasikeičia radijas, garsas, profiliai ir visos parinktys; žurnalas ir ALL.TXT neliečiami.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Diena</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Šaukinys</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radijas</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Garso įvestis</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Pasirinkti nustatymai grįš kitą kartą paleidus NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Grįžti į šią dieną…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Palikti dabartinius nustatymus</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Prieš paskutinį grįžimą</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Šiandien, pirmas paleidimas (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Grįžti prie šių nustatymų: %1?
+
+NBMODES dabar užsidarys: atverkite ją iš naujo ir juos rasite. Dabartiniai nustatymai išsaugomi ir lieka šiame sąraše.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Uždaryti NBMODES ir grįžti</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Į nustatymų failą įrašyti negalima: niekas nepakeista.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Šio kompiuterio branduoliai: %1, atmintis: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Naudojant pilną FT8 dekoderį, dekodavimai gali vėluoti.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lengvas: maždaug ketvirtadalis darbo, maždaug 5 % mažiau dekodavimų perpildytame diapazone.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Pilnas: visi dekodavimai. Jei kompiuteris nespėja, NBMODES pats sumažina darbą.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Dabar naudojamas: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>pilnas</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lengvas</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>jūsų nustatymai</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Tai galite pakeisti bet kada: ☰ › Dekoduoti › Kompiuterio galia › Lengvas arba pilnas FT8 dekoderis…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lengvas arba pilnas FT8 dekoderis</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lengvas dekoderis</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Pilnas dekoderis</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Palikti kaip yra</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>Gerai</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Išsaugoti</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Išsaugoti viską</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Atidaryti</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Taip</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Taip &amp;visiems</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;e visiems</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Nutraukti</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Bandyti dar kartą</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignoruoti</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Atmesti</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pagalba</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Taikyti</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Atstatyti</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Atkurti numatytuosius</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>native CAT: PTT per CAT prievado RTS neveikia su aparatiniu Handshake, pasirinkite None</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>native CAT: radijas neprijungtas</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>native CAT: split radijuje nepalaikomas, pasirinkite „Fake It“ padalytąjį režimą</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>native CAT: radijuje įjungtas split ir jis atsisako jį išjungti</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>MS makrokomandos (kaip MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>Makrokomandos pagal regioną:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Regionas %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>JTMS, FSK441, ISCAT, JT6M makrokomandų parinktis:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Raportas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Kvadratas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ ir eilės numeris</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Mano šaukinys = %M   Jo šaukinys = %T   Raportas (RST ar RSQ) = %R
+4 ženklų kvadratas = %G4   6 ženklų kvadratas = %G6
+Atsitiktinis QRG = %QRG   Eilės numeris = %N
+Mano priesaga = %O   Jo priesaga = %H
+Skiriamasis skaitmuo + mano priesaga = %SO   Skiriamasis skaitmuo + jo priesaga = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Nustatyti numatytąsias makrokomandas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>JTMS, FSK441, ISCAT, JT6M makrokomandos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>MSKMS makrokomandos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>Makrokomandų naudojamos reikšmės</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R su „RSQ ir eilės numeris“: įskaitomumas 1-5, stiprumas ir kokybė 1-9 (kaip MSHV, numatyta 599).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>TX RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N, siunčiamas 3 skaitmenimis (001); didėja vienetu su kiekvienu įrašytu QSO su „RSQ ir eilės numeris“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>Eilės numeris:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>skalė</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: 3 kHz skaitmenys, kur klausote (pvz. 370 dažniui 144.370). Tuščia: dabartinio dažnio kHz skaitmenys.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES turi šešias Tx eilutes: Tx7 (CQ su QRG, kaip MSHV) laikoma čia; norėdami šaukti CQ su QRG įdėkite tą makrokomandą į Tx6. Automatinė NBMODES seka seka šių makrokomandų pranešimus (raportą, RSQ ar kvadratą).</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>Tai netinkamas kompiuterio vardas ar IP adresas.</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>Šis IPv4 adresas netinkamas: reikia keturių skaičių nuo 0 iki 255, pvz. 192.168.1.10.</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>Šis IPv6 adresas netinkamas.</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>IPv6 adresą rašykite laužtiniuose skliaustuose: [adresas]:prievadas.</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>Adresą rašykite be laužtinių skliaustų.</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>Prievadas turi būti skaičius nuo 1 iki 65535.</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>Čia rašykite tik adresą; prievadui yra atskiras laukas.</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>Trūksta serverio vardo ar adreso.</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>Čia reikia IP adreso: vardai neveikia (šis kompiuteris: 127.0.0.1).</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>Tai multicast grupė: čia reikia vieno kompiuterio adreso.</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>Ši multicast grupė nepalaikoma (dviprasmiškas Ethernet adresas). Pasirinkite kitą, pvz. 239.255.0.1.</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>Šiuo adresu nieko siųsti negalima.</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>Po # įrašykite imtuvo numerį, pvz. #2.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Jei serveris įjungtas, jis pats pasileidžia iš naujo su naujais parametrais. Siuntimas ir TX garsas iš kitų programų lieka užblokuoti.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Siųsti RX garsą jo prašančioms programoms</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Numatyta 41001. Ne radijo TCI serverio prievadas (ExpertSDR 40001, Thetis 50001) ir ne rigctld serverio.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Prievadas:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Tik šis kompiuteris (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Vietinis tinklas (namų tinklo kompiuteriai)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Saugiausia – tik šis kompiuteris. Vietinis tinklas leidžia prisijungti ir žurnalui ar skimeriui kitame namų kompiuteryje.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Klausyti:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Įspėjimas: kiekvienas jūsų vietinio tinklo kompiuteris gali prisijungti be slaptažodžio, gauti RX garsą ir, jei žemiau leista, keisti dažnį. Vieši adresai atmetami, bet niekada neatverkite šio prievado maršrutizatoriuje. Windows gali paprašyti praleisti NBMODES pro ugniasienę: leiskite tik privatiems tinklams.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Programos, prašančios audio_start, gauna NBMODES priimamą garsą jų pasirinktu formatu.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Tik skaityti (dažnis, rūšis, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Skaityti ir keisti dažnį</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Abiem atvejais siuntimas, TX garsas, rūšis ir split lieka NBMODES.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16 bitų sveikasis</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24 bitų sveikasis</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32 bitų sveikasis</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32 bitų slankiojo kablelio</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Numatytasis garsas:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Formatas, kurį programa gauna, kol nepaprašo kito. Dauguma TCI programų pasirenka savo; 48000 Hz, 32 bitų slankusis, stereo – ExpertSDR formatas.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Prievadas %1 nėra tarp %2 ir %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Prievadas %1 yra radijo TCI serverio prievadas: pasirinkite kitą (numatyta 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Prievadą %1 jau naudoja NBMODES rigctld serveris.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Prievadą %1 jau naudoja kita šio kompiuterio programa.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI serveris kitoms programoms (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI serveris kitoms programoms (ws://%1:%2, vietinis tinklas)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <location filename="../widgets/NbmSafeResult.hpp" line="1"/>
+        <source>Not enough memory</source>
+        <translation>Nepakanka atminties</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 ([USB 2] prievadas)</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>tuščia = automatinė paieška</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR per tinklą (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Stereo garso plokštė (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV failas</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 ir QMAP iš SDR</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Imtuvas</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Siūlomo dažnio pakanka: didesnis tik ima daugiau CPU</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Diskretizavimo dažnis</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Naršyti…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>DLL langas</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Parodo DLL langą, kuriame nustatomas stiprinimas ir antena</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Diapazonas</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Centras</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 ir QMAP priima 43 kHz žemiau ir aukščiau</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Eterio dažnis minus imtuvo dažnis: 116 su 144 į 28 MHz transverteriu. 0 = be transverterio</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Transverterio generatorius (0 = nėra)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programos</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>Atverti QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>Atverti MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>Siųsti I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Siunčia 96 kHz I/Q aplink centrą į MAP65 ir QMAP, kol viena jų atverta, net uždarius šį langą. Įsijungia pati, kai jas atveriate iš čia</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Fiksuotas lygis Saulės ir Mėnulio triukšmui matuoti</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Įprastai lygis seka triukšmą, todėl MAP65 ir QMAP visada dirba geriausiai, bet jų rodomas triukšmas nesikeičia</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>Šis</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>Kitas, IP adresas:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Kompiuteris</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>Failas ar DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Garso plokštė</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresas</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>imtuvas %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>per aukštai šiam diapazonui</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>Tame kompiuteryje: įvestis iš tinklo, prievadas %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>Atverta</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Jau atverta (arba prievadą %1 naudoja kita programa)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>Jos stotys patenka į „Active Stations“ tik kai NBMODES yra Q65</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 jau atverta, bet ne iš čia: uždarykite ir paspauskite vėl</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>Nerasta NBMODES aplanke</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>Nepasileido: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>Atveriama…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Paruošta</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Išjungta: pasileidžia atvėrus MAP65 ar QMAP.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Paruošta: imtuvas atsiveria kartu su MAP65 ar QMAP.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Įrašykite kito kompiuterio IP adresą, pvz. 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>Veikia: %1, %2, centras %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, triukšmas %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 paketų/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>Failas › SDR priėmimo šaltinis</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>DLL lange</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= adrese</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Triukšmas per mažas: padidinkite imtuvo stiprinimą (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Triukšmas per didelis: sumažinkite imtuvo stiprinimą (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 duoda tik %2: MAP65 ir QMAP reikia bent 96 kS/s. Pasirinkite didesnį diskretizavimo dažnį.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>Norėdami bandyti vėl, paspauskite „Atverti MAP65“ arba „Atverti QMAP“.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES siunčia: imtuvas atsivers, kai tik baigs.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>Radijas neatsako (CAT): NBMODES nežino jo dažnio ir į MAP65 bei QMAP nieko nesiunčia.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>Radijas neprijungtas (CAT): šis dažnis gali būti neteisingas.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Už diapazono ribų: radijas yra %1. Nustatykite %2, ne toliau kaip %3 kHz.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Už diapazono ribų: imtuvas yra %1 ir nepasiekia %2. Jį naudoja arba pagrindinis priėmimas, arba HF platus klausymas, arba trūksta transverterio generatoriaus.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>Kito kompiuterio adresas netinkamas: įrašykite jo IP adresą.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>Laukiama imtuvo atskaitų…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Pasirinkite savo imtuvo ExtIO DLL: ją pateikia gamintojas (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Failo nėra.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1 bitų DLL: NBMODES ją atveria tiesiogiai.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32 bitų DLL: NBMODES ją atveria su programa nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32 bitų DLL: jai reikia NBMODES programos nbm-extio32.exe, kurios trūksta. Įdiekite NBMODES iš naujo.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64 bitų DLL: jai reikia 64 bitų NBMODES.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>Šis failas nėra šio kompiuterio DLL.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>SDRplay API rasta.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>SDRplay API nerasta: įdiekite SDRplay API 3.x iš %1, tada grįžkite čia.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>I/Q tvarkyklė rasta (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll nerasta: įdiekite Icom USB I/Q paketą (NBMODES aplankas drivers\icom-ic7610-usb-iq).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Pats IC-7610 priima tik HF ir 50 MHz: šiam diapazonui žemiau įrašykite transverterio generatorių.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Laikykite radijo Main ne toliau kaip %1 kHz nuo %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Centras yra radijo centras: nustatykite jį (DDS) ne toliau kaip %1 kHz nuo %2.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Pirma paleiskite rtl_tcp. Be adreso: šis kompiuteris, prievadas 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Pirma paleiskite SpyServer. Be adreso: šis kompiuteris, prievadas 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Įrašykite garso plokštės pavadinimą ar jo dalį.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES šio imtuvo nederina: jo programa nustatykite %1.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>I/Q įrašas, skirtas testams: norėdami naudoti MAP65 ir QMAP, pasirinkite tikrą imtuvą.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>Šis imtuvas MAP65 ir QMAP per siauras: pasirinkite kitą.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Stotis</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotatorius</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Dabar</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Azimutas</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Sukti</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stabdyti</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Galios matuoklis (iš radijo)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Galia</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Rotatorius išjungtas.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotatoriaus nustatymai…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Stiprintuvo ir antenų jungiklis: kitame etape.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Rotatorius neatsako: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>Į DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Ilguoju keliu (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>DX nepasirinktas</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, kvadrato nėra</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Rodmenys išjungti: Nustatymai › Radijas › „Read and display PWR and SWR“.</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Reikšmės tik TX metu. ALC, jei radijas ją siunčia.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>Club Log atmetė prisijungimo duomenis: patikrinkite</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>prieš atsisiųsdami vėl palaukite kelias minutes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>bandymo režime nėra serverio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>mano šaukinys nenustatytas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>trūksta Club Log prisijungimo duomenų</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>tinklo klaida %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>atsakymas nesuprastas (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>Club Log atmetė (HTTP %1): patikrinkite prisijungimo duomenis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>Atsisiunčiama…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>Paskutinis atsisiuntimas: %1 UTC — %2 DXCC dirbta, %3 patvirtinta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>Niekada neatsisiųsta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>Paskutinis bandymas: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(saugoma sistemos raktų saugykloje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>Club Log DXCC būsena ir Telegram įspėjimai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>Club Log DXCC būsena ir Telegram įspėjimai…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>DXCC būsena iš Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>Atsisiųsti DXCC būseną iš Club Log (paleidžiant ir kas 6 valandas)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>Dirbti ir patvirtinti DXCC pagal diapazonus, įskaitant popierines QSL ir QSO, atliktus kitomis programomis, sujungti su vietiniu žurnalu ATNO ir naujo diapazono įspėjimams. Naudojami žurnalo įkėlimo Club Log prisijungimo duomenys (el. paštas, programos slaptažodis, API raktas) arba Club Log API žetonas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>Atsisiųsti dabar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>Club Log prisijungimo duomenys…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>Telegram įspėjimai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>DXCC įspėjimus siųsti į Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>Naujas DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>DXCC naujas diapazone</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (iš @BotFather)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>jūsų naudotojo numeris arba @kanalas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>Boto žetonas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Pokalbio ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>Sukurkite botą su @BotFather ir vieną kartą nusiųskite jam žinutę; pokalbio ID yra jūsų Telegram naudotojo numeris. Žetonas saugomas tik sistemos raktų saugykloje, niekada nustatymų faile ar žurnale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>Išbandyti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>Pamiršti žetoną</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>Nėra sistemos raktų saugyklos: duomenys galioja tik šį seansą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>Žetonas pašalintas iš raktų saugyklos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>Boto žetonas netinkamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>Pokalbio ID netinkamas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>Bandymo režime nėra Telegram serverio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>Siunčiama…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>Bandomasis pranešimas: DXCC įspėjimai ateis čia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>Testas: pranešimas išsiųstas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>Testas nepavyko: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>Club Log prisijungimo duomenys (sistemos raktų saugykla)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>El. paštas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>Programos slaptažodis:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>Programos API raktas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API žetonas (cl_…, nebūtinas):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>Tie patys duomenys naudojami QSO įkėlimui į Club Log. Tušti laukai palieka saugomą reikšmę.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>Sistemos raktų saugykla nepriėmė prisijungimo duomenų.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>Sistemos raktų saugykla nepriėmė boto žetono.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>Telegram įspėjimams reikia galiojančio boto žetono ir pokalbio ID.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>netinkamas boto žetonas ar pokalbio ID</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>eilė pilna, bandykite vėliau</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>išsiųsta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>tinklo klaida %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>bandymo režime nėra serverio</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>Laukti</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES neatsako</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>Siuntimas sustabdytas (PTT ir garsas atleisti). Pats neprasidės: kai NBMODES atsigaus, „Įjungti TX“ bus išjungta.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>ĮSPĖJIMAS: bandžiau sustabdyti siuntimą, bet radijas to nepatvirtino. Dabar ranka perjunkite radiją į priėmimą.</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES neatsako %1 s.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Parengiau pagalbos paketą:
+%1
+Nusiųskite jį IC8TEM su keliais žodžiais, ką darėte.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>Nepavyko parengti pagalbos paketo (meniu „Pagalba“, kai NBMODES vėl veiks).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>ĮSPĖJIMAS: radijui buvo liepta siųsti. Prieš užsidarydama NBMODES bando atleisti PTT; jei radijas lieka siuntime, ranka perjunkite jį į priėmimą.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>Uždaryti programą?
+
+Uždaryti: NBMODES užsidaro dabar (paskutiniai lango, diapazono ir rūšies pakeitimai gali būti neįrašyti).
+Laukti: duoti daugiau laiko; šis pranešimas dings pats, jei NBMODES atsigaus.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>Nepavyko patvirtinti, kad PTT atleista: radijas gali vis dar siųsti.
+
+Dabar ranka perjunkite radiją į priėmimą (arba išjunkite).</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>Negalima įrašyti %1</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>nustatymai, be slaptažodžių, API raktų, žetonų ir el. pašto adresų</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>programos versija, Windows, RAM, CPU, ekranai, garso plokštės, radijas ir prievadai</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>išsamaus žurnalo parinktys</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>gedimo atminties momentinė kopija (ką programa darė tuo metu)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>Atminties kopija yra išimtis: jos negalima išfiltruoti ir joje gali būti atminties dalių, įskaitant slaptažodžius.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Įtraukti gedimo atminties kopiją (joje gali būti slaptažodžių)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>gedimo ataskaita</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>išsamus žurnalas</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1, tik paskutiniai %2)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>Neįtraukta: ADIF žurnalas, WAV įrašai, ALL.TXT, duomenų bazė, slaptažodžiai ir raktai. Jūsų Windows naudotojo aplankas rašomas kaip %USERPROFILE%. Niekas nesiunčiama: failą siunčiate jūs.</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>Pagalbos paketas</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>.zip failas, kurį reikia nusiųsti IC8TEM, kai kas nors neveikia. Jame bus:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>Failas: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>Keisti aplanką…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>Sukurti paketą</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>Pagalbos paketo aplankas</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>Paruošta. Nusiųskite šį failą IC8TEM (niekas neišsiųsta):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Atverti aplanką</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>Rengiamas pagalbos paketas…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>neįskaitomas atsakymas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: atsisiųsti nepavyko</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: netinkamas failas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (naujų %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (naujų %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>šaltiniai nepasiekiami arba per maži: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>iš ankstesnio CALL3.TXT: %1 (+%2 su 6 ženklais)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>eteryje sužinoti kvadratai: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>pataisyti kvadratai: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>nepavyko įrašyti CALL3.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 šaukinių — %2. Ankstesnis yra CALL3.bak.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Diapazonų kaitos klausymas (tik RX)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>Klausymui be priežiūros (pvz. naktį, su spot į PSK Reporter): diapazonas keičiamas kas N periodų, parenkant pagal naktį, dieną ir pilkąją liniją jūsų kvadrate. SQ5WBW BANDHOPPER idėja.</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>naktis</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>saulėtekio pilkoji linija</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>diena</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>saulėlydžio pilkoji linija</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>Kvadratas %1: šiandien saulė nepateka arba nenusileidžia. Dabar: %2.</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>Kvadratas %1: saulėtekis %2 UTC, saulėlydis %3 UTC. Dabar: %4.</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Nustatymai › Bendri įrašykite savo kvadratą: jo reikia saulėtekiui ir saulėlydžiui.</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>Periodų kiekviename diapazone</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>Pilkoji linija apie saulėtekį ir saulėlydį</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>Naktis</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Saulėtekis</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Diena</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>Saulėlydis</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>Kol veikia klausymas keičiant diapazonus, siuntimas užblokuotas: „Įjungti Tx“, „Derinti“ ir CQ išjungti. Diapazonas keičiamas tik po paskutinio periodo dekodavimo, niekada siuntimo metu.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>QSO atmestas: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>Praleisti CQ</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>Kas šaukė CQ ir nėra žurnale tame diapazone (renkama tik kol atvertas šis langas, ne daugiau kaip %1). Dukart spustelėjus: pakviesti, kaip dukart spustelėjus dekoduotą eilutę.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Šaukti</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Diapazonas</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>Girdėta</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>Paskutinį kartą</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Išvalyti</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n stotis</numerusform>
+            <numerusform>%n stotys</numerusform>
+            <numerusform>%n stočių</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>Rūšys</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Vardas (žurnalas)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Nerasta: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>Vardas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>Adresas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>El. paštas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>QRZ.com prieiga…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>QRZ.com XML prenumeratos naudotojas ir slaptažodis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>QRZ.com prieiga</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Vardas, adresas ir kvadratas gaunami iš QRZ.com XML paslaugos, kuriai reikia QRZ.com XML prenumeratos. Slaptažodis saugomas sistemos raktų saugykloje, niekada nustatymų faile.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>jūsų šaukinys QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>įrašytas – palikite tuščią, kad liktų</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com slaptažodis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>Naudotojas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>Slaptažodis:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>Tuščias naudotojas ir „Saugoti“: QRZ.com prieiga pašalinama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>Sistemos raktų saugykla nepasiekiama: slaptažodžio įrašyti negalima.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>Pašalinti prieigą</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>Daugiau: Rodymas › Šaukinio informacija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH prieiga…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com (nemokamas) naudotojas ir slaptažodis, naudojamas, kai QRZ.com nesukonfigūruotas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH prieiga</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Vardas, adresas ir kvadratas gaunami iš HamQTH.com (nemokama paskyra), naudojama, kai QRZ.com nesukonfigūruotas. Slaptažodis saugomas sistemos raktų saugykloje, niekada nustatymų faile.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>jūsų naudotojo vardas HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH slaptažodis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Tuščias naudotojas ir „Saugoti“: HamQTH prieiga pašalinama.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>nesukonfigūruota</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>nėra atsakymo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>HamQTH prieiga atmesta: %1</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: naujas %2 (dirbta %3, patvirtinta LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: naujas %2 (dirbta %3, nepatvirtinta)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: patvirtinta LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: dirbta %2, nepatvirtinta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC dirbta %1, patvirtinta LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: naujas DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m jonosferos sklaida (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP jonosferos sklaida (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m jonosferos sklaida (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m ir 2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1,25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz troposferos ir lietaus sklaida (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Lėktuvų sklaida (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>TX signalas siekia %1 Hz: virš ~%2 Hz radijo SSB filtras nupjauna viršutinius tonus, sumažinkite Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 su 15 s virš 5 GHz: lėktuvų sklaidos Dopleriui reikia Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>15 s periodai EME nerekomenduojami: naudokite 60 s</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz šiam kompiuteriui platus: dekodavimas trunka ilgiau, paprastai pakanka 100-200 Hz</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>Ieškoti nustatymuose (pvz. PTT, nuoseklusis prievadas, UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>Įrašykite vieną ar kelis žodžius: sąraše rodomi atitinkantys nustatymai; pasirinkite vieną – atsivers jo kortelė ir laukas sumirksės.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(nieko nerasta)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>Dekodavimų istorija (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>šaukinys (visas žodis) arba pranešimo žodžiai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>Šaukinys ar tekstas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>Visi diapazonai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>Diapazonas:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>Tuščia = visos rūšys. „Q65“ randa ir Q65-60A, Q65-30B...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>Rūšis:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>Nuo (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>iki:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>Tik priimtos eilutės</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>Ieškoti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>Eksportuoti CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>ALL.TXT skaitomas tik paspaudus „Ieškoti“.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>Diapazonas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>Rūšis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>Pranešimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>Aplanke %1 nėra ALL.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>Stabdyti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>Ieškoma…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>Rasta %1 eilučių %2 failuose, perskaityta %3 eilučių</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — rodomos: paskutinės %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — nuo %1 iki %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — geriausias signalas %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (sustabdyta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>Eksportuoti CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV failai (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>Negalima įrašyti %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>%1 eilučių įrašyta į %2</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: DAX kanalas, kurį SmartSDR priskiria jūsų slice, turi būti „DAX RX“ įrenginio kanalas, o DAX įrenginys neturi būti numatytasis Windows garso įrenginys.</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>Rasta SmartSDR DAX garso plokščių: %1.</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: DAX garso plokštės nerastos. Paleiskite SmartSDR ir DAX, tada spauskite „Atnaujinti“.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>Atstumo vienetas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>Kilometrai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>Mylios</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(tas pats langelis kaip „Bendri“)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>Makrokomandos pagal regioną</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Regionas %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makrokomandų parinktis JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Raportas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Kvadratas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ ir eilės numeris</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>TX RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ, siunčiamas su „RSQ ir eilės numeriu“ (%R), kaip MSHV: R 1-5, S ir Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>Numeris</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>Eilės numeris (%N); didėja vienetu su kiekvienu QSO, įrašytu su „RSQ ir eilės numeriu“</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Makrokomandų parinktis MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>Veiklos tipas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>Standartinė</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Field Day apsikeitimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Roundup apsikeitimas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>Tas pats pasirinkimas kaip Išplėstiniai › Specialioji veikla (vienas nustatymas, dvi vietos). Fox ir Hound lieka programoje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>Vietos žymekliai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Mano šaukinys = %M   Jo šaukinys = %T   Raportas (RST ar RSQ) = %R   4 ženklų kvadratas = %G4
+6 ženklų kvadratas = %G6   Klausymo dažnis (QRG) = %QRG   Eilės numeris = %N
+Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %SO   Skiriamasis skaitmuo + jo priesaga = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>Sukurti pranešimus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>Vėl parodo makrokomandų pranešimus su K1ABC kaip kita stotimi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>JTMS, FSK441, ISCAT, JT6M makrokomandos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Nustatyti numatytąsias makrokomandas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Makrokomandos MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>Su Fox ar Hound pranešimus sudaro programa.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>Eilutė lieka tuščia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>Kai kurie ženklai nesiunčiami FSK441, JT6M, JTMS ar ISCAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 tuščia: eilutė lieka tuščia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 netinka FT8 formatui: tampa laisvu tekstu ir „Auto Seq“ jo neatpažįsta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 netinka FT8 formatui: tampa 13 ženklų laisvu tekstu („%2“) ir „Auto Seq“ jo neatpažįsta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 yra standartinis pranešimas, bet ne tokios rūšies, kokios reikia šiai eilutei (Tx2 raportas, Tx3 R + raportas, Tx4 RRR ar RR73, Tx5 73, Tx6 ir Tx7 CQ): „Auto Seq“ čia jo neatpažįsta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>Galite įrašyti, bet pagrindiniame lange Tx eilutė lieka apibrėžta raudonai ir prieš siunčiant rodomas įspėjimas.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet klasteris</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Komanda:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>pvz. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Siųsti</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Sustabdyti slinkimą</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Dukart spustelėjus „DX de“ eilutę: QSY ir DX šaukinys, niekada TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Išvalyti</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(laukiama ryšio)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>prisijungta</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>atsijungta</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Atsijungti</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Prisijungti</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(paslėpta)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Lėktuvų duomenys</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Lėktuvų duomenys: apsikeitimas su airplanes.live, VHF e Superiori ir OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Paslauga</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Užklausa</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Laikas</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Baitai</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Likęs limitas</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Klaida</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Kodas</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Skrydis</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipas</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Padėtis</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Aukštis, pėd.</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Greitis, mzg.</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Kursas</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Amžius</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultatas</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Kontrolinė lentelė</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Gautas tekstas</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live ir OpenSky naudoja HTTPS: duomenys keliauja šifruoti, bet programa juos skaito atvirai (paprastas JSON). VHF e Superiori naudoja HTTP: niekas nešifruojama. Vienintelis neįskaitomas dalykas – OpenSky prieigos žetonas; žetonai, slaptažodžiai ir slapti duomenys čia visada paslėpti.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Tik naudoti</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stabdyti</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Palikti, kas rodoma; nauji apsikeitimai nepridedami</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Išvalyti</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>Laukiama kito apsikeitimo (kas 30 s, kol įjungta lėktuvų sklaida).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(tuščias atsakymas)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… nukirpta ties 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>naudota</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>naudota: langas %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>atmesta: nėra padėties</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>atmesta: ant žemės</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>atmesta: nėra aukščio</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>atmesta: žemiau 5000 pėd.</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>atmesta: lėčiau nei 60 mzg.</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Lėktuvų nėra: tuščias atsakymas</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Lėktuvų nėra: atsakymo negalima perskaityti (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>Atsakyme lėktuvų: %1, langams panaudota %2%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (rodoma pirmųjų %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: lėktuvų šaltinis</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: lėktuvų šaltinis (AirScout .feed failas)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Neimportuota.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Importuota: serveris %1, naudotojas %2, slaptažodis %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>trūksta</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Naudojamas tik kaip atsarginis: kai airplanes.live neatsako 2 minutes, tada OpenSky. Slaptažodis saugomas tik sistemos raktų saugykloje, niekada nustatymuose ar žurnale.&lt;br&gt;&lt;b&gt;Įspėjimas:&lt;/b&gt; šis serveris naudoja HTTP be šifravimo, todėl slaptažodis tinklu keliauja įskaitomas. Nenaudokite slaptažodžio, kurį naudojate kitur.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Importuoti .feed failą…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Pašalinti</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>VHF e Superiori feed failas</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>AirScout feed (*.feed);;Visi failai (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Failo negalima perskaityti.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Tai netinkamas Virtual Radar Server .feed failas (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>trūksta naudotojo</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Importuota. .feed failo NBMODES nebereikia; laikykite jį privačiai.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Importuota tik šiam seansui: nėra sistemos raktų saugyklos.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Lėktuvų sklaida išjungta (Priedai › Lėktuvų sklaida): apsikeitimo nėra.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Lėktuvų sklaida veikia nuo 144 MHz: šiame diapazone apsikeitimo nėra.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Lėktuvų sklaida pristabdyta QO-100: apsikeitimo nėra.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Trūksta mano kvadrato (Nustatymai): apsikeitimo nėra.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>Trūksta DX kvadrato: apsikeitimo nėra, kol neįvestas DX kvadratas.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Apsikeitimas kas 30 s. Eilė: airplanes.live, tada VHF e Superiori, tada OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Apsikeitimas kas 30 s. Eilė: airplanes.live, tada OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>Paryškinti šaukinius, kvadratus ir šalis</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>Atitinkantys dekodavimai visuose rodymuose rašomi pasvirusiomis didžiosiomis raidėmis žemiau pasirinkta spalva. Mane šaukiančios eilutės lieka raudonos.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>Sąrašas įjungtas</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Šaukiniai</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>Atskirkite kableliais ar tarpais; * = bet kokie ženklai, pvz. 3Y*, */P. IC8TEM atitinka ir IC8TEM/P bei EA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Kvadratai</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>Pranešime parašytas kvadratas, pvz. JN*, KN05. 6 ženklų kvadratas atitinka ir savo 4 ženklų kvadratą, nes FT8 pranešimuose tik 4 ženklai</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>Šalys</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Pavadinimai kaip DXCC sąraše arba priešdėliai, atskirti kableliais, pvz. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>Spalva…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Paryškintų dekodavimų spalva</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>Kaip atrodo paryškintas dekodavimas</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Signalas</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Eilutės</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtrai</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Apeiti</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Daugiau…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Gylis</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodavimo gylis</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Daugiau (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Visos kitos priėmimo parinktys; skaičius rodo, kiek skiriasi nuo numatytųjų</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Palydovai: QO-100 dabar diapazonas kaip kiti, pilnas dupleksas, jei radijas gali. Naujas RS-44 diapazonas FT4 su automatiniu Dopleriu (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>Dviejų rūšių profiliai: lengvieji, kaip anksčiau, ir pilnieji, keičiantys ir radiją, garsą bei visus nustatymus (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>Stoties keitimas skrendant FT8: jūsų spustelėjimas iškart eina į eterį, be 4,5 sekundės ribos. Su įjungta Multi Answer spustelėta stotis eina pirma (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Žurnalas: Multi Answer QSO galima įrašyti be „Įrašyti QSO“ lango, taip pat į atskirą ADIF failą (DK5EW). NBMODES gali skaityti kitos programos žurnalą, kad žinotų, ką jau dirbote (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Radijas ar garsas neatsako: stebėjimas vis tiek įsijungia, garso plokštė pati pasileidžia iš naujo, o pranešimai matomi visuose rodymuose (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>Visuose rodymuose: mygtukas „Išvalyti DX“, praleistas Tx1 lieka praleistas, krioklio RX ir TX linijos, kaip norite (CE3SX). F1 atveria NBMODES vadovą su teksto paieška.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO ir IC-7610 taip pat MAP65 ir QMAP. Q65: pataisyti signalų raportai ir klausymas keliais siaurais langais kartu (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: pataisytos mūsų rastos NBMODES savaiminio užsidarymo priežastys (DV6YDG, IK0LYL). Jei vis dar pasitaiko, atsiųskite mums macOS ataskaitą.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Lengvesnė: MSHV dekoderiai naudoja apie 30% mažiau CPU su tais pačiais dekodavimais, o Decodium paleidžiamas tik kai reikia.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>Įrašyti WAV failai dabar tikrai ištrinami po 7 dienų. Norėdami juos laikyti: ☰ › Failas › Saugoti › Laikyti įrašytus WAV failus › Visada.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>Kitos programos ADIF</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>NBMODES žurnalas dar tuščias. Ar jūsų QSO jau yra WSJT-X, JTDX, MSHV ar jūsų stoties žurnale?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES gali naudoti ir tą ADIF failą „jau dirbta“, spalvoms, naujiems DXCC ir kvadratams, filtrams, Multi Answer ir medžioklei.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Kitos programos ADIF failas</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Pasirinkti failą…</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Naudoti: failas tik skaitomas, niekada nekeičiamas. Nauji QSO patenka tik į NBMODES žurnalą, o šio failo QSO niekada nesiunčiami į Club Log, eQSL, LoTW ar kitas paslaugas.
+Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikartojimų.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Šis klausimas užduodamas tik kartą. Jį vėl rasite: Failas › Žurnalas ir Nustatymai › Žurnalas ir LoTW.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Naudoti</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>Importuoti</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>Ne, ačiū</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Daugiau nenaudoti</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Visi failai (*)</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Tai NBMODES žurnalas: jis jau naudojamas.</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>Šiame kompiuteryje kitos programos žurnalo nerasta: pasirinkite ADIF failą.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Failo dabar nėra. NBMODES jį perskaitys, kai tik vėl atsiras.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, paskutinį kartą įrašyta %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>Dabar naudojama.</translation>
     </message>
 </context>
 </TS>

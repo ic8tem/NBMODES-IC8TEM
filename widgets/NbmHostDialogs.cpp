@@ -39,7 +39,6 @@
 #include <cstring>
 #endif
 
-extern "C" int nbm_sldpc_avx2_c ();
 
 namespace nbm
 {
@@ -116,7 +115,7 @@ namespace nbm
 
   QString HostProfile::key () const
   {
-    return QStringList {cpu, QString::number (cores), avx2 ? "avx2" : "sse2", os, screens, QString::number (ramMB / 512), gpuName ()}.join ('|');   // voce 462: senza sonda OpenGL
+    return QStringList {cpu, QString::number (cores), os, screens, QString::number (ramMB / 512), gpuName ()}.join ('|');   // voce 462: senza sonda OpenGL
   }
 
   qint64 totalRamMB ()
@@ -151,7 +150,6 @@ namespace nbm
     h.ramMB = totalRamMB ();
     h.cpu = cpuBrand ();
     h.cores = QThread::idealThreadCount ();
-    h.avx2 = nbm_sldpc_avx2_c () != 0;
     h.os = QSysInfo::prettyProductName ();
     h.kernel = QSysInfo::kernelType () + ' ' + QSysInfo::kernelVersion ();
     QStringList s;
@@ -181,7 +179,8 @@ namespace nbm
   {
     if (!interactiveSession () && !force) return;
     auto const h = detectHost ();
-    auto const saved = settings ? settings->value ("NBM/HostProfile").toString () : QString {};
+    // voce 757: fino alla 1.13 la chiave aveva anche avx2/sse2 (superldpc): si toglie, se no chi aggiorna rivede la finestra
+    auto const saved = QString {settings ? settings->value ("NBM/HostProfile").toString () : QString {}}.remove (QLatin1String ("|avx2")).remove (QLatin1String ("|sse2"));
 #ifdef Q_OS_MACOS
     // IC8TEM-Claude (22/12, voce 551): sul Mac l'ultimo campo (la scheda grafica) non e' piu' quello della 1.12.0
     // (gpuName () senza sonda): non si confronta, altrimenti la finestra ricompariva a tutti dopo l'aggiornamento
@@ -227,9 +226,7 @@ namespace nbm
     }
     found << h.screens.split ('\n');
     QStringList set;
-    set << (h.avx2 ? QObject::tr ("FT8 decoder: superldpc, fast AVX2 build")
-                   : QObject::tr ("FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)"))
-        << (autoFt8Threads () > 0
+    set << (autoFt8Threads () > 0
             ? QObject::tr ("Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory").arg (autoFt8Threads ()).arg (h.cores)
             : QObject::tr ("Multithread FT8 decoder: all %1 available threads").arg (h.cores))
         << QObject::tr ("Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window")

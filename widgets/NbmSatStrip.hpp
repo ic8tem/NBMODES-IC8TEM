@@ -33,6 +33,7 @@ namespace nbm
     }
 
     std::function<void ()> onClick;
+    std::function<void ()> onRightClick;   // voce 748
 
     // scritte dalla piu' lunga alla piu' corta; warn = in arancione (la TX sarebbe rifiutata, satellite sotto l'orizzonte)
     void setVariants (QStringList const& variants, bool warn, QString const& tip)
@@ -58,7 +59,9 @@ namespace nbm
 
     void mousePressEvent (QMouseEvent * e) override
     {
-      if (onClick && e->button () == Qt::LeftButton) onClick (); else QLabel::mousePressEvent (e);
+      if (onClick && e->button () == Qt::LeftButton) onClick ();
+      else if (onRightClick && e->button () == Qt::RightButton) onRightClick ();
+      else QLabel::mousePressEvent (e);
     }
 
   private:
