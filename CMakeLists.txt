@@ -1724,8 +1724,10 @@ if (WSJT_ENABLE_TESTS AND NOT WIN32)
   endforeach ()
 endif ()
 
-# IC8TEM-Claude (24/12, voce 777): il Q65-120F deve leggere i segnali molto larghi (300 Hz)
-if (WSJT_ENABLE_TESTS AND NOT CMAKE_CROSSCOMPILING)
+# IC8TEM-Claude (24/12, voce 777): il Q65-120F deve leggere i segnali molto larghi (300 Hz).
+# Solo se c'e' il simulatore: il pacchetto Mac si compila con WSJT_BUILD_UTILS=OFF, q65sim non esiste e la
+# configurazione si fermava, con tutte le prove del Mac (run 51614943130)
+if (WSJT_ENABLE_TESTS AND NOT CMAKE_CROSSCOMPILING AND TARGET q65sim)
   add_test (NAME test_q65_120f_wide
     COMMAND ${CMAKE_COMMAND}
       -DSIMULATOR=$<TARGET_FILE:q65sim>
