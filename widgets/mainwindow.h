@@ -78,6 +78,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Audio/WavLoadCoordinator.hpp"
 #include "commons.h"
 #include "widgets/NbmCallArm.hpp"   // IC8TEM-Claude (9/12, voce 90)
+#include "widgets/NbmWaitCallKeep.hpp"
 #include "lib/qra/q65/q65_limits.h"
 #include "FastDecode.hpp"
 #include "ReferenceSpectrum.hpp"
@@ -1899,6 +1900,7 @@ private:
   nbm::txswitch::PendingLog m_nbmTxSwitchPending;   // RR73/73 cambiato in aria: si registra a fine periodo di TX
   bool m_nbmTxSwitchSignoffCut {false};   // voce 555: RR73/73 messo in aria troppo tardi: il primo che conta e' quello intero dopo
   qint64 m_nbmTxClickPeriod {-1};         // voce 555: periodo (FT8) in cui l'operatore ha cliccato: la TX parte anche oltre 4,5 s
+  bool m_nbmTxStartedCut {false};         // voce 747: TX FT4 partita oltre 1,8 s con la casella: un RR73/73 non chiude il QSO
   bool m_nbmTxStartedLate {false};        // voce 555: questa TX e' partita dal clic oltre il limite: non conta come trasmessa
   void nbmTxNoteClick (char const * what);
   // IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo, «TX in N s» su Abilita TX (mainwindow_txswitch.cpp)
@@ -1986,6 +1988,13 @@ private:
   nbm::CallArm m_nbmCallArm;
   bool m_nbmCallArmAuto {false};   // IC8TEM-Claude (11/12, IK0NHT): aggancio armato dalla voce 250 («poi attendi il DX»)
   std::vector<DecodedText> m_nbmCallArmLines;
+  // IC8TEM-Claude (24/12, voce 745): «Attendi e chiama» resta armato dopo uno stop per QRM (NbmWaitCallKeep.hpp)
+  nbm::waitcall::Where nbmWaitCallWhere () const;
+  void nbmWaitCallBusyStop ();
+  void nbmWaitCallCheck ();
+  bool m_nbmWaitCallKeep {false};   // solo mentre si ferma la TX per QRM
+  int m_nbmWaitCallTx {0};          // TX fatte da quando il pulsante e' acceso
+  std::optional<nbm::waitcall::Where> m_nbmWaitCallKept;
   QLabel m_nbmCallArmLabel;
   QPointer<QFrame> m_nbmCallArmFrame;   // cornice arancione sopra Abilita TX
   nbm::CallArmTexts m_nbmCallArmTexts;   // voce 89: scritta e fumetto dell aggancio, rifatti solo se cambia lo stato

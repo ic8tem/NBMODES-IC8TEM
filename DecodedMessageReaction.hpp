@@ -226,6 +226,7 @@ namespace DecodedMessageReaction
     // IC8TEM-Claude (17/12, voce 482): la regola di WSJT-X «il DX risponde a un altro sulla mia frequenza TX, fermo la
     // TX» sarebbe scattata ma la scelta dell'operatore la salta: MainWindow lo scrive nel registro verboso
     bool txOnDxFrequencyKept {false};
+    bool waitCallKept {false};   // voce 745: il DX chiude con un altro e «Attendi e chiama» e' armato, niente stop per QRM
     // voce 651: qui la TX si sarebbe accesa, l'ha tenuta spenta automaticReplyHeld: MainWindow lo dice all'operatore
     bool heldAfterFault {false};
   };

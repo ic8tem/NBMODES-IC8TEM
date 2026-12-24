@@ -1298,6 +1298,7 @@ private:
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QSpinBox * nbm_dx_not_decoded_ {nullptr};        // IC8TEM-Claude (11/12, voce 250): NBM/DxNotDecodedPeriods
+  QCheckBox * nbm_ft4_reply_late_ {nullptr};       // IC8TEM-Claude (24/12, voce 747): NBM/Ft4ReplyLate
   QCheckBox * nbm_tx_on_dx_freq_ {nullptr};        // IC8TEM-Claude (17/12, voce 482, IK0NHT): NBM/AllowTxOnDxFreq
   QCheckBox * nbm_dx_not_decoded_wait_ {nullptr};  // IC8TEM-Claude (11/12, IK0NHT): poi attendi il DX (NBM/DxNotDecodedWait)
   QCheckBox * nbm_hold_dx_busy_ {nullptr};         // voce 251: NBM/HoldWhenDxBusy
@@ -4770,7 +4771,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       auto * waitRow = new QHBoxLayout;
       nbm_dx_not_decoded_wait_ = new QCheckBox {tr ("then wait for the DX and call again when decoded")};
       nbm_dx_not_decoded_wait_->setObjectName (QStringLiteral ("nbm_dx_not_decoded_wait_check_box"));
-      nbm_dx_not_decoded_wait_->setToolTip (tr ("Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops."));
+      nbm_dx_not_decoded_wait_->setToolTip (tr ("Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops."));
       waitRow->addSpacing (24);
       waitRow->addWidget (nbm_dx_not_decoded_wait_);
       waitRow->addStretch (1);
@@ -4788,6 +4789,11 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       dxFreqRow->addWidget (nbm_strict_directed_cq_);
       dxFreqRow->addStretch (1);
       grid->addLayout (dxFreqRow, grid->rowCount (), 1, 1, 3);
+      // IC8TEM-Claude (24/12, voce 747, IC8TEM: «Decide l'operatore»): decodifica FT4 arrivata a turno di TX gia' iniziato
+      nbm_ft4_reply_late_ = new QCheckBox {tr ("FT4: reply at once to late decodes too")};
+      nbm_ft4_reply_late_->setObjectName (QStringLiteral ("nbm_ft4_reply_late_check_box"));
+      nbm_ft4_reply_late_->setToolTip (tr ("When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period."));
+      grid->addWidget (nbm_ft4_reply_late_, grid->rowCount (), 1, 1, 3);
       auto const followWait = [this] (int v) {nbm_dx_not_decoded_wait_->setEnabled (v > 0);};
       connect (nbm_dx_not_decoded_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_dx_not_decoded_wait_, followWait);
     }
@@ -5449,6 +5455,7 @@ void Configuration::impl::initialize_models ()
   // IC8TEM-Claude (11/12, revisione 1.9.0): spenta di serie per la prima release ufficiale (con un DX a slot multipli la
   // TX restava in pausa); chi la vuole la accende qui
   if (nbm_hold_dx_busy_) nbm_hold_dx_busy_->setChecked (settings_->value ("NBM/HoldWhenDxBusy", false).toBool ());
+  if (nbm_ft4_reply_late_) nbm_ft4_reply_late_->setChecked (settings_->value ("NBM/Ft4ReplyLate", false).toBool ());   // voce 747
   if (nbm_tx_on_dx_freq_) nbm_tx_on_dx_freq_->setChecked (settings_->value ("NBM/AllowTxOnDxFreq", true).toBool ());   // voce 482
   if (nbm_strict_directed_cq_) nbm_strict_directed_cq_->setChecked (settings_->value ("NBM/StrictDirectedCq", true).toBool ());
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
@@ -8212,6 +8219,7 @@ void Configuration::impl::accept ()
   if (nbm_dx_not_decoded_) settings_->setValue ("NBM/DxNotDecodedPeriods", nbm_dx_not_decoded_->value ());
   if (nbm_dx_not_decoded_wait_) settings_->setValue ("NBM/DxNotDecodedWait", nbm_dx_not_decoded_wait_->isChecked ());
   if (nbm_hold_dx_busy_) settings_->setValue ("NBM/HoldWhenDxBusy", nbm_hold_dx_busy_->isChecked ());
+  if (nbm_ft4_reply_late_) settings_->setValue ("NBM/Ft4ReplyLate", nbm_ft4_reply_late_->isChecked ());   // voce 747
   if (nbm_tx_on_dx_freq_) settings_->setValue ("NBM/AllowTxOnDxFreq", nbm_tx_on_dx_freq_->isChecked ());   // voce 482
   if (nbm_strict_directed_cq_) settings_->setValue ("NBM/StrictDirectedCq", nbm_strict_directed_cq_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
