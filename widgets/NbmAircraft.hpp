@@ -98,7 +98,7 @@ namespace nbm
     double antennaAslM (GeoPoint const& station, AsEnvironment const& env);
     double effectiveK (GeoPoint const& station, double planeAltM, AsEnvironment const& env);
 
-    // JSON di adsb.fi (v2: {"ac":[{"hex","flight","t","lat","lon","alt_baro","gs","track"}]})
+    // JSON di adsb.fi (API v3: {"ac":[{"hex","flight","t","lat","lon","alt_baro","gs","track"}]})
     QList<Aircraft> parseAdsbFi (QByteArray const& json);
     // JSON di OpenSky /api/states/all ({"states":[[icao24, callsign, ..., lon(5), lat(6), baro_alt m(7), on_ground(8), velocity m/s(9), track(10)...]]})
     QList<Aircraft> parseOpenSky (QByteArray const& json);
