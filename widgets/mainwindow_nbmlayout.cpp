@@ -16906,7 +16906,8 @@ void MainWindow::nbmWriteDriftConfig ()
   // prima si usciva qui se nbm_drift.cfg non si apriva: gli altri tre file allora non si scrivevano
   if (!cfgFiles.write (tmp.absoluteFilePath ("nbm_drift.cfg"), drift)) return;
   // IC8TEM-Claude (12/12, voce 391): motore sensibile per il decoder (letto in run_decoder_engine)
-  cfgFiles.write (tmp.absoluteFilePath ("nbm_sens.cfg"), QString::number (nbmSensOn () ? 1 : 0) + '\n');
+  m_nbmSensRan = nbmSensOn ();
+  cfgFiles.write (tmp.absoluteFilePath ("nbm_sens.cfg"), QString::number (m_nbmSensRan ? 1 : 0) + '\n');
   // IC8TEM-Claude (16/12): parte rc9 di JTDX e WSJT-X b8 in aggiunta nel multithread FT8 (letti in
   // lib/ft8var/ft8var_rc9.f90, rc9_prepare, e in lib/ft8_engine_kernel.f90, run_b8_extra); b8: 0 spento, 2 solo file
   // da disco (voce 439: 1, anche in aria, ritarda la finale e resta solo per le prove con NBM_B8ADD)
@@ -16936,15 +16937,39 @@ void MainWindow::nbmWriteDriftConfig ()
 // non fa niente e non va detto che e' «sospeso»
 bool MainWindow::nbmSensWanted () const
 {
-  return m_settings->value ("NBM/SensitiveEngine", false).toBool () && m_mode == "FT4";
+  if (m_mode != "FT4") return false;
+  // voce 746: senza una scelta a mano decide il tempo misurato
+  return nbmSensManual () ? m_settings->value ("NBM/SensitiveEngine", false).toBool () : m_nbmSensAuto.on ();
+}
+
+bool MainWindow::nbmSensManual () const
+{
+  return m_settings->contains ("NBM/SensitiveEngine");
+}
+
+// IC8TEM-Claude (24/12, voce 746, IC8TEM: «Acceso sui PC veloci»): regola in NbmSensAuto.hpp. Gira anche con l'adattamento al PC
+// spento. Se una decodifica e' in ritardo col motore acceso da solo, si spegne quello e il regolatore non toglie altro
+bool MainWindow::nbmSensAutoObserve (qint64 elapsedMs, double trPeriod)
+{
+  if (nbmSensManual ()) return false;
+  bool const usable = (m_ndepth & 7) == 3 && !(nbmAdaptActive () && m_nbmLoad.level () > 0);
+  bool const ran = m_nbmSensRan;
+  auto const change = m_nbmSensAuto.observe (elapsedMs, nbm::decode_budget_ms (trPeriod), ran, usable);
+  if (change == nbm::SensAuto::Change::None) return false;
+  bool const on = change == nbm::SensAuto::Change::On;
+  LOG_INFO ("Motore sensibile FT4 " << (on ? "acceso" : "spento") << " da solo: decodifica " << elapsedMs << " ms su "
+            << nbm::decode_budget_ms (trPeriod) << " utili"
+            << (!usable ? " (profondita' o decoder ridotti)" : "") << "; per riaccenderlo "
+            << m_nbmSensAuto.need () << " decodifiche veloci di fila");
+  nbmListenRefresh ();   // la spunta segue
+  return change == nbm::SensAuto::Change::Late;
 }
 
 // IC8TEM-Claude (12/12, voce 391): il motore sensibile gira se scelto nel menu Decodifica, in FT4, e solo se l'adattamento al PC non ha gia' dovuto alleggerire il
 // decoder: sui PC lenti si spegne da solo e torna quando il PC ce la fa.
 bool MainWindow::nbmSensOn () const
 {
-  if (!m_settings->value ("NBM/SensitiveEngine", false).toBool ()) return false;
-  if (m_mode != "FT4") return false;
+  if (!nbmSensWanted ()) return false;
   return !(nbmAdaptActive () && m_nbmLoad.level () > 0);
 }
 

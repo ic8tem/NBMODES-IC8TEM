@@ -64,6 +64,7 @@ namespace DecoderIpc {class Session;}
 namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
+#include "NbmSensAuto.hpp"   // voce 746
 #include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
 #include "widgets/NbmFt8Light.hpp"   // voce 742
 
@@ -1637,6 +1638,7 @@ private:
   int m_nbmDepthSent {0};                           //           da «Adatta il decoder»: il pulsante AP dice il vero
   QPointer<nbm::listen::Panel> m_nbmListenPanel;
   QAction * m_nbmSensAct {nullptr};
+  QAction * m_nbmSensAutoAct {nullptr};   // voce 746
   QAction * m_nbmRc9Act {nullptr};      // voce 439
   QAction * m_nbmB8Act {nullptr};
   QAction * m_nbmDualAct {nullptr};
@@ -2709,6 +2711,10 @@ private:
   qint64 m_nbmLoadResetAtMs {0};   // IU1DOF (12/12): ora dell'azzeramento all'accensione del motore sensibile
   int m_nbmSensState {-1};      // IU1DOF (12/12): -1 non scelto, 0 sospeso dall'adattamento, 1 attivo
   bool nbmSensWanted () const;  // IU1DOF (12/12): voce accesa e motore presente nel decoder in uso
+  nbm::SensAuto m_nbmSensAuto;    // voce 746: motore sensibile acceso da solo sui PC veloci
+  bool m_nbmSensRan {false};      // voce 746: l'ultima decodifica avviata aveva il motore
+  bool nbmSensManual () const;    // voce 746: l'operatore ha scelto a mano (NBM/SensitiveEngine presente)
+  bool nbmSensAutoObserve (qint64 elapsedMs, double trPeriod);   // voce 746: vero = in ritardo per colpa del motore, gia' spento
   bool nbmSensOn () const;        // IC8TEM-Claude (12/12, voce 391): motore sensibile acceso per questa decodifica
   bool nbmRc9On () const;         // IC8TEM-Claude (16/12): parte rc9 di JTDX accesa per questa decodifica
   void nbmShowPileup (QStringList const& rows);   // D3

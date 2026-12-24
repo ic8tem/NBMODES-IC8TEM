@@ -170,7 +170,7 @@ If your PC is like the one in the example (Windows 7, 4 GB, 2 cores):
 1. On the first start (and every time the computer or the monitor changes) a window appears where NBMODES says what it found (processor, memory, video card, monitor) and how it adjusted itself: for example how many threads the multithreaded FT8 decoder uses so as not to use too much memory. You can see it again whenever you want with **Help › Adapt to this computer...**. Your choices in the Settings always come first.
 2. Leave **Decode › PC power › Adapt the decoder to the PC's power** on (on by default): it measures how long each decode takes and, if the PC does not finish in time, it lowers sensitivity, cycles or depth by itself; it raises them again when there is time to spare.
 3. Leave **View › Text with FreeType (less CPU, after restart)** ticked (Windows only, on by default since 1.10.0): it draws the characters with much less CPU.
-4. Leave the **Sensitive engine (experimental)** off: in FT4 it costs about 45% more CPU.
+4. Do not switch the **Sensitive engine (experimental)** on yourself: in FT4 it costs about 45% more CPU. By itself it comes on only if the PC is fast.
 5. Look at **Help › Resources (RAM and CPU)…** now and then: it shows how much memory and processor NBMODES uses.
 6. Close other heavy programs (a browser with many tabs) while you are on the air.
 
@@ -2923,7 +2923,11 @@ It is a third decoding engine, in addition to the usual two. It retries only the
 
 ### Where it is
 
-Listening block › **More…** › **Sensitive engine (experimental)**, or **☰ › Decode › Sensitive engine (experimental)**. It is **off by default**.
+Listening block › **More…** › **Sensitive engine (experimental)**, or **☰ › Decode › Sensitive engine (experimental)**.
+
+Since 1.14 it is **automatic** by default, and the measured time decides, not the name of the processor. It comes on after 8 FT4 decodes in a row finished within 0.7 seconds. It goes off as soon as one arrives late (over 2 seconds), or after two in a row over 1.5 seconds; it then takes twice as many to come back, so it does not flicker. It needs the **Deep** depth.
+
+If you set or clear the tick yourself, your choice holds. To go back to automatic: **☰ › Decode › PC power › FT4 sensitive engine: automatic**.
 
 ### How it works
 
@@ -6045,7 +6049,7 @@ On old PCs (Windows 7, 4 GB of RAM, 2 cores) the typical symptoms are: decodes t
 **What you can do:**
 
 1. Leave **Decode › PC power › FT8 candidate thinning (CL) › Automatic (only when the PC is at its limit)**. On a very slow PC you can fix it at 40 % (in the tests: 13 % less time for 0.2 % fewer lines).
-2. Do not turn on the **Sensitive engine (experimental)** («More…» panel of the listening block): it is off by default and in FT4 it costs about 45 % more CPU. If you turn it on and the PC cannot cope, it pauses by itself: in the log the line «Motore sensibile sospeso» («sensitive engine paused») appears (in the JTDX view the status bar also says so with « · sensitive engine paused»).
+2. Do not turn on the **Sensitive engine (experimental)** («More…» panel of the listening block): by itself it comes on only on fast PCs, and in FT4 it costs about 45 % more CPU. If you turn it on and the PC cannot cope, it pauses by itself: in the log the line «Motore sensibile sospeso» («sensitive engine paused») appears (in the JTDX view the status bar also says so with « · sensitive engine paused»).
 3. Leave **View › Text with FreeType (less CPU, after restart)** on (Windows only, on by default): it draws the characters with much less CPU.
 4. Close the windows you do not use (cluster, chat, maps, wide listening) and the other heavy programs, such as a browser with many tabs.
 5. With a TCI radio try **Settings › Radio › «Audio at 12 kHz»**: the SDR sends a quarter of the data.
@@ -6398,10 +6402,11 @@ Two studies, both on the bench, without secretly changing anything on air:
    so NBMODES stays compatible (IC8TEM's decision, 8/12).
 2. **LDPC and superldpc parameters** (item 391, 12/12). Different numbers were tried for FT8, FT4 and MSK144 on
    synthetic and real WAV files. Result: by default **nothing changes**. From this came the **Sensitive engine
-   (experimental)**, off by default, in the **"More…"** panel of the listening block. It retries only what
+   (experimental)**, in the **"More…"** panel of the listening block. It retries only what
    the other decoders did not find: in FT4 with one more OSD pass (up to 1.13.0 also in FT8, with superldpc). Its lines
-   come out with "?". On slow PCs it switches itself off when the
-   adaptation to the PC has to lighten the decoder, and comes back when the PC can cope. The engine code is IC8TEM's.
+   come out with "?". By default NBMODES decides from the
+   measured time: on when FT4 decodes finish quickly, off when one arrives late. Your own choice always holds; to go back:
+   ☰ › Decode › PC power › **FT4 sensitive engine: automatic**. The engine code is IC8TEM's.
    **Not taken:** OSD on MSK144 (it gave false lines on real pings), more BP
    iterations (no gain), different LLR scaling (more true lines, but also new false lines).
 

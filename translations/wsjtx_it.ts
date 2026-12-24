@@ -18360,6 +18360,14 @@ Controlla l&apos;antenna</translation>
         <translation>FT4 · riprova ciò che gli altri non hanno decodificato, righe con «?»</translation>
     </message>
     <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Motore sensibile FT4: automatico</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Si accende da solo quando su questo PC le decodifiche FT4 finiscono presto, si spegne appena una arriva tardi. Se spunti o togli tu il motore sensibile, questa voce si spegne.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3119"/>
         <source>Drift recovery (MadModem)</source>
         <translation>Recupero drift (MadModem)</translation>
@@ -41115,6 +41123,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
         <translation>Decoder in prova che cerca segnali più deboli: più lavoro per il PC.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES accende da solo il motore sensibile sui PC veloci e lo spegne se le decodifiche arrivano tardi.</translation>
     </message>
     <message>
         <source>Trial signal preparation taken from JTDX rc9.</source>
