@@ -89,7 +89,8 @@ Le voci 760-763 riguardano solo l'FT8: non si applicano al Q65.
 
 ## 4. Cinque idee, dalla più utile
 
-Sono proposte: decide IC8TEM, e i numeri di voce li dà la sessione generale. Si scrivono da zero.
+**Approvate tutte e cinque da IC8TEM il 24/12/2026.** Secondo lui difficilmente entrano nella 1.15: da programmare dopo.
+I numeri di voce li dà la sessione generale. Si scrivono da zero.
 
 ### 1. Echo: SNR giusto anche con echi forti
 
