@@ -2826,8 +2826,8 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
         <translation>dann auf den DX warten und erneut rufen, wenn er dekodiert wird</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Angehakt: wurde der DX für die obigen Perioden nicht dekodiert, stoppt Tx wie üblich, und NBMODES wartet dann auf diesen DX (wie Rechtsklick auf „Tx aktivieren“, oranger Rahmen): sobald er wieder dekodiert wird, wird er bis zur Tx-Watchdog-Zeit erneut gerufen, dann wartet NBMODES wieder, höchstens 3 Mal. Ein geloggtes QSO, „TX stoppen“, ein Rechtsklick auf „Tx aktivieren“, das Rufen einer anderen Station oder CQ beendet das Warten. Nicht angehakt (Standard): Tx stoppt einfach.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Angehakt: wurde der DX für die obigen Perioden nicht dekodiert, stoppt Tx wie üblich, und NBMODES wartet dann auf diesen DX (wie Rechtsklick auf „Tx aktivieren“, oranger Rahmen): sobald er wieder dekodiert wird, wird er erneut gerufen, bis er ebenso viele Perioden fehlt oder höchstens für die Tx-Watchdog-Zeit, dann wartet NBMODES wieder. Nach 3 vollständigen Rufversuchen ohne QSO endet das Warten; Versuche, die abbrachen, weil der DX nicht mehr dekodiert wurde, zählen nicht. Ein geloggtes QSO, „TX stoppen“, ein Rechtsklick auf „Tx aktivieren“, das Rufen einer anderen Station oder CQ beendet das Warten. Nicht angehakt (Standard): Tx stoppt einfach.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3381,6 +3381,14 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Beim Wechsel zu MSK144, FSK441, JT6M, JTMS oder ISCAT sendet NBMODES dem Funkgerät den Befehl, die AGC auszuschalten (Hamlib: IC-7300, IC-9700, IC-7610 und andere Geräte, die ihn annehmen). Nicht angehakt: Stattdessen erscheint ein Hinweis, sofern «Nicht mehr anzeigen» nicht angehakt wurde. Dieselbe Einstellung wie die Schaltfläche in diesem Hinweis.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: auch auf späte Dekodierungen sofort antworten</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Wenn eine FT4-Dekodierung erst nach Beginn Ihrer Tx-Periode eintrifft. Nicht angehakt (Standard): Tx startet bis 1,8 s nach Periodenbeginn, später wartet es auf Ihre nächste Tx-Periode, 15 s später. Angehakt: Tx startet bis etwa 2,3 s nach Periodenbeginn (etwas weniger bei längerer Tx-Verzögerung). Der Anfang der Nachricht fehlt: ein DX, der Sie gut hört, kann sie trotzdem dekodieren, ein schwacher vielleicht nicht. Ein so gesendetes RR73 oder 73 wird in der nächsten Tx-Periode vollständig wiederholt.</translation>
     </message>
 </context>
 <context>
@@ -22939,6 +22947,18 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 in FT4: zuerst das laufende QSO beenden</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Empfindliche FT4-Engine: automatisch</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Schaltet sich selbst ein, wenn FT4-Dekodierungen auf diesem PC schnell fertig sind, und aus, sobald eine zu spät kommt. Wenn Sie die empfindliche Engine selbst an- oder abhaken, wird dies ausgeschaltet.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call aus: %1 während der ganzen Tx-Watchdog-Zeit gerufen</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39980,6 +40000,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>In FT8 zeigt eine Zeile über den Dekodierungen ein gesuchtes DX, das in FT4 gehört wurde (DX-Cluster oder SDR). Ein Klick führt hin.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES schaltet die empfindliche Engine auf schnellen PCs selbst ein und bei späten Dekodierungen aus.</translation>
     </message>
 </context>
 <context>

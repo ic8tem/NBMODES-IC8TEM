@@ -2786,8 +2786,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>потім чекати на DX і кликати знову, коли його декодовано</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Позначено: коли DX не декодується протягом вказаних вище періодів, TX зупиняється як зазвичай, а потім NBMODES чекає на цей DX (як права кнопка на «Дозволити передачу», помаранчева рамка): щойно його знову декодовано, його кличуть знову протягом часу сторожового таймера TX, потім NBMODES знову чекає, щонайбільше 3 рази. Записане QSO, «Припинити передачу», права кнопка на «Дозволити передачу», виклик іншої станції або CQ завершують очікування. Без позначки (типово): TX просто зупиняється.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Позначено: коли DX не декодується протягом вказаних вище періодів, TX зупиняється як зазвичай, а потім NBMODES чекає на цей DX (як права кнопка на «Дозволити передачу», помаранчева рамка): щойно його знову декодовано, його кличуть знову, доки він не зникне на стільки ж періодів або щонайбільше протягом часу сторожового таймера TX, потім NBMODES знову чекає. Після 3 повних викликів без QSO очікування закінчується; виклики, перервані через те, що DX більше не декодувався, не рахуються. Записане QSO, «Припинити передачу», права кнопка на «Дозволити передачу», виклик іншої станції або CQ завершують очікування. Без позначки (типово): TX просто зупиняється.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3341,6 +3341,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Під час переходу в MSK144, FSK441, JT6M, JTMS або ISCAT NBMODES надсилає трансиверу команду вимкнути АРП (Hamlib: IC-7300, IC-9700, IC-7610 та інші трансивери, які її приймають). Не позначено: натомість з&apos;являється нагадування, якщо не позначено «Більше не показувати». Це той самий вибір, що й кнопка в цьому нагадуванні.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: одразу відповідати й на пізні декодування</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Коли декодування FT4 надходить після початку вашого періоду TX. Без позначки (типово): TX починається до 1,8 с від початку періоду, пізніше чекає на ваш наступний період TX, через 15 с. Позначено: TX починається приблизно до 2,3 с (трохи менше за довшої затримки TX). Початок повідомлення втрачається: DX, який добре вас чує, усе ж може його декодувати, слабкий може й ні. Надіслане так RR73 або 73 повторюється повністю в наступному періоді TX.</translation>
     </message>
 </context>
 <context>
@@ -22452,6 +22460,18 @@ Until the file is back, decoding does not start.</source>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 у FT4: спершу завершіть поточне QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Чутливий рушій FT4: автоматично</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Вмикається сам, коли декодування FT4 на цьому ПК завершується швидко, і вимикається, щойно якесь запізниться. Якщо ви самі позначите чутливий рушій або знімете позначку, ця функція вимкнеться.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call вимкнено: %1 викликали весь час сторожового таймера TX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39412,6 +39432,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>У FT8 рядок над декодами показує потрібний DX, почутий у FT4 (DX cluster або SDR). Одне клацання — і ви там.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES сам вмикає чутливий рушій на швидких ПК і вимикає, коли декодування запізнюються.</translation>
     </message>
 </context>
 <context>

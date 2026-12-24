@@ -2,7 +2,7 @@
 
 **Italiano** · [English](OPTIMIZATIONS.md)
 
-NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Queste sono le ottimizzazioni misurate dalla 1.9.0 alla 1.13.0.
+NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Queste sono le ottimizzazioni misurate dalla 1.9.0 alla 1.14.0.
 
 ## CPU
 
@@ -19,6 +19,7 @@ NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM, 2 core. Q
 | 1.13.0 | Decodium spento da solo se non contribuisce | −95% del suo tempo, 0,2% di righe perse |
 | 1.13.0 | Riga nuova con Attività di banda piena | 8,8 → 0,9 ms |
 | 1.13.0 | Avvio del programma | 20,4 → 15,6 s di CPU |
+| 1.14.0 | Decoder FT8 con 2 thread, stesse righe trovate | 4,78 → 1,88 s (−61%) |
 
 ## GPU e cascata
 

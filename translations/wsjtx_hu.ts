@@ -2788,8 +2788,8 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <translation>majd várjon a DX-re, és hívja újra, amikor dekódolja</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Bejelölve: ha a DX-et a fenti periódusokon át nem dekódolta, a Tx a szokásos módon leáll, majd az NBMODES vár erre a DX-re (mint jobb kattintás a TX engedélyezése gombon, narancssárga keret): amint újra dekódolja, ismét hívja legfeljebb a Tx watchdog idejéig, aztán az NBMODES újra vár, legfeljebb 3 alkalommal. Egy naplózott QSO, a TX leállítása, jobb kattintás a TX engedélyezése gombon, egy másik állomás hívása vagy CQ befejezi a várakozást. Bejelölés nélkül (alapértelmezés): a Tx egyszerűen leáll.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Bejelölve: ha a DX-et a fenti periódusokon át nem dekódolta, a Tx a szokásos módon leáll, majd az NBMODES vár erre a DX-re (mint jobb kattintás a TX engedélyezése gombon, narancssárga keret): amint újra dekódolja, ismét hívja, amíg ugyanennyi perióduson át nem hiányzik, vagy legfeljebb a Tx watchdog idejéig, aztán az NBMODES újra vár. 3 teljes, QSO nélküli hívás után a várakozás véget ér; a DX dekódolásának elmaradása miatt megszakadt hívások nem számítanak. Egy naplózott QSO, a TX leállítása, jobb kattintás a TX engedélyezése gombon, egy másik állomás hívása vagy CQ befejezi a várakozást. Bejelölés nélkül (alapértelmezés): a Tx egyszerűen leáll.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3343,6 +3343,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>MSK144, FSK441, JT6M, JTMS vagy ISCAT módba lépéskor az NBMODES parancsot küld a rádiónak az AGC kikapcsolására (Hamlib: IC-7300, IC-9700, IC-7610 és más rádiók, amelyek elfogadják). Ha nincs bejelölve: helyette emlékeztető jelenik meg, hacsak a «Ne mutassa többé» nincs bejelölve. Ugyanaz a beállítás, mint az emlékeztető gombja.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: azonnali válasz a késői dekódolásokra is</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Ha egy FT4 dekódolás a saját Tx periódusod kezdete után érkezik. Bejelölés nélkül (alapértelmezés): a Tx a periódus kezdetétől 1,8 s-ig indul, később a következő Tx periódusra vár, 15 s múlva. Bejelölve: a Tx kb. 2,3 s-ig indul (hosszabb Tx késleltetésnél kicsit kevesebb). Az üzenet eleje hiányzik: a téged jól halló DX így is dekódolhatja, a gyenge talán nem. Az így küldött RR73 vagy 73 a következő Tx periódusban teljes egészében megismétlődik.</translation>
     </message>
 </context>
 <context>
@@ -22698,6 +22706,18 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 FT4-ben: előbb fejezze be a folyó QSO-t</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Érzékeny FT4 motor: automatikus</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Magától bekapcsol, ha az FT4 dekódolások gyorsan elkészülnek ezen a PC-n, és kikapcsol, amint egy késve érkezik. Ha te jelölöd be vagy törlöd az érzékeny motort, ez kikapcsol.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call kikapcsolva: %1 hívva a Tx watchdog teljes idejéig</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39671,6 +39691,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8-ban a dekódolások feletti sor mutatja az FT4-ben hallott, hiányzó DX-et (DX cluster vagy SDR). Egy kattintás odavisz.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: az NBMODES gyors PC-n magától bekapcsolja az érzékeny motort, és kikapcsolja, ha a dekódolások késnek.</translation>
     </message>
 </context>
 <context>

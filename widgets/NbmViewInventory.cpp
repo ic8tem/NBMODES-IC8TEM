@@ -71,7 +71,7 @@ namespace
   {
     for (auto * w : win->findChildren<QWidget *> ())
       {
-        bool const label = qobject_cast<QLabel *> (w) && (w->cursor ().shape () == Qt::PointingHandCursor);
+        bool const label = qobject_cast<QLabel *> (w) && (w->cursor ().shape () == Qt::PointingHandCursor || w->objectName () == QLatin1String ("nbmClock"));
         bool const kind = qobject_cast<QAbstractButton *> (w) || qobject_cast<QComboBox *> (w) || qobject_cast<QAbstractSpinBox *> (w)
           || qobject_cast<QLineEdit *> (w) || (qobject_cast<QAbstractSlider *> (w) && !qobject_cast<QScrollBar *> (w)) || label;
         if (!kind || !w->isVisible () || w->window () != win) continue;

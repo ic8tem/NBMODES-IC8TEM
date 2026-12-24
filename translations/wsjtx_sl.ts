@@ -2798,8 +2798,8 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <translation>nato počakaj na DX in ga ob dekodiranju spet kliči</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Označeno: ko DX zgornje število obdobij ni bil dekodiran, se TX kot običajno ustavi, NBMODES pa nato čaka na ta DX (kot desni klik na Omogoči TX, oranžen okvir): takoj ko je spet dekodiran, ga kliče do časa varovalnega časovnika TX, nato spet čaka, največ 3-krat. Vpisana zveza, Ustavi TX, desni klik na Omogoči TX, klic druge postaje ali CQ končajo čakanje. Neoznačeno (privzeto): TX se samo ustavi.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Označeno: ko DX zgornje število obdobij ni bil dekodiran, se TX kot običajno ustavi, NBMODES pa nato čaka na ta DX (kot desni klik na Omogoči TX, oranžen okvir): takoj ko je spet dekodiran, ga spet kliče, dokler ne manjka enako število obdobij ali največ za čas varovalnega časovnika TX, nato spet čaka. Po 3 celih klicanjih brez zveze se čakanje konča; klicanja, prekinjena, ker DX ni bil več dekodiran, ne štejejo. Vpisana zveza, Ustavi TX, desni klik na Omogoči TX, klic druge postaje ali CQ končajo čakanje. Neoznačeno (privzeto): TX se samo ustavi.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3399,6 +3399,14 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Ob vstopu v MSK144, FSK441, JT6M, JTMS ali ISCAT NBMODES postaji pošlje ukaz za izklop AGC (Hamlib: IC-7300, IC-9700, IC-7610 in druge postaje, ki ga sprejmejo). Neoznačeno: namesto tega se prikaže opomnik, razen če je bilo označeno »Ne pokaži več«. Enaka izbira kot gumb »Izklopi AGC prek CAT« v tem opomniku.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: takoj odgovori tudi na pozna dekodiranja</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Ko dekodiranje FT4 prispe po začetku vašega obdobja TX. Neoznačeno (privzeto): TX se začne do 1,8 s od začetka obdobja, pozneje počaka na vaše naslednje obdobje TX, 15 s kasneje. Označeno: TX se začne do približno 2,3 s (malo manj pri daljši zakasnitvi TX). Začetek sporočila manjka: DX, ki vas dobro sliši, ga vseeno lahko dekodira, šibek morda ne. Tako poslan RR73 ali 73 se v naslednjem obdobju TX ponovi v celoti.</translation>
     </message>
 </context>
 <context>
@@ -21976,6 +21984,18 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 v FT4: najprej končajte QSO v teku</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Občutljivi pogon FT4: samodejno</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Vklopi se sam, ko se dekodiranja FT4 na tem računalniku hitro končajo, in izklopi, takoj ko eno zamudi. Če občutljivi pogon označite ali odznačite sami, se ta možnost izklopi.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call izklopljen: %1 klican ves čas varovalnega časovnika TX</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -39478,6 +39498,10 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>V FT8 vrstica nad dekodiranji pokaže želeni DX, slišan v FT4 (DX cluster ali SDR). En klik vas pelje tja.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES na hitrih računalnikih sam vklopi občutljivi pogon in ga izklopi, ko dekodiranja zamujajo.</translation>
     </message>
 </context>
 <context>

@@ -2811,8 +2811,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>然後等待 DX,解碼到時再次呼叫</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>勾選:DX 在上述週期內未被解碼時,照常停止發送,之後 NBMODES 會等待該 DX(如同在啟用發送上按右鍵,橘色框):一旦再次解碼到,就在發送看門狗時間內再次呼叫,然後再等待,最多 3 次。記錄 QSO、停止發送、在啟用發送上按右鍵、呼叫其他電台或 CQ 都會結束等待。未勾選(預設):只停止發送。</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>勾選:DX 在上述週期內未被解碼時,照常停止發送,之後 NBMODES 會等待該 DX(如同在啟用發送上按右鍵,橘色框):一旦再次解碼到,就再次呼叫,直到它在同樣多的週期內未被解碼,或最長到發送看門狗時間,然後再等待。完整呼叫 3 次仍無 QSO 時等待結束;因 DX 不再被解碼而中斷的呼叫不計入。記錄 QSO、停止發送、在啟用發送上按右鍵、呼叫其他電台或 CQ 都會結束等待。未勾選(預設):只停止發送。</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3366,6 +3366,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>進入 MSK144, FSK441, JT6M, JTMS 或 ISCAT 時，NBMODES 會向電台傳送關閉 AGC 的命令（Hamlib：IC-7300, IC-9700, IC-7610 及其他支援該命令的電台）。未勾選：改為顯示提醒，除非已勾選«不再顯示»。與該提醒中的按鈕是同一選項。</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4:對較晚的解碼也立即回覆</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>當 FT4 解碼在您的發送週期開始之後才到達時。未勾選(預設):週期開始後 1.8 秒內仍開始發送,再晚則等待 15 秒後的下一個發送週期。勾選:約 2.3 秒內仍開始發送(發送延遲較長時略短)。訊息開頭會缺少:能清楚聽到您的 DX 仍可解碼,訊號弱的可能不行。這樣送出的 RR73 或 73 會在下一個發送週期完整重發。</translation>
     </message>
 </context>
 <context>
@@ -23136,6 +23144,18 @@ Until the file is back, decoding does not start.</source>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 在 FT4：請先完成目前的 QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 靈敏引擎:自動</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>當本機 FT4 解碼很快完成時自動開啟,一旦有解碼遲到就關閉。若您自己勾選或取消靈敏引擎,此項會關閉。</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call 已關閉:已在整個發送看門狗時間內呼叫 %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40254,6 +40274,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>在 FT8 時，解碼上方的一行顯示在 FT4 中聽到的所需 DX（DX cluster 或 SDR）。按一下即可前往。</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4:NBMODES 在快速電腦上自動開啟靈敏引擎,解碼遲到時關閉。</translation>
     </message>
 </context>
 <context>

@@ -2829,8 +2829,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>然后等待 DX，解码到时再次呼叫</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>勾选：当 DX 在上述周期内未被解码时，照常停止发射，然后 NBMODES 等待该 DX（如同右键单击启用发射，橙色框）：一旦再次解码到，就在发射监管计时器时间内再次呼叫它，之后 NBMODES 再次等待，最多 3 次。记录 QSO、停止发射、右键单击启用发射、呼叫其他电台或 CQ 都会结束等待。不勾选（默认）：只停止发射。</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>勾选：当 DX 在上述周期内未被解码时，照常停止发射，然后 NBMODES 等待该 DX（如同右键单击启用发射，橙色框）：一旦再次解码到，就再次呼叫它，直到它在同样多的周期内未被解码，或最长到发射监管计时器时间，之后 NBMODES 再次等待。完整呼叫 3 次仍无 QSO 时等待结束；因 DX 不再被解码而中断的呼叫不计入。记录 QSO、停止发射、右键单击启用发射、呼叫其他电台或 CQ 都会结束等待。不勾选（默认）：只停止发射。</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3384,6 +3384,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>进入 MSK144, FSK441, JT6M, JTMS 或 ISCAT 时，NBMODES 会向电台发送关闭 AGC 的命令（Hamlib：IC-7300, IC-9700, IC-7610 及其他支持该命令的电台）。未勾选：改为显示提醒，除非已勾选«不再显示»。与该提醒中的按钮是同一选项。</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4：对较晚的解码也立即回复</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>当 FT4 解码在您的发射周期开始之后才到达时。不勾选（默认）：周期开始后 1.8 秒内仍开始发射，再晚则等待 15 秒后的下一个发射周期。勾选：约 2.3 秒内仍开始发射（发射延迟较长时略短）。消息开头会缺失：能清楚听到您的 DX 仍可解码，信号弱的可能不行。这样发出的 RR73 或 73 会在下一个发射周期完整重发。</translation>
     </message>
 </context>
 <context>
@@ -23446,6 +23454,18 @@ Until the file is back, decoding does not start.</source>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 在 FT4：请先完成当前 QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 灵敏引擎：自动</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>当本机 FT4 解码很快完成时自动开启，一旦有解码迟到就关闭。若您自己勾选或取消灵敏引擎，此项会关闭。</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call 已关闭：已在整个发射监管计时器时间内呼叫 %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40529,6 +40549,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>在 FT8 时，解码上方的一行显示在 FT4 中听到的所需 DX（DX cluster 或 SDR）。单击即可前往。</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4：NBMODES 在快速电脑上自动开启灵敏引擎，解码迟到时关闭。</translation>
     </message>
 </context>
 <context>

@@ -2810,8 +2810,8 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <translation>sonra DX'i bekle ve çözülünce yeniden çağır</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>İşaretli: DX yukarıdaki periyotlar boyunca çözülmediğinde TX her zamanki gibi durur ve NBMODES sonra o DX'i bekler (TX Etkinleştir'e sağ tık gibi, turuncu çerçeve): yeniden çözülür çözülmez TX bekçi süresi boyunca yeniden çağrılır, sonra NBMODES yeniden bekler, en fazla 3 kez. Loglanan bir QSO, TX'i Durdur, TX Etkinleştir'e sağ tık, başka bir istasyonu veya CQ çağırmak beklemeyi bitirir. İşaretsiz (varsayılan): TX yalnızca durur.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>İşaretli: DX yukarıdaki periyotlar boyunca çözülmediğinde TX her zamanki gibi durur ve NBMODES sonra o DX&apos;i bekler (TX Etkinleştir&apos;e sağ tık gibi, turuncu çerçeve): yeniden çözülür çözülmez yeniden çağrılır; aynı sayıda periyot çözülmeyene kadar ya da en fazla TX bekçi süresi boyunca, sonra NBMODES yeniden bekler. QSO olmadan 3 tam çağrıdan sonra bekleme biter; DX artık çözülmediği için yarıda kalan çağrılar sayılmaz. Loglanan bir QSO, TX&apos;i Durdur, TX Etkinleştir&apos;e sağ tık, başka bir istasyonu veya CQ çağırmak beklemeyi bitirir. İşaretsiz (varsayılan): TX yalnızca durur.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3365,6 +3365,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>MSK144, FSK441, JT6M, JTMS veya ISCAT moduna geçince NBMODES telsize AGC&apos;yi kapatma komutunu gönderir (Hamlib: IC-7300, IC-9700, IC-7610 ve bunu kabul eden diğer telsizler). İşaretli değilse: «Bir daha gösterme» işaretlenmediyse bunun yerine bir hatırlatma çıkar. Bu hatırlatmadaki düğmeyle aynı seçimdir.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: geç gelen çözümlere de hemen yanıt ver</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Bir FT4 çözümü TX periyodunuz başladıktan sonra geldiğinde. İşaretsiz (varsayılan): TX periyodun ilk 1,8 s&apos;si içinde başlar, daha geç olursa 15 s sonraki TX periyodunuzu bekler. İşaretli: TX yaklaşık 2,3 s&apos;ye kadar başlar (TX gecikmesi uzunsa biraz daha az). Mesajın başı eksik kalır: sizi iyi duyan bir DX yine de çözebilir, zayıf olan çözemeyebilir. Böyle gönderilen RR73 veya 73 sonraki TX periyodunda baştan sona yinelenir.</translation>
     </message>
 </context>
 <context>
@@ -22498,6 +22506,18 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 FT4&apos;te: önce süren QSO&apos;yu bitirin</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 hassas motor: otomatik</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Bu bilgisayarda FT4 çözümleri çabuk bitince kendiliğinden açılır, biri geç gelir gelmez kapanır. Hassas motoru kendiniz işaretler veya işaretini kaldırırsanız bu seçenek kapanır.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call kapalı: %1 tüm TX bekçi süresi boyunca çağrıldı</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39504,6 +39524,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8&apos;deyken çözümlerin üstündeki satır, FT4&apos;te duyulan gerekli DX&apos;i gösterir (DX cluster veya SDR). Tek tık oraya götürür.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES hızlı bilgisayarlarda hassas motoru kendisi açar, çözümler geç gelince kapatır.</translation>
     </message>
 </context>
 <context>

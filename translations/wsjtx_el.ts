@@ -2804,8 +2804,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>μετά αναμονή του DX και νέα κλήση όταν αποκωδικοποιηθεί</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Επιλεγμένο: όταν ο DX δεν αποκωδικοποιηθεί για τις παραπάνω περιόδους, η Tx σταματά ως συνήθως και το NBMODES περιμένει αυτόν τον DX (όπως δεξί κλικ στην Ενεργοποίηση TX, πορτοκαλί πλαίσιο): μόλις αποκωδικοποιηθεί ξανά, τον καλεί πάλι έως τον χρόνο του watchdog Tx και μετά περιμένει ξανά, το πολύ 3 φορές. Ένα καταγεγραμμένο QSO, η Διακοπή TX, ένα δεξί κλικ στην Ενεργοποίηση TX, η κλήση άλλου σταθμού ή το CQ τελειώνουν την αναμονή. Μη επιλεγμένο (προεπιλογή): η Tx απλώς σταματά.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Επιλεγμένο: όταν ο DX δεν αποκωδικοποιηθεί για τις παραπάνω περιόδους, η Tx σταματά ως συνήθως και το NBMODES περιμένει αυτόν τον DX (όπως δεξί κλικ στην Ενεργοποίηση TX, πορτοκαλί πλαίσιο): μόλις αποκωδικοποιηθεί ξανά, τον καλεί πάλι, μέχρι να λείψει για ίσες περιόδους ή το πολύ για τον χρόνο του watchdog Tx, και μετά περιμένει ξανά. Μετά από 3 ολόκληρες κλήσεις χωρίς QSO η αναμονή τελειώνει· όσες διακόπηκαν επειδή ο DX δεν αποκωδικοποιούνταν πια δεν μετρούν. Ένα καταγεγραμμένο QSO, η Διακοπή TX, ένα δεξί κλικ στην Ενεργοποίηση TX, η κλήση άλλου σταθμού ή το CQ τελειώνουν την αναμονή. Μη επιλεγμένο (προεπιλογή): η Tx απλώς σταματά.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3401,6 +3401,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Μπαίνοντας σε MSK144, FSK441, JT6M, JTMS ή ISCAT, το NBMODES στέλνει στο ραδιόφωνο την εντολή να κλείσει το AGC (Hamlib: IC-7300, IC-9700, IC-7610 και άλλα ραδιόφωνα που τη δέχονται). Μη επιλεγμένο: εμφανίζεται αντί γι&apos; αυτό υπενθύμιση, εκτός αν είχε επιλεγεί «Να μην εμφανιστεί ξανά». Η ίδια επιλογή με το κουμπί «Κλείσιμο AGC μέσω CAT» της υπενθύμισης.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: άμεση απάντηση και σε καθυστερημένες</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Όταν μια αποκωδικοποίηση FT4 φτάνει αφού έχει αρχίσει η περίοδος Tx σας. Μη επιλεγμένο (προεπιλογή): η Tx ξεκινά έως 1,8 s μέσα στην περίοδο, αργότερα περιμένει την επόμενη περίοδο Tx, 15 s μετά. Επιλεγμένο: η Tx ξεκινά έως περίπου 2,3 s (λίγο λιγότερο με μεγαλύτερη καθυστέρηση Tx). Λείπει η αρχή του μηνύματος: ένας DX που σας ακούει καλά μπορεί να το αποκωδικοποιήσει, ένας ασθενής ίσως όχι. Ένα RR73 ή 73 που στάλθηκε έτσι επαναλαμβάνεται ολόκληρο στην επόμενη περίοδο Tx.</translation>
     </message>
 </context>
 <context>
@@ -22374,6 +22382,18 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 σε FT4: ολοκληρώστε πρώτα το τρέχον QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Ευαίσθητη μηχανή FT4: αυτόματα</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Ανάβει μόνη της όταν οι αποκωδικοποιήσεις FT4 τελειώνουν γρήγορα σε αυτόν τον υπολογιστή και σβήνει μόλις μία φτάσει αργά. Αν επιλέξετε ή αποεπιλέξετε εσείς την ευαίσθητη μηχανή, αυτό απενεργοποιείται.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call ανενεργό: ο %1 κλήθηκε για όλο τον χρόνο του watchdog Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36216,6 +36236,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>Σε FT8, μια γραμμή πάνω από τις αποκωδικοποιήσεις δείχνει DX που σας λείπει σε FT4 (DX cluster ή SDR). Ένα κλικ πάει εκεί.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: το NBMODES ανάβει μόνο του την ευαίσθητη μηχανή σε γρήγορους υπολογιστές και τη σβήνει όταν οι αποκωδικοποιήσεις αργούν.</translation>
     </message>
 </context>
 <context>

@@ -2812,8 +2812,8 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <translation>seejärel oota DX-i ja kutsu uuesti, kui see dekodeeritakse</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Märgitud: kui DX-i pole ülaltoodud perioodide jooksul dekodeeritud, peatub Tx nagu tavaliselt ja NBMODES ootab seejärel seda DX-i (nagu paremklõps nupul Luba Tx, oranž raam): niipea kui see uuesti dekodeeritakse, kutsutakse seda uuesti kuni Tx valvetaimeri ajani, siis ootab NBMODES jälle, kõige rohkem 3 korda. Logitud QSO, Peata Tx, paremklõps nupul Luba Tx, teise jaama kutsumine või CQ lõpetab ootamise. Märkimata (vaikimisi): Tx lihtsalt peatub.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Märgitud: kui DX-i pole ülaltoodud perioodide jooksul dekodeeritud, peatub Tx nagu tavaliselt ja NBMODES ootab seejärel seda DX-i (nagu paremklõps nupul Luba Tx, oranž raam): niipea kui see uuesti dekodeeritakse, kutsutakse seda uuesti, kuni see puudub sama arvu perioode või kõige rohkem Tx valvetaimeri aja, siis ootab NBMODES jälle. Pärast 3 täispikka kutsumist ilma QSO-ta ootamine lõpeb; kutsumised, mis katkesid, sest DX-i enam ei dekodeeritud, ei lähe arvesse. Logitud QSO, Peata Tx, paremklõps nupul Luba Tx, teise jaama kutsumine või CQ lõpetab ootamise. Märkimata (vaikimisi): Tx lihtsalt peatub.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3367,6 +3367,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Režiimi MSK144, FSK441, JT6M, JTMS või ISCAT sisenedes saadab NBMODES raadiole käsu AGC välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610 ja teised raadiod, mis seda toetavad). Märkimata: selle asemel ilmub meeldetuletus, kui «Ära näita enam» pole märgitud. Sama valik mis selle meeldetuletuse nupul.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: vasta kohe ka hilistele dekodeeringutele</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Kui FT4 dekodeering saabub pärast sinu Tx-perioodi algust. Märkimata (vaikimisi): Tx algab kuni 1,8 s pärast perioodi algust, hiljem ootab see sinu järgmist Tx-perioodi, 15 s hiljem. Märgitud: Tx algab kuni umbes 2,3 s pärast algust (pikema Tx viivituse korral veidi vähem). Sõnumi algus puudub: DX, kes kuuleb sind hästi, võib selle siiski dekodeerida, nõrk ehk mitte. Nii saadetud RR73 või 73 korratakse järgmisel Tx-perioodil tervikuna.</translation>
     </message>
 </context>
 <context>
@@ -22504,6 +22512,18 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 FT4-s: lõpeta enne käimasolev QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 tundlik mootor: automaatne</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Lülitub ise sisse, kui FT4 dekodeerimine lõpeb selles arvutis kiiresti, ja välja kohe, kui mõni hilineb. Kui märgid tundliku mootori ise või eemaldad märke, lülitub see välja.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call väljas: %1 kutsutud kogu Tx valvetaimeri aja</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39539,6 +39559,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8-s näitab rida dekodeeringute kohal vajalikku DX-i, mida kuuldi FT4-s (DX cluster või SDR). Üks klõps viib sinna.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES lülitab kiirete arvutite puhul tundliku mootori ise sisse ja hiliste dekodeeringute korral välja.</translation>
     </message>
 </context>
 <context>

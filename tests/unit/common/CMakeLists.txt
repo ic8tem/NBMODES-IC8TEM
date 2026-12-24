@@ -2673,3 +2673,10 @@ target_include_directories (test_nbm_alerts PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_alerts Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_alerts COMMAND test_nbm_alerts)
 set_tests_properties (test_nbm_alerts PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (24/12, voce 740): regole delle viste sugli schermi piccoli
+add_executable (test_nbm_small_more test_nbm_small_more.cpp)
+target_include_directories (test_nbm_small_more PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_small_more Qt5::Test)
+add_test (NAME test_nbm_small_more COMMAND test_nbm_small_more)
+set_tests_properties (test_nbm_small_more PROPERTIES TIMEOUT 30)

@@ -398,6 +398,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v678.cpp   # voce 678: prova della larghezza salvata di Attivita' di banda
   widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
   widgets/mainwindow_v748.cpp   # voce 748: DX in FT4 mentre si e' in FT8
+  widgets/mainwindow_v740.cpp   # voce 740: piu' decodifiche sugli schermi piccoli
   widgets/mainwindow_v765.cpp   # voce 765: spot FT4 preso in FT8 (o il contrario)
   widgets/mainwindow_v741.cpp   # voce 741: comandi portati nelle viste compatta, 1024 e JTDX
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo
