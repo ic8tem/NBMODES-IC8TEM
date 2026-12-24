@@ -1584,13 +1584,13 @@ target_link_libraries (test_nbm_tx1_choice wsjt_qt Qt5::Widgets Qt5::Test)
 set_target_properties (test_nbm_tx1_choice PROPERTIES AUTOMOC ON)
 add_test (NAME test_nbm_tx1_choice COMMAND test_nbm_tx1_choice)
 set_tests_properties (test_nbm_tx1_choice PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
-# IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» accanto a «Locatore», mai tagliato in ogni tema, lingua e larghezza
-add_executable (test_nbm_fit_button test_nbm_fit_button.cpp)
-target_include_directories (test_nbm_fit_button PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_fit_button wsjt_qt Qt5::Widgets Qt5::Test)
-set_target_properties (test_nbm_fit_button PROPERTIES AUTOMOC ON)
-add_test (NAME test_nbm_fit_button COMMAND test_nbm_fit_button)
-set_tests_properties (test_nbm_fit_button PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
+# IC8TEM-Claude (24/12, voce 767; prima 655): la «×» nella casella del nominativo, in ogni tema e misura
+add_executable (test_nbm_box_clear test_nbm_box_clear.cpp)
+target_include_directories (test_nbm_box_clear PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_box_clear wsjt_qt Qt5::Widgets Qt5::Test)
+set_target_properties (test_nbm_box_clear PROPERTIES AUTOMOC ON)
+add_test (NAME test_nbm_box_clear COMMAND test_nbm_box_clear)
+set_tests_properties (test_nbm_box_clear PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
 # IC8TEM-Claude (22/12, voce 657, CE3SX): linee RX e TX intere o solo in alto e ora a destra, scelte dalla finestra Spettro
 # (risorse e finestra di test_widegraph_palette)
 add_executable (test_widegraph_look test_widegraph_look.cpp

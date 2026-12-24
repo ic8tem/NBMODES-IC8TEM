@@ -13,6 +13,7 @@
 #include "mainwindow.h"
 #include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmMenuTips.hpp"
+#include "NbmBoxClear.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmSplitKeep.hpp"   // IC8TEM-Claude (23/12, voce 678)
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
@@ -904,7 +905,6 @@ struct MainWindow::NbmMockup
   QList<Borrowed> g19Borrowed;
   QPointer<QWidget> g19Side;               // DX Call/Locatore, Tx1-Tx6 su due colonne, 8 pulsanti
   QPointer<QWidget> g19Dx;                 // riga di Nominativo DX e Locatore (nbmG19Dx)
-  QPointer<QWidget> dxHead;                // voce 655: «Locatore» e «Pulisci DX», sopra il campo del locatore
   // voce 583: finestra bassa (nbmCompactLowFit, ordine in NbmCompactLow.hpp)
   int lowStep {0};                         // scalino di adesso (0 = niente ha ceduto)
   bool lowTight {false};                   // altezze intere messe come minimo
@@ -3009,7 +3009,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->label_4->setText (tr ("Locator"));
   ui->label_4->setProperty ("nbmFieldLabel", true);
   ui->label_4->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
-  mk.dxHead = nbmBuildDxHead ();   // voce 655
+  nbmBuildDxClear ();   // voci 655 e 767
   ui->dxCallEntry->setMinimumWidth (100);
   ui->dxGridEntry->setMinimumWidth (70);
   detach (ui->DX_controls_widget);
@@ -9510,6 +9510,18 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       put (ui->dxCallEntry, 3, 0);
       put (ui->dxGridEntry, 3, 1);
       put (ui->RxFreqSpinBox, 3, 2);
+      // IC8TEM-Claude (24/12, voce 767): i temi danno ai campi un minimo di 2 px, e nella finestra piu' bassa (1024x768 al 125%) il
+      // nominativo DX restava una riga di 2 px, con la «×» fuori dalla casella: la riga tiene l'altezza di una scritta intera
+      ui->dxCallEntry->ensurePolished ();
+      g->setRowMinimumHeight (jr (3), ui->dxCallEntry->minimumSizeHint ().height ());
+      // i pixel tornano dagli spazi fra le righe, solo nella finestra che non li ha: il suo minimo resta quello di prima
+      auto rowGap = [this] {
+          auto * l = m_nbmMock && m_nbmMock->jtdxTop ? qobject_cast<QGridLayout *> (m_nbmMock->jtdxTop->layout ()) : nullptr;
+          int const gap = height () < 640 ? 1 : 3;
+          if (l && l->verticalSpacing () != gap) l->setVerticalSpacing (gap);
+        };
+      rowGap ();
+      mk.jtdxSyncs << rowGap;
       // riga 4: Cerca, Aggiungi, [Tx/Rx split, Ricercati: fase 2]
       // IC8TEM-Claude (17/12, voce 445, bozzetti approvati: «resta AutoTX, come in JTDX»): Auto Seq e AutoTX erano lo
       // stesso comando due volte nella vista. Resta AutoTX (riga 3), che lo segue nei due versi anche quando e' grigio;
@@ -11105,7 +11117,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
           dg->addWidget (w, r, c, 1, cs);
         };
       putDx (ui->DX_Call_Button, 0, 0);
-      putDx (mk.dxHead, 0, 1);   // voce 655: «Locatore» e «Pulisci DX»
+      putDx (ui->label_4, 0, 1);
       putDx (ui->dxCallEntry, 1, 0);
       putDx (ui->dxGridEntry, 1, 1);
       putDx (ui->labAz, 2, 0, 2);
@@ -11807,46 +11819,45 @@ int MainWindow::nbmCompactLowDx (bool one, bool apply)
 {
   auto& mk = *m_nbmMock;
   auto * dg = mk.g19Dx ? qobject_cast<QGridLayout *> (mk.g19Dx->layout ()) : nullptr;
-  auto * clear = findChild<QWidget *> (QStringLiteral ("nbmClearDx"));   // voce 655: «Pulisci DX», «×» se manca il posto
-  if (!dg || !clear || !mk.dxHead) return 0;
+  if (!dg) return 0;
   auto h = [] (QWidget * w) {return std::max (w->sizeHint ().height (), w->minimumHeight ());};
   int const vs = std::max (0, dg->verticalSpacing ());
   int const field = std::max (h (ui->dxCallEntry), h (ui->dxGridEntry)), az = h (ui->labAz);
   QFontMetrics const fm {ui->dxCallEntry->font ()};
-  int const callW = fm.horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 12, gridW = fm.horizontalAdvance (QStringLiteral ("JN61AB")) + 12;
+  // voce 767: nella casella del nominativo c'e' anche la «×»
+  int const callW = fm.horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 12 + nbm::BoxClear::room (), gridW = fm.horizontalAdvance (QStringLiteral ("JN61AB")) + 12;
   // voce 655: i conti al punto, con 4 px fra i pezzi. Con 6 px e il pulsante stimato 8 px in piu' la «×» mandava l'azimut su una
   // riga in piu' a 819x564 (1024x768 al 125%) con la Multi Answer accesa, e i comandi finivano uno sull'altro
   constexpr int gap = 4;
   auto const dxFm = ui->DX_Call_Button->fontMetrics ();
   int const dxW = ui->DX_Call_Button->sizeHint ().width ()
     - dxFm.horizontalAdvance (QString {ui->DX_Call_Button->text ()}.remove (QLatin1Char ('&'))) + dxFm.horizontalAdvance (tr ("DX"));
-  int const row = dxW + callW + gridW + clear->minimumSizeHint ().width () + ui->labAz->sizeHint ().width () + 4 * gap;
+  int const row = dxW + callW + gridW + ui->labAz->sizeHint ().width () + 3 * gap;
   bool const below = one && !ui->labAz->text ().isEmpty () && row > mk.g19Dx->width ();
   if (apply && (one != mk.lowDxOne || below != mk.lowDxBelow))
     {
       if (one) LOG_INFO ("Vista compatta, DX su una riga: " << row << " px su " << mk.g19Dx->width () << (below ? ", azimut sotto" : ""));
       dg->setHorizontalSpacing (one ? gap : 6);   // 6: nbmApplyCompactSide
       if (one && !mk.lowDxOne) mk.lowDxText = ui->DX_Call_Button->text ();
-      QWidget * const all[] {ui->DX_Call_Button, mk.dxHead, ui->dxCallEntry, ui->dxGridEntry, ui->labAz};
+      QWidget * const all[] {ui->DX_Call_Button, ui->label_4, ui->dxCallEntry, ui->dxGridEntry, ui->labAz};
       for (auto * w : all) dg->removeWidget (w);
       if (one)
         {
           dg->addWidget (ui->DX_Call_Button, 0, 0);
           dg->addWidget (ui->dxCallEntry, 0, 1);
           dg->addWidget (ui->dxGridEntry, 0, 2);
-          dg->addWidget (mk.dxHead, 0, 3);
-          if (below) dg->addWidget (ui->labAz, 1, 0, 1, 5);
-          else dg->addWidget (ui->labAz, 0, 4);
+          if (below) dg->addWidget (ui->labAz, 1, 0, 1, 4);
+          else dg->addWidget (ui->labAz, 0, 3);
         }
       else
         {
           dg->addWidget (ui->DX_Call_Button, 0, 0);
-          dg->addWidget (mk.dxHead, 0, 1);
+          dg->addWidget (ui->label_4, 0, 1);
           dg->addWidget (ui->dxCallEntry, 1, 0);
           dg->addWidget (ui->dxGridEntry, 1, 1);
           dg->addWidget (ui->labAz, 2, 0, 1, 2);
         }
-      for (int c = 0; c < 5; ++c) dg->setColumnStretch (c, one ? (c == 1 || c == 2 ? 1 : 0) : (c < 2 ? 1 : 0));
+      for (int c = 0; c < 4; ++c) dg->setColumnStretch (c, one ? (c == 1 || c == 2 ? 1 : 0) : (c < 2 ? 1 : 0));
       ui->label_4->setVisible (!one);   // il campo accanto a DX basta, come nella Vista 1024
       ui->dxCallEntry->setMinimumWidth (one ? callW : 0);
       ui->dxGridEntry->setMinimumWidth (one ? gridW : 0);
@@ -11855,7 +11866,7 @@ int MainWindow::nbmCompactLowDx (bool one, bool apply)
       mk.lowDxOne = one;
       mk.lowDxBelow = below;
     }
-  int const btn = std::max (h (ui->DX_Call_Button), h (clear));
+  int const btn = h (ui->DX_Call_Button);
   if (!one) return std::max (btn, h (ui->label_4)) + vs + field + vs + az;
   return below ? std::max (btn, field) + vs + az : std::max ({btn, field, az});
 }

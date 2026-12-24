@@ -5,8 +5,8 @@
 // 1024, JTDX e MSHV, in chiaro e in scuro. NBM_V655_PART dice quale (NBM_V655_SIZE=LxA: tutte le viste a questa misura):
 //   bande    voce 656: una banda tolta con la sua pillola, QO-100 compresa, sparisce da pulsanti e tendine di ogni vista; messa
 //            si vede
-//   dx       voce 655: «Pulisci DX» c'e' in ogni vista, intero e vicino al DX; svuota nominativo, locatore e rapporti; non taglia
-//            una trasmissione e non confonde la Multi Answer
+//   dx       voci 655 e 767: la «×» c'e' in ogni vista, intera e dentro la casella del nominativo; svuota nominativo, locatore,
+//            rapporti e Tx1-Tx5 e lascia il CQ; non taglia una trasmissione, non ne fa partire e non confonde la Multi Answer
 //   tx1      voce 658: il doppio clic salta Tx1 e la scelta resta dopo Esc, F4, un DX nuovo, Hound, Pile-up, cambio di modo e
 //            nominativo composto; vale nella Multi Answer; si vede ovunque. Finisce con Tx1 saltato
 //   riavvio  voce 658: al riavvio Tx1 e' ancora saltato (dopo tx1, stesse impostazioni)
@@ -36,8 +36,11 @@
 #include <QTimer>
 
 #include "Logger.hpp"
+#include "widgets/NbmBoxClear.hpp"
 #include "widegraph.h"
 #include "NbmBandVisibility.hpp"
+
+extern bool keepTx5;
 
 void MainWindow::nbmV655Check (QString const& file)
 {
@@ -136,36 +139,39 @@ void MainWindow::nbmV655Check (QString const& file)
     };
   auto mode = [this] (QAction * a) {QTimer::singleShot (0, this, [a] {a->trigger ();});};   // una modale non ferma la prova
 
-  // voce 655: i pulsanti «Pulisci DX» in vista (nome intero, o la forma corta con lo stesso nome per chi non vede)
+  // voci 655 e 767: i pulsanti «Pulisci DX» in vista: la «×» nella casella e, nella JTDX, quello fra i comandi
   auto clearButtons = [this] {
       QList<QAbstractButton *> r;
       for (auto * b : findChildren<QAbstractButton *> ())
         if (b->isVisible () && (b->accessibleName () == tr ("Clear DX") || b->text () == tr ("Clear DX"))) r << b;
       return r;
     };
+  auto clearX = [this] {return ui->dxCallEntry->findChild<QAbstractButton *> (QStringLiteral ("nbmClearDx"));};
   auto clearDxNow = [=] {   // prima della 655 fuori dalla vista JTDX c'era solo la tastiera
-      auto const b = clearButtons ();
-      if (b.isEmpty ()) key (Qt::Key_F4); else b.first ()->click ();
+      if (auto * b = clearX ()) b->click (); else key (Qt::Key_F4);
     };
   auto dxText = [this] {
-      return QStringLiteral ("nominativo «%1», locatore «%2», rapporti «%3» «%4», Tx2 «%5»")
-        .arg (ui->dxCallEntry->text (), ui->dxGridEntry->text (), m_rptSent, m_rptRcvd, ui->tx2->text ());
+      return QStringLiteral ("nominativo «%1», locatore «%2», rapporti «%3» «%4», Tx2 «%5», Tx5 «%6», Tx6 «%7»")
+        .arg (ui->dxCallEntry->text (), ui->dxGridEntry->text (), m_rptSent, m_rptRcvd, ui->tx2->text (), ui->tx5->currentText (), ui->tx6->text ());
     };
   auto dxEmpty = [this] {
       return ui->dxCallEntry->text ().isEmpty () && ui->dxGridEntry->text ().isEmpty () && m_hisCall.isEmpty () && m_hisGrid.isEmpty ()
-        && m_rptSent.isEmpty () && m_rptRcvd.isEmpty () && ui->tx1->text ().isEmpty () && ui->tx2->text ().isEmpty ();
+        && m_rptSent.isEmpty () && m_rptRcvd.isEmpty () && ui->tx1->text ().isEmpty () && ui->tx2->text ().isEmpty ()
+        && ui->tx3->text ().isEmpty () && ui->tx4->text ().isEmpty () && ui->tx5->currentText ().isEmpty ()
+        && ui->tx6->text ().startsWith (QLatin1String ("CQ "));
     };
   auto clearDxLook = [=] (QString const& where, QString const& view) {
       auto const all = clearButtons ();
-      check (where + QStringLiteral (", un «Pulisci DX»"), all.size () == 1, QStringLiteral ("%1 in vista, finestra %2x%3").arg (all.size ()).arg (width ()).arg (height ()));
-      if (all.size () != 1) return;
-      auto * b = all.first ();
+      auto * b = clearX ();
+      int const wanted = view == QLatin1String ("JTDX") ? 2 : 1;
+      check (where + QStringLiteral (", la «×» nella casella"), b && all.contains (b) && all.size () == wanted, QStringLiteral ("%1 in vista, finestra %2x%3").arg (all.size ()).arg (width ()).arg (height ()));
+      if (!b) return;
       auto place = [this] (QWidget * w) {return QRect {w->mapTo (this, QPoint {}), w->size ()};};
       auto const r = place (b);
       QStringList bad;
       if (b->visibleRegion ().boundingRect ().size () != b->size () || !rect ().contains (r)) bad << QStringLiteral ("non e' tutto in vista");
-      if (b->fontMetrics ().horizontalAdvance (QString {b->text ()}.remove (QLatin1Char ('&'))) + 4 > b->width ()) bad << QStringLiteral ("scritta tagliata");
-      if (b->height () < b->fontMetrics ().ascent () + 4) bad << QStringLiteral ("troppo basso");
+      if (b->width () != b->height () || b->height () < 12) bad << QStringLiteral ("troppo piccolo");
+      if (!b->accessibleName ().contains (tr ("Clear DX"))) bad << QStringLiteral ("senza nome");
       if (!b->toolTip ().contains (tr ("Empty DX callsign and grid and the reports: the QSO starts over"))) bad << QStringLiteral ("fumetto «%1»").arg (b->toolTip ());
       // nessun comando, campo o scritta sotto di lui
       for (auto * w : findChildren<QWidget *> ())
@@ -176,17 +182,16 @@ void MainWindow::nbmV655Check (QString const& file)
           if (kind && w != b && w->isVisible () && !w->isAncestorOf (b) && !b->isAncestorOf (w) && w->window () == this && place (w).intersects (r))
             bad << QStringLiteral ("sopra %1").arg (w->objectName ());
         }
-      // campi del DX interi, e il pulsante accanto a loro (nella JTDX sta fra i comandi, com'era)
+      // campi del DX interi, e il pulsante nella casella del nominativo
       for (auto * e : {ui->dxCallEntry, ui->dxGridEntry})
         {
           auto const& sample = e == ui->dxCallEntry ? QStringLiteral ("IK0NHT/PM") : QStringLiteral ("JN61AB");
-          if (!e->isVisible () || e->visibleRegion ().boundingRect ().size () != e->size () || e->width () < e->fontMetrics ().horizontalAdvance (sample) + 8)
+          if (!e->isVisible () || e->visibleRegion ().boundingRect ().size () != e->size () || e->width () < e->fontMetrics ().horizontalAdvance (sample) + 8 + (e == ui->dxCallEntry ? nbm::BoxClear::room () : 0))
             bad << QStringLiteral ("%1 largo %2").arg (e->objectName ()).arg (e->width ());
         }
-      auto const fields = place (ui->dxCallEntry).united (place (ui->dxGridEntry));
-      if (view != QLatin1String ("JTDX") && !fields.adjusted (-12, -12, 12, 12).intersects (r)) bad << QStringLiteral ("lontano dal DX");
+      if (!place (ui->dxCallEntry).contains (r)) bad << QStringLiteral ("fuori dalla casella del nominativo");
       check (where + QStringLiteral (", pulsante"), bad.isEmpty (),
-             QStringLiteral ("«%1» %2x%3 a %4,%5, campi %6 e %7 px").arg (b->text ()).arg (r.width ()).arg (r.height ()).arg (r.x ()).arg (r.y ())
+             QStringLiteral ("«×» %1x%2 a %3,%4, campi %5 e %6 px").arg (r.width ()).arg (r.height ()).arg (r.x ()).arg (r.y ())
                .arg (ui->dxCallEntry->width ()).arg (ui->dxGridEntry->width ())
              + (bad.isEmpty () ? QString {} : QStringLiteral (": ") + bad.join (QStringLiteral ("; ")) + heights (b)));
       // l'effetto
@@ -194,8 +199,16 @@ void MainWindow::nbmV655Check (QString const& file)
       m_rptSent = QStringLiteral ("-12");
       m_rptRcvd = QStringLiteral ("-07");
       auto const before = dxText ();
-      b->click ();
-      check (where + QStringLiteral (", svuota"), dxEmpty () && ui->txrb6->isChecked (), before + QStringLiteral (" -> ") + dxText ());
+      // un clic vero col mouse, al centro della «×»: arriva a lei e non alla casella sotto
+      QPoint const c = b->rect ().center ();
+      auto * hit = childAt (b->mapTo (this, c));
+      check (where + QStringLiteral (", il clic la prende"), hit == b, hit ? hit->objectName () : QStringLiteral ("niente"));
+      for (auto t : {QEvent::MouseButtonPress, QEvent::MouseButtonRelease})
+        {
+          QMouseEvent e {t, c, b->mapToGlobal (c), Qt::LeftButton, t == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton, Qt::NoModifier};
+          QCoreApplication::sendEvent (b, &e);
+        }
+      check (where + QStringLiteral (", svuota"), dxEmpty () && ui->txrb6->isChecked () && !m_auto && !m_transmitting, before + QStringLiteral (" -> ") + dxText ());
       ui->dxGridEntry->setText (QStringLiteral ("KN22"));   // il locatore scritto da solo
       b->click ();
       check (where + QStringLiteral (", locatore da solo"), dxEmpty (), dxText ());
@@ -226,7 +239,11 @@ void MainWindow::nbmV655Check (QString const& file)
               QSize const size = same.size () == 2 ? QSize {same[0].toInt (), same[1].toInt ()} : QSize {v.w, v.h};
               *steps << [=] {nbmDropAlerts (); for (auto const& a : v.acts) act (a); resize (size);}   // «Nessun audio» del PC di prova
                      << [=] {resize (size);}   // ora la vista e' disposta e il suo minimo e' quello vero
-                     << [=] {steady (); look (name + QStringLiteral (", ") + colour, name); grabTo (part + '-' + name + '-' + colour);};
+                     << [=] {steady ();
+                             if (part == QLatin1String ("dx"))   // voce 767: la «×» non allarga la finestra
+                               check (name + QStringLiteral (", ") + colour + QStringLiteral (", larghezza"), width () <= std::max (minimumSizeHint ().width (), size.width ()),
+                                      QStringLiteral ("%1 px, chiesti %2").arg (width ()).arg (size.width ()));
+                             look (name + QStringLiteral (", ") + colour, name); grabTo (part + '-' + name + '-' + colour);};
             }
         }
       *steps << [=] {act (QStringLiteral ("nbmActViewNormal")); act (QStringLiteral ("nbmActArr_auto")); resize (1600, 900);};
@@ -355,6 +372,27 @@ void MainWindow::nbmV655Check (QString const& file)
           if (m_QSOProgress != CALLING) m_QSOProgress = progress;
         };
       *steps << [=] {inTheAir (QStringLiteral ("a trasmissione partita"));}
+             << [=] {
+                  // Tx5 tenuto dall'operatore (pulsante Tx5): via solo se nomina la stazione tolta
+                  QScopedValueRollback<bool> const kept {keepTx5, true};
+                  for (bool const names : {true, false})
+                    {
+                      dx (QStringLiteral ("LZ1XYZ"), QStringLiteral ("KN22"));
+                      ui->tx5->setCurrentText (names ? QStringLiteral ("LZ1XYZ CE3SX 73") : QStringLiteral ("TNX QSO 73"));
+                      clearDxNow ();
+                      check (QStringLiteral ("Tx5 tenuto %1").arg (names ? QStringLiteral ("col nominativo") : QStringLiteral ("di testo libero")),
+                             ui->dxCallEntry->text ().isEmpty () && ui->tx5->currentText ().isEmpty () == names, dxText ());
+                      ui->tx5->setCurrentText (QString {});
+                    }
+                }
+             << [=] {
+                  // mentre si chiama CQ: Abilita TX resta com'era e il messaggio scelto resta il CQ
+                  QScopedValueRollback<bool> const on {m_auto, true};
+                  m_QSOProgress = CALLING;
+                  ui->txrb6->setChecked (true);
+                  clearDxNow ();
+                  check (QStringLiteral ("mentre si chiama CQ"), m_auto && !m_restart && ui->txrb6->isChecked () && !m_transmitting, dxText ());
+                }
              << [=] {configureHound (true, ModeEntry::RetunePolicy::Preserve);}
              << [=] {inTheAir (QStringLiteral ("a trasmissione partita, in Hound"));}
              << [=] {configureHound (false, ModeEntry::RetunePolicy::Preserve);}

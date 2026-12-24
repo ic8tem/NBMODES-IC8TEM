@@ -3395,7 +3395,7 @@ Example: you are **IK0NHT** (JN61) and on 20 m FT8 you hear `CQ K1ABC FN42`.
 
 ## Removing the DX: «Clear DX»
 
-**Clear DX** is next to the DX callsign and locator, in every view (since 1.13.0). Where there is little room the button is shorter, «× DX» or just «×»: the tooltip gives its name. It empties **callsign**, **locator** and **reports** and goes back to the CQ (Tx6; in Hound to Tx1). The **F4** key and a **right-click on DX Call** do the same.
+**Clear DX** is the **«×»** inside the DX callsign box, on the right, the same in every view (since 1.14.0; in 1.13.0 it was a button above the locator). In the JTDX view it is among the commands too. It empties **callsign**, **locator**, **reports** and the messages **Tx1-Tx5** and goes back to the CQ (Tx6; in Hound to Tx1). It never starts a transmission. A Tx5 you chose to keep stays, unless it names the station you removed. The **F4** key and a **right-click on DX Call** do the same.
 
 - **If a QSO was in progress**, Enable Tx is turned off. A message already on the air is completed, not cut in the middle. To stop transmitting at once there is **Esc**, which clears the DX too.
 - **With Multi Answer and one slot** the station is dropped and the next one in the queue is served; if it calls you again it comes back like any other. **With several slots** the QSOs in the slots go on: the button only empties the box.
