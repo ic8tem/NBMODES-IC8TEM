@@ -8,6 +8,8 @@
 #ifndef NBM_FT4_ALERT_HPP
 #define NBM_FT4_ALERT_HPP
 
+#include <cmath>
+
 #include <QHash>
 #include <QList>
 #include <QString>
@@ -52,6 +54,22 @@ namespace nbm
           }
       if (dialHz != rfHz) audio = qRound (rfHz - dialHz);
       if (audio < 200) audio = 0;   // sotto i 200 Hz la nota non e' buona: resta quella di prima
+    }
+
+    // IC8TEM-Claude (24/12, voce 766): come splitRf, ma il DX resta udibile anche fuori dalle frequenze di lavoro (spedizioni,
+    // frequenze a voce). Li' non si sa se lo spot dice il segnale o la dial:
+    //  - a kHz tondo (14095,0) e' quasi sempre la dial annunciata: si va proprio li', nota com'era, come si e' sempre fatto;
+    //  - se no e' il segnale. Se la dial di adesso (nowHz) lo fa gia' sentire la radio non si muove; se no dial al kHz sotto,
+    //    con la nota fra 300 e 1299 Hz. A mezzo kHz (14090,5) la nota e' 500: se era una dial il DX si sente lo stesso
+    inline void spotDial (double rfHz, QList<double> const& dials, double nowHz, double& dialHz, int& audio)
+    {
+      splitRf (rfHz, dials, dialHz, audio);
+      if (dialHz != rfHz || dials.contains (rfHz)) return;
+      double const over = rfHz - std::floor (rfHz / 1000.) * 1000.;
+      if (over < 1. || over > 999.) return;
+      if (rfHz - nowHz >= 200. && rfHz - nowHz <= 2700.) dialHz = nowHz;
+      else dialHz = rfHz - over - (over < 300. ? 1000. : 0.);
+      audio = qRound (rfHz - dialHz);
     }
 
     // IC8TEM-Claude (24/12, voce 765): uno spot preso dall'operatore (tabella del cluster, POTA, Telnet). Fra FT8 e FT4 si

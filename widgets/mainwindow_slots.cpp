@@ -772,6 +772,7 @@ void MainWindow::on_stopTxButton_clicked()                    // Stop Tx
 void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
 {
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
+  nbmSpotCallCancel ();   // giro 31: uno stop ferma anche la chiamata che aspetta la radio
   // IC8TEM-Claude (8/12, voce 0): RR73 cambiato in aria e TX fermata prima della fine: niente registrazione
   if (m_transmitting || g_iptt == 1) nbmTxSwitchTxEnded (true);
   nbmTxSwitchMaDrop ();          // voce 555: gli RR73 della MA non ancora partiti

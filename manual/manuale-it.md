@@ -5051,9 +5051,14 @@ riparte da capo.
   righe POTA hanno lo sfondo verde.
 - **Clic** su uno spot = QSY e DX call; **doppio clic** = QSY e chiamata. Con uno spot in CW o SSB il doppio clic fa solo
   QSY e nominativo, mai la TX automatica.
+- Col doppio clic «Abilita TX» si accende solo quando la radio ha confermato la frequenza. Halt TX o un altro clic annullano
+  la chiamata in attesa.
+- In **FT8** e **FT4** la radio va sulla frequenza di lavoro e la nota RX sul DX: per uno spot a 14.075,3 kHz, dial 14.074 e
+  nota 1300. Fuori dalle frequenze di lavoro il DX resta comunque nella banda audio; uno spot a kHz tondo si prende come
+  dial. La nota TX non cambia. In Fox/Hound la radio va sulla frequenza dello spot e le note non cambiano.
 - Se lo spot dice **FT4** e sei in FT8 (o il contrario), anche con un solo clic cambiano insieme frequenza e modo, e la
   trasmissione resta spenta: per chiamare scegli Tx1 e accendi Abilita TX. Con uno spot di un altro modo ancora (per esempio Q65)
-  cambia solo la frequenza e la trasmissione non parte. In Fox/Hound la radio non si muove.
+  cambia solo la frequenza e la trasmissione non parte. In Fox/Hound il modo non cambia e la radio non si muove.
 - Pulsanti **Spot manuale…**, **Comando cluster…**, **Impostazioni**, **Collega/Scollega** e (dalla 1.11.0)
   **Telnet / comandi…**.
 
