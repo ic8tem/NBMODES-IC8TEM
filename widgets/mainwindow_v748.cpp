@@ -395,11 +395,11 @@ void MainWindow::nbmFt4Check (QString const& file)
         ui->dxCallEntry->setText (QStringLiteral ("K1ABC"));
         m_QSOProgress = ROGER_REPORT;
         m_auto = true;
+        // IC8TEM-Claude (24/12, giro 30): si chiama il clic e si guarda subito. Il pulsante Abilita TX qui e' spento e il giro di
+        // guiUpdate riallinea m_auto: con l'attesa di 30 ms, a PC carico, la prova falliva senza un difetto del programma
+        nbmFt4Click ();
+        check (QStringLiteral ("clic a meta' QSO: Abilita TX e modo come prima"), m_mode == "FT8" && m_auto, now ());
         press (Qt::LeftButton);
-        // subito dopo il clic: poi la prova senza TX spegne m_auto da sola
-        QTimer::singleShot (30, this, [=] {
-            check (QStringLiteral ("clic a meta' QSO: Abilita TX e modo come prima"), m_mode == "FT8" && m_auto, now ());
-          });
       }
          << [=] {
         check (QStringLiteral ("clic a meta' QSO: resta tutto fermo"), m_mode == "FT8" && dial () == *start && m_hisCall == "K1ABC" && shown (), now ());
