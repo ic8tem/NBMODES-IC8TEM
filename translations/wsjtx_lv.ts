@@ -21504,8 +21504,12 @@ Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno
         <translation>Stacijas, kas mani uztver (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Katra stacija, kas jūs uztvēra pēdējo 30 minūšu laikā: zvana signāls, josla, dB, attālums, valsts, minūtes atpakaļ. Lasa PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Katra stacija, kas jūs uztvēra pēdējo 30 minūšu laikā: zvana signāls, josla, režīms, dB, attālums, azimuts, valsts, lokators, minūtes atpakaļ. Lai kārtotu, noklikšķiniet uz kolonnas virsraksta. Lasa PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Noklikšķiniet, lai kārtotu pēc šīs kolonnas; noklikšķiniet vēlreiz, lai apgrieztu secību.</translation>
     </message>
     <message>
         <source>Band</source>

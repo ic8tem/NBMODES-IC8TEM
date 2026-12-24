@@ -1872,6 +1872,13 @@ the separate window); Queues and lists comes back only for Fox and for the Q65 P
 
 **«Who receives me» (since 1.11.0, item 503).** In FT8 and FT4, with Multi Answer **off**, its card shows **Who receives me**: the latest stations that received you according to PSK Reporter, with callsign, dB, distance (or country) and minutes ago; the rows are 3 below 820 pixels of height, 5 from 820 and 6 from 1000. The **recent/far** link changes the order and **⧉** opens the full list in a separate window, which is also in **Windows › Stations receiving me (PSK Reporter)**. It makes no new requests: it uses those NBMODES already makes every 10 minutes. With Multi Answer on, its card comes back. In test mode (`--test-mode`) it does not read PSK Reporter.
 
+**The full list as a table (item 782, IK6BFH).** The **Stations receiving me (PSK Reporter)** window has one row per station, with its latest reception in the last half hour: callsign, band, mode, level in dB, distance (km, or miles if you chose them in Settings), azimuth in degrees to point the antenna, country, locator and minutes ago.
+
+- **Click a column header** to sort; click again to reverse the order. For dB and distance the first click puts the strongest signal and the farthest station at the top.
+- Stations that do not give a locator have empty distance and azimuth and stay **at the bottom** when you sort by those columns.
+- Drag the header borders to change the widths. NBMODES remembers them, together with the chosen order.
+- When new data arrive, the order, the selected station and your place in the list are kept.
+
 **Low window (since 1.13, item 583).** Buttons and boxes always keep their height. If there is not enough room these
 give way, in this order: DX, Locator and azimuth, which move onto a single line; «Who receives me»; the Multi Answer
 card when it is off (it stays in ☰ › Automation) or the listening block when it is on (it stays in ☰ › Decode); the
@@ -6904,7 +6911,7 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Special thanks** to Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX.
+**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH.
 
 **Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
 

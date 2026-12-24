@@ -22007,8 +22007,12 @@ Indicatiu, SNR en dB, distància o país, minuts enrere. ⧉ obre la llista comp
         <translation>Estacions que em reben (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Totes les estacions que t&apos;han rebut en els darrers 30 minuts: indicatiu, banda, dB, distància, país, minuts enrere. Llegeix PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Totes les estacions que t&apos;han rebut en els darrers 30 minuts: indicatiu, banda, mode, dB, distància, azimut, país, locator, minuts enrere. Fes clic a la capçalera d&apos;una columna per ordenar. Llegeix PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Fes clic per ordenar per aquesta columna; torna a fer clic per invertir l&apos;ordre.</translation>
     </message>
     <message>
         <source>Band</source>

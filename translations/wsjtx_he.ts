@@ -21926,8 +21926,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>כל תחנה שקלטה אותך ב-30 הדקות האחרונות: אות קריאה, פס, dB, מרחק, מדינה, לפני כמה דקות. קורא את PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>כל תחנה שקלטה אותך ב-30 הדקות האחרונות: אות קריאה, פס, מצב, dB, מרחק, אזימוט, מדינה, לוקטור, לפני כמה דקות. לחצו על כותרת עמודה כדי למיין. קורא את PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>לחצו כדי למיין לפי עמודה זו; לחצו שוב כדי להפוך את הסדר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

@@ -21926,8 +21926,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>पिछले 30 मिनट में आपको रिसीव करने वाला हर स्टेशन: कॉलसाइन, बैंड, dB, दूरी, देश, कितने मिनट पहले। PSK Reporter पढ़ता है।</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>पिछले 30 मिनट में आपको रिसीव करने वाला हर स्टेशन: कॉलसाइन, बैंड, मोड, dB, दूरी, दिगंश, देश, लोकेटर, कितने मिनट पहले। क्रम लगाने के लिए कॉलम के शीर्षक पर क्लिक करें। PSK Reporter पढ़ता है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>इस कॉलम के अनुसार क्रम लगाने के लिए क्लिक करें; क्रम उलटने के लिए फिर क्लिक करें।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

@@ -24041,8 +24041,13 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Ogni stazione che ti ha ricevuto negli ultimi 30 minuti: nominativo, banda, dB, distanza, paese, minuti fa. Legge PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Ogni stazione che ti ha ricevuto negli ultimi 30 minuti: nominativo, banda, modo, dB, distanza, azimut, paese, locatore, minuti fa. Clic sull&apos;intestazione di una colonna per ordinare. Legge PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Clic per ordinare secondo questa colonna; un altro clic inverte l&apos;ordine.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

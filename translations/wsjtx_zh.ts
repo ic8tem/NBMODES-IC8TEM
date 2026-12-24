@@ -22573,8 +22573,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>接收我的电台 (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>过去 30 分钟内接收到您的每个电台：呼号、波段、dB、距离、国家/地区、几分钟前。读取 PSK Reporter。</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>过去 30 分钟内接收到您的每个电台：呼号、波段、模式、dB、距离、方位角、国家/地区、网格定位、几分钟前。单击列标题可排序。读取 PSK Reporter。</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>单击按此列排序；再次单击可反转顺序。</translation>
     </message>
     <message>
         <source>Band</source>

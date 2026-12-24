@@ -21630,8 +21630,12 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         <translation>Jaamad, mis mind kuulevad (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Iga jaam, mis sind viimase 30 minuti jooksul vastu võttis: kutsung, bänd, dB, kaugus, riik, mitu minutit tagasi. Loeb PSK Reporterit.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Iga jaam, mis sind viimase 30 minuti jooksul vastu võttis: kutsung, bänd, tööliik, dB, kaugus, asimuut, riik, lokaator, mitu minutit tagasi. Sortimiseks klõpsa veeru päisel. Loeb PSK Reporterit.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klõpsa selle veeru järgi sortimiseks; klõpsa uuesti järjestuse pööramiseks.</translation>
     </message>
     <message>
         <source>Band</source>

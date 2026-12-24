@@ -21928,8 +21928,13 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Fiecare stație care te-a recepționat în ultimele 30 de minute: indicativ, bandă, dB, distanță, țară, acum câte minute. Citește PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Fiecare stație care te-a recepționat în ultimele 30 de minute: indicativ, bandă, mod, dB, distanță, azimut, țară, locator, acum câte minute. Faceți clic pe antetul unei coloane pentru sortare. Citește PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Faceți clic pentru a sorta după această coloană; faceți clic din nou pentru a inversa ordinea.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

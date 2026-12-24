@@ -22065,8 +22065,12 @@ Rufzeichen, SNR in dB, Entfernung oder Land, vor wie vielen Minuten. ⧉ öffnet
         <translation>Stationen, die mich empfangen (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Jede Station, die Sie in den letzten 30 Minuten empfangen hat: Rufzeichen, Band, dB, Entfernung, Land, vor wie vielen Minuten. Liest PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Jede Station, die Sie in den letzten 30 Minuten empfangen hat: Rufzeichen, Band, Modus, dB, Entfernung, Azimut, Land, Locator, vor wie vielen Minuten. Zum Sortieren auf eine Spaltenüberschrift klicken. Liest PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klicken, um nach dieser Spalte zu sortieren; erneut klicken, um die Reihenfolge umzukehren.</translation>
     </message>
     <message>
         <source>Band</source>

@@ -21924,8 +21924,13 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Semua stasiun yang menerima Anda dalam 30 menit terakhir: tanda panggil, band, dB, jarak, negara, berapa menit lalu. Membaca PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Semua stasiun yang menerima Anda dalam 30 menit terakhir: tanda panggil, band, mode, dB, jarak, azimut, negara, lokator, berapa menit lalu. Klik judul kolom untuk mengurutkan. Membaca PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klik untuk mengurutkan menurut kolom ini; klik lagi untuk membalik urutan.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

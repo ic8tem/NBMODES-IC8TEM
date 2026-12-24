@@ -21926,8 +21926,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Κάθε σταθμός που σας έλαβε τα τελευταία 30 λεπτά: σήμα, μπάντα, dB, απόσταση, χώρα, πριν από πόσα λεπτά. Διαβάζει το PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Κάθε σταθμός που σας έλαβε τα τελευταία 30 λεπτά: σήμα, μπάντα, λειτουργία, dB, απόσταση, αζιμούθιο, χώρα, locator, πριν από πόσα λεπτά. Κάντε κλικ σε μια επικεφαλίδα στήλης για ταξινόμηση. Διαβάζει το PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Κάντε κλικ για ταξινόμηση με βάση αυτή τη στήλη· κάντε ξανά κλικ για αντίστροφη σειρά.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

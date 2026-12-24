@@ -2275,6 +2275,16 @@ l'ordine e **⧉** apre l'elenco completo in una finestra a parte, che c'è anch
 (PSK Reporter)**. Non fa richieste nuove: usa quelle che NBMODES fa già ogni 10 minuti. Con la Multi Answer accesa
 torna la sua scheda. In prova (`--test-mode`) non legge PSK Reporter.
 
+**L'elenco completo in tabella (voce 782, IK6BFH).** La finestra **Stazioni che mi ricevono (PSK Reporter)** ha una riga
+per stazione, con l'ultima ricezione della mezz'ora: nominativo, banda, modo, livello in dB, distanza (km, o miglia se
+le hai scelte nelle Impostazioni), azimut in gradi verso cui puntare l'antenna, paese, locatore e minuti fa.
+
+- **Clic sull'intestazione** di una colonna: ordina; un altro clic inverte l'ordine. Per dB e distanza il primo clic mette
+  in cima il segnale più forte e la stazione più lontana.
+- Chi non dichiara il locatore ha distanza e azimut vuoti e resta **in fondo** quando ordini per quelle colonne.
+- Le larghezze si cambiano trascinando i bordi delle intestazioni. NBMODES le ricorda, insieme all'ordine scelto.
+- Quando arrivano dati nuovi restano l'ordine, la stazione scelta e il punto della lista in cui sei.
+
 **Finestra bassa (dalla 1.13, voce 583).** Pulsanti e caselle tengono sempre la loro altezza. Se lo spazio non basta
 cedono, in quest'ordine: DX, Locatore e azimut, che vanno su una riga sola; «Chi mi riceve»; la scheda Multi Answer se
 è spenta (resta in ☰ › Automatismi) o il blocco di ascolto se è accesa (resta in ☰ › Decodifica); la fascia in basso;
@@ -7622,7 +7632,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
 

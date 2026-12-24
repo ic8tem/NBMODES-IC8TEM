@@ -21616,8 +21616,12 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         <translation>Stationer som tar emot mig (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Varje station som tog emot dig de senaste 30 minuterna: anropssignal, band, dB, avstånd, land, minuter sedan. Läser PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Varje station som tog emot dig de senaste 30 minuterna: anropssignal, band, mod, dB, avstånd, azimut, land, lokator, minuter sedan. Klicka på en kolumnrubrik för att sortera. Läser PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klicka för att sortera efter den här kolumnen; klicka igen för att vända ordningen.</translation>
     </message>
     <message>
         <source>Band</source>

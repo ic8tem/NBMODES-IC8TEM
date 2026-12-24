@@ -21928,8 +21928,13 @@ Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře ce
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Všechny stanice, které vás přijaly za posledních 30 minut: značka, pásmo, dB, vzdálenost, země, před kolika minutami. Čte PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Všechny stanice, které vás přijaly za posledních 30 minut: značka, pásmo, režim, dB, vzdálenost, azimut, země, lokátor, před kolika minutami. Kliknutím na záhlaví sloupce seřadíte. Čte PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kliknutím seřadíte podle tohoto sloupce; dalším kliknutím pořadí obrátíte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

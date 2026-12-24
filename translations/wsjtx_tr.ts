@@ -21625,8 +21625,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>Beni alan istasyonlar (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Sizi son 30 dakikada alan her istasyon: çağrı işareti, bant, dB, mesafe, ülke, kaç dakika önce. PSK Reporter&apos;ı okur.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Sizi son 30 dakikada alan her istasyon: çağrı işareti, bant, mod, dB, mesafe, azimut, ülke, lokatör, kaç dakika önce. Sıralamak için bir sütun başlığına tıklayın. PSK Reporter&apos;ı okur.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Bu sütuna göre sıralamak için tıklayın; sırayı tersine çevirmek için yeniden tıklayın.</translation>
     </message>
     <message>
         <source>Band</source>

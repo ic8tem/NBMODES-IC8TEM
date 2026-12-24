@@ -21924,8 +21924,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>ทุกสถานีที่รับคุณใน 30 นาทีล่าสุด: คอลล์ ย่าน dB ระยะ ประเทศ กี่นาทีก่อน อ่าน PSK Reporter</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>ทุกสถานีที่รับคุณใน 30 นาทีล่าสุด: คอลล์ ย่าน โหมด dB ระยะ แอซิมุท ประเทศ ตัวระบุตำแหน่ง กี่นาทีก่อน คลิกหัวคอลัมน์เพื่อเรียงลำดับ อ่าน PSK Reporter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>คลิกเพื่อเรียงลำดับตามคอลัมน์นี้ คลิกอีกครั้งเพื่อกลับลำดับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
