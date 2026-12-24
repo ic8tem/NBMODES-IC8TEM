@@ -218,7 +218,7 @@ Guadagno sui PC vecchi (2 core, 4 GB) e rischio. Le prime tre sono quelle che co
 | D4 | Il decoder rilegge a ogni decodifica i quattro file `nbm_*.cfg`: tenerli in memoria e rileggerli solo se cambia la data del file, o usare un file solo | piccolo: circa 1 ms a decodifica [stima] | basso | tocca il protocollo fra GUI e decoder: meglio in una voce sua |
 | D5 | La tabella degli hash (`nbm_hash_end`) si scrive prima di consegnare le righe: 7 ms con l'antivirus | piccolo: 7 ms di ritardo in meno a periodo | basso | ordine delle cose alla fine della decodifica: da provare |
 | D6 | La «wisdom» di FFTW si salva solo all'uscita; la fase tardiva beta8 la importa e la esporta a ogni processo | piccolo | basso | va toccata con la D7 |
-| **D7** | Fase tardiva: oggi un processo nuovo a ogni periodo (150-400 ms solo per partire sui PC vecchi [stima]) → un processo che resta acceso | alto per chi usa la fase tardiva | medio: processo in più da sorvegliare | lavoro grande |
+| **D7** | Fase tardiva: oggi un processo nuovo a ogni periodo (150-400 ms solo per partire sui PC vecchi [stima]) → un processo che resta acceso | alto per chi usa la fase tardiva | medio: processo in più da sorvegliare | lavoro grande. **Misurata il 24/12 (voce 744) e non fatta**: circa 0,1 s di CPU a periodo in meno, contro 24-32 MB di RAM sempre occupati |
 | D8 | NB2 ridecodifica tutto due volte (con e senza): farlo solo dove serve | medio con NB2 acceso | medio | cambia le decodifiche con NB2 |
 | D9 | beta8 tardiva su tre stadi → solo lo stadio 50 | medio | medio | cambia le righe tardive |
 | D10 | `ft8_a8d` fa circa 24.000 FFT dentro una sezione critica (percorso beta8) | medio su 2 core | medio | va riscritto con piani FFTW per thread |
