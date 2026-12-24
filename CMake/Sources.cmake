@@ -398,6 +398,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v678.cpp   # voce 678: prova della larghezza salvata di Attivita' di banda
   widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo
+  widgets/NbmViewInventory.cpp   # voci 740 e 741: inventario delle viste, solo prove
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txmacros.cpp

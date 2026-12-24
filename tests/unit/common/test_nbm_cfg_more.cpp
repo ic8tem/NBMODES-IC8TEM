@@ -136,12 +136,12 @@ private Q_SLOTS:
     dialog_->hide ();
   }
 
-  // a 1024x768 (area utile 1008x690) nessuna linguetta scorre di lato. Mancano greco, russo e ucraino (voce 721).
+  // a 1024x768 (area utile 1008x690) nessuna linguetta scorre di lato (greco, russo e ucraino dalla voce 721).
   // Lenta (una finestra completa per lingua): gira solo con NBM_CFG_SLOW (voce test_nbm_cfg_more_layout)
   void noTabScrollsSidewaysAt1024_data ()
   {
     QTest::addColumn<QString> ("language");
-    for (auto const * language : {"it", "en", "de", "ar", "ca", "cs", "da", "es", "et", "fr", "he", "hi", "hr", "hu", "id",
+    for (auto const * language : {"it", "en", "de", "el", "ru", "uk", "ar", "ca", "cs", "da", "es", "et", "fr", "he", "hi", "hr", "hu", "id",
                                   "is", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "pt_BR", "ro", "sk", "sl", "sv", "th",
                                   "tr", "ur", "zh", "zh_TW"})
       QTest::newRow (language) << QString {language};

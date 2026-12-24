@@ -28502,7 +28502,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4026"/>
         <source>Receiver bandwidth:</source>
-        <translation>Полоса пропускания приёмника:</translation>
+        <translation>Полоса приёмника:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="125"/>
@@ -37391,7 +37391,7 @@ Switch the radio to receive by hand (or turn it off) now.</source>
 My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
         <translation>Мой позывной = %M   Его = %T   Рапорт (RST или RSQ) = %R   Локатор из 4 символов = %G4
 Локатор из 6 символов = %G6   Частота прослушивания (QRG) = %QRG   Порядковый номер = %N
-Мой суффикс = %O   Его суффикс = %H   Разделительная цифра + мой суффикс = %SO   Разделительная цифра + его суффикс = %SH</translation>
+Мой суффикс = %O   Его суффикс = %H   Разделит. цифра + мой суффикс = %SO   Разделит. цифра + его суффикс = %SH</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>

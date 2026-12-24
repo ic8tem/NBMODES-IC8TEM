@@ -27,6 +27,7 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "NbmViewInventory.hpp"
 
 #include <algorithm>
 #include <functional>
@@ -234,6 +235,8 @@ void MainWindow::nbm1024Setup ()
     QTimer::singleShot (6000, this, [this] {nbmCompactLowCheck (qEnvironmentVariable ("NBM_CLOW_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V655_CHECK"))   // voci 655-658
     QTimer::singleShot (6000, this, [this] {nbmV655Check (qEnvironmentVariable ("NBM_V655_CHECK"));});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_INV"))   // voci 740 e 741
+    QTimer::singleShot (6000, this, [this] {nbmViewInventory (this, qEnvironmentVariable ("NBM_INV"), [this] {nbmDropAlerts (true);});});
   connect (a, &QAction::triggered, this, [this] {
       bool const was = m_settings->value ("NBM/Layout/View1024", false).toBool ();
       m_settings->setValue ("NBM/Layout/View1024", true);

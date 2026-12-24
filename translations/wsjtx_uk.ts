@@ -27988,7 +27988,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation>Погіршити сигнал/шум файлу .wav: </translation>
+        <translation>Погіршити S/N файлу .wav: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
