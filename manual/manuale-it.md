@@ -4957,7 +4957,7 @@ posizioni degli aerei e ti avvisa un po' prima che si apra la finestra.
 1. Metti il **nominativo** e il **locatore** del DX nelle caselle DX.
 2. Stai dai **2 metri (144 MHz) in su**. Sotto e su **QO-100** il calcolo è in pausa.
 3. Accendi **Accessori › Aircraft scatter ▸ Aircraft scatter (finestre ADS-B verso il DX)**.
-4. Ogni 30 secondi NBMODES legge gli aerei da **airplanes.live**; se non risponde per 2 minuti passa a **OpenSky**
+4. Ogni 30 secondi NBMODES legge gli aerei da **adsb.fi**; se non risponde per 2 minuti passa a **OpenSky**
    (anonimo, con limiti ridotti; con **«Inserisci credenziali OpenSky»** metti client ID e secret, salvati solo nel
    portachiavi di sistema).
 5. Quando un aereo sta per entrare nel volume comune si apre **«Aircraft scatter: finestra in arrivo»**.
@@ -4999,7 +4999,7 @@ terra liscia 4/3.
 
 ### Da dove arrivano gli aerei e la finestra «Dati aerei» (1.11.0)
 
-Le posizioni degli aerei si chiedono, nell'ordine, ad **airplanes.live**, alla fonte di riserva **VHF e Superiori** e a
+Le posizioni degli aerei si chiedono, nell'ordine, ad **adsb.fi**, alla fonte di riserva **VHF e Superiori** e a
 **OpenSky**; ogni richiesta aspetta al massimo 20 secondi. Le richieste partono solo con l'aircraft scatter acceso, da
 144 MHz in su (QO-100 escluso) e con i due locatori (il tuo e quello del DX).
 
@@ -7408,7 +7408,7 @@ Il registro (**File › Log › Log…**) è di IC8TEM, sull'idea della finestra
 
 PSKReporter (Philip Gladstone N1DQ), Club Log, QRZ.com (XML e Logbook), HamQTH, DX Summit, cluster DM4X e altri DX
 cluster (DXSpider, AR-Cluster, CC Cluster), chat ON4KST, LoTW (ARRL), eQSL, locatori G7VRD, dati degli aerei di
-airplanes.live (con OpenSky di riserva), calendario delle DXpedition (DXCAL di KK7DS, dagli annunci di NG3K). Ognuno ha le sue condizioni d'uso;
+adsb.fi (con OpenSky di riserva), calendario delle DXpedition (DXCAL di KK7DS, dagli annunci di NG3K). Ognuno ha le sue condizioni d'uso;
 le credenziali le mette l'operatore.
 
 ## Interfaccia e modo di lavorare

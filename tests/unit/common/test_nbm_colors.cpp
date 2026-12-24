@@ -342,8 +342,8 @@ private slots:
     auto const msg = nbm::aircraft::kstMessage ("I4XYZ", ws, 144.174, "FT8", true, "IC8TEM");
     QVERIFY (msg.startsWith ("/CQ I4XYZ AS 14:2"));
     QVERIFY (msg.endsWith (" 144.174 FT8 1st de IC8TEM"));
-    // JSON di airplanes.live e OpenSky
-    auto const al = nbm::aircraft::parseAirplanesLive (R"({"ac":[{"hex":"4b1805","flight":"AZA784  ","t":"A333","lat":41.5,"lon":13.2,"alt_baro":37000,"gs":451.2,"track":312.4},{"hex":"x","lat":41,"lon":13,"alt_baro":"ground"}]})");
+    // JSON di adsb.fi e OpenSky
+    auto const al = nbm::aircraft::parseAdsbFi (R"({"ac":[{"hex":"4b1805","flight":"AZA784  ","t":"A333","lat":41.5,"lon":13.2,"alt_baro":37000,"gs":451.2,"track":312.4},{"hex":"x","lat":41,"lon":13,"alt_baro":"ground"}]})");
     QCOMPARE (al.size (), 1);
     QCOMPARE (al[0].flight, QString {"AZA784"});
     auto const os = nbm::aircraft::parseOpenSky (R"({"time":1,"states":[["4b1805","AZA784  ","Italy",1,1,13.2,41.5,11277.6,false,232.1,312.4,0,null,11300,"1000",false,0]]})");

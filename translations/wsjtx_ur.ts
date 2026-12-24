@@ -548,8 +548,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>آن لائن خدمات (استعمال ہوتی ہیں، شامل نہیں): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster اور دوسرے DX clusters، ON4KST چیٹ، LoTW (ARRL), eQSL، airplanes.live اور OpenSky سے ہوائی جہاز کا ڈیٹا۔</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>آن لائن خدمات (استعمال ہوتی ہیں، شامل نہیں): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster اور دوسرے DX clusters، ON4KST چیٹ، LoTW (ARRL), eQSL، adsb.fi اور OpenSky سے ہوائی جہاز کا ڈیٹا۔</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16028,8 +16028,8 @@ NBMODES لاگ میں درآمد: %3
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>‎144 MHz اور اوپر، DX لوکیٹر کے ساتھ: airplanes.live سے ہوائی جہازوں کی پوزیشنز (OpenSky بطور متبادل) اور جب کوئی جہاز مشترکہ حجم کو پار کرے تو انتباہ۔</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>‎144 MHz اور اوپر، DX لوکیٹر کے ساتھ: adsb.fi سے ہوائی جہازوں کی پوزیشنز (OpenSky بطور متبادل) اور جب کوئی جہاز مشترکہ حجم کو پار کرے تو انتباہ۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16077,8 +16077,8 @@ NBMODES لاگ میں درآمد: %3
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live نے 2 منٹ سے جواب نہیں دیا۔</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi نے 2 منٹ سے جواب نہیں دیا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -40658,8 +40658,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>ہوائی جہاز ڈیٹا</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>ہوائی جہاز ڈیٹا: airplanes.live، VHF e Superiori اور OpenSky سے تبادلہ</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>ہوائی جہاز ڈیٹا: adsb.fi، VHF e Superiori اور OpenSky سے تبادلہ</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40730,8 +40730,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>وصول متن</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live اور OpenSky، HTTPS استعمال کرتے ہیں: ڈیٹا خفیہ جاتا ہے، مگر پروگرام اسے صاف (سادہ JSON) پڑھتا ہے۔ VHF e Superiori، HTTP استعمال کرتا ہے: کچھ خفیہ نہیں۔ واحد ناقابل پڑھ چیز OpenSky access token ہے؛ tokens، پاس ورڈ اور راز یہاں ہمیشہ چھپے رہتے ہیں۔</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi اور OpenSky، HTTPS استعمال کرتے ہیں: ڈیٹا خفیہ جاتا ہے، مگر پروگرام اسے صاف (سادہ JSON) پڑھتا ہے۔ VHF e Superiori، HTTP استعمال کرتا ہے: کچھ خفیہ نہیں۔ واحد ناقابل پڑھ چیز OpenSky access token ہے؛ tokens، پاس ورڈ اور راز یہاں ہمیشہ چھپے رہتے ہیں۔</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40838,8 +40838,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>غائب</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>صرف reserve کے طور پر: جب airplanes.live نے 2 منٹ جواب نہ دیا ہو، پھر OpenSky۔ پاس ورڈ صرف سسٹم keychain میں رکھا جاتا ہے، ترتیبات یا لاگ میں کبھی نہیں۔&lt;br&gt;&lt;b&gt;انتباہ:&lt;/b&gt; یہ سرور خفیہ کاری کے بغیر HTTP استعمال کرتا ہے، اس لیے پاس ورڈ نیٹ ورک پر پڑھنے کے قابل جاتا ہے۔ وہ پاس ورڈ استعمال نہ کریں جو کہیں اور استعمال کرتے ہیں۔</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>صرف reserve کے طور پر: جب adsb.fi نے 2 منٹ جواب نہ دیا ہو، پھر OpenSky۔ پاس ورڈ صرف سسٹم keychain میں رکھا جاتا ہے، ترتیبات یا لاگ میں کبھی نہیں۔&lt;br&gt;&lt;b&gt;انتباہ:&lt;/b&gt; یہ سرور خفیہ کاری کے بغیر HTTP استعمال کرتا ہے، اس لیے پاس ورڈ نیٹ ورک پر پڑھنے کے قابل جاتا ہے۔ وہ پاس ورڈ استعمال نہ کریں جو کہیں اور استعمال کرتے ہیں۔</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40898,12 +40898,12 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>DX لوکیٹر غائب: DX لوکیٹر درج ہونے تک کوئی تبادلہ نہیں۔</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>ہر ‎30 s تبادلہ۔ ترتیب: airplanes.live، پھر VHF e Superiori، پھر OpenSky۔</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>ہر ‎30 s تبادلہ۔ ترتیب: adsb.fi، پھر VHF e Superiori، پھر OpenSky۔</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>ہر ‎30 s تبادلہ۔ ترتیب: airplanes.live، پھر OpenSky۔</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>ہر ‎30 s تبادلہ۔ ترتیب: adsb.fi، پھر OpenSky۔</translation>
     </message>
 </context>
 <context>

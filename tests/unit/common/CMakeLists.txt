@@ -2159,7 +2159,7 @@ target_link_libraries (test_nbm_hot_spot Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_hot_spot COMMAND test_nbm_hot_spot)
 set_tests_properties (test_nbm_hot_spot PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (16/12, voce 409): finestre «Telnet cluster» e «Dati aerei». Parti pure (pulizia del testo telnet,
-# password nascoste, tabella di controllo dei JSON di airplanes.live/OpenSky/VHF e Superiori, risposte vuote o rotte,
+# password nascoste, tabella di controllo dei JSON di adsb.fi/OpenSky/VHF e Superiori, risposte vuote o rotte,
 # tetti, file .feed finto) e le due finestre con un cluster finto in locale (QTcpServer); niente rete vera
 add_executable (test_nbm_telnet_airdata test_nbm_telnet_airdata.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp

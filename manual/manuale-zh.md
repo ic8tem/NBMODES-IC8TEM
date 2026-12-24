@@ -579,7 +579,7 @@ CQ 和 73 行使用“CQ”文字颜色（深色主题中几乎为白色，浅�
 
 ## 飞机散射
 
-**附件 › 飞机散射**:在 144 MHz 及以上,有 DX 网格时,NBMODES 读取飞机位置(airplanes.live,备用 OpenSky),并在飞机穿过共同空间时提醒您。弹窗显示飞机、高度(FL 和米)、窗口的开始时间和持续时间以及多普勒。选项可排除您地平线以下的飞机和到达角过大的飞机;可以通过 KST 把窗口发给 DX。**☰ › 工具 › Aircraft data (exchange with the services)…**(飞机数据(与各服务的数据交换))窗口显示与 airplanes.live、VHF e Superiori 和 OpenSky 的每一次数据交换。
+**附件 › 飞机散射**:在 144 MHz 及以上,有 DX 网格时,NBMODES 读取飞机位置(adsb.fi,备用 OpenSky),并在飞机穿过共同空间时提醒您。弹窗显示飞机、高度(FL 和米)、窗口的开始时间和持续时间以及多普勒。选项可排除您地平线以下的飞机和到达角过大的飞机;可以通过 KST 把窗口发给 DX。**☰ › 工具 › Aircraft data (exchange with the services)…**(飞机数据(与各服务的数据交换))窗口显示与 adsb.fi、VHF e Superiori 和 OpenSky 的每一次数据交换。
 
 ## KST 聊天室
 

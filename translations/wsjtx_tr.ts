@@ -552,8 +552,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Çevrimiçi servisler (kullanılır, dahil değildir): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster ve diğer DX cluster'lar, ON4KST sohbeti, LoTW (ARRL), eQSL, airplanes.live ve OpenSky'dan uçak verileri.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Çevrimiçi servisler (kullanılır, dahil değildir): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster ve diğer DX cluster'lar, ON4KST sohbeti, LoTW (ARRL), eQSL, adsb.fi ve OpenSky'dan uçak verileri.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -15532,8 +15532,8 @@ Antenninizi kontrol edin</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>144 MHz ve üzeri, DX lokatörüyle: airplanes.live&apos;dan uçak konumları (yedek olarak OpenSky) ve bir uçak ortak hacmi geçtiğinde uyarı.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>144 MHz ve üzeri, DX lokatörüyle: adsb.fi&apos;dan uçak konumları (yedek olarak OpenSky) ve bir uçak ortak hacmi geçtiğinde uyarı.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -15674,8 +15674,8 @@ Antenninizi kontrol edin</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live 2 dakikadır cevap vermiyor.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi 2 dakikadır cevap vermiyor.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
@@ -37379,8 +37379,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Uçak verileri</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Uçak verileri: airplanes.live, VHF e Superiori ve OpenSky ile alışveriş</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Uçak verileri: adsb.fi, VHF e Superiori ve OpenSky ile alışveriş</translation>
     </message>
     <message>
         <source>Service</source>
@@ -37451,8 +37451,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Alınan metin</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live ve OpenSky HTTPS kullanır: veriler şifreli taşınır, ancak program onları açık olarak okur (düz JSON). VHF e Superiori HTTP kullanır: hiçbir şey şifrelenmez. Okunamayan tek öğe OpenSky erişim token'ıdır; token'lar, parolalar ve gizli bilgiler burada her zaman gizlenir.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi ve OpenSky HTTPS kullanır: veriler şifreli taşınır, ancak program onları açık olarak okur (düz JSON). VHF e Superiori HTTP kullanır: hiçbir şey şifrelenmez. Okunamayan tek öğe OpenSky erişim token'ıdır; token'lar, parolalar ve gizli bilgiler burada her zaman gizlenir.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -37559,8 +37559,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>eksik</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Yalnızca yedek olarak kullanılır: airplanes.live 2 dakika cevap vermediğinde, sonra OpenSky. Parola yalnızca sistem anahtarlığında tutulur, asla ayarlarda veya logda değil.&lt;br&gt;&lt;b&gt;Uyarı:&lt;/b&gt; bu sunucu şifrelemesiz HTTP kullanır, bu yüzden parola ağda okunabilir şekilde taşınır. Başka yerde kullandığınız bir parolayı kullanmayın.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Yalnızca yedek olarak kullanılır: adsb.fi 2 dakika cevap vermediğinde, sonra OpenSky. Parola yalnızca sistem anahtarlığında tutulur, asla ayarlarda veya logda değil.&lt;br&gt;&lt;b&gt;Uyarı:&lt;/b&gt; bu sunucu şifrelemesiz HTTP kullanır, bu yüzden parola ağda okunabilir şekilde taşınır. Başka yerde kullandığınız bir parolayı kullanmayın.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -37615,12 +37615,12 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>DX lokatörü eksik: bir DX lokatörü girilene kadar alışveriş yok.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Her 30 s'de alışveriş. Sıra: airplanes.live, sonra VHF e Superiori, sonra OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Her 30 s'de alışveriş. Sıra: adsb.fi, sonra VHF e Superiori, sonra OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Her 30 s'de alışveriş. Sıra: airplanes.live, sonra OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Her 30 s'de alışveriş. Sıra: adsb.fi, sonra OpenSky.</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>

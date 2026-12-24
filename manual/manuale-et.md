@@ -581,7 +581,7 @@ Tx1–Tx7 makrod nagu MSHV-s (ka MSK144, FT8, FT4, Q65 ja JT65 jaoks) on seadete
 
 ## Aircraft scatter
 
-**Lisad › Aircraft scatter**: alates 144 MHz, DX-i lokaatoriga, loeb NBMODES lennukite asukohti (airplanes.live, varuna OpenSky) ja hoiatab, kui lennuk ületab ühist ruumala. Hüpikaken näitab lennukit, kõrgust (FL ja meetrid), akna algust ja kestust ning Dopplerit. Suvandid jätavad välja lennukid sinu horisondi all ja liiga suure saabumisnurgaga; aknad saab KST kaudu DX-ile saata. Aken **☰ › Tööriistad › Aircraft data (exchange with the services)…** (lennukiandmed: andmevahetus teenustega) näitab kõiki andmevahetusi airplanes.live'i, VHF e Superiori ja OpenSkyga.
+**Lisad › Aircraft scatter**: alates 144 MHz, DX-i lokaatoriga, loeb NBMODES lennukite asukohti (adsb.fi, varuna OpenSky) ja hoiatab, kui lennuk ületab ühist ruumala. Hüpikaken näitab lennukit, kõrgust (FL ja meetrid), akna algust ja kestust ning Dopplerit. Suvandid jätavad välja lennukid sinu horisondi all ja liiga suure saabumisnurgaga; aknad saab KST kaudu DX-ile saata. Aken **☰ › Tööriistad › Aircraft data (exchange with the services)…** (lennukiandmed: andmevahetus teenustega) näitab kõiki andmevahetusi adsb.fi'i, VHF e Superiori ja OpenSkyga.
 
 ## KST vestlus
 

@@ -554,8 +554,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Veebiteenused (kasutatud, pole kaasas): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X klaster ja teised DX-klastrid, ON4KST vestlus, LoTW (ARRL), eQSL, lennukite andmed airplanes.live-ist ja OpenSkyst.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Veebiteenused (kasutatud, pole kaasas): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X klaster ja teised DX-klastrid, ON4KST vestlus, LoTW (ARRL), eQSL, lennukite andmed adsb.fi-ist ja OpenSkyst.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -15537,8 +15537,8 @@ Kontrolli antenni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Alates 144 MHz, DX-i lokaatoriga: lennukite asukohad airplanes.live&apos;ist (varuks OpenSky) ja hoiatus, kui lennuk läbib ühist ruumala.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Alates 144 MHz, DX-i lokaatoriga: lennukite asukohad adsb.fi&apos;ist (varuks OpenSky) ja hoiatus, kui lennuk läbib ühist ruumala.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -15679,8 +15679,8 @@ Kontrolli antenni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live pole 2 minutit vastanud.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi pole 2 minutit vastanud.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
@@ -37414,8 +37414,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Lennukite andmed</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Lennukite andmed: vahetus teenustega airplanes.live, VHF e Superiori ja OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Lennukite andmed: vahetus teenustega adsb.fi, VHF e Superiori ja OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -37486,8 +37486,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Vastuvõetud tekst</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live ja OpenSky kasutavad HTTPS-i: andmed liiguvad krüpteeritult, kuid programm loeb neid avatekstina (lihtne JSON). VHF e Superiori kasutab HTTP-d: midagi pole krüpteeritud. Ainus loetamatu asi on OpenSky juurdepääsutoken; tokenid, paroolid ja saladused on siin alati peidetud.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi ja OpenSky kasutavad HTTPS-i: andmed liiguvad krüpteeritult, kuid programm loeb neid avatekstina (lihtne JSON). VHF e Superiori kasutab HTTP-d: midagi pole krüpteeritud. Ainus loetamatu asi on OpenSky juurdepääsutoken; tokenid, paroolid ja saladused on siin alati peidetud.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -37594,8 +37594,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>puudub</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Kasutatakse ainult varuna: kui airplanes.live pole 2 minutit vastanud, seejärel OpenSky. Parooli hoitakse ainult süsteemi võtmehoidjas, mitte kunagi seadetes ega logis.&lt;br&gt;&lt;b&gt;Hoiatus:&lt;/b&gt; see server kasutab krüpteerimata HTTP-d, nii et parool liigub võrgus loetavana. Ära kasuta parooli, mida kasutad mujal.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Kasutatakse ainult varuna: kui adsb.fi pole 2 minutit vastanud, seejärel OpenSky. Parooli hoitakse ainult süsteemi võtmehoidjas, mitte kunagi seadetes ega logis.&lt;br&gt;&lt;b&gt;Hoiatus:&lt;/b&gt; see server kasutab krüpteerimata HTTP-d, nii et parool liigub võrgus loetavana. Ära kasuta parooli, mida kasutad mujal.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -37650,12 +37650,12 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>DX-i lokaator puudub: vahetust pole enne, kui DX-i lokaator on sisestatud.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Vahetus iga 30 s järel. Järjekord: airplanes.live, siis VHF e Superiori, siis OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Vahetus iga 30 s järel. Järjekord: adsb.fi, siis VHF e Superiori, siis OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Vahetus iga 30 s järel. Järjekord: airplanes.live, siis OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Vahetus iga 30 s järel. Järjekord: adsb.fi, siis OpenSky.</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>

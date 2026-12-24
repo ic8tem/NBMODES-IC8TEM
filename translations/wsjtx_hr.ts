@@ -555,8 +555,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Online servisi (koriste se, nisu uključeni): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster i drugi DX clusteri, ON4KST chat, LoTW (ARRL), eQSL, podaci o zrakoplovima s airplanes.live i OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Online servisi (koriste se, nisu uključeni): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster i drugi DX clusteri, ON4KST chat, LoTW (ARRL), eQSL, podaci o zrakoplovima s adsb.fi i OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -15539,8 +15539,8 @@ Provjerite antenu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Od 144 MHz naviše, uz DX lokator: položaji zrakoplova s airplanes.live (OpenSky kao rezerva) i upozorenje kad zrakoplov prelazi zajednički volumen.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Od 144 MHz naviše, uz DX lokator: položaji zrakoplova s adsb.fi (OpenSky kao rezerva) i upozorenje kad zrakoplov prelazi zajednički volumen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -15681,8 +15681,8 @@ Provjerite antenu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live ne odgovara već 2 minute.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi ne odgovara već 2 minute.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
@@ -37409,8 +37409,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Podaci o zrakoplovima</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Podaci o zrakoplovima: razmjena s airplanes.live, VHF e Superiori i OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Podaci o zrakoplovima: razmjena s adsb.fi, VHF e Superiori i OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -37481,8 +37481,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Primljeni tekst</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live i OpenSky koriste HTTPS: podaci putuju šifrirano, ali ih program čita u čitljivom obliku (obični JSON). VHF e Superiori koristi HTTP: ništa nije šifrirano. Jedina nečitljiva stavka je OpenSky pristupni token; tokeni, lozinke i tajne ovdje su uvijek skriveni.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi i OpenSky koriste HTTPS: podaci putuju šifrirano, ali ih program čita u čitljivom obliku (obični JSON). VHF e Superiori koristi HTTP: ništa nije šifrirano. Jedina nečitljiva stavka je OpenSky pristupni token; tokeni, lozinke i tajne ovdje su uvijek skriveni.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -37589,8 +37589,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>nedostaje</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Koristi se samo kao rezerva: kad airplanes.live ne odgovara 2 minute, zatim OpenSky. Lozinka se čuva samo u sistemskom spremniku ključeva, nikad u postavkama ni u dnevniku.&lt;br&gt;&lt;b&gt;Upozorenje:&lt;/b&gt; ovaj poslužitelj koristi HTTP bez šifriranja, pa lozinka putuje mrežom čitljiva. Ne koristite lozinku koju koristite negdje drugdje.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Koristi se samo kao rezerva: kad adsb.fi ne odgovara 2 minute, zatim OpenSky. Lozinka se čuva samo u sistemskom spremniku ključeva, nikad u postavkama ni u dnevniku.&lt;br&gt;&lt;b&gt;Upozorenje:&lt;/b&gt; ovaj poslužitelj koristi HTTP bez šifriranja, pa lozinka putuje mrežom čitljiva. Ne koristite lozinku koju koristite negdje drugdje.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -37645,12 +37645,12 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Nedostaje DX lokator: nema razmjene dok se ne unese DX lokator.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Razmjena svakih 30 s. Redoslijed: airplanes.live, zatim VHF e Superiori, zatim OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Razmjena svakih 30 s. Redoslijed: adsb.fi, zatim VHF e Superiori, zatim OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Razmjena svakih 30 s. Redoslijed: airplanes.live, zatim OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Razmjena svakih 30 s. Redoslijed: adsb.fi, zatim OpenSky.</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>

@@ -558,8 +558,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Онлайн-сервіси (використовуються, не входять до комплекту): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, кластер DM4X та інші DX-кластери, чат ON4KST, LoTW (ARRL), eQSL, дані літаків з airplanes.live і OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Онлайн-сервіси (використовуються, не входять до комплекту): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, кластер DM4X та інші DX-кластери, чат ON4KST, LoTW (ARRL), eQSL, дані літаків з adsb.fi і OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -14193,8 +14193,8 @@ The source was opened read-only.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Від 144 MHz і вище, з локатором DX: позиції літаків з airplanes.live (резерв — OpenSky) і сповіщення, коли літак перетинає спільний об&apos;єм.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Від 144 MHz і вище, з локатором DX: позиції літаків з adsb.fi (резерв — OpenSky) і сповіщення, коли літак перетинає спільний об&apos;єм.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -14242,8 +14242,8 @@ The source was opened read-only.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live не відповідає вже 2 хвилини.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi не відповідає вже 2 хвилини.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -37287,8 +37287,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>Дані літаків</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Дані літаків: обмін з airplanes.live, VHF e Superiori та OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Дані літаків: обмін з adsb.fi, VHF e Superiori та OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -37359,8 +37359,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>Отриманий текст</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live і OpenSky використовують HTTPS: дані передаються зашифрованими, але програма читає їх у відкритому вигляді (звичайний JSON). VHF e Superiori використовує HTTP: нічого не шифрується. Єдиний нечитабельний елемент — токен доступу OpenSky; токени, паролі й секрети тут завжди приховано.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi і OpenSky використовують HTTPS: дані передаються зашифрованими, але програма читає їх у відкритому вигляді (звичайний JSON). VHF e Superiori використовує HTTP: нічого не шифрується. Єдиний нечитабельний елемент — токен доступу OpenSky; токени, паролі й секрети тут завжди приховано.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -37467,8 +37467,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>відсутній</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Використовується лише як резерв: коли airplanes.live не відповідає 2 хвилини, потім OpenSky. Пароль зберігається лише в системному сховищі ключів, ніколи в налаштуваннях чи в журналі.&lt;br&gt;&lt;b&gt;Увага:&lt;/b&gt; цей сервер використовує HTTP без шифрування, тому пароль передається мережею у читабельному вигляді. Не використовуйте пароль, який ви використовуєте деінде.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Використовується лише як резерв: коли adsb.fi не відповідає 2 хвилини, потім OpenSky. Пароль зберігається лише в системному сховищі ключів, ніколи в налаштуваннях чи в журналі.&lt;br&gt;&lt;b&gt;Увага:&lt;/b&gt; цей сервер використовує HTTP без шифрування, тому пароль передається мережею у читабельному вигляді. Не використовуйте пароль, який ви використовуєте деінде.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -37523,12 +37523,12 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>Немає локатора DX: обміну немає, доки не введено локатор DX.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Обмін кожні 30 с. Порядок: airplanes.live, потім VHF e Superiori, потім OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Обмін кожні 30 с. Порядок: adsb.fi, потім VHF e Superiori, потім OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Обмін кожні 30 с. Порядок: airplanes.live, потім OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Обмін кожні 30 с. Порядок: adsb.fi, потім OpenSky.</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>

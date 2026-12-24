@@ -547,8 +547,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Layanan daring (digunakan, tidak disertakan): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X dan cluster DX lainnya, obrolan ON4KST, LoTW (ARRL), eQSL, data pesawat dari airplanes.live dan OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Layanan daring (digunakan, tidak disertakan): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X dan cluster DX lainnya, obrolan ON4KST, LoTW (ARRL), eQSL, data pesawat dari adsb.fi dan OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16027,8 +16027,8 @@ Sumber dibuka dalam mode hanya baca.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Dari 144 MHz ke atas, dengan lokator DX: posisi pesawat dari airplanes.live (OpenSky sebagai cadangan) dan peringatan saat pesawat melintasi volume bersama.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Dari 144 MHz ke atas, dengan lokator DX: posisi pesawat dari adsb.fi (OpenSky sebagai cadangan) dan peringatan saat pesawat melintasi volume bersama.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16076,8 +16076,8 @@ Sumber dibuka dalam mode hanya baca.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live tidak menjawab selama 2 menit.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi tidak menjawab selama 2 menit.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -40651,8 +40651,8 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
         <translation>Data pesawat</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Data pesawat: pertukaran dengan airplanes.live, VHF e Superiori, dan OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Data pesawat: pertukaran dengan adsb.fi, VHF e Superiori, dan OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40723,8 +40723,8 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
         <translation>Teks diterima</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live dan OpenSky memakai HTTPS: data berjalan terenkripsi, tetapi program membacanya dalam bentuk jelas (JSON biasa). VHF e Superiori memakai HTTP: tidak ada yang dienkripsi. Satu-satunya yang tak terbaca adalah token akses OpenSky; token, kata sandi, dan rahasia selalu disembunyikan di sini.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi dan OpenSky memakai HTTPS: data berjalan terenkripsi, tetapi program membacanya dalam bentuk jelas (JSON biasa). VHF e Superiori memakai HTTP: tidak ada yang dienkripsi. Satu-satunya yang tak terbaca adalah token akses OpenSky; token, kata sandi, dan rahasia selalu disembunyikan di sini.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40831,8 +40831,8 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
         <translation>tidak ada</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Hanya dipakai sebagai cadangan: saat airplanes.live tidak menjawab selama 2 menit, lalu OpenSky. Kata sandi hanya disimpan di keychain sistem, tidak pernah di pengaturan atau log.&lt;br&gt;&lt;b&gt;Peringatan:&lt;/b&gt; server ini memakai HTTP tanpa enkripsi, sehingga kata sandi berjalan terbaca di jaringan. Jangan pakai kata sandi yang Anda gunakan di tempat lain.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Hanya dipakai sebagai cadangan: saat adsb.fi tidak menjawab selama 2 menit, lalu OpenSky. Kata sandi hanya disimpan di keychain sistem, tidak pernah di pengaturan atau log.&lt;br&gt;&lt;b&gt;Peringatan:&lt;/b&gt; server ini memakai HTTP tanpa enkripsi, sehingga kata sandi berjalan terbaca di jaringan. Jangan pakai kata sandi yang Anda gunakan di tempat lain.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40891,12 +40891,12 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
         <translation>Lokator DX tidak ada: tidak ada pertukaran sampai lokator DX diisi.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Pertukaran setiap 30 s. Urutan: airplanes.live, lalu VHF e Superiori, lalu OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Pertukaran setiap 30 s. Urutan: adsb.fi, lalu VHF e Superiori, lalu OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Pertukaran setiap 30 s. Urutan: airplanes.live, lalu OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Pertukaran setiap 30 s. Urutan: adsb.fi, lalu OpenSky.</translation>
     </message>
 </context>
 <context>

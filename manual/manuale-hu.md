@@ -581,7 +581,7 @@ A Tx1–Tx7 makrók az MSHV mintájára (MSK144-hez, FT8-hoz, FT4-hez, Q65-höz 
 
 ## Aircraft scatter
 
-**Kiegészítők › Aircraft scatter**: 144 MHz-től felfelé, a DX lokátorával az NBMODES beolvassa a repülőgépek helyzetét (airplanes.live, tartalékként OpenSky), és figyelmeztet, amikor egy repülőgép keresztezi a közös térfogatot. A felugró ablak mutatja a repülőgépet, a magasságot (FL és méter), az ablak kezdetét és időtartamát, valamint a Dopplert. A beállítások kizárják a horizontod alatti és a túl nagy beesési szögű repülőgépeket; az ablakokat KST-n át elküldheted a DX-nek. A **☰ › Eszközök › Aircraft data (exchange with the services)…** (repülőgépadatok: adatcsere a szolgáltatásokkal) ablak minden adatcserét mutat az airplanes.live, a VHF e Superiori és az OpenSky felé.
+**Kiegészítők › Aircraft scatter**: 144 MHz-től felfelé, a DX lokátorával az NBMODES beolvassa a repülőgépek helyzetét (adsb.fi, tartalékként OpenSky), és figyelmeztet, amikor egy repülőgép keresztezi a közös térfogatot. A felugró ablak mutatja a repülőgépet, a magasságot (FL és méter), az ablak kezdetét és időtartamát, valamint a Dopplert. A beállítások kizárják a horizontod alatti és a túl nagy beesési szögű repülőgépeket; az ablakokat KST-n át elküldheted a DX-nek. A **☰ › Eszközök › Aircraft data (exchange with the services)…** (repülőgépadatok: adatcsere a szolgáltatásokkal) ablak minden adatcserét mutat az adsb.fi, a VHF e Superiori és az OpenSky felé.
 
 ## KST chat
 

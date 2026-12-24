@@ -109,8 +109,8 @@ void MainWindow::nbmAirDataWindow ()
       if (!nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ()).valid)
         return nbm::AirDataWindow::tr ("DX locator missing: no exchange until a DX locator is entered.");
       auto const vrs = nbm::airdata::vrsAccess (m_settings);
-      return vrs.ready () ? nbm::AirDataWindow::tr ("Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.")
-                          : nbm::AirDataWindow::tr ("Exchange every 30 s. Order: airplanes.live, then OpenSky.");
+      return vrs.ready () ? nbm::AirDataWindow::tr ("Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.")
+                          : nbm::AirDataWindow::tr ("Exchange every 30 s. Order: adsb.fi, then OpenSky.");
     });
   LOG_INFO ("Dati aerei: finestra aperta");
   w->show ();
@@ -123,7 +123,7 @@ void MainWindow::nbmAirDataWindow ()
       for (auto const& f : {F {"token.json", nbm::airdata::Service::OpenSkyToken, "POST https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"},
                             F {"opensky.json", nbm::airdata::Service::OpenSky, "GET https://opensky-network.org/api/states/all?lamin=39.5&lomin=10.0&lamax=45.0&lomax=17.0"},
                             F {"vrs.json", nbm::airdata::Service::Vrs, "GET http://vrs.example.invalid:8080/VirtualRadar/AircraftList.json?fNBnd=45.000&fSBnd=39.500&fWBnd=10.000&fEBnd=17.000"},
-                            F {"airplanes.json", nbm::airdata::Service::AirplanesLive, "GET https://api.airplanes.live/v2/point/42.2/13.3/200"}})
+                            F {"airplanes.json", nbm::airdata::Service::AdsbFi, "GET https://opendata.adsb.fi/api/v3/lat/42.2/lon/13.3/dist/200"}})
         {
           QFile file {dir.filePath (f.file)};
           if (!file.open (QIODevice::ReadOnly)) continue;
@@ -133,7 +133,7 @@ void MainWindow::nbmAirDataWindow ()
           x.request = f.req;
           x.headers << QStringLiteral ("User-Agent: NBMODES-IC8TEM/prova");
           auto const h = nbm::AirDataWindow::tr ("(hidden)");
-          if (f.s != nbm::airdata::Service::AirplanesLive) x.headers << nbm::airdata::headerLine ("Authorization", "x", h);
+          if (f.s != nbm::airdata::Service::AdsbFi) x.headers << nbm::airdata::headerLine ("Authorization", "x", h);
           x.http = 200;
           x.ms = 180;
           x.body = file.readAll ();

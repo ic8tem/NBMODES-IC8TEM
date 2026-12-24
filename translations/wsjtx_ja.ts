@@ -591,8 +591,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>オンラインサービス(利用、同梱なし): PSKReporter(N1DQ)、Club Log、QRZ.com、HamQTH、DX Summit、DM4X クラスタと他の DX クラスタ、ON4KST チャット、LoTW(ARRL)、eQSL、airplanes.live と OpenSky の航空機データ。</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>オンラインサービス(利用、同梱なし): PSKReporter(N1DQ)、Club Log、QRZ.com、HamQTH、DX Summit、DM4X クラスタと他の DX クラスタ、ON4KST チャット、LoTW(ARRL)、eQSL、adsb.fi と OpenSky の航空機データ。</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -12113,8 +12113,8 @@ NBMODESのログに取り込み: %3
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>144 MHz 以上で DX のロケーターが必要です: 航空機の位置を airplanes.live (予備は OpenSky) から取得し、航空機が共通散乱空間を通過する時に通知します。</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>144 MHz 以上で DX のロケーターが必要です: 航空機の位置を adsb.fi (予備は OpenSky) から取得し、航空機が共通散乱空間を通過する時に通知します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -12162,8 +12162,8 @@ NBMODESのログに取り込み: %3
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live が 2 分間応答していません。</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi が 2 分間応答していません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -38545,8 +38545,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>航空機データ</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>航空機データ: airplanes.live、VHF e Superiori、OpenSky との交換</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>航空機データ: adsb.fi、VHF e Superiori、OpenSky との交換</translation>
     </message>
     <message>
         <source>Service</source>
@@ -38617,8 +38617,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>受信テキスト</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live と OpenSky は HTTPS を使います: データは暗号化されて届きますが、プログラムは平文(プレーン JSON)で読みます。VHF e Superiori は HTTP を使います: 何も暗号化されません。読めない項目は OpenSky のアクセストークンだけです。トークン、パスワード、シークレットはここでは常に隠されます。</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi と OpenSky は HTTPS を使います: データは暗号化されて届きますが、プログラムは平文(プレーン JSON)で読みます。VHF e Superiori は HTTP を使います: 何も暗号化されません。読めない項目は OpenSky のアクセストークンだけです。トークン、パスワード、シークレットはここでは常に隠されます。</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -38725,8 +38725,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>なし</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>予備としてのみ使用: airplanes.live が2分間応答しないとき、その次に OpenSky。パスワードはシステムのキーチェーンだけに保存され、設定やログには残りません。&lt;br&gt;&lt;b&gt;警告:&lt;/b&gt; このサーバーは暗号化なしの HTTP を使うため、パスワードはネットワーク上を読める状態で流れます。他で使っているパスワードは使わないでください。</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>予備としてのみ使用: adsb.fi が2分間応答しないとき、その次に OpenSky。パスワードはシステムのキーチェーンだけに保存され、設定やログには残りません。&lt;br&gt;&lt;b&gt;警告:&lt;/b&gt; このサーバーは暗号化なしの HTTP を使うため、パスワードはネットワーク上を読める状態で流れます。他で使っているパスワードは使わないでください。</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -38781,12 +38781,12 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>DX のロケーターがありません: DX のロケーターを入力するまで交換なし。</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>30 秒ごとに交換。順序: airplanes.live、次に VHF e Superiori、次に OpenSky。</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>30 秒ごとに交換。順序: adsb.fi、次に VHF e Superiori、次に OpenSky。</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>30 秒ごとに交換。順序: airplanes.live、次に OpenSky。</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>30 秒ごとに交換。順序: adsb.fi、次に OpenSky。</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>

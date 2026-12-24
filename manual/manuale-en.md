@@ -4423,7 +4423,7 @@ An aircraft passing through the «common volume» between you and the DX reflect
 1. Put the DX **callsign** and **locator** in the DX boxes.
 2. Be on **2 metres (144 MHz) or higher**. Below that and on **QO-100** the calculation is paused.
 3. Turn on **Accessories › Aircraft scatter ▸ Aircraft scatter (ADS-B windows to the DX)**.
-4. Every 30 seconds NBMODES reads the aircraft from **airplanes.live**; if it does not answer for 2 minutes it moves to **OpenSky** (anonymous, with reduced limits; with **«Enter OpenSky credentials»** you enter client ID and secret, saved only in the system keychain).
+4. Every 30 seconds NBMODES reads the aircraft from **adsb.fi**; if it does not answer for 2 minutes it moves to **OpenSky** (anonymous, with reduced limits; with **«Enter OpenSky credentials»** you enter client ID and secret, saved only in the system keychain).
 5. When an aircraft is about to enter the common volume, **«Aircraft scatter: window coming»** opens.
 
 ### When it pauses by itself (1.13)
@@ -4457,7 +4457,7 @@ If you have LIVETROPOVHF, NBMODES asks whether it may read its data (read only) 
 
 ### Where the aircraft come from and the «Aircraft data» window (1.11.0)
 
-The aircraft positions are asked, in this order, of **airplanes.live**, of the backup source **VHF e Superiori** and of
+The aircraft positions are asked, in this order, of **adsb.fi**, of the backup source **VHF e Superiori** and of
 **OpenSky**; each request waits at most 20 seconds. Requests go out only with aircraft scatter on, from 144 MHz up (except on QO-100) and
 with both locators (yours and the DX's).
 
@@ -6695,7 +6695,7 @@ The log (**File › Log › Log…**) is IC8TEM's, based on the idea of the MSHV
 
 PSKReporter (Philip Gladstone N1DQ), Club Log, QRZ.com (XML and Logbook), HamQTH, DX Summit, DM4X cluster and other DX
 clusters (DXSpider, AR-Cluster, CC Cluster), ON4KST chat, LoTW (ARRL), eQSL, G7VRD locators, aircraft data from
-airplanes.live (with OpenSky as backup), DXpedition calendar (DXCAL by KK7DS, from the NG3K announcements). Each one has
+adsb.fi (with OpenSky as backup), DXpedition calendar (DXCAL by KK7DS, from the NG3K announcements). Each one has
 its own terms of use; the operator enters the credentials.
 
 ## Interface and way of working

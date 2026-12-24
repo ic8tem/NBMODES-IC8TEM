@@ -549,8 +549,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Internetinės paslaugos (naudojamos, neįtrauktos): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X klasteris ir kiti DX klasteriai, ON4KST pokalbiai, LoTW (ARRL), eQSL, orlaivių duomenys iš airplanes.live ir OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Internetinės paslaugos (naudojamos, neįtrauktos): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X klasteris ir kiti DX klasteriai, ON4KST pokalbiai, LoTW (ARRL), eQSL, orlaivių duomenys iš adsb.fi ir OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16029,8 +16029,8 @@ praleista (be šaukinio ar datos): %4
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Nuo 144 MHz, žinant DX lokatorių: lėktuvų padėtys iš airplanes.live (OpenSky kaip atsarginis) ir įspėjimas, kai lėktuvas kerta bendrą tūrį.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Nuo 144 MHz, žinant DX lokatorių: lėktuvų padėtys iš adsb.fi (OpenSky kaip atsarginis) ir įspėjimas, kai lėktuvas kerta bendrą tūrį.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16078,8 +16078,8 @@ praleista (be šaukinio ar datos): %4
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live neatsakė 2 minutes.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi neatsakė 2 minutes.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -40665,8 +40665,8 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
         <translation>Lėktuvų duomenys</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Lėktuvų duomenys: apsikeitimas su airplanes.live, VHF e Superiori ir OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Lėktuvų duomenys: apsikeitimas su adsb.fi, VHF e Superiori ir OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40737,8 +40737,8 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
         <translation>Gautas tekstas</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live ir OpenSky naudoja HTTPS: duomenys keliauja šifruoti, bet programa juos skaito atvirai (paprastas JSON). VHF e Superiori naudoja HTTP: niekas nešifruojama. Vienintelis neįskaitomas dalykas – OpenSky prieigos žetonas; žetonai, slaptažodžiai ir slapti duomenys čia visada paslėpti.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi ir OpenSky naudoja HTTPS: duomenys keliauja šifruoti, bet programa juos skaito atvirai (paprastas JSON). VHF e Superiori naudoja HTTP: niekas nešifruojama. Vienintelis neįskaitomas dalykas – OpenSky prieigos žetonas; žetonai, slaptažodžiai ir slapti duomenys čia visada paslėpti.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40845,8 +40845,8 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
         <translation>trūksta</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Naudojamas tik kaip atsarginis: kai airplanes.live neatsako 2 minutes, tada OpenSky. Slaptažodis saugomas tik sistemos raktų saugykloje, niekada nustatymuose ar žurnale.&lt;br&gt;&lt;b&gt;Įspėjimas:&lt;/b&gt; šis serveris naudoja HTTP be šifravimo, todėl slaptažodis tinklu keliauja įskaitomas. Nenaudokite slaptažodžio, kurį naudojate kitur.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Naudojamas tik kaip atsarginis: kai adsb.fi neatsako 2 minutes, tada OpenSky. Slaptažodis saugomas tik sistemos raktų saugykloje, niekada nustatymuose ar žurnale.&lt;br&gt;&lt;b&gt;Įspėjimas:&lt;/b&gt; šis serveris naudoja HTTP be šifravimo, todėl slaptažodis tinklu keliauja įskaitomas. Nenaudokite slaptažodžio, kurį naudojate kitur.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40905,12 +40905,12 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
         <translation>Trūksta DX kvadrato: apsikeitimo nėra, kol neįvestas DX kvadratas.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Apsikeitimas kas 30 s. Eilė: airplanes.live, tada VHF e Superiori, tada OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Apsikeitimas kas 30 s. Eilė: adsb.fi, tada VHF e Superiori, tada OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Apsikeitimas kas 30 s. Eilė: airplanes.live, tada OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Apsikeitimas kas 30 s. Eilė: adsb.fi, tada OpenSky.</translation>
     </message>
 </context>
 <context>

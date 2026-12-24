@@ -151,7 +151,7 @@ namespace nbm
 
   namespace aircraft
   {
-    QList<Aircraft> parseAirplanesLive (QByteArray const& json)
+    QList<Aircraft> parseAdsbFi (QByteArray const& json)
     {
       QList<Aircraft> out;
       auto const doc = QJsonDocument::fromJson (json);

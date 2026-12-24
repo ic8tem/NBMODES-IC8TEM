@@ -29,7 +29,7 @@ namespace nbm
   struct AirExchange
   {
     QDateTime utc;
-    airdata::Service service {airdata::Service::AirplanesLive};
+    airdata::Service service {airdata::Service::AdsbFi};
     QString request;          // metodo e indirizzo, segreti gia' tolti
     QStringList headers;      // intestazioni inviate, Authorization «nascosta»
     QString sentBody;         // corpo inviato (solo la richiesta del token), segreti tolti

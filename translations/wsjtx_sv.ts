@@ -553,8 +553,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Onlinetjänster (används, ingår inte): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X-klustret och andra DX-kluster, ON4KST-chatten, LoTW (ARRL), eQSL, flygplansdata från airplanes.live och OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Onlinetjänster (används, ingår inte): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X-klustret och andra DX-kluster, ON4KST-chatten, LoTW (ARRL), eQSL, flygplansdata från adsb.fi och OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -15523,8 +15523,8 @@ Kontrollera antennen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Från 144 MHz och uppåt, med DX-stationens lokator: flygplanspositioner från airplanes.live (OpenSky som reserv) och en varning när ett flygplan korsar den gemensamma volymen.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Från 144 MHz och uppåt, med DX-stationens lokator: flygplanspositioner från adsb.fi (OpenSky som reserv) och en varning när ett flygplan korsar den gemensamma volymen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -15665,8 +15665,8 @@ Kontrollera antennen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live har inte svarat på 2 minuter.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi har inte svarat på 2 minuter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
@@ -37364,8 +37364,8 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>Flygplansdata</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Flygplansdata: utbyte med airplanes.live, VHF e Superiori och OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Flygplansdata: utbyte med adsb.fi, VHF e Superiori och OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -37436,8 +37436,8 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>Mottagen text</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live och OpenSky använder HTTPS: data färdas krypterade, men programmet läser dem i klartext (vanlig JSON). VHF e Superiori använder HTTP: inget är krypterat. Det enda oläsbara är OpenSky-åtkomsttoken; tokens, lösenord och hemligheter är alltid dolda här.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi och OpenSky använder HTTPS: data färdas krypterade, men programmet läser dem i klartext (vanlig JSON). VHF e Superiori använder HTTP: inget är krypterat. Det enda oläsbara är OpenSky-åtkomsttoken; tokens, lösenord och hemligheter är alltid dolda här.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -37544,8 +37544,8 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>saknas</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Används bara som reserv: när airplanes.live inte har svarat på 2 minuter, därefter OpenSky. Lösenordet sparas bara i systemets nyckelring, aldrig i inställningarna eller i loggen.&lt;br&gt;&lt;b&gt;Varning:&lt;/b&gt; den här servern använder HTTP utan kryptering, så lösenordet färdas läsbart i nätverket. Använd inte ett lösenord som du använder någon annanstans.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Används bara som reserv: när adsb.fi inte har svarat på 2 minuter, därefter OpenSky. Lösenordet sparas bara i systemets nyckelring, aldrig i inställningarna eller i loggen.&lt;br&gt;&lt;b&gt;Varning:&lt;/b&gt; den här servern använder HTTP utan kryptering, så lösenordet färdas läsbart i nätverket. Använd inte ett lösenord som du använder någon annanstans.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -37600,12 +37600,12 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>DX-lokator saknas: inget utbyte förrän en DX-lokator anges.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Utbyte var 30:e s. Ordning: airplanes.live, sedan VHF e Superiori, sedan OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Utbyte var 30:e s. Ordning: adsb.fi, sedan VHF e Superiori, sedan OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Utbyte var 30:e s. Ordning: airplanes.live, sedan OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Utbyte var 30:e s. Ordning: adsb.fi, sedan OpenSky.</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>

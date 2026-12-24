@@ -19414,7 +19414,7 @@ void MainWindow::nbmAircraftMenuText ()
   auto * act = findChild<QAction *> (QStringLiteral ("nbmActAircraft"));
   if (!st || !act) return;
   auto text = tr ("Aircraft scatter (ADS-B windows to the DX)");
-  auto tip = tr ("From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) "
+  auto tip = tr ("From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) "
                  "and an alert when a plane crosses the common volume.");
   if (act->isChecked () && st->band == nbm::AircraftBand::Below2m)
     {
@@ -19503,7 +19503,7 @@ void MainWindow::nbmAircraftPoll ()
   auto const path = nbm::aircraft::distanceKm (me, dx);
   auto const mid = nbm::aircraft::destination (me, nbm::aircraft::bearingDeg (me, dx), path / 2);
   auto const now = QDateTime::currentDateTimeUtc ();
-  // IC8TEM-Claude (16/12, voce 409, IC8TEM: VHF e Superiori «di riserva»): airplanes.live non risponde da 2 minuti ->
+  // IC8TEM-Claude (16/12, voce 409, IC8TEM: VHF e Superiori «di riserva»): adsb.fi non risponde da 2 minuti ->
   // VHF e Superiori, se il file .feed e' stato importato; poi, se tace anche quello per 2 minuti, OpenSky come prima
   auto const vrs = nbm::airdata::vrsAccess (m_settings);
   if (st->useVrs && !vrs.ready ())   // fonte tolta mentre era in uso: si passa a OpenSky come se tacesse
@@ -19515,15 +19515,15 @@ void MainWindow::nbmAircraftPoll ()
     {
       st->useVrs = true;
       st->lastOk = now;   // due minuti anche per la riserva
-      LOG_INFO ("Aircraft scatter: airplanes.live non risponde da 2 minuti, passo a VHF e Superiori");
+      LOG_INFO ("Aircraft scatter: adsb.fi non risponde da 2 minuti, passo a VHF e Superiori");
     }
-  // G4 popup 4: airplanes.live non risponde da 2 minuti -> OpenSky
+  // G4 popup 4: adsb.fi non risponde da 2 minuti -> OpenSky
   if (!st->useOpenSky && st->lastOk.isValid () && st->lastOk.secsTo (now) >= 120)
     {
       if (st->useVrs) LOG_INFO ("Aircraft scatter: anche VHF e Superiori non risponde da 2 minuti");
       st->useVrs = false;
       st->useOpenSky = true;
-      LOG_INFO ("Aircraft scatter: airplanes.live non risponde da 2 minuti, passo a OpenSky");
+      LOG_INFO ("Aircraft scatter: adsb.fi non risponde da 2 minuti, passo a OpenSky");
       if (!st->toldFallback)
         {
           st->toldFallback = true;
@@ -19533,7 +19533,7 @@ void MainWindow::nbmAircraftPoll ()
           auto * title = new QLabel {QString {"⚠ "} + tr ("Aircraft source not available"), &dlg};
           title->setObjectName ("nbmCardTitle");
           v->addWidget (title);
-          v->addWidget (new QLabel {tr ("airplanes.live has not answered for 2 minutes."), &dlg});
+          v->addWidget (new QLabel {tr ("adsb.fi has not answered for 2 minutes."), &dlg});
           auto * t = new QLabel {tr ("I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials "
                                      "(client ID and secret) the limits go up."), &dlg};
           t->setWordWrap (true);
@@ -19704,16 +19704,18 @@ void MainWindow::nbmAircraftPoll ()
   if (!st->useOpenSky && !st->useVrs)
     {
       int const nm = qBound (50, int (path / 2 / 1.852 + 60), 250);
-      req.setUrl (QUrl {QString {"https://api.airplanes.live/v2/point/%1/%2/%3"}.arg (mid.lat, 0, 'f', 4).arg (mid.lon, 0, 'f', 4).arg (nm)});
+      // IC8TEM-Claude (24/12, IC8TEM: «Sì, metti adsb.fi»): airplanes.live adesso risponde 403 senza una chiave. Stesso
+      // formato della risposta («ac»); una richiesta ogni 30 s, il loro limite e' una al secondo
+      req.setUrl (QUrl {QString {"https://opendata.adsb.fi/api/v3/lat/%1/lon/%2/dist/%3"}.arg (mid.lat, 0, 'f', 4).arg (mid.lon, 0, 'f', 4).arg (nm)});
       auto * r = st->net->get (req);
       st->reply = r;
       connect (r, &QNetworkReply::finished, this, [r, finish, record, t0] {
           r->deleteLater ();
           bool const ok = r->error () == QNetworkReply::NoError;
-          if (!ok) LOG_INFO ("airplanes.live: " << r->errorString ());
+          if (!ok) LOG_INFO ("adsb.fi: " << r->errorString ());
           auto const body = r->readAll ();
-          record (r, nbm::airdata::Service::AirplanesLive, t0, body, {}, {});
-          finish (ok ? nbm::aircraft::parseAirplanesLive (body) : QList<nbm::Aircraft> {}, ok);
+          record (r, nbm::airdata::Service::AdsbFi, t0, body, {}, {});
+          finish (ok ? nbm::aircraft::parseAdsbFi (body) : QList<nbm::Aircraft> {}, ok);
         });
       return;
     }

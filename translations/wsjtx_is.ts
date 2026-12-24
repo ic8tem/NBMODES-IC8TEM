@@ -548,8 +548,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Netþjónustur (notaðar, fylgja ekki): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster og aðrir DX cluster, ON4KST spjallið, LoTW (ARRL), eQSL, flugvélagögn frá airplanes.live og OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Netþjónustur (notaðar, fylgja ekki): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster og aðrir DX cluster, ON4KST spjallið, LoTW (ARRL), eQSL, flugvélagögn frá adsb.fi og OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16028,8 +16028,8 @@ Uppruninn var opnaður aðeins til lestrar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Frá 144 MHz og upp, með reit DX: staðsetningar flugvéla frá airplanes.live (OpenSky til vara) og viðvörun þegar flugvél fer yfir sameiginlega rúmmálið.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Frá 144 MHz og upp, með reit DX: staðsetningar flugvéla frá adsb.fi (OpenSky til vara) og viðvörun þegar flugvél fer yfir sameiginlega rúmmálið.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16077,8 +16077,8 @@ Uppruninn var opnaður aðeins til lestrar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live hefur ekki svarað í 2 mínútur.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi hefur ekki svarað í 2 mínútur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -40658,8 +40658,8 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
         <translation>Flugvélagögn</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Flugvélagögn: samskipti við airplanes.live, VHF e Superiori og OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Flugvélagögn: samskipti við adsb.fi, VHF e Superiori og OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40730,8 +40730,8 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
         <translation>Móttekinn texti</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live og OpenSky nota HTTPS: gögnin fara dulkóðuð, en forritið les þau ólæst (venjulegt JSON). VHF e Superiori notar HTTP: ekkert er dulkóðað. Það eina ólæsilega er aðgangslykill OpenSky; lyklar, lykilorð og leyndarmál eru alltaf falin hér.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi og OpenSky nota HTTPS: gögnin fara dulkóðuð, en forritið les þau ólæst (venjulegt JSON). VHF e Superiori notar HTTP: ekkert er dulkóðað. Það eina ólæsilega er aðgangslykill OpenSky; lyklar, lykilorð og leyndarmál eru alltaf falin hér.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40838,8 +40838,8 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
         <translation>vantar</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Aðeins notað til vara: þegar airplanes.live hefur ekki svarað í 2 mínútur, svo OpenSky. Lykilorðið er aðeins geymt í lyklakippu kerfisins, aldrei í stillingunum eða logginu.&lt;br&gt;&lt;b&gt;Viðvörun:&lt;/b&gt; þessi þjónn notar HTTP án dulkóðunar, svo lykilorðið fer læsilegt um netið. Ekki nota lykilorð sem þú notar annars staðar.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Aðeins notað til vara: þegar adsb.fi hefur ekki svarað í 2 mínútur, svo OpenSky. Lykilorðið er aðeins geymt í lyklakippu kerfisins, aldrei í stillingunum eða logginu.&lt;br&gt;&lt;b&gt;Viðvörun:&lt;/b&gt; þessi þjónn notar HTTP án dulkóðunar, svo lykilorðið fer læsilegt um netið. Ekki nota lykilorð sem þú notar annars staðar.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40898,12 +40898,12 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
         <translation>DX staðsetningu vantar: engin samskipti fyrr en DX staðsetning er slegin inn.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Samskipti á 30 s fresti. Röð: airplanes.live, svo VHF e Superiori, svo OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Samskipti á 30 s fresti. Röð: adsb.fi, svo VHF e Superiori, svo OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Samskipti á 30 s fresti. Röð: airplanes.live, svo OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Samskipti á 30 s fresti. Röð: adsb.fi, svo OpenSky.</translation>
     </message>
 </context>
 <context>

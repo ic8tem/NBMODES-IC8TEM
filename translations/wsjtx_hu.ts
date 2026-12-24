@@ -567,8 +567,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Online szolgáltatások (használt, nem mellékelt): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster és más DX clusterek, ON4KST chat, LoTW (ARRL), eQSL, repülőgépadatok az airplanes.live és az OpenSky szolgáltatásból.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Online szolgáltatások (használt, nem mellékelt): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster és más DX clusterek, ON4KST chat, LoTW (ARRL), eQSL, repülőgépadatok az adsb.fi és az OpenSky szolgáltatásból.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -14451,8 +14451,8 @@ A forrás csak olvasásra lett megnyitva.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>144 MHz-től felfelé, a DX lokátorával: repülőgép-pozíciók az airplanes.live-ról (tartalékként OpenSky), és figyelmeztetés, amikor egy repülőgép áthalad a közös térrészen.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>144 MHz-től felfelé, a DX lokátorával: repülőgép-pozíciók az adsb.fi-ról (tartalékként OpenSky), és figyelmeztetés, amikor egy repülőgép áthalad a közös térrészen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -14500,8 +14500,8 @@ A forrás csak olvasásra lett megnyitva.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>Az airplanes.live 2 perce nem válaszol.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>Az adsb.fi 2 perce nem válaszol.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -37546,8 +37546,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Repülőgépadatok</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Repülőgépadatok: csere az airplanes.live, a VHF e Superiori és az OpenSky szolgáltatással</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Repülőgépadatok: csere az adsb.fi, a VHF e Superiori és az OpenSky szolgáltatással</translation>
     </message>
     <message>
         <source>Service</source>
@@ -37618,8 +37618,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Fogadott szöveg</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>Az airplanes.live és az OpenSky HTTPS-t használ: az adatok titkosítva utaznak, de a program olvasható formában kapja őket (egyszerű JSON). A VHF e Superiori HTTP-t használ: semmi sincs titkosítva. Az egyetlen olvashatatlan elem az OpenSky hozzáférési token; a tokenek, jelszavak és titkok itt mindig rejtve vannak.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>Az adsb.fi és az OpenSky HTTPS-t használ: az adatok titkosítva utaznak, de a program olvasható formában kapja őket (egyszerű JSON). A VHF e Superiori HTTP-t használ: semmi sincs titkosítva. Az egyetlen olvashatatlan elem az OpenSky hozzáférési token; a tokenek, jelszavak és titkok itt mindig rejtve vannak.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -37726,8 +37726,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>hiányzik</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Csak tartalékként használva: ha az airplanes.live 2 perce nem válaszol, majd az OpenSky. A jelszót csak a rendszer kulcstartója tárolja, soha nem a beállítások vagy a napló.&lt;br&gt;&lt;b&gt;Figyelem:&lt;/b&gt; ez a szerver titkosítás nélküli HTTP-t használ, így a jelszó olvashatóan utazik a hálózaton. Ne használjon olyan jelszót, amelyet máshol is használ.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Csak tartalékként használva: ha az adsb.fi 2 perce nem válaszol, majd az OpenSky. A jelszót csak a rendszer kulcstartója tárolja, soha nem a beállítások vagy a napló.&lt;br&gt;&lt;b&gt;Figyelem:&lt;/b&gt; ez a szerver titkosítás nélküli HTTP-t használ, így a jelszó olvashatóan utazik a hálózaton. Ne használjon olyan jelszót, amelyet máshol is használ.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -37782,12 +37782,12 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Hiányzik a DX lokátora: nincs csere, amíg nem ad meg DX lokátort.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Csere 30 s-onként. Sorrend: airplanes.live, majd VHF e Superiori, majd OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Csere 30 s-onként. Sorrend: adsb.fi, majd VHF e Superiori, majd OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Csere 30 s-onként. Sorrend: airplanes.live, majd OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Csere 30 s-onként. Sorrend: adsb.fi, majd OpenSky.</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>

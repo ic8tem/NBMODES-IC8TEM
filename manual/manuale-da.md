@@ -583,7 +583,7 @@ Makroerne Tx1–Tx7 som i MSHV (også til MSK144, FT8, FT4, Q65 og JT65) findes 
 
 ## Aircraft scatter
 
-**Tilbehør › Aircraft scatter**: fra 144 MHz og op, med DX'ens locator, læser NBMODES flyenes positioner (airplanes.live, OpenSky som reserve) og advarer dig, når et fly krydser det fælles volumen. Vinduet viser fly, højde (FL og meter), vinduets start og varighed og Doppleren. Indstillingerne udelukker fly under din horisont og dem med for høj ankomstvinkel; du kan sende vinduerne til DX'en via KST. Vinduet **☰ › Værktøjer › Aircraft data (exchange with the services)…** (flydata, udveksling med tjenesterne) viser hver udveksling med airplanes.live, VHF e Superiori og OpenSky.
+**Tilbehør › Aircraft scatter**: fra 144 MHz og op, med DX'ens locator, læser NBMODES flyenes positioner (adsb.fi, OpenSky som reserve) og advarer dig, når et fly krydser det fælles volumen. Vinduet viser fly, højde (FL og meter), vinduets start og varighed og Doppleren. Indstillingerne udelukker fly under din horisont og dem med for høj ankomstvinkel; du kan sende vinduerne til DX'en via KST. Vinduet **☰ › Værktøjer › Aircraft data (exchange with the services)…** (flydata, udveksling med tjenesterne) viser hver udveksling med adsb.fi, VHF e Superiori og OpenSky.
 
 ## KST-chat
 

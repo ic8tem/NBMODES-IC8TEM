@@ -126,7 +126,7 @@ Idee per singole voci, solo l'idea e nessuna riga copiata (voce 417; lo stato di
 
 PSKReporter (Philip Gladstone N1DQ), Club Log, QRZ.com (XML e Logbook), HamQTH, DX Summit, cluster DM4X e altri DX
 cluster (DXSpider, AR-Cluster, CC Cluster), chat ON4KST, LoTW (ARRL), eQSL, locatori G7VRD, dati degli aerei di
-airplanes.live (con OpenSky di riserva), calendario delle DXpedition DXCAL di KK7DS (danplanet.com, dagli annunci NG3K ADXO;
+adsb.fi (con OpenSky di riserva), calendario delle DXpedition DXCAL di KK7DS (danplanet.com, dagli annunci NG3K ADXO;
 `widgets/mainwindow_decodium.cpp`, voce 235). Ognuno ha le sue condizioni d'uso; le credenziali le mette l'operatore.
 
 ## 6. Lavoro originale di IC8TEM

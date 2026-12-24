@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// NBMODES-IC8TEM (G4 popup 1, 2, 4): aircraft scatter. Posizioni ADS-B da airplanes.live
+// NBMODES-IC8TEM (G4 popup 1, 2, 4): aircraft scatter. Posizioni ADS-B da adsb.fi
 // (OpenSky in riserva), traiettoria in linea retta per i prossimi minuti, finestre in cui
 // l'aereo e' sopra l'orizzonte radio di entrambe le stazioni e vicino al cammino di grande
 // cerchio (volume comune), Doppler bistatico e puntamento del rotore.
@@ -98,8 +98,8 @@ namespace nbm
     double antennaAslM (GeoPoint const& station, AsEnvironment const& env);
     double effectiveK (GeoPoint const& station, double planeAltM, AsEnvironment const& env);
 
-    // JSON di airplanes.live (v2: {"ac":[{"hex","flight","t","lat","lon","alt_baro","gs","track"}]})
-    QList<Aircraft> parseAirplanesLive (QByteArray const& json);
+    // JSON di adsb.fi (v2: {"ac":[{"hex","flight","t","lat","lon","alt_baro","gs","track"}]})
+    QList<Aircraft> parseAdsbFi (QByteArray const& json);
     // JSON di OpenSky /api/states/all ({"states":[[icao24, callsign, ..., lon(5), lat(6), baro_alt m(7), on_ground(8), velocity m/s(9), track(10)...]]})
     QList<Aircraft> parseOpenSky (QByteArray const& json);
     // IC8TEM-Claude (16/12, voce 409): Virtual Radar Server (server ADS-B di VHF e Superiori, file .feed di AirScout):

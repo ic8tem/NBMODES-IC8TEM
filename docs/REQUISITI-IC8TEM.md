@@ -1077,6 +1077,12 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Log verboso (8/12): «tronca il log verboso a 1 giorno quello attuale, e gli altri li metti a riposo. nel menù file
   metti una opzione per la formazione del log verboso» (voce 75).
 
+Breve, FATTA il 24/12 per la 1.15 (ramo `claude/adsbfi-115`), IC8TEM: «Sì, metti adsb.fi». airplanes.live adesso risponde 403
+«Missing or invalid API key» a chi non ha una chiave: la prima fonte degli aerei diventa adsb.fi (API v3, stesso formato,
+una richiesta ogni 30 s contro il limite di una al secondo). Restano di riserva VHF e Superiori (server della chat, file .feed)
+e poi OpenSky. adsb.fi e' per uso personale non commerciale e va citato col collegamento: finestra «Dati aerei» e Informazioni.
+Prove: test_nbm_telnet_airdata (adsbFiTable), test_nbm_colors.
+
 Brevi, FATTE il 24/12 (aircraft scatter con i dati di LIVETROPOVHF):
 - Quote del terreno («Correggi l'errore»): le righe dei riquadri .q16 vanno da nord a sud; la riga calcolata era negativa, la
   quota sempre 0 e nessun monte copriva mai un aereo. Prove test_nbm_livetropo (northToSouth, edges, mountainHidesPlane).

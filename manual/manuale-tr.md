@@ -581,7 +581,7 @@ MSHV'deki gibi Tx1–Tx7 makroları (MSK144, FT8, FT4, Q65 ve JT65 için de) Aya
 
 ## Aircraft scatter
 
-**Aksesuarlar › Aircraft scatter**: 144 MHz ve üstünde, DX lokatörüyle NBMODES uçak konumlarını okur (airplanes.live, yedek olarak OpenSky) ve bir uçak ortak hacmi geçtiğinde uyarır. Pencere uçağı, irtifayı (FL ve metre), pencerenin başlangıcını ve süresini ve Doppler'i gösterir. Seçenekler ufkunuzun altındaki ve geliş açısı çok yüksek olan uçakları dışlar; pencereleri KST ile DX'e gönderebilirsiniz. **☰ › Araçlar › Aircraft data (exchange with the services)…** (uçak verileri: hizmetlerle alışveriş) penceresi airplanes.live, VHF e Superiori ve OpenSky ile yapılan tüm alışverişi gösterir.
+**Aksesuarlar › Aircraft scatter**: 144 MHz ve üstünde, DX lokatörüyle NBMODES uçak konumlarını okur (adsb.fi, yedek olarak OpenSky) ve bir uçak ortak hacmi geçtiğinde uyarır. Pencere uçağı, irtifayı (FL ve metre), pencerenin başlangıcını ve süresini ve Doppler'i gösterir. Seçenekler ufkunuzun altındaki ve geliş açısı çok yüksek olan uçakları dışlar; pencereleri KST ile DX'e gönderebilirsiniz. **☰ › Araçlar › Aircraft data (exchange with the services)…** (uçak verileri: hizmetlerle alışveriş) penceresi adsb.fi, VHF e Superiori ve OpenSky ile yapılan tüm alışverişi gösterir.
 
 ## KST sohbeti
 

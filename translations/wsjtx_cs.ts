@@ -549,8 +549,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Online služby (využívané, nejsou součástí): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X a další DX clustery, chat ON4KST, LoTW (ARRL), eQSL, data o letadlech z airplanes.live a OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Online služby (využívané, nejsou součástí): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X a další DX clustery, chat ON4KST, LoTW (ARRL), eQSL, data o letadlech z adsb.fi a OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16029,8 +16029,8 @@ Zdroj byl otevřen jen pro čtení.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Od 144 MHz výše, s lokátorem DX: polohy letadel z airplanes.live (OpenSky jako záloha) a upozornění, když letadlo prochází společným objemem.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Od 144 MHz výše, s lokátorem DX: polohy letadel z adsb.fi (OpenSky jako záloha) a upozornění, když letadlo prochází společným objemem.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16078,8 +16078,8 @@ Zdroj byl otevřen jen pro čtení.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live neodpovídá již 2 minuty.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi neodpovídá již 2 minuty.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -40590,8 +40590,8 @@ Můj sufix = %O   Jeho sufix = %H   Oddělovací číslice + můj sufix = %SO   
         <translation>Data o letadlech</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Data o letadlech: výměna s airplanes.live, VHF e Superiori a OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Data o letadlech: výměna s adsb.fi, VHF e Superiori a OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40662,8 +40662,8 @@ Můj sufix = %O   Jeho sufix = %H   Oddělovací číslice + můj sufix = %SO   
         <translation>Přijatý text</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live a OpenSky používají HTTPS: data jdou šifrovaně, ale program je čte v čitelné podobě (prostý JSON). VHF e Superiori používá HTTP: nic není šifrováno. Jedinou nečitelnou položkou je přístupový token OpenSky; tokeny, hesla a tajemství jsou zde vždy skryty.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi a OpenSky používají HTTPS: data jdou šifrovaně, ale program je čte v čitelné podobě (prostý JSON). VHF e Superiori používá HTTP: nic není šifrováno. Jedinou nečitelnou položkou je přístupový token OpenSky; tokeny, hesla a tajemství jsou zde vždy skryty.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40770,8 +40770,8 @@ Můj sufix = %O   Jeho sufix = %H   Oddělovací číslice + můj sufix = %SO   
         <translation>chybí</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Používá se jen jako záloha: když airplanes.live neodpovídá 2 minuty, pak OpenSky. Heslo se ukládá jen v systémové klíčence, nikdy v nastavení ani v logu.&lt;br&gt;&lt;b&gt;Varování:&lt;/b&gt; tento server používá HTTP bez šifrování, takže heslo jde sítí v čitelné podobě. Nepoužívejte heslo, které používáte jinde.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Používá se jen jako záloha: když adsb.fi neodpovídá 2 minuty, pak OpenSky. Heslo se ukládá jen v systémové klíčence, nikdy v nastavení ani v logu.&lt;br&gt;&lt;b&gt;Varování:&lt;/b&gt; tento server používá HTTP bez šifrování, takže heslo jde sítí v čitelné podobě. Nepoužívejte heslo, které používáte jinde.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40830,12 +40830,12 @@ Můj sufix = %O   Jeho sufix = %H   Oddělovací číslice + můj sufix = %SO   
         <translation>Chybí lokátor DX: žádná výměna, dokud nezadáte lokátor DX.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Výměna každých 30 s. Pořadí: airplanes.live, potom VHF e Superiori, potom OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Výměna každých 30 s. Pořadí: adsb.fi, potom VHF e Superiori, potom OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Výměna každých 30 s. Pořadí: airplanes.live, potom OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Výměna každých 30 s. Pořadí: adsb.fi, potom OpenSky.</translation>
     </message>
 </context>
 <context>

@@ -26,7 +26,7 @@ namespace
   QDateTime const kNow {QDate {2026, 12, 16}, QTime {14, 0, 0}, Qt::UTC};
   QString const kHidden {QStringLiteral ("«nascosto»")};
 
-  // airplanes.live: 1 usato, 1 a terra, 1 senza posizione, 1 basso, 1 lento, 1 senza quota
+  // adsb.fi: 1 usato, 1 a terra, 1 senza posizione, 1 basso, 1 lento, 1 senza quota
   QByteArray const kAirplanes = "{\"ac\":[ {\"hex\":\"4ca123\",\"flight\":\"TST101  \",\"t\":\"A333\",\"lat\":41.5,\"lon\":14.25,\"alt_baro\":37000,\"gs\":450,\"track\":310,\"seen_pos\":2.4}, {\"hex\":\"4ca124\",\"flight\":\"TST102\",\"lat\":41.6,\"lon\":14.3,\"alt_baro\":\"ground\",\"gs\":0,\"track\":0}, {\"hex\":\"4ca125\",\"flight\":\"TST103\",\"alt_baro\":30000,\"gs\":400}, {\"hex\":\"4ca126\",\"flight\":\"TST104\",\"lat\":41.7,\"lon\":14.4,\"alt_baro\":3200,\"gs\":210,\"track\":120,\"seen_pos\":0.6}, {\"hex\":\"4ca127\",\"flight\":\"TST105\",\"lat\":41.8,\"lon\":14.5,\"alt_baro\":12000,\"gs\":40,\"track\":90}, {\"hex\":\"4ca128\",\"lat\":41.9,\"lon\":14.6,\"gs\":300} ],\"now\":1797429600000}";
 
   // OpenSky /api/states/all: [icao24, callsign, paese, time_position, last_contact, lon, lat, baro_alt m, on_ground, m/s, track]
@@ -293,9 +293,9 @@ private Q_SLOTS:
   }
 
   // ---------- tabella di controllo ----------
-  void airplanesLiveTable ()
+  void adsbFiTable ()
   {
-    auto const t = airdata::controlTable (airdata::Service::AirplanesLive, kAirplanes, kNow);
+    auto const t = airdata::controlTable (airdata::Service::AdsbFi, kAirplanes, kNow);
     QVERIFY (t.error.isEmpty ());
     QCOMPARE (t.total, 6);
     QCOMPARE (t.used, 1);
@@ -310,7 +310,7 @@ private Q_SLOTS:
     QCOMPARE (by.value ("4ca127"), airdata::Reason::Slow);
     QCOMPARE (by.value ("4ca128"), airdata::Reason::NoAltitude);
     // stesse regole del calcolo: letti = usati + bassi + lenti
-    QCOMPARE (aircraft::parseAirplanesLive (kAirplanes).size (), 3);
+    QCOMPARE (aircraft::parseAdsbFi (kAirplanes).size (), 3);
   }
 
   void openSkyTable ()
@@ -354,7 +354,7 @@ private Q_SLOTS:
 
   void brokenAnswers ()
   {
-    for (auto const s : {airdata::Service::AirplanesLive, airdata::Service::OpenSky, airdata::Service::Vrs})
+    for (auto const s : {airdata::Service::AdsbFi, airdata::Service::OpenSky, airdata::Service::Vrs})
       {
         QCOMPARE (airdata::controlTable (s, {}, kNow).error, QStringLiteral ("empty"));
         QCOMPARE (airdata::controlTable (s, "   ", kNow).error, QStringLiteral ("empty"));
@@ -376,7 +376,7 @@ private Q_SLOTS:
       big += QByteArray {i ? "," : ""} + "{\"hex\":\"" + QByteArray::number (i, 16) + "\",\"lat\":41,\"lon\":14,\"alt_baro\":"
         + (i % 2 ? "30000" : "1000") + ",\"gs\":400}";
     big += "]}";
-    auto const t = airdata::controlTable (airdata::Service::AirplanesLive, big, kNow, true, 500);
+    auto const t = airdata::controlTable (airdata::Service::AdsbFi, big, kNow, true, 500);
     QCOMPARE (t.total, 1200);
     QCOMPARE (t.used, 600);
     QCOMPARE (t.rows.size (), 500);
@@ -447,8 +447,8 @@ private Q_SLOTS:
     w.setAttribute (Qt::WA_DeleteOnClose, false);
     AirExchange x;
     x.utc = kNow;
-    x.service = airdata::Service::AirplanesLive;
-    x.request = "GET https://api.airplanes.live/v2/point/41.0/14.0/200";
+    x.service = airdata::Service::AdsbFi;
+    x.request = "GET https://opendata.adsb.fi/api/v3/lat/41.0/lon/14.0/dist/200";
     x.http = 200;
     x.body = kAirplanes;
     w.add (x);
@@ -534,8 +534,8 @@ private Q_SLOTS:
       {
         AirExchange x;
         x.utc = kNow;
-        x.service = airdata::Service::AirplanesLive;
-        x.request = "GET https://api.airplanes.live/v2/point/41.0/14.0/200";
+        x.service = airdata::Service::AdsbFi;
+        x.request = "GET https://opendata.adsb.fi/api/v3/lat/41.0/lon/14.0/dist/200";
         x.http = 200;
         x.body = body;
         QElapsedTimer t;
