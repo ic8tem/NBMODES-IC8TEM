@@ -26226,7 +26226,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation>مانیٹر آخری استعمال شدہ فریکوئنسی پر واپس جاتا ہے</translation>
+        <translation>مانیٹر آخری استعمال شدہ فریکوئنسی پر جائے</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
@@ -26313,7 +26313,7 @@ text message.</source>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation>ٹرانسمٹ کے دوران Tx فریکوئنسی کی تصحیح کی اجازت دیں</translation>
+        <translation>ٹرانسمٹ کے دوران Tx فریکوئنسی درست کرنے دیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="484"/>

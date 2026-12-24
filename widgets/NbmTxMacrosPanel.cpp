@@ -145,6 +145,7 @@ NbmTxMacrosPanel::NbmTxMacrosPanel (QWidget * parent)
                                   "My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   "
                                   "Separating numeral + his suffix = %SH"), gbLeg};
   legend->setAlignment (Qt::AlignCenter);
+  legend->setWordWrap (true);   // IC8TEM-Claude (24/12, giro 28): in greco, olandese e tailandese a 1024 px la scheda scorreva di lato
   vl->addWidget (legend);
   top->addWidget (gbLeg);
 

@@ -28116,7 +28116,7 @@ Rechtsklik voor opties om in te voegen en te verwijderen.</translation>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation>S/N van .wav-bestand verslechteren: </translation>
+        <translation>S/N van .wav verslechteren: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
@@ -28209,7 +28209,7 @@ Rechtsklik voor opties om in te voegen en te verwijderen.</translation>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation>Parameters voor JT65-decodering op VHF/UHF/microgolf</translation>
+        <translation>JT65-decodering op VHF/UHF/microgolf</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>

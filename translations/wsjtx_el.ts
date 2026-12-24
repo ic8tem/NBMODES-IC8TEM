@@ -2855,7 +2855,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <location filename="../Configuration.cpp" line="1"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation>Μείωση Vol TX όταν δουλεύει το ALC του ραδιοφώνου</translation>
+        <translation>Μείωση Vol TX αν δουλεύει το ALC</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
@@ -2865,7 +2865,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <location filename="../Configuration.cpp" line="1"/>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Προειδοποίηση αν το ALC μένει πάνω από το μισό της κλίμακας</translation>
+        <translation>Προειδοποίηση για ALC πάνω από το μισό</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
@@ -3320,7 +3320,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <location filename="../Configuration.cpp" line="1"/>
         <source>Correct the clock used by NBMODES automatically</source>
-        <translation>Αυτόματη διόρθωση του ρολογιού που χρησιμοποιεί το NBMODES</translation>
+        <translation>Αυτόματη διόρθωση ρολογιού του NBMODES</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
@@ -3365,7 +3365,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <location filename="../Configuration.cpp" line="1"/>
         <source>JT65: maximum decodes per period:</source>
-        <translation>JT65: μέγιστες αποκωδικοποιήσεις ανά περίοδο:</translation>
+        <translation>JT65: μέγ. αποκωδικοποιήσεις ανά περίοδο:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
@@ -13487,7 +13487,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3716"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation>Μείωση Vol TX όταν λειτουργεί το ALC του πομποδέκτη</translation>
+        <translation>Μείωση Vol TX αν δουλεύει το ALC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3730"/>
@@ -21368,7 +21368,7 @@ Start?</source>
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Προειδοποίηση αν το ALC μένει πάνω από το μισό της κλίμακας</translation>
+        <translation>Προειδοποίηση για ALC πάνω από το μισό</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -22958,7 +22958,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Προειδοποίηση αν το ALC μένει πάνω από το μισό της κλίμακας</translation>
+        <translation>Προειδοποίηση για ALC πάνω από το μισό</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -28209,7 +28209,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation>Παράμετροι αποκωδικοποίησης JT65 σε VHF/UHF/μικροκύματα</translation>
+        <translation>Αποκωδικοποίηση JT65 σε VHF/UHF/μικροκύματα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
@@ -28234,7 +28234,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4227"/>
         <source>Two-pass decoding</source>
-        <translation>Αποκωδικοποίηση δύο περασμάτων</translation>
+        <translation>Αποκωδικοποίηση σε 2 περάσματα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4252"/>
@@ -28295,7 +28295,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation>Ενεργοποίηση ειδικής δραστηριότητας λειτουργίας</translation>
+        <translation>Ενεργή ειδική δραστηριότητα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4360"/>
@@ -28826,7 +28826,7 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <source>Switch on the radio at startup</source>
-        <translation>Ενεργοποίηση του ραδιοφώνου στην εκκίνηση</translation>
+        <translation>Άνοιγμα ραδιοφώνου στην εκκίνηση</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -28834,7 +28834,7 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <source>Switch off the radio when closing</source>
-        <translation>Απενεργοποίηση του ραδιοφώνου στο κλείσιμο</translation>
+        <translation>Κλείσιμο ραδιοφώνου στην έξοδο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1"/>

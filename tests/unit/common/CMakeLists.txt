@@ -486,8 +486,15 @@ add_dependencies (test_nbm_cfg_more translations)
 add_test (NAME test_nbm_cfg_more COMMAND test_nbm_cfg_more)
 set_tests_properties (test_nbm_cfg_more PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 # 22/12 (sessione generale): a 1024x768 nessuna linguetta scorre di lato (tutte le lingue tranne el, ru, uk: voce 721); tempo e memoria della costruzione
-add_test (NAME test_nbm_cfg_more_layout COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024)
-set_tests_properties (test_nbm_cfg_more_layout PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+# IC8TEM-Claude (24/12, giro 28): 37 lingue in quattro prove insieme; una sola durava 116 s sul limite di 120
+add_test (NAME test_nbm_cfg_more_layout_1 COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024:it noTabScrollsSidewaysAt1024:en noTabScrollsSidewaysAt1024:de noTabScrollsSidewaysAt1024:el noTabScrollsSidewaysAt1024:ru noTabScrollsSidewaysAt1024:uk noTabScrollsSidewaysAt1024:ar noTabScrollsSidewaysAt1024:ca noTabScrollsSidewaysAt1024:cs)
+set_tests_properties (test_nbm_cfg_more_layout_1 PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_layout_2 COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024:da noTabScrollsSidewaysAt1024:es noTabScrollsSidewaysAt1024:et noTabScrollsSidewaysAt1024:fr noTabScrollsSidewaysAt1024:he noTabScrollsSidewaysAt1024:hi noTabScrollsSidewaysAt1024:hr noTabScrollsSidewaysAt1024:hu noTabScrollsSidewaysAt1024:id)
+set_tests_properties (test_nbm_cfg_more_layout_2 PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_layout_3 COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024:is noTabScrollsSidewaysAt1024:ja noTabScrollsSidewaysAt1024:ko noTabScrollsSidewaysAt1024:lt noTabScrollsSidewaysAt1024:lv noTabScrollsSidewaysAt1024:nb noTabScrollsSidewaysAt1024:nl noTabScrollsSidewaysAt1024:pl noTabScrollsSidewaysAt1024:pt)
+set_tests_properties (test_nbm_cfg_more_layout_3 PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_layout_4 COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024:pt_BR noTabScrollsSidewaysAt1024:ro noTabScrollsSidewaysAt1024:sk noTabScrollsSidewaysAt1024:sl noTabScrollsSidewaysAt1024:sv noTabScrollsSidewaysAt1024:th noTabScrollsSidewaysAt1024:tr noTabScrollsSidewaysAt1024:ur noTabScrollsSidewaysAt1024:zh noTabScrollsSidewaysAt1024:zh_TW)
+set_tests_properties (test_nbm_cfg_more_layout_4 PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
 add_test (NAME test_nbm_cfg_more_time COMMAND test_nbm_cfg_more constructionTime)
 set_tests_properties (test_nbm_cfg_more_time PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
 
