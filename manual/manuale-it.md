@@ -4976,6 +4976,8 @@ dalla 1.13 no.
 - «Attraversa il volume comune IK0NHT – K1ABC (FN42)»;
 - «Inizio 21:14:30 durata ~25 s»;
 - Doppler a 144 e a 432 MHz;
+- deriva a 144 e a 432 MHz, cioè di quanti Hz al secondo si sposta il segnale (dalla 1.15.0). In Q65 anche lo spostamento
+  in una trasmissione e il **Max Drift consigliato**, con un pulsante per impostarlo;
 - azimut ed elevazione per il rotore.
 
 Pulsanti: **Punta il rotore** (azimut ed elevazione verso l'aereo), **Ignora**, **Zitto 10 min**.
@@ -5022,6 +5024,19 @@ NBMODES lo dice.
 ### Q65 per l'aircraft scatter
 
 **Accessori › Aircraft scatter ▸ Q65 per aircraft scatter (15B, Max Drift 50)** prepara Q65 in un clic.
+
+**Accessori › Aircraft scatter ▸ Aircraft scatter: deriva dei passaggi (Q65)…** (dalla 1.15.0) elenca i passaggi dei prossimi
+15 minuti: volo, inizio, durata, Doppler, deriva in Hz/s sulla tua banda, spostamento in una trasmissione e Max Drift. Scegli
+una riga e premi **Imposta Max Drift**: NBMODES non lo cambia mai da solo.
+
+Max Drift non si legge in Hz/s, per questo il programma fa il conto. La regola viene da prove al simulatore, non in aria:
+
+| Deriva in Q65-15B | Dove capita | Max Drift |
+|---|---|---|
+| fino a circa 1 Hz/s | quasi sempre in 144 MHz, spesso in 432 | **0**: si legge meglio e si vedono anche le altre stazioni in banda |
+| oltre 1 Hz/s | 432 MHz con l'aereo vicino a una stazione, 1296 MHz e oltre | **50**: cerca la deriva, ma solo attorno alla tua frequenza RX (F Tol), e usa più CPU |
+
+In 144 MHz, dopo «Q65 per aircraft scatter», conviene quindi rimettere Max Drift a 0.
 
 > **PC vecchi**: il calcolo degli aerei per gli utenti della chat KST gira in un thread a parte, a bassa priorità, un
 > lotto alla volta. Spegni l'aircraft scatter quando non ti serve: si fermano la lettura dalla rete e quel calcolo.

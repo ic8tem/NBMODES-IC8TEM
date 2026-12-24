@@ -22419,6 +22419,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Closer lines</source>
         <translation>บรรทัดชิดกันมากขึ้น</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: การเลื่อนความถี่ของแต่ละรอบผ่าน</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>เลื่อนสูงสุด %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: สัญญาณเลื่อนสูงสุด %2 Hz ในการส่งหนึ่งครั้ง Max Drift ที่แนะนำ: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>ตั้ง Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>เมื่อ Max Drift ไม่ใช่ 0 Q65 จะค้นหาเฉพาะรอบความถี่ RX ของคุณ (F Tol)</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>ตั้ง Max Drift เป็น %1 แล้ว (เดิม %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>การเลื่อน (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>การเลื่อนในการส่งหนึ่งครั้ง (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: การเลื่อนความถี่ของแต่ละรอบผ่าน (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36270,6 +36310,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>ระยะห่างระหว่างการถอดรหัสน้อยลง: มีบรรทัดมากขึ้นในทุกมุมมอง</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>สัญญาณเลื่อนเร็วเพียงใดเมื่อเครื่องบินแต่ละลำผ่าน และ Q65 ต้องใช้ Max Drift เท่าใด</translation>
     </message>
 </context>
 <context>

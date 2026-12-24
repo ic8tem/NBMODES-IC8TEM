@@ -22425,6 +22425,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Closer lines</source>
         <translation>Glaudesnės eilutės</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Lėktuvų sklaida: praskridimų dreifas</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Dreifas iki %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: signalas per vieną siuntimą pasislenka iki %2 Hz. Rekomenduojamas Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Nustatyti Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Kai Max Drift nėra 0, Q65 ieško tik aplink jūsų RX dažnį (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift nustatytas į %1 (buvo %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Dreifas (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Poslinkis per vieną siuntimą (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Lėktuvų sklaida: praskridimų dreifas (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doplerio (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36282,6 +36322,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Mažiau vietos tarp dekodavimų: daugiau eilučių visuose rodiniuose.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Kaip greitai signalas slenka kiekvieno lėktuvo praskridimo metu ir kokio Max Drift reikia Q65.</translation>
     </message>
 </context>
 <context>

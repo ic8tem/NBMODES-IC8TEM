@@ -23715,6 +23715,46 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Closer lines</source>
         <translation>Tættere linjer</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: passagernes drift</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Drift op til %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: signalet flytter sig op til %2 Hz i én udsendelse. Anbefalet Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Indstil Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Med en anden Max Drift end 0 søger Q65 kun omkring din RX-frekvens (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift sat til %1 (var %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Drift (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Forskydning i én udsendelse (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: passagernes drift (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40869,6 +40909,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Mindre afstand mellem dekodningerne: flere linjer i alle visninger.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Hvor hurtigt signalet flytter sig ved hver flypassage, og hvilken Max Drift Q65 har brug for.</translation>
     </message>
 </context>
 <context>

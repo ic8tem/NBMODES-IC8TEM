@@ -22024,6 +22024,46 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <source>Closer lines</source>
         <translation>Gostejše vrstice</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Odboj od letal: drift preletov</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Drift do %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: signal se med eno oddajo premakne za največ %2 Hz. Priporočeni Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Nastavi Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Če Max Drift ni 0, Q65 išče samo okoli vaše RX frekvence (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift nastavljen na %1 (prej %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Drift (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Premik med eno oddajo (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Odboj od letal: drift preletov (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -39542,6 +39582,10 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Manj prostora med dekodiranji: več vrstic v vseh pogledih.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Kako hitro se signal premika pri vsakem preletu letala in kateri Max Drift potrebuje Q65.</translation>
     </message>
 </context>
 <context>

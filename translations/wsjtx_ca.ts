@@ -22929,6 +22929,46 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Closer lines</source>
         <translation>Línies més juntes</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: deriva dels passos</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Deriva de fins a %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: el senyal es desplaça fins a %2 Hz en una transmissió. Max Drift recomanat: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Posa Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Amb un Max Drift diferent de 0, Q65 només cerca al voltant de la teva freqüència RX (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift posat a %1 (era %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Deriva (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Desplaçament en una transmissió (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: deriva dels passos (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40019,6 +40059,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Menys espai entre una descodificació i la següent: més línies a totes les vistes.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Amb quina rapidesa es desplaça el senyal en cada pas d&apos;avió i quin Max Drift necessita Q65.</translation>
     </message>
 </context>
 <context>

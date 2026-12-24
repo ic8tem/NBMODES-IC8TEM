@@ -22546,6 +22546,46 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Closer lines</source>
         <translation>Daha sık satırlar</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: geçişlerin kayması</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Kayma en fazla %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: sinyal bir gönderimde en fazla %2 Hz kayar. Önerilen Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift %1 yap</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Max Drift 0 dışında olunca Q65 yalnızca RX frekansınızın çevresinde arar (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift %1 yapıldı (önceki %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Kayma (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Bir gönderimdeki kayma (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: geçişlerin kayması (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39568,6 +39608,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Çözümler arasında daha az boşluk: her görünümde daha çok satır.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Her uçak geçişinde sinyalin ne kadar hızlı kaydığı ve Q65 için hangi Max Drift gerektiği.</translation>
     </message>
 </context>
 <context>

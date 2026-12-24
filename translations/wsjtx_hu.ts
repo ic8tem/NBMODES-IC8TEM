@@ -22746,6 +22746,46 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Closer lines</source>
         <translation>Sűrűbb sorok</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: az áthaladások driftje</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Drift legfeljebb %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: a jel egy adás alatt legfeljebb %2 Hz-et mozdul el. Javasolt Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift %1 beállítása</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Ha a Max Drift nem 0, a Q65 csak az RX-frekvenciád körül keres (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift beállítva: %1 (előtte %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Drift (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Elmozdulás egy adás alatt (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: az áthaladások driftje (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39735,6 +39775,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Kevesebb hely a dekódolások között: több sor minden nézetben.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Milyen gyorsan mozdul el a jel az egyes repülőgép-áthaladásoknál, és mekkora Max Drift kell a Q65-höz.</translation>
     </message>
 </context>
 <context>

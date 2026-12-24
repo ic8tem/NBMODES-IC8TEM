@@ -22419,6 +22419,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Closer lines</source>
         <translation>줄 간격 좁게</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>항공기 스캐터: 통과별 드리프트</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>드리프트 최대 %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: 한 번의 송신 동안 신호가 최대 %2 Hz 이동합니다. 권장 Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift %1(으)로 설정</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Max Drift가 0이 아니면 Q65는 RX 주파수 주변(F Tol)만 찾습니다.</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift를 %1(으)로 설정함 (이전 %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>드리프트 (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>한 번의 송신 동안 이동 (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>항공기 스캐터: 통과별 드리프트 (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>도플러 (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36270,6 +36310,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>디코드 사이의 간격을 줄여 모든 보기에서 더 많은 줄을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>항공기가 통과할 때마다 신호가 얼마나 빨리 이동하는지, Q65에 필요한 Max Drift가 얼마인지 보여 줍니다.</translation>
     </message>
 </context>
 <context>

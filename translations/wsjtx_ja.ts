@@ -23588,6 +23588,46 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Closer lines</source>
         <translation>行間を詰める</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>航空機スキャッター: 通過ごとのドリフト</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>ドリフト最大 %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: 1 回の送信で信号が最大 %2 Hz 動きます。推奨 Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift を %1 に設定</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Max Drift が 0 以外のとき、Q65 は RX 周波数の周辺 (F Tol) だけを探します。</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift を %1 に設定しました (前は %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>ドリフト (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>1 回の送信での移動量 (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>航空機スキャッター: 通過ごとのドリフト (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>ドップラー (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40734,6 +40774,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>デコード同士の間隔を狭くし、すべての表示で行数を増やします。</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>航空機が通過するごとに信号がどれだけ速く動くか、Q65 に必要な Max Drift はいくつかを示します。</translation>
     </message>
 </context>
 <context>

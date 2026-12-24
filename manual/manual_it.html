@@ -11527,6 +11527,10 @@ tipo, taglia e quota;</li>
 <li>«Attraversa il volume comune IK0NHT – K1ABC (FN42)»;</li>
 <li>«Inizio 21:14:30 durata ~25 s»;</li>
 <li>Doppler a 144 e a 432 MHz;</li>
+<li>deriva a 144 e a 432 MHz, cioè di quanti Hz al secondo si sposta il
+segnale (dalla 1.15.0). In Q65 anche lo spostamento in una trasmissione
+e il <strong>Max Drift consigliato</strong>, con un pulsante per
+impostarlo;</li>
 <li>azimut ed elevazione per il rotore.</li>
 </ul>
 <p>Pulsanti: <strong>Punta il rotore</strong> (azimut ed elevazione
@@ -11631,6 +11635,44 @@ class="header-section-number">24.1.8</span> Q65 per l’aircraft
 scatter</h3>
 <p><strong>Accessori › Aircraft scatter ▸ Q65 per aircraft scatter (15B,
 Max Drift 50)</strong> prepara Q65 in un clic.</p>
+<p><strong>Accessori › Aircraft scatter ▸ Aircraft scatter: deriva dei
+passaggi (Q65)…</strong> (dalla 1.15.0) elenca i passaggi dei prossimi
+15 minuti: volo, inizio, durata, Doppler, deriva in Hz/s sulla tua
+banda, spostamento in una trasmissione e Max Drift. Scegli una riga e
+premi <strong>Imposta Max Drift</strong>: NBMODES non lo cambia mai da
+solo.</p>
+<p>Max Drift non si legge in Hz/s, per questo il programma fa il conto.
+La regola viene da prove al simulatore, non in aria:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Deriva in Q65-15B</th>
+<th>Dove capita</th>
+<th>Max Drift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fino a circa 1 Hz/s</td>
+<td>quasi sempre in 144 MHz, spesso in 432</td>
+<td><strong>0</strong>: si legge meglio e si vedono anche le altre
+stazioni in banda</td>
+</tr>
+<tr>
+<td>oltre 1 Hz/s</td>
+<td>432 MHz con l’aereo vicino a una stazione, 1296 MHz e oltre</td>
+<td><strong>50</strong>: cerca la deriva, ma solo attorno alla tua
+frequenza RX (F Tol), e usa più CPU</td>
+</tr>
+</tbody>
+</table>
+<p>In 144 MHz, dopo «Q65 per aircraft scatter», conviene quindi
+rimettere Max Drift a 0.</p>
 <blockquote>
 <p><strong>PC vecchi</strong>: il calcolo degli aerei per gli utenti
 della chat KST gira in un thread a parte, a bassa priorità, un lotto

@@ -46,6 +46,10 @@ namespace nbm
     int durationS {0};
     double doppler144 {0.0};   // Hz all'inizio della finestra
     double doppler432 {0.0};
+    // IC8TEM-Claude (24/12, voce 776, IC8TEM: «in q65 permetti pure la valutazione delle derive per airscatter»):
+    // quanto cambia il Doppler in un secondo (Hz/s), nel punto della finestra dove cambia di piu'. E' proporzionale
+    // alla frequenza: per un'altra banda si moltiplica per MHz / 144,2
+    double drift144 {0.0};
     double azimuth {0.0};      // dal mio QTH a meta' finestra
     double elevation {0.0};
   };

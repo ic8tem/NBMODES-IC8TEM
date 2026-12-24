@@ -2482,6 +2482,8 @@ private:
   bool m_nbmLtAskedNow {false};
   void nbmAircraftAlert (QVariant const& window);
   void nbmAircraftKst ();
+  void nbmAircraftDrift ();                  // voce 776: deriva di ogni passaggio e Max Drift per il Q65
+  void nbmSetQ65MaxDrift (int maxDrift);
   QObject * m_nbmAs {nullptr};
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV

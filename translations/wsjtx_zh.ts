@@ -23494,6 +23494,46 @@ Until the file is back, decoding does not start.</source>
         <source>Closer lines</source>
         <translation>行距更紧</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>飞机散射：每次过境的漂移</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>漂移最大 %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1：信号在一次发射中最多移动 %2 Hz。建议 Max Drift：%3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>将 Max Drift 设为 %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Max Drift 不为 0 时，Q65 只在您的 RX 频率附近（F Tol）搜索。</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift 已设为 %1（原为 %2）</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>漂移 (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>一次发射中的移动 (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>飞机散射：每次过境的漂移 (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>多普勒 (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40593,6 +40633,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>解码行之间的间距更小：所有视图中显示更多行。</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>每次飞机过境时信号移动有多快，以及 Q65 需要多大的 Max Drift。</translation>
     </message>
 </context>
 <context>

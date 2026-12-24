@@ -22434,6 +22434,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Closer lines</source>
         <translation>أسطر أكثر تقاربًا</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>تشتت الطائرات: انحراف كل عبور</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>انحراف حتى %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: تنزاح الإشارة حتى %2 Hz خلال إرسال واحد. قيمة Max Drift المقترحة: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>ضبط Max Drift على %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>عندما لا يكون Max Drift صفرًا يبحث Q65 فقط حول تردد RX لديك (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>تم ضبط Max Drift على %1 (كان %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>الانحراف (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>الإزاحة خلال إرسال واحد (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>تشتت الطائرات: انحراف كل عبور (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>دوبلر ‎ (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36300,6 +36340,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>مسافة أقل بين كل فك ترميز والتالي: أسطر أكثر في كل العروض.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>مدى سرعة انزياح الإشارة عند عبور كل طائرة، وقيمة Max Drift التي يحتاجها Q65.</translation>
     </message>
 </context>
 <context>

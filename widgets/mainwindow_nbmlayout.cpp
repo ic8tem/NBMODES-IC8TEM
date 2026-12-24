@@ -272,6 +272,7 @@
 #include "NbmPercentGrid.hpp"   // voce 406
 #include <QScopeGuard>
 #include <QTableWidget>
+#include "widgets/NbmQ65Presets.hpp"
 #include <QHeaderView>
 #include <QTreeWidget>
 #include <QInputDialog>
@@ -19346,6 +19347,11 @@ void MainWindow::nbmSetupAircraft ()
   kst->setObjectName (QStringLiteral ("nbmActAircraftKst"));
   connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
   m_nbmAircraftMenu->addAction (kst);
+  // IC8TEM-Claude (24/12, voce 776, IC8TEM: «in q65 permetti pure la valutazione delle derive per airscatter»)
+  auto * drift = new QAction {tr ("Aircraft scatter: drift of the passes (Q65)…"), this};
+  drift->setObjectName (QStringLiteral ("nbmActAircraftDrift"));
+  connect (drift, &QAction::triggered, this, [this] {nbmAircraftDrift ();});
+  m_nbmAircraftMenu->addAction (drift);
   auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
   opt->setObjectName (QStringLiteral ("nbmActAircraftOptions"));
   connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
@@ -19390,6 +19396,7 @@ void MainWindow::nbmSetupAircraft ()
         ui->dxCallEntry->setText ("I4XYZ");
         ui->dxGridEntry->setText ("JN54");
         if (qgetenv ("NBM_AS_DEMO") == "kst") nbmAircraftKst ();
+        else if (qgetenv ("NBM_AS_DEMO") == "drift") nbmAircraftDrift ();
         else if (qgetenv ("NBM_AS_DEMO") == "fallback")
           {
             st->lastOk = QDateTime::currentDateTimeUtc ().addSecs (-180);
@@ -19824,6 +19831,22 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
   v2->addWidget (new QLabel {tr ("Start %1 duration ~%2 s").arg (w.start.toUTC ().toString ("hh:mm:ss")).arg (w.durationS), dlg});
   v2->addWidget (new QLabel {tr ("Doppler %1 Hz (144) · %2 Hz (432)").arg (QString::asprintf ("%+d", int (qRound (w.doppler144))),
                                                                            QString::asprintf ("%+d", int (qRound (w.doppler432)))), dlg});
+  // voce 776: la deriva, e in Q65 il Max Drift che serve per questo passaggio
+  v2->addWidget (new QLabel {tr ("Drift up to %1 Hz/s (144) · %2 Hz/s (432)")
+                             .arg (QLocale {}.toString (std::fabs (w.drift144), 'f', 1),
+                                   QLocale {}.toString (std::fabs (w.drift144) * 432.2 / 144.2, 'f', 1)), dlg});
+  int q65Need = -1;
+  if (m_mode == QLatin1String ("Q65"))
+    {
+      int const tr0 = ui->sbTR->value ();
+      double const mine = w.drift144 * m_operatingFrequency.rx () / 144.2e6;
+      q65Need = nbm::q65preset::maxDriftFor (mine, tr0);
+      auto * need = new QLabel {tr ("Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3")
+                                .arg (QString::number (tr0) + QChar ('A' + ui->sbSubmode->value ()))
+                                .arg (qRound (std::fabs (nbm::q65preset::shiftHz (mine, tr0)))).arg (q65Need), dlg};
+      need->setObjectName (QStringLiteral ("nbmAircraftDriftNeed"));
+      v2->addWidget (need);
+    }
   v2->addWidget (new QLabel {tr ("Rotator %1° el %2°").arg (qRound (w.azimuth)).arg (qRound (w.elevation)), dlg});
   auto * row = new QHBoxLayout;
   auto * rotor = new QPushButton {tr ("Point the rotator"), dlg};
@@ -19837,6 +19860,14 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
   auto * ignore = new QPushButton {tr ("Ignore"), dlg};
   auto * mute = new QPushButton {tr ("Quiet 10 min"), dlg};
   row->addWidget (rotor);
+  if (q65Need >= 0 && q65Need != ui->sbMaxDrift->value ())
+    {
+      auto * set = new QPushButton {tr ("Set Max Drift %1").arg (q65Need), dlg};
+      set->setObjectName (QStringLiteral ("nbmAircraftDriftSet"));
+      set->setToolTip (tr ("With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol)."));
+      connect (set, &QPushButton::clicked, dlg, [this, set, q65Need] {nbmSetQ65MaxDrift (q65Need); set->setEnabled (false);});
+      row->addWidget (set);
+    }
   row->addWidget (ignore);
   row->addWidget (mute);
   v2->addLayout (row);
@@ -19847,7 +19878,7 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
       dlg->close ();
     });
   LOG_INFO ("Aircraft scatter: avviso " << w.ac.flight << " tra " << now.secsTo (w.start) << " s, durata " << w.durationS
-            << " s, Doppler 144 " << w.doppler144 << " Hz, az " << w.azimuth);
+            << " s, Doppler 144 " << w.doppler144 << " Hz, deriva 144 " << w.drift144 << " Hz/s, az " << w.azimuth);
   QTimer::singleShot (qMax (30, int (now.secsTo (w.start)) + w.durationS) * 1000, dlg, &QDialog::close);
   dlg->show ();
 }
@@ -19916,6 +19947,120 @@ void MainWindow::nbmAircraftKst ()
     });
   if (qEnvironmentVariableIsSet ("NBM_AS_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
   dlg.exec ();
+}
+
+// IC8TEM-Claude (24/12, voce 776): la mette solo l'operatore col suo clic, mai da sola
+void MainWindow::nbmSetQ65MaxDrift (int maxDrift)
+{
+  if (m_mode != QLatin1String ("Q65")) return;
+  int const before = ui->sbMaxDrift->value ();
+  ui->sbMaxDrift->setValue (maxDrift);
+  LOG_INFO ("Q65, Max Drift " << before << " -> " << ui->sbMaxDrift->value () << " dalla deriva degli aerei");
+  showStatusMessage (tr ("Max Drift set to %1 (it was %2)").arg (ui->sbMaxDrift->value ()).arg (before));
+}
+
+// IC8TEM-Claude (24/12, voce 776, IC8TEM: «in q65 permetti pure la valutazione delle derive per airscatter»): per ogni
+// passaggio dei prossimi 15 minuti la deriva sulla banda in uso, lo spostamento in una trasmissione e il Max Drift che
+// serve. Fuori dal Q65 si calcola per il Q65-15B, quello dell'aircraft scatter, e non si imposta niente
+void MainWindow::nbmAircraftDrift ()
+{
+  if (auto * old = findChild<QDialog *> (QStringLiteral ("nbmAircraftDrift"))) {old->raise (); old->activateWindow (); return;}
+  auto * dlg = new QDialog {this, Qt::Tool};
+  dlg->setObjectName (QStringLiteral ("nbmAircraftDrift"));
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("Aircraft scatter: drift of the passes"));
+  auto * v = new QVBoxLayout {dlg};
+  auto * title = new QLabel {QString {"✈ "} + tr ("Aircraft scatter: drift of the passes"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * head = new QLabel {dlg};
+  head->setWordWrap (true);
+  v->addWidget (head);
+  auto * table = new QTableWidget {0, 7, dlg};
+  table->setObjectName (QStringLiteral ("nbmAircraftDriftTable"));
+  table->setHorizontalHeaderLabels ({QStringLiteral ("✈"), QStringLiteral ("UTC"), QStringLiteral ("s"), tr ("Doppler (Hz)"),
+                                     tr ("Drift (Hz/s)"), tr ("Shift in one transmission (Hz)"), QStringLiteral ("Max Drift")});
+  table->verticalHeader ()->hide ();
+  table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+  table->setSelectionBehavior (QAbstractItemView::SelectRows);
+  table->setSelectionMode (QAbstractItemView::SingleSelection);
+  table->horizontalHeader ()->setSectionResizeMode (QHeaderView::ResizeToContents);
+  table->horizontalHeader ()->setStretchLastSection (true);
+  v->addWidget (table, 1);
+  auto * note = new QLabel {tr ("With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol)."), dlg};
+  note->setObjectName ("nbmMuted");
+  note->setWordWrap (true);
+  v->addWidget (note);
+  auto * row = new QHBoxLayout;
+  row->addStretch (1);
+  auto * set = new QPushButton {dlg};
+  set->setObjectName (QStringLiteral ("nbmAircraftDriftSet"));
+  auto * close = new QPushButton {tr ("Close"), dlg};
+  row->addWidget (set);
+  row->addWidget (close);
+  v->addLayout (row);
+  connect (close, &QPushButton::clicked, dlg, &QDialog::close);
+  auto need = [table] {
+      int const r = table->currentRow () >= 0 ? table->currentRow () : 0;
+      auto const * i = table->item (r, 6);
+      return i ? i->text ().toInt () : -1;
+    };
+  auto button = [this, set, need] {
+      int const n = need ();
+      set->setVisible (m_mode == QLatin1String ("Q65") && n >= 0);
+      set->setText (tr ("Set Max Drift %1").arg (qMax (0, n)));
+      set->setEnabled (n != ui->sbMaxDrift->value ());
+    };
+  auto fill = [this, table, head, button] {
+      auto * st = static_cast<AsState *> (m_nbmAs);
+      bool const q65 = m_mode == QLatin1String ("Q65");
+      int const period = q65 ? ui->sbTR->value () : 15;
+      int const submode = q65 ? ui->sbSubmode->value () : 1;
+      double const scale = m_operatingFrequency.rx () / 144.2e6;
+      auto const now = QDateTime::currentDateTimeUtc ();
+      auto const * at = table->currentRow () >= 0 ? table->item (table->currentRow (), 0) : nullptr;
+      auto const chosen = at ? at->data (Qt::UserRole).toString () : QString {};
+      QSignalBlocker const quiet {table};
+      table->setRowCount (0);
+      int select = -1;
+      if (st)
+        for (auto const& w : st->windows)
+          {
+            if (w.start.addSecs (w.durationS) <= now) continue;
+            int const r = table->rowCount ();
+            table->insertRow (r);
+            double const drift = w.drift144 * scale;
+            auto put = [table, r] (int c, QString const& text) {
+                auto * i = new QTableWidgetItem {text};
+                if (c > 0) i->setTextAlignment (Qt::AlignRight | Qt::AlignVCenter);
+                table->setItem (r, c, i);
+              };
+            put (0, w.ac.flight.isEmpty () ? w.ac.hex : w.ac.flight);
+            auto const key = w.ac.hex + w.ac.flight;
+            table->item (r, 0)->setData (Qt::UserRole, key);
+            if (!key.isEmpty () && key == chosen && select < 0) select = r;
+            put (1, w.start.toUTC ().toString ("hh:mm:ss"));
+            put (2, QString::number (w.durationS));
+            put (3, QString::asprintf ("%+d", int (qRound (w.doppler144 * scale))));
+            put (4, QLocale {}.toString (drift, 'f', 1));
+            put (5, QString::number (qRound (nbm::q65preset::shiftHz (drift, period))));
+            put (6, QString::number (nbm::q65preset::maxDriftFor (drift, period)));
+          }
+      if (select >= 0) table->selectRow (select);
+      head->setText (table->rowCount () ? QStringLiteral ("Q65-%1%2 · %3 MHz · %4 %5").arg (period).arg (QChar ('A' + submode))
+                                            .arg (m_operatingFrequency.rx () / 1e6, 0, 'f', 3).arg (ui->dxCallEntry->text (), ui->dxGridEntry->text ())
+                                        : tr ("No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, "
+                                              "Accessories › Aircraft scatter switched on)."));
+      button ();
+    };
+  connect (table, &QTableWidget::itemSelectionChanged, dlg, button);
+  connect (set, &QPushButton::clicked, dlg, [this, need, button] {nbmSetQ65MaxDrift (need ()); button ();});
+  auto * tick = new QTimer {dlg};
+  connect (tick, &QTimer::timeout, dlg, fill);
+  tick->start (5000);
+  fill ();
+  dlg->resize (620, 300);
+  dlg->show ();
 }
 
 // ---------------------------------------------------------------- P2: finestre per famiglia di modi

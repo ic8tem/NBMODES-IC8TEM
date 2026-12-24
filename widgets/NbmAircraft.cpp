@@ -431,13 +431,24 @@ namespace nbm
               w.durationS = std::max (1, t1 - t0);
               double const mid = (t0 + t1) / 2.0;
               // Doppler all'inizio della finestra (quello su cui ci si sintonizza); il puntamento a meta'
-              auto const p = destination (start, a.trackDeg, kmPerS * t0);
-              auto const p2 = destination (start, a.trackDeg, kmPerS * (t0 + 1.0));
               double const altKm = a.altFt * 0.3048 / 1000.0;
-              auto const v1 = ecef (p.lat, p.lon, altKm), v2 = ecef (p2.lat, p2.lon, altKm);
-              double const rate = ((dist (v2, meV) + dist (v2, dxV)) - (dist (v1, meV) + dist (v1, dxV))) * 1000.0;   // m/s
+              auto path1s = [&] (double t) {   // di quanto si allunga in 1 s il percorso io - aereo - DX (m/s)
+                  auto const p = destination (start, a.trackDeg, kmPerS * t);
+                  auto const p2 = destination (start, a.trackDeg, kmPerS * (t + 1.0));
+                  auto const v1 = ecef (p.lat, p.lon, altKm), v2 = ecef (p2.lat, p2.lon, altKm);
+                  return ((dist (v2, meV) + dist (v2, dxV)) - (dist (v1, meV) + dist (v1, dxV))) * 1000.0;
+                };
+              double const rate = path1s (t0);
               w.doppler144 = -rate * 144.2e6 / kC;
               w.doppler432 = -rate * 432.2e6 / kC;
+              // voce 776: la deriva e' massima vicino a una stazione o dove l'aereo taglia il percorso; si guarda ogni
+              // 5 s, e nelle finestre lunghe in 24 punti
+              double const every = std::max (5.0, (t1 - t0) / 24.0);
+              for (double t = t0; t <= t1; t += every)
+                {
+                  double const drift = -(path1s (t + 0.5) - path1s (t - 0.5)) * 144.2e6 / kC;
+                  if (std::fabs (drift) > std::fabs (w.drift144)) w.drift144 = drift;
+                }
               auto const pm = destination (start, a.trackDeg, kmPerS * mid);
               w.azimuth = bearingDeg (me, pm);
               double const d = distanceKm (me, pm);

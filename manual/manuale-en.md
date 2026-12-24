@@ -4436,6 +4436,7 @@ The aircraft calculation is optional and off by default. If you turn it on, it w
 - «Crosses the common volume IK0NHT – K1ABC (FN42)»;
 - «Start 21:14:30 duration ~25 s»;
 - Doppler at 144 and 432 MHz;
+- drift at 144 and 432 MHz, that is how many Hz per second the signal moves (from 1.15.0). In Q65 also the shift in one transmission and the **suggested Max Drift**, with a button to set it;
 - azimuth and elevation for the rotator.
 
 Buttons: **Point the rotator** (azimuth and elevation towards the aircraft), **Ignore**, **Quiet 10 min**.
@@ -4478,6 +4479,17 @@ aircraft filters.
 ### Q65 for aircraft scatter
 
 **Accessories › Aircraft scatter ▸ Q65 for aircraft scatter (15B, Max Drift 50)** sets up Q65 in one click.
+
+**Accessories › Aircraft scatter ▸ Aircraft scatter: drift of the passes (Q65)…** (from 1.15.0) lists the passes of the next 15 minutes: flight, start, duration, Doppler, drift in Hz/s on your band, shift in one transmission and Max Drift. Choose a row and press **Set Max Drift**: NBMODES never changes it by itself.
+
+Max Drift is not in Hz/s, so the program does the sum for you. The rule comes from simulator tests, not from the air:
+
+| Drift in Q65-15B | Where it happens | Max Drift |
+|---|---|---|
+| up to about 1 Hz/s | almost always on 144 MHz, often on 432 | **0**: it decodes better and you also see the other stations in the band |
+| above 1 Hz/s | 432 MHz with the aircraft close to one station, 1296 MHz and up | **50**: it searches for the drift, but only around your RX frequency (F Tol), and uses more CPU |
+
+On 144 MHz, after «Q65 for aircraft scatter», it is therefore better to put Max Drift back to 0.
 
 > **Old PCs**: the aircraft calculation for the KST chat users runs in a separate thread, at low priority, one batch at a time. Turn aircraft scatter off when you do not need it: the network reading and that calculation stop.
 

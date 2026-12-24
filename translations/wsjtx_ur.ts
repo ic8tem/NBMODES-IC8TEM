@@ -22422,6 +22422,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Closer lines</source>
         <translation>زیادہ قریب سطریں</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>طیارہ اسکیٹر: ہر گزر کا ڈرفٹ</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>ڈرفٹ زیادہ سے زیادہ %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: ایک نشریے میں سگنل زیادہ سے زیادہ %2 Hz سرکتا ہے۔ تجویز کردہ Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift %1 مقرر کریں</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>جب Max Drift 0 نہ ہو تو Q65 صرف آپ کی RX فریکوئنسی کے آس پاس تلاش کرتا ہے (F Tol)۔</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift %1 مقرر کیا گیا (پہلے %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>ڈرفٹ (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>ایک نشریے میں سرکاؤ (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>طیارہ اسکیٹر: ہر گزر کا ڈرفٹ (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36276,6 +36316,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>ایک ڈیکوڈ اور اگلے کے درمیان کم جگہ: ہر منظر میں زیادہ سطریں۔</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>ہر طیارے کے گزرنے پر سگنل کتنی تیزی سے سرکتا ہے اور Q65 کو کتنا Max Drift چاہیے۔</translation>
     </message>
 </context>
 <context>

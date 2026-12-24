@@ -22987,6 +22987,46 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Closer lines</source>
         <translation>Engere Zeilen</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft Scatter: Drift der Durchgänge</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Drift bis zu %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: Das Signal wandert in einer Sendung um bis zu %2 Hz. Empfohlener Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift %1 einstellen</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Mit einem anderen Max Drift als 0 sucht Q65 nur um deine RX-Frequenz herum (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift auf %1 gesetzt (vorher %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Drift (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Verschiebung in einer Sendung (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft Scatter: Drift der Durchgänge (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40044,6 +40084,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Weniger Abstand zwischen den Dekodierungen: mehr Zeilen in jeder Ansicht.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Wie schnell das Signal bei jedem Flugzeugdurchgang wandert und welchen Max Drift Q65 braucht.</translation>
     </message>
 </context>
 <context>

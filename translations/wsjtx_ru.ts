@@ -22767,6 +22767,46 @@ Until the file is back, decoding does not start.</source>
         <source>Closer lines</source>
         <translation>Более плотные строки</translation>
     </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Отражение от самолётов: дрейф пролётов</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Дрейф до %1 Гц/с (144) · %2 Гц/с (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: сигнал смещается до %2 Гц за одну передачу. Рекомендуемый Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Установить Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Если Max Drift не равен 0, Q65 ищет только около вашей частоты RX (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift установлен: %1 (было %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Дрейф (Гц/с)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Смещение за одну передачу (Гц)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Отражение от самолётов: дрейф пролётов (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Доплер (Гц)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39782,6 +39822,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Меньше расстояние между декодированиями: больше строк во всех видах.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Как быстро смещается сигнал при каждом пролёте самолёта и какой Max Drift нужен для Q65.</translation>
     </message>
 </context>
 <context>

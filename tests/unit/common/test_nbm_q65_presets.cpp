@@ -69,6 +69,26 @@ private slots:
     QCOMPARE (bandwidthHz (45, 0), 0.);
   }
 
+  // IC8TEM-Claude (24/12, voce 776): deriva degli aerei e Max Drift
+  void aircraft_drift ()
+  {
+    using namespace nbm::q65preset;
+    QVERIFY (qAbs (shiftHz (0.4, 15) - 5.1) < 0.01);        // 0,4 Hz/s in 12,75 s
+    QVERIFY (qAbs (shiftHz (-2.5, 15) + 31.875) < 0.01);    // il segno resta
+    QVERIFY (qAbs (shiftHz (0.4, 60) - 20.4) < 0.01);
+    QCOMPARE (shiftHz (1., 7), 0.);                         // periodo che il Q65 non ha
+    // Q65-15: 144 MHz a 0, 432 e oltre a 50 quando l'aereo e' vicino
+    QCOMPARE (maxDriftFor (0., 15), 0);
+    QCOMPARE (maxDriftFor (0.8, 15), 0);
+    QCOMPARE (maxDriftFor (-0.8, 15), 0);
+    QCOMPARE (maxDriftFor (1.3, 15), 50);
+    QCOMPARE (maxDriftFor (-5., 15), 50);
+    // periodi piu' lunghi: la stessa deriva pesa di piu'
+    QCOMPARE (maxDriftFor (0.2, 30), 0);
+    QCOMPARE (maxDriftFor (0.4, 30), 50);
+    QCOMPARE (maxDriftFor (0.1, 60), 50);
+  }
+
   void warning_cases ()
   {
     using namespace nbm::q65preset;

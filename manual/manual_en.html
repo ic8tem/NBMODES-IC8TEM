@@ -11439,6 +11439,9 @@ type, size and altitude;</li>
 <li>«Crosses the common volume IK0NHT – K1ABC (FN42)»;</li>
 <li>«Start 21:14:30 duration ~25 s»;</li>
 <li>Doppler at 144 and 432 MHz;</li>
+<li>drift at 144 and 432 MHz, that is how many Hz per second the signal
+moves (from 1.15.0). In Q65 also the shift in one transmission and the
+<strong>suggested Max Drift</strong>, with a button to set it;</li>
 <li>azimuth and elevation for the rotator.</li>
 </ul>
 <p>Buttons: <strong>Point the rotator</strong> (azimuth and elevation
@@ -11543,6 +11546,43 @@ class="header-section-number">24.1.8</span> Q65 for aircraft
 scatter</h3>
 <p><strong>Accessories › Aircraft scatter ▸ Q65 for aircraft scatter
 (15B, Max Drift 50)</strong> sets up Q65 in one click.</p>
+<p><strong>Accessories › Aircraft scatter ▸ Aircraft scatter: drift of
+the passes (Q65)…</strong> (from 1.15.0) lists the passes of the next 15
+minutes: flight, start, duration, Doppler, drift in Hz/s on your band,
+shift in one transmission and Max Drift. Choose a row and press
+<strong>Set Max Drift</strong>: NBMODES never changes it by itself.</p>
+<p>Max Drift is not in Hz/s, so the program does the sum for you. The
+rule comes from simulator tests, not from the air:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Drift in Q65-15B</th>
+<th>Where it happens</th>
+<th>Max Drift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>up to about 1 Hz/s</td>
+<td>almost always on 144 MHz, often on 432</td>
+<td><strong>0</strong>: it decodes better and you also see the other
+stations in the band</td>
+</tr>
+<tr>
+<td>above 1 Hz/s</td>
+<td>432 MHz with the aircraft close to one station, 1296 MHz and up</td>
+<td><strong>50</strong>: it searches for the drift, but only around your
+RX frequency (F Tol), and uses more CPU</td>
+</tr>
+</tbody>
+</table>
+<p>On 144 MHz, after «Q65 for aircraft scatter», it is therefore better
+to put Max Drift back to 0.</p>
 <blockquote>
 <p><strong>Old PCs</strong>: the aircraft calculation for the KST chat
 users runs in a separate thread, at low priority, one batch at a time.

@@ -263,6 +263,7 @@ namespace nbm
         {"nbmActAircraft", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows when an aircraft will be halfway between you and the DX."), nullptr, false, false},
         {"nbmActQ65Air", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft."), nullptr, false, false},
         {"nbmActAircraftKst", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes for the KST chat the times when an aircraft will be halfway: you paste and send it."), nullptr, false, false},
+        {"nbmActAircraftDrift", QT_TRANSLATE_NOOP ("NbmMenuTips", "How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs."), nullptr, false, false},
         {"nbmActAircraftOptions", QT_TRANSLATE_NOOP ("NbmMenuTips", "Distance, altitude and alerts for aircraft."), nullptr, false, false},
         {"nbmActAirData", QT_TRANSLATE_NOOP ("NbmMenuTips", "Which services to get aircraft data from, and what to send them."), nullptr, false, false},
         {"nbmActVrsFeed", QT_TRANSLATE_NOOP ("NbmMenuTips", "Loads a file that says where to read aircraft positions."), nullptr, false, false},
