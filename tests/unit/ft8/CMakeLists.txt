@@ -94,6 +94,13 @@ add_test (NAME test_osd174_91var_pairs
 add_test (NAME test_osd174_91var_pairs_ties COMMAND test_osd174_91var_pairs 1500 ties)
 set_tests_properties (test_osd174_91var_pairs test_osd174_91var_pairs_ties PROPERTIES TIMEOUT 120)
 
+# IC8TEM-Claude (24/12, voce 744): BP della (174,91) con i cicli veloci di lib/nbm_bp174.f90
+add_executable (test_nbm_bp174
+  test_nbm_bp174.f90)
+wsjt_link_common_fortran (test_nbm_bp174)
+add_test (NAME test_nbm_bp174 COMMAND test_nbm_bp174)
+set_tests_properties (test_nbm_bp174 PROPERTIES TIMEOUT 120)
+
 if (TARGET wsjt_fort_omp)
   add_executable (test_ft8_sync_fft_concurrent
     test_ft8_sync_fft_concurrent.f90)

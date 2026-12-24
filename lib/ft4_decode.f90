@@ -533,13 +533,13 @@ contains
       integer nrw(M),ncw
       integer Nm(7,M)
       integer Mn(3,N)
-      real tov(3,N),toc(7,M),tanhtoc(7,M),zn(N),zsum(N),Tmn,y,dminosd
-      integer i,j,kk,ibj,ichk,iter
+      real tov(3,N),zn(N),zsum(N),dminosd
+      integer nslot(7,M)
+      integer i,iter
       include "ft8/ldpc_174_91_c_parity.f90"
 
-      toc=0.0
       tov=0.0
-      tanhtoc=0.0
+      call nbm_bp174_slots(Mn,Nm,nrw,nslot)
       zsum=0.0
       do iter=0,3
          do i=1,N
@@ -551,26 +551,7 @@ contains
          enddo
          zsum=zsum+zn
          if(iter.eq.3) exit
-         do j=1,M
-            do i=1,nrw(j)
-               ibj=Nm(i,j)
-               toc(i,j)=zn(ibj)
-               do kk=1,ncw
-                  if(Mn(kk,ibj).eq.j) toc(i,j)=toc(i,j)-tov(kk,ibj)
-               enddo
-            enddo
-         enddo
-         do i=1,M
-            tanhtoc(1:7,i)=tanh(-toc(1:7,i)/2)
-         enddo
-         do j=1,N
-            do i=1,ncw
-               ichk=Mn(i,j)
-               Tmn=product(tanhtoc(1:nrw(ichk),ichk),mask=Nm(1:nrw(ichk),ichk).ne.j)
-               call platanh(-Tmn,y)
-               tov(i,j)=2*y
-            enddo
-         enddo
+         call nbm_bp174_checks(Nm,nrw,nslot,zn,tov)   ! lib/nbm_bp174.f90
       enddo
 
       zn=zsum

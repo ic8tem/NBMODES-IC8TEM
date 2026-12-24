@@ -743,6 +743,7 @@ set (wsjt_FSRCS
   lib/peakup.f90
   lib/plotsave.f90
   lib/platanh.f90
+  lib/nbm_bp174.f90
   lib/pltanh.f90
   lib/polyfit.f90
   lib/prog_args.f90
@@ -857,6 +858,7 @@ set (wsjt_FSRCS
   lib/ft8var/jt65_mod9.f90
   lib/ft8var/msgparservar.f90
   lib/ft8var/osd174_91var.f90
+  lib/ft8var/osd174_91var_fast.f90
   lib/ft8var/partint.f90
   lib/ft8var/partintft8.f90
   lib/ft8var/rms_augapvar.f90
