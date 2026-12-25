@@ -37,6 +37,8 @@ node tools/banco-q65.mjs --decoder $B/nbmodes-decoder.exe --dll "$B/fftw/bin;C:/
 - **Prova breve:** `--solo 60A,60B` sceglie i gruppi.
 - **FTOL multiplo:** `--opzioni2 "-X 16842752"` (bit 24 Bessel, bit 16 FTOL multiplo, bit 17-23 tempo massimo in decimi di secondo).
 - **PC lento:** `--core 2` dà a ogni decoder 2 core veri. La velocità di un core resta quella di questo PC.
+- **Tempi:** `--core 1`, `2` o `4`, sempre con `--insieme 1`. In tabella mediana, 95° percentile e massimo; `--tempi FILE.tsv` scrive il
+  tempo di ogni file. Il primo file di ogni gruppo comprende l'avvio del decoder.
 - **Uscita:** 0 bene, 1 righe perse o giri diversi, 2 errore.
 - Di serie: Profondo, media accesa, RX a 1000 Hz, F Tol 1000, Bessel accesa. `--aiuto` elenca tutto.
 
@@ -45,6 +47,7 @@ sottocartella c'è l'`ALL.TXT` della stazione, le sue righe diventano quelle att
 
 **Che cosa vuol dire.** *Lette* = attese e trovate. *Da guardare* = non attesa, ma con un nominativo che compare altrove nel gruppo.
 *False* = nei simulati sicuramente, nelle vere solo probabilmente.
+*Doppie* = stesso messaggio uscito due volte nello stesso periodo. *Finestre* e *Saltate* compaiono solo con «FTOL multiplo».
 
 ## Numeri di riferimento, decoder della 1.15.0
 
@@ -83,6 +86,7 @@ tempi sono indicativi; vale di più la colonna CPU.
 ## Dove si può sbagliare
 
 - Il riferimento viene dallo stesso decoder che si prova: 10 su 10 vuol dire «come la 1.15.0», non «ha letto tutto».
+- Col tempo massimo di «FTOL multiplo» (bit 17-23) le righe dipendono dalla velocità del PC: due giri possono essere diversi.
 - 6 periodi per gruppo sono pochi: una riga in più o in meno vicino alla soglia può essere un caso.
 - Con la media accesa i periodi di un gruppo si aiutano. Per giudicare il periodo singolo: `--opzioni "-d 3"`.
 - Il rumore simulato è uniforme: niente disturbi, niente filtro della radio. Zero righe false su sei periodi dice poco.

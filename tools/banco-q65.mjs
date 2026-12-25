@@ -24,13 +24,14 @@ const AIUTO = `Uso: node tools/banco-q65.mjs --decoder EXE [opzioni]
   --insieme N          decoder insieme, da 1 a 3 (di serie 1: i tempi sono piu' attendibili)
   --giri N             ripete tutto N volte e controlla che le righe siano uguali
   --salva FILE.json    salva le righe di A; --riferimento FILE.json le confronta con quelle di A
+  --tempi FILE.tsv     tempo di ogni file, per giro e decoder, con le finestre di «FTOL multiplo»
 Uscita: 0 tutto bene, 1 righe perse o giri diversi, 2 errore.`;
 
 function fine(testo) { console.error('banco-q65: ' + testo); process.exit(2); }
 
 const o = {vere: null, simulate: null, insieme: '1', giri: '1'};
 const NOTE = ['vere', 'simulate', 'sim', 'solo', 'opzioni', 'decoder', 'decoder2', 'opzioni2', 'dll', 'core', 'insieme',
-  'giri', 'salva', 'riferimento'];
+  'giri', 'salva', 'riferimento', 'tempi'];
 const argomenti = process.argv.slice(2);
 if (!argomenti.length || argomenti.includes('--aiuto') || argomenti.includes('--help')) { console.log(AIUTO); process.exit(0); }
 for (let i = 0; i < argomenti.length; i += 2) {
@@ -259,6 +260,9 @@ function esegui(g, exe, opzioni, maschera) {
         periodi.push({righe: [], ms: 0});
         return;
       }
+      // Riepilogo di «FTOL multiplo»: finestre provate, saltate a tempo finito, millisecondi. Non e' una decodifica.
+      const w = /^<Q65Windows> done=(\d+) skipped=(\d+) ms=(\d+)/.exec(testo);
+      if (w) { ultimo.finestre = w.slice(1).map(Number); return; }
       const m = /^\d{4,6}\s*(-?\d+)\s+(-?[\d.]+)\s+(\d+) :  (.{37}) (q\S*.*)$/.exec(testo.trimEnd());
       if (m) ultimo.righe.push({msg: pulisci(m[4]), db: +m[1], dt: +m[2], hz: +m[3], q: m[5].trim()});
     };
@@ -308,9 +312,16 @@ function giudica(g, k, msg, esito) {
 
 const uniche = p => [...new Map(p.righe.map(r => [r.msg, r]).reverse()).values()].reverse();
 
+// Percentile col metodo del rango piu' vicino: e' sempre un tempo misurato davvero
+const percentile = (ms, p) => [...ms].sort((a, b) => a - b)[Math.max(0, Math.ceil(ms.length * p / 100) - 1)];
+
 function somma(g, esito) {
-  const s = {giuste: 0, guardare: 0, false_: 0, attese: g.attesi.flat().length, periodi: g.wav.length,
+  const s = {ms: esito.periodi.map(p => p.ms), doppie: 0, finestre: 0, saltate: 0, giuste: 0, guardare: 0, false_: 0, attese: g.attesi.flat().length, periodi: g.wav.length,
     cpu: esito.cpu, max: Math.max(...esito.periodi.map(p => p.ms)), mem: esito.mem};
+  esito.periodi.forEach(p => {
+    s.doppie += p.righe.length - uniche(p).length;
+    if (p.finestre) { s.finestre += p.finestre[0]; s.saltate += p.finestre[1]; }
+  });
   esito.periodi.forEach((p, k) => uniche(p).forEach(r => {
     const v = giudica(g, k, r.msg, esito);
     if (v === 'giusta') s.giuste++; else if (v === 'da guardare') s.guardare++; else s.false_++;
@@ -343,15 +354,17 @@ const s1 = ms => ms === null ? 'n.d.' : (ms / 1000).toFixed(1).replace('.', ',')
 const mb = b => b === null ? 'n.d.' : Math.round(b / 1048576);
 
 function tabellaEsiti(titolo, gruppi, esiti) {
-  const righe = [['Gruppo', 'Periodi', 'Attese', 'Lette', 'Da guardare', 'False', 'CPU s', 'Max s', 'MB']];
-  const t = {periodi: 0, attese: 0, giuste: 0, guardare: 0, false_: 0, cpu: 0, max: 0, mem: 0};
-  gruppi.forEach((g, i) => {
-    const s = somma(g, esiti[i]);
-    for (const k of Object.keys(t)) t[k] = k === 'max' || k === 'mem' ? Math.max(t[k], s[k]) : t[k] + s[k];
-    righe.push([g.nome, s.periodi, s.attese, s.giuste, s.guardare, s.false_, s1(s.cpu), s1(s.max), mb(s.mem)]);
-  });
-  righe.push(['TOTALE', t.periodi, t.attese, t.giuste, t.guardare, t.false_, s1(t.cpu), s1(t.max), mb(t.mem)]);
-  tabella(titolo, righe);
+  const somme = gruppi.map((g, i) => ({nome: g.nome, ...somma(g, esiti[i])}));
+  const conFinestre = esiti.some(e => e.periodi.some(p => p.finestre));
+  const piu = k => somme.reduce((v, s) => v + s[k], 0), alto = k => Math.max(...somme.map(s => s[k]));
+  const totale = {nome: 'TOTALE', ms: somme.flatMap(s => s.ms), max: alto('max'), mem: alto('mem'),
+    cpu: somme.some(s => s.cpu === null) ? null : piu('cpu')};
+  for (const k of ['periodi', 'attese', 'giuste', 'guardare', 'false_', 'doppie', 'finestre', 'saltate']) totale[k] = piu(k);
+  tabella(titolo, [['Gruppo', 'Periodi', 'Attese', 'Lette', 'Da guardare', 'False', 'Doppie', 'CPU s', 'Mediana s', '95% s',
+    'Max s', 'MB', ...(conFinestre ? ['Finestre', 'Saltate'] : [])],
+  ...[...somme, totale].map(s => [s.nome, s.periodi, s.attese, s.giuste, s.guardare, s.false_, s.doppie, s1(s.cpu),
+    s1(percentile(s.ms, 50)), s1(percentile(s.ms, 95)), s1(s.max), mb(s.mem || null),
+    ...(conFinestre ? [s.finestre, s.saltate] : [])])]);
 }
 
 function elenco(titolo, gruppi, diff, quale) {
@@ -370,12 +383,14 @@ async function principale() {
   const due = !!(o.decoder2 || o.opzioni2 !== undefined);
   const parti = [['A', o.decoder, o.opzioni], ...(due ? [['B', o.decoder2 || o.decoder, o.opzioni2]] : [])];
   let uscita = 0;
-  const primi = {};
+  const primi = {}, tempi = ['giro\tdecoder\tgruppo\tfile\tms\tfinestre\tsaltate\tms_finestre'];
   for (let n = 1; n <= giri; n++) {
     for (const [nome, exe, opz] of parti) {
       const esiti = await giro(gruppi, exe, opz);
       process.stderr.write('\n');
       if (n === 1) primi[nome] = esiti;
+      gruppi.forEach((g, i) => esiti[i].periodi.forEach((p, k) =>
+        tempi.push([n, nome, g.nome, path.basename(g.wav[k]), p.ms, ...(p.finestre || ['', '', ''])].join('\t'))));
       const diversi = gruppi.filter((g, i) => firma(g, esiti[i]).join('\n') !== firma(g, primi[nome][i]).join('\n'));
       if (n > 1) {
         console.log(`Giro ${n}, decoder ${nome}: ` + (diversi.length ? 'DIVERSO in ' + diversi.map(g => g.nome).join(', ') : 'righe uguali al primo'));
@@ -411,6 +426,7 @@ async function principale() {
     });
     confrontaTutti('A rispetto al riferimento', vecchi, primi.A);
   }
+  if (o.tempi) fs.writeFileSync(o.tempi, tempi.join('\n') + '\n');
   if (o.salva) {
     fs.writeFileSync(o.salva, JSON.stringify(Object.fromEntries(gruppi.map((g, i) => [g.nome, primi.A[i].periodi.map(p => p.righe)])), null, 1) + '\n');
   }
