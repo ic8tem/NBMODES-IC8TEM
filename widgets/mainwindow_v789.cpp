@@ -22,18 +22,39 @@
 #include <QTextStream>
 #include <QUdpSocket>
 #include <QApplication>
+#include <QFutureWatcher>
+#include <QtConcurrent/QtConcurrentRun>
+
+#include <deque>
+#include <memory>
 
 struct MainWindow::NbmUdpLog
 {
+  // risultato della lettura del log, fatta in un altro thread
+  struct Read
+  {
+    nbm::udplog::Seen seen;
+    qint64 size {0};
+    bool ok {false};
+  };
+  struct Waiting
+  {
+    nbm::udplog::Qso qso;
+    QString from;
+  };
   QUdpSocket socket;
-  QTimer retry;               // porta occupata: si riprova ogni minuto
-  nbm::udplog::Seen file;     // coda del log ADIF
-  nbm::udplog::Seen session;  // QSO di questa sessione (anche quelli ancora nel file di riserva)
-  QString path;               // log a cui si riferisce «file»
-  qint64 size {-1};           // sua dimensione all'ultima lettura
-  bool whole {true};          // «file» e' tutto il log, non solo la coda
+  QTimer retry;                 // porta occupata o in conflitto: si riprova ogni minuto
+  QTimer work;                  // pochi QSO per giro: ogni QSO si scrive su disco, la finestra non deve fermarsi in TX
+  std::deque<Waiting> queue;    // ricevuti, ancora da registrare
+  nbm::udplog::Seen file;       // tutto il log ADIF
+  nbm::udplog::Seen session;    // QSO finiti nel file di riserva: non sono ancora nel log
+  QString path;                 // log a cui si riferisce «file»
+  qint64 size {-1};             // fin dove e' letto; -1 = da leggere
+  bool reading {false};
   bool on {false};
   bool forward {true};
+  quint16 port {0};
+  bool lan {false};
 };
 
 namespace
@@ -50,30 +71,45 @@ void MainWindow::nbmUdpLogApply ()
     {
       m_nbmUdpLog = std::make_shared<NbmUdpLog> ();
       m_nbmUdpLog->retry.setInterval (60000);
+      m_nbmUdpLog->work.setInterval (50);
       connect (&m_nbmUdpLog->retry, &QTimer::timeout, this, &MainWindow::nbmUdpLogApply);
+      connect (&m_nbmUdpLog->work, &QTimer::timeout, this, [this] {nbmUdpLogWork (3);});
       connect (&m_nbmUdpLog->socket, &QUdpSocket::readyRead, this, &MainWindow::nbmUdpLogRead);
     }
   auto& u = *m_nbmUdpLog;
   u.retry.stop ();
-  u.socket.close ();
-  u.on = on;
   u.forward = m_settings->value ("NBM/UdpLogForward", true).toBool ();
-  if (!on) {nbmNetOk (kSource); LOG_INFO ("QSO via UDP: ingresso spento"); return;}
   auto const port = quint16 (qBound (1024, m_settings->value ("NBM/UdpLogPort", nbm::udplog::kDefaultPort).toInt (), 65535));
   bool const lan = m_settings->value ("NBM/UdpLogLan", false).toBool ();
+  if (!on)
+    {
+      if (u.on) LOG_INFO ("QSO via UDP: ingresso spento");
+      u.on = false;
+      u.socket.close ();
+      nbmNetOk (kSource);
+      return;
+    }
+  u.on = true;
   // la mia uscita ADIF o il mio server UDP su questa stessa porta: mi rimanderei i miei messaggi
   for (auto const& use : nbmUdpPortsMine ())
     if (use.port == port && nbm::udpports::normHost (use.host) == QLatin1String ("127.0.0.1"))
       {
+        u.socket.close ();
         nbmNetProblem (kSource, tr ("port %1 is the one NBMODES sends to: choose another one in Settings › Reporting").arg (port));
+        u.retry.start ();   // la porta dell'uscita puo' cambiare senza passare di qui (voce 495)
         return;
       }
+  if (u.socket.state () == QAbstractSocket::BoundState && u.port == port && u.lan == lan) return;   // niente di cambiato
+  u.socket.close ();
   if (!u.socket.bind (lan ? QHostAddress {QHostAddress::AnyIPv4} : QHostAddress {QHostAddress::LocalHost}, port, QUdpSocket::DontShareAddress))
     {
       nbmNetProblem (kSource, tr ("port %1 is used by another program (%2)").arg (port).arg (u.socket.errorString ()));
       u.retry.start ();
       return;
     }
+  u.port = port;
+  u.lan = lan;
+  u.socket.setSocketOption (QAbstractSocket::ReceiveBufferSizeSocketOption, 1 << 20);   // tanti QSO di fila, uno per pacchetto
   nbmNetOk (kSource);
   LOG_INFO ("QSO via UDP: ascolto sulla porta " << port << (lan ? ", anche dagli altri PC della rete" : ", solo da questo PC")
             << ", uscita ADIF anche per i QSO ricevuti " << (u.forward ? "si" : "no"));
@@ -82,80 +118,100 @@ void MainWindow::nbmUdpLogApply ()
 void MainWindow::nbmUdpLogRead ()
 {
   if (!m_nbmUdpLog || !m_nbmUdpLog->on) return;
-  auto& socket = m_nbmUdpLog->socket;
-  // pochi per volta: ogni QSO si scrive su disco, e un'importazione non deve fermare la finestra durante la TX
-  for (int budget = 8; budget && socket.hasPendingDatagrams (); --budget)
+  auto& u = *m_nbmUdpLog;
+  while (u.socket.hasPendingDatagrams ())
     {
       QByteArray d;
-      d.resize (int (qMax (qint64 (0), socket.pendingDatagramSize ())));
+      d.resize (int (qMax (qint64 (0), u.socket.pendingDatagramSize ())));
       QHostAddress from;
-      auto const n = socket.readDatagram (d.data (), d.size (), &from);
-      if (n > 0) nbmUdpLogDatagram (d.left (int (n)), from.toString ());
+      auto const n = u.socket.readDatagram (d.data (), d.size (), &from);
+      if (n < 0) break;
+      auto const r = nbm::udplog::parse (d.left (int (n)), [this] (double mhz) {
+          auto const band = m_config.bands ()->find (Frequency (mhz * 1.e6 + 0.5));
+          // «QO-100» e «RS-44» non sono bande ADIF (come in AdifQso.cpp); «OOB» = fuori banda
+          return band == QLatin1String {"OOB"} ? QString {} : band == QLatin1String {"QO-100"} ? QStringLiteral ("3cm")
+            : band == QLatin1String {"RS-44"} ? QStringLiteral ("70cm") : band;
+        });
+      if (r.bad) LOG_WARN ("QSO via UDP da " << from.toString ().toStdString () << ": " << r.bad << " record scartati ("
+                           << r.why.toStdString () << ")");
+      for (auto const& q : r.qsos) u.queue.push_back ({q, from.toString ()});
     }
-  if (socket.hasPendingDatagrams ()) QTimer::singleShot (20, this, &MainWindow::nbmUdpLogRead);
+  if (!u.queue.empty () && !u.work.isActive ()) {nbmUdpLogWork (3); if (!u.queue.empty ()) u.work.start ();}
 }
 
-void MainWindow::nbmUdpLogDatagram (QByteArray const& datagram, QString const& from)
+// «file» e' aggiornato? Altrimenti fa partire la lettura. Aggiunte in fondo (i miei QSO, un'altra copia): si legge solo il
+// pezzo nuovo; log piu' corto o cambiato (QSO cancellato, altro log): si rilegge tutto
+bool MainWindow::nbmUdpLogReady ()
 {
   auto& u = *m_nbmUdpLog;
-  nbm::udplog::BandOf const bandOf = [this] (double mhz) {
-      auto const band = m_config.bands ()->find (Frequency (mhz * 1.e6 + 0.5));
-      // «QO-100» e «RS-44» non sono bande ADIF (come in AdifQso.cpp); «OOB» = fuori banda
-      return band == QLatin1String {"OOB"} ? QString {} : band == QLatin1String {"QO-100"} ? QStringLiteral ("3cm")
-        : band == QLatin1String {"RS-44"} ? QStringLiteral ("70cm") : band;
-    };
-  auto const r = nbm::udplog::parse (datagram, bandOf);
-  if (r.bad) LOG_WARN ("QSO via UDP da " << from.toStdString () << ": " << r.bad << " record scartati (" << r.why.toStdString () << ")");
-  for (auto const& q : r.qsos)
+  if (u.reading) return false;
+  auto const path = m_logBook.path ();
+  QFileInfo const info {path};
+  auto const size = info.exists () ? info.size () : 0;
+  if (path == u.path && size == u.size) return true;
+  bool const more = path == u.path && u.size >= 0 && size > u.size;
+  if (more && size - u.size <= 64 * 1024)   // un QSO o pochi: subito
     {
-      // il log puo' essere cambiato (altra copia di NBMODES, log cancellato): si rilegge la coda solo se la dimensione non torna
-      auto const path = m_logBook.path ();
-      if (path != u.path || QFileInfo {path}.size () != u.size)
-        {
-          u.file.clear ();
-          u.path = path;
-          u.size = QFileInfo {path}.size ();
-          QFile f {path};
-          if (f.open (QIODevice::ReadOnly))
-            {
-              qint64 const want = 256 * 1024;
-              bool const all = u.whole = f.size () <= want;
-              if (!all) f.seek (f.size () - want);
-              nbm::udplog::addLog (u.file, f.readAll (), all, bandOf);
-            }
-        }
-      auto const what = q.call + QChar {' '} + q.band + QChar {' '} + q.mode + QChar {' '} + q.on.toString (QStringLiteral ("yyyy-MM-dd hh:mm:ss"));
-      // piu' vecchio della coda letta: basta lo stesso nominativo, banda e modo in quel giorno (indice dei lavorati)
-      bool const old = !u.whole && u.file.oldest ().isValid () && q.on < u.file.oldest ()
-        && m_logBook.worked_before ().call_worked_on_days (q.call, q.mode, q.band, {q.on.date ()});
-      if (u.session.has (q) || u.file.has (q) || old)
-        {
-          LOG_INFO ("QSO via UDP da " << from.toStdString () << ": " << what.toStdString () << " e' gia' nel log");
-          continue;
-        }
+      if (nbm::udplog::readLog (path, u.size, u.file, u.size)) return true;
+      u.size = -1;
+      return false;
+    }
+  u.reading = true;
+  if (path != u.path) u.path = path;
+  std::weak_ptr<NbmUdpLog> const weak {m_nbmUdpLog};
+  auto * watcher = new QFutureWatcher<std::shared_ptr<NbmUdpLog::Read>> {this};
+  connect (watcher, &QFutureWatcherBase::finished, this, [weak, watcher] {
+      watcher->deleteLater ();
+      auto const u = weak.lock ();
+      if (!u) return;
+      auto const r = watcher->result ();
+      u->size = r->ok ? r->size : -1;
+      // log non leggibile adesso: si riprova fra due secondi, non a ogni giro
+      if (r->ok) u->reading = false;
+      else QTimer::singleShot (2000, &u->work, [weak] {if (auto const u = weak.lock ()) u->reading = false;});
+      if (r->ok) u->file = std::move (r->seen);
+      LOG_INFO ("QSO via UDP: " << (r->ok ? "letti " + std::to_string (u->file.size ()) + " QSO del log" : std::string {"log non leggibile, si riprova"}));
+    });
+  watcher->setFuture (QtConcurrent::run ([path] {
+      auto r = std::make_shared<NbmUdpLog::Read> ();
+      r->ok = nbm::udplog::readLog (path, 0, r->seen, r->size);
+      return r;
+    }));
+  return false;
+}
+
+// registra al piu' «count» QSO della coda
+void MainWindow::nbmUdpLogWork (int count)
+{
+  auto& u = *m_nbmUdpLog;
+  bool logged = false;
+  for (; count > 0 && !u.queue.empty (); --count)
+    {
+      if (!nbmUdpLogReady ()) break;   // il log si sta leggendo: i QSO aspettano in coda
+      auto const w = u.queue.front ();
+      u.queue.pop_front ();
+      auto const& q = w.qso;
+      auto const what = "QSO via UDP da " + w.from.toStdString () + ": " + q.call.toStdString () + ' ' + q.band.toStdString () + ' '
+        + q.mode.toStdString () + ' ' + q.on.toString (QStringLiteral ("yyyy-MM-dd hh:mm:ss")).toStdString ();
+      if (u.session.has (q) || u.file.has (q)) {LOG_INFO (what << " e' gia' nel log"); continue;}
       auto const done = nbmAdifLog (q.call, q.grid, q.band, q.mode, q.record);
       if (done == 2)
         {
           LOG_WARN ("QSO via UDP, riga ADIF da aggiungere a mano: " << q.record.toStdString ());
-          nbmNetProblem (kSource, tr ("QSO with %1 is NOT in the log: cannot write to \"%2\"").arg (q.call, path));
+          nbmNetProblem (kSource, tr ("QSO with %1 is NOT in the log: cannot write to \"%2\"").arg (q.call, m_logBook.path ()));
           continue;
         }
-      u.session.add (q);
-      if (done == 0)
-        {
-          u.file.add (q);
-          u.size = QFileInfo {path}.size ();
-          showStatusMessage (tr ("QSO with %1 received over UDP and logged (%2 %3)").arg (q.call, q.band, q.mode));
-        }
-      LOG_INFO ("QSO via UDP da " << from.toStdString () << ": " << what.toStdString () << (done ? " nel file di riserva" : " nel log"));
+      if (done == 1) u.session.add (q);   // altrimenti lo si rilegge dal log
+      else showStatusMessage (tr ("QSO with %1 received over UDP and logged (%2 %3)").arg (q.call, q.band, q.mode));
+      LOG_INFO (what << (done ? " nel file di riserva" : " nel log"));
       nbmWantedQsoLogged (q.call, q.grid);
       if (u.forward) nbmAdifOut (q.record);
-      m_nbmUdpLogRefresh = true;
+      logged = true;
     }
+  if (u.queue.empty ()) u.work.stop ();
   // la finestra Log e le segnalazioni DX una volta sola, anche per cento QSO
-  if (m_nbmUdpLogRefresh)
+  if (logged)
     {
-      m_nbmUdpLogRefresh = false;
       if (!m_nbmUdpLogTimer)
         {
           m_nbmUdpLogTimer = new QTimer {this};
@@ -170,7 +226,23 @@ void MainWindow::nbmUdpLogDatagram (QByteArray const& datagram, QString const& f
     }
 }
 
-// QSO fatto con NBMODES: se il programma di log ce lo rimanda non si registra due volte (anche se e' ancora in riserva)
+// chiusura: i QSO ancora in coda si registrano; se il log si sta ancora leggendo restano nel registro verboso
+void MainWindow::nbmUdpLogClose ()
+{
+  if (!m_nbmUdpLog) return;
+  auto& u = *m_nbmUdpLog;
+  u.on = false;
+  u.socket.close ();
+  u.retry.stop ();
+  nbmUdpLogWork (int (u.queue.size ()));
+  u.work.stop ();
+  for (auto const& w : u.queue)
+    LOG_WARN ("QSO via UDP ricevuto alla chiusura, riga ADIF da aggiungere a mano: " << w.qso.record.toStdString ());
+  u.queue.clear ();
+}
+
+// QSO fatto con NBMODES e finito nel file di riserva: se il programma di log ce lo rimanda non si registra due volte
+// (quelli nel log si rileggono da li')
 void MainWindow::nbmUdpLogOwn (QByteArray const& adif)
 {
   if (!m_nbmUdpLog || !m_nbmUdpLog->on) return;
@@ -231,8 +303,9 @@ void MainWindow::nbmUdpLogCheck (QString const& file)
       send ("roba <call:99>K1ABC");    // rotto
       auto mine = adif;                // un QSO mio, che il programma di log ci rimanda
       mine.replace (call.toLatin1 (), QByteArray (call.toLatin1 ()).replace ("DK", "DL"));
+      nbmAdifLog (QByteArray (call.toLatin1 ()).replace ("DK", "DL"), QStringLiteral ("JN48"), QStringLiteral ("20m"), QStringLiteral ("FT8"), mine);
+      st->size = log ().size ();
       nbmAdifOut (mine);
-      nbmUdpLogOwn (mine);
       send (mine + " <eor>");
       QTimer::singleShot (1500, this, [=] {
           drain ();

@@ -13,14 +13,17 @@
 
 #include <QByteArray>
 #include <QDateTime>
-#include <QHash>
+#include <QFile>
 #include <QList>
 #include <QPair>
 #include <QString>
 #include <QStringList>
 #include <QtEndian>
 
+#include <algorithm>
 #include <functional>
+#include <utility>
+#include <vector>
 
 namespace nbm
 {
@@ -28,7 +31,6 @@ namespace nbm
   {
     constexpr quint16 kDefaultPort = 2334;    // non 2333: li' ascolta di solito il programma di log
     constexpr qint64 kSameQsoSecs = 600;      // nbm::logguard::kWindowMs
-    constexpr int kMaxPerDatagram = 200;
 
     struct Qso
     {
@@ -154,7 +156,7 @@ namespace nbm
           else {++r.bad; r.why = why;}
         };
       int at = 0;
-      while (r.qsos.size () < kMaxPerDatagram && (at = text.indexOf ('<', at)) >= 0)
+      while ((at = text.indexOf ('<', at)) >= 0)
         {
           int const end = text.indexOf ('>', at);
           if (end < 0) break;
@@ -194,48 +196,73 @@ namespace nbm
       return best;
     }
 
-    inline bool sameQso (Qso const& a, Qso const& b)
-    {
-      return base (a.call) == base (b.call) && a.band == b.band && a.mode == b.mode
-        && qAbs (a.on.secsTo (b.on)) < kSameQsoSecs;
-    }
-
-    // QSO gia' visti, per nominativo base (un giro su tutto l'elenco a ogni QSO costerebbe troppo durante un'importazione)
+    // QSO gia' nel log. IC8TEM-Claude (25/12, revisione della 789): prima si leggeva solo la coda del log e per i QSO piu'
+    // vecchi si guardava l'indice dei lavorati: un programma di log che rimanda tutto l'archivio lo riscriveva doppio.
+    // Ora si tiene tutto il log, ma solo 16 byte per QSO (impronta di nominativo base, banda e modo, piu' l'ora).
     class Seen
     {
     public:
-      void clear () {by_.clear (); oldest_ = QDateTime {};}
+      void clear () {sorted_.clear (); fresh_.clear ();}
+      std::size_t size () const {return sorted_.size () + fresh_.size ();}
       void add (Qso const& q)
       {
-        auto& list = by_[base (q.call)];
-        list << q;
-        list.last ().record.clear ();   // serve solo il confronto
-        if (!oldest_.isValid () || q.on < oldest_) oldest_ = q.on;
+        fresh_.push_back ({key (q), q.on.toSecsSinceEpoch ()});
+        if (fresh_.size () >= 4096) merge ();
       }
+      // stesso nominativo (base), banda e modo a meno di 10 minuti
       bool has (Qso const& q) const
       {
-        for (auto const& s : by_.value (base (q.call))) if (sameQso (s, q)) return true;
-        return false;
+        quint64 const k = key (q);
+        qint64 const t = q.on.toSecsSinceEpoch ();
+        for (auto const& e : fresh_) if (e.first == k && qAbs (e.second - t) < kSameQsoSecs) return true;
+        auto const it = std::lower_bound (sorted_.cbegin (), sorted_.cend (), Entry {k, t - kSameQsoSecs + 1});
+        return it != sorted_.cend () && it->first == k && it->second < t + kSameQsoSecs;
       }
-      QDateTime const& oldest () const {return oldest_;}
+      void merge ()
+      {
+        std::sort (fresh_.begin (), fresh_.end ());
+        auto const middle = sorted_.size ();
+        sorted_.insert (sorted_.end (), fresh_.begin (), fresh_.end ());
+        std::inplace_merge (sorted_.begin (), sorted_.begin () + std::ptrdiff_t (middle), sorted_.end ());
+        fresh_.clear ();
+      }
     private:
-      QHash<QString, QList<Qso>> by_;
-      QDateTime oldest_;
+      using Entry = std::pair<quint64, qint64>;
+      static quint64 key (Qso const& q)   // FNV-1a a 64 bit
+      {
+        quint64 h = Q_UINT64_C (14695981039346656037);
+        for (char const c : (base (q.call) + QChar {'|'} + q.band + QChar {'|'} + q.mode).toLatin1 ())
+          h = (h ^ quint8 (c)) * Q_UINT64_C (1099511628211);
+        return h;
+      }
+      std::vector<Entry> sorted_;
+      std::vector<Entry> fresh_;
     };
 
-    // coda del log ADIF: il primo pezzo puo' essere tagliato e non conta, salvo che il file sia letto da capo
-    inline void addLog (Seen& seen, QByteArray const& tail, bool fromStart, BandOf const& bandOf = {})
+    // Legge il log da «from» alla fine, un pezzo per volta (un log grande non deve occupare la RAM di un PC da 4 GB). Un pezzo
+    // di record in testa non da' un QSO e non fa danni. size = fin dove si e' letto. Falso se il log non si apre
+    inline bool readLog (QString const& path, qint64 from, Seen& seen, qint64& size, int chunk = 1 << 20)
     {
-      auto const lower = tail.toLower ();
-      int from = 0;
-      if (!fromStart)
+      QFile f {path};
+      if (!f.exists ()) {size = 0; return true;}
+      if (!f.open (QIODevice::ReadOnly) || !f.seek (from)) return false;
+      QByteArray data;
+      size = from;
+      for (;;)
         {
-          from = lower.indexOf ("<eor>");
-          if (from < 0) return;
-          from += 5;
+          auto const more = f.read (chunk);
+          if (more.isEmpty ()) break;
+          size += more.size ();
+          data += more;
+          auto const lower = data.toLower ();
+          int start = 0;
+          for (int at; (at = lower.indexOf ("<eor>", start)) >= 0; start = at + 5)
+            for (auto const& q : parse (data.mid (start, at + 5 - start)).qsos) seen.add (q);
+          data.remove (0, start);
+          if (data.size () > 4 * chunk) data.clear ();   // non e' un ADIF
         }
-      for (int at; (at = lower.indexOf ("<eor>", from)) >= 0; from = at + 5)
-        for (auto const& q : parse (tail.mid (from, at + 5 - from), bandOf).qsos) seen.add (q);
+      seen.merge ();
+      return f.error () == QFileDevice::NoError;
     }
   }
 }

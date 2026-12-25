@@ -7187,6 +7187,22 @@ Error(%2): %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>ポート %1 は NBMODES の送信先です。設定 › レポート で別のポートを選んでください</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>ポート %1 は他のプログラムが使用中です (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>%1 との QSO はログにありません: &quot;%2&quot; に書き込めません</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>%1 との QSO を UDP で受信しログしました(%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>モードの操作: Tx/Rx Hz、レポート、F Tol、T/R、CQ</translation>
     </message>
@@ -37951,6 +37967,22 @@ Switch the radio to receive by hand (or turn it off) now.</source>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>他のプログラムがここへ送る QSO をログに記録、ポート</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;他のプログラムがこのポートへ QSO を送ります。通常の ADIF、または WSJT-X の «logged ADIF» メッセージです。ログに入り、交信済みとして数えられます。すでにログにある QSO は二重に書き込みません。&lt;/p&gt;&lt;p&gt;ADIF 出力のポート(通常 2333)は使わないでください。受信した QSO は QRZ、Club Log、Cloudlog、eQSL へはアップロードされません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>ネットワーク上の他の PC からも受け取る</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>自分の QSO と一緒に ADIF 出力 (UDP) にも送る</translation>
+    </message>
     <message>
         <source>Main window</source>
         <translation>メインウィンドウ</translation>

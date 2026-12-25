@@ -5671,6 +5671,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     nbmExpRefresh (true);
     // IC8TEM-Claude (18/12, voce 495): porte UDP e N1MM aggiornate nel file comune, per le copie che partono dopo
     if (m_nbmUdpPortsLock) nbmUdpPortsRegister ();
+    nbmUdpLogApply ();   // voce 789: la porta dell'uscita ADIF puo' essere cambiata
 
     inSettings = false;
     LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));
@@ -7132,6 +7133,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
   if (m_closing) { e->accept(); return; }
   nbmTxOffNow ();   // voce 626: prima di qualunque attesa
+  nbmUdpLogClose ();   // voce 789: i QSO ricevuti e ancora in coda
   if (m_nbmImportStop) *m_nbmImportStop = true;   // voce 626: l'importazione comincia a smettere; la si aspetta a radio lasciata
   // IC8TEM-Claude (22/12, voce 585): subito dopo i QSO: quelli che aspettano la fine della TX, la coda del log e la
   // finestra Log QSO aperta. Vale per ogni chiusura (operatore, UDP, aggiornamento, configurazione, Windows che si spegne)
@@ -15135,7 +15137,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
 
   // Log to N1MM Logger
   nbmAdifOut (ADIF);      // voce 789: stessa uscita per i miei QSO e per quelli ricevuti via UDP
-  nbmUdpLogOwn (ADIF);
+  if (nbmAdif == 1) nbmUdpLogOwn (ADIF);
 
   // Log to Cloudlog API if enabled
   // IC8TEM-Claude (10/12, voce 203, idea da wavelog/WaveLogGate): il QSO passa dalla coda persistente

@@ -2,7 +2,7 @@
 
 ## Per la 1.16.1
 
-- **[FATTA il 25/12, da provare con un programma di log vero] 789**, QSO di altri programmi via UDP nel log, e uscita ADIF con la somma (IC8TEM: «aggiungi su prossima versione 1.x.1 l'ingresso di stringhe udp per messa a log. questo poi deve riguardare una uscita di udp, che è somma dei log, magari sulla udp secondaria (tipicamente la 2333)»). Impostazioni › Segnalazione › riquadro «Destinatari UDP in più», spento di serie, porta 2334. Prove: test_nbm_udp_log_in, test_wsjtx_udp_log. Prima della 1.16.1: tradurre gli 8 testi nelle altre lingue (ora solo italiano) e aggiungere il paragrafo ai manuali.
+- **[FATTA il 25/12, da provare con un programma di log vero] 789**, QSO di altri programmi via UDP nel log, e uscita ADIF con la somma (IC8TEM: «aggiungi su prossima versione 1.x.1 l'ingresso di stringhe udp per messa a log. questo poi deve riguardare una uscita di udp, che è somma dei log, magari sulla udp secondaria (tipicamente la 2333)»). Impostazioni › Segnalazione › riquadro «Destinatari UDP in più», spento di serie, porta 2334. Prove: test_nbm_udp_log_in, test_wsjtx_udp_log. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare con la 1.16.1).
 - **[DA FARE, senza fretta] 1600x900 con le misure di Linux**: nella disposizione 0 «Frequenza RX» ha 11 righe invece di 12 (`test_wsjtx_space_linux_1600x900`). C'era già il 24/12.
 
 ## Dopo la 1.14

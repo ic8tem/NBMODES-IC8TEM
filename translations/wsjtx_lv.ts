@@ -7080,6 +7080,22 @@ Kļūda: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>uz portu %1 sūta pats NBMODES: izvēlieties citu: Iestatījumi › Ziņošana</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>portu %1 izmanto cita programma (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO ar %1 NAV žurnālā: nevar rakstīt &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO ar %1 saņemts pa UDP un ierakstīts (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Režīma komandas: Tx/Rx Hz, raports, F Tol, T/R, CQ</translation>
     </message>
@@ -36512,6 +36528,22 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Ierakstīt žurnālā QSO, ko šurp sūta citas programmas, ports</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cita programma sūta savus QSO uz šo portu, kā vienkāršu ADIF vai ar WSJT-X ziņojumu «logged ADIF»: tie nonāk žurnālā un skaitās jau nostrādāti. QSO, kas jau ir žurnālā, netiek ierakstīts divreiz.&lt;/p&gt;&lt;p&gt;Neizmantojiet ADIF izvades portu (parasti 2333). Saņemtie QSO netiek augšupielādēti QRZ, Club Log, Cloudlog vai eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Arī no citiem tīkla datoriem</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Sūtīt tos arī uz ADIF izvadi (UDP) kopā ar maniem QSO</translation>
+    </message>
     <message>
         <source>Main window</source>
         <translation>Galvenais logs</translation>

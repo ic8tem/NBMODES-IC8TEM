@@ -7052,6 +7052,22 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>المنفذ %1 هو الذي يرسل إليه NBMODES: اختر منفذًا آخر في الإعدادات › الإبلاغ</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>المنفذ %1 يستخدمه برنامج آخر (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>الاتصال مع %1 ليس في السجل: تعذرت الكتابة في &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>استُلم QSO مع %1 عبر UDP وسُجّل (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>أوامر النمط: Tx/Rx Hz، التقرير، F Tol، T/R، CQ</translation>
     </message>
@@ -38228,6 +38244,22 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>سجّل اتصالات QSO التي ترسلها برامج أخرى إلى هنا، المنفذ</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يرسل برنامج آخر اتصالاته إلى هذا المنفذ، بصيغة ADIF عادية أو برسالة «logged ADIF» من WSJT-X: تُضاف إلى السجل وتُحسب كمحطات سبق العمل معها. الاتصال الموجود في السجل لا يُكتب مرتين.&lt;/p&gt;&lt;p&gt;لا تستخدم منفذ خرج ADIF (عادةً 2333). لا تُرفع الاتصالات المستلمة إلى QRZ أو Club Log أو Cloudlog أو eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>ومن أجهزة الكمبيوتر الأخرى على الشبكة أيضًا</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>أرسلها أيضًا إلى خرج ADIF (UDP) مع اتصالاتي</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>عناصر القائمة في صف واحد (إن توفرت مساحة)</translation>

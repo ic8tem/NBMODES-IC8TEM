@@ -7047,6 +7047,22 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>포트 %1은(는) NBMODES가 보내는 포트입니다: 설정 › 보고에서 다른 포트를 선택하세요</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>포트 %1은(는) 다른 프로그램이 사용 중입니다 (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>%1와(과)의 QSO가 로그에 없습니다: &quot;%2&quot;에 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>%1와(과)의 QSO를 UDP로 받아 로그에 기록함 (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>모드 명령: Tx/Rx Hz, 리포트, F Tol, T/R, CQ</translation>
     </message>
@@ -38198,6 +38214,22 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>다른 프로그램이 여기로 보내는 QSO를 로그에 기록, 포트</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;다른 프로그램이 이 포트로 QSO를 보냅니다. 일반 ADIF 또는 WSJT-X의 «logged ADIF» 메시지입니다. 로그에 들어가고 이미 교신한 것으로 계산됩니다. 이미 로그에 있는 QSO는 두 번 기록하지 않습니다.&lt;/p&gt;&lt;p&gt;ADIF 출력 포트(보통 2333)는 사용하지 마세요. 받은 QSO는 QRZ, Club Log, Cloudlog, eQSL에 업로드하지 않습니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>네트워크의 다른 PC에서도 받기</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>내 QSO와 함께 ADIF 출력(UDP)으로도 보내기</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>메뉴 항목을 가로로 나열 (공간이 있을 때)</translation>

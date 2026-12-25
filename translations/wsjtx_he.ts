@@ -7048,6 +7048,22 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>פורט %1 הוא זה ש-NBMODES שולח אליו: בחר אחר ב-הגדרות › דיווח</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>פורט %1 בשימוש של תוכנה אחרת (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>הקשר עם %1 אינו ביומן: לא ניתן לכתוב אל &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>קשר עם %1 התקבל דרך UDP ונרשם ביומן (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>פקודות האופן: Tx/Rx Hz, דיווח, F Tol, T/R, CQ</translation>
     </message>
@@ -38204,6 +38220,22 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>רשום ביומן קשרים שתוכנות אחרות שולחות לכאן, פורט</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תוכנה אחרת שולחת את הקשרים שלה לפורט הזה, כ-ADIF רגיל או בהודעת «logged ADIF» של WSJT-X: הם נכנסים ליומן ונחשבים כתחנות שכבר עבדתי. קשר שכבר ביומן לא נכתב פעמיים.&lt;/p&gt;&lt;p&gt;אל תשתמש בפורט של פלט ADIF (בדרך כלל 2333). קשרים שהתקבלו אינם מועלים ל-QRZ, Club Log, Cloudlog או eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>גם מהמחשבים האחרים ברשת</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>שלח אותם גם לפלט ADIF (UDP), יחד עם הקשרים שלי</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>פריטי תפריט בשורה (אם יש מקום)</translation>

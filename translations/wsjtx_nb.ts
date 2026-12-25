@@ -7048,6 +7048,22 @@ Feil: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>port %1 er den NBMODES sender til: velg en annen i Innstillinger › Rapportering</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>port %1 brukes av et annet program (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO med %1 er IKKE i loggen: kan ikke skrive til &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO med %1 mottatt via UDP og logget (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Kommandoer for modusen: Tx/Rx Hz, rapport, F Tol, T/R, CQ</translation>
     </message>
@@ -38204,6 +38220,22 @@ Endringen lagres når du trykker OK i Innstillinger; Avbryt lar alt være som de
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Logg QSO-er som andre programmer sender hit, port</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Et annet program sender sine QSO-er til denne porten, som vanlig ADIF eller med meldingen «logged ADIF» fra WSJT-X: de går i loggen og teller som allerede kjørt. En QSO som allerede er i loggen, skrives ikke to ganger.&lt;/p&gt;&lt;p&gt;Ikke bruk porten til ADIF-utgangen (vanligvis 2333). Mottatte QSO-er lastes ikke opp til QRZ, Club Log, Cloudlog eller eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Også fra de andre PC-ene på nettverket</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Send dem også til ADIF-utgangen (UDP) sammen med mine QSO-er</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>Menyvalg på rad (hvis det er plass)</translation>

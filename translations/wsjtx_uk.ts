@@ -7101,6 +7101,22 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>на порт %1 надсилає сам NBMODES: виберіть інший у Налаштування › Звітування</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>порт %1 зайнятий іншою програмою (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO з %1 НЕ записано в журнал: не вдається записати в &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO з %1 отримано через UDP і записано (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Команди режиму: Tx/Rx Hz, рапорт, F Tol, T/R, CQ</translation>
     </message>
@@ -36693,6 +36709,22 @@ Switch the radio to receive by hand (or turn it off) now.</source>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Записувати в журнал QSO, які надсилають сюди інші програми, порт</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Інша програма надсилає свої QSO на цей порт, як звичайний ADIF або повідомленням «logged ADIF» з WSJT-X: вони потрапляють у журнал і вважаються вже спрацьованими. QSO, яке вже є в журналі, двічі не записується.&lt;/p&gt;&lt;p&gt;Не використовуйте порт виводу ADIF (зазвичай 2333). Отримані QSO не надсилаються до QRZ, Club Log, Cloudlog чи eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Також з інших комп&apos;ютерів у мережі</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Надсилати їх і на вивід ADIF (UDP) разом з моїми QSO</translation>
+    </message>
     <message>
         <source>Main window</source>
         <translation>Головне вікно</translation>

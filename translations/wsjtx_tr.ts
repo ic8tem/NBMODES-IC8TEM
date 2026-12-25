@@ -7131,6 +7131,22 @@ Hata: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>%1 portu NBMODES&apos;in gönderdiği porttur: Ayarlar › Raporlama bölümünden başka birini seçin</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>%1 portunu başka bir program kullanıyor (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>%1 ile QSO günlükte DEĞİL: &quot;%2&quot; dosyasına yazılamıyor</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>%1 ile QSO UDP üzerinden alındı ve günlüğe yazıldı (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Mod komutları: Tx/Rx Hz, rapor, F Tol, T/R, CQ</translation>
     </message>
@@ -36785,6 +36801,22 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Diğer programların buraya gönderdiği QSO&apos;ları günlüğe yaz, port</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Başka bir program QSO&apos;larını bu porta gönderir, düz ADIF olarak ya da WSJT-X&apos;in «logged ADIF» iletisiyle: günlüğe girer ve daha önce çalışılmış sayılır. Günlükte zaten olan bir QSO iki kez yazılmaz.&lt;/p&gt;&lt;p&gt;ADIF çıkışının portunu kullanmayın (genellikle 2333). Alınan QSO&apos;lar QRZ, Club Log, Cloudlog veya eQSL&apos;e yüklenmez.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Ağdaki diğer bilgisayarlardan da</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Benim QSO&apos;larımla birlikte ADIF çıkışına (UDP) da gönder</translation>
+    </message>
     <message>
         <source>Main window</source>
         <translation>Ana pencere</translation>

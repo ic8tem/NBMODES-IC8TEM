@@ -7048,6 +7048,22 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>στη θύρα %1 στέλνει το ίδιο το NBMODES: επιλέξτε άλλη στο Ρυθμίσεις › Αναφορές</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>η θύρα %1 χρησιμοποιείται από άλλο πρόγραμμα (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>Το QSO με %1 ΔΕΝ είναι στο ημερολόγιο: αδύνατη η εγγραφή στο &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO με %1 ελήφθη μέσω UDP και καταγράφηκε (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Εντολές τρόπου: Tx/Rx Hz, αναφορά, F Tol, T/R, CQ</translation>
     </message>
@@ -38204,6 +38220,22 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Καταγραφή των QSO που στέλνουν εδώ άλλα προγράμματα, θύρα</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ένα άλλο πρόγραμμα στέλνει τα QSO του σε αυτή τη θύρα, ως απλό ADIF ή με το μήνυμα «logged ADIF» του WSJT-X: μπαίνουν στο ημερολόγιο και μετρούν ως ήδη δουλεμένα. Ένα QSO που υπάρχει ήδη δεν γράφεται δύο φορές.&lt;/p&gt;&lt;p&gt;Μη χρησιμοποιείτε τη θύρα της εξόδου ADIF (συνήθως 2333). Τα QSO που λαμβάνονται δεν ανεβαίνουν σε QRZ, Club Log, Cloudlog ή eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Και από τους άλλους υπολογιστές του δικτύου</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Αποστολή και στην έξοδο ADIF (UDP), μαζί με τα δικά μου QSO</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>Στοιχεία μενού σε μία σειρά (αν υπάρχει χώρος)</translation>

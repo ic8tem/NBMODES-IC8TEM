@@ -7049,6 +7049,22 @@ Eroare: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>la portul %1 trimite chiar NBMODES: alegeți altul în Setări › Raportare</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>portul %1 este folosit de alt program (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO-ul cu %1 NU este în log: nu se poate scrie în &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO cu %1 primit prin UDP și înregistrat (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Comenzile modului: Tx/Rx Hz, raport, F Tol, T/R, CQ</translation>
     </message>
@@ -38210,6 +38226,22 @@ Schimbarea se salvează când apeși OK în Setări; Anulează lasă totul cum e
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Înregistrează QSO-urile trimise aici de alte programe, port</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alt program își trimite QSO-urile la acest port, ca ADIF simplu sau cu mesajul «logged ADIF» din WSJT-X: intră în log și se consideră deja lucrate. Un QSO aflat deja în log nu se scrie de două ori.&lt;/p&gt;&lt;p&gt;Nu folosiți portul ieșirii ADIF (de obicei 2333). QSO-urile primite nu se încarcă pe QRZ, Club Log, Cloudlog sau eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Și de la celelalte PC-uri din rețea</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Trimite-le și la ieșirea ADIF (UDP), împreună cu QSO-urile mele</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>Meniuri unul lângă altul (dacă este loc)</translation>

@@ -7049,6 +7049,22 @@ Klaida: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>į prievadą %1 siunčia pats NBMODES: pasirinkite kitą: Nustatymai › Pranešimai</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>prievadą %1 naudoja kita programa (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO su %1 NĖRA žurnale: nepavyksta rašyti į &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO su %1 gautas per UDP ir įrašytas (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Režimo komandos: Tx/Rx Hz, raportas, F Tol, T/R, CQ</translation>
     </message>
@@ -38210,6 +38226,22 @@ Pakeitimas įrašomas nustatymuose paspaudus OK; „Atšaukti“ viską palieka,
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Įrašyti į žurnalą QSO, kuriuos čia siunčia kitos programos, prievadas</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kita programa siunčia savo QSO į šį prievadą, paprastu ADIF arba WSJT-X žinute «logged ADIF»: jie patenka į žurnalą ir laikomi jau atliktais. Žurnale jau esantis QSO dukart neįrašomas.&lt;/p&gt;&lt;p&gt;Nenaudokite ADIF išvesties prievado (paprastai 2333). Gauti QSO nesiunčiami į QRZ, Club Log, Cloudlog ar eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Taip pat iš kitų tinklo kompiuterių</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Siųsti juos ir į ADIF išvestį (UDP) kartu su mano QSO</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>Meniu punktai vienoje eilėje (jei yra vietos)</translation>

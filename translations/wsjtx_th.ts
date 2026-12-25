@@ -7047,6 +7047,22 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>พอร์ต %1 คือพอร์ตที่ NBMODES ส่งไป: เลือกพอร์ตอื่นใน การตั้งค่า › การรายงาน</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>พอร์ต %1 ถูกใช้โดยโปรแกรมอื่น (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO กับ %1 ไม่ได้อยู่ในล็อก: เขียนลง &quot;%2&quot; ไม่ได้</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>ได้รับ QSO กับ %1 ทาง UDP และบันทึกแล้ว (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>คำสั่งของโหมด: Tx/Rx Hz, รายงาน, F Tol, T/R, CQ</translation>
     </message>
@@ -38198,6 +38214,22 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>บันทึก QSO ที่โปรแกรมอื่นส่งมาที่นี่ พอร์ต</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;โปรแกรมอื่นส่ง QSO มาที่พอร์ตนี้ เป็น ADIF ธรรมดาหรือข้อความ «logged ADIF» ของ WSJT-X: จะเข้าไปในล็อกและนับว่าเคยติดต่อแล้ว QSO ที่มีอยู่ในล็อกแล้วจะไม่ถูกเขียนซ้ำ&lt;/p&gt;&lt;p&gt;อย่าใช้พอร์ตของเอาต์พุต ADIF (ปกติ 2333) QSO ที่รับมาจะไม่ถูกอัปโหลดไปยัง QRZ, Club Log, Cloudlog หรือ eQSL&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>รับจากพีซีเครื่องอื่นในเครือข่ายด้วย</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>ส่งไปยังเอาต์พุต ADIF (UDP) ด้วย พร้อมกับ QSO ของฉัน</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>รายการเมนูเรียงแนวนอน (ถ้ามีที่พอ)</translation>

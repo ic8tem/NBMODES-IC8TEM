@@ -7134,6 +7134,22 @@ Erro: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>a porta %1 é aquela para onde o NBMODES envia: escolha outra em Definições › Relatórios</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>a porta %1 está a ser usada por outro programa (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>O QSO com %1 NÃO está no log: não é possível escrever em &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO com %1 recebido por UDP e registado (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Comandos do modo: Tx/Rx Hz, relatório, F Tol, T/R, CQ</translation>
     </message>
@@ -36847,6 +36863,22 @@ Passe o rádio para receção à mão (ou desligue-o) agora.</translation>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Registar os QSO que outros programas enviam para aqui, porta</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Outro programa envia os seus QSO para esta porta, em ADIF simples ou com a mensagem «logged ADIF» do WSJT-X: vão para o log e contam como já trabalhados. Um QSO que já está no log não é escrito duas vezes.&lt;/p&gt;&lt;p&gt;Não use a porta da saída ADIF (normalmente 2333). Os QSO recebidos não são enviados para QRZ, Club Log, Cloudlog ou eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Também dos outros PC da rede</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Enviá-los também para a saída ADIF (UDP), com os meus QSO</translation>
+    </message>
     <message>
         <source>Main window</source>
         <translation>Janela principal</translation>

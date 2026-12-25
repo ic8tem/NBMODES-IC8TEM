@@ -7065,6 +7065,22 @@ Napaka: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>na vrata %1 pošilja sam NBMODES: izberite druga v Nastavitve › Poročanje</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>vrata %1 uporablja drug program (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO z %1 NI v dnevniku: ni mogoče pisati v &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO z %1 prejet prek UDP in zapisan (%2 %3)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
         <source>The audio also comes from TCI: it will be back by itself.</source>
         <translation>Tudi zvok prihaja iz TCI: vrnil se bo sam.</translation>
@@ -36446,6 +36462,22 @@ Zdaj jo ročno preklopite na sprejem (ali izklopite).</translation>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>V dnevnik zapiši QSO-je, ki jih sem pošiljajo drugi programi, vrata</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Drug program pošilja svoje QSO-je na ta vrata, kot navaden ADIF ali s sporočilom «logged ADIF» iz WSJT-X: gredo v dnevnik in štejejo kot že delani. QSO, ki je že v dnevniku, se ne zapiše dvakrat.&lt;/p&gt;&lt;p&gt;Ne uporabljajte vrat izhoda ADIF (običajno 2333). Prejeti QSO-ji se ne pošiljajo na QRZ, Club Log, Cloudlog ali eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Tudi z drugih računalnikov v omrežju</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Pošlji jih tudi na izhod ADIF (UDP), skupaj z mojimi QSO-ji</translation>
+    </message>
     <message>
         <source>Main window</source>
         <translation>Glavno okno</translation>

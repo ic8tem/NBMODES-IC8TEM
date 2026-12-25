@@ -2682,6 +2682,15 @@ NBMODES options:
 
 **Extra UDP destinations** (box below **Application connections (WSJT-X UDP)**). Up to 3 more programs that receive the same UDP messages as the main server (for example JTAlert, GridTracker and a log together), without multicast. Type a numeric address (or `localhost`), a colon and the port, separated by commas: `127.0.0.1:2238, 192.168.1.20:2237`. Below the box you read which ones will be used and which are discarded. They work only if the main UDP server is set. The idea comes from Decodium 4.0 Core Shannon.
 
+**Logging the QSOs of other programs** (same box, from 1.16.1, off by default). If you also make QSOs with another program, it can send them to NBMODES over UDP:
+
+- switch on **Log the QSOs that other programs send here, port** and leave **2334**; in the other program enter address 127.0.0.1 and the same port. Plain ADIF or the WSJT-X «logged ADIF» message will do;
+- the received QSOs go into the NBMODES log and count as worked before. A QSO already in the log (same callsign, band and mode within 10 minutes) is not written twice;
+- **Also from the other PCs on the network**: only if the other program runs on another computer;
+- **Send them to the ADIF output (UDP) too, together with my QSOs** (on by default): if the **ADIF output (UDP)** is enabled, usually on port 2333, the logger receives the sum of the two logs.
+
+Do not use the port of the ADIF output for the input. Received QSOs do not go to QRZ, Club Log, Cloudlog or eQSL: usually the program that made them already sends them.
+
 **Servers for other programs.** Two more boxes in the same tab:
 
 - **TCI server for other programs**: the **TCI server on** box and the server parameters (see «The TCI server for other programs»).

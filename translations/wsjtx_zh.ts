@@ -7083,6 +7083,22 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>端口 %1 是 NBMODES 的发送端口:请在 设置 › 报告 中选择其他端口</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>端口 %1 正被其他程序使用 (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>与 %1 的 QSO 未写入日志:无法写入 &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>已通过 UDP 收到与 %1 的 QSO 并记入日志 (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>模式命令：Tx/Rx Hz、报告、F Tol、T/R、CQ</translation>
     </message>
@@ -37810,6 +37826,22 @@ Switch the radio to receive by hand (or turn it off) now.</source>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>将其他程序发送到此处的 QSO 记入日志,端口</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;其他程序把 QSO 发送到此端口,使用普通 ADIF 或 WSJT-X 的 «logged ADIF» 消息:它们会写入日志并视为已通联。日志中已有的 QSO 不会重复写入。&lt;/p&gt;&lt;p&gt;不要使用 ADIF 输出的端口(通常为 2333)。收到的 QSO 不会上传到 QRZ、Club Log、Cloudlog 或 eQSL。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>也接收网络中其他电脑发送的</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>连同我的 QSO 一起发送到 ADIF 输出 (UDP)</translation>
+    </message>
     <message>
         <source>Main window</source>
         <translation>主窗口</translation>

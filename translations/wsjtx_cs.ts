@@ -7049,6 +7049,22 @@ Chyba: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>na port %1 NBMODES sám odesílá: vyberte jiný v Nastavení › Hlášení</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>port %1 používá jiný program (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO s %1 NENÍ v logu: nelze zapsat do &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO s %1 přijato přes UDP a zapsáno do logu (%2 %3)</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Příkazy režimu: Tx/Rx Hz, report, F Tol, T/R, CQ</translation>
     </message>
@@ -38210,6 +38226,22 @@ Změna se uloží po stisku OK v Nastavení; Zrušit ponechá vše, jak bylo.</t
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Zapisovat do logu QSO, která sem posílají jiné programy, port</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jiný program posílá svá QSO na tento port, jako prostý ADIF nebo jako zprávu «logged ADIF» z WSJT-X: zapíší se do logu a počítají se jako už udělaná. QSO, které už v logu je, se nezapíše dvakrát.&lt;/p&gt;&lt;p&gt;Nepoužívejte port výstupu ADIF (obvykle 2333). Přijatá QSO se neposílají na QRZ, Club Log, Cloudlog ani eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Také z ostatních počítačů v síti</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Posílat je i na výstup ADIF (UDP) spolu s mými QSO</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>Položky menu v řadě (pokud je místo)</translation>

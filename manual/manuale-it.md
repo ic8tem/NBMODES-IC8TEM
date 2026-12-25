@@ -3092,6 +3092,15 @@ Opzioni di NBMODES:
 
 **Destinatari UDP in più** (riquadro subito sotto quello del server UDP). Fino a 3 programmi in più che ricevono gli stessi messaggi UDP del server principale, senza multicast (per esempio JTAlert, GridTracker e un log insieme). Scrivi indirizzo numerico (o `localhost`), due punti e porta, separati da virgole: `127.0.0.1:2238, 192.168.1.20:2237`. Sotto la casella leggi quali verranno usati e quali sono scartati. Funzionano solo se il server UDP principale è impostato.
 
+**Mettere a log i QSO di altri programmi** (stesso riquadro, dalla 1.16.1, spento di serie). Se fai QSO anche con un altro programma, può mandarli a NBMODES via UDP:
+
+- accendi **Metti a log i QSO che altri programmi mandano qui, porta** e lascia la **2334**; nell'altro programma scrivi indirizzo 127.0.0.1 e la stessa porta. Va bene l'ADIF semplice o il messaggio «logged ADIF» di WSJT-X;
+- i QSO ricevuti vanno nel log di NBMODES e contano come già lavorati. Un QSO già nel log (stesso nominativo, banda e modo entro 10 minuti) non si scrive due volte;
+- **Anche dagli altri PC della rete**: accendila solo se l'altro programma sta su un altro computer;
+- **Mandali anche all'uscita ADIF (UDP), insieme ai miei QSO** (accesa di serie): se l'**Uscita ADIF (UDP)** è abilitata, di solito sulla porta 2333, il programma di log riceve la somma dei due log.
+
+Non usare per l'ingresso la porta dell'uscita ADIF. I QSO ricevuti non vanno a QRZ, Club Log, Cloudlog o eQSL: di solito li manda già il programma che li ha fatti.
+
 **Altre caselle della scheda Segnalazione:**
 
 - **Avvisa se chiami una stazione già collegata (banda e modo)** e **Copia giornaliera del log (ultimi 14 giorni)**, in fondo al riquadro **Registrazione**, accese di serie: sono le stesse voci del menu *File › Log* (vedi «Copie e controlli del log» nel capitolo «Log e servizi in rete»).

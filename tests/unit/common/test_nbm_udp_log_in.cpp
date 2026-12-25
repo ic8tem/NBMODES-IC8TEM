@@ -106,22 +106,70 @@ private Q_SLOTS:
     QVERIFY (q.at (0).record.contains ("<comment:2>ok"));
   }
 
+  void manyRecordsInOneDatagram ()
+  {
+    QByteArray d;
+    for (int i = 0; i < 350; ++i) d += qso (QByteArray {"K1A"} + QByteArray::number (i)) + "<eor>";
+    QCOMPARE (parse (d).qsos.size (), 350);      // nessuno perso in silenzio
+  }
+
   void duplicates ()
   {
-    Seen seen;
-    addLog (seen, "ADIF Export\n<eoh>\n" + qso () + " <eor>\n", true);
+    QTemporaryDir dir;
+    auto const path = dir.filePath ("log.adi");
     auto one = [] (QByteArray const& r) {return parse (r).qsos.at (0);};
-    QVERIFY (seen.has (one (qso ())));
+    auto year = [] (QByteArray r, QByteArray const& y) {return r.replace ("2026", y);};
+    QFile f {path};
+    Seen seen;
+    qint64 size = -1;
+    QVERIFY (readLog (path, 0, seen, size));      // log che non c'e' ancora
+    QCOMPARE (size, qint64 (0));
+    // log lungo, letto a pezzi piccoli: i record a cavallo di due pezzi non si perdono
+    QVERIFY (f.open (QIODevice::WriteOnly));
+    f.write ("ADIF Export\n<adif_ver:5>3.1.8\n<eoh>\n");
+    for (int y = 2010; y <= 2026; ++y) f.write (year (qso (), QByteArray::number (y)) + " <eor>\r\n");
+    f.close ();
+    QVERIFY (readLog (path, 0, seen, size, 100));
+    QCOMPARE (size, f.size ());
+    QCOMPARE (int (seen.size ()), 17);
+    for (int y = 2010; y <= 2026; ++y) QVERIFY (seen.has (one (year (qso (), QByteArray::number (y)))));
+    // revisione: un QSO vecchio che manca non deve far riscrivere quelli di mezzo
+    auto const old = one (year (qso ("K1ABC"), "2005"));
+    QVERIFY (!seen.has (old));
+    seen.add (old);
+    QVERIFY (seen.has (old));
+    QVERIFY (seen.has (one (year (qso (), "2015"))));
     QVERIFY (seen.has (one (qso ("DK5EW", "1015"))));           // rimandato con l'ora senza secondi
-    QVERIFY (seen.has (one (qso ("DK5EW/P", "102400"))));
+    QVERIFY (seen.has (one (qso ("DK5EW/P", "102459"))));
+    QVERIFY (seen.has (one (qso ("DK5EW", "100501"))));
     QVERIFY (!seen.has (one (qso ("DK5EW", "102500"))));        // dieci minuti dopo e' un altro QSO
+    QVERIFY (!seen.has (one (qso ("DK5EW", "100500"))));
     QVERIFY (!seen.has (one (qso ("DK5EW", "101500", "40m"))));
     QVERIFY (!seen.has (one (qso ("DK5EW", "101500", "20m", "Q65"))));
-    // coda del log tagliata: il primo pezzo non conta
-    Seen tail;
-    addLog (tail, "4>JN48 " + qso () + " <eor>\n" + qso ("K1ABC") + " <eor>\n", false);
-    QVERIFY (!tail.has (one (qso ())));
-    QVERIFY (tail.has (one (qso ("K1ABC"))));
+    // solo il pezzo aggiunto
+    QVERIFY (f.open (QIODevice::Append));
+    f.write (qso ("IK0NHT") + " <eor>\r\n");
+    f.close ();
+    QVERIFY (readLog (path, size, seen, size));
+    QCOMPARE (size, f.size ());
+    QVERIFY (seen.has (one (qso ("IK0NHT"))));
+    QCOMPARE (int (seen.size ()), 19);
+    QVERIFY (!readLog (dir.path (), 0, seen, size));            // una cartella non si legge
+  }
+
+  void manyInMemory ()
+  {
+    Seen seen;
+    Qso q;
+    q.band = "20m";
+    q.mode = "FT8";
+    auto const start = QDateTime (QDate {2010, 1, 1}, QTime {0, 0}, Qt::UTC);
+    for (int i = 0; i < 20000; ++i) {q.call = QStringLiteral ("K%1ABC").arg (i); q.on = start.addSecs (i * 3600); seen.add (q);}
+    int found = 0;
+    for (int i = 0; i < 20000; ++i) {q.call = QStringLiteral ("K%1ABC").arg (i); q.on = start.addSecs (i * 3600 + 599); found += seen.has (q);}
+    QCOMPARE (found, 20000);
+    q.on = q.on.addSecs (1);
+    QVERIFY (!seen.has (q));
   }
 };
 

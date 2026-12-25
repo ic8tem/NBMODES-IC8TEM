@@ -2602,11 +2602,12 @@ private:
   struct NbmUdpLog;
   std::shared_ptr<NbmUdpLog> m_nbmUdpLog;   // vuoto finche' l'opzione non si accende
   QTimer * m_nbmUdpLogTimer {nullptr};
-  bool m_nbmUdpLogRefresh {false};
   void nbmUdpLogApply ();
   void nbmUdpLogCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_udp_log)
   void nbmUdpLogRead ();
-  void nbmUdpLogDatagram (QByteArray const& datagram, QString const& from);
+  bool nbmUdpLogReady ();
+  void nbmUdpLogWork (int count);
+  void nbmUdpLogClose ();
   void nbmUdpLogOwn (QByteArray const& adif);
   void nbmAdifOut (QByteArray const& adif);
   // voce 770 (DK5EW, widgets/mainwindow_v770.cpp): dopo il QSO si torna al CQ, a scelta (spento di serie)
