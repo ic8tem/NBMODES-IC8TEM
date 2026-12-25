@@ -28,9 +28,9 @@ Solo idee: il codice si scrive da zero e OZ9AAR è citato nel README, in `PROVEN
 | Voce | Idea | Stato |
 |---|---|---|
 | 777 | Q65-120F: larghezze anche per i segnali larghi | fatta, nella 1.15.0; provata al simulatore, non in aria |
-| 778 | Echo: SNR giusto anche con echi forti | in lavorazione |
-| 779 | Banco del Q65 con registrazioni vere | in lavorazione |
-| 780 | Q65 anche sopra i 3000 Hz | in lavorazione |
+| 778 | Echo: SNR giusto anche con echi forti | fatta il 25/12, dopo la 1.15.0; provata al simulatore, non in aria |
+| 779 | Banco del Q65 con registrazioni vere | fatta il 25/12 (`docs/BANCO-Q65.md`) |
+| 780 | Q65 anche sopra i 3000 Hz | fatta il 25/12, dopo la 1.15.0; provata al simulatore, non in aria |
 | 781 | «FTOL multiplo» consigliato in EME | CHIUSA il 25/12 senza consiglio: +6,7% di righe, ma su un PC lento simulato a volte finisce tardi (`docs/MISURA-Q65-FTOL-EME.md`) |
 | — | Messaggi doppi della lista Q65 | chiusa: da noi non è un difetto |
 
