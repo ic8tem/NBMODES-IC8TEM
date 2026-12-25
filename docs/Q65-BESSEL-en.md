@@ -2,7 +2,8 @@
 
 [Italiano](Q65-BESSEL-it.md) · English · [Deutsch](Q65-BESSEL-de.md)
 
-For users of NBMODES-IC8TEM. It describes version 1.14, now in preparation. Status as of 23 December 2026.
+For users of NBMODES-IC8TEM. The Bessel metric has been in the program since version 1.14.0. The measurements are from
+23 December 2026, the text was updated on 25 December 2026. Version with pictures: [PDF](Q65-BESSEL-en.pdf).
 
 ## In short
 
@@ -122,8 +123,8 @@ Computing time for a period of **noise only**: there is nothing to read, so the 
 
 ## 6. What has not been tested yet
 
-- **On the air: nothing.** All the numbers come from simulated signals. Q65 in NBMODES as a whole has not been tested on
-  the air yet either: that is why it is locked by default, and you unlock it with "Enable anyway (experimental)".
+- **On the air: nothing.** All the numbers come from simulated signals. Since 1.15.0 Q65 is always enabled, like the
+  other modes: on-air reports are welcome.
 - **On a 2-core PC:** no measurements. The 28% comes from the development PC only.
 - **With averaging of several periods on:** no measurements.
 - **120 and 300 second periods, submodes C and E:** the notes hold no measurements.
