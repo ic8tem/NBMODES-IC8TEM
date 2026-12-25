@@ -21,3 +21,10 @@ wsjt_link_common_fortran (test_echo_cfom)
 add_test (NAME test_echo_cfom COMMAND test_echo_cfom)
 set_tests_properties (test_echo_cfom PROPERTIES
   PASS_REGULAR_EXPRESSION "Echo CFOM collaudo passed")
+
+# IC8TEM-Claude (25/12, voce 778): SNR giusto anche con echi forti
+add_executable (test_echo_snr_strong test_echo_snr_strong.f90)
+wsjt_link_common_fortran (test_echo_snr_strong)
+add_test (NAME test_echo_snr_strong COMMAND test_echo_snr_strong)
+set_tests_properties (test_echo_snr_strong PROPERTIES
+  PASS_REGULAR_EXPRESSION "Echo strong SNR test passed")
