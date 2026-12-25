@@ -676,16 +676,20 @@ strette)</a></li>
 id="toc-q65-metrica-di-bessel-segnali-stretti"><span
 class="toc-section-number">23.5</span> Q65, metrica di Bessel (segnali
 stretti)</a></li>
+<li><a href="#echo-snr-piu-giusto-con-echi-forti"
+id="toc-echo-snr-piu-giusto-con-echi-forti"><span
+class="toc-section-number">23.6</span> Echo: SNR più giusto con echi
+forti</a></li>
 <li><a href="#finestra-eme" id="toc-finestra-eme"><span
-class="toc-section-number">23.6</span> Finestra EME</a></li>
+class="toc-section-number">23.7</span> Finestra EME</a></li>
 <li><a href="#chat-eme" id="toc-chat-eme"><span
-class="toc-section-number">23.7</span> Chat EME</a></li>
+class="toc-section-number">23.8</span> Chat EME</a></li>
 <li><a href="#temperature-di-rumore"
 id="toc-temperature-di-rumore"><span
-class="toc-section-number">23.8</span> Temperature di rumore</a></li>
+class="toc-section-number">23.9</span> Temperature di rumore</a></li>
 <li><a href="#log-per-il-contest-arrl-eme"
 id="toc-log-per-il-contest-arrl-eme"><span
-class="toc-section-number">23.9</span> Log per il contest ARRL
+class="toc-section-number">23.10</span> Log per il contest ARRL
 EME</a></li>
 </ul></li>
 <li><a href="#vhf-tropo-aerei-chat-e-rotore"
@@ -11240,6 +11244,10 @@ la decodifica Q65. NBMODES lo dice: «di solito bastano 100-200 Hz». Per
 ascoltare tutta la banda a finestre strette vedi «Q65, FTOL multiplo»
 più sotto.</p>
 </blockquote>
+<p>Il Q65 legge anche i segnali <strong>sopra i 3000 Hz</strong> audio e
+i sottomodi larghi che ci arrivano coi toni alti (voce 780): basta che
+il <strong>filtro RX della radio</strong> li faccia passare. Oltre i
+4000 Hz allarga anche lo <strong>spettro</strong>, fino a 5000 Hz.</p>
 <h2 id="q65-pile-up-dxpedition-eme"><a name="q65-pile-up-dxpedition-eme"></a><span
 class="header-section-number">23.3</span> Q65 Pile-up (DXpedition
 EME)</h2>
@@ -11449,7 +11457,17 @@ con i nominativi (q3), che resta quella di prima. Le finestre strette di
 <p><strong>Quanto costa.</strong> Circa un secondo di calcolo in più per
 periodo quando non si decodifica niente, di più su un PC lento: se lì le
 decodifiche arrivano tardi, spegnila.</p>
-<h2 id="finestra-eme"><a name="finestra-eme"></a><span class="header-section-number">23.6</span>
+<h2 id="echo-snr-piu-giusto-con-echi-forti"><a name="echo-snr-piu-giusto-con-echi-forti"></a><span
+class="header-section-number">23.6</span> Echo: SNR più giusto con echi
+forti</h2>
+<p>Nel modo <strong>Echo</strong> l’SNR degli echi forti ora è molto più
+vicino al vero. Prima si leggeva troppo basso: con echi stretti circa 1
+dB in meno a 0 dB e circa 6 dB in meno a +10 dB. Se il valore letto è
+sotto −12 dB non cambia niente. Con echi forti è quindi normale leggere
+un valore più alto di prima. Usa un filtro della radio largo: se è
+stretto quanto l’allargamento dell’eco (colonna Width), l’SNR si legge
+troppo alto, anche più di prima.</p>
+<h2 id="finestra-eme"><a name="finestra-eme"></a><span class="header-section-number">23.7</span>
 Finestra EME</h2>
 <p><strong>Accessori › EME › Finestra EME…</strong> (dai 50 MHz in su;
 in HF dice «L’EME è per i 50 MHz e oltre»). Il titolo è «EME – finestra
@@ -11473,7 +11491,7 @@ finestra <strong>Accessori › EME › Dati Astronomici</strong>.</li>
 </ul>
 <p>Gli spot arrivano dal DX cluster: collegalo prima (vedi «DX cluster»
 più avanti), altrimenti la tabella resta vuota.</p>
-<h2 id="chat-eme"><a name="chat-eme"></a><span class="header-section-number">23.7</span> Chat
+<h2 id="chat-eme"><a name="chat-eme"></a><span class="header-section-number">23.8</span> Chat
 EME</h2>
 <p><strong>Accessori › EME › Apri la chat EME (emechat.com)</strong>
 apre nel browser Edge la pagina di emechat.com della banda su cui sei
@@ -11484,14 +11502,14 @@ Ripara Edge / WebView2…</strong>: reinstalla il runtime WebView2 e
 controlla Edge. Chiede i diritti di amministratore e gira in una
 finestra a parte.</p>
 <h2 id="temperature-di-rumore"><a name="temperature-di-rumore"></a><span
-class="header-section-number">23.8</span> Temperature di rumore</h2>
+class="header-section-number">23.9</span> Temperature di rumore</h2>
 <p><strong>Accessori › EME › Temperature di rumore EME…</strong>: la
 temperatura di rumore del sistema (Trx, in kelvin) per banda. Di serie
 80 K, come in WSJT-X e MSHV (60 K sui 70 cm, 40 K sui 23 cm). Alzala
 sulle bande più alte per avere un Dgrd più preciso nella finestra Dati
 Astronomici.</p>
 <h2 id="log-per-il-contest-arrl-eme"><a name="log-per-il-contest-arrl-eme"></a><span
-class="header-section-number">23.9</span> Log per il contest ARRL
+class="header-section-number">23.10</span> Log per il contest ARRL
 EME</h2>
 <p><strong>File › Log ▸ Esporta il log Cabrillo ARRL EME …</strong>
 prepara il Cabrillo del contest: unisce più log ADIF (un QSO presente

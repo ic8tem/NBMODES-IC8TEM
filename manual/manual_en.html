@@ -672,15 +672,19 @@ windows)</a></li>
 id="toc-q65-bessel-metric-narrow-signals"><span
 class="toc-section-number">23.5</span> Q65 Bessel metric (narrow
 signals)</a></li>
+<li><a href="#echo-better-snr-for-strong-echoes"
+id="toc-echo-better-snr-for-strong-echoes"><span
+class="toc-section-number">23.6</span> Echo: better SNR for strong
+echoes</a></li>
 <li><a href="#eme-window" id="toc-eme-window"><span
-class="toc-section-number">23.6</span> EME window</a></li>
+class="toc-section-number">23.7</span> EME window</a></li>
 <li><a href="#eme-chat" id="toc-eme-chat"><span
-class="toc-section-number">23.7</span> EME chat</a></li>
+class="toc-section-number">23.8</span> EME chat</a></li>
 <li><a href="#noise-temperatures" id="toc-noise-temperatures"><span
-class="toc-section-number">23.8</span> Noise temperatures</a></li>
+class="toc-section-number">23.9</span> Noise temperatures</a></li>
 <li><a href="#log-for-the-arrl-eme-contest"
 id="toc-log-for-the-arrl-eme-contest"><span
-class="toc-section-number">23.9</span> Log for the ARRL EME
+class="toc-section-number">23.10</span> Log for the ARRL EME
 contest</a></li>
 </ul></li>
 <li><a href="#vhf-tropo-aircraft-chat-and-rotator"
@@ -11153,6 +11157,10 @@ decoding longer. NBMODES says so: «100-200 Hz is usually enough». To
 listen to the whole band in narrow windows see «Q65 multiple FTOL»
 further down.</p>
 </blockquote>
+<p>Q65 also reads signals <strong>above 3000 Hz</strong> audio, and wide
+submodes whose high tones reach there (item 780): the <strong>radio RX
+filter</strong> only has to let them through. Beyond 4000 Hz widen the
+<strong>spectrum</strong> too, up to 5000 Hz.</p>
 <h2 id="q65-pile-up-eme-dxpedition"><a name="q65-pile-up-eme-dxpedition"></a><span
 class="header-section-number">23.3</span> Q65 Pile-up (EME
 DXpedition)</h2>
@@ -11364,7 +11372,17 @@ windows of «Q65 multiple FTOL» do not use this metric.</p>
 <p><strong>What it costs.</strong> About one more second of computing
 per period when nothing is decoded, more on a slow PC: if decodes come
 late there, turn it off.</p>
-<h2 id="eme-window"><a name="eme-window"></a><span class="header-section-number">23.6</span> EME
+<h2 id="echo-better-snr-for-strong-echoes"><a name="echo-better-snr-for-strong-echoes"></a><span
+class="header-section-number">23.6</span> Echo: better SNR for strong
+echoes</h2>
+<p>In <strong>Echo</strong> mode the SNR of strong echoes is now much
+closer to the true value. It used to read too low: for narrow echoes
+about 1 dB low at 0 dB and about 6 dB low at +10 dB. If the reading is
+below −12 dB nothing changes. With strong echoes it is therefore normal
+to read a higher value than before. Use a wide radio filter: if it is as
+narrow as the spread of the echo (Width column), the SNR reads too high,
+even more than before.</p>
+<h2 id="eme-window"><a name="eme-window"></a><span class="header-section-number">23.7</span> EME
 window</h2>
 <p><strong>Accessories › EME › EME window…</strong> (from 50 MHz up; on
 HF it says «EME is for 50 MHz and up.»). The title is «EME – common Moon
@@ -11387,7 +11405,7 @@ call.</li>
 </ul>
 <p>The spots come from the DX cluster: connect it first (see «DX
 cluster» further on), otherwise the table stays empty.</p>
-<h2 id="eme-chat"><a name="eme-chat"></a><span class="header-section-number">23.7</span> EME
+<h2 id="eme-chat"><a name="eme-chat"></a><span class="header-section-number">23.8</span> EME
 chat</h2>
 <p><strong>Accessories › EME › Open EME chat (emechat.com)</strong>
 opens in the Edge browser the emechat.com page for the band you are on
@@ -11398,13 +11416,13 @@ chats. If Edge is missing, the default browser opens.</p>
 and checks Edge. It asks for administrator rights and runs in a separate
 window.</p>
 <h2 id="noise-temperatures"><a name="noise-temperatures"></a><span
-class="header-section-number">23.8</span> Noise temperatures</h2>
+class="header-section-number">23.9</span> Noise temperatures</h2>
 <p><strong>Accessories › EME › EME noise temperatures…</strong>: the
 system noise temperature (Trx, in kelvin) per band. Default 80 K, as in
 WSJT-X and MSHV (60 K on 70 cm, 40 K on 23 cm). Raise it on the higher
 bands for a more accurate Dgrd in the Astronomical Data window.</p>
 <h2 id="log-for-the-arrl-eme-contest"><a name="log-for-the-arrl-eme-contest"></a><span
-class="header-section-number">23.9</span> Log for the ARRL EME
+class="header-section-number">23.10</span> Log for the ARRL EME
 contest</h2>
 <p><strong>File › Log ▸ Export ARRL EME Cabrillo log …</strong> prepares
 the contest Cabrillo: it merges several ADIF logs (a QSO present twice
