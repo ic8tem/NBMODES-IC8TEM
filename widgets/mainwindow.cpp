@@ -2870,15 +2870,15 @@ MainWindow::MainWindow(QDir const& temp_directory,
         });
 
     // IC8TEM-Claude (11/12, voce 192): solo per le prove a vista (NBM_TEST_GUI + NBM_EMEDT_DEMO): righe Q65 e JT65
-    // finte, una per tipo, per vedere il «DT?» sulle decodifiche aiutate con DT lontano dai 2,5 s dell'EME
+    // finte, una per tipo, per vedere «EME» solo sulle righe col ritardo della Luna, 2,5 s (voce 787)
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_EMEDT_DEMO"))
       QTimer::singleShot (4000, this, [this] {
           auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
           ui->decodedTextBrowser->new_period ();
-          for (auto const * l : {"1200 -24  2.6 1000 :  CQ K1JT FN20                q3",      // EME vero: niente
-                                 "1200 -26  0.3 1000 :  IK0TST K1JT FN20            q3",      // aiutata, DT 0,3: DT?
+          for (auto const * l : {"1200 -24  2.6 1000 :  CQ K1JT FN20                q3",      // ritardo della Luna: EME
+                                 "1200 -26  0.3 1000 :  IK0TST K1JT FN20            q3",      // tropo, DT 0,3: niente
                                  "1200 -23  0.2 1000 :  CQ W3SZ FN20                q0",      // senza aiuti: niente
-                                 "1200 -27 -0.4  950 #  CQ DL7APA JO62              d5"})     // JT65 Deep Search: DT?
+                                 "1200 -27 -0.4  950 #  CQ DL7APA JO62              d5"})     // JT65 Deep Search: niente
             {
               DecodedText const d {QString::fromLatin1 (l)};
               ui->decodedTextBrowser->displayDecodedText (d, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook,
@@ -22607,14 +22607,11 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};
-    // IC8TEM-Claude (11/12, voce 192, revisione): la riga accorciata perde le sigle a/d del JT65, il «DT?» guarda
-    // quella intera
-    QString const fullJtLine {QString::fromUtf8 (line_read.constData ())};
     displayed = ui->decodedTextBrowser->displayDecodedText (
       decodedtextJT, m_config.my_callsign (), m_mode, m_config.DXCC (),
       m_logBook, m_currentBandPeriod, m_config.ppfx (),
       nbmCqOnlyFilters (),
-      haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification, &fullJtLine);
+      haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
   } else {
     if (ui->actionHide_AP_info->isVisible() && ui->actionHide_AP_info->isChecked()) {
       // Hide FT8 AP information

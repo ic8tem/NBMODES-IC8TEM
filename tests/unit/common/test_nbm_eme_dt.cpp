@@ -1,5 +1,5 @@
-// IC8TEM-Claude (11/12, voce 192 = proposta Q12 di studi/PROPOSTE-Q65.md): «DT?» sulle decodifiche EME aiutate
-// con DT lontano dal ritardo della Luna, in Q65 e JT65 (solo logica, widgets/NbmEmeDt.hpp).
+// IC8TEM-Claude (25/12, voce 787, ex 192): «EME» accanto alle righe Q65 e JT65 col ritardo della Luna, nessun avviso
+// sugli altri DT (solo logica, widgets/NbmEmeDt.hpp).
 #include <QTest>
 
 #include "widgets/NbmEmeDt.hpp"
@@ -22,33 +22,18 @@ private slots:
     QVERIFY (!active ("JT4", true, true));
   }
 
-  void assisted_tags ()
+  void eme_only_with_moon_delay ()
   {
-    using nbm::emedt::assisted;
-    QVERIFY (assisted ("1200 -26  0.3 1000 :  IK0TST K1JT FN20            q3"));
-    QVERIFY (assisted ("1200 -26  0.3 1000 :  IK0TST K1JT FN20            q2*"));
-    QVERIFY (assisted ("1200 -26  0.3 1000 :  IK0TST K1JT FN20            q3#"));
-    QVERIFY (assisted ("1200 -27 -0.4  950 #  CQ DL7APA JO62              d5"));
-    QVERIFY (assisted ("1200 -27 -0.4  950 #  CQ DL7APA JO62              d*3"));
-    QVERIFY (assisted ("1200 -27 -0.4  950 #  CQ DL7APA JO62              a12"));
-    QVERIFY (!assisted ("1200 -23  0.2 1000 :  CQ W3SZ FN20                q0"));
-    QVERIFY (!assisted ("1200 -27 -0.4  950 #  CQ DL7APA JO62              f"));
-    QVERIFY (!assisted ("1200 -27 -0.4  950 #  CQ DL7APA JO62              f3"));
-    QVERIFY (!assisted ("1200 -27  2.4  950 #  CQ D5ABC JO62"));      // nominativi in maiuscolo, mai sigle
-  }
-
-  void suspicious_only_far_from_moon_delay ()
-  {
-    using nbm::emedt::suspicious;
-    QString const q3 {"1200 -26  x   1000 :  IK0TST K1JT FN20            q3"};
-    QVERIFY (!suspicious (true, q3, 2.5));
-    QVERIFY (!suspicious (true, q3, 1.4));        // orologio indietro di ~1 s: ancora plausibile
-    QVERIFY (!suspicious (true, q3, 3.6));
-    QVERIFY (suspicious (true, q3, 0.3));         // falso picco (Primer EME a microonde p.13)
-    QVERIFY (suspicious (true, q3, 4.0));
-    QVERIFY (!suspicious (false, q3, 0.3));       // fuori dall'EME niente
-    QVERIFY (!suspicious (true, "1200 -23  0.2 1000 :  CQ W3SZ FN20  q0", 0.2));   // senza aiuti: niente
-    QVERIFY (!suspicious (true, q3, std::numeric_limits<double>::quiet_NaN ()));
+    using nbm::emedt::moonDelay;
+    QVERIFY (moonDelay (true, 2.5));
+    QVERIFY (moonDelay (true, 1.4));         // orologio indietro di ~1 s
+    QVERIFY (moonDelay (true, 3.6));
+    QVERIFY (!moonDelay (true, 0.1));        // DK5EW, 25/12, QSO in tropo: niente
+    QVERIFY (!moonDelay (true, 0.2));
+    QVERIFY (!moonDelay (true, -0.4));
+    QVERIFY (!moonDelay (true, 4.9));        // non e' il ritardo della Luna
+    QVERIFY (!moonDelay (false, 2.5));       // senza «Decode after EME delay» niente
+    QVERIFY (!moonDelay (true, std::numeric_limits<double>::quiet_NaN ()));
   }
 
   // voce 558 (DK5EW, 20/12, JT65B EME): righe vere; col 22 = messaggio

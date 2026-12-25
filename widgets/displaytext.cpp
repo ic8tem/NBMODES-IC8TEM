@@ -1781,8 +1781,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      QString const& currentBand, bool ppfx, bool bCQonly,
                                      bool haveFSpread, float fSpread, bool bDisplayPoints,
                                      int points, QString distance, bool alertsMuted,
-                                     DecodeClassification const * classification,
-                                     QString const * emeFlagsLine)
+                                     DecodeClassification const * classification)
 {
   bool nbmGreyRow = false;   // voce 441: riga grigia (dubbia N2/N5/MS, CQ non per me): l'evidenza non la ricolora
   bool const nbmHeld = m_nbmHeldId != 0;   // voce 646: a priori non confermata, si vede solo per il Bypass
@@ -1946,13 +1945,11 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       message = message.left (ap_pos).trimmed ();
     }
   if (!nbmApMark.isEmpty ()) extra += nbmApMark + QChar {' '};
-  // IC8TEM-Claude (11/12, voce 192, IC8TEM: «Q12 lo estendi anche al JT65»): in EME (Q65/JT65 con «Decode after
-  // EME delay») una decodifica aiutata con DT lontano dai ~2,5 s della Luna e' da guardare: «DT?» accanto, mai
-  // nascosta (anche con «Hide hint char», perche' non e' una sigla AP ma un avviso)
-  // (revisione: in JT65 con «Show DXCC entity» la riga arriva senza le sigle a/d, quindi si guarda quella intera)
-  if (nbm::emedt::suspicious (nbm::emedt::active (mode, m_config->enable_VHF_features (), m_config->decode_at_52s ()),
-                              emeFlagsLine ? *emeFlagsLine : decodedText.string (), decodedText.dt ()))
-    extra += QStringLiteral ("DT? ");
+  // IC8TEM-Claude (25/12, voce 787, IC8TEM: «per il DT potremmo non mettere avviso. al massimo possiamo scrivere EME? se il
+  // DT è lungo»): Q65 e JT65 con «Decode after EME delay», ritardo della Luna (~2,5 s): «EME». Con gli altri DT niente
+  if (nbm::emedt::moonDelay (nbm::emedt::active (mode, m_config->enable_VHF_features (), m_config->decode_at_52s ()), decodedText.dt ())
+      && !nbm::emedt::syncOnly (mode, decodedText.message ()))
+    extra += QStringLiteral ("EME ");
   // IC8TEM-Claude (4/12, C13 revisione): riga colorata come CQ/73 (spunta RR73/73): non prende il
   // colore «altro messaggio standard» ne' la novita' delle altre righe
   bool const nbmCq73Line = CQcall || (is_73 && m_config->highlight_73()) || (mode == "FT4" && m_config->highlight_73() && m_config->NCCC_Sprint()
