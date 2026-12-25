@@ -658,7 +658,9 @@ void DecoderFt2::subtractft2(double *dd,int *itone,double f0,double dt)
     if (first_subsft2)
     {
         //! Create and normalize the filter
-        double window[NFILT+100] __attribute__((aligned(16)));//double *window= new double[NFILT+100];//
+        // IC8TEM-Claude (25/12, voce 783, prove di Linux della 1.15.0): il giro si ferma a NFILT/2-1 ma sotto si legge anche la cella
+        // NFILT/2, che non scriveva nessuno: con dello sporco in memoria il filtro nasceva guasto e quel decoder perdeva righe
+        double window[NFILT+100] __attribute__((aligned(16))) = {};//double *window= new double[NFILT+100];//
         double fac=1.0/double(NFFT);
         double sum=0.0;
         for (int j = -NFILT/2; j < NFILT/2; ++j)

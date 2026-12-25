@@ -76,6 +76,13 @@ namespace
 
   std::unique_ptr<DecoderMs> makeFt8 () {return makeDecoder (11);}
 
+  // voce 783: riempie di un byte la pila sotto chi chiama, dove poi lavora il costruttore del decoder
+  void __attribute__ ((noinline)) dirtyStack (unsigned char value)
+  {
+    volatile unsigned char buf[size_t {1} << 20];
+    for (size_t i = sizeof buf; i-- > 0;) buf[i] = value;
+  }
+
   // voce 713: al posto di DecoderMs::nbm_create_thread, rimesso com'era alla fine della prova
   struct CreateThreadGuard
   {
@@ -215,6 +222,25 @@ private slots:
     QCOMPARE (&m, &nbm_mshv_fftw_plan_mutex ());
     QVERIFY (m.try_lock ());
     m.unlock ();
+  }
+
+  // IC8TEM-Claude (25/12, voce 783, prove di Linux della 1.15.0): il filtro che toglie i segnali gia' letti si calcola nel
+  // costruttore, e una cella della finestra restava com'era in memoria: con 0xFE (numeri enormi) si perdeva una riga
+  void decoderDoesNotDependOnOldStack ()
+  {
+    QSet<QString> lines[2];
+    int k = 0;
+    for (unsigned char const value : {0x00, 0xFE})
+      {
+        bool ended = false;
+        dirtyStack (value);
+        auto d = makeFt8 ();
+        lines[k++] = decodeTogether ({d.get ()}, raw_, QStringLiteral ("133430"), ended)[0];
+        NBM_MUST_END (ended, d);
+        QTRY_VERIFY_WITH_TIMEOUT (!d->nbmThreadBusy () && d->nbmLiveThreads () == 0, 10000);
+      }
+    QVERIFY (!lines[0].isEmpty ());
+    QCOMPARE (lines[1], lines[0]);
   }
 
   void twoDecodersTogetherMatchOne ()

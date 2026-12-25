@@ -94,7 +94,9 @@ DecoderFt8::DecoderFt8(int id)
     int offset_w = NFILT/2+25;
     //! Create and normalize the filter
     //double *window= new double[NFILT+250];
-    double window[NFILT+250] __attribute__((aligned(16)));
+    // IC8TEM-Claude (25/12, voce 783, prove di Linux della 1.15.0): il giro si ferma a NFILT/2-1 ma sotto si legge anche la cella
+    // NFILT/2, che non scriveva nessuno: con dello sporco in memoria il filtro nasceva guasto e quel decoder perdeva righe
+    double window[NFILT+250] __attribute__((aligned(16))) = {};
     double fac=1.0/double(NFFT);
     double sumw=0.0;
     for (int j = -NFILT/2; j < NFILT/2; ++j)
