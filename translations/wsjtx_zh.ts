@@ -18865,6 +18865,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>T/R 周期：红色 = 发射中，绿色 = 我的发射周期，灰色 = 接收</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>«%1»开启时，接收对方电台时也为绿色</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>上一周期的解码数</translation>
@@ -19882,12 +19886,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 已下载并验证（SHA-256）。
 
-立即安装？只要您不在发射且启用发射关闭 2 分钟，NBMODES 就会以同一电台重新启动。
+立即安装？NBMODES 将关闭，并立即以同一电台重新启动。
 
 稍后：下次启动时会再次询问您。</translation>
     </message>
@@ -22573,8 +22577,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>接收我的电台 (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>过去 30 分钟内接收到您的每个电台：呼号、波段、dB、距离、国家/地区、几分钟前。读取 PSK Reporter。</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>过去 30 分钟内接收到您的每个电台：呼号、波段、模式、dB、距离、方位角、国家/地区、网格定位、几分钟前。单击列标题可排序。读取 PSK Reporter。</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>单击按此列排序；再次单击可反转顺序。</translation>
     </message>
     <message>
         <source>Band</source>
@@ -22879,8 +22887,8 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <translation>AppImage：请用 AppImageUpdate 或 Gear Lever 更新</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>鼠标和键盘也须保持不动：NBMODES 会在重启前一分钟提醒您。</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 尚未安装：请停止发射，关闭“%2”和其他窗口，然后在“%4”中按“%3”。</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

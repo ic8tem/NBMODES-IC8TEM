@@ -14478,6 +14478,10 @@ NBMODES dapat mematikannya lewat CAT (Hamlib: IC-7300, IC-9700, IC-7610, dan rad
         <translation>Periode T/R: merah = memancar, hijau = periode pancar saya, abu-abu = menerima</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Dengan «%1» aktif, hijau juga saat saya menerima stasiun lain</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekode pada periode terakhir</translation>
@@ -19294,19 +19298,19 @@ Impor berjalan di latar belakang dan tidak menghentikan dekode atau TX, tetapi p
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 sudah diunduh dan diverifikasi (SHA-256).
 
-Instal sekarang? NBMODES dimulai ulang dengan radio yang sama segera setelah Anda tidak memancar dan Aktifkan Tx mati selama 2 menit.
+Instal sekarang? NBMODES ditutup dan langsung dimulai ulang dengan radio yang sama.
 
 Nanti: Anda akan ditanya lagi saat mulai berikutnya.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mouse dan keyboard juga harus diam: NBMODES memperingatkan Anda satu menit sebelum dimulai ulang.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 belum terinstal: berhenti memancar, matikan «%2» dan tutup jendela lain, lalu tekan «%3» di «%4».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21924,8 +21928,13 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Semua stasiun yang menerima Anda dalam 30 menit terakhir: tanda panggil, band, dB, jarak, negara, berapa menit lalu. Membaca PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Semua stasiun yang menerima Anda dalam 30 menit terakhir: tanda panggil, band, mode, dB, jarak, azimut, negara, lokator, berapa menit lalu. Klik judul kolom untuk mengurutkan. Membaca PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klik untuk mengurutkan menurut kolom ini; klik lagi untuk membalik urutan.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

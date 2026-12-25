@@ -16350,19 +16350,19 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 è scaricato e verificato (SHA-256).
 
-Installo ora? NBMODES si riavvia con la stessa radio appena non trasmetti e Abilita TX resta spento per 2 minuti.
+Installo ora? NBMODES si chiude e si riavvia subito con la stessa radio.
 
 Più tardi: te lo richiedo al prossimo avvio.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Devono essere fermi anche mouse e tastiera: NBMODES ti avvisa un minuto prima di riavviarsi.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 non è ancora installato: smetti di trasmettere, spegni «%2» e chiudi le altre finestre, poi premi «%3» in «%4».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21880,6 +21880,10 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Periodo T/R: rosso = in trasmissione, verde = mio periodo di trasmissione, grigio = ricezione</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Con «%1» acceso, verde anche mentre ricevo l&apos;altra stazione</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Decodifiche dell&apos;ultimo periodo</translation>
@@ -24041,8 +24045,13 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Ogni stazione che ti ha ricevuto negli ultimi 30 minuti: nominativo, banda, dB, distanza, paese, minuti fa. Legge PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Ogni stazione che ti ha ricevuto negli ultimi 30 minuti: nominativo, banda, modo, dB, distanza, azimut, paese, locatore, minuti fa. Clic sull&apos;intestazione di una colonna per ordinare. Legge PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Clic per ordinare secondo questa colonna; un altro clic inverte l&apos;ordine.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

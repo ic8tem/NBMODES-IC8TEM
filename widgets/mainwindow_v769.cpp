@@ -4,6 +4,7 @@
 // il QSO» (Impostazioni) resta com'e': vuota appena il QSO entra nel log.
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "astro.h"
 #include "NbmBoxClear.hpp"
 #include "NbmLogGuard.hpp"
 #include "Logger.hpp"
@@ -92,6 +93,11 @@ void MainWindow::nbmQsoDoneTick ()
   n.ms = QDateTime::currentMSecsSinceEpoch ();
   n.sameContact = m_hisCall == m_nbmDone.call;
   n.transmitting = m_transmitting || m_tune || g_iptt == 1 || m_tx_when_ready;
+  // voce 788: solo a CQ gia' partito e col Tx6 uguale a quello in aria: la pulizia non tocca la trasmissione
+  // Con la correzione Doppler permessa in TX il locatore del DX decide la frequenza: li' si aspetta la fine del CQ
+  bool const dopplerInTx = m_config.tx_frequency_corrections_allowed () && m_astroWidget && m_astroWidget->doppler_tracking ();
+  n.cqOnAir = !dopplerInTx && m_transmitting && !m_tune && m_auto && m_ntx == 6 && m_QSOProgress == CALLING
+    && m_currentMessage.startsWith (QLatin1String ("CQ ")) && m_currentMessage.trimmed () == ui->tx6->text ().trimmed ();
   n.autoTx = m_auto;
   n.ntx = m_ntx;
   n.decoding = decoderBusy ();

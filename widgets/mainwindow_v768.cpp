@@ -143,6 +143,15 @@ void MainWindow::nbmQ65Check (QString const& file)
         }
         nbmQsoDoneTick ();
         check (QStringLiteral ("73 ricevuto e QSO nel log: tutto vuoto, Tx6 resta"), empty () && !m_auto && m_ntx == 6);
+        closed (true, 0);   // voce 788: il QSO entra nel log a CQ gia' in aria
+        nbmQsoDoneHeard (QStringLiteral ("IC8TEM DK5EW 73"));
+        {
+          QScopedValueRollback<bool> const onAir {m_transmitting, true};
+          QScopedValueRollback<bool> const enabled {m_auto, true};
+          QScopedValueRollback<QString> const message {m_currentMessage, ui->tx6->text ()};
+          nbmQsoDoneTick ();
+          check (QStringLiteral ("73 ricevuto e CQ gia' in aria: tutto vuoto subito, il CQ va avanti"), empty () && m_auto && m_ntx == 6);
+        }
         closed (true, 2.5);
         nbmQsoDoneHeard (QStringLiteral ("IC8TEM DK5EW R-12"));
         nbmQsoDoneTick ();

@@ -14480,6 +14480,10 @@ NBMODES îl poate opri prin CAT (Hamlib: IC-7300, IC-9700, IC-7610 și alte radi
         <translation>Perioadă T/R: roșu = transmite, verde = perioada mea de transmisie, gri = recepție</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Cu „%1” pornit, verde și cât timp recepționez cealaltă stație</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Decodări în ultima perioadă</translation>
@@ -19298,19 +19302,19 @@ Importul rulează în fundal și nu oprește decodarea sau Tx, dar pe un PC lent
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 este descărcat și verificat (SHA-256).
 
-Instalezi acum? NBMODES repornește cu același radio imediat ce nu transmiți și Activează Tx e dezactivat de 2 minute.
+Instalezi acum? NBMODES se închide și repornește imediat cu același radio.
 
 Mai târziu: vei fi întrebat din nou la următoarea pornire.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mouse-ul și tastatura trebuie să fie și ele liniștite: NBMODES te avertizează cu un minut înainte de repornire.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 nu este încă instalat: oprește emisia, dezactivează „%2” și închide celelalte ferestre, apoi apasă „%3” în „%4”.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21928,8 +21932,13 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Fiecare stație care te-a recepționat în ultimele 30 de minute: indicativ, bandă, dB, distanță, țară, acum câte minute. Citește PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Fiecare stație care te-a recepționat în ultimele 30 de minute: indicativ, bandă, mod, dB, distanță, azimut, țară, locator, acum câte minute. Faceți clic pe antetul unei coloane pentru sortare. Citește PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Faceți clic pentru a sorta după această coloană; faceți clic din nou pentru a inversa ordinea.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

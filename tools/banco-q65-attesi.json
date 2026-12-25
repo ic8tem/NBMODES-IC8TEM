@@ -1,0 +1,13 @@
+{
+ "nota": "Voce 779. Campioni pubblici di WSJT-X in samples/Q65: righe lette dal decoder della 1.15.0 e coerenti con la prova descritta dal nome della cartella. Non e' un elenco completo: puo' esserci altro.",
+ "completi": false,
+ "gruppi": {
+  "30A_Ionoscatter_6m": {"201203_024000.wav": ["K1JT K9AN R-16"]},
+  "60A_EME_6m": {"210106_1621.wav": ["W7GJ W1VD FN31", "W7GJ N8JX EN73", "W7GJ N0TB -15", "W7GJ VE1JF RRR"]},
+  "60B_1296_Troposcatter": {"210109_0151.wav": ["VK7MO VK7PD QE38"]},
+  "60D_EME_10GHz": {"201212_1838.wav": ["VK7MO K6QPV DM12"]},
+  "120D_Rainscatter_10_GHz": {"210117_0920.wav": ["VK3WE VK7MO QE37"]},
+  "120E_Ionoscatter_6m": {"210130_1442.wav": ["KB7IJ N0AN 73"]},
+  "300A_Optical_Scatter": {"201210_0505.wav": ["VK7MO VK7PD QE38"]}
+ }
+}

@@ -133,6 +133,21 @@ private slots:
     QCOMPARE (pb::compute (1734600000000LL / 15000 * 15000, -1.0, true).left, 15);
   }
 
+  // voce 786, DK5EW: «it should stay green in active TX/RX session in RX mode»
+  void greenInSession ()
+  {
+    QVERIFY (pb::green (false, true, true));     // Abilita TX acceso, ascolto l'altro: verde
+    QVERIFY (pb::green (true, true, true));
+    QVERIFY (!pb::green (false, true, false));   // monitor spento: non si riceve
+    QVERIFY (!pb::green (false, false, true));   // solo ascolto: come prima, verde solo il mio periodo
+    QVERIFY (pb::green (true, false, true));
+    // Q65-60, TX nel secondo periodo: nel primo minuto non e' il mio, ma in sessione resta verde
+    auto const s = pb::compute (30000, 60.0, false);
+    QVERIFY (!s.mine);
+    QCOMPARE (QString {pb::color (false, pb::green (s.mine, true, true), true)}, QStringLiteral ("#2e9e48"));
+    QCOMPARE (QString {pb::color (true, pb::green (s.mine, true, true), true)}, QStringLiteral ("#d93025"));
+  }
+
   void colors ()
   {
     QCOMPARE (QString {pb::color (true, true, false)}, QStringLiteral ("#d93025"));    // in TX rosso, sempre

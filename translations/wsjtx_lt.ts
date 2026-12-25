@@ -14480,6 +14480,10 @@ NBMODES gali jį išjungti per CAT (Hamlib: IC-7300, IC-9700, IC-7610 ir kiti ra
         <translation>T/R periodas: raudona = perduodama, žalia = mano perdavimo periodas, pilka = priėmimas</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Įjungus „%1“, žalia ir tada, kai priimu kitą stotį</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodavimai paskutiniame periode</translation>
@@ -19298,19 +19302,19 @@ Importavimas vyksta fone ir nestabdo nei dekodavimo, nei TX, bet lėtame kompiut
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 atsisiųsta ir patikrinta (SHA-256).
 
-Diegti dabar? NBMODES pasileis iš naujo su tuo pačiu radiju, kai tik nesiųsite ir „Įjungti Tx“ 2 minutes bus išjungta.
+Diegti dabar? NBMODES užsidarys ir iškart pasileis iš naujo su tuo pačiu radiju.
 
 Vėliau: būsite paklausti kitą kartą paleidus.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Pelė ir klaviatūra taip pat turi būti ramios: NBMODES įspės minutę prieš paleisdama iš naujo.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 dar neįdiegta: nustokite siųsti, išjunkite „%2“ ir uždarykite kitus langus, tada paspauskite „%3“ lange „%4“.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21928,8 +21932,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Visos stotys, priėmusios jus per paskutines 30 minučių: šaukinys, diapazonas, dB, atstumas, šalis, prieš kiek minučių. Skaito PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Visos stotys, priėmusios jus per paskutines 30 minučių: šaukinys, diapazonas, režimas, dB, atstumas, azimutas, šalis, lokatorius, prieš kiek minučių. Norėdami rikiuoti, spustelėkite stulpelio antraštę. Skaito PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Spustelėkite, kad rikiuotumėte pagal šį stulpelį; spustelėkite dar kartą, kad apverstumėte tvarką.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

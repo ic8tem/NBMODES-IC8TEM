@@ -17,6 +17,8 @@ subroutine avecho(id2_0,ndop,nfrit,nauto,navg,nqual,f1,xlevel,  &
   real dop0          !Doppler shift for initial integration (Hz)
   real dop           !Doppler shift for current integration (Hz)
   real s(8192)
+  real, dimension (:,:), allocatable :: swx  !As sbx, windowed (voce 778)
+  real sw(NZ)      !Avg windowed spectrum, only for the noise of strong echoes
   real x(NFFT)
   integer ipkv(1)
   logical*1 bDiskData,bEchoCall
@@ -27,7 +29,7 @@ subroutine avecho(id2_0,ndop,nfrit,nauto,navg,nqual,f1,xlevel,  &
   common/echocom/nclearave,nsum,blue(NZ),red(NZ)
   common/echocom2/fspread_self,fspread_dx
   data navg0/-1/
-  save dop0,navg0,sax,sbx
+  save dop0,navg0,sax,sbx,swx
 
   rxcall='      '
 
@@ -48,8 +50,10 @@ subroutine avecho(id2_0,ndop,nfrit,nauto,navg,nqual,f1,xlevel,  &
 ! If navg changes, start fresh by reallocating sax and sbx
      if(allocated(sax)) deallocate(sax)
      if(allocated(sbx)) deallocate(sbx)
+     if(allocated(swx)) deallocate(swx)
      allocate(sax(1:navg,1:NZ))
      allocate(sbx(1:navg,1:NZ))
+     allocate(swx(1:navg,1:NZ))
      nsum=0
      navg0=navg
   endif
@@ -64,6 +68,7 @@ subroutine avecho(id2_0,ndop,nfrit,nauto,navg,nqual,f1,xlevel,  &
      dop0=dop                             !Remember the initial Doppler
      sax=0.                               !Clear the average arrays
      sbx=0.
+     swx=0.
   endif
 
   df=12000.0/NFFT
@@ -103,6 +108,27 @@ subroutine avecho(id2_0,ndop,nfrit,nauto,navg,nqual,f1,xlevel,  &
   enddo
 
   call echo_snr(sa,sb,fspread,blue,red,snrdb,db_err,dfreq,snr_detect)
+
+! IC8TEM-Claude (25/12, voce 778): SNR giusto anche con echi forti. Senza
+! finestra una parte dell'eco cade nel rumore misurato li' accanto. Qui lo
+! spettro si rifa' con una finestra di Hann, SOLO per misurare il rumore. In
+! Echo Call la finestra e' una per carattere (4096 campioni): al cambio di
+! carattere la fase salta e una finestra unica non basterebbe.
+  nwin=NTX
+  if(bEchoCall) nwin=4096
+  x(1:15)=0.
+  x(16:NTX)=id2(16:NTX)
+  x(NTX+1:)=0.
+  do i=1,NTX
+     x(i)=x(i)*(0.5-0.5*cos(6.2831853*(mod(i-1,nwin)+0.5)/nwin))/NTX
+  enddo
+  call four2a(x,NFFT,1,-1,0)
+  do i=1,NZ
+     k=ib+i-2048
+     swx(j,i)=(real(c(k))**2 + aimag(c(k))**2)*8.0/3.0  !Same noise level as sbx
+     sw(i)=sum(swx(1:navg,i))
+  enddo
+  call echo_snr_strong(sb,sw,fspread,snrdb)
 
   db_err=db_err/sqrt(float(nsum))
   nqual=snr_detect-2

@@ -2993,6 +2993,9 @@ private:
   void nbmSetupCollaudo ();   // IC8TEM-Claude 4/12: solo nella build di collaudo (NBM_COLLAUDO)
   QWidget * m_nbmCollaudoWin {nullptr};
   void nbmUpdaterDialog ();
+  bool nbmUpdateIdle () const;      // voce 785: la stazione si puo' riavviare adesso?
+  void nbmUpdateInstallNow ();
+  void nbmUpdateRestart ();
   unsigned m_nbmSwr {0};
   void nbmRefreshStatusCard ();
   nbm::AlcGuard m_nbmAlcGuard;   // voce 405

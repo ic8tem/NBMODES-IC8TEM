@@ -42,6 +42,11 @@ namespace nbm
       return s;
     }
 
+    // IC8TEM-Claude (25/12, voce 786, DK5EW in Q65: «it should stay green in active TX/RX session in RX mode»): con Abilita TX
+    // acceso il periodo in cui ascolto l'altro era grigio come a programma fermo, e il verde si vedeva solo in coda alla mia
+    // TX. Adesso in una sessione TX/RX chi riceve e' sempre verde; senza Abilita TX tutto come prima
+    inline bool green (bool mine, bool enableTx, bool monitoring) {return mine || (enableTx && monitoring);}
+
     // colore della pista: rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto
     // (piu' scuro sui temi scuri, cosi' la scritta chiara si legge). Stessi colori della vista normale
     inline char const * color (bool txNow, bool mine, bool dark)

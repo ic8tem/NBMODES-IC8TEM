@@ -1872,6 +1872,13 @@ the separate window); Queues and lists comes back only for Fox and for the Q65 P
 
 **«Who receives me» (since 1.11.0, item 503).** In FT8 and FT4, with Multi Answer **off**, its card shows **Who receives me**: the latest stations that received you according to PSK Reporter, with callsign, dB, distance (or country) and minutes ago; the rows are 3 below 820 pixels of height, 5 from 820 and 6 from 1000. The **recent/far** link changes the order and **⧉** opens the full list in a separate window, which is also in **Windows › Stations receiving me (PSK Reporter)**. It makes no new requests: it uses those NBMODES already makes every 10 minutes. With Multi Answer on, its card comes back. In test mode (`--test-mode`) it does not read PSK Reporter.
 
+**The full list as a table (item 782, IK6BFH).** The **Stations receiving me (PSK Reporter)** window has one row per station, with its latest reception in the last half hour: callsign, band, mode, level in dB, distance (km, or miles if you chose them in Settings), azimuth in degrees to point the antenna, country, locator and minutes ago.
+
+- **Click a column header** to sort; click again to reverse the order. For dB and distance the first click puts the strongest signal and the farthest station at the top.
+- Stations that do not give a locator have empty distance and azimuth and stay **at the bottom** when you sort by those columns.
+- Drag the header borders to change the widths. NBMODES remembers them, together with the chosen order.
+- When new data arrive, the order, the selected station and your place in the list are kept.
+
 **Low window (since 1.13, item 583).** Buttons and boxes always keep their height. If there is not enough room these
 give way, in this order: DX, Locator and azimuth, which move onto a single line; «Who receives me»; the Multi Answer
 card when it is off (it stays in ☰ › Automation) or the listening block when it is on (it stays in ☰ › Decode); the
@@ -2152,7 +2159,7 @@ Digital modes such as FT8 need the PC clock right to within ±0.5 seconds.
   compared with the NTP server (by default `pool.ntp.org`; right-click to choose another server). It turns red beyond
   ±0.5 s (if you use the correction described below, what counts is what is left after the correction).
 - **Period bar**: «UTC time · period · seconds left»; **green** in your transmit period, **grey** while receiving,
-  **red** while you transmit.
+  **red** while you transmit. With **Enable Tx** on it stays green while you receive the other station too.
 - **TX 00/30** (or **TX 15/45**) box: in which part of the minute you transmit. **One click** changes it (first or second
   period), as in JTDX.
 
@@ -2803,7 +2810,7 @@ Where: in the normal and classic views in the **Receive options** card; in the c
 - **Green** = on (Bypass on is orange).
 - **Dashed grey** = does nothing in this mode; the tooltip says where it works. It can still be clicked.
 - **Grey with ✓** = on, but with no effect in this mode.
-- **AP** switches **Enable AP** on and off (from 1.13.0). In FT8 and JT65 it is a switch. In FT4 AP is always on, except
+- **AP** ("a priori": the decoder uses what it already knows, see "A-priori (AP) decodes") switches **Enable AP** on and off (from 1.13.0). In FT8 and JT65 it is a switch. In FT4 AP is always on, except
   with the Fast depth (also when **Adapt the decoder to the PC's power** lowers it by itself) and in Fox or Hound; in FT8 as Hound it is always on too: there the button is grey and the tooltip says what the
   decoder does. In JT65 one of these is needed: VHF features, submode B or C, «Sh». **Right-click on AP**: the **AP and
   averaging of several periods** menu, with **AP parameters…**.
@@ -3034,7 +3041,11 @@ A wider maximum drift recovers faster drifts and costs a little more time after 
 
 ### What a-priori decodes are
 
+**AP** stands for "a priori", that is "known beforehand". Example: you called K1ABC and are waiting for the answer. The decoder already knows that the message will contain your callsign and K1ABC: only the report is left to work out, and it can do that even with a weaker signal.
+
 An a-priori (AP) decode uses what the decoder expects to receive (your callsign, the DX callsign, a CQ) to pull out very weak signals. They are marked at the end of the line with a code: **a1…a9** in FT8/FT4, **q1…q3** in Q65. They are the most sensitive decodes, but also the ones that are wrong most often.
+
+In **Q65** and **JT65**, with **Decode after EME delay** on, lines with the delay of the Moon (DT about 2.5 s) are marked **EME**. With any other DT there is no warning: on tropo a DT close to zero is right.
 
 The basic items are in **Decode › AP and averaging of several periods**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
@@ -3441,7 +3452,7 @@ Example: you are **IK0NHT** (JN61) and on 20 m FT8 you hear `CQ K1ABC FN42`.
 
 ## Q65: the boxes are cleared after the QSO
 
-Since 1.14.0, in Q65, when the QSO is **in the log** and closed, callsign, locator and messages Tx1-Tx5 are cleared by themselves: at once if you receive 73, otherwise after one receive period with no further requests. If the station repeats **R+report** it has not received your final message: everything stays and you can repeat it. While the Log QSO window is still open, your OK is awaited. To turn it off: **☰ › Automation › Clear the DX call and Tx1-Tx5 after the QSO (Q65)**.
+Since 1.14.0, in Q65, when the QSO is **in the log** and closed, callsign, locator and messages Tx1-Tx5 are cleared by themselves: at once if you receive 73 (from 1.16.0 also when your CQ is already on air), otherwise after one receive period with no further requests. If the station repeats **R+report** it has not received your final message: everything stays and you can repeat it. While the Log QSO window is still open, your OK is awaited. To turn it off: **☰ › Automation › Clear the DX call and Tx1-Tx5 after the QSO (Q65)**.
 
 ## Q65: staying in CQ after a QSO
 
@@ -4312,6 +4323,8 @@ In the mode strip there is the **EME** pill. One click leaves only the **Q65** a
 
 > **Old PCs**: a wide **F Tol** makes Q65 decoding longer. NBMODES says so: «100-200 Hz is usually enough». To listen to the whole band in narrow windows see «Q65 multiple FTOL» further down.
 
+Q65 also reads signals **above 3000 Hz** audio, and wide submodes whose high tones reach there (item 780): the **radio RX filter** only has to let them through. Beyond 4000 Hz widen the **spectrum** too, up to 5000 Hz.
+
 ## Q65 Pile-up (EME DXpedition)
 
 It is for whoever runs an EME DXpedition and receives many callers.
@@ -4383,6 +4396,13 @@ It is a second way of reading the Q65 tones (item 716), on by default. The decod
 With the DX already set almost nothing changes: there the search with the calls (q3) does the work, and it is the same as before. The narrow windows of «Q65 multiple FTOL» do not use this metric.
 
 **What it costs.** About one more second of computing per period when nothing is decoded, more on a slow PC: if decodes come late there, turn it off.
+
+## Echo: better SNR for strong echoes
+
+In **Echo** mode the SNR of strong echoes is now much closer to the true value. It used to read too low: for narrow echoes
+about 1 dB low at 0 dB and about 6 dB low at +10 dB. If the reading is below −12 dB nothing changes. With strong echoes it
+is therefore normal to read a higher value than before. Use a wide radio filter: if it is as narrow as the spread of the
+echo (Width column), the SNR reads too high, even more than before.
 
 ## EME window
 
@@ -5807,9 +5827,11 @@ to one source only.
   themselves. If the network or the disk give an error, NBMODES tries again later.
 - Then NBMODES asks **"Install now?"** («NBMODES update» window). The question never appears while transmitting or on
   top of another dialog window, and it does not take the keyboard: an Enter typed during a QSO installs nothing.
-  - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
-    or **Log QSO** window open, no QSO import running) for at least **2 minutes** in a row. Since 1.13 the **mouse and
-    keyboard** must be still too; a notice appears one minute before, and moving the mouse is enough to postpone. If **MAP65** or **QMAP** are open from the NBMODES folder, the update waits until you close them.
+  - **Install now**: when the station is idle NBMODES closes and restarts **at once** (it used to wait two minutes with
+    mouse and keyboard still). If you are transmitting, **Enable Tx** is on or another window is open, a notice tells
+    you what to do: turn **Enable Tx** off, close the windows and press **Install now** in **Help › Automatic updates…**
+    If you do nothing, the update starts by itself after 2 minutes with station, mouse and keyboard still, with a
+    notice one minute before. If **MAP65** or **QMAP** are open from the NBMODES folder, the update waits until you close them.
     Then NBMODES restarts with the same radio and the same parameters.
     Before copying, the files being replaced are set aside in the `.nbm-old` folder inside the installation: if the
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as
@@ -6904,7 +6926,7 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Special thanks** to Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX.
+**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH.
 
 **Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
 

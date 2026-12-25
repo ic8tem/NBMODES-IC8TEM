@@ -676,16 +676,20 @@ strette)</a></li>
 id="toc-q65-metrica-di-bessel-segnali-stretti"><span
 class="toc-section-number">23.5</span> Q65, metrica di Bessel (segnali
 stretti)</a></li>
+<li><a href="#echo-snr-piu-giusto-con-echi-forti"
+id="toc-echo-snr-piu-giusto-con-echi-forti"><span
+class="toc-section-number">23.6</span> Echo: SNR più giusto con echi
+forti</a></li>
 <li><a href="#finestra-eme" id="toc-finestra-eme"><span
-class="toc-section-number">23.6</span> Finestra EME</a></li>
+class="toc-section-number">23.7</span> Finestra EME</a></li>
 <li><a href="#chat-eme" id="toc-chat-eme"><span
-class="toc-section-number">23.7</span> Chat EME</a></li>
+class="toc-section-number">23.8</span> Chat EME</a></li>
 <li><a href="#temperature-di-rumore"
 id="toc-temperature-di-rumore"><span
-class="toc-section-number">23.8</span> Temperature di rumore</a></li>
+class="toc-section-number">23.9</span> Temperature di rumore</a></li>
 <li><a href="#log-per-il-contest-arrl-eme"
 id="toc-log-per-il-contest-arrl-eme"><span
-class="toc-section-number">23.9</span> Log per il contest ARRL
+class="toc-section-number">23.10</span> Log per il contest ARRL
 EME</a></li>
 </ul></li>
 <li><a href="#vhf-tropo-aerei-chat-e-rotore"
@@ -5356,6 +5360,23 @@ c’è anche in <strong>Finestre › Stazioni che mi ricevono (PSK
 Reporter)</strong>. Non fa richieste nuove: usa quelle che NBMODES fa
 già ogni 10 minuti. Con la Multi Answer accesa torna la sua scheda. In
 prova (<code>--test-mode</code>) non legge PSK Reporter.</p>
+<p><strong>L’elenco completo in tabella (voce 782, IK6BFH).</strong> La
+finestra <strong>Stazioni che mi ricevono (PSK Reporter)</strong> ha una
+riga per stazione, con l’ultima ricezione della mezz’ora: nominativo,
+banda, modo, livello in dB, distanza (km, o miglia se le hai scelte
+nelle Impostazioni), azimut in gradi verso cui puntare l’antenna, paese,
+locatore e minuti fa.</p>
+<ul>
+<li><strong>Clic sull’intestazione</strong> di una colonna: ordina; un
+altro clic inverte l’ordine. Per dB e distanza il primo clic mette in
+cima il segnale più forte e la stazione più lontana.</li>
+<li>Chi non dichiara il locatore ha distanza e azimut vuoti e resta
+<strong>in fondo</strong> quando ordini per quelle colonne.</li>
+<li>Le larghezze si cambiano trascinando i bordi delle intestazioni.
+NBMODES le ricorda, insieme all’ordine scelto.</li>
+<li>Quando arrivano dati nuovi restano l’ordine, la stazione scelta e il
+punto della lista in cui sei.</li>
+</ul>
 <p><strong>Finestra bassa (dalla 1.13, voce 583).</strong> Pulsanti e
 caselle tengono sempre la loro altezza. Se lo spazio non basta cedono,
 in quest’ordine: DX, Locatore e azimut, che vanno su una riga sola; «Chi
@@ -5868,7 +5889,8 @@ quello che resta dopo la correzione).</li>
 <li><strong>Barra del periodo</strong>: «ora UTC · periodo · secondi che
 restano»; <strong>verde</strong> nel tuo periodo di trasmissione,
 <strong>grigia</strong> in ascolto, <strong>rossa</strong> mentre
-trasmetti.</li>
+trasmetti. Con <strong>Abilita TX</strong> acceso resta verde anche
+mentre ricevi l’altra stazione.</li>
 <li>Riquadro <strong>TX 00/30</strong> (o <strong>TX 15/45</strong>): in
 quale parte del minuto trasmetti. <strong>Un clic</strong> lo cambia
 (primo o secondo periodo), come in JTDX.</li>
@@ -7589,15 +7611,16 @@ vista JTDX sotto Frequenza RX.</p>
 il fumetto dice in quali modi vale. Resta cliccabile.</li>
 <li><strong>Grigio con ✓</strong> = acceso, ma in questo modo senza
 effetto.</li>
-<li><strong>AP</strong> accende e spegne <strong>Abilita AP</strong>
-(dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4 l’AP è sempre
-acceso, tranne con la profondità Veloce (anche quando la abbassa da solo
-<strong>Adatta il decoder alla potenza del PC</strong>) e in Fox o
-Hound; anche in FT8 come Hound è sempre acceso: lì il pulsante è grigio
-e il fumetto dice che cosa fa il decoder. In JT65 serve una di queste:
-funzioni VHF, sottomodo B o C, «Sh». <strong>Clic destro su AP</strong>:
-il menu <strong>AP e media di più periodi</strong>, con
-<strong>Parametri AP…</strong>.</li>
+<li><strong>AP</strong> («a priori»: il decoder usa quello che sa già,
+vedi «Decodifiche a priori») accende e spegne <strong>Abilita
+AP</strong> (dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4
+l’AP è sempre acceso, tranne con la profondità Veloce (anche quando la
+abbassa da solo <strong>Adatta il decoder alla potenza del PC</strong>)
+e in Fox o Hound; anche in FT8 come Hound è sempre acceso: lì il
+pulsante è grigio e il fumetto dice che cosa fa il decoder. In JT65
+serve una di queste: funzioni VHF, sottomodo B o C, «Sh». <strong>Clic
+destro su AP</strong>: il menu <strong>AP e media di più
+periodi</strong>, con <strong>Parametri AP…</strong>.</li>
 <li><strong>NB2</strong> è un pulsante solo: in FT8, FT4 e Q65 è «NB2
 con e senza», in MSK144 «NB2 che risparmia i ping».</li>
 <li><strong>Bypass</strong> fa passare tutte le righe: accendendolo si
@@ -8105,12 +8128,21 @@ filtro a priori</h2>
 <h3 id="cosa-sono-le-decodifiche-a-priori"><a name="cosa-sono-le-decodifiche-a-priori"></a><span
 class="header-section-number">15.8.1</span> Cosa sono le decodifiche a
 priori</h3>
+<p><strong>AP</strong> sta per «a priori», cioè «saputo prima». Esempio:
+hai chiamato K1ABC e aspetti la sua risposta. Il decoder sa già che nel
+messaggio ci saranno il tuo nominativo e il suo: gli resta da capire
+solo il rapporto, e ci riesce anche con un segnale più debole.</p>
 <p>Una decodifica a priori (AP) usa quello che il decoder si aspetta di
 ricevere (il tuo nominativo, quello del DX, un CQ) per tirare fuori
 segnali molto deboli. Sono segnate a fine riga con una sigla:
 <strong>a1…a9</strong> in FT8/FT4, <strong>q1…q3</strong> in Q65. Sono
 le decodifiche più sensibili, ma anche quelle che sbagliano più
 spesso.</p>
+<p>In <strong>Q65</strong> e <strong>JT65</strong>, con
+<strong>Decodifica dopo il ritardo EME</strong> accesa, accanto alle
+righe col ritardo della Luna (DT di circa 2,5 s) c’è scritto
+<strong>EME</strong>. Con un DT diverso non c’è nessun avviso: in tropo
+il DT vicino a zero è giusto.</p>
 <p>Le voci di base sono in <strong>Decodifica › AP e media di più
 periodi</strong>: <strong>Abilita AP</strong>, <strong>Abilita AP per
 Nominativo DX</strong>, <strong>Nascondi informazioni AP</strong>. In
@@ -9249,12 +9281,13 @@ class="header-section-number">17.4</span> Q65: a QSO finito le caselle
 si vuotano da sole</h2>
 <p>Dalla 1.14.0, in Q65, quando il QSO è <strong>nel log</strong> e
 chiuso, nominativo, locatore e messaggi Tx1-Tx5 si vuotano da soli:
-subito se ricevi il 73, altrimenti dopo un periodo di ascolto senza
-altre sue richieste. Se la stazione ripete <strong>R+rapporto</strong>
-non ha ricevuto il tuo messaggio finale: resta tutto com’è e lo puoi
-ripetere. Con la finestra Log QSO ancora aperta si aspetta il tuo OK. Si
-toglie da <strong>☰ › Automatismi › Svuota nominativo DX e Tx1-Tx5 a
-fine QSO (Q65)</strong>.</p>
+subito se ricevi il 73 (dalla 1.16.0 anche col tuo CQ già in aria),
+altrimenti dopo un periodo di ascolto senza altre sue richieste. Se la
+stazione ripete <strong>R+rapporto</strong> non ha ricevuto il tuo
+messaggio finale: resta tutto com’è e lo puoi ripetere. Con la finestra
+Log QSO ancora aperta si aspetta il tuo OK. Si toglie da <strong>☰ ›
+Automatismi › Svuota nominativo DX e Tx1-Tx5 a fine QSO
+(Q65)</strong>.</p>
 <h2 id="q65-restare-in-cq-dopo-un-qso"><a name="q65-restare-in-cq-dopo-un-qso"></a><span
 class="header-section-number">17.5</span> Q65: restare in CQ dopo un
 QSO</h2>
@@ -11223,6 +11256,10 @@ la decodifica Q65. NBMODES lo dice: «di solito bastano 100-200 Hz». Per
 ascoltare tutta la banda a finestre strette vedi «Q65, FTOL multiplo»
 più sotto.</p>
 </blockquote>
+<p>Il Q65 legge anche i segnali <strong>sopra i 3000 Hz</strong> audio e
+i sottomodi larghi che ci arrivano coi toni alti (voce 780): basta che
+il <strong>filtro RX della radio</strong> li faccia passare. Oltre i
+4000 Hz allarga anche lo <strong>spettro</strong>, fino a 5000 Hz.</p>
 <h2 id="q65-pile-up-dxpedition-eme"><a name="q65-pile-up-dxpedition-eme"></a><span
 class="header-section-number">23.3</span> Q65 Pile-up (DXpedition
 EME)</h2>
@@ -11432,7 +11469,17 @@ con i nominativi (q3), che resta quella di prima. Le finestre strette di
 <p><strong>Quanto costa.</strong> Circa un secondo di calcolo in più per
 periodo quando non si decodifica niente, di più su un PC lento: se lì le
 decodifiche arrivano tardi, spegnila.</p>
-<h2 id="finestra-eme"><a name="finestra-eme"></a><span class="header-section-number">23.6</span>
+<h2 id="echo-snr-piu-giusto-con-echi-forti"><a name="echo-snr-piu-giusto-con-echi-forti"></a><span
+class="header-section-number">23.6</span> Echo: SNR più giusto con echi
+forti</h2>
+<p>Nel modo <strong>Echo</strong> l’SNR degli echi forti ora è molto più
+vicino al vero. Prima si leggeva troppo basso: con echi stretti circa 1
+dB in meno a 0 dB e circa 6 dB in meno a +10 dB. Se il valore letto è
+sotto −12 dB non cambia niente. Con echi forti è quindi normale leggere
+un valore più alto di prima. Usa un filtro della radio largo: se è
+stretto quanto l’allargamento dell’eco (colonna Width), l’SNR si legge
+troppo alto, anche più di prima.</p>
+<h2 id="finestra-eme"><a name="finestra-eme"></a><span class="header-section-number">23.7</span>
 Finestra EME</h2>
 <p><strong>Accessori › EME › Finestra EME…</strong> (dai 50 MHz in su;
 in HF dice «L’EME è per i 50 MHz e oltre»). Il titolo è «EME – finestra
@@ -11456,7 +11503,7 @@ finestra <strong>Accessori › EME › Dati Astronomici</strong>.</li>
 </ul>
 <p>Gli spot arrivano dal DX cluster: collegalo prima (vedi «DX cluster»
 più avanti), altrimenti la tabella resta vuota.</p>
-<h2 id="chat-eme"><a name="chat-eme"></a><span class="header-section-number">23.7</span> Chat
+<h2 id="chat-eme"><a name="chat-eme"></a><span class="header-section-number">23.8</span> Chat
 EME</h2>
 <p><strong>Accessori › EME › Apri la chat EME (emechat.com)</strong>
 apre nel browser Edge la pagina di emechat.com della banda su cui sei
@@ -11467,14 +11514,14 @@ Ripara Edge / WebView2…</strong>: reinstalla il runtime WebView2 e
 controlla Edge. Chiede i diritti di amministratore e gira in una
 finestra a parte.</p>
 <h2 id="temperature-di-rumore"><a name="temperature-di-rumore"></a><span
-class="header-section-number">23.8</span> Temperature di rumore</h2>
+class="header-section-number">23.9</span> Temperature di rumore</h2>
 <p><strong>Accessori › EME › Temperature di rumore EME…</strong>: la
 temperatura di rumore del sistema (Trx, in kelvin) per banda. Di serie
 80 K, come in WSJT-X e MSHV (60 K sui 70 cm, 40 K sui 23 cm). Alzala
 sulle bande più alte per avere un Dgrd più preciso nella finestra Dati
 Astronomici.</p>
 <h2 id="log-per-il-contest-arrl-eme"><a name="log-per-il-contest-arrl-eme"></a><span
-class="header-section-number">23.9</span> Log per il contest ARRL
+class="header-section-number">23.10</span> Log per il contest ARRL
 EME</h2>
 <p><strong>File › Log ▸ Esporta il log Cabrillo ARRL EME …</strong>
 prepara il Cabrillo del contest: unisce più log ADIF (un QSO presente
@@ -14099,23 +14146,24 @@ NBMODES riprova più tardi.</li>
 trasmissione né sopra un’altra finestra di dialogo, e non prende la
 tastiera: un Invio battuto durante un QSO non installa niente.
 <ul>
-<li><strong>Installa ora</strong>: l’aggiornamento parte appena la
-stazione è ferma (niente TX, <strong>Abilita TX</strong> e Accorda
-spenti, nessuna finestra di dialogo né <strong>Log QSO</strong> aperta,
-nessuna importazione di QSO in corso) per almeno <strong>2
-minuti</strong> di fila. Dalla 1.13 devono stare fermi anche
-<strong>mouse e tastiera</strong>; un minuto prima compare un avviso, e
-basta muovere il mouse per rimandare. Se <strong>MAP65</strong> o
-<strong>QMAP</strong> sono aperti dalla cartella di NBMODES,
-l’aggiornamento aspetta che tu li chiuda. Poi NBMODES si riavvia con la
-stessa radio e gli stessi parametri. Prima di copiare, i file che
-vengono sostituiti si mettono da parte nella cartella
-<code>.nbm-old</code> dentro l’installazione: se la copia si ferma a
-metà (per esempio un antivirus blocca un file), si rimette la versione
-di prima e NBMODES riparte com’era. La copia di riserva si cancella da
-sola al primo avvio riuscito della versione nuova. Se sul disco non c’è
-abbastanza spazio, l’aggiornamento non parte e la barra di stato dice
-quanti MB servono.</li>
+<li><strong>Installa ora</strong>: a stazione ferma NBMODES si chiude e
+si riavvia <strong>subito</strong> (prima aspettava due minuti con mouse
+e tastiera fermi). Se trasmetti, se <strong>Abilita TX</strong> è acceso
+o se c’è un’altra finestra aperta, un avviso dice che cosa fare: spegni
+<strong>Abilita TX</strong>, chiudi le finestre e premi <strong>Installa
+ora</strong> in <strong>Aiuto › Aggiornamenti automatici…</strong> Se
+invece lasci stare, l’aggiornamento parte da solo dopo 2 minuti con
+stazione, mouse e tastiera fermi, con un avviso un minuto prima. Se
+<strong>MAP65</strong> o <strong>QMAP</strong> sono aperti dalla
+cartella di NBMODES, l’aggiornamento aspetta che tu li chiuda. Poi
+NBMODES si riavvia con la stessa radio e gli stessi parametri. Prima di
+copiare, i file che vengono sostituiti si mettono da parte nella
+cartella <code>.nbm-old</code> dentro l’installazione: se la copia si
+ferma a metà (per esempio un antivirus blocca un file), si rimette la
+versione di prima e NBMODES riparte com’era. La copia di riserva si
+cancella da sola al primo avvio riuscito della versione nuova. Se sul
+disco non c’è abbastanza spazio, l’aggiornamento non parte e la barra di
+stato dice quanti MB servono.</li>
 <li>La cartella <code>.nbm-old</code> resta <strong>fino al primo avvio
 riuscito</strong> della versione nuova: quando NBMODES è aperto da
 almeno un minuto con la finestra principale e senza messaggi di errore,
@@ -16762,7 +16810,8 @@ Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT;
 Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW;
 Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG;
 Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA;
-Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX.</p>
+Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino,
+IK6BFH.</p>
 <p><strong>Idee per il QO-100</strong>: PA1HD (frequenza RX nel log
 calcolata con l’audio RX, frequenza TX nella finestra Log QSO; idee
 riscritte per NBMODES).</p>

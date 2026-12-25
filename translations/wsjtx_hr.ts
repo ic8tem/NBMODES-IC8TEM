@@ -17924,6 +17924,10 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <translation>T/R razdoblje: crveno = odašiljanje, zeleno = moje razdoblje odašiljanja, sivo = prijem</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Uz uključeno «%1» zeleno i dok primam drugu postaju</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodiranja u zadnjem razdoblju</translation>
@@ -18941,12 +18945,12 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 je preuzet i provjeren (SHA-256).
 
-Instalirati sada? NBMODES se ponovno pokreće s istim radijem čim ne odašiljete i Omogući TX je isključen 2 minute.
+Instalirati sada? NBMODES se zatvara i odmah ponovno pokreće s istim radijem.
 
 Kasnije: bit ćete ponovno upitani pri sljedećem pokretanju.</translation>
     </message>
@@ -21632,8 +21636,12 @@ Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara 
         <translation>Postaje koje me primaju (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta: znak postaje, pojas, dB, udaljenost, država, prije koliko minuta. Čita PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta: znak postaje, pojas, vrsta rada, dB, udaljenost, azimut, država, lokator, prije koliko minuta. Za razvrstavanje kliknite zaglavlje stupca. Čita PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kliknite za razvrstavanje po ovom stupcu; kliknite ponovno za obrnuti redoslijed.</translation>
     </message>
     <message>
         <source>Band</source>
@@ -21940,8 +21948,8 @@ Uvoz radi u pozadini i ne zaustavlja dekodiranje ni TX, ali na sporom računalu 
         <translation>AppImage: ažurirajte ga s AppImageUpdate ili Gear Lever</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Miš i tipkovnica također moraju mirovati: NBMODES vas upozori minutu prije ponovnog pokretanja.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 još nije instaliran: prestanite odašiljati, isključite „%2” i zatvorite ostale prozore, zatim pritisnite „%3” u „%4”.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

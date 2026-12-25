@@ -87,12 +87,12 @@ module q65
 ! bin (peso della somma e periodi dall'ultima pulizia), perche' si pulisce solo dove un chiamante e' stato decodificato
     logical :: windows=.false.,spectra_only=.false.
     logical :: list_done(0:1)=.false.          !su RX +- F Tol la lista ha gia' risposto alle finestre: periodo solo, media
-    integer :: read_count=-1                   !>=0: la ricerca normale con la lista forse non avrebbe risposto, e allora il
-    real :: read_hz(100)=0.                    !sincronismo piu' forte si prova, se non e' di una riga gia' letta (read_hz)
     logical :: singles_done=.true.             !i sincronismi di questo periodo da solo sono gia' stati provati
     integer, allocatable :: bin_weight(:,:),bin_count(:,:)
     character(len=37) :: history(100)
     complex, allocatable :: symbol_fft(:),analytic(:)
+    complex, allocatable :: analytic_full(:)       !voce 780: come analytic, ma fino a 6000 Hz; nasce solo se serve
+    logical :: full_valid=.false.
     logical :: bessel_on=.false.                   !voce 716: scelta del menu (NBM_Q65_BESSEL vale per le prove)
     logical :: bessel=.false.                      !voce 716: l'ultima decodifica riuscita viene dalla metrica di Bessel
     real, allocatable :: raw(:,:)                  !voce 716: spettri non lisciati (solo NBM_Q65_RAW=1)
@@ -190,12 +190,27 @@ subroutine q65_check_planning()
   q65_work%planning=npatience
   q65_work%spectra_valid=.false.
   q65_work%analytic_valid=.false.
+  q65_work%full_valid=.false.
 end subroutine
 
-subroutine q65_analytic(iwave,npts)
+logical function q65_above_cut(f0) result(above)
+
+! IC8TEM-Claude (25/12, voce 780): il tono piu' alto di un segnale con sincronismo a f0 (e con la deriva di adesso) passa i
+! 3000 Hz? Li' q65_analytic taglia, come WSJT-X: chi sta tutto sotto usa quel segnale, identico a prima.
+  real, intent(in) :: f0
+
+  above=f0 + 64.5*mode_q65*df + 0.5*abs(drift) .gt. 3000.0
+
+end function q65_above_cut
+
+subroutine q65_analytic(iwave,npts,full)
+
+! Senza full: analytic, fino a 3000 Hz. Con full (voce 780): analytic_full, fino a 6000 Hz, cioe' tutto quello che c'e'
+! nell'audio a 12000 campioni/s. Il segnale e' complesso a 6000 campioni/s: 0-6000 Hz ci stanno senza ripiegarsi.
   use fftw_tsan, only: wsjt_tsan_acquire_fftw, wsjt_tsan_release_fftw
   integer, intent(in) :: npts
   integer(c_int16_t), intent(in) :: iwave(npts)
+  logical, intent(in) :: full
   integer nfft2,flags
   real fac
   call q65_check_planning()
@@ -212,8 +227,11 @@ subroutine q65_analytic(iwave,npts)
      allocate(q65_work%analytic(0:npts-1))
      q65_work%analytic_length=npts
      q65_work%analytic_valid=.false.
+     if(allocated(q65_work%analytic_full)) deallocate(q65_work%analytic_full)
+     q65_work%full_valid=.false.
   endif
-  if(q65_work%analytic_valid) return
+  if(full .and. q65_work%full_valid) return
+  if(.not.full .and. q65_work%analytic_valid) return
   nfft2=npts/2
   flags=q65_fft_flags()
   if(q65_work%analytic_forward==0) then
@@ -229,11 +247,71 @@ subroutine q65_analytic(iwave,npts)
   fac=2.0/(32767.0*npts)
   q65_work%analytic=fac*iwave
   call sfftw_execute(q65_work%analytic_forward)
-  q65_work%analytic(nfft2/2+1:nfft2-1)=0.
+  if(full) then
+     call q65_limit_lines(q65_work%analytic,npts,nfft2/2+1,nfft2-1)
+  else
+     q65_work%analytic(nfft2/2+1:nfft2-1)=0.
+  endif
   q65_work%analytic(0)=0.5*q65_work%analytic(0)
   call sfftw_execute(q65_work%analytic_inverse)
-  q65_work%analytic_valid=.true.
+  q65_work%analytic_valid=.not.full
+  if(full) then
+     if(.not.allocated(q65_work%analytic_full)) allocate(q65_work%analytic_full(0:nfft2-1))
+     q65_work%analytic_full=q65_work%analytic(0:nfft2-1)
+     q65_work%full_valid=.true.
+  endif
 end subroutine
+
+subroutine q65_limit_lines(c,npts,k1,k2)
+
+! IC8TEM-Claude (25/12, voce 780, revisione): sopra i 3000 Hz il taglio toglieva anche le portanti. Senza taglio una molto
+! forte (da +27 dB) si sparge sui toni buoni piu' in basso, e righe che si leggevano si perdevano. Nello spettro di tutto
+! il periodo una portante sta in poche righe altissime, un Q65 no (100 righe per tono): ogni riga si ferma a 1000 volte il
+! livello mediano dei suoi 100 Hz. Un Q65 fino a circa +15 dB non viene toccato.
+  integer, intent(in) :: npts,k1,k2
+  complex, intent(inout) :: c(0:npts-1)
+  integer, parameter :: NPART=500
+  real, parameter :: TOP=1000.0
+  real part(NPART),level,p
+  integer nblock,j1,j2,step,n,j
+
+  nblock=npts/120                                !100 Hz
+  do j1=k1,k2,nblock
+     j2=min(k2,j1+nblock-1)
+     step=max(1,(j2-j1+1)/NPART)
+     n=0
+     do j=j1,j2,step
+        if(n.ge.NPART) exit
+        n=n+1
+        part(n)=real(c(j))**2 + aimag(c(j))**2
+     enddo
+     call pctile(part,n,50,level)
+     if(level.le.0.) cycle
+     do j=j1,j2
+        p=real(c(j))**2 + aimag(c(j))**2
+        if(p.gt.TOP*level) c(j)=c(j)*sqrt(TOP*level/p)
+     enddo
+  enddo
+
+end subroutine q65_limit_lines
+
+subroutine q65_blank_outside(s3,LL,f)
+
+! IC8TEM-Claude (25/12, voce 780): righe di s3 (da spec64, tono di sincronismo a f) fuori da 0-6000 Hz: li' lo spettro
+! ricomincia dall'altra parte e si leggerebbe l'audio di un'altra frequenza. Al livello medio del rumore non dicono niente.
+  integer, intent(in) :: LL
+  real, intent(inout) :: s3(LL,63)
+  real, intent(in) :: f
+  real, parameter :: NOISE=1.673                 !media del rumore quando il 45% delle celle sta sotto 1 (spec64)
+  real fi
+  integer i
+
+  do i=1,LL
+     fi=f + (i-65+mode_q65)*df
+     if(fi.lt.0.0 .or. fi.ge.6000.0) s3(i,:)=NOISE
+  enddo
+
+end subroutine q65_blank_outside
 
 subroutine q65_unpack(c77,nrx,decoded,success)
   use packjt77, only: unpack77
@@ -614,8 +692,6 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
 
 ! voce 564 (listed): se la lista ha gia' risposto non si prova altro qui, come quando risponde la ricerca qui sopra
   enough=listed
-  if(listed .and. q65_work%read_count.ge.0) enough=any(abs(q65_work%read_hz(1:q65_work%read_count)-f0)  &
-       .le.(0.5*mode_q65+1.1)*df)
   if(idec.lt.0 .and. (iavg.eq.0 .or. iavg.eq.2) .and. .not.enough) then
      call q65_dec_q012(s3,LL,snr2,dat4,idec,decoded)
   endif
@@ -1437,6 +1513,21 @@ subroutine q65_s1_to_s3(s1,iz,jz,ipk,jpk,LL,mode_q65,sync,s3)
 
   i1=i0+ipk-64 + mode_q65
   i2=i1+LL-1
+! IC8TEM-Claude (25/12, voce 780): se la finestra passa il bordo alto (5000 Hz) prima non si copiava niente e il segnale era
+! perso. Si copia quello che c'e'; ai toni piu' alti si da' il livello medio, che per il decoder non dice niente
+  if(i1.ge.1 .and. i2.gt.iz .and. i1+LL/2.le.iz) then
+     nin=iz-i1+1
+     n=0
+     j=j0+jpk-7
+     do k=1,85
+        j=j+8
+        if(sync(k).gt.0.0) cycle
+        n=n+1
+        if(j.lt.1 .or. j.gt.jz) cycle
+        s3(-64:nin-65,n)=s1(i1:iz,j)
+        s3(nin-64:LL-65,n)=sum(s1(i1:iz,j))/nin
+     enddo
+  endif
   if(i1.ge.1 .and. i2.le.iz) then
      j=j0+jpk-7
      n=0

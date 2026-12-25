@@ -14480,6 +14480,10 @@ NBMODES ho môže vypnúť cez CAT (Hamlib: IC-7300, IC-9700, IC-7610 a iné rá
         <translation>Perióda T/R: červená = vysielam, zelená = moja vysielacia perióda, sivá = príjem</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Pri zapnutom „%1“ zelená aj počas príjmu druhej stanice</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekódovania v poslednej perióde</translation>
@@ -19298,19 +19302,19 @@ Import beží na pozadí a nezastaví dekódovanie ani TX, ale na pomalom PC mô
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 je stiahnutý a overený (SHA-256).
 
-Nainštalovať teraz? NBMODES sa reštartuje s rovnakým rádiom, keď práve nevysielate a Povoliť TX je 2 minúty vypnuté.
+Nainštalovať teraz? NBMODES sa zatvorí a hneď sa reštartuje s rovnakým rádiom.
 
 Neskôr: pri ďalšom spustení sa opýtame znova.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Aj myš a klávesnica musia byť v pokoji: NBMODES vás minútu pred reštartom upozorní.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 ešte nie je nainštalovaný: prestaňte vysielať, vypnite „%2“ a zatvorte ostatné okná, potom stlačte „%3“ v „%4“.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21928,8 +21932,13 @@ Značka, SNR v dB, vzdialenosť alebo krajina, pred koľkými minútami. ⧉ otv
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Všetky stanice, ktoré vás prijali za posledných 30 minút: značka, pásmo, dB, vzdialenosť, krajina, pred koľkými minútami. Číta PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Všetky stanice, ktoré vás prijali za posledných 30 minút: značka, pásmo, režim, dB, vzdialenosť, azimut, krajina, lokátor, pred koľkými minútami. Kliknutím na záhlavie stĺpca zoradíte. Číta PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kliknutím zoradíte podľa tohto stĺpca; ďalším kliknutím poradie obrátite.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

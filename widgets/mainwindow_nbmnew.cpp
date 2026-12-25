@@ -3,13 +3,14 @@
 //   N7 chi mi sente (PSK Reporter), N8 avviso tropo/Es, R12 rotore (rotctld), L7 invio log a QRZ/Club Log,
 //   U8 profili di stazione. Tutto si accende dai menu; niente rete finche' non lo accende l'utente.
 #include "mainwindow.h"
-#include <limits>
+#include <memory>
 #include "NbmMenuTips.hpp"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
 #include "widgets/NbmWhoHearsMe.hpp"
 #include "widgets/NbmPskHeard.hpp"
 #include "widgets/nbm_heard_list.hpp"
+#include "widgets/nbm_heard_table.hpp"
 #include "widgets/NbmTropoAlert.hpp"
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmStationWindow.hpp"
@@ -40,7 +41,6 @@
 #include <QVBoxLayout>
 #include <QComboBox>
 #include <QToolButton>
-#include <QTreeWidget>
 #include <QHash>
 
 extern "C" void azdist_ (char * MyGrid, char * HisGrid, double * utch, int * nAz, int * nEl,
@@ -91,7 +91,7 @@ void MainWindow::nbmSetupNewFeatures ()
   {
     auto * a = new QAction {tr ("Stations receiving me (PSK Reporter)…"), this};
     a->setObjectName (QStringLiteral ("nbmActHeardList"));
-    a->setToolTip (tr ("Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter."));
+    a->setToolTip (tr ("Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter."));
     connect (a, &QAction::triggered, this, [this] {nbmHeardWindow ();});
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addAction (a);
     else menuBar ()->addAction (a);
@@ -120,6 +120,7 @@ void MainWindow::nbmSetupNewFeatures ()
                 e.snr = d.snr;
                 e.freq = rx + d.hzOff;
                 e.t = now - d.minAgo * 60 - 10;
+                e.mode = d.minAgo % 3 ? QStringLiteral ("FT8") : QStringLiteral ("FT4");   // voce 782
                 v << e;
               }
           }
@@ -480,15 +481,19 @@ void MainWindow::nbmHeardEnrich ()
   if (st.gen == doneGen && myGrid == doneGrid) return;
   doneGen = st.gen;
   doneGrid = myGrid;
-  QHash<QString, int> kmOf;   // stesso locatore, stesso calcolo
+  QHash<QString, QPair<int, int>> placeOf;   // stesso locatore, stesso calcolo (voce 782: anche il puntamento)
   for (auto& e : st.entries)
     {
       e.band = m_config.bands ()->find (Frequency (e.freq));
-      auto const it = kmOf.constFind (e.grid);
-      if (it != kmOf.cend ()) {e.km = *it; continue;}
-      int km = 0;
-      e.km = nbmGridDistAz (e.grid, &km, nullptr) ? km : -1;
-      kmOf.insert (e.grid, e.km);
+      auto it = placeOf.constFind (e.grid);
+      if (it == placeOf.cend ())
+        {
+          int km = 0, az = 0;
+          bool const ok = nbmGridDistAz (e.grid, &km, &az);
+          it = placeOf.insert (e.grid, ok ? qMakePair (km, az) : qMakePair (-1, -1));
+        }
+      e.km = it->first;
+      e.az = it->second;
     }
 }
 
@@ -501,25 +506,18 @@ QString MainWindow::nbmHeardWhere (QString const& call, int km) const
 
 namespace
 {
-  // colonne numeriche ordinate per numero, non per testo («—» = sconosciuto, in fondo)
-  class NbmHeardItem final : public QTreeWidgetItem
+  // voce 782: spostando o ridimensionando la finestra parte il timer che salva (solo il timer: niente impostazioni in uscita)
+  class NbmHeardGeometry final : public QObject
   {
   public:
-    using QTreeWidgetItem::QTreeWidgetItem;
-    bool operator< (QTreeWidgetItem const& o) const override
+    NbmHeardGeometry (QTimer * later, QObject * parent) : QObject {parent}, later_ {later} {}
+    bool eventFilter (QObject * o, QEvent * e) override
     {
-      int const c = treeWidget () ? treeWidget ()->sortColumn () : 0;
-      auto const a = data (c, Qt::UserRole), b = o.data (c, Qt::UserRole);
-      // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): km = -1 (senza locatore) va in fondo, non in cima
-      if (a.isValid () && b.isValid ())
-        {
-          qlonglong x = a.toLongLong (), y = b.toLongLong ();
-          if (x < 0) x = std::numeric_limits<qlonglong>::max ();
-          if (y < 0) y = std::numeric_limits<qlonglong>::max ();
-          return x < y;
-        }
-      return text (c) < o.text (c);
+      if (e->type () == QEvent::Resize || e->type () == QEvent::Move) later_->start ();
+      return QObject::eventFilter (o, e);
     }
+  private:
+    QTimer * later_;
   };
 }
 
@@ -532,7 +530,7 @@ void MainWindow::nbmHeardWindow ()
       m_nbmHeardWin->setProperty ("nbmWindow", true);   // sfondo del tema (vedi NbmTheme)
       m_nbmHeardWin->setAttribute (Qt::WA_StyledBackground);
       m_nbmHeardWin->setWindowTitle (tr ("Stations receiving me (PSK Reporter)"));
-      m_nbmHeardWin->resize (560, 420);
+      if (!m_nbmHeardWin->restoreGeometry (m_settings->value ("NBM/Heard/Geometry").toByteArray ())) m_nbmHeardWin->resize (820, 460);
       auto * v = new QVBoxLayout {m_nbmHeardWin};
       auto * top = new QHBoxLayout;
       auto * bandBox = new QComboBox {m_nbmHeardWin};
@@ -541,23 +539,36 @@ void MainWindow::nbmHeardWindow ()
       top->addWidget (bandBox);
       top->addStretch (1);
       v->addLayout (top);
-      auto * tree = new QTreeWidget {m_nbmHeardWin};
+      // IC8TEM-Claude (25/12, voce 782, IK6BFH Paolino: «tabellare con distanze puntamento e livello di ricezione»; IC8TEM:
+      // «ordinabile per le varie colonne»): tabella in widgets/nbm_heard_table.hpp. Ordine e larghezze restano salvati
+      auto * tree = new nbm::heard::TableView {{tr ("Callsign"), tr ("Band"), tr ("Mode"), QStringLiteral ("dB"), tr ("Distance"), tr ("Azimuth"),
+                                                tr ("Country"), tr ("Locator"), tr ("Minutes ago")},
+                                               tr ("Click to sort by this column; click again to reverse the order."), m_nbmHeardWin};
       tree->setObjectName ("nbmHeardTree");
-      tree->setColumnCount (7);
-      tree->setHeaderLabels ({tr ("Callsign"), tr ("Band"), QStringLiteral ("dB"), tr ("Distance"), tr ("Country"), tr ("Locator"), tr ("Minutes ago")});
-      tree->setRootIsDecorated (false);
-      tree->setUniformRowHeights (true);
-      tree->setSortingEnabled (true);
-      tree->sortByColumn (6, Qt::AscendingOrder);   // dalla piu' recente; clic sull'intestazione per la distanza o i dB
-      tree->header ()->setSectionResizeMode (QHeaderView::ResizeToContents);
-      tree->header ()->setSectionResizeMode (4, QHeaderView::Stretch);   // il paese prende lo spazio libero
-      tree->header ()->setStretchLastSection (false);
+      tree->restoreLayoutState (m_settings->value ("NBM/Heard/Columns").toByteArray ());
+      {
+        auto const save = [this, tree] {
+            m_settings->setValue ("NBM/Heard/Columns", tree->layoutState ());
+            m_settings->setValue ("NBM/Heard/Geometry", m_nbmHeardWin->saveGeometry ());
+          };
+        // trascinando un bordo arrivano decine di segnali: si salva mezzo secondo dopo l'ultimo
+        auto * later = new QTimer {m_nbmHeardWin};
+        later->setSingleShot (true);
+        later->setInterval (500);
+        connect (later, &QTimer::timeout, m_nbmHeardWin, save);
+        m_nbmHeardWin->installEventFilter (new NbmHeardGeometry {later, m_nbmHeardWin});
+        connect (tree->header (), &QHeaderView::sectionResized, later, [later] (int, int, int) {later->start ();});
+        connect (tree->header (), &QHeaderView::sectionMoved, m_nbmHeardWin, [save] (int, int, int) {save ();});
+        connect (tree->header (), &QHeaderView::sortIndicatorChanged, m_nbmHeardWin, [save] (int, Qt::SortOrder) {save ();});
+      }
       v->addWidget (tree, 1);
       auto * status = new QLabel {m_nbmHeardWin};
       status->setObjectName ("nbmHeardStatus");
       status->setWordWrap (true);
       v->addWidget (status);
-      auto refresh = [this, tree, bandBox, status] {
+      struct Countries {quint32 gen {0}; QHash<QString, QString> of;};
+      auto countries = std::make_shared<Countries> ();
+      auto refresh = [this, tree, bandBox, status, countries] {
           if (!m_nbmHeardWin || !m_nbmHeardWin->isVisible ()) return;
           nbmHeardEnrich ();
           auto const& st = nbm::heard::store ();
@@ -581,28 +592,27 @@ void MainWindow::nbmHeardWindow ()
               }
           }
           auto const rows = nbm::heard::pick (st.entries, nowS, 30 * 60, bandBox->currentData ().toString (), false, 0);
-          tree->setUpdatesEnabled (false);
-          tree->setSortingEnabled (false);
-          tree->clear ();
+          // paese: si cerca una volta per nominativo e per risposta di PSK Reporter, non ogni minuto
+          if (countries->gen != st.gen) {countries->of.clear (); countries->gen = st.gen;}
+          auto const myGrid = m_config.my_grid ().left (6).toUpper ();
+          QVector<nbm::heard::TableRow> table;
+          table.reserve (rows.size ());
           for (auto const& e : rows)
             {
-              auto * it = new NbmHeardItem {tree};
-              int const min = nbm::heard::minutesAgo (nowS, e.t);
-              it->setText (0, e.call);
-              it->setText (1, e.band);
-              it->setText (2, QString::number (e.snr));
-              it->setData (2, Qt::UserRole, e.snr);
-              it->setText (3, e.km >= 0 ? QStringLiteral ("%1 km").arg (e.km) : QStringLiteral ("—"));
-              it->setData (3, Qt::UserRole, e.km);
-              auto const country = m_nbmWho && m_nbmWho->countryOf ? m_nbmWho->countryOf (e.call) : QString {};
-              it->setText (4, country.isEmpty () ? QStringLiteral ("—") : country);
-              it->setText (5, e.grid);
-              it->setText (6, QString::number (min));
-              it->setData (6, Qt::UserRole, nowS - e.t);
-              for (int c : {2, 3, 6}) it->setTextAlignment (c, Qt::AlignRight | Qt::AlignVCenter);
+              nbm::heard::TableRow r;
+              r.e = e;
+              if (r.e.km < 0 && myGrid.size () >= 4 && r.e.grid == myGrid) r.e.km = 0;   // stesso locatore: 0 km, nessun puntamento
+              auto it = countries->of.constFind (e.call);
+              if (it != countries->of.cend ()) r.country = *it;
+              else
+                {
+                  // vuoto = cty.dat non ancora letto (finestra aperta all'avvio): non si ricorda, si ricerca al giro dopo
+                  if (m_nbmWho && m_nbmWho->countryOf) r.country = m_nbmWho->countryOf (e.call);
+                  if (!r.country.isEmpty ()) countries->of.insert (e.call, r.country);
+                }
+              table << r;
             }
-          tree->setSortingEnabled (true);
-          tree->setUpdatesEnabled (true);
+          tree->setRows (table, nowS, m_config.miles ());
           bool const underline = m_settings->value ("NBM/PskUnderline", true).toBool ();
           QString s = !st.fetchedS
             ? (QStandardPaths::isTestModeEnabled () ? tr ("No PSK Reporter data in test mode.") : tr ("Waiting for PSK Reporter…"))

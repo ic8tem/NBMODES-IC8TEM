@@ -60,3 +60,48 @@ subroutine echo_snr(sa,sb,fspread,blue,red,snrdb,db_err,fpeak,snr_detect)
 
   return
 end subroutine echo_snr
+
+subroutine echo_snr_strong(sb,sw,fspread,snrdb)
+
+! IC8TEM-Claude (25/12, voce 778): corregge l'SNR degli echi forti.
+!   sb      spettro medio senza finestra, come in echo_snr (da' il segnale)
+!   sw      lo stesso con la finestra, stesso livello di rumore (da' il rumore)
+!   snrdb   in ingresso il valore di echo_snr, in uscita quello corretto
+! Il rumore si misura dove lo misura echo_snr. 5 Hz piu' in la' ci sono meno
+! code dell'eco, ma con un filtro stretto della radio anche meno rumore, e si
+! leggerebbe troppo alto: percio' si scende al massimo di quanto spiegano code
+! pari a TAIL della potenza dell'eco, e mai piu' di 5 dB (0.3). Con filtri
+! larghi quanto l'eco il valore resta comunque troppo alto, come prima e piu'.
+! Se il valore letto e' sotto SLOW dB resta quello di sempre, identico. Da SLOW
+! a SHIGH si passa gradualmente dall'uno all'altro.
+! Limite: un'eco molto piu' larga di fspread si legge ancora bassa.
+
+  parameter (NZ=4096)
+  parameter (SLOW=-12.0,SHIGH=-8.0,TAIL=0.005)
+  real sb(NZ)
+  real sw(NZ)
+
+  if(.not.(snrdb.gt.SLOW)) return
+  df=12000.0/32768.0
+  wh=0.5*fspread+10.0
+  nh=nint(wh/df)
+  n1=nint((wh+5.0)/df)                       !Outer noise: from n1+1 to n1+nh bins
+  n2=n1+nh
+  ic=2048                                    !1500 Hz
+  if(n2.gt.ic-1) return
+
+  base=0.5*(sum(sw(ic-2*nh:ic-nh-1)) + sum(sw(ic+nh+1:ic+2*nh)))/nh
+  psig=sum(sb(ic-nh:ic+nh)-base)
+  outer=0.5*(sum(sw(ic-n2:ic-n1-1)) + sum(sw(ic+n1+1:ic+n2)))/nh
+  if(outer.lt.base) base=max(outer,0.3*base,  &
+       base-0.5*TAIL*max(psig,0.0)/nh)
+  if(.not.(base.gt.0.)) return
+  psig=sum(sb(ic-nh:ic+nh)/base-1.0)
+  if(.not.(psig.gt.0.)) return
+  snrnew=db(psig/(2500.0/df))
+  if(snrnew.le.snrdb) return                 !Leakage only lowers the value
+  w=min(1.0,(snrdb-SLOW)/(SHIGH-SLOW))
+  snrdb=(1.0-w)*snrdb + w*snrnew
+
+  return
+end subroutine echo_snr_strong

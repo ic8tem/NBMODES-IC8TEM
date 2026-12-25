@@ -53,6 +53,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ1KGY | Carlo | prova del CAT: «Test CAT» lento rispetto ad altri programmi, prova PTT riuscita | 556 |
 | I5MZY | Massimo | riflessione sugli aerei (aircraft scatter) in 2 QSO, con il segnale passato da -21 a -15 quando NBMODES segnalava l'aereo sulla tratta; MSK144 su un PC con Q8200 e Windows 7 a 64 bit, dove gira bene; con Windows a 32 bit non andava bene | 556 |
 | CE3SX | Felipe | pulsante «Pulisci DX» in tutte le viste, pillole delle bande tolte che restavano (QO-100), linee e ora della cascata a scelta, Tx1 saltato che tornava dopo Esc | 655-658 |
+| IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione | 782 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
@@ -61,7 +62,7 @@ Non sono tester: sono citati per il codice o per le idee prese dai loro programm
 - Base e modi digitali: K1JT, K9AN, G4WJS e il WSJT Development Group (WSJT-X); IU8LMC e 9H1SR (idee da Decodium); IV3NWV (SuperFox).
 - Programmi da cui vengono codice o idee: JTDX (UA3DJY e collaboratori), MSHV (LZ2HV), JTSkimmer (VE3NEA), WSJT-Z (SQ9FVE), F5UKW (idee della Caccia W&P+), JTDX-VU e mshv-macos-port (VU2CPL), DG2YCB, IZ6NNH, FSK441-PLUS (GW4WND), Club Log Universal Listener (IK2JUB), Linrad (SM5BSZ).
 - Filtri «ZAP» e «NB2» della riga Segnale (voce 467, solo idee, codice scritto per NBMODES): NB2 da WDSP (Warren Pratt, NR0V), con il «con e senza» di MSHV-IC8TEM (IC8TEM, su MSHV di LZ2HV) e la riparazione a predizione lineare come in UHSDR (Michael Wild, DL2FW); ZAP dallo ZAP del vecchio WSJT (K1JT e WSJT Development Group).
-- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voci 443 e 404), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4).
+- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voci 443 e 404), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4), OZ9AAR (dal suo programma Q65Live: 777 fatta, 778-781 in lavorazione).
 
 ## Non sono in questo elenco
 

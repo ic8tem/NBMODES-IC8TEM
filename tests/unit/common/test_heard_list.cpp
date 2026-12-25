@@ -49,6 +49,10 @@ private Q_SLOTS:
     QCOMPARE (v[0].freq, qint64 (14075123));
     QCOMPARE (v[0].t, qint64 (1700000000));
     QCOMPARE (v[0].km, -1);
+    // voce 782: modo, e livello assente distinto da 0 dB
+    QCOMPARE (v[0].mode, QStringLiteral ("FT8"));
+    QVERIFY (v[0].hasSnr);
+    QVERIFY (v[1].mode.isEmpty ());
     QVERIFY (v[1].grid.isEmpty ());
     QVERIFY (nbm::heard::parse ("non e' xml").isEmpty ());
   }
@@ -61,6 +65,15 @@ private Q_SLOTS:
     QCOMPARE (calls (v), (QStringList {"K1ABC", "G4XYZ"}));
     QCOMPARE (v[1].snr, -12);      // la ricezione piu' recente, non la migliore
     QCOMPARE (v[1].km, 1700);      // la distanza nota della stessa stazione resta
+    // voce 782: con la distanza restano anche puntamento e locatore
+    {
+      auto a = mk ("G4XYZ", now - 1200, -3, 1700);
+      a.az = 320;
+      a.grid = QStringLiteral ("IO91");
+      auto const x = nbm::heard::pick ({a, mk ("G4XYZ", now - 360, -12)}, now, 1800, {}, false, 0);
+      QCOMPARE (x[0].az, 320);
+      QCOMPARE (x[0].grid, QStringLiteral ("IO91"));
+    }
     // a pari ora vince il segnale migliore
     auto const w = nbm::heard::pick ({mk ("G4XYZ", now - 60, -15), mk ("G4XYZ", now - 60, -2)}, now, 1800, {}, false, 0);
     QCOMPARE (w.size (), 1);

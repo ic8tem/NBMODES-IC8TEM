@@ -629,8 +629,9 @@ stanja. S <strong>☰ › Pogled › Izgled › Iscrtavanje vodopada i spektra
 pokušava s GPU-om; s <strong>Uvijek s GPU-om</strong> ostaje na
 GPU-u.</li>
 <li><strong>Povijest okna</strong>: na računalima s 4 GB RAM-a ili manje
-okna dekodiranja čuvaju zadnjih 2000 redova (u 32-bitnoj inačici
-uvijek), da memorija ne raste u dugim sesijama.</li>
+okna dekodiranja čuvaju zadnjih 1000 redova (2000 do 1.13; u 32-bitnoj
+inačici s više od 4 GB ima ih 2000), da memorija ne raste u dugim
+sesijama.</li>
 <li><strong>Brži CALL3.TXT</strong>: čita se u djeliću sekunde, kasna
 faza ne drži njegovu drugu kopiju u memoriji, a datoteka se sprema
 najviše jednom na sat i pri zatvaranju.</li>
@@ -1786,15 +1787,14 @@ rotator</h1>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
 class="header-section-number">16.1</span> Aircraft scatter</h2>
 <p><strong>Dodaci › Aircraft scatter</strong>: od 144 MHz naviše, s
-lokatorom DX-a, NBMODES čita položaje zrakoplova (airplanes.live,
-rezervno OpenSky) i upozorava vas kad zrakoplov prijeđe zajednički
-volumen. Skočni prozor prikazuje zrakoplov, visinu (FL i metri), početak
-i trajanje prozora te Doppler. Opcije isključuju zrakoplove ispod vašeg
+lokatorom DX-a, NBMODES čita položaje zrakoplova (adsb.fi, rezervno
+OpenSky) i upozorava vas kad zrakoplov prijeđe zajednički volumen.
+Skočni prozor prikazuje zrakoplov, visinu (FL i metri), početak i
+trajanje prozora te Doppler. Opcije isključuju zrakoplove ispod vašeg
 horizonta i one s prevelikim kutom dolaska; prozore možete poslati DX-u
 preko KST-a. Prozor <strong>☰ › Alati › Aircraft data (exchange with
 the services)…</strong> (podaci o zrakoplovima, razmjena sa servisima)
-prikazuje svaku razmjenu s airplanes.live, VHF e Superiori i
-OpenSky.</p>
+prikazuje svaku razmjenu s adsb.fi, VHF e Superiori i OpenSky.</p>
 <h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">16.2</span> KST
 chat</h2>
 <p><strong>Dodaci › Chat &amp; Cluster › KST chat…</strong>: ON4KST
@@ -2219,7 +2219,7 @@ Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
-Felipe, CE3SX</li>
+Felipe, CE3SX · Paolino, IK6BFH</li>
 </ul>
 <p>i svim radioamaterima koji isprobavaju testne inačice i šalju svoje
 dnevnike.</p>

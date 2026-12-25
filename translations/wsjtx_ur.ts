@@ -14479,6 +14479,10 @@ NBMODES اسے CAT کے ذریعے بند کر سکتا ہے (Hamlib: IC-7300، 
         <translation>T/R پیریڈ: سرخ = ٹرانسمٹ، سبز = میرا ٹرانسمٹ پیریڈ، سرمئی = وصولی</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>«%1» آن ہو تو دوسرے اسٹیشن کی وصولی کے دوران بھی سبز</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>آخری پیریڈ میں ڈی کوڈز</translation>
@@ -19296,19 +19300,19 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 ڈاؤن لوڈ اور تصدیق شدہ ہے (SHA-256)۔
 
-ابھی انسٹال کریں؟ جیسے ہی آپ ٹرانسمٹ نہ کر رہے ہوں اور TX فعال 2 منٹ سے آف ہو، NBMODES اسی ریڈیو کے ساتھ دوبارہ شروع ہوگا۔
+ابھی انسٹال کریں؟ NBMODES بند ہو کر اسی ریڈیو کے ساتھ فوراً دوبارہ شروع ہوگا۔
 
 بعد میں: اگلی شروعات پر دوبارہ پوچھا جائے گا۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>ماؤس اور کی بورڈ بھی ساکن ہونے چاہئیں: دوبارہ شروع ہونے سے ایک منٹ پہلے NBMODES خبردار کرتا ہے۔</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 ابھی انسٹال نہیں ہوا: ٹرانسمٹ کرنا بند کریں، «%2» آف کریں اور دوسری ونڈوز بند کریں، پھر «%4» میں «%3» دبائیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21926,8 +21930,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>پچھلے 30 منٹ میں آپ کو وصول کرنے والی ہر اسٹیشن: کال سائن، بینڈ، dB، فاصلہ، ملک، کتنے منٹ پہلے۔ PSK Reporter پڑھتا ہے۔</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>پچھلے 30 منٹ میں آپ کو وصول کرنے والی ہر اسٹیشن: کال سائن، بینڈ، موڈ، dB، فاصلہ، ازیمتھ، ملک، لوکیٹر، کتنے منٹ پہلے۔ ترتیب دینے کے لیے کالم کی سرخی پر کلک کریں۔ PSK Reporter پڑھتا ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>اس کالم کے مطابق ترتیب دینے کے لیے کلک کریں؛ ترتیب الٹنے کے لیے دوبارہ کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

@@ -17917,6 +17917,10 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <translation>T/R periyodu: kırmızı = gönderiyor, yeşil = benim gönderme periyodum, gri = alış</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>«%1» açıkken karşı istasyonu alırken de yeşil</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Son periyottaki çözümler</translation>
@@ -18934,12 +18938,12 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 indirildi ve doğrulandı (SHA-256).
 
-Şimdi kurulsun mu? NBMODES, siz yayın yapmadığınız ve TX Etkinleştir 2 dakika kapalı kaldığı anda aynı telsizle yeniden başlar.
+Şimdi kurulsun mu? NBMODES kapanır ve aynı telsizle hemen yeniden başlar.
 
 Daha sonra: bir sonraki açılışta yeniden sorulacak.</translation>
     </message>
@@ -21625,8 +21629,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>Beni alan istasyonlar (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Sizi son 30 dakikada alan her istasyon: çağrı işareti, bant, dB, mesafe, ülke, kaç dakika önce. PSK Reporter&apos;ı okur.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Sizi son 30 dakikada alan her istasyon: çağrı işareti, bant, mod, dB, mesafe, azimut, ülke, lokatör, kaç dakika önce. Sıralamak için bir sütun başlığına tıklayın. PSK Reporter&apos;ı okur.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Bu sütuna göre sıralamak için tıklayın; sırayı tersine çevirmek için yeniden tıklayın.</translation>
     </message>
     <message>
         <source>Band</source>
@@ -21931,8 +21939,8 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <translation>AppImage: AppImageUpdate veya Gear Lever ile güncelleyin</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Fare ve klavye de hareketsiz olmalı: NBMODES yeniden başlamadan bir dakika önce uyarır.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 henüz kurulmadı: yayını durdurun, «%2» seçeneğini kapatın ve diğer pencereleri kapatın, sonra «%4» içinde «%3» düğmesine basın.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

@@ -14273,19 +14273,19 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 je prenesen in preverjen (SHA-256).
 
-Namestim zdaj? NBMODES se z isto postajo znova zažene takoj, ko 2 minuti ne oddajate in je Omogoči TX izklopljen.
+Namestim zdaj? NBMODES se zapre in takoj znova zažene z isto postajo.
 
 Pozneje: ob naslednjem zagonu boste znova vprašani.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mirovati morata tudi miška in tipkovnica: NBMODES vas opozori minuto pred vnovičnim zagonom.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 še ni nameščen: prenehajte oddajati, izklopite »%2« in zaprite druga okna, nato pritisnite »%3« v »%4«.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -19621,6 +19621,10 @@ Ob končni uri (ali ko zaprete program) boste vprašani, ali želite izvleček d
         <translation>Obdobje T/R: rdeče = oddaja, zeleno = moje oddajno obdobje, sivo = sprejem</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Ko je »%1« vklopljeno, zeleno tudi med sprejemom druge postaje</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodirane v zadnjem obdobju</translation>
@@ -21778,8 +21782,13 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Vse postaje, ki so vas sprejele v zadnjih 30 minutah: klicni znak, pas, dB, razdalja, država, pred koliko minutami. Bere PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Vse postaje, ki so vas sprejele v zadnjih 30 minutah: klicni znak, pas, način, dB, razdalja, azimut, država, lokator, pred koliko minutami. Za razvrščanje kliknite glavo stolpca. Bere PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kliknite za razvrščanje po tem stolpcu; kliknite znova za obrnjen vrstni red.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

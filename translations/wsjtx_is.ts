@@ -14479,6 +14479,10 @@ NBMODES getur slökkt á því með CAT (Hamlib: IC-7300, IC-9700, IC-7610 og a�
         <translation>T/R-tímabil: rautt = sendi, grænt = mitt senditímabil, grátt = móttaka</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Þegar «%1» er á er líka grænt meðan ég tek á móti hinni stöðinni</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Afkóðanir á síðasta tímabili</translation>
@@ -19296,19 +19300,19 @@ Innflutningurinn keyrir í bakgrunni og stöðvar hvorki afkóðun né TX, en á
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 hefur verið sótt og staðfest (SHA-256).
 
-Setja upp núna? NBMODES endurræsist með sömu talstöð um leið og þú ert ekki að senda og Leyfa TX hefur verið af í 2 mínútur.
+Setja upp núna? NBMODES lokast og endurræsist strax með sömu talstöð.
 
 Síðar: þú verður spurður aftur við næstu ræsingu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mús og lyklaborð verða líka að vera kyrr: NBMODES varar þig við einni mínútu áður en það endurræsist.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 er ekki uppsett enn: hættu að senda, slökktu á „%2“ og lokaðu öðrum gluggum, ýttu svo á „%3“ í „%4“.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21926,8 +21930,13 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Allar stöðvar sem tóku á móti þér á síðustu 30 mínútum: kallmerki, band, dB, fjarlægð, land, mínútur síðan. Les PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Allar stöðvar sem tóku á móti þér á síðustu 30 mínútum: kallmerki, band, hamur, dB, fjarlægð, stefnuhorn, land, staðsetning, mínútur síðan. Smelltu á dálkhaus til að raða. Les PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Smelltu til að raða eftir þessum dálki; smelltu aftur til að snúa röðinni við.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

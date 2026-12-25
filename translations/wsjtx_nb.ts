@@ -14479,6 +14479,10 @@ NBMODES kan slå den av via CAT (Hamlib: IC-7300, IC-9700, IC-7610 og andre radi
         <translation>T/R-periode: rød = sender, grønn = min sendeperiode, grå = mottak</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Med «%1» på også grønn mens jeg mottar den andre stasjonen</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodinger i siste periode</translation>
@@ -19296,19 +19300,19 @@ Importen kjører i bakgrunnen og stopper verken dekoding eller TX, men på en tr
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 er lastet ned og verifisert (SHA-256).
 
-Installere nå? NBMODES starter på nytt med samme radio så snart du ikke sender og Aktiver Tx har vært av i 2 minutter.
+Installere nå? NBMODES lukkes og starter på nytt med en gang med samme radio.
 
 Senere: du blir spurt igjen ved neste start.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mus og tastatur må også være i ro: NBMODES varsler deg ett minutt før den starter på nytt.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 er ikke installert ennå: slutt å sende, slå av «%2» og lukk de andre vinduene, og trykk så på «%3» i «%4».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21926,8 +21930,13 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Alle stasjoner som har mottatt deg de siste 30 minuttene: kallesignal, bånd, dB, avstand, land, minutter siden. Leser PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Alle stasjoner som har mottatt deg de siste 30 minuttene: kallesignal, bånd, modus, dB, avstand, asimut, land, lokator, minutter siden. Klikk på en kolonneoverskrift for å sortere. Leser PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klikk for å sortere etter denne kolonnen; klikk igjen for å snu rekkefølgen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

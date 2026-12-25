@@ -2846,7 +2846,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       f.setBold (true);
       per->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("%1 UTC · %2 · %3 s").arg ("00:00:00", tr ("2nd odd"), "30")) + 24);
     }
-    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive")
+                      + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
     // 1/12 (G19): orologio UTC grande e riquadro "TX 15/45" come JTDX, sopra la barra del periodo
     auto * clkRow = new QHBoxLayout;
     clkRow->setSpacing (6);
@@ -2983,7 +2984,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         auto const st = nbm::periodbar::compute (ms, m_TRperiod, ui->txFirstCheckBox->isChecked ());
         QString const text = tr ("%1 UTC · %2 · %3 s").arg (QDateTime::fromMSecsSinceEpoch (ms, Qt::UTC).toString ("hh:mm:ss"))
                                .arg (st.even ? tr ("1st even") : tr ("2nd odd")).arg (st.left);
-        // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto
+        // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto; con Abilita TX verde anche li' (voce 786)
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
         QString settingsTheme;   // letto dalle impostazioni al piu' una volta per giro
         for (auto * per : shown)
@@ -3006,7 +3007,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             // pista bianca con scritta nera); il grigio dell'ascolto piu' scuro, cosi' la scritta chiara si legge.
             // Temi chiari e WSJT-X classico come prima.
             bool const dark = nbm::isDarkTheme (theme);
-            QString const color = QLatin1String {nbm::periodbar::color (txNow, st.mine, dark)};
+            QString const color = QLatin1String {nbm::periodbar::color (txNow, nbm::periodbar::green (st.mine, m_auto, m_monitoring), dark)};
             QString const key = dark ? color + QLatin1Char ('|') + theme : color;
             bool const recolor = per->property ("nbmColor").toString () != key;
             if (!newSecond && !recolor) continue;
@@ -9080,7 +9081,8 @@ void MainWindow::nbmBuildCompact ()
     per->setTextVisible (true);
     per->setMinimumHeight (16);
     per->setMaximumHeight (20);
-    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive")
+                      + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
     per->hide ();   // la mostra nbmApplyCompact solo quando quella della scheda e' nascosta
     ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (bar) + 1, per, 0);
     mk.compactPeriodBar = per;
@@ -9619,7 +9621,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         per->setRange (0, 1000);
         per->setTextVisible (true);
         per->setMinimumHeight (16);
-        per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+        per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive")
+                      + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
         g->addWidget (per, 1, 0, 1, 5);
         bars << per;
       }
@@ -11080,7 +11083,8 @@ void MainWindow::nbmApplyCompactSide (bool on)
       mk.footPeriod->setRange (0, 1000);
       mk.footPeriod->setTextVisible (false);
       mk.footPeriod->setFixedSize (140, 8);
-      mk.footPeriod->setToolTip (tr ("T/R period: red = transmitting, green = my transmit period, grey = receive"));
+      mk.footPeriod->setToolTip (tr ("T/R period: red = transmitting, green = my transmit period, grey = receive")
+                                  + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
       fl->addWidget (mk.footPeriod);
       mk.footState = new QLabel {f};
       {QFont b = mk.footState->font (); b.setBold (true); mk.footState->setFont (b);}
@@ -12728,7 +12732,7 @@ void MainWindow::nbmRefreshCompactBar ()
           // di 1-2 s le due barre cambiavano colore in momenti diversi
           auto const st = nbm::periodbar::compute (nbm::clockfix::nowMs (), m_TRperiod, ui->txFirstCheckBox->isChecked ());
           bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-          bool const mine = st.mine;
+          bool const mine = nbm::periodbar::green (st.mine, m_auto, m_monitoring);   // voce 786
           if (mk.footPeriod)
             {
               mk.footPeriod->setValue (st.value);
@@ -22960,10 +22964,7 @@ void MainWindow::nbmSetupUpdater ()
       // IC8TEM-Claude (22/12, voce 585): si aspetta anche che l'operatore chiuda la finestra Log QSO (non e' modale: prima
       // il riavvio la chiudeva come «Annulla» e il QSO, con quelli in coda, non andava nel log)
       bool const logWindow = m_openLogQso.has_value () || (m_logDlg && m_logDlg->isVisible ());
-      bool const idle = nbm::closing::idleForUpdate ({m_transmitting, m_auto, m_tune, g_iptt != 0,
-                                                      QApplication::activeModalWidget () != nullptr, m_closing,
-                                                      logWindow, !m_pendingLogQsos.empty (),
-                                                      m_nbmImportWatch != nullptr});   // voce 627
+      bool const idle = nbmUpdateIdle ();
       if (logWindow && !m_nbmUpdateLogTold)
         LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiuda la finestra Log QSO");
       m_nbmUpdateLogTold = logWindow;
@@ -22979,34 +22980,71 @@ void MainWindow::nbmSetupUpdater ()
                         .arg (m_nbmUpdater->stagedVersion ()), 90000);   // davanti a un guasto della radio gia' a video
         }
       if (what != nbm::closing::UpdateWait::Say::Restart) return;
-      nbmClearAlert (QStringLiteral ("updrestart"));   // voce 696
-      // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
-      // voce 650: ne' un altro profilo (--config di un collegamento, se poi si e' cambiato), ne' l'istanza principale al posto di
-      // una seconda aperta dalla finestra
-      auto const restartArgs = nbm::fullprof::restartArguments (QCoreApplication::arguments ().mid (1)
-                                                                , nbm::instance::nameFromAppName (QCoreApplication::applicationName ())
-                                                                , m_multi_settings ? m_multi_settings->configuration_name () : QString {}
-                                                                , false);
-      if (m_nbmUpdater->applyAndRestart (restartArgs))
-        {
-          m_nbmExitConfirmed = true;   // niente popup di chiusura
-          close ();
-          return;
-        }
-      if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) m_nbmUpdateWait.failed ();   // voce 696
-      // voce 631: lo stato si legge solo nella finestra degli aggiornamenti: chi ha detto «Installa ora» lo deve sapere qui
-      // Voce 671: si dice il motivo di adesso, una volta. Con un secondo NBMODES e MAP65 aperti usciva solo il primo motivo
-      // e, chiuso il secondo NBMODES, nessuno diceva piu' che si aspettava MAP65
-      if (int (m_nbmUpdater->waiting ()) != m_nbmUpdateWaitTold)
-        {
-          m_nbmUpdateWaitTold = int (m_nbmUpdater->waiting ());
-          if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) nbmClearAlert (QStringLiteral ("updprograms"));
-          else nbmShowAlert (QStringLiteral ("updprograms"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
-                             m_nbmUpdater->statusText ());
-        }
+      nbmUpdateRestart ();
     });
   t->start (20000);
+  // voce 785: in coda, cosi' la finestra col pulsante si e' gia' chiusa
+  connect (m_nbmUpdater, &nbm::Updater::installRequested, this, &MainWindow::nbmUpdateInstallNow, Qt::QueuedConnection);
   if (!QStandardPaths::isTestModeEnabled ()) m_nbmUpdater->start ();
+}
+
+bool MainWindow::nbmUpdateIdle () const
+{
+  return nbm::closing::idleForUpdate ({m_transmitting, m_auto, m_tune, g_iptt != 0,
+                                       QApplication::activeModalWidget () != nullptr, m_closing,
+                                       m_openLogQso.has_value () || (m_logDlg && m_logDlg->isVisible ()), !m_pendingLogQsos.empty (),
+                                       m_nbmImportWatch != nullptr});   // voce 627
+}
+
+// IC8TEM-Claude (25/12, voce 785, DK5EW): «Installa ora» installa subito. Se la stazione e' occupata si dice che cosa fare; intanto
+// resta l'attesa di sempre (voce 696: due minuti fermi, con l'avviso)
+void MainWindow::nbmUpdateInstallNow ()
+{
+  if (!m_nbmUpdater || !m_nbmUpdater->ready () || m_nbmUpdater->launched () || m_nbmAutoTestRunning) return;
+  if (!nbmUpdateIdle ())
+    {
+      LOG_INFO ("AGGIORNAMENTO: installazione chiesta a stazione occupata, si aspetta");
+      nbmShowAlert (QStringLiteral ("updbusy"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
+                    tr ("NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».")
+                    .arg (m_nbmUpdater->stagedVersion (), tr ("Enable Tx"), tr ("Install now"), tr ("Automatic updates…")));
+      return;
+    }
+  nbmClearAlert (QStringLiteral ("updbusy"));
+  m_nbmUpdateWaitTold = 0;   // a chi preme il motivo si dice di nuovo
+  nbmUpdateRestart ();
+  // non e' partito per un guasto (disco, cartella): chi ha premuto lo deve sapere. Altro NBMODES o MAP65: lo dice gia' nbmUpdateRestart
+  if (!m_nbmUpdater->launched () && m_nbmUpdater->waiting () == nbm::Updater::Wait::None)
+    nbmShowAlert (QStringLiteral ("updbusy"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
+                  m_nbmUpdater->statusText ());
+}
+
+void MainWindow::nbmUpdateRestart ()
+{
+  nbmClearAlert (QStringLiteral ("updrestart"));   // voce 696
+  // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
+  // voce 650: ne' un altro profilo (--config di un collegamento, se poi si e' cambiato), ne' l'istanza principale al posto di
+  // una seconda aperta dalla finestra
+  auto const restartArgs = nbm::fullprof::restartArguments (QCoreApplication::arguments ().mid (1)
+                                                            , nbm::instance::nameFromAppName (QCoreApplication::applicationName ())
+                                                            , m_multi_settings ? m_multi_settings->configuration_name () : QString {}
+                                                            , false);
+  if (m_nbmUpdater->applyAndRestart (restartArgs))
+    {
+      m_nbmExitConfirmed = true;   // niente popup di chiusura
+      close ();
+      return;
+    }
+  if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) m_nbmUpdateWait.failed ();   // voce 696
+  // voce 631: lo stato si legge solo nella finestra degli aggiornamenti: chi ha detto «Installa ora» lo deve sapere qui
+  // Voce 671: si dice il motivo di adesso, una volta. Con un secondo NBMODES e MAP65 aperti usciva solo il primo motivo
+  // e, chiuso il secondo NBMODES, nessuno diceva piu' che si aspettava MAP65
+  if (int (m_nbmUpdater->waiting ()) != m_nbmUpdateWaitTold)
+    {
+      m_nbmUpdateWaitTold = int (m_nbmUpdater->waiting ());
+      if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) nbmClearAlert (QStringLiteral ("updprograms"));
+      else nbmShowAlert (QStringLiteral ("updprograms"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
+                         m_nbmUpdater->statusText ());
+    }
 }
 
 void MainWindow::nbmUpdaterDialog ()
@@ -23045,6 +23083,19 @@ void MainWindow::nbmUpdaterDialog ()
   auto * box = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
   auto * check = box->addButton (tr ("Check now"), QDialogButtonBox::ActionRole);
   auto apply = [this, on] {m_nbmUpdater->setEnabled (on->isChecked ());};
+  // voce 785: versione pronta, si installa da qui senza aspettare la domanda. Prima si chiude questa finestra, che e' modale
+  auto * install = box->addButton (tr ("Install now"), QDialogButtonBox::ActionRole);
+  auto canInstall = [this, on, install] {
+      install->setEnabled (on->isChecked () && !m_nbmUpdater->stagedVersion ().isEmpty () && !m_nbmUpdater->launched ());
+    };
+  canInstall ();
+  connect (m_nbmUpdater, &nbm::Updater::stateChanged, install, canInstall);
+  connect (on, &QCheckBox::toggled, install, canInstall);
+  connect (install, &QPushButton::clicked, &dlg, [this, &dlg, apply] {
+      apply ();
+      dlg.accept ();
+      QTimer::singleShot (0, m_nbmUpdater, [this] {m_nbmUpdater->installNow ();});
+    });
   connect (check, &QPushButton::clicked, &dlg, [this, apply] {apply (); m_nbmUpdater->checkNow (true);});
   connect (box, &QDialogButtonBox::accepted, &dlg, [&dlg, apply] {apply (); dlg.accept ();});
   connect (box, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);

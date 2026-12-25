@@ -17922,6 +17922,10 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <translation>T/R periood: punane = saatmine, roheline = minu saateperiood, hall = vastuvõtt</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Kui «%1» on sees, on roheline ka teise jaama vastuvõtu ajal</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Viimase perioodi dekodeeringud</translation>
@@ -18939,12 +18943,12 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 on alla laaditud ja kontrollitud (SHA-256).
 
-Paigaldada kohe? NBMODES taaskäivitub sama raadioga niipea, kui sa ei saada ja Luba Tx on olnud 2 minutit väljas.
+Paigaldada kohe? NBMODES sulgub ja käivitub kohe uuesti sama raadioga.
 
 Hiljem: sinult küsitakse uuesti järgmisel käivitamisel.</translation>
     </message>
@@ -21630,8 +21634,12 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         <translation>Jaamad, mis mind kuulevad (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Iga jaam, mis sind viimase 30 minuti jooksul vastu võttis: kutsung, bänd, dB, kaugus, riik, mitu minutit tagasi. Loeb PSK Reporterit.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Iga jaam, mis sind viimase 30 minuti jooksul vastu võttis: kutsung, bänd, tööliik, dB, kaugus, asimuut, riik, lokaator, mitu minutit tagasi. Sortimiseks klõpsa veeru päisel. Loeb PSK Reporterit.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klõpsa selle veeru järgi sortimiseks; klõpsa uuesti järjestuse pööramiseks.</translation>
     </message>
     <message>
         <source>Band</source>
@@ -21937,8 +21945,8 @@ Import käib taustal ega peata dekodeerimist ega TX-i, kuid aeglasel arvutil võ
         <translation>AppImage: uuenda AppImageUpdate&apos;i või Gear Leveriga</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Ka hiir ja klaviatuur peavad seisma: NBMODES hoiatab sind üks minut enne taaskäivitust.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 pole veel paigaldatud: lõpeta saatmine, lülita „%2“ välja ja sulge teised aknad, seejärel vajuta „%3“ aknas „%4“.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

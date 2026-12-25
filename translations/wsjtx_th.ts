@@ -14478,6 +14478,10 @@ NBMODES ปิด AGC ผ่าน CAT ได้ (Hamlib: IC-7300, IC-9700, IC-7
         <translation>ช่วง T/R: แดง = กำลังส่ง, เขียว = ช่วงส่งของฉัน, เทา = รับ</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>เมื่อเปิด «%1» จะเป็นสีเขียวขณะรับสถานีอื่นด้วย</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>การถอดรหัสในช่วงล่าสุด</translation>
@@ -19294,19 +19298,19 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>ดาวน์โหลดและตรวจสอบ NBMODES %1 แล้ว (SHA-256)
 
-ติดตั้งตอนนี้ไหม? NBMODES รีสตาร์ทด้วยวิทยุเดิมทันทีที่คุณไม่ได้ส่งและ «เปิดใช้ TX» ปิดมา 2 นาที
+ติดตั้งตอนนี้ไหม? NBMODES จะปิดและรีสตาร์ททันทีด้วยวิทยุเดิม
 
 ภายหลัง: จะถามอีกครั้งเมื่อเริ่มครั้งถัดไป</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>เมาส์และคีย์บอร์ดต้องนิ่งด้วย: NBMODES เตือนหนึ่งนาทีก่อนรีสตาร์ท</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>ยังไม่ได้ติดตั้ง NBMODES %1: หยุดส่ง ปิด «%2» และปิดหน้าต่างอื่น แล้วกด «%3» ใน «%4»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21924,8 +21928,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>ทุกสถานีที่รับคุณใน 30 นาทีล่าสุด: คอลล์ ย่าน dB ระยะ ประเทศ กี่นาทีก่อน อ่าน PSK Reporter</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>ทุกสถานีที่รับคุณใน 30 นาทีล่าสุด: คอลล์ ย่าน โหมด dB ระยะ แอซิมุท ประเทศ ตัวระบุตำแหน่ง กี่นาทีก่อน คลิกหัวคอลัมน์เพื่อเรียงลำดับ อ่าน PSK Reporter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>คลิกเพื่อเรียงลำดับตามคอลัมน์นี้ คลิกอีกครั้งเพื่อกลับลำดับ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

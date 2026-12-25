@@ -105,7 +105,21 @@ private Q_SLOTS:
     auto const setup = body (source ("widgets/mainwindow_nbmlayout.cpp"), QStringLiteral ("void MainWindow::nbmSetupUpdater"));
     int const ask = setup.indexOf (QStringLiteral ("m_nbmUpdateWait.step (idle, nbm::Updater::inputIdleMs (), silent)"));
     QVERIFY (ask > 0);
-    QVERIFY (ask < setup.indexOf (QStringLiteral ("applyAndRestart (")));
+    QVERIFY (ask < setup.indexOf (QStringLiteral ("nbmUpdateRestart ()")));
+  }
+
+  // voce 785 (DK5EW): «Installa ora» a stazione ferma riavvia subito, senza guardare mouse e tastiera; mai a stazione occupata
+  void installNowDoesNotWait ()
+  {
+    auto const layout = source ("widgets/mainwindow_nbmlayout.cpp");
+    QVERIFY (layout.contains (QStringLiteral ("&nbm::Updater::installRequested, this, &MainWindow::nbmUpdateInstallNow, Qt::QueuedConnection")));
+    auto const now = body (layout, QStringLiteral ("void MainWindow::nbmUpdateInstallNow"));
+    int const busy = now.indexOf (QStringLiteral ("if (!nbmUpdateIdle ())"));
+    int const leave = now.indexOf (QStringLiteral ("return;"), busy);
+    QVERIFY (busy > 0 && leave > busy && now.indexOf (QStringLiteral ("nbmUpdateRestart ()")) > leave);
+    QVERIFY (!now.contains (QStringLiteral ("inputIdleMs")));
+    auto const updater = source ("widgets/NbmUpdater.cpp");
+    QVERIFY (updater.mid (updater.indexOf (QStringLiteral ("void Updater::installNow ()")), 900).contains (QStringLiteral ("Q_EMIT installRequested ()")));
   }
 
   void whoIsAskedAndWhoIsTold ()

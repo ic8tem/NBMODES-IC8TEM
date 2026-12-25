@@ -49,6 +49,7 @@ namespace nbm
     QString statusText () const {return status_;}
     // pronto da installare: pacchetto verificato E confermato dall'operatore (voce 454)
     bool ready () const {return !stagedVersion_.isEmpty () && confirmed_;}
+    void installNow ();   // voce 785: il si' dell'operatore, dalla domanda o dalla finestra degli aggiornamenti
     bool launched () const {return launched_;}   // voce 696: lo script e' gia' partito, da qui non si riprova
 
     // voce 563 (IC8TEM: «Avvio e ogni 24 ore»): controllo 90 s dopo l'avvio e poi ogni 24 ore col programma acceso
@@ -79,6 +80,7 @@ namespace nbm
 
     Q_SIGNAL void stateChanged ();
     Q_SIGNAL void updateReady (QString const& version);
+    Q_SIGNAL void installRequested ();   // voce 785
 
   private:
     void setStatus (QString const&);

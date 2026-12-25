@@ -587,8 +587,8 @@ Long path) і вимірювач потужності трансивера в о
 Автоматично (GPU, якщо придатний)</strong> він знову пробує GPU через 7
 днів; із <strong>Завжди через GPU</strong> лишається на GPU.</li>
 <li><strong>Історія панелей</strong>: на ПК із 4 ГБ RAM або менше панелі
-декодувань зберігають останні 2000 рядків (у 32-бітній версії — завжди),
-щоб пам’ять не росла в довгих сеансах.</li>
+декодувань зберігають останні 1000 рядків (до 1.13 — 2000; у 32-бітній
+версії з понад 4 ГБ — 2000), щоб пам’ять не росла в довгих сеансах.</li>
 <li><strong>Швидший CALL3.TXT</strong>: він читається за частку секунди,
 пізня фаза не тримає в пам’яті його другу копію, а файл зберігається не
 частіше ніж раз на годину й під час закриття.</li>
@@ -1744,14 +1744,14 @@ DX.</li>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
 class="header-section-number">16.1</span> Aircraft scatter</h2>
 <p><strong>Аксесуари › Aircraft scatter</strong>: від 144 МГц, за
-локатором DX, NBMODES читає положення літаків (airplanes.live, запасний
-варіант OpenSky) і попереджає, коли літак перетинає спільний об’єм.
-Вікно показує літак, висоту (FL і метри), початок і тривалість вікна та
+локатором DX, NBMODES читає положення літаків (adsb.fi, запасний варіант
+OpenSky) і попереджає, коли літак перетинає спільний об’єм. Вікно
+показує літак, висоту (FL і метри), початок і тривалість вікна та
 Доплер. Параметри виключають літаки нижче вашого горизонту й ті, що
 мають завеликий кут приходу; вікна можна надіслати DX через KST. Вікно
 <strong>☰ › Інструменти › Aircraft data (exchange with the
 services)…</strong> (дані про літаки: обмін із сервісами) показує весь
-обмін з airplanes.live, VHF e Superiori і OpenSky.</p>
+обмін з adsb.fi, VHF e Superiori і OpenSky.</p>
 <h2 id="kst"><a name="kst"></a><span class="header-section-number">16.2</span> Чат
 KST</h2>
 <p><strong>Аксесуари › Chat &amp; Cluster › Чат KST…</strong>: клієнт
@@ -2183,7 +2183,7 @@ Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
-Felipe, CE3SX</li>
+Felipe, CE3SX · Paolino, IK6BFH</li>
 </ul>
 <p>і всім радіоаматорам, які пробують тестові версії й надсилають свої
 журнали.</p>

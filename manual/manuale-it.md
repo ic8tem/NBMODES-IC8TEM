@@ -2275,6 +2275,16 @@ l'ordine e **⧉** apre l'elenco completo in una finestra a parte, che c'è anch
 (PSK Reporter)**. Non fa richieste nuove: usa quelle che NBMODES fa già ogni 10 minuti. Con la Multi Answer accesa
 torna la sua scheda. In prova (`--test-mode`) non legge PSK Reporter.
 
+**L'elenco completo in tabella (voce 782, IK6BFH).** La finestra **Stazioni che mi ricevono (PSK Reporter)** ha una riga
+per stazione, con l'ultima ricezione della mezz'ora: nominativo, banda, modo, livello in dB, distanza (km, o miglia se
+le hai scelte nelle Impostazioni), azimut in gradi verso cui puntare l'antenna, paese, locatore e minuti fa.
+
+- **Clic sull'intestazione** di una colonna: ordina; un altro clic inverte l'ordine. Per dB e distanza il primo clic mette
+  in cima il segnale più forte e la stazione più lontana.
+- Chi non dichiara il locatore ha distanza e azimut vuoti e resta **in fondo** quando ordini per quelle colonne.
+- Le larghezze si cambiano trascinando i bordi delle intestazioni. NBMODES le ricorda, insieme all'ordine scelto.
+- Quando arrivano dati nuovi restano l'ordine, la stazione scelta e il punto della lista in cui sei.
+
 **Finestra bassa (dalla 1.13, voce 583).** Pulsanti e caselle tengono sempre la loro altezza. Se lo spazio non basta
 cedono, in quest'ordine: DX, Locatore e azimut, che vanno su una riga sola; «Chi mi riceve»; la scheda Multi Answer se
 è spenta (resta in ☰ › Automatismi) o il blocco di ascolto se è accesa (resta in ☰ › Decodifica); la fascia in basso;
@@ -2547,7 +2557,7 @@ I modi digitali come FT8 vogliono l'orologio del PC giusto entro ±0,5 secondi.
   server). Diventa rosso oltre ±0,5 s (se usi la correzione descritta sotto, conta quello che resta dopo la
   correzione).
 - **Barra del periodo**: «ora UTC · periodo · secondi che restano»; **verde** nel tuo periodo di trasmissione, **grigia**
-  in ascolto, **rossa** mentre trasmetti.
+  in ascolto, **rossa** mentre trasmetti. Con **Abilita TX** acceso resta verde anche mentre ricevi l'altra stazione.
 - Riquadro **TX 00/30** (o **TX 15/45**): in quale parte del minuto trasmetti. **Un clic** lo cambia (primo o secondo
   periodo), come in JTDX.
 
@@ -3208,7 +3218,7 @@ Dove sta: nella vista normale e classica nella scheda **Opzioni ascolto**; nella
 - **Verde** = acceso (Bypass acceso è arancione).
 - **Grigio tratteggiato** = in questo modo non fa niente; il fumetto dice in quali modi vale. Resta cliccabile.
 - **Grigio con ✓** = acceso, ma in questo modo senza effetto.
-- **AP** accende e spegne **Abilita AP** (dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4 l'AP è sempre
+- **AP** («a priori»: il decoder usa quello che sa già, vedi «Decodifiche a priori») accende e spegne **Abilita AP** (dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4 l'AP è sempre
   acceso, tranne con la profondità Veloce (anche quando la abbassa da solo **Adatta il decoder alla potenza del PC**) e in Fox o Hound; anche in FT8 come Hound è sempre acceso: lì il pulsante è grigio e il fumetto dice
   che cosa fa il decoder. In JT65 serve una di queste: funzioni VHF, sottomodo B o C, «Sh». **Clic destro su AP**: il menu
   **AP e media di più periodi**, con **Parametri AP…**.
@@ -3442,7 +3452,11 @@ Un drift massimo più ampio recupera drift più veloci e costa un po' più di te
 
 ### Cosa sono le decodifiche a priori
 
+**AP** sta per «a priori», cioè «saputo prima». Esempio: hai chiamato K1ABC e aspetti la sua risposta. Il decoder sa già che nel messaggio ci saranno il tuo nominativo e il suo: gli resta da capire solo il rapporto, e ci riesce anche con un segnale più debole.
+
 Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (il tuo nominativo, quello del DX, un CQ) per tirare fuori segnali molto deboli. Sono segnate a fine riga con una sigla: **a1…a9** in FT8/FT4, **q1…q3** in Q65. Sono le decodifiche più sensibili, ma anche quelle che sbagliano più spesso.
+
+In **Q65** e **JT65**, con **Decodifica dopo il ritardo EME** accesa, accanto alle righe col ritardo della Luna (DT di circa 2,5 s) c'è scritto **EME**. Con un DT diverso non c'è nessun avviso: in tropo il DT vicino a zero è giusto.
 
 Le voci di base sono in **Decodifica › AP e media di più periodi**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
 
@@ -3851,7 +3865,7 @@ Esempio: sei **IK0NHT** (JN61) e in 20 m FT8 senti `CQ K1ABC FN42`.
 
 ## Q65: a QSO finito le caselle si vuotano da sole
 
-Dalla 1.14.0, in Q65, quando il QSO è **nel log** e chiuso, nominativo, locatore e messaggi Tx1-Tx5 si vuotano da soli: subito se ricevi il 73, altrimenti dopo un periodo di ascolto senza altre sue richieste. Se la stazione ripete **R+rapporto** non ha ricevuto il tuo messaggio finale: resta tutto com'è e lo puoi ripetere. Con la finestra Log QSO ancora aperta si aspetta il tuo OK. Si toglie da **☰ › Automatismi › Svuota nominativo DX e Tx1-Tx5 a fine QSO (Q65)**.
+Dalla 1.14.0, in Q65, quando il QSO è **nel log** e chiuso, nominativo, locatore e messaggi Tx1-Tx5 si vuotano da soli: subito se ricevi il 73 (dalla 1.16.0 anche col tuo CQ già in aria), altrimenti dopo un periodo di ascolto senza altre sue richieste. Se la stazione ripete **R+rapporto** non ha ricevuto il tuo messaggio finale: resta tutto com'è e lo puoi ripetere. Con la finestra Log QSO ancora aperta si aspetta il tuo OK. Si toglie da **☰ › Automatismi › Svuota nominativo DX e Tx1-Tx5 a fine QSO (Q65)**.
 
 ## Q65: restare in CQ dopo un QSO
 
@@ -4809,6 +4823,9 @@ per esempio «In EME i periodi da 15 s sono sconsigliati: usa 60 s».
 > **PC vecchi**: una **F Tol** larga allunga la decodifica Q65. NBMODES lo dice: «di solito bastano 100-200 Hz».
 > Per ascoltare tutta la banda a finestre strette vedi «Q65, FTOL multiplo» più sotto.
 
+Il Q65 legge anche i segnali **sopra i 3000 Hz** audio e i sottomodi larghi che ci arrivano coi toni alti (voce 780): basta
+che il **filtro RX della radio** li faccia passare. Oltre i 4000 Hz allarga anche lo **spettro**, fino a 5000 Hz.
+
 ## Q65 Pile-up (DXpedition EME)
 
 Serve a chi fa la DXpedition EME e riceve molti chiamanti.
@@ -4906,6 +4923,13 @@ finestre strette di «Q65, FTOL multiplo» non usano questa metrica.
 
 **Quanto costa.** Circa un secondo di calcolo in più per periodo quando non si decodifica niente, di più su un PC lento:
 se lì le decodifiche arrivano tardi, spegnila.
+
+## Echo: SNR più giusto con echi forti
+
+Nel modo **Echo** l'SNR degli echi forti ora è molto più vicino al vero. Prima si leggeva troppo basso: con echi stretti
+circa 1 dB in meno a 0 dB e circa 6 dB in meno a +10 dB. Se il valore letto è sotto −12 dB non cambia niente. Con echi
+forti è quindi normale leggere un valore più alto di prima. Usa un filtro della radio largo: se è stretto quanto
+l'allargamento dell'eco (colonna Width), l'SNR si legge troppo alto, anche più di prima.
 
 ## Finestra EME
 
@@ -6514,9 +6538,11 @@ una fonte sola.
 - Poi NBMODES chiede **«Installo ora?»** (finestra «Aggiornamento di NBMODES»). La domanda non compare mai durante la
   trasmissione né sopra un'altra finestra di dialogo, e non prende la tastiera: un Invio battuto durante un QSO non
   installa niente.
-  - **Installa ora**: l'aggiornamento parte appena la stazione è ferma (niente TX, **Abilita TX** e Accorda spenti,
-    nessuna finestra di dialogo né **Log QSO** aperta, nessuna importazione di QSO in corso) per almeno **2 minuti** di fila.
-    Dalla 1.13 devono stare fermi anche **mouse e tastiera**; un minuto prima compare un avviso, e basta muovere il mouse per rimandare.
+  - **Installa ora**: a stazione ferma NBMODES si chiude e si riavvia **subito** (prima aspettava due minuti con mouse e
+    tastiera fermi). Se trasmetti, se **Abilita TX** è acceso o se c'è un'altra finestra aperta, un avviso dice che cosa
+    fare: spegni **Abilita TX**, chiudi le finestre e premi **Installa ora** in **Aiuto › Aggiornamenti automatici…**
+    Se invece lasci stare, l'aggiornamento parte da solo dopo 2 minuti con stazione, mouse e tastiera fermi, con un
+    avviso un minuto prima.
     Se **MAP65** o **QMAP** sono aperti dalla cartella di NBMODES, l'aggiornamento aspetta che tu li chiuda. Poi NBMODES si riavvia con la stessa radio e
     gli stessi parametri. Prima di copiare, i file che vengono sostituiti si mettono da parte nella cartella
     `.nbm-old` dentro l'installazione: se la copia si ferma a metà (per esempio un antivirus blocca un file), si rimette
@@ -7622,7 +7648,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
 

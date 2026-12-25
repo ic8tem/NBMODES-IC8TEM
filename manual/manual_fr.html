@@ -677,9 +677,10 @@ Apparence › Affichage du waterfall et du spectre › Automatique (GPU si
 adapté)</strong> il réessaie le GPU après 7 jours ; avec
 <strong>Toujours avec le GPU</strong> il reste sur le GPU.</li>
 <li><strong>Historique des panneaux</strong> : sur les PC avec 4 Go de
-RAM ou moins, les panneaux des décodages gardent les 2000 dernières
-lignes (dans la version 32 bits toujours), pour que la mémoire
-n’augmente pas pendant les longues sessions.</li>
+RAM ou moins, les panneaux des décodages gardent les 1000 dernières
+lignes (2000 jusqu’à la 1.13 ; dans la version 32 bits avec plus de 4
+Go, elles sont 2000), pour que la mémoire n’augmente pas pendant les
+longues sessions.</li>
 <li><strong>CALL3.TXT plus rapide</strong> : il est lu en une fraction
 de seconde, la phase tardive n’en garde pas une deuxième copie en
 mémoire, et le fichier est enregistré au plus une fois par heure et à la
@@ -1922,15 +1923,14 @@ rotor</h1>
 class="header-section-number">16.1</span> Aircraft scatter</h2>
 <p><strong>Accessoires › Aircraft scatter</strong> : à partir de 144
 MHz, avec le locator du DX, NBMODES lit les positions des avions
-(airplanes.live, OpenSky en secours) et vous prévient quand un avion
-traverse le volume commun. La fenêtre montre l’avion, l’altitude (FL et
-mètres), le début et la durée de la fenêtre et le Doppler. Les options
-excluent les avions sous votre horizon et ceux dont l’angle d’arrivée
-est trop élevé ; vous pouvez envoyer les fenêtres au DX par KST. La
-fenêtre <strong>☰ › Outils › Aircraft data (exchange with the
+(adsb.fi, OpenSky en secours) et vous prévient quand un avion traverse
+le volume commun. La fenêtre montre l’avion, l’altitude (FL et mètres),
+le début et la durée de la fenêtre et le Doppler. Les options excluent
+les avions sous votre horizon et ceux dont l’angle d’arrivée est trop
+élevé ; vous pouvez envoyer les fenêtres au DX par KST. La fenêtre
+<strong>☰ › Outils › Aircraft data (exchange with the
 services)…</strong> (données des avions, échanges avec les services)
-montre chaque échange avec airplanes.live, VHF e Superiori et
-OpenSky.</p>
+montre chaque échange avec adsb.fi, VHF e Superiori et OpenSky.</p>
 <h2 id="chat-kst"><a name="chat-kst"></a><span class="header-section-number">16.2</span> Chat
 KST</h2>
 <p><strong>Accessoires › Chat &amp; Cluster › Chat KST…</strong> :
@@ -2374,7 +2374,7 @@ Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
-Felipe, CE3SX</li>
+Felipe, CE3SX · Paolino, IK6BFH</li>
 </ul>
 <p>et à tous les radioamateurs qui essaient les versions de test et
 envoient leurs journaux.</p>

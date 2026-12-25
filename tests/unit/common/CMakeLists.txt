@@ -22,6 +22,13 @@ target_include_directories (test_heard_list PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_heard_list Qt5::Test)
 add_test (NAME test_heard_list COMMAND test_heard_list)
 
+# voce 782 (IK6BFH): tabella di «Stazioni che mi ricevono», ordine per colonna, vuoti in fondo, selezione e scorrimento
+add_executable (test_heard_table test_heard_table.cpp)
+target_include_directories (test_heard_table PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_heard_table Qt5::Widgets Qt5::Test)
+add_test (NAME test_heard_table COMMAND test_heard_table)
+set_tests_properties (test_heard_table PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # voce 107 (voce 79): correzioni RX/TX al passo della radio senza tremolio (widgets/nbm_doppler_step.hpp)
 add_executable (test_doppler_step test_doppler_step.cpp)
 target_include_directories (test_doppler_step PRIVATE ${CMAKE_SOURCE_DIR})

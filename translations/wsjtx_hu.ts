@@ -18117,6 +18117,10 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <translation>T/R periódus: piros = adás, zöld = saját adási periódus, szürke = vétel</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Bekapcsolt „%1” mellett zöld a másik állomás vétele közben is</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekódolások az utolsó periódusban</translation>
@@ -19134,12 +19138,12 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>Az NBMODES %1 letöltve és ellenőrizve (SHA-256).
 
-Telepíti most? Az NBMODES ugyanazzal a rádióval újraindul, amint nem ad, és a TX engedélyezése 2 percig ki van kapcsolva.
+Telepíti most? Az NBMODES bezárul, és azonnal újraindul ugyanazzal a rádióval.
 
 Később: a következő indításkor újra rákérdezünk.</translation>
     </message>
@@ -21825,8 +21829,12 @@ Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a t
         <translation>Engem vevő állomások (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Minden állomás, amely az elmúlt 30 percben vette Önt: hívójel, sáv, dB, távolság, ország, hány perce. A PSK Reportert olvassa.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Minden állomás, amely az elmúlt 30 percben vette Önt: hívójel, sáv, üzemmód, dB, távolság, azimut, ország, lokátor, hány perce. Rendezéshez kattintson egy oszlopfejlécre. A PSK Reportert olvassa.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kattintson az e szerinti rendezéshez; kattintson újra a sorrend megfordításához.</translation>
     </message>
     <message>
         <source>Band</source>
@@ -22131,8 +22139,8 @@ Az importálás a háttérben fut, és nem állítja le a dekódolást vagy a TX
         <translation>AppImage: az AppImageUpdate vagy a Gear Lever segítségével frissítse</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Az egérnek és a billentyűzetnek is nyugalomban kell lennie: az NBMODES egy perccel az újraindítás előtt figyelmezteti.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>Az NBMODES %1 még nincs telepítve: hagyja abba az adást, kapcsolja ki ezt: „%2”, és zárja be a többi ablakot, majd nyomja meg a(z) „%3” gombot itt: „%4”.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

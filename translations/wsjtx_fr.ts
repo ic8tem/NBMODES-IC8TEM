@@ -17915,6 +17915,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>Période T/R : rouge = émission, vert = ma période d&apos;émission, gris = réception</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Avec « %1 » activé, vert aussi pendant la réception de l&apos;autre station</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Décodages de la dernière période</translation>
@@ -18932,12 +18936,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 est téléchargé et vérifié (SHA-256).
 
-Installer maintenant ? NBMODES redémarre avec la même radio dès que vous n'émettez pas et qu'Activer Tx est désactivé depuis 2 minutes.
+Installer maintenant ? NBMODES se ferme et redémarre aussitôt avec la même radio.
 
 Plus tard : la question vous sera reposée au prochain démarrage.</translation>
     </message>
@@ -21623,8 +21627,12 @@ Indicatif, SNR en dB, distance ou pays, minutes écoulées. ⧉ ouvre la liste c
         <translation>Stations qui me reçoivent (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Toutes les stations qui vous ont reçu ces 30 dernières minutes : indicatif, bande, dB, distance, pays, minutes écoulées. Lit PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Toutes les stations qui vous ont reçu ces 30 dernières minutes : indicatif, bande, mode, dB, distance, azimut, pays, locator, minutes écoulées. Cliquez sur un en-tête de colonne pour trier. Lit PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Cliquez pour trier selon cette colonne ; cliquez à nouveau pour inverser l&apos;ordre.</translation>
     </message>
     <message>
         <source>Band</source>
@@ -21930,8 +21938,8 @@ L&apos;importation travaille en arrière-plan et n&apos;arrête ni le décodage 
         <translation>AppImage : mettez-la à jour avec AppImageUpdate ou Gear Lever</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>La souris et le clavier doivent aussi être immobiles : NBMODES vous avertit une minute avant de redémarrer.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 n&apos;est pas encore installé : arrêtez d&apos;émettre, désactivez « %2 » et fermez les autres fenêtres, puis appuyez sur « %3 » dans « %4 ».</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

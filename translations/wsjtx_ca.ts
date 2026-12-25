@@ -18299,6 +18299,10 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <translation>Període T/R: vermell = transmetent, verd = el meu període de transmissió, gris = recepció</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Amb «%1» activat, verd també mentre rebo l&apos;altra estació</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Descodificacions de l&apos;últim període</translation>
@@ -19316,12 +19320,12 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 està baixat i verificat (SHA-256).
 
-Vols instal·lar-lo ara? NBMODES es reinicia amb la mateixa ràdio tan aviat com no estiguis transmetent i Activa TX estigui desactivat durant 2 minuts.
+Vols instal·lar-lo ara? NBMODES es tanca i es reinicia de seguida amb la mateixa ràdio.
 
 Més tard: t'ho tornarem a preguntar al proper inici.</translation>
     </message>
@@ -22007,8 +22011,12 @@ Indicatiu, SNR en dB, distància o país, minuts enrere. ⧉ obre la llista comp
         <translation>Estacions que em reben (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Totes les estacions que t&apos;han rebut en els darrers 30 minuts: indicatiu, banda, dB, distància, país, minuts enrere. Llegeix PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Totes les estacions que t&apos;han rebut en els darrers 30 minuts: indicatiu, banda, mode, dB, distància, azimut, país, locator, minuts enrere. Fes clic a la capçalera d&apos;una columna per ordenar. Llegeix PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Fes clic per ordenar per aquesta columna; torna a fer clic per invertir l&apos;ordre.</translation>
     </message>
     <message>
         <source>Band</source>
@@ -22314,8 +22322,8 @@ La importació treballa en segon pla i no atura la descodificació ni la TX, per
         <translation>AppImage: actualitzeu-la amb AppImageUpdate o Gear Lever</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>El ratolí i el teclat també han d&apos;estar quiets: NBMODES us avisa un minut abans de reiniciar-se.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 encara no està instal·lat: deixa de transmetre, desactiva «%2» i tanca les altres finestres; després prem «%3» a «%4».</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

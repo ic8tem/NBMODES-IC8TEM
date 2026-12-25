@@ -1128,8 +1128,7 @@ namespace nbm
 
   // IC8TEM-Claude (16/12, voce 454, IC8TEM: «Con conferma», «Scarica e verifica da solo. Poi chiede all'operatore
   // "Installo ora?", mai durante la TX. Se rifiuta, lo richiede al prossimo avvio»): finestra non modale, che non
-  // prende la tastiera e senza pulsante predefinito (V2: Invio non installa). Il si' non installa subito: la finestra
-  // principale aspetta come prima la stazione ferma (niente TX, Abilita TX e Accorda spenti) per 2 minuti.
+  // prende la tastiera e senza pulsante predefinito (V2: Invio non installa). Voce 785: il si' installa subito, a stazione ferma.
   void Updater::maybeAsk ()
   {
     version::AskState s;
@@ -1151,12 +1150,8 @@ namespace nbm
     auto * l = new QVBoxLayout {dlg};
     auto * text = new QLabel {QCoreApplication::translate ("MainWindow",
         "NBMODES %1 is downloaded and verified (SHA-256).\n\n"
-        "Install now? NBMODES restarts with the same radio as soon as you are not transmitting "
-        "and Enable Tx is off for 2 minutes.\n\n"
-        "Later: you will be asked again at the next start.").arg (stagedVersion_)
-        // voce 696: frase a parte, cosi' le altre lingue tengono la traduzione della domanda
-        + QStringLiteral ("\n\n") + QCoreApplication::translate ("MainWindow",
-        "Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts."), dlg};
+        "Install now? NBMODES closes and restarts at once with the same radio.\n\n"
+        "Later: you will be asked again at the next start.").arg (stagedVersion_), dlg};
     text->setWordWrap (true);
     l->addWidget (text);
     auto * row = new QHBoxLayout;
@@ -1171,11 +1166,7 @@ namespace nbm
     connect (later, &QPushButton::clicked, dlg, &QDialog::reject);
     QString const v = stagedVersion_;
     connect (dlg, &QDialog::accepted, this, [this, v] {
-        if (v != stagedVersion_) return;
-        confirmed_ = true;
-        askTimer_->stop ();
-        LOG_INFO ("AGGIORNAMENTO: l'operatore conferma l'installazione della " << v.toStdString ());
-        setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: NBMODES restarts by itself when you are not transmitting").arg (v));
+        if (v == stagedVersion_) installNow ();
       });
     connect (dlg, &QDialog::rejected, this, [this, v] {
         if (v != stagedVersion_ || confirmed_) return;
@@ -1189,6 +1180,21 @@ namespace nbm
     dlg->setMinimumWidth (420);
     dlg->show ();
     LOG_INFO ("AGGIORNAMENTO: chiesto all'operatore se installare la " << v.toStdString ());
+  }
+
+  // IC8TEM-Claude (25/12, voce 785, DK5EW: «it says it will install it when there's no transmission. But nothing happens [...]
+  // Can't it be set to install immediately after the download?»): dopo il si' si aspettavano due minuti di fila con mouse e
+  // tastiera fermi, e chi sta al PC non ci arriva mai. Il si' vale subito; l'attesa resta solo se la stazione e' occupata
+  void Updater::installNow ()
+  {
+    if (stagedVersion_.isEmpty () || launched_) return;
+    confirmed_ = true;
+    refused_ = false;
+    askTimer_->stop ();
+    if (askBox_) askBox_->close ();
+    LOG_INFO ("AGGIORNAMENTO: l'operatore conferma l'installazione della " << stagedVersion_.toStdString ());
+    setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: NBMODES restarts by itself when you are not transmitting").arg (stagedVersion_));
+    Q_EMIT installRequested ();
   }
 
   bool Updater::unpack (QIODevice & package, QString const& dir, QString * error, bool * ioError,

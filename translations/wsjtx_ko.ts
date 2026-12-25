@@ -14478,6 +14478,10 @@ NBMODES가 CAT으로 끄거나(Hamlib: IC-7300, IC-9700, IC-7610 및 AGC 명령�
         <translation>T/R 주기: 빨강 = 송신 중, 초록 = 내 송신 주기, 회색 = 수신</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>«%1»이(가) 켜져 있으면 상대국을 수신하는 동안에도 초록</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>마지막 주기의 디코딩 수</translation>
@@ -19294,19 +19298,19 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1을(를) 내려받아 검증했습니다(SHA-256).
 
-지금 설치하시겠습니까? 송신 중이 아니고 Enable Tx가 2분 동안 꺼져 있으면 NBMODES가 같은 무전기로 다시 시작합니다.
+지금 설치하시겠습니까? NBMODES가 종료되고 같은 무전기로 바로 다시 시작합니다.
 
 나중에: 다음에 시작할 때 다시 묻습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>마우스와 키보드도 움직이지 않아야 합니다: NBMODES는 다시 시작하기 1분 전에 알립니다.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1이(가) 아직 설치되지 않았습니다. 송신을 멈추고 «%2»을(를) 끄고 다른 창을 닫은 다음 «%4»에서 «%3»을(를) 누르십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
@@ -21924,8 +21928,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>최근 30분 동안 나를 수신한 모든 국: 호출부호, 밴드, dB, 거리, 국가, 몇 분 전. PSK Reporter를 읽습니다.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>최근 30분 동안 나를 수신한 모든 국: 호출부호, 밴드, 모드, dB, 거리, 방위각, 국가, 로케이터, 몇 분 전. 열 머리글을 클릭하면 정렬됩니다. PSK Reporter를 읽습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>클릭하면 이 열을 기준으로 정렬하고, 다시 클릭하면 순서가 반대로 바뀝니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

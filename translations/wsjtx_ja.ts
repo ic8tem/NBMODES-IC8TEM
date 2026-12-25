@@ -18959,6 +18959,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>T/R 周期: 赤 = 送信中、緑 = 自分の送信周期、灰 = 受信</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>「%1」がオンのときは、相手局の受信中も緑</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>直前の周期のデコード数</translation>
@@ -19976,12 +19980,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 はダウンロードされ検証されました(SHA-256)。
 
-今すぐインストールしますか? 送信しておらず送信許可が2分間オフになったら、NBMODES は同じ無線機で再起動します。
+今すぐインストールしますか? NBMODES は終了し、同じ無線機ですぐに再起動します。
 
 後で: 次回の起動時に再度確認します。</translation>
     </message>
@@ -22667,8 +22671,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>自局を受信している局 (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>過去 30 分間に自局を受信したすべての局：コールサイン、バンド、dB、距離、国、何分前か。PSK Reporter を読み込みます。</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>過去 30 分間に自局を受信したすべての局：コールサイン、バンド、モード、dB、距離、方位、国、ロケーター、何分前か。列の見出しをクリックすると並べ替えます。PSK Reporter を読み込みます。</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>クリックするとこの列で並べ替え、もう一度クリックすると逆順になります。</translation>
     </message>
     <message>
         <source>Band</source>
@@ -22973,8 +22981,8 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <translation>AppImage: AppImageUpdate または Gear Lever で更新してください</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>マウスとキーボードも操作しないでください: NBMODESは再起動の1分前にお知らせします。</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 はまだインストールされていません。送信を止め、「%2」をオフにして他のウィンドウを閉じてから、「%4」で「%3」を押してください。</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
