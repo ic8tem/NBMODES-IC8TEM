@@ -402,6 +402,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v765.cpp   # voce 765: spot FT4 preso in FT8 (o il contrario)
   widgets/mainwindow_v768.cpp   # voce 768: Q65, chi mi chiama con «CQ: nessuno»; prova dei QSO in Q65
   widgets/mainwindow_v769.cpp   # voce 769: Q65, a QSO finito si vuotano le caselle del DX
+  widgets/mainwindow_v789.cpp   # voce 789: QSO di altri programmi via UDP, uscita ADIF con la somma
   widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)
   widgets/mainwindow_v741.cpp   # voce 741: comandi portati nelle viste compatta, 1024 e JTDX
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo

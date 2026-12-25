@@ -15134,18 +15134,8 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   if (m_nbmLogUpload) m_nbmLogUpload->submit (QString::fromUtf8 (ADIF));
 
   // Log to N1MM Logger
-  if (m_config.broadcast_to_n1mm () && m_config.valid_n1mm_info ())
-    {
-      QUdpSocket sock;
-      if (-1 == sock.writeDatagram (ADIF + " <eor>"
-                                    , QHostAddress {m_config.n1mm_server_name ()}
-                                    , m_config.n1mm_server_port ()))
-        {
-          // IC8TEM-Claude (7/12, voce 30): niente popup a ogni QSO, riga Rete del riquadro Stato
-          nbmNetProblem (QStringLiteral ("N1MM"), sock.errorString ());
-        }
-      else nbmNetOk (QStringLiteral ("N1MM"));
-    }
+  nbmAdifOut (ADIF);      // voce 789: stessa uscita per i miei QSO e per quelli ricevuti via UDP
+  nbmUdpLogOwn (ADIF);
 
   // Log to Cloudlog API if enabled
   // IC8TEM-Claude (10/12, voce 203, idea da wavelog/WaveLogGate): il QSO passa dalla coda persistente

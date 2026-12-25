@@ -1,5 +1,10 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Per la 1.16.1
+
+- **[FATTA il 25/12, da provare con un programma di log vero] 789**, QSO di altri programmi via UDP nel log, e uscita ADIF con la somma (IC8TEM: «aggiungi su prossima versione 1.x.1 l'ingresso di stringhe udp per messa a log. questo poi deve riguardare una uscita di udp, che è somma dei log, magari sulla udp secondaria (tipicamente la 2333)»). Impostazioni › Segnalazione › riquadro «Destinatari UDP in più», spento di serie, porta 2334. Prove: test_nbm_udp_log_in, test_wsjtx_udp_log. Prima della 1.16.1: tradurre gli 8 testi nelle altre lingue (ora solo italiano) e aggiungere il paragrafo ai manuali.
+- **[DA FARE, senza fretta] 1600x900 con le misure di Linux**: nella disposizione 0 «Frequenza RX» ha 11 righe invece di 12 (`test_wsjtx_space_linux_1600x900`). C'era già il 24/12.
+
 ## Dopo la 1.14
 
 - **[DA FARE] 759**, rifinire JTTY (IC8TEM, 23/12: «dopo la 1.14 serve rifinire JTTY penso, ma non l'ho provato. cerca le qrg e mettile in lista»). Prima una prova in aria di IC8TEM, poi le correzioni su quello che trova. **QRG già in lista** (dial USB, `models/FrequencyList.cpp`, voce 544), uguali a WSJT-X 3.3.0-beta14, riletta il 23/12: 1,839 · 3,572 · 7,078 · 10,140 · **14,090 (ritrovo principale)** · 18,104 · 21,090 · 24,920 · 28,090 · 50,160 · 144,160 MHz. In rete girano ancora quelle della prima uscita (3.2.0-rc1), diverse su quattro bande: 1,838 · 3,575 · 7,090 · 18,100. Da ascoltare anche 7,090 in 40 m, che molti siti danno ancora.

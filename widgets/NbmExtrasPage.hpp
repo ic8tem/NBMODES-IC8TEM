@@ -39,6 +39,10 @@ namespace nbm
     QSpinBox * alcTarget_;
     QLineEdit * udpExtra_;
     QLabel * udpStatus_;
+    QCheckBox * udpLogIn_;       // voce 789: NBM/UdpLogIn, UdpLogPort, UdpLogLan, UdpLogForward
+    QSpinBox * udpLogPort_;
+    QCheckBox * udpLogLan_;
+    QCheckBox * udpLogForward_;
     QCheckBox * weakRr73_;
     QSpinBox * weakSnr_;
     QSpinBox * weakExtra_;

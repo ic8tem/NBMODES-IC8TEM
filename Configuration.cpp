@@ -1911,6 +1911,13 @@ void Configuration::set_udp_server_port (port_type port)
   m_->settings_->setValue ("UDPServerPort", port);
   Q_EMIT udp_server_port_changed (port);
 }
+void Configuration::set_n1mm_output (bool on, QString const& host, port_type port)
+{
+  m_->broadcast_to_n1mm_ = on;
+  m_->n1mm_server_name_ = host;
+  m_->n1mm_server_port_ = port;
+}
+
 void Configuration::set_n1mm_server_port (port_type port)
 {
   if (!port || port == m_->n1mm_server_port_) return;

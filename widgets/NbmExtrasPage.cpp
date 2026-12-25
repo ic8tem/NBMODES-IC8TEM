@@ -122,6 +122,30 @@ namespace nbm
       udpStatus_->setWordWrap (true);
       l->addWidget (udpStatus_);
       connect (udpExtra_, &QLineEdit::textChanged, this, &ExtrasPage::checkUdp);
+      // voce 789 (IC8TEM, 25/12): QSO di altri programmi via UDP, qui perche' il riquadro va gia' in Segnalazione
+      auto * row = new QHBoxLayout;
+      udpLogIn_ = new QCheckBox {tr ("Log the QSOs that other programs send here, port"), g};
+      udpLogIn_->setObjectName (QStringLiteral ("nbmUdpLogIn"));
+      udpLogIn_->setToolTip (tr ("<html><head/><body><p>Another program sends its QSOs to this port, as plain ADIF or as the "
+                                 "WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO "
+                                 "already in the log is not written twice.</p><p>Do not use the port of the ADIF output "
+                                 "(usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.</p></body></html>"));
+      row->addWidget (udpLogIn_);
+      udpLogPort_ = new QSpinBox {g};
+      udpLogPort_->setObjectName (QStringLiteral ("nbmUdpLogPort"));
+      udpLogPort_->setRange (1024, 65535);
+      udpLogPort_->setGroupSeparatorShown (false);
+      row->addWidget (udpLogPort_);
+      row->addStretch (1);
+      l->addLayout (row);
+      udpLogLan_ = new QCheckBox {tr ("Also from the other PCs on the network"), g};
+      udpLogLan_->setObjectName (QStringLiteral ("nbmUdpLogLan"));
+      l->addWidget (udpLogLan_);
+      udpLogForward_ = new QCheckBox {tr ("Send them to the ADIF output (UDP) too, together with my QSOs"), g};
+      udpLogForward_->setObjectName (QStringLiteral ("nbmUdpLogForward"));
+      l->addWidget (udpLogForward_);
+      for (QWidget * w : {static_cast<QWidget *> (udpLogPort_), static_cast<QWidget *> (udpLogLan_), static_cast<QWidget *> (udpLogForward_)})
+        connect (udpLogIn_, &QCheckBox::toggled, w, &QWidget::setEnabled);
       v->addWidget (g);
     }
 
@@ -174,6 +198,13 @@ namespace nbm
     rxClip_->setChecked (settings_->value ("NBM/RxClipWarn", true).toBool ());
     alcTarget_->setValue (qBound (5, settings_->value ("NBM/AlcTarget", 20).toInt (), 25));
     udpExtra_->setText (settings_->value ("NBM/UdpExtra").toString ());
+    udpLogIn_->setChecked (settings_->value ("NBM/UdpLogIn", false).toBool ());   // voce 789
+    udpLogPort_->setValue (settings_->value ("NBM/UdpLogPort", 2334).toInt ());
+    udpLogLan_->setChecked (settings_->value ("NBM/UdpLogLan", false).toBool ());
+    udpLogForward_->setChecked (settings_->value ("NBM/UdpLogForward", true).toBool ());
+    udpLogPort_->setEnabled (udpLogIn_->isChecked ());
+    udpLogLan_->setEnabled (udpLogIn_->isChecked ());
+    udpLogForward_->setEnabled (udpLogIn_->isChecked ());
     weakRr73_->setChecked (settings_->value ("NBM/WeakRr73", false).toBool ());
     weakSnr_->setValue (qBound (-24, settings_->value ("NBM/WeakRr73Snr", -17).toInt (), -10));
     weakExtra_->setValue (qBound (1, settings_->value ("NBM/WeakRr73Extra", 1).toInt (), 3));
@@ -195,6 +226,10 @@ namespace nbm
     put ("NBM/RxClipWarn", rxClip_->isChecked (), true);
     put ("NBM/AlcTarget", alcTarget_->value (), 20);
     put ("NBM/UdpExtra", udpExtra_->text ().simplified (), QString {});
+    put ("NBM/UdpLogIn", udpLogIn_->isChecked (), false);   // voce 789
+    put ("NBM/UdpLogPort", udpLogPort_->value (), 2334);
+    put ("NBM/UdpLogLan", udpLogLan_->isChecked (), false);
+    put ("NBM/UdpLogForward", udpLogForward_->isChecked (), true);
     put ("NBM/WeakRr73", weakRr73_->isChecked (), false);
     put ("NBM/WeakRr73Snr", weakSnr_->value (), -17);
     put ("NBM/WeakRr73Extra", weakExtra_->value (), 1);

@@ -1560,6 +1560,16 @@ if (WSJT_ENABLE_TESTS)
   if (WIN32)
     set_property (TEST test_wsjtx_q65_qso APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
+  # IC8TEM-Claude (25/12, voce 789): QSO di altri programmi via UDP nel log, e uscita ADIF con la somma
+  add_test (NAME test_wsjtx_udp_log COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-UDPLOG)
+  set_tests_properties (test_wsjtx_udp_log PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_UDPLOG_CHECK=${CMAKE_BINARY_DIR}/udp-log.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_udp_log"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 90)
+  if (WIN32)
+    set_property (TEST test_wsjtx_udp_log APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
   # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
   # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX

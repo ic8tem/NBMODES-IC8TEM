@@ -2598,6 +2598,17 @@ private:
   void nbmQsoDoneTick ();
   nbm::qsodone::Final m_nbmDone;
   QString m_nbmDoneBand;
+  // voce 789 (IC8TEM, widgets/mainwindow_v789.cpp): QSO di altri programmi ricevuti via UDP; uscita ADIF con la somma dei log
+  struct NbmUdpLog;
+  std::shared_ptr<NbmUdpLog> m_nbmUdpLog;   // vuoto finche' l'opzione non si accende
+  QTimer * m_nbmUdpLogTimer {nullptr};
+  bool m_nbmUdpLogRefresh {false};
+  void nbmUdpLogApply ();
+  void nbmUdpLogCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_udp_log)
+  void nbmUdpLogRead ();
+  void nbmUdpLogDatagram (QByteArray const& datagram, QString const& from);
+  void nbmUdpLogOwn (QByteArray const& adif);
+  void nbmAdifOut (QByteArray const& adif);
   // voce 770 (DK5EW, widgets/mainwindow_v770.cpp): dopo il QSO si torna al CQ, a scelta (spento di serie)
   QAction * nbmCqAfterQsoAction ();
   void nbmQsoDoneCqSent ();
