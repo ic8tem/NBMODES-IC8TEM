@@ -15761,6 +15761,14 @@ Sumber dibuka dalam mode hanya baca.</translation>
         <translation>hanya untuk sesi ini (tidak disimpan)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>tanda panggil profil yang dipakai</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Angka setelah tanda panggil, mis. 2 untuk %1. Hanya perlu jika program lain memakai tanda panggil yang sama di cluster ini.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

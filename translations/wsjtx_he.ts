@@ -15762,6 +15762,14 @@ QSO שנקראו: %2
         <translation>לסשן זה בלבד (לא נשמר)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>אות הקריאה של הפרופיל שבשימוש</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>מספר אחרי אות הקריאה, למשל 2 עבור %1. נחוץ רק אם תוכנה אחרת משתמשת באותו אות קריאה בקלאסטר הזה.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

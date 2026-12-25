@@ -18895,6 +18895,14 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <translation>solo per questa sessione (non salvata)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>nominativo del profilo in uso</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Numero dopo il nominativo, es. 2 per %1. Serve solo se un altro programma usa lo stesso nominativo su questo cluster.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 risponde</translation>

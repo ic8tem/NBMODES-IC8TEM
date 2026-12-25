@@ -16728,6 +16728,14 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <translation>samo ta seja (ni shranjeno)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>klicni znak profila v uporabi</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Številka za klicnim znakom, npr. 2 za %1. Potrebna je samo, če drug program na tem clustru uporablja isti klicni znak.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 odgovarja</translation>

@@ -15762,6 +15762,14 @@ NBMODES لاگ میں درآمد: %3
         <translation>صرف اس سیشن کے لیے (محفوظ نہیں)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>زیر استعمال پروفائل کا کال سائن</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>کال سائن کے بعد کا نمبر، مثلاً %1 کے لیے 2۔ صرف اس وقت ضروری ہے جب کوئی دوسرا پروگرام اس کلسٹر پر یہی کال سائن استعمال کرے۔</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

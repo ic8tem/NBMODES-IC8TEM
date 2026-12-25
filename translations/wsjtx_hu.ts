@@ -14182,6 +14182,14 @@ A forrás csak olvasásra lett megnyitva.</translation>
         <translation>csak erre a munkamenetre (nincs mentve)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>a használt profil hívójele</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>A hívójel utáni szám, pl. 2 ehhez: %1. Csak akkor kell, ha egy másik program ugyanezt a hívójelet használja ezen a clusteren.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

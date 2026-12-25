@@ -12117,6 +12117,14 @@ Kilden blev åbnet skrivebeskyttet.</translation>
         <translation>kun denne session (ikke gemt)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>kaldesignal for den profil, der er i brug</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Tal efter kaldesignalet, f.eks. 2 for %1. Kun nødvendigt, hvis et andet program bruger samme kaldesignal på dette cluster.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

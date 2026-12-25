@@ -156,6 +156,7 @@
 #include <QDir>
 #include <QFile>
 #include <QRegularExpression>
+#include <QRegularExpressionValidator>
 #include <QDialogButtonBox>
 #include <QRadioButton>
 #include <QDateTimeEdit>
@@ -220,6 +221,7 @@
 #include "NbmRigServer.hpp"
 #include "NbmTciServerParams.hpp"   // IC8TEM-Claude (19/12, voce 525 seguito): parametri del server TCI
 #include "NbmCluster.hpp"
+#include "NbmClusterCall.hpp"
 #include "NbmClusterRetry.hpp"
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
@@ -18156,19 +18158,25 @@ namespace
   }
 }
 
+// IC8TEM-Claude (25/12, voce 792, IC8FAX): si chiama anche quando cambia il nominativo (profilo leggero o Impostazioni). Il
+// nominativo lo decide solo NbmClusterCall.hpp; il client, se e' collegato, rifa' l'accesso da solo
 void MainWindow::nbmApplyClusterSettings ()
 {
+  if (!m_nbmCluster) return;
   nbm::ClusterSettings cs;
   cs.server = m_settings->value ("NBM/Cluster/Server").toString ();
   auto const backup = nbmClusterBackup (m_settings);
   cs.backup = backup.server;
-  cs.callsign = m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString ();
-  if (cs.callsign.isEmpty ()) cs.callsign = m_config.my_callsign ();
-  cs.password = m_nbmCluster->settings ().password;
+  cs.callsign = nbm::clustercall::login (m_config.my_callsign (), nbm::clustercall::loadSsid (*m_settings));
+  cs.password = m_nbmCluster->keptPassword (cs.callsign);
   if (cs.password.isEmpty () && !cs.callsign.isEmpty () && nbm::keychain::available ()
       && m_settings->value ("NBM/Cluster/PasswordInKeychain", false).toBool ())
-    cs.password = nbm::keychain::load ("NBMODES-IC8TEM/DX cluster", cs.callsign);   // solo dal portachiavi
-  cs.startup = m_settings->value ("NBM/Cluster/Startup").toString ().split ('\n', SkipEmptyParts);
+    {
+      cs.password = nbm::keychain::load ("NBMODES-IC8TEM/DX cluster", cs.callsign);   // solo dal portachiavi
+      m_nbmCluster->keepPassword (cs.callsign, cs.password);
+    }
+  cs.startup = nbm::clustercall::startupFor (m_settings->value ("NBM/Cluster/Startup").toString ().split ('\n', SkipEmptyParts),
+                                             m_settings->value (nbm::clustercall::kStartupCall).toString (), cs.callsign);
   cs.autoReconnect = m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ();
   // nelle prove mai il cluster vero di serie (come DM4X)
   cs.useBackup = backup.on && !(backup.factory && (qEnvironmentVariableIsSet ("NBM_TEST_GUI") || QStandardPaths::isTestModeEnabled ()));
@@ -18721,9 +18729,23 @@ void MainWindow::nbmClusterSettings ()
       Q_EMIT server->lineEdit ()->editingFinished ();
     });
   g->addLayout (scolumn, 0, 1);
-  auto * call = new QLineEdit {m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString (), &dlg};
+  // IC8TEM-Claude (25/12, voce 792, IC8FAX): il nominativo e' quello del profilo in uso e qui si legge soltanto; si scrive l'SSID
+  auto const myCall = nbm::clustercall::login (m_config.my_callsign (), {});
+  auto * crow = new QHBoxLayout;
+  crow->addWidget (new QLabel {(myCall.isEmpty () ? tr ("not set") : myCall) + QStringLiteral (" -"), &dlg});
+  auto * ssid = new QLineEdit {nbm::clustercall::loadSsid (*m_settings), &dlg};
+  ssid->setObjectName (QStringLiteral ("nbmClusterSsid"));
+  ssid->setPlaceholderText (QStringLiteral ("SSID"));
+  ssid->setValidator (new QRegularExpressionValidator {QRegularExpression {QStringLiteral ("[1-9][0-9]?")}, ssid});
+  ssid->setMaximumWidth (60);
+  ssid->setToolTip (tr ("Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.")
+                    .arg (nbm::clustercall::login (myCall.isEmpty () ? QStringLiteral ("IC8TEM") : myCall, QStringLiteral ("2"))));
+  crow->addWidget (ssid);
+  auto * cnote = new QLabel {tr ("callsign of the profile in use"), &dlg};
+  cnote->setObjectName ("nbmMuted");
+  crow->addWidget (cnote, 1);
   g->addWidget (new QLabel {tr ("Callsign"), &dlg}, 1, 0);
-  g->addWidget (call, 1, 1);
+  g->addLayout (crow, 1, 1);
   auto * pass = new QLineEdit {m_nbmCluster->settings ().password, &dlg};
   pass->setEchoMode (QLineEdit::Password);
   bool const keychain = nbm::keychain::available ();
@@ -18802,25 +18824,26 @@ void MainWindow::nbmClusterSettings ()
   if (!list.contains (server->currentText ().trimmed ())) list.prepend (server->currentText ().trimmed ());
   m_settings->setValue ("NBM/Cluster/Servers", list);
   m_settings->setValue ("NBM/Cluster/Server", server->currentText ().trimmed ());
-  m_settings->setValue ("NBM/Cluster/Call", call->text ().trimmed ().toUpper ());
+  m_settings->setValue (nbm::clustercall::kSsid, nbm::clustercall::cleanSsid (ssid->text ()));
+  if (startup->toPlainText () != m_settings->value ("NBM/Cluster/Startup").toString ())   // voce 792: di chi li ha scritti
+    m_settings->setValue (nbm::clustercall::kStartupCall, myCall);
   m_settings->setValue ("NBM/Cluster/Startup", startup->toPlainText ());
   m_settings->setValue ("NBM/Cluster/AutoReconnect", reconnect->isChecked ());
   m_settings->setValue ("NBM/Cluster/UseBackup", useBackup->isChecked ());
   m_settings->setValue ("NBM/Cluster/Backup", backup->text ().trimmed ());
   m_settings->setValue ("NBM/Cluster/BackupChosen", true);   // voce 506: da qui vale la scelta dell'operatore, anche vuota
   m_settings->setValue ("NBM/DxSummit/Enabled", dxSummit->isChecked ());   // IC8TEM-Claude (4/12, JTDX-2)
-  auto cs = m_nbmCluster->settings ();
-  cs.password = pass->text ();
-  m_nbmCluster->setSettings (cs);
+  auto const account = nbm::clustercall::login (m_config.my_callsign (), ssid->text ());
+  m_nbmCluster->keepPassword (account, pass->text ());
   if (keychain)
     {
-      auto const account = call->text ().trimmed ().toUpper ();
       bool stored {false};
       // IC8TEM-Claude (22/12, voce 650): solo se l'operatore l'ha cancellata. In un profilo nuovo il campo si apre vuoto anche se la
       // password di questo nominativo c'e': l'OK toglieva quella degli altri profili
       if (pass->text ().isEmpty ()) {if (pass->isModified ()) nbm::keychain::remove ("NBMODES-IC8TEM/DX cluster", account);}
       else stored = nbm::keychain::store ("NBMODES-IC8TEM/DX cluster", account, pass->text ());
-      m_settings->setValue ("NBM/Cluster/PasswordInKeychain", stored);
+      // voce 792: non si spegne quando il nominativo di adesso non ha password: quella di un altro profilo non si leggeva piu'
+      if (stored) m_settings->setValue ("NBM/Cluster/PasswordInKeychain", true);
       LOG_INFO ("DX cluster: password " << (pass->text ().isEmpty () ? "tolta dal" : (stored ? "salvata nel" : "NON salvata nel"))
                 << " portachiavi del sistema");
     }

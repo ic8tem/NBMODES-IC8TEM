@@ -15761,6 +15761,14 @@ NBMODES 로그로 가져옴: %3
         <translation>이 세션에서만 (저장되지 않음)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>사용 중인 프로필의 콜사인</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>콜사인 뒤의 번호, 예: %1의 경우 2. 다른 프로그램이 이 클러스터에서 같은 콜사인을 사용할 때만 필요합니다.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

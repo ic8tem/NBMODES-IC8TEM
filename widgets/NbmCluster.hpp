@@ -8,6 +8,7 @@
 
 #include <QDateTime>
 #include <QElapsedTimer>
+#include <QHash>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -54,7 +55,11 @@ namespace nbm
     Q_OBJECT
   public:
     explicit ClusterClient (QObject * parent = nullptr);
+    // voce 792: con un nominativo diverso da prima un collegamento in corso si chiude e si rifa' con quello nuovo
     void setSettings (ClusterSettings const&);
+    // voce 792: la password e' del nominativo con cui e' stata salvata; per un altro nominativo qui non c'e' niente
+    void keepPassword (QString const& callsign, QString const& password);
+    QString keptPassword (QString const& callsign) const;
     ClusterSettings const& settings () const {return settings_;}
     void connectToCluster ();
     void disconnectFromCluster ();
@@ -110,6 +115,11 @@ namespace nbm
     void openNext (bool backup);
     void noteAnswer (QString const& text, bool isSpot);
     bool bannedNow () const;
+    qint64 afterBan (QString const& server, qint64 waitMs) const;
+    void startRetry (bool backup, qint64 waitMs);
+    void changeCallsign ();
+    bool leaving_ {false};                // voce 792: collegamento del nominativo di prima, in chiusura
+    QHash<QString, QString> passwords_;   // voce 792: per nominativo, solo in memoria
     void sendQueued (QString const& command);
     void onSilence ();
     void checkMainLater ();

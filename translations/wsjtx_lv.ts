@@ -15172,6 +15172,14 @@ Pārbaudiet antenu</translation>
         <translation>tikai šai sesijai (netiek saglabāts)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>izmantotā profila izsaukuma signāls</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Skaitlis aiz izsaukuma signāla, piem., 2 signālam %1. Vajadzīgs tikai tad, ja cita programma šajā klasterī izmanto to pašu izsaukuma signālu.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 atbild</translation>

@@ -14765,6 +14765,14 @@ The source was opened read-only.</source>
         <translation>僅限本次工作階段(不儲存)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>使用中設定檔的呼號</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>呼號後面的數字，例如 2 對應 %1。僅當另一個程式在此叢集上使用同一呼號時才需要。</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

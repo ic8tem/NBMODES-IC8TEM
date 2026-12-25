@@ -15299,6 +15299,14 @@ Verifique sua antena</translation>
         <translation>só nesta sessão (não salvo)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>indicativo do perfil em uso</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Número depois do indicativo, p. ex. 2 para %1. Só é necessário se outro programa usa o mesmo indicativo neste cluster.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 responde</translation>

@@ -15283,6 +15283,14 @@ Kontrollera antennen</translation>
         <translation>endast denna session (sparas inte)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>anropssignal för profilen som används</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Siffra efter anropssignalen, t.ex. 2 för %1. Behövs bara om ett annat program använder samma anropssignal på det här klustret.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 svarar</translation>

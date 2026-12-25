@@ -15763,6 +15763,14 @@ praleista (be šaukinio ar datos): %4
         <translation>tik ši sesija (neįrašoma)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>naudojamo profilio šaukinys</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Skaičius po šaukinio, pvz., 2 šaukiniui %1. Reikia tik tada, jei kita programa šiame klasteryje naudoja tą patį šaukinį.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

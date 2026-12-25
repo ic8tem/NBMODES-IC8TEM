@@ -15761,6 +15761,14 @@ QSO ที่อ่าน: %2
         <translation>เฉพาะเซสชันนี้ (ไม่บันทึก)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>สัญญาณเรียกขานของโปรไฟล์ที่ใช้อยู่</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>ตัวเลขหลังสัญญาณเรียกขาน เช่น 2 สำหรับ %1 จำเป็นเฉพาะเมื่อมีโปรแกรมอื่นใช้สัญญาณเรียกขานเดียวกันบนคลัสเตอร์นี้</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

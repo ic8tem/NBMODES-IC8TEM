@@ -1531,6 +1531,7 @@ takes its place in the list (or the last one) becomes active.
 | Tx messages | they are rebuilt with the new callsign and locator: with the DX Call field empty the Tx6 CQ is rebuilt, with a DX call the standard Tx1-Tx6 messages are rebuilt |
 | Decodes in Band activity and RX Frequency | they stay where they are |
 | Spots for PSK Reporter already queued | they go out first, still with the old callsign |
+| DX cluster | if connected, it logs in again with the new callsign, and spots go out with that one (from 1.16.1) |
 | Multi Answer | queue and slots are **cleared**: stations calling the old callsign get no answer from the new callsign |
 | Protection against duplicates in the log (automatic logging and Multi Answer) | it is kept **per callsign**: a second QSO with the same station made with the new callsign is logged normally |
 | Only the locator changes, not the callsign | the locator is updated; Multi Answer and duplicate protection are not touched |
@@ -4560,8 +4561,15 @@ If the last message of the chosen station contains a sked request (for example �
 
 ### Connecting
 
-1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **Callsign**, **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers.
+1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **SSID** (from 1.16.1, see below), **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers.
 2. Open **Accessories › Chat & Cluster ▸ DX cluster…** (separate window).
+
+**Which callsign is used** (from 1.16.1). You always log in to the cluster with the callsign of the **profile in use**: the settings window only shows it. If you load another light profile (name, callsign and locator), or change callsign in the Settings, NBMODES closes the connection and after about 3 seconds logs in again with the new callsign: spots go out in the name of the operator who loaded the profile. If the cluster was off, it stays off.
+
+- A spot still waiting for the connection goes out after the new login, with the new callsign.
+- **SSID**: the number after the callsign, for example 2 for IC8TEM-2. Needed only if another program uses the same callsign on the same cluster. It applies to all light profiles; the one you had already typed is kept.
+- The **password** belongs to the callsign (with its SSID) it was saved with: it is not sent for another callsign. If needed, load the profile and type it once for each.
+- The **Startup commands** apply to everybody, except password, name, QTH, locator and e-mail (`set/password`, `set/name`, `set/qra`…): those are sent only with the callsign of whoever typed them.
 
 **If the server does not answer** (since 1.13). A server that accepts the connection and then stays silent counts as one that does not answer. NBMODES tries again after 1, 2, 4, 8 and then every 15 minutes, never while transmitting; as soon as the server answers the count starts over.
 

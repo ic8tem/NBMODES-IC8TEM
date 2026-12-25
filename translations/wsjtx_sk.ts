@@ -15763,6 +15763,14 @@ Zdroj bol otvorený len na čítanie.</translation>
         <translation>iba táto relácia (neuložené)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>značka používaného profilu</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Číslo za značkou, napr. 2 pre %1. Potrebné len vtedy, keď iný program používa na tomto clusteri rovnakú značku.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

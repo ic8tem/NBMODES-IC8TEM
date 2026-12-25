@@ -2,6 +2,7 @@
 
 ## Per la 1.16.1
 
+- **[FATTA il 25/12, da provare con un cluster vero] 792**, il DX cluster segue il nominativo del profilo leggero (IC8FAX; IC8TEM: «riuniamo tutto e l'operatore che carica il profilo leggero compare sul cluster»). Prove: test_nbm_cluster_call con un cluster finto. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare con la 1.16.1). Restano fuori, perché non mandano spot: accesso a DM4X e alla chat KST, che dopo un cambio di profilo tengono il nominativo di prima fino al prossimo collegamento.
 - **[FATTA il 25/12, da provare con un programma di log vero] 789**, QSO di altri programmi via UDP nel log, e uscita ADIF con la somma (IC8TEM: «aggiungi su prossima versione 1.x.1 l'ingresso di stringhe udp per messa a log. questo poi deve riguardare una uscita di udp, che è somma dei log, magari sulla udp secondaria (tipicamente la 2333)»). Impostazioni › Segnalazione › riquadro «Destinatari UDP in più», spento di serie, porta 2334. Prove: test_nbm_udp_log_in, test_wsjtx_udp_log. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare con la 1.16.1).
 - **[DA FARE, senza fretta] 1600x900 con le misure di Linux**: nella disposizione 0 «Frequenza RX» ha 11 righe invece di 12 (`test_wsjtx_space_linux_1600x900`). C'era già il 24/12.
 

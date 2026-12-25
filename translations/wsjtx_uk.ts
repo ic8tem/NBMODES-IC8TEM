@@ -13924,6 +13924,14 @@ The source was opened read-only.</source>
         <translation>лише для цього сеансу (не збережено)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>позивний профілю, що використовується</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Номер після позивного, напр. 2 для %1. Потрібен, лише якщо інша програма використовує той самий позивний на цьому кластері.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

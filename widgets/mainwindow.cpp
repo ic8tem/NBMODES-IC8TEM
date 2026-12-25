@@ -5411,6 +5411,7 @@ void MainWindow::nbmProfApplyStation ()
   nbmProfSwapGuards ();
   pskSetLocal (nominalRxBand ());
   if (m_nbmPsk) m_nbmPsk->setMyCall (m_config.my_callsign ());   // PSKReporter «chi mi sente»
+  nbmApplyClusterSettings ();   // voce 792: il DX cluster rientra col nominativo del profilo, e gli spot escono con quello
   // i messaggi Tx col nominativo e il locatore nuovi, anche il CQ (Tx6) a DX vuoto (e quello di FSK441)
   m_lastCallsign.clear ();
   if (ui->dxCallEntry->text ().trimmed ().isEmpty ()) genCQMsg ();
@@ -5504,6 +5505,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       // IC8TEM-Claude (17/12, voce 460, richiesta della sessione generale): nominativo diventato composto (o tornato
       // semplice) nelle Impostazioni: «Tx CQ» e la sua frequenza si aggiornano subito, senza aspettare il cambio di modo
       nbmCqTxSyncEnabled ();
+      nbmApplyClusterSettings ();   // voce 792
     }
     if (m_config.my_callsign () != callsign || m_config.my_grid () != my_grid) {
       statusUpdate ();

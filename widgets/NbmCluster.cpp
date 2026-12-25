@@ -113,7 +113,79 @@ namespace nbm
       });
   }
 
-  void ClusterClient::setSettings (ClusterSettings const& s) {settings_ = s;}
+  void ClusterClient::setSettings (ClusterSettings const& s)
+  {
+    auto const before = settings_.callsign.trimmed ();
+    settings_ = s;
+    if ((wanted_ || !before.isEmpty ()) && before.compare (s.callsign.trimmed (), Qt::CaseInsensitive) != 0) changeCallsign ();
+  }
+
+  void ClusterClient::keepPassword (QString const& callsign, QString const& password)
+  {
+    auto const call = callsign.trimmed ().toUpper ();
+    if (password.isEmpty ()) passwords_.remove (call);
+    else passwords_.insert (call, password);
+  }
+
+  QString ClusterClient::keptPassword (QString const& callsign) const {return passwords_.value (callsign.trimmed ().toUpper ());}
+
+  // IC8TEM-Claude (25/12, voce 792, IC8FAX: col cambio di profilo leggero il cluster restava col nominativo di prima). Il
+  // collegamento vecchio si chiude subito, cosi' nessuno spot puo' piu' uscire a nome di chi c'era prima; quello nuovo parte dopo
+  // 3 secondi, e ogni altro cambio li fa ripartire: piu' cambi di fila = un accesso solo (i server bloccano chi entra troppo
+  // spesso). Lo spot in attesa aspetta l'accesso nuovo. Un cluster spento resta spento
+  void ClusterClient::changeCallsign ()
+  {
+    bool const on = wanted_ && (active_ || leaving_ || retry_->isActive ());
+    // un «set/password» in coda era del nominativo di prima; a cluster spento la coda e' roba lasciata li' da lui
+    auto const queued = pending_;
+    pending_.clear ();
+    for (auto const& c : queued)
+      if (on && !telnet::carriesPassword (c)) pending_ << c;
+      else Q_EMIT sent (telnet::shown (c, false, tr ("(hidden)")) + ' ' + tr ("(not sent: not connected)"), false);
+    quickDrops_ = 0;   // era il nominativo di prima a scontrarsi con un altro programma
+    if (!on)
+      {
+        Q_EMIT stateChanged (tr ("disconnected"));   // le finestre aperte mostrano il nominativo nuovo
+        return;
+      }
+    LOG_INFO ("DX cluster: nominativo cambiato, nuovo accesso come " << settings_.callsign.toStdString ());
+    if (!retry_->isActive () && !leaving_) nextBackup_ = onBackup_;   // si resta sul server che lavorava
+    nextBackup_ = nextBackup_ && haveBackup ();
+    connectTimer_->stop ();
+    silence_->stop ();
+    endMainCheck ();
+    ++session_;
+    active_ = loggedIn_ = served_ = false;
+    leaving_ = true;
+    if (isConnected ())
+      {
+        socket_->write ("bye\r\n");
+        socket_->flush ();
+        socket_->disconnectFromHost ();
+      }
+    else if (socket_->state () != QAbstractSocket::ClosingState)
+      {
+        QSignalBlocker const quiet {socket_};
+        socket_->abort ();
+      }
+    if (settings_.callsign.trimmed ().isEmpty ()) retry_->stop ();   // nominativo tolto: si aspetta quello nuovo
+    else startRetry (nextBackup_, settings_.minuteMs / 20);
+    Q_EMIT stateChanged (tr ("disconnected"));
+  }
+
+  void ClusterClient::startRetry (bool backup, qint64 waitMs)
+  {
+    nextBackup_ = backup;
+    auto const server = (backup ? settings_.backup : settings_.server).trimmed ();
+    retry_->start (int (qMin<qint64> (afterBan (server, waitMs), 24 * 3600 * 1000)));
+  }
+
+  // attesa prima del prossimo tentativo: mai prima della fine del blocco annunciato da quel server
+  qint64 ClusterClient::afterBan (QString const& server, qint64 waitMs) const
+  {
+    auto const now = QDateTime::currentMSecsSinceEpoch ();
+    return bannedUntilMs_ > now && bannedServer_ == server ? qMax<qint64> (waitMs, bannedUntilMs_ - now + 30000) : waitMs;
+  }
 
   bool ClusterClient::isConnected () const {return socket_->state () == QAbstractSocket::ConnectedState;}
 
@@ -173,7 +245,7 @@ namespace nbm
       socket_->abort ();
     }
     ++session_;
-    active_ = everLoggedIn_ = false;
+    active_ = everLoggedIn_ = leaving_ = false;
     served_ = blankSent_ = silentTimeout_ = false;
     bytes_ = 0;
     firstWords_.clear ();
@@ -288,9 +360,7 @@ namespace nbm
         auto const next = clusterretry::next (haveBackup (), onBackup_, worked, mainFailures_, settings_.minuteMs);
         nextBackup_ = next.backup;
         auto const server = (nextBackup_ ? settings_.backup : settings_.server).trimmed ();
-        qint64 wait = next.waitMs;
-        auto const now = QDateTime::currentMSecsSinceEpoch ();
-        if (bannedUntilMs_ > now && bannedServer_ == server) wait = qMax<qint64> (wait, bannedUntilMs_ - now + 30000);
+        qint64 const wait = afterBan (server, next.waitMs);
         LOG_INFO ("DX cluster: nuovo tentativo su " << server.toStdString () << (nextBackup_ ? " (riserva)" : "") << " tra " << wait / 1000
                   << " s (falliti di fila: principale " << mainFailures_ << ", riserva " << backupFailures_ << ")");
         retry_->start (int (qMin<qint64> (wait, 24 * 3600 * 1000)));
@@ -450,7 +520,13 @@ namespace nbm
         if (!isConnected () && socket_->state () == QAbstractSocket::UnconnectedState)
           {
             wanted_ = true;
-            openNext (haveBackup () && mainFailures_ >= clusterretry::kSwitchAfter);   // voce 506: il conto dei tentativi resta
+            // voce 792 (revisione): lo spot chiesto subito dopo un cambio di nominativo aspetta l'accesso gia' in programma, e
+            // nessuno spot apre un collegamento durante la TX o prima della fine del blocco del server
+            if (leaving_ && (retry_->isActive () || settings_.callsign.trimmed ().isEmpty ())) return;
+            bool const backup = haveBackup () && mainFailures_ >= clusterretry::kSwitchAfter;   // voce 506: il conto dei tentativi resta
+            auto const server = (backup ? settings_.backup : settings_.server).trimmed ();
+            if (busy () || afterBan (server, 0) > 0) startRetry (backup, settings_.minuteMs / 12);
+            else openNext (backup);
           }
         return;
       }
@@ -481,6 +557,7 @@ namespace nbm
   void ClusterClient::onReadyRead ()
   {
     auto const got = socket_->readAll ();
+    if (leaving_) return;   // voce 792: un «login:» arrivato in chiusura non riceve il nominativo nuovo
     buffer_ += got;
     // voce 506: byte arrivati, il collegamento e' vivo
     bytes_ += got.size ();

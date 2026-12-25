@@ -12131,6 +12131,14 @@ El origen se ha abierto en modo de solo lectura.</translation>
         <translation>solo para esta sesión (no se guarda)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>indicativo del perfil en uso</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Número después del indicativo, p. ej. 2 para %1. Solo hace falta si otro programa usa el mismo indicativo en este clúster.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

@@ -15020,6 +15020,14 @@ The source was opened read-only.</source>
         <translation>仅本次会话（不保存）</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>当前使用的配置文件的呼号</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>呼号后面的数字，例如 2 对应 %1。仅当另一个程序在此集群上使用同一呼号时才需要。</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

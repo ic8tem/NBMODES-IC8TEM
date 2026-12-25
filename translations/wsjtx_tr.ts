@@ -15292,6 +15292,14 @@ Antenninizi kontrol edin</translation>
         <translation>yalnızca bu oturum (kaydedilmez)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>kullanılan profilin çağrı işareti</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Çağrı işaretinden sonraki sayı, örn. %1 için 2. Yalnızca başka bir program bu cluster&apos;da aynı çağrı işaretini kullanıyorsa gerekir.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 cevap veriyor</translation>

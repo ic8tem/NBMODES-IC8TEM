@@ -1927,6 +1927,7 @@ che prende il suo posto nell'elenco (o l'ultimo).
 | Messaggi Tx | vengono rifatti con il nominativo e il locatore nuovi: con la casella Nominativo DX vuota si rifà il CQ di Tx6, con un nominativo DX si rifanno i messaggi standard Tx1-Tx6 |
 | Decodifiche in Attività di banda e Frequenza RX | restano dove sono |
 | Spot per PSK Reporter già in coda | partono prima, ancora col nominativo vecchio |
+| DX cluster | se è collegato si ricollega col nominativo nuovo, e gli spot escono con quello (dalla 1.16.1) |
 | Multi Answer | coda e slot si **azzerano**: chi chiamava il nominativo vecchio non riceve risposta dal nominativo nuovo |
 | Protezione dai doppioni nel log (log automatico e Multi Answer) | è tenuta **per nominativo**: un secondo QSO con la stessa stazione fatto col nominativo nuovo va a log normalmente |
 | Solo il locatore cambia, il nominativo no | si aggiorna il locatore; Multi Answer e protezioni dai doppioni non vengono toccate |
@@ -5131,10 +5132,23 @@ mette nel 2° periodo e accende lo sked del display MS.
 ### Collegarsi
 
 1. **Accessori › Chat & Cluster ▸ Impostazioni DX cluster…**: **Server** (computer:porta, con **Aggiungi server…**),
-   **Nominativo**, **Password** (solo nel portachiavi di sistema), **Comandi all'avvio**, **riconnessione automatica**,
+   **SSID** (dalla 1.16.1, vedi sotto), **Password** (solo nel portachiavi di sistema), **Comandi all'avvio**, **riconnessione automatica**,
    **server di riserva se il primo non risponde**, **Abilita gli spot su DXSummit**. **Prova collegamento** dice se il
    server risponde.
 2. Apri **Accessori › Chat & Cluster ▸ DX cluster…** (finestra separata).
+
+**Con quale nominativo** (dalla 1.16.1). Nel cluster entri sempre col nominativo del **profilo in uso**: nella finestra delle
+impostazioni si legge soltanto. Se carichi un altro profilo leggero (nome, nominativo e locatore), o cambi nominativo nelle
+Impostazioni, NBMODES chiude il collegamento e dopo circa 3 secondi rientra col nominativo nuovo: gli spot escono a nome
+dell'operatore che ha caricato il profilo. Se il cluster era spento, resta spento.
+
+- Uno spot che aspettava ancora il collegamento parte dopo il nuovo accesso, col nominativo nuovo.
+- **SSID**: il numero dopo il nominativo, per esempio 2 per IC8TEM-2. Serve solo se un altro programma usa lo stesso nominativo
+  sullo stesso cluster. Vale per tutti i profili leggeri; quello che avevi già scritto resta.
+- La **password** è del nominativo (con il suo SSID) con cui l'hai salvata: a un altro nominativo non viene mandata. Se serve,
+  carica il profilo e scrivila una volta per ognuno.
+- I **Comandi all'avvio** valgono per tutti, tranne password, nome, QTH, locatore e posta (`set/password`, `set/name`, `set/qra`…):
+  quelli partono solo col nominativo di chi li ha scritti.
 
 **Se il server non risponde** (dalla 1.13). Un server che accetta il collegamento e poi tace vale come uno che non
 risponde. NBMODES riprova dopo 1, 2, 4, 8 e poi ogni 15 minuti, mai in trasmissione; appena il server risponde si

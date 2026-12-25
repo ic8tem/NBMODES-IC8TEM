@@ -15299,6 +15299,14 @@ Provjerite antenu</translation>
         <translation>samo za ovu sesiju (ne sprema se)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>pozivni znak profila u uporabi</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Broj iza pozivnog znaka, npr. 2 za %1. Potreban je samo ako drugi program koristi isti pozivni znak na ovom clusteru.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 odgovara</translation>

@@ -2197,6 +2197,17 @@ target_link_libraries (test_nbm_cluster_retry wsjt_qt wsjt_cxx Qt5::Test Qt5::Ne
 add_test (NAME test_nbm_cluster_retry COMMAND test_nbm_cluster_retry)
 set_tests_properties (test_nbm_cluster_retry PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 300)
 
+# IC8TEM-Claude (25/12, voce 792, IC8FAX): il DX cluster segue il nominativo del profilo (widgets/NbmClusterCall.hpp), cluster finto su 127.0.0.1
+add_executable (test_nbm_cluster_call test_nbm_cluster_call.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_cluster_call PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_compile_definitions (test_nbm_cluster_call PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_cluster_call wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Boost::log_setup)
+add_test (NAME test_nbm_cluster_call COMMAND test_nbm_cluster_call)
+set_tests_properties (test_nbm_cluster_call PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 300)
+
 # IC8TEM-Claude (16/12, voce 444): caselle di testo dei filtri senza il limite di 32767 caratteri (widgets/NbmUnlimitedBoxes.hpp)
 add_executable (test_nbm_unlimited_boxes test_nbm_unlimited_boxes.cpp)
 target_include_directories (test_nbm_unlimited_boxes PRIVATE ${CMAKE_SOURCE_DIR})

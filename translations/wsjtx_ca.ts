@@ -14360,6 +14360,14 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
         <translation>només en aquesta sessió (no desada)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>indicatiu del perfil en ús</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Número després de l&apos;indicatiu, p. ex. 2 per a %1. Només cal si un altre programa fa servir el mateix indicatiu en aquest clúster.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

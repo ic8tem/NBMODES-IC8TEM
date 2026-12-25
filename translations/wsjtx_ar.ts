@@ -15766,6 +15766,14 @@ The source was opened read-only.</source>
         <translation>لهذه الجلسة فقط (غير محفوظ)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>نداء الملف الشخصي المستخدم</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>الرقم بعد النداء، مثلاً 2 من أجل %1. يلزم فقط إذا كان برنامج آخر يستخدم النداء نفسه على هذا الكلستر.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

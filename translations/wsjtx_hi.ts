@@ -15762,6 +15762,14 @@ NBMODES लॉग में आयात किए गए: %3
         <translation>केवल इस सत्र के लिए (सहेजा नहीं)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>उपयोग में प्रोफ़ाइल का कॉलसाइन</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>कॉलसाइन के बाद की संख्या, जैसे %1 के लिए 2। केवल तब ज़रूरी है जब कोई दूसरा प्रोग्राम इस क्लस्टर पर यही कॉलसाइन उपयोग करता हो।</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

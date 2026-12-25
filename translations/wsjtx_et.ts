@@ -15297,6 +15297,14 @@ Kontrolli antenni</translation>
         <translation>ainult selleks seansiks (ei salvestata)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>kasutusel oleva profiili kutsung</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Number kutsungi järel, nt 2 kutsungi %1 jaoks. Vajalik ainult siis, kui mõni teine programm kasutab selles klastris sama kutsungit.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
         <source>✓ %1 answers</source>
         <translation>✓ %1 vastab</translation>

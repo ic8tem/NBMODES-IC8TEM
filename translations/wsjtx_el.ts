@@ -15762,6 +15762,14 @@ QSO που διαβάστηκαν: %2
         <translation>μόνο για αυτή τη συνεδρία (δεν αποθηκεύεται)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>σήμα κλήσης του προφίλ σε χρήση</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Αριθμός μετά το σήμα κλήσης, π.χ. 2 για %1. Χρειάζεται μόνο αν άλλο πρόγραμμα χρησιμοποιεί το ίδιο σήμα κλήσης σε αυτό το cluster.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

@@ -15762,6 +15762,14 @@ De bron is alleen-lezen geopend.</translation>
         <translation>alleen deze sessie (niet opgeslagen)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>roepnaam van het gebruikte profiel</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Nummer na de roepnaam, bijv. 2 voor %1. Alleen nodig als een ander programma dezelfde roepnaam op dit cluster gebruikt.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>

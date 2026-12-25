@@ -11844,6 +11844,14 @@ NBMODESのログに取り込み: %3
         <translation>このセッションのみ (保存しない)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>使用中のプロファイルのコールサイン</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>コールサインの後ろの番号です(例: %1 なら 2)。このクラスターで別のプログラムが同じコールサインを使っている場合だけ必要です。</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
