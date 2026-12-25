@@ -8,6 +8,7 @@
 #include "mainwindow.h"
 #include "Configuration.hpp"
 #include "Logger.hpp"
+#include "models/Bands.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmUdpLogIn.hpp"
 #include "NbmUdpPorts.hpp"
