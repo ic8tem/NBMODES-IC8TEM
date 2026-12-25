@@ -6010,6 +6010,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (m_nbmQ65MultiAct, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue (nbm::q65win::settingsKey (), on);
         LOG_INFO ("Q65 finestre strette (FTOL multiplo) " << (on ? "accese" : "spente") << " dal menu Decodifica");
+        m_nbmQ65Late.reset ();   // voce 791
+        nbmClearAlert (QStringLiteral ("q65-late"));
         nbmQ65WindowsView ();
         nbmRefreshMockup ();   // nota dei comandi nascosti (F Tol)
       });
@@ -6832,12 +6834,17 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e, QLabel * label)
       if (e->button () != Qt::LeftButton) return false;
       // revisione: senza separatore delle migliaia (10.368,1 in italiano diventava «10.368,100000», non rileggibile)
       QString cur = QString::number (mhz, 'f', 6);
+      // voce 790: col Doppler della Luna si scrive lo sked, quindi si propone lo sked e non la frequenza corretta (con OK
+      // senza cambiare niente la frequenza resta dov'e')
+      bool const sked = !nbmCrossbandEngaged () && m_astroWidget && m_astroWidget->doppler_tracking ();
+      if (sked) cur = QString::number (m_operatingFrequency.rx () / 1.e6, 'f', 6);
       while (cur.endsWith ('0') && !cur.endsWith (".0")) cur.chop (1);
       // a fine evento: la finestra di dialogo non parte dentro il filtro degli eventi dell'etichetta
-      QTimer::singleShot (0, this, [this, cur] {
+      QTimer::singleShot (0, this, [this, cur, sked] {
           bool okDlg = false;
           QString const s = QInputDialog::getText (this, tr ("Dial frequency"),
-                                                   tr ("Frequency in MHz (e.g. 14.074 or 14,074):"),
+                                                   sked ? tr ("Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):")
+                                                        : tr ("Frequency in MHz (e.g. 14.074 or 14,074):"),
                                                    QLineEdit::Normal, cur, &okDlg).trimmed ();
           if (!okDlg || s.isEmpty ()) return;
           QString t = s;
@@ -6863,8 +6870,8 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e, QLabel * label)
               showStatusRefusal (tr ("Frequency not understood: %1").arg (s));
               return;
             }
-          // come la rotella (nbmWheelApply): la cifra scritta e' quella mostrata, corretta (transverter/Doppler)
-          qint64 const nf = qRound64 (hz) - qint64 (m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ());
+          qint64 const nf = nbm::doppler::nominalFromTyped (qRound64 (hz), qint64 (m_operatingFrequency.correctedRx ()) - qint64 (m_operatingFrequency.rx ()),
+                                                            nbmCrossbandEngaged ());   // voce 790
           LOG_INFO ("Frequenza: scritta a mano " << s.toStdString () << " -> " << qRound64 (hz) << " Hz (nominale " << nf << ")");
           if (nf > 0) requestBandChange (Frequency (nf), FrequencyRequestOrigin::User);
         });

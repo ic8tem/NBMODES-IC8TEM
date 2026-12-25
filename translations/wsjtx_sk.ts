@@ -7049,6 +7049,14 @@ Chyba: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Frekvencia skedu v MHz, Doppler pridá NBMODES (napr. 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Tento počítač nestíha: v %1 z posledných %2 periód sa dekódovanie skončilo až po začiatku ďalšej periódy, takže vaša odpoveď môže odísť neskoro. Ak to trvá, vypnite túto voľbu v ponuke dekódovania.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>na port %1 posiela sám NBMODES: vyberte iný v Nastavenia › Hlásenie</translation>
     </message>
@@ -38227,12 +38235,20 @@ Zmena sa uloží po stlačení OK v Nastaveniach; Zrušiť ponechá všetko, ako
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Posielať ich aj na QRZ, Club Log, Cloudlog a eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Len do služieb, ktoré máte zapnuté pre svoje QSO. Nechajte vypnuté, ak ich už posiela program, ktorý QSO urobil, inak prídu dvakrát.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Zapisovať do logu QSO, ktoré sem posielajú iné programy, port</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Iný program posiela svoje QSO na tento port, ako obyčajný ADIF alebo správou «logged ADIF» z WSJT-X: zapíšu sa do logu a počítajú sa ako už urobené. QSO, ktoré už v logu je, sa nezapíše dvakrát.&lt;/p&gt;&lt;p&gt;Nepoužívajte port výstupu ADIF (zvyčajne 2333). Prijaté QSO sa neposielajú na QRZ, Club Log, Cloudlog ani eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Iný program posiela svoje QSO na tento port, ako obyčajný ADIF alebo správou «logged ADIF» z WSJT-X: zapíšu sa do logu a počítajú sa ako už urobené. QSO, ktoré už v logu je, sa nezapíše dvakrát.&lt;/p&gt;&lt;p&gt;Nepoužívajte port výstupu ADIF (zvyčajne 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

@@ -7131,6 +7131,14 @@ Hata: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Sked frekansı MHz olarak, Doppler&apos;i NBMODES ekler (örn. 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Bu bilgisayar yetişemiyor: son %2 periyodun %1 tanesinde kod çözme sonraki periyot başladıktan sonra bitti, bu yüzden yanıtınız geç çıkabilir. Sürerse bu seçeneği kod çözme menüsünden kapatın.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>%1 portu NBMODES&apos;in gönderdiği porttur: Ayarlar › Raporlama bölümünden başka birini seçin</translation>
     </message>
@@ -36802,12 +36810,20 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Bunları QRZ, Club Log, Cloudlog ve eQSL&apos;e de yükle</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Yalnızca kendi QSO&apos;larınız için açtığınız hizmetlere. QSO&apos;ları yapan program zaten yüklüyorsa kapalı bırakın, yoksa iki kez ulaşırlar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Diğer programların buraya gönderdiği QSO&apos;ları günlüğe yaz, port</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Başka bir program QSO&apos;larını bu porta gönderir, düz ADIF olarak ya da WSJT-X&apos;in «logged ADIF» iletisiyle: günlüğe girer ve daha önce çalışılmış sayılır. Günlükte zaten olan bir QSO iki kez yazılmaz.&lt;/p&gt;&lt;p&gt;ADIF çıkışının portunu kullanmayın (genellikle 2333). Alınan QSO&apos;lar QRZ, Club Log, Cloudlog veya eQSL&apos;e yüklenmez.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Başka bir program QSO&apos;larını bu porta gönderir, düz ADIF olarak ya da WSJT-X&apos;in «logged ADIF» iletisiyle: günlüğe girer ve daha önce çalışılmış sayılır. Günlükte zaten olan bir QSO iki kez yazılmaz.&lt;/p&gt;&lt;p&gt;ADIF çıkışının portunu kullanmayın (genellikle 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

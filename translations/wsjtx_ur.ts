@@ -7048,6 +7048,14 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>sked کی فریکوئنسی MHz میں، ڈاپلر NBMODES شامل کرتا ہے (مثلاً 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>یہ PC ساتھ نہیں دے پا رہا: پچھلے %2 میں سے %1 پیریڈ میں ڈی کوڈنگ اگلا پیریڈ شروع ہونے کے بعد ختم ہوئی، اس لیے آپ کا جواب دیر سے جا سکتا ہے۔ یہ جاری رہے تو ڈی کوڈ مینو میں یہ انتخاب بند کریں۔</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>پورٹ %1 پر NBMODES خود بھیجتا ہے: ترتیبات › رپورٹنگ میں دوسرا منتخب کریں</translation>
     </message>
@@ -38221,12 +38229,20 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>انہیں QRZ، Club Log، Cloudlog اور eQSL پر بھی بھیجیں</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;صرف ان سروسز پر جو آپ نے اپنے QSO کے لیے آن کی ہیں۔ اگر QSO کرنے والا پروگرام انہیں پہلے ہی بھیجتا ہے تو اسے بند رکھیں، ورنہ وہ دو بار پہنچیں گے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>دوسرے پروگرام یہاں جو QSO بھیجیں انہیں لاگ کریں، پورٹ</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;دوسرا پروگرام اپنے QSO اس پورٹ پر بھیجتا ہے، سادہ ADIF میں یا WSJT-X کے «logged ADIF» پیغام سے: وہ لاگ میں جاتے ہیں اور پہلے سے کیے گئے شمار ہوتے ہیں۔ جو QSO لاگ میں پہلے سے ہو وہ دو بار نہیں لکھا جاتا۔&lt;/p&gt;&lt;p&gt;ADIF آؤٹ پٹ کا پورٹ (عموماً 2333) استعمال نہ کریں۔ موصول شدہ QSO QRZ، Club Log، Cloudlog یا eQSL پر نہیں بھیجے جاتے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;دوسرا پروگرام اپنے QSO اس پورٹ پر بھیجتا ہے، سادہ ADIF میں یا WSJT-X کے «logged ADIF» پیغام سے: وہ لاگ میں جاتے ہیں اور پہلے سے کیے گئے شمار ہوتے ہیں۔ جو QSO لاگ میں پہلے سے ہو وہ دو بار نہیں لکھا جاتا۔&lt;/p&gt;&lt;p&gt;ADIF آؤٹ پٹ کا پورٹ (عموماً 2333) استعمال نہ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

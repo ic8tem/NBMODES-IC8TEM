@@ -7048,6 +7048,14 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Συχνότητα του sked σε MHz, το NBMODES προσθέτει το Doppler (π.χ. 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Αυτός ο υπολογιστής δεν προλαβαίνει: σε %1 από τις τελευταίες %2 περιόδους η αποκωδικοποίηση τελείωσε αφού είχε αρχίσει η επόμενη, οπότε η απάντησή σας μπορεί να φύγει αργά. Αν συνεχιστεί, απενεργοποιήστε την επιλογή από το μενού αποκωδικοποίησης.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>στη θύρα %1 στέλνει το ίδιο το NBMODES: επιλέξτε άλλη στο Ρυθμίσεις › Αναφορές</translation>
     </message>
@@ -38221,12 +38229,20 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Αποστολή και σε QRZ, Club Log, Cloudlog και eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μόνο στις υπηρεσίες που έχετε ενεργοποιήσει για τα δικά σας QSO. Αφήστε το ανενεργό αν τα στέλνει ήδη το πρόγραμμα που έκανε τα QSO, αλλιώς φτάνουν δύο φορές.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Καταγραφή των QSO που στέλνουν εδώ άλλα προγράμματα, θύρα</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ένα άλλο πρόγραμμα στέλνει τα QSO του σε αυτή τη θύρα, ως απλό ADIF ή με το μήνυμα «logged ADIF» του WSJT-X: μπαίνουν στο ημερολόγιο και μετρούν ως ήδη δουλεμένα. Ένα QSO που υπάρχει ήδη δεν γράφεται δύο φορές.&lt;/p&gt;&lt;p&gt;Μη χρησιμοποιείτε τη θύρα της εξόδου ADIF (συνήθως 2333). Τα QSO που λαμβάνονται δεν ανεβαίνουν σε QRZ, Club Log, Cloudlog ή eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ένα άλλο πρόγραμμα στέλνει τα QSO του σε αυτή τη θύρα, ως απλό ADIF ή με το μήνυμα «logged ADIF» του WSJT-X: μπαίνουν στο ημερολόγιο και μετρούν ως ήδη δουλεμένα. Ένα QSO που υπάρχει ήδη δεν γράφεται δύο φορές.&lt;/p&gt;&lt;p&gt;Μη χρησιμοποιείτε τη θύρα της εξόδου ADIF (συνήθως 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

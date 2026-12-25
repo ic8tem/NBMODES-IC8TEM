@@ -3,15 +3,19 @@
 // deve riguardare una uscita di udp, che è somma dei log, magari sulla udp secondaria (tipicamente la 2333)»).
 // Un altro programma manda i suoi QSO (ADIF in chiaro o LoggedADIF di WSJT-X) a una porta di NBMODES: vanno nel log ADIF e
 // fra i «gia' lavorati», e ripartono dall'«Uscita ADIF (UDP)», che cosi' porta la somma dei due log. Spento di serie.
-// I QSO ricevuti non vanno a QRZ, Club Log, Cloudlog ed eQSL ne' al server UDP principale: di solito ce li manda gia' il
-// programma che li ha fatti, e partirebbero due volte. Regole e lettura in widgets/NbmUdpLogIn.hpp.
+// I QSO ricevuti non vanno al server UDP principale; a QRZ, Club Log, Cloudlog ed eQSL solo con la casella accesa (IC8TEM, 25/12:
+// «Casella, spenta di serie»): di solito ce li manda gia' il programma che li ha fatti, e partirebbero due volte. Regole e lettura in widgets/NbmUdpLogIn.hpp.
 #include "mainwindow.h"
 #include "Configuration.hpp"
 #include "Logger.hpp"
 #include "models/Bands.hpp"
+#include "Network/Cloudlog.hpp"
+#include "Network/eqsl.h"
+#include "NbmLogUpload.hpp"
 #include "NbmLogWindow.hpp"
 #include "NbmUdpLogIn.hpp"
 #include "NbmUdpPorts.hpp"
+#include "NbmWavelogQueue.hpp"
 #include "NbmWideWatch.hpp"
 
 #include <QFile>
@@ -53,6 +57,7 @@ struct MainWindow::NbmUdpLog
   bool reading {false};
   bool on {false};
   bool forward {true};
+  bool upload {false};
   quint16 port {0};
   bool lan {false};
 };
@@ -79,6 +84,7 @@ void MainWindow::nbmUdpLogApply ()
   auto& u = *m_nbmUdpLog;
   u.retry.stop ();
   u.forward = m_settings->value ("NBM/UdpLogForward", true).toBool ();
+  u.upload = m_settings->value ("NBM/UdpLogUpload", false).toBool ();
   auto const port = quint16 (qBound (1024, m_settings->value ("NBM/UdpLogPort", nbm::udplog::kDefaultPort).toInt (), 65535));
   bool const lan = m_settings->value ("NBM/UdpLogLan", false).toBool ();
   if (!on)
@@ -112,7 +118,8 @@ void MainWindow::nbmUdpLogApply ()
   u.socket.setSocketOption (QAbstractSocket::ReceiveBufferSizeSocketOption, 1 << 20);   // tanti QSO di fila, uno per pacchetto
   nbmNetOk (kSource);
   LOG_INFO ("QSO via UDP: ascolto sulla porta " << port << (lan ? ", anche dagli altri PC della rete" : ", solo da questo PC")
-            << ", uscita ADIF anche per i QSO ricevuti " << (u.forward ? "si" : "no"));
+            << ", uscita ADIF anche per i QSO ricevuti " << (u.forward ? "si" : "no")
+            << ", invio ai log in rete " << (u.upload ? "si" : "no"));
 }
 
 void MainWindow::nbmUdpLogRead ()
@@ -206,6 +213,7 @@ void MainWindow::nbmUdpLogWork (int count)
       LOG_INFO (what << (done ? " nel file di riserva" : " nel log"));
       nbmWantedQsoLogged (q.call, q.grid);
       if (u.forward) nbmAdifOut (q.record);
+      if (u.upload) nbmUdpLogUpload (q);
       logged = true;
     }
   if (u.queue.empty ()) u.work.stop ();
@@ -224,6 +232,23 @@ void MainWindow::nbmUdpLogWork (int count)
         }
       if (!m_nbmUdpLogTimer->isActive ()) m_nbmUdpLogTimer->start ();
     }
+}
+
+// ai log in rete accesi per i miei QSO, con le loro code (come acceptQSO)
+void MainWindow::nbmUdpLogUpload (nbm::udplog::Qso const& q)
+{
+  if (m_nbmLogUpload)
+    {
+      m_nbmLogUpload->setMyCall (m_config.my_callsign ());
+      m_nbmLogUpload->submit (QString::fromLatin1 (q.record));
+    }
+  if (m_config.cloudlog_enabled ())
+    {
+      if (m_nbmWavelogQueue) m_nbmWavelogQueue->submit (q.record);
+      else m_cloudlog.logQso (q.record);
+    }
+  if (m_config.send_to_eqsl ())
+    Eqsl->upload (m_config.eqsl_username (), m_config.eqsl_passwd (), m_config.eqsl_nickname (), q.call, q.mode, q.on, q.sent, q.band, q.comment);
 }
 
 // chiusura: i QSO ancora in coda si registrano; se il log si sta ancora leggendo restano nel registro verboso

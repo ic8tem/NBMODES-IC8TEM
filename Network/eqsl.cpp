@@ -55,13 +55,7 @@ void EQSL::upload(QString const& eqsl_username, QString const& eqsl_passwd, QStr
                   , QString const& eqslcomments)
 {
 
-    if (m_in_progress) {
-        reply->abort();
-        m_in_progress = false;
-    }
-    username = eqsl_username;
-    password = eqsl_passwd;
-    myadif="<ADIF_VER:5>3.1.8";
+    QString myadif="<ADIF_VER:5>3.1.8";
     myadif+="<PROGRAMID:4>JTDX<EOH><APP_EQSL_QTH_NICKNAME:" + QString::number(eqsl_nickname.length()) + ">" + eqsl_nickname;
     myadif+="<CALL:" + QString::number(call.length()) + ">" + call;
     auto const adif_mode = AdifQso::base_mode (mode);
@@ -77,7 +71,14 @@ void EQSL::upload(QString const& eqsl_username, QString const& eqsl_passwd, QStr
 //    myadif+="<QSLMSG:19>TNX For QSO TU 73!.";
     myadif+="<EOR>";
 
-    uploadTimer->start(1);
+    queue.enqueue ({myadif, eqsl_username, eqsl_passwd});
+    next ();
+}
+
+// il primo della fila, se non ce n'e' gia' uno in corso
+void EQSL::next ()
+{
+    if (!m_in_progress && !queue.isEmpty () && !uploadTimer->isActive ()) uploadTimer->start (1);
 }
 
 void EQSL::networkReply(QNetworkReply *reply)
@@ -96,10 +97,14 @@ void EQSL::networkReply(QNetworkReply *reply)
     // delete request object instance on return to the event loop otherwise it is leaked
     reply->deleteLater ();
     m_in_progress = false;
+    next ();
 }
 
 void EQSL::work()
 {
+    if (m_in_progress || queue.isEmpty ()) return;
+    uploadTimer->stop ();
+    auto const item = queue.dequeue ();
 #if QT_VERSION < QT_VERSION_CHECK (5, 15, 0)
       if (QNetworkAccessManager::Accessible != networkManager->networkAccessible ()) {
         // try and recover network access for QNAM
@@ -112,13 +117,14 @@ void EQSL::work()
     QNetworkRequest request(url);
     request.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     auto * form = new QHttpMultiPart {QHttpMultiPart::FormDataType};
-    form->append (formField ("EQSL_USER", username));
-    form->append (formField ("EQSL_PSWD", password));
+    request.setTransferTimeout (30000);   // una linea appesa non deve fermare la fila per sempre
+    form->append (formField ("EQSL_USER", item.username));
+    form->append (formField ("EQSL_PSWD", item.password));
     QHttpPart adif;
     adif.setHeader (QNetworkRequest::ContentDispositionHeader,
                     QVariant {QStringLiteral ("form-data; name=\"Filename\"; filename=\"wsjtx.adi\"")});
     adif.setHeader (QNetworkRequest::ContentTypeHeader, QVariant {QStringLiteral ("application/octet-stream")});
-    adif.setBody (myadif.toUtf8 ());
+    adif.setBody (item.adif.toUtf8 ());
     form->append (adif);
     reply = networkManager->post(request, form);
     form->setParent (reply);

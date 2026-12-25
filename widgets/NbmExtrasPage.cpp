@@ -129,7 +129,7 @@ namespace nbm
       udpLogIn_->setToolTip (tr ("<html><head/><body><p>Another program sends its QSOs to this port, as plain ADIF or as the "
                                  "WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO "
                                  "already in the log is not written twice.</p><p>Do not use the port of the ADIF output "
-                                 "(usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.</p></body></html>"));
+                                 "(usually 2333).</p></body></html>"));
       row->addWidget (udpLogIn_);
       udpLogPort_ = new QSpinBox {g};
       udpLogPort_->setObjectName (QStringLiteral ("nbmUdpLogPort"));
@@ -144,7 +144,14 @@ namespace nbm
       udpLogForward_ = new QCheckBox {tr ("Send them to the ADIF output (UDP) too, together with my QSOs"), g};
       udpLogForward_->setObjectName (QStringLiteral ("nbmUdpLogForward"));
       l->addWidget (udpLogForward_);
-      for (QWidget * w : {static_cast<QWidget *> (udpLogPort_), static_cast<QWidget *> (udpLogLan_), static_cast<QWidget *> (udpLogForward_)})
+      // IC8TEM (25/12): «Casella, spenta di serie»
+      udpLogUpload_ = new QCheckBox {tr ("Upload them to QRZ, Club Log, Cloudlog and eQSL too"), g};
+      udpLogUpload_->setObjectName (QStringLiteral ("nbmUdpLogUpload"));
+      udpLogUpload_->setToolTip (tr ("<html><head/><body><p>Only to the services you have switched on for your own QSOs. Leave it off if the "
+                                     "program that made the QSOs already uploads them, or they arrive twice.</p></body></html>"));
+      l->addWidget (udpLogUpload_);
+      for (QWidget * w : {static_cast<QWidget *> (udpLogPort_), static_cast<QWidget *> (udpLogLan_), static_cast<QWidget *> (udpLogForward_),
+                          static_cast<QWidget *> (udpLogUpload_)})
         connect (udpLogIn_, &QCheckBox::toggled, w, &QWidget::setEnabled);
       v->addWidget (g);
     }
@@ -202,6 +209,8 @@ namespace nbm
     udpLogPort_->setValue (settings_->value ("NBM/UdpLogPort", 2334).toInt ());
     udpLogLan_->setChecked (settings_->value ("NBM/UdpLogLan", false).toBool ());
     udpLogForward_->setChecked (settings_->value ("NBM/UdpLogForward", true).toBool ());
+    udpLogUpload_->setChecked (settings_->value ("NBM/UdpLogUpload", false).toBool ());
+    udpLogUpload_->setEnabled (udpLogIn_->isChecked ());
     udpLogPort_->setEnabled (udpLogIn_->isChecked ());
     udpLogLan_->setEnabled (udpLogIn_->isChecked ());
     udpLogForward_->setEnabled (udpLogIn_->isChecked ());
@@ -230,6 +239,7 @@ namespace nbm
     put ("NBM/UdpLogPort", udpLogPort_->value (), 2334);
     put ("NBM/UdpLogLan", udpLogLan_->isChecked (), false);
     put ("NBM/UdpLogForward", udpLogForward_->isChecked (), true);
+    put ("NBM/UdpLogUpload", udpLogUpload_->isChecked (), false);
     put ("NBM/WeakRr73", weakRr73_->isChecked (), false);
     put ("NBM/WeakRr73Snr", weakSnr_->value (), -17);
     put ("NBM/WeakRr73Extra", weakExtra_->value (), 1);

@@ -7135,6 +7135,14 @@ Viga: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Skedi sagedus MHz-ides, Doppleri lisab NBMODES (nt 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>See arvuti ei jõua järele: %1 perioodil viimasest %2-st lõppes dekodeerimine alles pärast järgmise perioodi algust, seega võib sinu vastus hilineda. Kui see jätkub, lülita see valik dekodeerimismenüüs välja.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>porti %1 saadab NBMODES ise: vali teine port menüüs Seaded › Raporteerimine</translation>
     </message>
@@ -36837,12 +36845,20 @@ Lülita raadio kohe käsitsi vastuvõtule (või lülita see välja).</translatio
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Laadi need üles ka QRZ-i, Club Logi, Cloudlogi ja eQSL-i</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ainult teenustesse, mille oled oma QSO-de jaoks sisse lülitanud. Jäta välja, kui QSO-d teinud programm need juba üles laadib, muidu jõuavad need kohale kaks korda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Logi QSO-d, mida teised programmid siia saadavad, port</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Teine programm saadab oma QSO-d sellele pordile, tavalise ADIF-ina või WSJT-X-i sõnumiga «logged ADIF»: need lähevad logisse ja loetakse juba tehtuks. Logis juba olevat QSO-d kaks korda ei kirjutata.&lt;/p&gt;&lt;p&gt;Ära kasuta ADIF-väljundi porti (tavaliselt 2333). Vastuvõetud QSO-sid ei laadita üles QRZ-i, Club Logi, Cloudlogi ega eQSL-i.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Teine programm saadab oma QSO-d sellele pordile, tavalise ADIF-ina või WSJT-X-i sõnumiga «logged ADIF»: need lähevad logisse ja loetakse juba tehtuks. Logis juba olevat QSO-d kaks korda ei kirjutata.&lt;/p&gt;&lt;p&gt;Ära kasuta ADIF-väljundi porti (tavaliselt 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

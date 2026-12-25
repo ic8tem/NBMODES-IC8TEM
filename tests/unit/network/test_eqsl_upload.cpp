@@ -18,6 +18,8 @@ namespace
       setOpenMode (QIODevice::ReadOnly);
     }
 
+    void finish () {setFinished (true); Q_EMIT finished ();}
+
     void abort () override
     {
       setError (QNetworkReply::OperationCanceledError, QStringLiteral ("operation canceled"));
@@ -36,6 +38,8 @@ namespace
     Operation operation {UnknownOperation};
     QNetworkRequest request;
     QByteArray body;
+    int posts {0};
+    FakeReply * last {nullptr};
 
   protected:
     QNetworkReply * createRequest (Operation requestedOperation, QNetworkRequest const& requestedRequest,
@@ -47,7 +51,8 @@ namespace
         {
           body = outgoingData->readAll ();
         }
-      return new FakeReply {requestedRequest, this};
+      ++posts;
+      return last = new FakeReply {requestedRequest, this};
     }
   };
 }
@@ -104,6 +109,29 @@ private Q_SLOTS:
     QVERIFY (adif.contains ("<QSLMSG:3>TNX<EOR>"));
     QVERIFY (!manager.request.url ().toString ().contains (QStringLiteral ("user")));
     QVERIFY (!manager.request.url ().toString ().contains (QStringLiteral ("password")));
+  }
+
+  // IC8TEM-Claude (25/12, voce 789): prima il secondo QSO annullava l'invio del primo
+  void close_qsos_all_leave ()
+  {
+    FakeNetworkAccessManager manager;
+    EQSL uploader {&manager, nullptr};
+    auto const time = QDateTime {QDate {2026, 12, 25}, QTime {12, 34}, Qt::UTC};
+    for (auto const call : {"K1ABC", "W9XYZ", "DL1ABC"})
+      uploader.upload ("user", "password", "station", call, "FT8", time, "-10", "20m", "");
+    QTRY_COMPARE (manager.posts, 1);
+    QVERIFY (manager.body.contains ("K1ABC"));
+    QTest::qWait (30);
+    QCOMPARE (manager.posts, 1);   // uno alla volta
+    manager.last->finish ();
+    QTRY_COMPARE (manager.posts, 2);
+    QVERIFY (manager.body.contains ("W9XYZ"));
+    manager.last->finish ();
+    QTRY_COMPARE (manager.posts, 3);
+    QVERIFY (manager.body.contains ("DL1ABC"));
+    manager.last->finish ();
+    QTest::qWait (30);
+    QCOMPARE (manager.posts, 3);
   }
 };
 

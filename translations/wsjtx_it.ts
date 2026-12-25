@@ -7429,6 +7429,14 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Frequenza dello sked in MHz, il Doppler lo aggiunge NBMODES (per esempio 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Questo PC non ci sta dietro: in %1 degli ultimi %2 periodi la decodifica è finita a periodo nuovo già iniziato, quindi la tua risposta può partire in ritardo. Se continua, spegni questa scelta dal menu Decodifica.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>la porta %1 è quella a cui NBMODES manda i dati: scegline un&apos;altra in Impostazioni › Segnalazione</translation>
     </message>
@@ -39262,12 +39270,20 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Mandali anche a QRZ, Club Log, Cloudlog ed eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Solo ai servizi che hai acceso per i tuoi QSO. Lasciala spenta se il programma che ha fatto i QSO li manda già, altrimenti arrivano due volte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Metti a log i QSO che altri programmi mandano qui, porta</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Un altro programma manda i suoi QSO a questa porta, in ADIF semplice o col messaggio «logged ADIF» di WSJT-X: vanno nel log e contano come già lavorati. Un QSO già nel log non si scrive due volte.&lt;/p&gt;&lt;p&gt;Non usare la porta dell&apos;uscita ADIF (di solito la 2333). I QSO ricevuti non si mandano a QRZ, Club Log, Cloudlog o eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Un altro programma manda i suoi QSO a questa porta, in ADIF semplice o col messaggio «logged ADIF» di WSJT-X: vanno nel log e contano come già lavorati. Un QSO già nel log non si scrive due volte.&lt;/p&gt;&lt;p&gt;Non usare la porta dell&apos;uscita ADIF (di solito la 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

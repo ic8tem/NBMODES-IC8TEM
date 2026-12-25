@@ -7047,6 +7047,14 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>스케줄 주파수(MHz), 도플러는 NBMODES가 더합니다(예: 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>이 PC가 따라가지 못합니다: 최근 %2개 주기 중 %1개에서 다음 주기가 시작된 뒤에 디코딩이 끝나 응답이 늦게 나갈 수 있습니다. 계속되면 디코드 메뉴에서 이 항목을 끄세요.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>포트 %1은(는) NBMODES가 보내는 포트입니다: 설정 › 보고에서 다른 포트를 선택하세요</translation>
     </message>
@@ -38215,12 +38223,20 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>QRZ, Club Log, Cloudlog, eQSL에도 업로드</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;내 QSO용으로 켜 둔 서비스에만 보냅니다. QSO를 만든 프로그램이 이미 업로드한다면 꺼 두세요. 그렇지 않으면 두 번 도착합니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>다른 프로그램이 여기로 보내는 QSO를 로그에 기록, 포트</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;다른 프로그램이 이 포트로 QSO를 보냅니다. 일반 ADIF 또는 WSJT-X의 «logged ADIF» 메시지입니다. 로그에 들어가고 이미 교신한 것으로 계산됩니다. 이미 로그에 있는 QSO는 두 번 기록하지 않습니다.&lt;/p&gt;&lt;p&gt;ADIF 출력 포트(보통 2333)는 사용하지 마세요. 받은 QSO는 QRZ, Club Log, Cloudlog, eQSL에 업로드하지 않습니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;다른 프로그램이 이 포트로 QSO를 보냅니다. 일반 ADIF 또는 WSJT-X의 «logged ADIF» 메시지입니다. 로그에 들어가고 이미 교신한 것으로 계산됩니다. 이미 로그에 있는 QSO는 두 번 기록하지 않습니다.&lt;/p&gt;&lt;p&gt;ADIF 출력 포트(보통 2333)는 사용하지 마세요.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

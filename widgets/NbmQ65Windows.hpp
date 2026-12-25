@@ -58,6 +58,46 @@ namespace nbm
       return 10;
     }
 
+    // IC8TEM-Claude (25/12, voce 791, IC8TEM: «Avviso e basta»): quanto manca all'inizio del periodo dopo quando parte la
+    // decodifica (stessi tempi di maxTenths), 0 = periodo sconosciuto
+    inline int untilNextPeriodMs (int periodSeconds, bool emeDelay)
+    {
+      switch (periodSeconds)
+        {
+        case 15: return 1200;
+        case 30: return emeDelay ? 1200 : 2400;
+        case 60: return 3600;
+        case 120: return 2500;
+        case 300: return 3400;
+        }
+      return 0;
+    }
+
+    // Il PC non ci sta dietro: con le finestre strette la decodifica finisce a periodo gia' iniziato in 3 degli ultimi 5
+    // periodi in cui poteva toccare a me trasmettere. Avvisa una volta sola, fino a reset (). Non riduce niente: nessuna
+    // decodifica persa. Se era in ritardo gia' la decodifica normale la colpa non e' delle finestre, e non conta
+    class LateWatch
+    {
+    public:
+      static constexpr int kWindow = 5;
+      static constexpr int kLate = 3;
+      void reset () {last_ = 0; warned_ = false;}
+      // limitMs 0 = non tocca a me, o WAV aperto a mano: il periodo non conta
+      bool observe (long long elapsedMs, long long windowsMs, int limitMs)
+      {
+        if (limitMs <= 0) return false;
+        bool const late = elapsedMs > limitMs && elapsedMs - windowsMs <= limitMs;
+        last_ = ((last_ << 1) | unsigned (late)) & ((1u << kWindow) - 1);
+        int n = 0;
+        for (int i = 0; i < kWindow; ++i) n += int ((last_ >> i) & 1u);
+        if (warned_ || !late || n < kLate) return false;
+        return warned_ = true;
+      }
+    private:
+      unsigned last_ {0};
+      bool warned_ {false};
+    };
+
     // Nel periodo dopo puo' toccare a me trasmettere? Non basta guardare «Abilita TX»: a fine decodifica la TX la
     // riaccende il programma, con la Multi Answer (prossimo della coda, o CQ), l'Aggancio e le attese W&R e W&P
     // (revisione: li' la risposta partiva in ritardo, col tempo piu' lungo del solo ascolto)

@@ -7049,6 +7049,14 @@ Eroare: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Frecvența sked-ului în MHz, NBMODES adaugă Doppler (ex. 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Acest PC nu ține pasul: în %1 din ultimele %2 perioade decodarea s-a terminat după începutul perioadei următoare, deci răspunsul dvs. poate pleca târziu. Dacă se repetă, dezactivați această opțiune din meniul de decodare.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>la portul %1 trimite chiar NBMODES: alegeți altul în Setări › Raportare</translation>
     </message>
@@ -38227,12 +38235,20 @@ Schimbarea se salvează când apeși OK în Setări; Anulează lasă totul cum e
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Trimite-le și la QRZ, Club Log, Cloudlog și eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doar la serviciile pe care le-ați activat pentru QSO-urile dvs. Lăsați dezactivat dacă programul care a făcut QSO-urile le trimite deja, altfel ajung de două ori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Înregistrează QSO-urile trimise aici de alte programe, port</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alt program își trimite QSO-urile la acest port, ca ADIF simplu sau cu mesajul «logged ADIF» din WSJT-X: intră în log și se consideră deja lucrate. Un QSO aflat deja în log nu se scrie de două ori.&lt;/p&gt;&lt;p&gt;Nu folosiți portul ieșirii ADIF (de obicei 2333). QSO-urile primite nu se încarcă pe QRZ, Club Log, Cloudlog sau eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alt program își trimite QSO-urile la acest port, ca ADIF simplu sau cu mesajul «logged ADIF» din WSJT-X: intră în log și se consideră deja lucrate. Un QSO aflat deja în log nu se scrie de două ori.&lt;/p&gt;&lt;p&gt;Nu folosiți portul ieșirii ADIF (de obicei 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

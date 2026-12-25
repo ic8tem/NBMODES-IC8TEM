@@ -2217,6 +2217,8 @@ and, from 1.10.0, also in the large frequency of the strip in the compact and MS
   understood as kHz. If the number cannot be understood the frequency does not change; the message «Frequency not
   understood: …» appears in the status bar, which is visible only in the JTDX view.
 
+**With Doppler tracking on (EME)**, from 1.16.1, the number you type is the **sked**: type the agreed frequency, for example `144.125`, and NBMODES adds the Doppler. Before, you had to type the frequency already corrected.
+
 **Example.** You are on 144.174 MHz in MSK144 in the MSHV view and the other station asks you to QSY to 144.360. Click
 beside the digits, type `144.360`, OK. To go back down by 10 kHz, just turn the wheel over the tens-of-kHz digit.
 
@@ -2689,7 +2691,7 @@ NBMODES options:
 - **Also from the other PCs on the network**: only if the other program runs on another computer;
 - **Send them to the ADIF output (UDP) too, together with my QSOs** (on by default): if the **ADIF output (UDP)** is enabled, usually on port 2333, the logger receives the sum of the two logs.
 
-Do not use the port of the ADIF output for the input. Received QSOs do not go to QRZ, Club Log, Cloudlog or eQSL: usually the program that made them already sends them.
+Do not use the port of the ADIF output for the input. Received QSOs do not go to QRZ, Club Log, Cloudlog or eQSL, because usually the program that made them already sends them. If it does not, switch on **Upload them to QRZ, Club Log, Cloudlog and eQSL too** (off by default): they go only to the services you have switched on for your own QSOs.
 
 **Servers for other programs.** Two more boxes in the same tab:
 
@@ -4367,6 +4369,8 @@ With this choice NBMODES cuts the band into many narrow windows, side by side, a
 The other periods and submodes gain too, and so does a normal QSO: a single station at −30 dB is read in 88 periods out of 120, normally in 17. A weak signal 20-90 Hz away from a strong one is normally never read: with narrow windows it is. False messages: none in more than 2000 periods of noise only. On the air the numbers may differ.
 
 **What it costs.** At the end of the period decoding can last longer, but the windows have a time limit. If you may have to transmit next (**Enable Tx** on, or Multi Answer, the call lock or the W&R and W&P waits, which turn it on by themselves) they stop in time: 1-3 seconds, depending on the period. When only listening they have more time (4-12 seconds). On a slow PC the last ones are skipped: the windows never delay your answer. In the detailed log every period has its line (in Italian): «Q65 finestre strette: provate N, saltate M per il tempo, T ms» = windows tried, skipped because time was over, milliseconds. RAM does not grow. With many weak signals the work is shorter than before (in the tests at −27 dB from 11 to 4 seconds of CPU per period), with strong signals or a single station it lasts 1-3 seconds more.
+
+**If the PC cannot keep up** (from 1.16.1): if in 3 of the last 5 periods decoding ends after the next period has started, a notice tells you, once only. NBMODES reduces nothing: you decide whether to turn the choice off.
 
 **How wide they are.** Half width of the windows in Hz, by period and submode:
 

@@ -43,6 +43,7 @@ namespace nbm
     QSpinBox * udpLogPort_;
     QCheckBox * udpLogLan_;
     QCheckBox * udpLogForward_;
+    QCheckBox * udpLogUpload_;   // NBM/UdpLogUpload
     QCheckBox * weakRr73_;
     QSpinBox * weakSnr_;
     QSpinBox * weakExtra_;

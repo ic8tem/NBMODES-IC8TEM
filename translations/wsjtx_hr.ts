@@ -7139,6 +7139,14 @@ Pogreška: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Frekvencija skeda u MHz, Doppler dodaje NBMODES (npr. 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Ovo računalo ne stiže: u %1 od zadnjih %2 perioda dekodiranje je završilo nakon početka sljedećeg, pa vaš odgovor može krenuti kasno. Ako se nastavi, isključite ovaj izbor u izborniku dekodiranja.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>na port %1 šalje sam NBMODES: odaberite drugi u Postavke › Izvještavanje</translation>
     </message>
@@ -36832,12 +36840,20 @@ Sada ručno prebacite radio na prijem (ili ga isključite).</translation>
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Pošalji ih i na QRZ, Club Log, Cloudlog i eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Samo na usluge koje ste uključili za svoje QSO-e. Ostavite isključeno ako ih program koji je napravio QSO-e već šalje, inače stižu dvaput.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Upiši u dnevnik QSO-e koje drugi programi šalju ovamo, port</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Drugi program šalje svoje QSO-e na ovaj port, kao običan ADIF ili porukom «logged ADIF» iz WSJT-X-a: idu u dnevnik i broje se kao već odrađeni. QSO koji je već u dnevniku ne upisuje se dvaput.&lt;/p&gt;&lt;p&gt;Ne koristite port ADIF izlaza (obično 2333). Primljeni QSO-i ne šalju se na QRZ, Club Log, Cloudlog ni eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Drugi program šalje svoje QSO-e na ovaj port, kao običan ADIF ili porukom «logged ADIF» iz WSJT-X-a: idu u dnevnik i broje se kao već odrađeni. QSO koji je već u dnevniku ne upisuje se dvaput.&lt;/p&gt;&lt;p&gt;Ne koristite port ADIF izlaza (obično 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

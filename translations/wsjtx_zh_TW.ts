@@ -7068,6 +7068,14 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>預約頻率 (MHz),都卜勒由 NBMODES 加上(例如 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>這台電腦跟不上:最近 %2 個週期中有 %1 個在下一週期開始後才完成解碼,你的應答可能會太晚送出。如果持續出現,請在解碼選單中關閉此選項。</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>連接埠 %1 是 NBMODES 的傳送目標:請在 設定 › 報告 中選擇其他連接埠</translation>
     </message>
@@ -37552,12 +37560,20 @@ Switch the radio to receive by hand (or turn it off) now.</source>
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>也上傳到 QRZ、Club Log、Cloudlog 和 eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;僅上傳到你為自己的 QSO 啟用的服務。如果進行 QSO 的程式已經上傳,請保持關閉,否則會重複送達。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>將其他程式傳送到此處的 QSO 記入日誌,連接埠</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;其他程式把 QSO 傳送到此連接埠,使用一般 ADIF 或 WSJT-X 的 «logged ADIF» 訊息:它們會寫入日誌並視為已通聯。日誌中已有的 QSO 不會重複寫入。&lt;/p&gt;&lt;p&gt;不要使用 ADIF 輸出的連接埠(通常為 2333)。收到的 QSO 不會上傳到 QRZ、Club Log、Cloudlog 或 eQSL。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;其他程式把 QSO 傳送到此連接埠,使用一般 ADIF 或 WSJT-X 的 «logged ADIF» 訊息:它們會寫入日誌並視為已通聯。日誌中已有的 QSO 不會重複寫入。&lt;/p&gt;&lt;p&gt;不要使用 ADIF 輸出的連接埠(通常為 2333)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

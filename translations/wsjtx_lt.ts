@@ -7049,6 +7049,14 @@ Klaida: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Sked dažnis MHz, Doplerį prideda NBMODES (pvz., 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Šis kompiuteris nespėja: %1 iš paskutinių %2 periodų dekodavimas baigėsi jau prasidėjus kitam periodui, todėl jūsų atsakymas gali išeiti pavėluotai. Jei tai kartojasi, išjunkite šį pasirinkimą dekodavimo meniu.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>į prievadą %1 siunčia pats NBMODES: pasirinkite kitą: Nustatymai › Pranešimai</translation>
     </message>
@@ -38227,12 +38235,20 @@ Pakeitimas įrašomas nustatymuose paspaudus OK; „Atšaukti“ viską palieka,
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Siųsti juos ir į QRZ, Club Log, Cloudlog ir eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tik į paslaugas, kurias įjungėte savo QSO. Palikite išjungtą, jei QSO atlikusi programa juos jau siunčia, kitaip jie ateis du kartus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Įrašyti į žurnalą QSO, kuriuos čia siunčia kitos programos, prievadas</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kita programa siunčia savo QSO į šį prievadą, paprastu ADIF arba WSJT-X žinute «logged ADIF»: jie patenka į žurnalą ir laikomi jau atliktais. Žurnale jau esantis QSO dukart neįrašomas.&lt;/p&gt;&lt;p&gt;Nenaudokite ADIF išvesties prievado (paprastai 2333). Gauti QSO nesiunčiami į QRZ, Club Log, Cloudlog ar eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kita programa siunčia savo QSO į šį prievadą, paprastu ADIF arba WSJT-X žinute «logged ADIF»: jie patenka į žurnalą ir laikomi jau atliktais. Žurnale jau esantis QSO dukart neįrašomas.&lt;/p&gt;&lt;p&gt;Nenaudokite ADIF išvesties prievado (paprastai 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

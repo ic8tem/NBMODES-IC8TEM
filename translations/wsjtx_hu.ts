@@ -7092,6 +7092,14 @@ Hiba(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>A sked frekvenciája MHz-ben, a Dopplert az NBMODES adja hozzá (pl. 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Ez a gép nem bírja a tempót: az utolsó %2 periódusból %1 alkalommal a dekódolás a következő periódus kezdete után ért véget, így a válasza késve mehet ki. Ha ez folytatódik, kapcsolja ki ezt a lehetőséget a dekódolás menüben.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>a(z) %1 portra maga az NBMODES küld: válasszon másikat itt: Beállítások › Jelentés</translation>
     </message>
@@ -36969,12 +36977,20 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Feltöltés a QRZ, Club Log, Cloudlog és eQSL oldalra is</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Csak azokra a szolgáltatásokra, amelyeket a saját QSO-ihoz bekapcsolt. Hagyja kikapcsolva, ha a QSO-kat készítő program már feltölti őket, különben kétszer érkeznek meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Más programok ide küldött QSO-inak naplózása, port</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egy másik program erre a portra küldi a QSO-it, egyszerű ADIF-ként vagy a WSJT-X «logged ADIF» üzenetével: bekerülnek a naplóba, és már ledolgozottnak számítanak. A naplóban már szereplő QSO nem íródik be kétszer.&lt;/p&gt;&lt;p&gt;Ne az ADIF-kimenet portját használja (általában 2333). A fogadott QSO-k nem kerülnek fel a QRZ, Club Log, Cloudlog vagy eQSL oldalra.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egy másik program erre a portra küldi a QSO-it, egyszerű ADIF-ként vagy a WSJT-X «logged ADIF» üzenetével: bekerülnek a naplóba, és már ledolgozottnak számítanak. A naplóban már szereplő QSO nem íródik be kétszer.&lt;/p&gt;&lt;p&gt;Ne az ADIF-kimenet portját használja (általában 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

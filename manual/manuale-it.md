@@ -2615,6 +2615,9 @@ La frequenza grande si cambia col mouse, senza aprire menu. Vale nella scheda de
   come kHz. Se il numero non si capisce la frequenza non cambia; il messaggio «Frequenza non capita: …» compare nella
   barra di stato, che si vede solo nella vista JTDX.
 
+**Col Doppler acceso (EME)**, dalla 1.16.1, il numero che scrivi è lo **sked**: scrivi la frequenza concordata, per esempio
+`144.125`, e NBMODES aggiunge il Doppler. Prima si doveva scrivere la frequenza già corretta.
+
 **Esempio.** Sei su 144,174 MHz in MSK144 nella vista MSHV e il corrispondente ti chiede un QSY a 144,360. Clic accanto
 alle cifre, scrivi `144.360`, OK. Per tornare indietro di 10 kHz basta girare la rotella sopra la cifra delle decine di
 kHz.
@@ -3099,7 +3102,9 @@ Opzioni di NBMODES:
 - **Anche dagli altri PC della rete**: accendila solo se l'altro programma sta su un altro computer;
 - **Mandali anche all'uscita ADIF (UDP), insieme ai miei QSO** (accesa di serie): se l'**Uscita ADIF (UDP)** è abilitata, di solito sulla porta 2333, il programma di log riceve la somma dei due log.
 
-Non usare per l'ingresso la porta dell'uscita ADIF. I QSO ricevuti non vanno a QRZ, Club Log, Cloudlog o eQSL: di solito li manda già il programma che li ha fatti.
+Non usare per l'ingresso la porta dell'uscita ADIF. I QSO ricevuti non vanno a QRZ, Club Log,
+Cloudlog o eQSL, perché di solito li manda già il programma che li ha fatti. Se non lo fa, accendi **Mandali anche a QRZ, Club Log,
+Cloudlog ed eQSL** (spenta di serie): vanno solo ai servizi che hai acceso per i tuoi QSO.
 
 **Altre caselle della scheda Segnalazione:**
 
@@ -4884,6 +4889,9 @@ saltano le ultime: le finestre non fanno tardare la risposta. Nel registro detta
 finestre strette: provate N, saltate M per il tempo, T ms». La RAM non cresce. Con tanti segnali deboli il calcolo è più
 corto di prima (nelle prove a −27 dB da 11 a 4 secondi di CPU per periodo), con segnali forti o una stazione sola dura 1-3
 secondi in più.
+
+**Se il PC non ci sta dietro** (dalla 1.16.1): se in 3 degli ultimi 5 periodi la decodifica finisce quando il periodo dopo è già
+iniziato, un avviso te lo dice, una volta sola. NBMODES non riduce niente: decidi tu se spegnere la scelta.
 
 **Quanto sono larghe.** Mezza larghezza delle finestre in Hz, secondo periodo e sottomodo:
 

@@ -7080,6 +7080,14 @@ Kļūda: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Skeda frekvence MHz, Dopleru pieskaita NBMODES (piem., 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Šis dators netiek līdzi: %1 no pēdējiem %2 periodiem dekodēšana beidzās pēc nākamā perioda sākuma, tāpēc jūsu atbilde var iziet par vēlu. Ja tas turpinās, izslēdziet šo izvēli dekodēšanas izvēlnē.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>uz portu %1 sūta pats NBMODES: izvēlieties citu: Iestatījumi › Ziņošana</translation>
     </message>
@@ -36529,12 +36537,20 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Augšupielādēt tos arī QRZ, Club Log, Cloudlog un eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tikai pakalpojumos, ko esat ieslēdzis saviem QSO. Atstājiet izslēgtu, ja programma, kas veica QSO, tos jau augšupielādē, citādi tie pienāks divreiz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Ierakstīt žurnālā QSO, ko šurp sūta citas programmas, ports</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cita programma sūta savus QSO uz šo portu, kā vienkāršu ADIF vai ar WSJT-X ziņojumu «logged ADIF»: tie nonāk žurnālā un skaitās jau nostrādāti. QSO, kas jau ir žurnālā, netiek ierakstīts divreiz.&lt;/p&gt;&lt;p&gt;Neizmantojiet ADIF izvades portu (parasti 2333). Saņemtie QSO netiek augšupielādēti QRZ, Club Log, Cloudlog vai eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cita programma sūta savus QSO uz šo portu, kā vienkāršu ADIF vai ar WSJT-X ziņojumu «logged ADIF»: tie nonāk žurnālā un skaitās jau nostrādāti. QSO, kas jau ir žurnālā, netiek ierakstīts divreiz.&lt;/p&gt;&lt;p&gt;Neizmantojiet ADIF izvades portu (parasti 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

@@ -124,6 +124,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "logbook/logbook.h"
 #include "astro.h"
 #include "widgets/nbm_doppler_step.hpp"
+#include "widgets/NbmQ65Windows.hpp"   // voce 791: LateWatch
 #include "widgets/NbmCpuLoadPage.hpp"   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): Usage della linguetta «CPU LOAD»
 #include "widgets/nbm_sdr_status.hpp"   // IC8TEM-Claude (13/12, voce 381): riga SDR del riquadro Stato
 #include "qtextbrowser.h"
@@ -189,6 +190,7 @@ namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12,
 namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck; class ClockPopup;}   // IC8TEM-Claude (9/12, voce 2; popup 17/12)
+namespace nbm {namespace udplog {struct Qso;}}    // voce 789
 namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
 namespace nbm {namespace fullprof {enum class Busy;}}   // IC8TEM-Claude (22/12, voce 650)
 namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
@@ -2135,6 +2137,8 @@ private:
   bool nbmQ65WindowsSummary (QByteArray const& line);   // riga di riepilogo del decoder: vero se era quella
   QAction * m_nbmQ65BesselAct {nullptr};     // voce 716: metrica di Bessel
   QAction * m_nbmQ65MultiAct {nullptr};
+  nbm::q65win::LateWatch m_nbmQ65Late;       // voce 791: avviso se il PC non ci sta dietro
+  int m_nbmQ65LateLimitMs {0};               // voce 791: inizio del periodo dopo, 0 = non tocca a me
   qint64 m_nbmQ65WindowsMs {0};              // tempo speso nelle finestre dalla decodifica in corso
   QTimer * m_nbmRamWatch {nullptr};          // NBMODES-IC8TEM: controllo della RAM libera
   int m_nbmLowRam {0};                        // 0 normale ... 3 massima riduzione
@@ -2609,6 +2613,7 @@ private:
   void nbmUdpLogWork (int count);
   void nbmUdpLogClose ();
   void nbmUdpLogOwn (QByteArray const& adif);
+  void nbmUdpLogUpload (nbm::udplog::Qso const& q);   // QRZ, Club Log, Cloudlog, eQSL
   void nbmAdifOut (QByteArray const& adif);
   // voce 770 (DK5EW, widgets/mainwindow_v770.cpp): dopo il QSO si torna al CQ, a scelta (spento di serie)
   QAction * nbmCqAfterQsoAction ();

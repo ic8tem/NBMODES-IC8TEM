@@ -7047,6 +7047,14 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>ความถี่ sked เป็น MHz โดย NBMODES จะบวกดอปเปลอร์ให้ (เช่น 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>พีซีเครื่องนี้ทำงานไม่ทัน: ใน %1 จาก %2 คาบล่าสุด การถอดรหัสเสร็จหลังจากคาบถัดไปเริ่มแล้ว คำตอบของคุณอาจออกช้า หากยังเป็นอยู่ ให้ปิดตัวเลือกนี้ในเมนูถอดรหัส</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>พอร์ต %1 คือพอร์ตที่ NBMODES ส่งไป: เลือกพอร์ตอื่นใน การตั้งค่า › การรายงาน</translation>
     </message>
@@ -38215,12 +38223,20 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>อัปโหลดไปยัง QRZ, Club Log, Cloudlog และ eQSL ด้วย</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;เฉพาะบริการที่คุณเปิดไว้สำหรับ QSO ของคุณเอง ปิดไว้ถ้าโปรแกรมที่ทำ QSO อัปโหลดอยู่แล้ว ไม่เช่นนั้นจะไปถึงสองครั้ง&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>บันทึก QSO ที่โปรแกรมอื่นส่งมาที่นี่ พอร์ต</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;โปรแกรมอื่นส่ง QSO มาที่พอร์ตนี้ เป็น ADIF ธรรมดาหรือข้อความ «logged ADIF» ของ WSJT-X: จะเข้าไปในล็อกและนับว่าเคยติดต่อแล้ว QSO ที่มีอยู่ในล็อกแล้วจะไม่ถูกเขียนซ้ำ&lt;/p&gt;&lt;p&gt;อย่าใช้พอร์ตของเอาต์พุต ADIF (ปกติ 2333) QSO ที่รับมาจะไม่ถูกอัปโหลดไปยัง QRZ, Club Log, Cloudlog หรือ eQSL&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;โปรแกรมอื่นส่ง QSO มาที่พอร์ตนี้ เป็น ADIF ธรรมดาหรือข้อความ «logged ADIF» ของ WSJT-X: จะเข้าไปในล็อกและนับว่าเคยติดต่อแล้ว QSO ที่มีอยู่ในล็อกแล้วจะไม่ถูกเขียนซ้ำ&lt;/p&gt;&lt;p&gt;อย่าใช้พอร์ตของเอาต์พุต ADIF (ปกติ 2333)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

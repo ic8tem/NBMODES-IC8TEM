@@ -181,6 +181,27 @@ private slots:
     QVERIFY (!drawn.contains (500));
   }
 
+  // voce 791: 3 periodi in ritardo su 5 = un avviso solo
+  void slow_pc_is_told_once ()
+  {
+    LateWatch w;
+    int const limit = untilNextPeriodMs (60, true);
+    QCOMPARE (limit, 3600);
+    QVERIFY (!w.observe (3500, 3000, limit));
+    QVERIFY (!w.observe (4000, 3000, limit));
+    QVERIFY (!w.observe (4000, 3000, limit));
+    QVERIFY (!w.observe (9000, 3000, 0));      // solo ascolto: non conta
+    QVERIFY (w.observe (4000, 3000, limit));
+    QVERIFY (!w.observe (4000, 3000, limit));  // gia' detto
+    w.reset ();
+    for (int i = 0; i < 10; ++i) QVERIFY (!w.observe (9000, 3000, limit));   // lenta gia' senza finestre
+    w.reset ();
+    for (int i = 0; i < 12; ++i) QVERIFY (!w.observe (i % 3 ? 3000 : 5000, 2500, limit));   // uno ogni tanto
+    for (int const period : {15, 30, 60, 120, 300})
+      for (bool const eme : {false, true})
+        QVERIFY (untilNextPeriodMs (period, eme) > 100 * maxTenths (period, eme, true));
+  }
+
   // la scheda e la cascata prendono la larghezza dalla tabella del decoder: ogni periodo e sottomodo che si puo' scegliere
   // deve averne una, e le finestre si devono toccare
   void every_choice_has_a_window ()

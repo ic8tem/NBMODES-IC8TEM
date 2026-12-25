@@ -8243,6 +8243,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
                                                      m_config.Wait_features_enabled (), !m_hisCall.isEmpty ());
     dec_data.params.nexp_decode |= nbm::q65win::decodeBits (
       nbm::q65win::maxTenths (int (m_TRperiod), m_config.decode_at_52s (), mayAnswer, m_diskData));
+    m_nbmQ65LateLimitMs = mayAnswer && !m_diskData ? nbm::q65win::untilNextPeriodMs (int (m_TRperiod), m_config.decode_at_52s ()) : 0;   // voce 791
   }
   dec_data.params.nexp_decode |= nbm::q65win::besselBit (m_mode == "Q65", m_nbmQ65BesselAct && m_nbmQ65BesselAct->isChecked ());   // voce 716
   if(m_mode == "Q65") nbmQ65WindowsView ();   // senza la scheda (vista classica) si aggiorna qui, una volta a periodo
@@ -22832,6 +22833,17 @@ bool MainWindow::nbmUsesFt8Mtd () const
 void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod)
 {
   if (mode == QLatin1String ("FT4") && m_mode == mode && nbmSensAutoObserve (elapsedMs, trPeriod)) return;   // voce 746
+  // IC8TEM-Claude (25/12, voce 791, IC8TEM: «Avviso e basta»): con «FTOL multiplo» sui PC lenti la decodifica puo' finire a
+  // TX gia' iniziata. Si dice una volta e decide l'operatore: niente riduzioni, niente decodifiche perse
+  if ("Q65" == mode && m_mode == mode && nbmQ65MultiFtol ()
+      && m_nbmQ65Late.observe (elapsedMs, m_nbmQ65WindowsMs, m_nbmQ65LateLimitMs))
+    {
+      LOG_WARN ("Q65 finestre strette: il PC non ci sta dietro, decodifica finita dopo " << elapsedMs << " ms ("
+                << m_nbmQ65WindowsMs << " nelle finestre) su " << m_nbmQ65LateLimitMs << " utili");
+      nbmShowAlert (QStringLiteral ("q65-late"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Q65 multiple FTOL (narrow windows)"),
+                    tr ("This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.")
+                      .arg (nbm::q65win::LateWatch::kLate).arg (nbm::q65win::LateWatch::kWindow));
+    }
   if (!m_nbmAdaptLoad || !m_nbmAdaptLoad->isChecked ()) return;
   if (mode != m_mode || !nbm::adapt_mode (mode)) return;   // voce 191: anche Q65
   // IC8TEM-Claude (12/12, revisione IU1DOF): decodifica partita prima dell'azzeramento all'accensione del motore

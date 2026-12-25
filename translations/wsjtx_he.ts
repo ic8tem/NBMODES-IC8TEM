@@ -7048,6 +7048,14 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>תדר ה-sked ב-MHz, ‏NBMODES מוסיף את הדופלר (למשל 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>המחשב הזה לא עומד בקצב: ב-%1 מתוך %2 התקופות האחרונות הפענוח הסתיים אחרי תחילת התקופה הבאה, ולכן התשובה שלך עלולה לצאת באיחור. אם זה נמשך, כבה את הבחירה הזו בתפריט הפענוח.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>פורט %1 הוא זה ש-NBMODES שולח אליו: בחר אחר ב-הגדרות › דיווח</translation>
     </message>
@@ -38221,12 +38229,20 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>העלה אותם גם ל-QRZ, Club Log, Cloudlog ו-eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רק לשירותים שהפעלת עבור הקשרים שלך. השאר כבוי אם התוכנה שביצעה את הקשרים כבר מעלה אותם, אחרת הם יגיעו פעמיים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>רשום ביומן קשרים שתוכנות אחרות שולחות לכאן, פורט</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תוכנה אחרת שולחת את הקשרים שלה לפורט הזה, כ-ADIF רגיל או בהודעת «logged ADIF» של WSJT-X: הם נכנסים ליומן ונחשבים כתחנות שכבר עבדתי. קשר שכבר ביומן לא נכתב פעמיים.&lt;/p&gt;&lt;p&gt;אל תשתמש בפורט של פלט ADIF (בדרך כלל 2333). קשרים שהתקבלו אינם מועלים ל-QRZ, Club Log, Cloudlog או eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תוכנה אחרת שולחת את הקשרים שלה לפורט הזה, כ-ADIF רגיל או בהודעת «logged ADIF» של WSJT-X: הם נכנסים ליומן ונחשבים כתחנות שכבר עבדתי. קשר שכבר ביומן לא נכתב פעמיים.&lt;/p&gt;&lt;p&gt;אל תשתמש בפורט של פלט ADIF (בדרך כלל 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

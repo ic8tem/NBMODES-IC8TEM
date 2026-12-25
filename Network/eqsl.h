@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QString>
+#include <QQueue>
 //#include <QList>
 //#include <QHash>
 //#include <QQueue>
@@ -35,12 +36,14 @@ public slots:
 
 private:
     QNetworkAccessManager *networkManager;
-    QString myadif;
-    QString username;
-    QString password;
+    // IC8TEM-Claude (25/12, voce 789): prima un QSO nuovo annullava l'invio di quello prima, se non era finito: con due QSO
+    // vicini (o tanti ricevuti via UDP) il primo si perdeva. Ora aspettano in fila, uno alla volta
+    struct Item {QString adif, username, password;};
+    QQueue<Item> queue;
     QTimer *uploadTimer;
     QNetworkReply *reply {nullptr};
     bool m_in_progress;
+    void next ();
 };
 
 #endif // EQSL_H

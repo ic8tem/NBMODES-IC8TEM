@@ -7047,6 +7047,14 @@ Kesalahan: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Frekuensi sked dalam MHz, NBMODES menambahkan Doppler (mis. 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>PC ini tidak sanggup mengikuti: pada %1 dari %2 periode terakhir dekode selesai setelah periode berikutnya dimulai, jadi jawaban Anda bisa terlambat. Jika terus terjadi, matikan pilihan ini di menu dekode.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>port %1 adalah tujuan kiriman NBMODES: pilih yang lain di Pengaturan › Pelaporan</translation>
     </message>
@@ -38215,12 +38223,20 @@ Perubahan disimpan saat Anda menekan OK di Pengaturan; Batal membiarkan semuanya
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Unggah juga ke QRZ, Club Log, Cloudlog, dan eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hanya ke layanan yang Anda aktifkan untuk QSO sendiri. Biarkan mati jika program yang membuat QSO sudah mengunggahnya, kalau tidak akan masuk dua kali.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>Catat QSO yang dikirim program lain ke sini, port</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Program lain mengirim QSO-nya ke port ini, sebagai ADIF biasa atau dengan pesan «logged ADIF» dari WSJT-X: masuk ke log dan dihitung sudah pernah dikerjakan. QSO yang sudah ada di log tidak ditulis dua kali.&lt;/p&gt;&lt;p&gt;Jangan pakai port keluaran ADIF (biasanya 2333). QSO yang diterima tidak diunggah ke QRZ, Club Log, Cloudlog atau eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Program lain mengirim QSO-nya ke port ini, sebagai ADIF biasa atau dengan pesan «logged ADIF» dari WSJT-X: masuk ke log dan dihitung sudah pernah dikerjakan. QSO yang sudah ada di log tidak ditulis dua kali.&lt;/p&gt;&lt;p&gt;Jangan pakai port keluaran ADIF (biasanya 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

@@ -7052,6 +7052,14 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>تردد الموعد (sked) بالميغاهرتز، ويضيف NBMODES دوبلر (مثال 144.125):</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>هذا الحاسوب لا يلحق: في %1 من آخر %2 فترات انتهى فك الترميز بعد بدء الفترة التالية، لذا قد يخرج ردك متأخرًا. إذا استمر ذلك فأطفئ هذا الخيار من قائمة فك الترميز.</translation>
+    </message>
+    <message>
         <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
         <translation>المنفذ %1 هو الذي يرسل إليه NBMODES: اختر منفذًا آخر في الإعدادات › الإبلاغ</translation>
     </message>
@@ -38245,12 +38253,20 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>أرسلها أيضًا إلى QRZ وClub Log وCloudlog وeQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;فقط إلى الخدمات التي فعّلتها لاتصالاتك. اتركه مطفأً إذا كان البرنامج الذي أجرى الاتصالات يرسلها بالفعل، وإلا فستصل مرتين.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Log the QSOs that other programs send here, port</source>
         <translation>سجّل اتصالات QSO التي ترسلها برامج أخرى إلى هنا، المنفذ</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333). Received QSOs are not uploaded to QRZ, Club Log, Cloudlog or eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يرسل برنامج آخر اتصالاته إلى هذا المنفذ، بصيغة ADIF عادية أو برسالة «logged ADIF» من WSJT-X: تُضاف إلى السجل وتُحسب كمحطات سبق العمل معها. الاتصال الموجود في السجل لا يُكتب مرتين.&lt;/p&gt;&lt;p&gt;لا تستخدم منفذ خرج ADIF (عادةً 2333). لا تُرفع الاتصالات المستلمة إلى QRZ أو Club Log أو Cloudlog أو eQSL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يرسل برنامج آخر اتصالاته إلى هذا المنفذ، بصيغة ADIF عادية أو برسالة «logged ADIF» من WSJT-X: تُضاف إلى السجل وتُحسب كمحطات سبق العمل معها. الاتصال الموجود في السجل لا يُكتب مرتين.&lt;/p&gt;&lt;p&gt;لا تستخدم منفذ خرج ADIF (عادةً 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Also from the other PCs on the network</source>

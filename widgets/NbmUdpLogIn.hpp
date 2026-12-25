@@ -39,6 +39,8 @@ namespace nbm
       QString band;        // come BAND dell'ADIF, minuscolo («20m»)
       QString mode;        // FT8, FT4 (anche da MODE MFSK + SUBMODE FT4)
       QDateTime on;        // UTC
+      QString sent;        // rapporto dato (RST_SENT) e commento, per eQSL
+      QString comment;
       QByteArray record;   // record ADIF pulito, senza <eor>
     };
 
@@ -116,6 +118,8 @@ namespace nbm
             fields.append (qMakePair (QByteArray {"band"}, q.band.toLatin1 ()));
           }
         q.grid = QString::fromLatin1 (value (fields, "gridsquare")).toUpper ();
+        q.sent = QString::fromLatin1 (value (fields, "rst_sent"));
+        q.comment = QString::fromLatin1 (value (fields, "comment"));
         q.record.clear ();
         for (auto const& p : fields)
           {
