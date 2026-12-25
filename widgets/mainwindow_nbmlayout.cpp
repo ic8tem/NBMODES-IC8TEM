@@ -32,6 +32,7 @@
 #include "NbmJtdxHighlight.hpp"    // 16/12: righe nominativi / locatori / paesi della vista JTDX, da evidenziare
 #include "NbmHighlightDialog.hpp"   // voce 441: finestra «Evidenzia» da ogni vista
 
+#include <QEventLoop>
 #include <QAction>
 #include <QCheckBox>
 #include <QApplication>
@@ -16468,7 +16469,28 @@ void MainWindow::nbmFirstRun ()
   connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   l->addWidget (buttons);
   dlg.resize (560, dlg.sizeHint ().height ());
+#ifdef Q_OS_MAC
+  // IC8TEM-Claude (25/12, seguito della voce 736, IC8TEM: «Cmd+Q chiude tutto»): sul Mac una finestra modale aperta fa
+  // scartare a Qt la richiesta di uscita (Cmd+Q, «Esci» dal Dock) prima che arrivi al programma. Qui il benvenuto non e' modale
+  dlg.setWindowModality (Qt::NonModal);
+  bool answered {false};   // resta false se il programma esce senza che il benvenuto si chiuda
+  {
+    QEventLoop loop;
+    connect (&dlg, &QDialog::finished, &loop, [&] {answered = true; loop.quit ();});
+    dlg.show ();
+    dlg.raise ();
+    dlg.activateWindow ();
+    loop.exec ();
+  }
+  if (m_closing || !answered)
+    {
+      LOG_INFO ("Primo avvio: uscita chiesta col benvenuto aperto, ricompare al prossimo avvio");
+      return;   // FirstRunDone resta da scrivere
+    }
+  bool const openSettings = dlg.result () == QDialog::Accepted;
+#else
   bool const openSettings = dlg.exec () == QDialog::Accepted;
+#endif
   // IC8TEM-Claude (4/12, import impostazioni): con "Later" (o chiudendo) i valori importati non
   // restano in attesa: comparirebbero senza avviso alla prossima apertura delle Impostazioni
   if (!openSettings && !m_config.nbm_prefill ().isEmpty ())
