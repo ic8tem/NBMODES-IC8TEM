@@ -62,6 +62,7 @@ namespace nbm
       bool enabled {false};        // la scelta dell'operatore
       bool sameContact {false};    // stesso nominativo, modo, banda e periodo del finale
       bool transmitting {false};   // in aria, o PTT in corso, o Accorda
+      bool cqOnAir {false};        // 788: quello che sto trasmettendo e' il mio CQ
       bool autoTx {false};         // Abilita TX
       int ntx {6};
       bool decoding {false};
@@ -69,9 +70,11 @@ namespace nbm
       bool logged {false};         // 769: il QSO e' nel log
     };
 
+    // IC8TEM-Claude (25/12, voce 788, DK5EW: «so not direct after 73 QSO received but after 1. CQ after QSO»): il suo 73 arriva a
+    // fine periodo e il QSO entra nel log quando il CQ sta gia' partendo: col CQ in aria non c'e' niente da aspettare
     inline bool clearNow (Final const& f, Now const& n)
     {
-      if (!f.valid () || f.cleared || !n.enabled || !n.sameContact || n.transmitting || n.otherDriver || !n.logged) return false;
+      if (!f.valid () || f.cleared || !n.enabled || !n.sameContact || (n.transmitting && !n.cqOnAir) || n.otherDriver || !n.logged) return false;
       if (n.autoTx && n.ntx != 6) return false;   // la TX sta per mandargli ancora qualcosa
       if (f.his73) return true;
       // il 40% del periodo dopo: su un PC lento la decodifica finisce a periodo nuovo gia' cominciato

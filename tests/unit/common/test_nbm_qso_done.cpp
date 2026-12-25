@@ -75,6 +75,10 @@ private Q_SLOTS:
     note (f, Heard::Done);
     QVERIFY (clearNow (f, at (712000)));
     n = at (712000); n.transmitting = true; QVERIFY (!clearNow (f, n));
+    // voce 788: il CQ e' gia' in aria, il 73 e' arrivato: subito, senza aspettare che finisca
+    n.autoTx = true; n.ntx = 6; n.cqOnAir = true; QVERIFY (clearNow (f, n));
+    n.logged = false; QVERIFY (!clearNow (f, n));
+    n.logged = true; n.ntx = 4; QVERIFY (!clearNow (f, n));
     f.cleared = true; QVERIFY (!clearNow (f, at (744000)));
   }
 

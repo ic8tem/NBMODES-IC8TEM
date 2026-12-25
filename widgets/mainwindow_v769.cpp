@@ -92,6 +92,9 @@ void MainWindow::nbmQsoDoneTick ()
   n.ms = QDateTime::currentMSecsSinceEpoch ();
   n.sameContact = m_hisCall == m_nbmDone.call;
   n.transmitting = m_transmitting || m_tune || g_iptt == 1 || m_tx_when_ready;
+  // voce 788: solo a CQ gia' partito e col Tx6 uguale a quello in aria: la pulizia non tocca la trasmissione
+  n.cqOnAir = m_transmitting && !m_tune && m_auto && m_ntx == 6 && m_QSOProgress == CALLING
+    && m_currentMessage.startsWith (QLatin1String ("CQ ")) && m_currentMessage.trimmed () == ui->tx6->text ().trimmed ();
   n.autoTx = m_auto;
   n.ntx = m_ntx;
   n.decoding = decoderBusy ();
