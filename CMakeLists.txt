@@ -1735,6 +1735,14 @@ if (WSJT_ENABLE_TESTS AND NOT CMAKE_CROSSCOMPILING AND TARGET q65sim)
       -DWORK_DIR=${CMAKE_BINARY_DIR}/Testing/Q65Wide120F
       -P ${CMAKE_SOURCE_DIR}/tests/integration/q65/test_120f_wide.cmake)
   set_tests_properties (test_q65_120f_wide PROPERTIES TIMEOUT 120)
+  # IC8TEM-Claude (25/12, voce 780): segnali coi toni sopra i 3000 Hz, lontani da RX
+  add_test (NAME test_q65_above_3000
+    COMMAND ${CMAKE_COMMAND}
+      -DSIMULATOR=$<TARGET_FILE:q65sim>
+      -DDECODER=$<TARGET_FILE:jt9>
+      -DWORK_DIR=${CMAKE_BINARY_DIR}/Testing/Q65Above3000
+      -P ${CMAKE_SOURCE_DIR}/tests/integration/q65/test_above_3000.cmake)
+  set_tests_properties (test_q65_above_3000 PROPERTIES TIMEOUT 120)
 endif ()
 
 if (WSJT_ENABLE_TESTS AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_CROSSCOMPILING)

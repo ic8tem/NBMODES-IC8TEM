@@ -3,7 +3,7 @@ module q65_decode
   use q65_workspace, only: q65_workspace_type
   use ft8_decode, only: ft8apset
   use q65, only: q65_state,q65_work,legacy_work,q65_select,q65_initialize_state,q65_release_state,q65_hist2, &
-       q65_top_hz
+       q65_top_hz,q65_above_cut,q65_blank_outside
   use q65_codec
   use packjt77, only: pack77_state,initialize_pack77_state,reset_pack77_state
   use types, only: q3list
@@ -155,6 +155,7 @@ contains
     if(.not.associated(this%state)) return
     this%state%spectra_valid=.false.
     this%state%analytic_valid=.false.
+    this%state%full_valid=.false.
   end subroutine
 
   subroutine clear_averages(this)
@@ -484,6 +485,7 @@ contains
        nullify(this%state%knowledge)
        this%state%spectra_valid=.false.
        this%state%analytic_valid=.false.
+       this%state%full_valid=.false.
     endif
     callers=>this%callers
     nqf=0
@@ -697,8 +699,9 @@ contains
     jpk0=(xdt+1.0)*6000                      !Index of nominal start of signal
     if(ntrperiod.le.30) jpk0=(xdt+0.5)*6000  !For shortest sequences
     if(jpk0.lt.0) jpk0=0
-    call q65_analytic(iwave,npts)
+    call q65_analytic(iwave,npts,q65_above_cut(f0))
     c00=>this%state%analytic          !Convert to complex c00() at 6000 Sa/s
+    if(q65_above_cut(f0)) c00=>this%state%analytic_full      !voce 780: un tono sta sopra i 3000 Hz
     if(lapcqonly) npasses=1
     iaptype=0
     call note_attempt(this,f0)
@@ -938,8 +941,9 @@ contains
        jpk0=(xdt+1.0)*6000                   !Index of nominal start of signal
        if(ntrperiod.le.30) jpk0=(xdt+0.5)*6000  !For shortest sequences
        if(jpk0.lt.0) jpk0=0
-       call q65_analytic(iwave,npts)
+       call q65_analytic(iwave,npts,q65_above_cut(f0))
     c00=>this%state%analytic       !Convert to complex c00() at 6000 Sa/s
+       if(q65_above_cut(f0)) c00=>this%state%analytic_full      !voce 780: un tono sta sopra i 3000 Hz
        call ft8apset(mycall,hiscall,ncontest,apsym0,aph10,this%state%knowledge) ! Generate ap symbols
        where(apsym0.eq.-1) apsym0=0
 
@@ -1966,13 +1970,20 @@ contains
 ! Nel periodo solo si cerca la frequenza vera fra i passi degli spettri; sulla media ci sono solo gli spettri
       type(window), intent(inout) :: x
       real :: gain
+      logical :: above
       x%fine=x%sync
       x%fbin=0.
       x%jshift=0
       if(x%bin.le.0) x%fine=0.
       if(x%bin.le.0 .or. iphase.eq.1) return
-      call q65_analytic(iwave,options%period*12000)
-      call q65_fine_sync(q65_work%analytic,options%period*6000,nsps/2,x%bin*df,first_sample(x%lag),gain,x%fbin,x%jshift)
+      above=(x%bin+3)*df.gt.3000.0             ! voce 780: qui conta solo il tono di sincronismo
+      call q65_analytic(iwave,options%period*12000,above)
+      if(above) then
+         call q65_fine_sync(q65_work%analytic_full,options%period*6000,nsps/2,x%bin*df,first_sample(x%lag),gain,x%fbin, &
+              x%jshift)
+      else
+         call q65_fine_sync(q65_work%analytic,options%period*6000,nsps/2,x%bin*df,first_sample(x%lag),gain,x%fbin,x%jshift)
+      endif
       x%fine=x%sync*gain
     end subroutine
 
@@ -1990,15 +2001,23 @@ contains
       real, parameter :: NOISE=1.958           ! media del rumore quando il 40% delle celle sta sotto 1
       real :: shift(3),base
       integer :: a,np2,ns2
+      logical :: above
       np2=options%period*6000
       ns2=nsps/2
       call this%workspace%ensure(np2,LL)
       call this%workspace%prepare_fft(ns2)
       shift=0.
       shift(1)=-f1
-      call twkfreq(q65_work%analytic,this%workspace%c0,np2,6000.0,shift)
+      above=q65_above_cut(f1)                  ! voce 780
+      call q65_analytic(iwave,2*np2,above)
+      if(above) then
+         call twkfreq(q65_work%analytic_full,this%workspace%c0,np2,6000.0,shift)
+      else
+         call twkfreq(q65_work%analytic,this%workspace%c0,np2,6000.0,shift)
+      endif
       call spec64(this%workspace%c0,this%workspace%cs,np2,ns2,mode_q65,max(0,first_sample(x%lag)+x%jshift),s3,LL,63, &
            this%workspace%plan)
+      if(above) call q65_blank_outside(s3,LL,f1)
       call pctile(s3,LL*63,40,base)
       if(base.le.0.) then
          s3=0.
