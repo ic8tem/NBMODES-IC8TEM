@@ -4917,6 +4917,13 @@ finestre strette di «Q65, FTOL multiplo» non usano questa metrica.
 **Quanto costa.** Circa un secondo di calcolo in più per periodo quando non si decodifica niente, di più su un PC lento:
 se lì le decodifiche arrivano tardi, spegnila.
 
+## Echo: SNR più giusto con echi forti
+
+Nel modo **Echo** l'SNR degli echi forti ora è molto più vicino al vero. Prima si leggeva troppo basso: con echi stretti
+circa 1 dB in meno a 0 dB e circa 6 dB in meno a +10 dB. Se il valore letto è sotto −12 dB non cambia niente. Con echi
+forti è quindi normale leggere un valore più alto di prima. Usa un filtro della radio largo: se è stretto quanto
+l'allargamento dell'eco (colonna Width), l'SNR si legge troppo alto, anche più di prima.
+
 ## Finestra EME
 
 **Accessori › EME › Finestra EME…** (dai 50 MHz in su; in HF dice «L'EME è per i 50 MHz e oltre»). Il titolo è

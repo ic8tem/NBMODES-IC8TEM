@@ -4391,6 +4391,13 @@ With the DX already set almost nothing changes: there the search with the calls 
 
 **What it costs.** About one more second of computing per period when nothing is decoded, more on a slow PC: if decodes come late there, turn it off.
 
+## Echo: better SNR for strong echoes
+
+In **Echo** mode the SNR of strong echoes is now much closer to the true value. It used to read too low: for narrow echoes
+about 1 dB low at 0 dB and about 6 dB low at +10 dB. If the reading is below −12 dB nothing changes. With strong echoes it
+is therefore normal to read a higher value than before. Use a wide radio filter: if it is as narrow as the spread of the
+echo (Width column), the SNR reads too high, even more than before.
+
 ## EME window
 
 **Accessories › EME › EME window…** (from 50 MHz up; on HF it says «EME is for 50 MHz and up.»). The title is «EME – common Moon window».
