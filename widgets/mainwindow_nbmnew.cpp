@@ -603,9 +603,13 @@ void MainWindow::nbmHeardWindow ()
               r.e = e;
               if (r.e.km < 0 && myGrid.size () >= 4 && r.e.grid == myGrid) r.e.km = 0;   // stesso locatore: 0 km, nessun puntamento
               auto it = countries->of.constFind (e.call);
-              if (it == countries->of.cend ())
-                it = countries->of.insert (e.call, m_nbmWho && m_nbmWho->countryOf ? m_nbmWho->countryOf (e.call) : QString {});
-              r.country = *it;
+              if (it != countries->of.cend ()) r.country = *it;
+              else
+                {
+                  // vuoto = cty.dat non ancora letto (finestra aperta all'avvio): non si ricorda, si ricerca al giro dopo
+                  if (m_nbmWho && m_nbmWho->countryOf) r.country = m_nbmWho->countryOf (e.call);
+                  if (!r.country.isEmpty ()) countries->of.insert (e.call, r.country);
+                }
               table << r;
             }
           tree->setRows (table, nowS, m_config.miles ());
