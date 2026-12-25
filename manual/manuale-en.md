@@ -4312,6 +4312,8 @@ In the mode strip there is the **EME** pill. One click leaves only the **Q65** a
 
 > **Old PCs**: a wide **F Tol** makes Q65 decoding longer. NBMODES says so: «100-200 Hz is usually enough». To listen to the whole band in narrow windows see «Q65 multiple FTOL» further down.
 
+Q65 also reads signals **above 3000 Hz** audio, and wide submodes whose high tones reach there (item 780): the **radio RX filter** only has to let them through. Beyond 4000 Hz widen the **spectrum** too, up to 5000 Hz.
+
 ## Q65 Pile-up (EME DXpedition)
 
 It is for whoever runs an EME DXpedition and receives many callers.

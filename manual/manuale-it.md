@@ -4809,6 +4809,9 @@ per esempio «In EME i periodi da 15 s sono sconsigliati: usa 60 s».
 > **PC vecchi**: una **F Tol** larga allunga la decodifica Q65. NBMODES lo dice: «di solito bastano 100-200 Hz».
 > Per ascoltare tutta la banda a finestre strette vedi «Q65, FTOL multiplo» più sotto.
 
+Il Q65 legge anche i segnali **sopra i 3000 Hz** audio e i sottomodi larghi che ci arrivano coi toni alti (voce 780): basta
+che il **filtro RX della radio** li faccia passare. Oltre i 4000 Hz allarga anche lo **spettro**, fino a 5000 Hz.
+
 ## Q65 Pile-up (DXpedition EME)
 
 Serve a chi fa la DXpedition EME e riceve molti chiamanti.

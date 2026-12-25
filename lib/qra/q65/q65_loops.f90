@@ -15,6 +15,7 @@ subroutine q65_loops(workspace,c00,npts2,nsps2,nsubmode,ndepth,jpk0,    &
   integer dat4(13)                 !Decoded message (as 13 six-bit integers)
   integer nap(0:11)                !AP return codes
   data nap/0,2,3,2,3,4,2,3,6,4,6,6/
+  logical above
 
   LL=64*(mode_q65+2)
   call workspace%ensure(npts2,LL)
@@ -24,6 +25,7 @@ subroutine q65_loops(workspace,c00,npts2,nsps2,nsubmode,ndepth,jpk0,    &
   irc=-99
   s3lim=20.
   baud=6000.0/nsps2
+  above=q65_above_cut(f0)          !voce 780: c00 arriva a 6000 Hz
 
   idfmax=1
   idtmax=1
@@ -63,6 +65,7 @@ subroutine q65_loops(workspace,c00,npts2,nsps2,nsubmode,ndepth,jpk0,    &
         jpk=min(29000,jpk)
         call spec64(workspace%c0(0:npts2-1),workspace%cs,npts2,nsps2,  &
              mode_q65,jpk,workspace%s3(1:LL*NN),LL,NN,workspace%plan)
+        if(above) call q65_blank_outside(workspace%s3(1:LL*NN),LL,f0+0.5*baud*ndf)
         call pctile(workspace%s3(1:LL*NN),LL*NN,40,base)
         if(base<=0.) cycle
         workspace%s3(1:LL*NN)=workspace%s3(1:LL*NN)/base
