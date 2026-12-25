@@ -1,7 +1,10 @@
 # Voce 781: consigliare «FTOL multiplo» quando si lavora in EME?
 
-Stato al 25/12/2026: **piano, regola e bozza pronti; nessuna misura fatta.** Si misura col banco della voce 779. Il programma
-non è cambiato: il codice si scrive solo se la regola del punto 3 dice di sì.
+**Decisione del 25/12/2026: nessun consiglio.** Le finestre strette leggono di più e non perdono niente, ma su un PC lento a
+volte la decodifica finisce tardi, e la regola fissata prima (punto 3) in quel caso dice di no. Tabella e motivi al punto 7. Il
+programma non è cambiato: «FTOL multiplo» resta spento di serie e si accende dal menu, come prima.
+
+I punti 1-6 sono il piano, scritto prima di misurare.
 
 ## 1. Come funziona oggi
 
@@ -94,7 +97,7 @@ Vale il caso **2 core, *k* = 3, dopo posso trasmettere**. Servono tutte e quattr
 
 I file veri sono pochi: S8 può fermare il consiglio, ma da sola non basta a farlo passare.
 
-## 4. Bozza del consiglio
+## 4. Bozza del consiglio (non usata)
 
 Testo in inglese per `tr()` e traduzione:
 
@@ -138,3 +141,60 @@ misura**.
 
 Il limite scatta già su questo PC, con una stazione sola e forte. Su un PC lento le finestre saltate saranno di più: è la prima
 cosa da guardare.
+
+## 7. Risultati e decisione
+
+Misure del 25/12 col banco della voce 779 (copia del commit `c8a5b28c6`, con in più il salvataggio di tempi e finestre), scene di
+`tools/banco-q65-scene-eme.mjs`, decoder del giro 46, i7-7700. Durante i tempi non giravano altri decoder né build.
+
+**Caso che decide: 2 core, PC tre volte più lento (limite 1,1 s).** 20 periodi per scena.
+
+| Scena | Attese | Spento | Acceso | Perse | Finestre saltate |
+|---|---:|---:|---:|---:|---:|
+| S1, vicino a RX, DX già scritto (60A, C, D) | 100 | 93 | 98 | 0 | 3% |
+| S2, vicino a RX, sconosciuta (60A, C, D) | 100 | 94 | 94 | 0 | 23% |
+| S3, lontana da RX (60A) | 60 | 50 | 50 | 0 | 100% |
+| S4, tre stazioni (60A, C) | 120 | 89 | 106 | 0 | 24% |
+| **EME di tutti i giorni** | **380** | **326** | **348 (+6,7%)** | **0** | **36%** |
+| S5, otto chiamanti, −24 / −27 / −30 dB | 480 | 315 | 419 | 1 | 11% |
+| S6, debole accanto a forte | 40 | 20 | 32 | 0 | 2% |
+| **Pile-up** | **520** | **335** | **451 (+35%)** | **1** | **9%** |
+
+Righe false: nessuna. Solo rumore, 510 periodi senza limite di tempo: 0 spento, 0 acceso. Registrazioni vere, 13 periodi: 10 righe
+su 10 in tutti e due i casi; senza limite una in più, `K1JT K9AN R-16`, da verificare.
+
+**Senza limite di tempo** (il massimo possibile): tutti i giorni 326 → 362 (2 perse), Pile-up 335 → 425 (1 persa). A −30 dB il limite dà
+più righe (103) di quando non c'è (74): lì il tempo in più non aiuta, e il motivo non l'ho cercato.
+
+**1, 2 e 4 core** (S4): 89 → 107, 106, 107. Il numero di core non conta: il Q65 usa un filo solo.
+
+**La regola:**
+
+| Condizione | Misura | Esito |
+|---|---|---|
+| 1. Almeno +5% nei giorni normali, nessuna perdita nei file veri | +6,7%, 0 perse | sì |
+| 2. Perse non oltre l'1%, nessuna vicino a RX | 0 su 326; 1 su 335 nel Pile-up | sì |
+| 3. Nessuna falsa in più | 0 | sì |
+| 4a. Periodi pronti in tempo non in calo | 194 → 198 su 285; mediana di tre giri su S1, S2 e S4: 194 → 197 su 228 | sì |
+| 4b. Nessun periodo passa da «in tempo» a «tardi» (mediana di tre giri) | **2 in S1 60C, 3 nel Pile-up a −24 dB** | **no** |
+
+La 4b non passa: **nessun consiglio, né in EME né nel Pile-up.** Il ritardo si ripete uguale in tutti e tre i giri, con una
+stazione sola vicino a RX e il DX già scritto, cioè nel QSO normale. Su un PC tre volte più lento la decodifica passerebbe da circa
+0,7 s a circa 7-8 s, con 3,6 s disponibili.
+
+**Perché succede.** In quei periodi il messaggio esce anzi prima (0,04 s invece di 0,2 s). A slittare è la fine: quando il
+tempo rimasto non basta per il secondo giro delle finestre, la ricerca normale fa il suo lavoro intero invece di fermarsi dopo
+la lista, come farebbe a scelta spenta (`second_follows` in `lib/q65_decode.f90`). Senza limite di tempo negli stessi periodi il
+ritardo è più piccolo.
+
+**Cosa potrebbe riaprire la voce.** Togliere quel lavoro in più nel decoder, e rifare le stesse prove con la stessa regola. Il
+guadagno c'è, soprattutto con più stazioni insieme.
+
+**Limiti di queste misure.**
+- Il guadagno dei giorni normali viene quasi tutto da S4. Con una stazione sola è quasi zero, tranne che al limite: S1 a −30 dB
+  passa da 13 a 18 su 20. Con altre scene il +6,7% può scendere sotto il 5%.
+- I periodi sono 20 per scena, non 40 come nel piano. Il PC lento è simulato accorciando il tempo, non è un PC vero.
+- Col limite vero di 3,2 s su questo PC, con 1,6 s e con 12 s non ho misurato: non cambiano la decisione, che dipende dal PC lento.
+- La 4b guarda la **fine** della decodifica. Il messaggio esce prima, quindi il danno vero per chi risponde può essere minore:
+  non ho provato se la risposta automatica parte tardi. Non ho cambiato la regola dopo aver visto i numeri.
+- S5 non parte con quattro nominativi già in elenco: l'elenco si riempie da solo, via via che si leggono.
