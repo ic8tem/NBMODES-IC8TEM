@@ -658,9 +658,9 @@ Darstellung › Darstellung von Wasserfall und Spektrum › Automatisch
 (GPU, wenn geeignet)</strong> versucht es die GPU nach 7 Tagen erneut;
 mit <strong>Immer mit der GPU</strong> bleibt es auf der GPU.</li>
 <li><strong>Verlauf der Bereiche</strong>: Auf PCs mit 4 GB RAM oder
-weniger behalten die Dekodierbereiche die letzten 2000 Zeilen (in der
-32-Bit-Version immer), damit der Speicher in langen Sitzungen nicht
-wächst.</li>
+weniger behalten die Dekodierbereiche die letzten 1000 Zeilen (bis 1.13
+waren es 2000; in der 32-Bit-Version mit mehr als 4 GB sind es 2000),
+damit der Speicher in langen Sitzungen nicht wächst.</li>
 <li><strong>Schnellere CALL3.TXT</strong>: Sie wird in einem Bruchteil
 einer Sekunde gelesen, die späte Phase hält keine zweite Kopie davon im
 Speicher, und die Datei wird höchstens einmal pro Stunde und beim
@@ -1897,15 +1897,15 @@ Rotor</h1>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
 class="header-section-number">16.1</span> Aircraft Scatter</h2>
 <p><strong>Zubehör › Aircraft Scatter</strong>: Ab 144 MHz liest NBMODES
-mit dem Locator des DX die Flugzeugpositionen (airplanes.live, OpenSky
-als Reserve) und warnt, wenn ein Flugzeug das gemeinsame Volumen
-durchquert. Das Popup zeigt Flugzeug, Höhe (FL und Meter), Beginn und
-Dauer des Fensters und den Doppler. Die Optionen schließen Flugzeuge
-unter deinem Horizont und solche mit zu hohem Ankunftswinkel aus; du
-kannst die Fenster per KST an den DX schicken. Das Fenster <strong>☰ ›
-Werkzeuge › Aircraft data (exchange with the services)…</strong>
-(Flugzeugdaten, Austausch mit den Diensten) zeigt jeden Austausch mit
-airplanes.live, VHF e Superiori und OpenSky.</p>
+mit dem Locator des DX die Flugzeugpositionen (adsb.fi, OpenSky als
+Reserve) und warnt, wenn ein Flugzeug das gemeinsame Volumen durchquert.
+Das Popup zeigt Flugzeug, Höhe (FL und Meter), Beginn und Dauer des
+Fensters und den Doppler. Die Optionen schließen Flugzeuge unter deinem
+Horizont und solche mit zu hohem Ankunftswinkel aus; du kannst die
+Fenster per KST an den DX schicken. Das Fenster <strong>☰ › Werkzeuge ›
+Aircraft data (exchange with the services)…</strong> (Flugzeugdaten,
+Austausch mit den Diensten) zeigt jeden Austausch mit adsb.fi, VHF e
+Superiori und OpenSky.</p>
 <h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">16.2</span>
 KST-Chat</h2>
 <p><strong>Zubehör › Chat &amp; Cluster › KST-Chat…</strong>:
@@ -2348,7 +2348,7 @@ Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
-Felipe, CE3SX</li>
+Felipe, CE3SX · Paolino, IK6BFH</li>
 </ul>
 <p>und an alle Funkamateure, die die Testversionen ausprobieren und ihre
 Protokolle schicken.</p>

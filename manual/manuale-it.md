@@ -2557,7 +2557,7 @@ I modi digitali come FT8 vogliono l'orologio del PC giusto entro ±0,5 secondi.
   server). Diventa rosso oltre ±0,5 s (se usi la correzione descritta sotto, conta quello che resta dopo la
   correzione).
 - **Barra del periodo**: «ora UTC · periodo · secondi che restano»; **verde** nel tuo periodo di trasmissione, **grigia**
-  in ascolto, **rossa** mentre trasmetti.
+  in ascolto, **rossa** mentre trasmetti. Con **Abilita TX** acceso resta verde anche mentre ricevi l'altra stazione.
 - Riquadro **TX 00/30** (o **TX 15/45**): in quale parte del minuto trasmetti. **Un clic** lo cambia (primo o secondo
   periodo), come in JTDX.
 
@@ -3218,7 +3218,7 @@ Dove sta: nella vista normale e classica nella scheda **Opzioni ascolto**; nella
 - **Verde** = acceso (Bypass acceso è arancione).
 - **Grigio tratteggiato** = in questo modo non fa niente; il fumetto dice in quali modi vale. Resta cliccabile.
 - **Grigio con ✓** = acceso, ma in questo modo senza effetto.
-- **AP** accende e spegne **Abilita AP** (dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4 l'AP è sempre
+- **AP** («a priori»: il decoder usa quello che sa già, vedi «Decodifiche a priori») accende e spegne **Abilita AP** (dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4 l'AP è sempre
   acceso, tranne con la profondità Veloce (anche quando la abbassa da solo **Adatta il decoder alla potenza del PC**) e in Fox o Hound; anche in FT8 come Hound è sempre acceso: lì il pulsante è grigio e il fumetto dice
   che cosa fa il decoder. In JT65 serve una di queste: funzioni VHF, sottomodo B o C, «Sh». **Clic destro su AP**: il menu
   **AP e media di più periodi**, con **Parametri AP…**.
@@ -3452,7 +3452,11 @@ Un drift massimo più ampio recupera drift più veloci e costa un po' più di te
 
 ### Cosa sono le decodifiche a priori
 
+**AP** sta per «a priori», cioè «saputo prima». Esempio: hai chiamato K1ABC e aspetti la sua risposta. Il decoder sa già che nel messaggio ci saranno il tuo nominativo e il suo: gli resta da capire solo il rapporto, e ci riesce anche con un segnale più debole.
+
 Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (il tuo nominativo, quello del DX, un CQ) per tirare fuori segnali molto deboli. Sono segnate a fine riga con una sigla: **a1…a9** in FT8/FT4, **q1…q3** in Q65. Sono le decodifiche più sensibili, ma anche quelle che sbagliano più spesso.
+
+In **Q65** e **JT65**, con **Decodifica dopo il ritardo EME** accesa, accanto alle righe col ritardo della Luna (DT di circa 2,5 s) c'è scritto **EME**. Con un DT diverso non c'è nessun avviso: in tropo il DT vicino a zero è giusto.
 
 Le voci di base sono in **Decodifica › AP e media di più periodi**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
 
@@ -3861,7 +3865,7 @@ Esempio: sei **IK0NHT** (JN61) e in 20 m FT8 senti `CQ K1ABC FN42`.
 
 ## Q65: a QSO finito le caselle si vuotano da sole
 
-Dalla 1.14.0, in Q65, quando il QSO è **nel log** e chiuso, nominativo, locatore e messaggi Tx1-Tx5 si vuotano da soli: subito se ricevi il 73, altrimenti dopo un periodo di ascolto senza altre sue richieste. Se la stazione ripete **R+rapporto** non ha ricevuto il tuo messaggio finale: resta tutto com'è e lo puoi ripetere. Con la finestra Log QSO ancora aperta si aspetta il tuo OK. Si toglie da **☰ › Automatismi › Svuota nominativo DX e Tx1-Tx5 a fine QSO (Q65)**.
+Dalla 1.14.0, in Q65, quando il QSO è **nel log** e chiuso, nominativo, locatore e messaggi Tx1-Tx5 si vuotano da soli: subito se ricevi il 73 (dalla 1.16.0 anche col tuo CQ già in aria), altrimenti dopo un periodo di ascolto senza altre sue richieste. Se la stazione ripete **R+rapporto** non ha ricevuto il tuo messaggio finale: resta tutto com'è e lo puoi ripetere. Con la finestra Log QSO ancora aperta si aspetta il tuo OK. Si toglie da **☰ › Automatismi › Svuota nominativo DX e Tx1-Tx5 a fine QSO (Q65)**.
 
 ## Q65: restare in CQ dopo un QSO
 
@@ -6534,9 +6538,11 @@ una fonte sola.
 - Poi NBMODES chiede **«Installo ora?»** (finestra «Aggiornamento di NBMODES»). La domanda non compare mai durante la
   trasmissione né sopra un'altra finestra di dialogo, e non prende la tastiera: un Invio battuto durante un QSO non
   installa niente.
-  - **Installa ora**: l'aggiornamento parte appena la stazione è ferma (niente TX, **Abilita TX** e Accorda spenti,
-    nessuna finestra di dialogo né **Log QSO** aperta, nessuna importazione di QSO in corso) per almeno **2 minuti** di fila.
-    Dalla 1.13 devono stare fermi anche **mouse e tastiera**; un minuto prima compare un avviso, e basta muovere il mouse per rimandare.
+  - **Installa ora**: a stazione ferma NBMODES si chiude e si riavvia **subito** (prima aspettava due minuti con mouse e
+    tastiera fermi). Se trasmetti, se **Abilita TX** è acceso o se c'è un'altra finestra aperta, un avviso dice che cosa
+    fare: spegni **Abilita TX**, chiudi le finestre e premi **Installa ora** in **Aiuto › Aggiornamenti automatici…**
+    Se invece lasci stare, l'aggiornamento parte da solo dopo 2 minuti con stazione, mouse e tastiera fermi, con un
+    avviso un minuto prima.
     Se **MAP65** o **QMAP** sono aperti dalla cartella di NBMODES, l'aggiornamento aspetta che tu li chiuda. Poi NBMODES si riavvia con la stessa radio e
     gli stessi parametri. Prima di copiare, i file che vengono sostituiti si mettono da parte nella cartella
     `.nbm-old` dentro l'installazione: se la copia si ferma a metà (per esempio un antivirus blocca un file), si rimette

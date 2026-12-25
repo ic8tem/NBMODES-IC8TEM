@@ -5889,7 +5889,8 @@ quello che resta dopo la correzione).</li>
 <li><strong>Barra del periodo</strong>: «ora UTC · periodo · secondi che
 restano»; <strong>verde</strong> nel tuo periodo di trasmissione,
 <strong>grigia</strong> in ascolto, <strong>rossa</strong> mentre
-trasmetti.</li>
+trasmetti. Con <strong>Abilita TX</strong> acceso resta verde anche
+mentre ricevi l’altra stazione.</li>
 <li>Riquadro <strong>TX 00/30</strong> (o <strong>TX 15/45</strong>): in
 quale parte del minuto trasmetti. <strong>Un clic</strong> lo cambia
 (primo o secondo periodo), come in JTDX.</li>
@@ -7610,15 +7611,16 @@ vista JTDX sotto Frequenza RX.</p>
 il fumetto dice in quali modi vale. Resta cliccabile.</li>
 <li><strong>Grigio con ✓</strong> = acceso, ma in questo modo senza
 effetto.</li>
-<li><strong>AP</strong> accende e spegne <strong>Abilita AP</strong>
-(dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4 l’AP è sempre
-acceso, tranne con la profondità Veloce (anche quando la abbassa da solo
-<strong>Adatta il decoder alla potenza del PC</strong>) e in Fox o
-Hound; anche in FT8 come Hound è sempre acceso: lì il pulsante è grigio
-e il fumetto dice che cosa fa il decoder. In JT65 serve una di queste:
-funzioni VHF, sottomodo B o C, «Sh». <strong>Clic destro su AP</strong>:
-il menu <strong>AP e media di più periodi</strong>, con
-<strong>Parametri AP…</strong>.</li>
+<li><strong>AP</strong> («a priori»: il decoder usa quello che sa già,
+vedi «Decodifiche a priori») accende e spegne <strong>Abilita
+AP</strong> (dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4
+l’AP è sempre acceso, tranne con la profondità Veloce (anche quando la
+abbassa da solo <strong>Adatta il decoder alla potenza del PC</strong>)
+e in Fox o Hound; anche in FT8 come Hound è sempre acceso: lì il
+pulsante è grigio e il fumetto dice che cosa fa il decoder. In JT65
+serve una di queste: funzioni VHF, sottomodo B o C, «Sh». <strong>Clic
+destro su AP</strong>: il menu <strong>AP e media di più
+periodi</strong>, con <strong>Parametri AP…</strong>.</li>
 <li><strong>NB2</strong> è un pulsante solo: in FT8, FT4 e Q65 è «NB2
 con e senza», in MSK144 «NB2 che risparmia i ping».</li>
 <li><strong>Bypass</strong> fa passare tutte le righe: accendendolo si
@@ -8126,12 +8128,21 @@ filtro a priori</h2>
 <h3 id="cosa-sono-le-decodifiche-a-priori"><a name="cosa-sono-le-decodifiche-a-priori"></a><span
 class="header-section-number">15.8.1</span> Cosa sono le decodifiche a
 priori</h3>
+<p><strong>AP</strong> sta per «a priori», cioè «saputo prima». Esempio:
+hai chiamato K1ABC e aspetti la sua risposta. Il decoder sa già che nel
+messaggio ci saranno il tuo nominativo e il suo: gli resta da capire
+solo il rapporto, e ci riesce anche con un segnale più debole.</p>
 <p>Una decodifica a priori (AP) usa quello che il decoder si aspetta di
 ricevere (il tuo nominativo, quello del DX, un CQ) per tirare fuori
 segnali molto deboli. Sono segnate a fine riga con una sigla:
 <strong>a1…a9</strong> in FT8/FT4, <strong>q1…q3</strong> in Q65. Sono
 le decodifiche più sensibili, ma anche quelle che sbagliano più
 spesso.</p>
+<p>In <strong>Q65</strong> e <strong>JT65</strong>, con
+<strong>Decodifica dopo il ritardo EME</strong> accesa, accanto alle
+righe col ritardo della Luna (DT di circa 2,5 s) c’è scritto
+<strong>EME</strong>. Con un DT diverso non c’è nessun avviso: in tropo
+il DT vicino a zero è giusto.</p>
 <p>Le voci di base sono in <strong>Decodifica › AP e media di più
 periodi</strong>: <strong>Abilita AP</strong>, <strong>Abilita AP per
 Nominativo DX</strong>, <strong>Nascondi informazioni AP</strong>. In
@@ -9270,12 +9281,13 @@ class="header-section-number">17.4</span> Q65: a QSO finito le caselle
 si vuotano da sole</h2>
 <p>Dalla 1.14.0, in Q65, quando il QSO è <strong>nel log</strong> e
 chiuso, nominativo, locatore e messaggi Tx1-Tx5 si vuotano da soli:
-subito se ricevi il 73, altrimenti dopo un periodo di ascolto senza
-altre sue richieste. Se la stazione ripete <strong>R+rapporto</strong>
-non ha ricevuto il tuo messaggio finale: resta tutto com’è e lo puoi
-ripetere. Con la finestra Log QSO ancora aperta si aspetta il tuo OK. Si
-toglie da <strong>☰ › Automatismi › Svuota nominativo DX e Tx1-Tx5 a
-fine QSO (Q65)</strong>.</p>
+subito se ricevi il 73 (dalla 1.16.0 anche col tuo CQ già in aria),
+altrimenti dopo un periodo di ascolto senza altre sue richieste. Se la
+stazione ripete <strong>R+rapporto</strong> non ha ricevuto il tuo
+messaggio finale: resta tutto com’è e lo puoi ripetere. Con la finestra
+Log QSO ancora aperta si aspetta il tuo OK. Si toglie da <strong>☰ ›
+Automatismi › Svuota nominativo DX e Tx1-Tx5 a fine QSO
+(Q65)</strong>.</p>
 <h2 id="q65-restare-in-cq-dopo-un-qso"><a name="q65-restare-in-cq-dopo-un-qso"></a><span
 class="header-section-number">17.5</span> Q65: restare in CQ dopo un
 QSO</h2>
@@ -14134,23 +14146,24 @@ NBMODES riprova più tardi.</li>
 trasmissione né sopra un’altra finestra di dialogo, e non prende la
 tastiera: un Invio battuto durante un QSO non installa niente.
 <ul>
-<li><strong>Installa ora</strong>: l’aggiornamento parte appena la
-stazione è ferma (niente TX, <strong>Abilita TX</strong> e Accorda
-spenti, nessuna finestra di dialogo né <strong>Log QSO</strong> aperta,
-nessuna importazione di QSO in corso) per almeno <strong>2
-minuti</strong> di fila. Dalla 1.13 devono stare fermi anche
-<strong>mouse e tastiera</strong>; un minuto prima compare un avviso, e
-basta muovere il mouse per rimandare. Se <strong>MAP65</strong> o
-<strong>QMAP</strong> sono aperti dalla cartella di NBMODES,
-l’aggiornamento aspetta che tu li chiuda. Poi NBMODES si riavvia con la
-stessa radio e gli stessi parametri. Prima di copiare, i file che
-vengono sostituiti si mettono da parte nella cartella
-<code>.nbm-old</code> dentro l’installazione: se la copia si ferma a
-metà (per esempio un antivirus blocca un file), si rimette la versione
-di prima e NBMODES riparte com’era. La copia di riserva si cancella da
-sola al primo avvio riuscito della versione nuova. Se sul disco non c’è
-abbastanza spazio, l’aggiornamento non parte e la barra di stato dice
-quanti MB servono.</li>
+<li><strong>Installa ora</strong>: a stazione ferma NBMODES si chiude e
+si riavvia <strong>subito</strong> (prima aspettava due minuti con mouse
+e tastiera fermi). Se trasmetti, se <strong>Abilita TX</strong> è acceso
+o se c’è un’altra finestra aperta, un avviso dice che cosa fare: spegni
+<strong>Abilita TX</strong>, chiudi le finestre e premi <strong>Installa
+ora</strong> in <strong>Aiuto › Aggiornamenti automatici…</strong> Se
+invece lasci stare, l’aggiornamento parte da solo dopo 2 minuti con
+stazione, mouse e tastiera fermi, con un avviso un minuto prima. Se
+<strong>MAP65</strong> o <strong>QMAP</strong> sono aperti dalla
+cartella di NBMODES, l’aggiornamento aspetta che tu li chiuda. Poi
+NBMODES si riavvia con la stessa radio e gli stessi parametri. Prima di
+copiare, i file che vengono sostituiti si mettono da parte nella
+cartella <code>.nbm-old</code> dentro l’installazione: se la copia si
+ferma a metà (per esempio un antivirus blocca un file), si rimette la
+versione di prima e NBMODES riparte com’era. La copia di riserva si
+cancella da sola al primo avvio riuscito della versione nuova. Se sul
+disco non c’è abbastanza spazio, l’aggiornamento non parte e la barra di
+stato dice quanti MB servono.</li>
 <li>La cartella <code>.nbm-old</code> resta <strong>fino al primo avvio
 riuscito</strong> della versione nuova: quando NBMODES è aperto da
 almeno un minuto con la finestra principale e senza messaggi di errore,

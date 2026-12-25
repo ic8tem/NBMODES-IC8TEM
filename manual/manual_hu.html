@@ -650,9 +650,9 @@ spektrum rajzolása › Automatikus (GPU, ha alkalmas)</strong>
 beállítással 7 nap múlva újra megpróbálja a GPU-t; a <strong>Mindig a
 GPU-val</strong> beállítással a GPU-n marad.</li>
 <li><strong>A panelek előzményei</strong>: 4 GB vagy kevesebb RAM-mal
-rendelkező PC-ken a dekódolási panelek az utolsó 2000 sort őrzik meg (a
-32 bites verzióban mindig), így hosszú munkamenetekben sem nő a
-memória.</li>
+rendelkező PC-ken a dekódolási panelek az utolsó 1000 sort őrzik meg (az
+1.13-ig 2000; a 32 bites verzióban 4 GB-nál több RAM-mal 2000), így
+hosszú munkamenetekben sem nő a memória.</li>
 <li><strong>Gyorsabb CALL3.TXT</strong>: a másodperc töredéke alatt
 beolvassa, a késői fázis nem tart belőle második példányt a memóriában,
 és a fájlt legfeljebb óránként egyszer és bezáráskor menti.</li>
@@ -1873,16 +1873,15 @@ rotor</h1>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
 class="header-section-number">16.1</span> Aircraft scatter</h2>
 <p><strong>Kiegészítők › Aircraft scatter</strong>: 144 MHz-től felfelé,
-a DX lokátorával az NBMODES beolvassa a repülőgépek helyzetét
-(airplanes.live, tartalékként OpenSky), és figyelmeztet, amikor egy
-repülőgép keresztezi a közös térfogatot. A felugró ablak mutatja a
-repülőgépet, a magasságot (FL és méter), az ablak kezdetét és
-időtartamát, valamint a Dopplert. A beállítások kizárják a horizontod
-alatti és a túl nagy beesési szögű repülőgépeket; az ablakokat KST-n át
-elküldheted a DX-nek. A <strong>☰ › Eszközök › Aircraft data (exchange
-with the services)…</strong> (repülőgépadatok: adatcsere a
-szolgáltatásokkal) ablak minden adatcserét mutat az airplanes.live, a
-VHF e Superiori és az OpenSky felé.</p>
+a DX lokátorával az NBMODES beolvassa a repülőgépek helyzetét (adsb.fi,
+tartalékként OpenSky), és figyelmeztet, amikor egy repülőgép keresztezi
+a közös térfogatot. A felugró ablak mutatja a repülőgépet, a magasságot
+(FL és méter), az ablak kezdetét és időtartamát, valamint a Dopplert. A
+beállítások kizárják a horizontod alatti és a túl nagy beesési szögű
+repülőgépeket; az ablakokat KST-n át elküldheted a DX-nek. A <strong>☰
+› Eszközök › Aircraft data (exchange with the services)…</strong>
+(repülőgépadatok: adatcsere a szolgáltatásokkal) ablak minden adatcserét
+mutat az adsb.fi, a VHF e Superiori és az OpenSky felé.</p>
 <h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">16.2</span> KST
 chat</h2>
 <p><strong>Kiegészítők › Chat &amp; Cluster › KST chat…</strong>: ON4KST
@@ -2321,7 +2320,7 @@ Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
-Felipe, CE3SX</li>
+Felipe, CE3SX · Paolino, IK6BFH</li>
 </ul>
 <p>és minden rádióamatőrnek, aki kipróbálja a tesztverziókat és elküldi
 a naplóit.</p>

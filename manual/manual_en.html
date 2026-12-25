@@ -5821,7 +5821,9 @@ correction described below, what counts is what is left after the
 correction).</li>
 <li><strong>Period bar</strong>: «UTC time · period · seconds left»;
 <strong>green</strong> in your transmit period, <strong>grey</strong>
-while receiving, <strong>red</strong> while you transmit.</li>
+while receiving, <strong>red</strong> while you transmit. With
+<strong>Enable Tx</strong> on it stays green while you receive the other
+station too.</li>
 <li><strong>TX 00/30</strong> (or <strong>TX 15/45</strong>) box: in
 which part of the minute you transmit. <strong>One click</strong>
 changes it (first or second period), as in JTDX.</li>
@@ -7527,15 +7529,16 @@ the JTDX view below Rx Frequency.</p>
 tooltip says where it works. It can still be clicked.</li>
 <li><strong>Grey with ✓</strong> = on, but with no effect in this
 mode.</li>
-<li><strong>AP</strong> switches <strong>Enable AP</strong> on and off
-(from 1.13.0). In FT8 and JT65 it is a switch. In FT4 AP is always on,
-except with the Fast depth (also when <strong>Adapt the decoder to the
-PC’s power</strong> lowers it by itself) and in Fox or Hound; in FT8 as
-Hound it is always on too: there the button is grey and the tooltip says
-what the decoder does. In JT65 one of these is needed: VHF features,
-submode B or C, «Sh». <strong>Right-click on AP</strong>: the <strong>AP
-and averaging of several periods</strong> menu, with <strong>AP
-parameters…</strong>.</li>
+<li><strong>AP</strong> (“a priori”: the decoder uses what it already
+knows, see “A-priori (AP) decodes”) switches <strong>Enable AP</strong>
+on and off (from 1.13.0). In FT8 and JT65 it is a switch. In FT4 AP is
+always on, except with the Fast depth (also when <strong>Adapt the
+decoder to the PC’s power</strong> lowers it by itself) and in Fox or
+Hound; in FT8 as Hound it is always on too: there the button is grey and
+the tooltip says what the decoder does. In JT65 one of these is needed:
+VHF features, submode B or C, «Sh». <strong>Right-click on AP</strong>:
+the <strong>AP and averaging of several periods</strong> menu, with
+<strong>AP parameters…</strong>.</li>
 <li><strong>NB2</strong> is a single button: in FT8, FT4 and Q65 it is
 “NB2 with and without”, in MSK144 “NB2 that spares the pings”.</li>
 <li><strong>Bypass</strong> lets every line through: switching it on
@@ -8039,12 +8042,21 @@ a-priori filter</h2>
 <h3 id="what-a-priori-decodes-are"><a name="what-a-priori-decodes-are"></a><span
 class="header-section-number">15.8.1</span> What a-priori decodes
 are</h3>
+<p><strong>AP</strong> stands for “a priori”, that is “known
+beforehand”. Example: you called K1ABC and are waiting for the answer.
+The decoder already knows that the message will contain your callsign
+and K1ABC: only the report is left to work out, and it can do that even
+with a weaker signal.</p>
 <p>An a-priori (AP) decode uses what the decoder expects to receive
 (your callsign, the DX callsign, a CQ) to pull out very weak signals.
 They are marked at the end of the line with a code:
 <strong>a1…a9</strong> in FT8/FT4, <strong>q1…q3</strong> in Q65. They
 are the most sensitive decodes, but also the ones that are wrong most
 often.</p>
+<p>In <strong>Q65</strong> and <strong>JT65</strong>, with
+<strong>Decode after EME delay</strong> on, lines with the delay of the
+Moon (DT about 2.5 s) are marked <strong>EME</strong>. With any other DT
+there is no warning: on tropo a DT close to zero is right.</p>
 <p>The basic items are in <strong>Decode › AP and averaging of several
 periods</strong>: <strong>Enable AP</strong>, <strong>Enable AP for DX
 Call</strong>, <strong>Hide AP information</strong>. In <strong>Settings
@@ -9180,12 +9192,13 @@ class="header-section-number">17.4</span> Q65: the boxes are cleared
 after the QSO</h2>
 <p>Since 1.14.0, in Q65, when the QSO is <strong>in the log</strong> and
 closed, callsign, locator and messages Tx1-Tx5 are cleared by
-themselves: at once if you receive 73, otherwise after one receive
-period with no further requests. If the station repeats
-<strong>R+report</strong> it has not received your final message:
-everything stays and you can repeat it. While the Log QSO window is
-still open, your OK is awaited. To turn it off: <strong>☰ › Automation
-› Clear the DX call and Tx1-Tx5 after the QSO (Q65)</strong>.</p>
+themselves: at once if you receive 73 (from 1.16.0 also when your CQ is
+already on air), otherwise after one receive period with no further
+requests. If the station repeats <strong>R+report</strong> it has not
+received your final message: everything stays and you can repeat it.
+While the Log QSO window is still open, your OK is awaited. To turn it
+off: <strong>☰ › Automation › Clear the DX call and Tx1-Tx5 after the
+QSO (Q65)</strong>.</p>
 <h2 id="q65-staying-in-cq-after-a-qso"><a name="q65-staying-in-cq-after-a-qso"></a><span
 class="header-section-number">17.5</span> Q65: staying in CQ after a
 QSO</h2>
@@ -13999,20 +14012,23 @@ window). The question never appears while transmitting or on top of
 another dialog window, and it does not take the keyboard: an Enter typed
 during a QSO installs nothing.
 <ul>
-<li><strong>Install now</strong>: the update starts as soon as the
-station is idle (no TX, <strong>Enable Tx</strong> and Tune off, no
-dialog or <strong>Log QSO</strong> window open, no QSO import running)
-for at least <strong>2 minutes</strong> in a row. Since 1.13 the
-<strong>mouse and keyboard</strong> must be still too; a notice appears
-one minute before, and moving the mouse is enough to postpone. If
-<strong>MAP65</strong> or <strong>QMAP</strong> are open from the
-NBMODES folder, the update waits until you close them. Then NBMODES
-restarts with the same radio and the same parameters. Before copying,
-the files being replaced are set aside in the <code>.nbm-old</code>
-folder inside the installation: if the copy stops halfway (for example
-an antivirus locks a file), the previous version is put back and NBMODES
-starts as before. If the disk does not have enough space, the update
-does not start and the status bar says how many MB are needed.</li>
+<li><strong>Install now</strong>: when the station is idle NBMODES
+closes and restarts <strong>at once</strong> (it used to wait two
+minutes with mouse and keyboard still). If you are transmitting,
+<strong>Enable Tx</strong> is on or another window is open, a notice
+tells you what to do: turn <strong>Enable Tx</strong> off, close the
+windows and press <strong>Install now</strong> in <strong>Help ›
+Automatic updates…</strong> If you do nothing, the update starts by
+itself after 2 minutes with station, mouse and keyboard still, with a
+notice one minute before. If <strong>MAP65</strong> or
+<strong>QMAP</strong> are open from the NBMODES folder, the update waits
+until you close them. Then NBMODES restarts with the same radio and the
+same parameters. Before copying, the files being replaced are set aside
+in the <code>.nbm-old</code> folder inside the installation: if the copy
+stops halfway (for example an antivirus locks a file), the previous
+version is put back and NBMODES starts as before. If the disk does not
+have enough space, the update does not start and the status bar says how
+many MB are needed.</li>
 <li>The <code>.nbm-old</code> folder stays <strong>until the first
 successful start</strong> of the new version: when NBMODES has been open
 for at least a minute with its main window and no error message, it

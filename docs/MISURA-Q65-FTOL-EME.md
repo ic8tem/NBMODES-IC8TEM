@@ -198,3 +198,19 @@ guadagno c'è, soprattutto con più stazioni insieme.
 - La 4b guarda la **fine** della decodifica. Il messaggio esce prima, quindi il danno vero per chi risponde può essere minore:
   non ho provato se la risposta automatica parte tardi. Non ho cambiato la regola dopo aver visto i numeri.
 - S5 non parte con quattro nominativi già in elenco: l'elenco si riempie da solo, via via che si leggono.
+
+## 8. Dopo la correzione (voce 784, 25/12/2026)
+
+IC8TEM: «Sì, correggilo». A tempo finito, se non è sicuro che la lista avrebbe risposto, la prova la ricerca normale, come a
+scelta spenta. Stesse scene, stesso PC lento simulato, stessa regola, tre giri; il primo periodo di ogni scena è escluso come prima.
+
+| Gruppo | Righe, spento → acceso | Perse | Pronti in tempo (mediana) | Da «in tempo» a «tardi» |
+|---|---|---|---|---|
+| EME di tutti i giorni | 326 → 352, 352, 347 | 0 | 194 → 198 su 285 | **0** (decoder di prima, un giro: 6) |
+| Pile-up | 335 → 458, 459 | 1 | 37 → 37 su 76 | **4** (decoder di prima, un giro: 4) |
+
+Righe false: nessuna, anche su 120 periodi di solo rumore. Registrazioni vere: 10 su 10 nei due casi.
+
+**Esito:** nei giorni normali il ritardo non c'è più. Nel Pile-up a −24 dB restano gli stessi 4 periodi (3-6 s invece di circa
+1 s): lì il tempo se lo prende il secondo giro delle finestre, che finisce comunque i tentativi lasciati dalla ricerca normale. La
+condizione 4b quindi non passa ancora nel Pile-up: «FTOL multiplo» resta spento di serie e senza consiglio.

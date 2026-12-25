@@ -2159,7 +2159,7 @@ Digital modes such as FT8 need the PC clock right to within ±0.5 seconds.
   compared with the NTP server (by default `pool.ntp.org`; right-click to choose another server). It turns red beyond
   ±0.5 s (if you use the correction described below, what counts is what is left after the correction).
 - **Period bar**: «UTC time · period · seconds left»; **green** in your transmit period, **grey** while receiving,
-  **red** while you transmit.
+  **red** while you transmit. With **Enable Tx** on it stays green while you receive the other station too.
 - **TX 00/30** (or **TX 15/45**) box: in which part of the minute you transmit. **One click** changes it (first or second
   period), as in JTDX.
 
@@ -2810,7 +2810,7 @@ Where: in the normal and classic views in the **Receive options** card; in the c
 - **Green** = on (Bypass on is orange).
 - **Dashed grey** = does nothing in this mode; the tooltip says where it works. It can still be clicked.
 - **Grey with ✓** = on, but with no effect in this mode.
-- **AP** switches **Enable AP** on and off (from 1.13.0). In FT8 and JT65 it is a switch. In FT4 AP is always on, except
+- **AP** ("a priori": the decoder uses what it already knows, see "A-priori (AP) decodes") switches **Enable AP** on and off (from 1.13.0). In FT8 and JT65 it is a switch. In FT4 AP is always on, except
   with the Fast depth (also when **Adapt the decoder to the PC's power** lowers it by itself) and in Fox or Hound; in FT8 as Hound it is always on too: there the button is grey and the tooltip says what the
   decoder does. In JT65 one of these is needed: VHF features, submode B or C, «Sh». **Right-click on AP**: the **AP and
   averaging of several periods** menu, with **AP parameters…**.
@@ -3041,7 +3041,11 @@ A wider maximum drift recovers faster drifts and costs a little more time after 
 
 ### What a-priori decodes are
 
+**AP** stands for "a priori", that is "known beforehand". Example: you called K1ABC and are waiting for the answer. The decoder already knows that the message will contain your callsign and K1ABC: only the report is left to work out, and it can do that even with a weaker signal.
+
 An a-priori (AP) decode uses what the decoder expects to receive (your callsign, the DX callsign, a CQ) to pull out very weak signals. They are marked at the end of the line with a code: **a1…a9** in FT8/FT4, **q1…q3** in Q65. They are the most sensitive decodes, but also the ones that are wrong most often.
+
+In **Q65** and **JT65**, with **Decode after EME delay** on, lines with the delay of the Moon (DT about 2.5 s) are marked **EME**. With any other DT there is no warning: on tropo a DT close to zero is right.
 
 The basic items are in **Decode › AP and averaging of several periods**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
@@ -3448,7 +3452,7 @@ Example: you are **IK0NHT** (JN61) and on 20 m FT8 you hear `CQ K1ABC FN42`.
 
 ## Q65: the boxes are cleared after the QSO
 
-Since 1.14.0, in Q65, when the QSO is **in the log** and closed, callsign, locator and messages Tx1-Tx5 are cleared by themselves: at once if you receive 73, otherwise after one receive period with no further requests. If the station repeats **R+report** it has not received your final message: everything stays and you can repeat it. While the Log QSO window is still open, your OK is awaited. To turn it off: **☰ › Automation › Clear the DX call and Tx1-Tx5 after the QSO (Q65)**.
+Since 1.14.0, in Q65, when the QSO is **in the log** and closed, callsign, locator and messages Tx1-Tx5 are cleared by themselves: at once if you receive 73 (from 1.16.0 also when your CQ is already on air), otherwise after one receive period with no further requests. If the station repeats **R+report** it has not received your final message: everything stays and you can repeat it. While the Log QSO window is still open, your OK is awaited. To turn it off: **☰ › Automation › Clear the DX call and Tx1-Tx5 after the QSO (Q65)**.
 
 ## Q65: staying in CQ after a QSO
 
@@ -5823,9 +5827,11 @@ to one source only.
   themselves. If the network or the disk give an error, NBMODES tries again later.
 - Then NBMODES asks **"Install now?"** («NBMODES update» window). The question never appears while transmitting or on
   top of another dialog window, and it does not take the keyboard: an Enter typed during a QSO installs nothing.
-  - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
-    or **Log QSO** window open, no QSO import running) for at least **2 minutes** in a row. Since 1.13 the **mouse and
-    keyboard** must be still too; a notice appears one minute before, and moving the mouse is enough to postpone. If **MAP65** or **QMAP** are open from the NBMODES folder, the update waits until you close them.
+  - **Install now**: when the station is idle NBMODES closes and restarts **at once** (it used to wait two minutes with
+    mouse and keyboard still). If you are transmitting, **Enable Tx** is on or another window is open, a notice tells
+    you what to do: turn **Enable Tx** off, close the windows and press **Install now** in **Help › Automatic updates…**
+    If you do nothing, the update starts by itself after 2 minutes with station, mouse and keyboard still, with a
+    notice one minute before. If **MAP65** or **QMAP** are open from the NBMODES folder, the update waits until you close them.
     Then NBMODES restarts with the same radio and the same parameters.
     Before copying, the files being replaced are set aside in the `.nbm-old` folder inside the installation: if the
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as

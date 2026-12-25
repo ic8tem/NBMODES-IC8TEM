@@ -592,8 +592,9 @@ path)と無線機の出力計を 1 つのウィンドウにまとめました。
 (適していれば GPU)</strong> では 7 日後にもう一度 GPU
 を試し、<strong>常に GPU で描画</strong> では GPU のままです。</li>
 <li><strong>パネルの履歴</strong>: RAM が 4 GB 以下の PC
-では、デコードのパネルは最後の 2000 行だけを残す(32
-ビット版では常に)ので、長いセッションでもメモリーが増え続けません。</li>
+では、デコードのパネルは最後の 1000 行だけを残す(1.13 までは 2000 行。4
+GB を超える RAM の 32 ビット版では 2000
+行)ので、長いセッションでもメモリーが増え続けません。</li>
 <li><strong>CALL3.TXT が速く</strong>:
 一瞬で読み込まれます。遅延フェーズはそのコピーをもう 1
 つメモリーに持たなくなり、ファイルの保存は 1 時間に 1
@@ -1735,12 +1736,12 @@ tropo、航空機、チャット、ローテーター</h1>
 <h2 id="section-43"><a name="section-43"></a><span class="header-section-number">16.1</span>
 航空機スキャッター</h2>
 <p><strong>アクセサリ › 航空機スキャッター</strong>: 144 MHz 以上で DX
-のロケーターがあると、NBMODES は航空機の位置(airplanes.live、予備に
+のロケーターがあると、NBMODES は航空機の位置(adsb.fi、予備に
 OpenSky)を読み取り、航空機が共通空間を横切るときに知らせます。ポップアップには航空機、高度(FL
 とメートル)、窓の開始時刻と長さ、ドップラーが表示されます。オプションで、自局の地平線より下の航空機や到来角が大きすぎる航空機を除外できます。窓の情報は
 KST で DX に送れます。<strong>☰ › ツール › Aircraft data (exchange with
 the
-services)…</strong>(航空機データ(サービスとのやり取り))のウィンドウには、airplanes.live、VHF
+services)…</strong>(航空機データ(サービスとのやり取り))のウィンドウには、adsb.fi、VHF
 e Superiori、OpenSky とのやり取りがすべて表示されます。</p>
 <h2 id="kst-"><a name="kst-"></a><span class="header-section-number">16.2</span> KST
 チャット</h2>
@@ -2159,7 +2160,7 @@ Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
-Felipe, CE3SX</li>
+Felipe, CE3SX · Paolino, IK6BFH</li>
 </ul>
 <p>そして、テスト版を試してログを送ってくださるすべてのアマチュア無線家の皆さんに感謝します。</p>
 </body>
