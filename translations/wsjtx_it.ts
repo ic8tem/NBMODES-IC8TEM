@@ -16350,19 +16350,19 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 è scaricato e verificato (SHA-256).
 
-Installo ora? NBMODES si riavvia con la stessa radio appena non trasmetti e Abilita TX resta spento per 2 minuti.
+Installo ora? NBMODES si chiude e si riavvia subito con la stessa radio.
 
 Più tardi: te lo richiedo al prossimo avvio.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Devono essere fermi anche mouse e tastiera: NBMODES ti avvisa un minuto prima di riavviarsi.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 non è ancora installato: smetti di trasmettere, spegni «%2» e chiudi le altre finestre, poi premi «%3» in «%4».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

@@ -19296,19 +19296,19 @@ Innflutningurinn keyrir í bakgrunni og stöðvar hvorki afkóðun né TX, en á
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 hefur verið sótt og staðfest (SHA-256).
 
-Setja upp núna? NBMODES endurræsist með sömu talstöð um leið og þú ert ekki að senda og Leyfa TX hefur verið af í 2 mínútur.
+Setja upp núna? NBMODES lokast og endurræsist strax með sömu talstöð.
 
 Síðar: þú verður spurður aftur við næstu ræsingu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mús og lyklaborð verða líka að vera kyrr: NBMODES varar þig við einni mínútu áður en það endurræsist.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 er ekki uppsett enn: hættu að senda, slökktu á „%2“ og lokaðu öðrum gluggum, ýttu svo á „%3“ í „%4“.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

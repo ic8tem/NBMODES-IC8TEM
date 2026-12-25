@@ -19976,12 +19976,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 はダウンロードされ検証されました(SHA-256)。
 
-今すぐインストールしますか? 送信しておらず送信許可が2分間オフになったら、NBMODES は同じ無線機で再起動します。
+今すぐインストールしますか? NBMODES は終了し、同じ無線機ですぐに再起動します。
 
 後で: 次回の起動時に再度確認します。</translation>
     </message>
@@ -22977,8 +22977,8 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <translation>AppImage: AppImageUpdate または Gear Lever で更新してください</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>マウスとキーボードも操作しないでください: NBMODESは再起動の1分前にお知らせします。</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 はまだインストールされていません。送信を止め、「%2」をオフにして他のウィンドウを閉じてから、「%4」で「%3」を押してください。</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

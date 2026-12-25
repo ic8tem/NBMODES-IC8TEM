@@ -19882,12 +19882,12 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 已下载并验证（SHA-256）。
 
-立即安装？只要您不在发射且启用发射关闭 2 分钟，NBMODES 就会以同一电台重新启动。
+立即安装？NBMODES 将关闭，并立即以同一电台重新启动。
 
 稍后：下次启动时会再次询问您。</translation>
     </message>
@@ -22883,8 +22883,8 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <translation>AppImage：请用 AppImageUpdate 或 Gear Lever 更新</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>鼠标和键盘也须保持不动：NBMODES 会在重启前一分钟提醒您。</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 尚未安装：请停止发射，关闭“%2”和其他窗口，然后在“%4”中按“%3”。</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

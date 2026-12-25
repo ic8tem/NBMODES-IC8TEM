@@ -19294,19 +19294,19 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1을(를) 내려받아 검증했습니다(SHA-256).
 
-지금 설치하시겠습니까? 송신 중이 아니고 Enable Tx가 2분 동안 꺼져 있으면 NBMODES가 같은 무전기로 다시 시작합니다.
+지금 설치하시겠습니까? NBMODES가 종료되고 같은 무전기로 바로 다시 시작합니다.
 
 나중에: 다음에 시작할 때 다시 묻습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>마우스와 키보드도 움직이지 않아야 합니다: NBMODES는 다시 시작하기 1분 전에 알립니다.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1이(가) 아직 설치되지 않았습니다. 송신을 멈추고 «%2»을(를) 끄고 다른 창을 닫은 다음 «%4»에서 «%3»을(를) 누르십시오.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

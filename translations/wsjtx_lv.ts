@@ -18813,12 +18813,12 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 ir lejupielādēts un pārbaudīts (SHA-256).
 
-Instalēt tagad? NBMODES restartēsies ar to pašu radio, tiklīdz neraidāt un Iespējot Tx ir izslēgts 2 minūtes.
+Instalēt tagad? NBMODES aizvērsies un uzreiz restartēsies ar to pašu radio.
 
 Vēlāk: nākamajā startā jautāsim vēlreiz.</translation>
     </message>
@@ -21816,8 +21816,8 @@ Imports darbojas fonā un neaptur dekodēšanu vai TX, bet lēnā datorā tas va
         <translation>AppImage: atjauniniet ar AppImageUpdate vai Gear Lever</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Arī pelei un tastatūrai jābūt miera stāvoklī: NBMODES brīdina minūti pirms restartēšanas.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 vēl nav instalēts: pārtrauciet raidīt, izslēdziet “%2” un aizveriet pārējos logus, tad nospiediet “%3” logā “%4”.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

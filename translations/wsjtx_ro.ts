@@ -19298,19 +19298,19 @@ Importul rulează în fundal și nu oprește decodarea sau Tx, dar pe un PC lent
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 este descărcat și verificat (SHA-256).
 
-Instalezi acum? NBMODES repornește cu același radio imediat ce nu transmiți și Activează Tx e dezactivat de 2 minute.
+Instalezi acum? NBMODES se închide și repornește imediat cu același radio.
 
 Mai târziu: vei fi întrebat din nou la următoarea pornire.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mouse-ul și tastatura trebuie să fie și ele liniștite: NBMODES te avertizează cu un minut înainte de repornire.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 nu este încă instalat: oprește emisia, dezactivează „%2” și închide celelalte ferestre, apoi apasă „%3” în „%4”.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

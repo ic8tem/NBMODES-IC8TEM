@@ -19316,12 +19316,12 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 està baixat i verificat (SHA-256).
 
-Vols instal·lar-lo ara? NBMODES es reinicia amb la mateixa ràdio tan aviat com no estiguis transmetent i Activa TX estigui desactivat durant 2 minuts.
+Vols instal·lar-lo ara? NBMODES es tanca i es reinicia de seguida amb la mateixa ràdio.
 
 Més tard: t'ho tornarem a preguntar al proper inici.</translation>
     </message>
@@ -22318,8 +22318,8 @@ La importació treballa en segon pla i no atura la descodificació ni la TX, per
         <translation>AppImage: actualitzeu-la amb AppImageUpdate o Gear Lever</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>El ratolí i el teclat també han d&apos;estar quiets: NBMODES us avisa un minut abans de reiniciar-se.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 encara no està instal·lat: deixa de transmetre, desactiva «%2» i tanca les altres finestres; després prem «%3» a «%4».</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

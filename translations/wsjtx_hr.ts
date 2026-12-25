@@ -18941,12 +18941,12 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 je preuzet i provjeren (SHA-256).
 
-Instalirati sada? NBMODES se ponovno pokreće s istim radijem čim ne odašiljete i Omogući TX je isključen 2 minute.
+Instalirati sada? NBMODES se zatvara i odmah ponovno pokreće s istim radijem.
 
 Kasnije: bit ćete ponovno upitani pri sljedećem pokretanju.</translation>
     </message>
@@ -21944,8 +21944,8 @@ Uvoz radi u pozadini i ne zaustavlja dekodiranje ni TX, ali na sporom računalu 
         <translation>AppImage: ažurirajte ga s AppImageUpdate ili Gear Lever</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Miš i tipkovnica također moraju mirovati: NBMODES vas upozori minutu prije ponovnog pokretanja.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 još nije instaliran: prestanite odašiljati, isključite „%2” i zatvorite ostale prozore, zatim pritisnite „%3” u „%4”.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

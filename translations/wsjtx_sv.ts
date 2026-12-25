@@ -18925,12 +18925,12 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 är nedladdad och verifierad (SHA-256).
 
-Installera nu? NBMODES startar om med samma radio så snart du inte sänder och Aktivera Tx har varit av i 2 minuter.
+Installera nu? NBMODES stängs och startar genast om med samma radio.
 
 Senare: du tillfrågas igen vid nästa start.</translation>
     </message>
@@ -21927,8 +21927,8 @@ Importen körs i bakgrunden och stoppar varken avkodning eller TX, men på en l�
         <translation>AppImage: uppdatera med AppImageUpdate eller Gear Lever</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Även mus och tangentbord måste vara stilla: NBMODES varnar en minut före omstarten.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 är inte installerat än: sluta sända, stäng av ”%2” och stäng de andra fönstren, tryck sedan på ”%3” i ”%4”.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

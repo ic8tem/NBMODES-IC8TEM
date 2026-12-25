@@ -19294,19 +19294,19 @@ Impor berjalan di latar belakang dan tidak menghentikan dekode atau TX, tetapi p
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 sudah diunduh dan diverifikasi (SHA-256).
 
-Instal sekarang? NBMODES dimulai ulang dengan radio yang sama segera setelah Anda tidak memancar dan Aktifkan Tx mati selama 2 menit.
+Instal sekarang? NBMODES ditutup dan langsung dimulai ulang dengan radio yang sama.
 
 Nanti: Anda akan ditanya lagi saat mulai berikutnya.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mouse dan keyboard juga harus diam: NBMODES memperingatkan Anda satu menit sebelum dimulai ulang.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 belum terinstal: berhenti memancar, matikan «%2» dan tutup jendela lain, lalu tekan «%3» di «%4».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

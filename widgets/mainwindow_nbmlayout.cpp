@@ -22960,10 +22960,7 @@ void MainWindow::nbmSetupUpdater ()
       // IC8TEM-Claude (22/12, voce 585): si aspetta anche che l'operatore chiuda la finestra Log QSO (non e' modale: prima
       // il riavvio la chiudeva come «Annulla» e il QSO, con quelli in coda, non andava nel log)
       bool const logWindow = m_openLogQso.has_value () || (m_logDlg && m_logDlg->isVisible ());
-      bool const idle = nbm::closing::idleForUpdate ({m_transmitting, m_auto, m_tune, g_iptt != 0,
-                                                      QApplication::activeModalWidget () != nullptr, m_closing,
-                                                      logWindow, !m_pendingLogQsos.empty (),
-                                                      m_nbmImportWatch != nullptr});   // voce 627
+      bool const idle = nbmUpdateIdle ();
       if (logWindow && !m_nbmUpdateLogTold)
         LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiuda la finestra Log QSO");
       m_nbmUpdateLogTold = logWindow;
@@ -22979,34 +22976,71 @@ void MainWindow::nbmSetupUpdater ()
                         .arg (m_nbmUpdater->stagedVersion ()), 90000);   // davanti a un guasto della radio gia' a video
         }
       if (what != nbm::closing::UpdateWait::Say::Restart) return;
-      nbmClearAlert (QStringLiteral ("updrestart"));   // voce 696
-      // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
-      // voce 650: ne' un altro profilo (--config di un collegamento, se poi si e' cambiato), ne' l'istanza principale al posto di
-      // una seconda aperta dalla finestra
-      auto const restartArgs = nbm::fullprof::restartArguments (QCoreApplication::arguments ().mid (1)
-                                                                , nbm::instance::nameFromAppName (QCoreApplication::applicationName ())
-                                                                , m_multi_settings ? m_multi_settings->configuration_name () : QString {}
-                                                                , false);
-      if (m_nbmUpdater->applyAndRestart (restartArgs))
-        {
-          m_nbmExitConfirmed = true;   // niente popup di chiusura
-          close ();
-          return;
-        }
-      if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) m_nbmUpdateWait.failed ();   // voce 696
-      // voce 631: lo stato si legge solo nella finestra degli aggiornamenti: chi ha detto «Installa ora» lo deve sapere qui
-      // Voce 671: si dice il motivo di adesso, una volta. Con un secondo NBMODES e MAP65 aperti usciva solo il primo motivo
-      // e, chiuso il secondo NBMODES, nessuno diceva piu' che si aspettava MAP65
-      if (int (m_nbmUpdater->waiting ()) != m_nbmUpdateWaitTold)
-        {
-          m_nbmUpdateWaitTold = int (m_nbmUpdater->waiting ());
-          if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) nbmClearAlert (QStringLiteral ("updprograms"));
-          else nbmShowAlert (QStringLiteral ("updprograms"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
-                             m_nbmUpdater->statusText ());
-        }
+      nbmUpdateRestart ();
     });
   t->start (20000);
+  // voce 785: in coda, cosi' la finestra col pulsante si e' gia' chiusa
+  connect (m_nbmUpdater, &nbm::Updater::installRequested, this, &MainWindow::nbmUpdateInstallNow, Qt::QueuedConnection);
   if (!QStandardPaths::isTestModeEnabled ()) m_nbmUpdater->start ();
+}
+
+bool MainWindow::nbmUpdateIdle () const
+{
+  return nbm::closing::idleForUpdate ({m_transmitting, m_auto, m_tune, g_iptt != 0,
+                                       QApplication::activeModalWidget () != nullptr, m_closing,
+                                       m_openLogQso.has_value () || (m_logDlg && m_logDlg->isVisible ()), !m_pendingLogQsos.empty (),
+                                       m_nbmImportWatch != nullptr});   // voce 627
+}
+
+// IC8TEM-Claude (25/12, voce 785, DK5EW): «Installa ora» installa subito. Se la stazione e' occupata si dice che cosa fare; intanto
+// resta l'attesa di sempre (voce 696: due minuti fermi, con l'avviso)
+void MainWindow::nbmUpdateInstallNow ()
+{
+  if (!m_nbmUpdater || !m_nbmUpdater->ready () || m_nbmUpdater->launched () || m_nbmAutoTestRunning) return;
+  if (!nbmUpdateIdle ())
+    {
+      LOG_INFO ("AGGIORNAMENTO: installazione chiesta a stazione occupata, si aspetta");
+      nbmShowAlert (QStringLiteral ("updbusy"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
+                    tr ("NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».")
+                    .arg (m_nbmUpdater->stagedVersion (), tr ("Enable Tx"), tr ("Install now"), tr ("Automatic updates…")));
+      return;
+    }
+  nbmClearAlert (QStringLiteral ("updbusy"));
+  m_nbmUpdateWaitTold = 0;   // a chi preme il motivo si dice di nuovo
+  nbmUpdateRestart ();
+  // non e' partito per un guasto (disco, cartella): chi ha premuto lo deve sapere. Altro NBMODES o MAP65: lo dice gia' nbmUpdateRestart
+  if (!m_nbmUpdater->launched () && m_nbmUpdater->waiting () == nbm::Updater::Wait::None)
+    nbmShowAlert (QStringLiteral ("updbusy"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
+                  m_nbmUpdater->statusText ());
+}
+
+void MainWindow::nbmUpdateRestart ()
+{
+  nbmClearAlert (QStringLiteral ("updrestart"));   // voce 696
+  // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
+  // voce 650: ne' un altro profilo (--config di un collegamento, se poi si e' cambiato), ne' l'istanza principale al posto di
+  // una seconda aperta dalla finestra
+  auto const restartArgs = nbm::fullprof::restartArguments (QCoreApplication::arguments ().mid (1)
+                                                            , nbm::instance::nameFromAppName (QCoreApplication::applicationName ())
+                                                            , m_multi_settings ? m_multi_settings->configuration_name () : QString {}
+                                                            , false);
+  if (m_nbmUpdater->applyAndRestart (restartArgs))
+    {
+      m_nbmExitConfirmed = true;   // niente popup di chiusura
+      close ();
+      return;
+    }
+  if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) m_nbmUpdateWait.failed ();   // voce 696
+  // voce 631: lo stato si legge solo nella finestra degli aggiornamenti: chi ha detto «Installa ora» lo deve sapere qui
+  // Voce 671: si dice il motivo di adesso, una volta. Con un secondo NBMODES e MAP65 aperti usciva solo il primo motivo
+  // e, chiuso il secondo NBMODES, nessuno diceva piu' che si aspettava MAP65
+  if (int (m_nbmUpdater->waiting ()) != m_nbmUpdateWaitTold)
+    {
+      m_nbmUpdateWaitTold = int (m_nbmUpdater->waiting ());
+      if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) nbmClearAlert (QStringLiteral ("updprograms"));
+      else nbmShowAlert (QStringLiteral ("updprograms"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
+                         m_nbmUpdater->statusText ());
+    }
 }
 
 void MainWindow::nbmUpdaterDialog ()
@@ -23045,6 +23079,19 @@ void MainWindow::nbmUpdaterDialog ()
   auto * box = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
   auto * check = box->addButton (tr ("Check now"), QDialogButtonBox::ActionRole);
   auto apply = [this, on] {m_nbmUpdater->setEnabled (on->isChecked ());};
+  // voce 785: versione pronta, si installa da qui senza aspettare la domanda. Prima si chiude questa finestra, che e' modale
+  auto * install = box->addButton (tr ("Install now"), QDialogButtonBox::ActionRole);
+  auto canInstall = [this, on, install] {
+      install->setEnabled (on->isChecked () && !m_nbmUpdater->stagedVersion ().isEmpty () && !m_nbmUpdater->launched ());
+    };
+  canInstall ();
+  connect (m_nbmUpdater, &nbm::Updater::stateChanged, install, canInstall);
+  connect (on, &QCheckBox::toggled, install, canInstall);
+  connect (install, &QPushButton::clicked, &dlg, [this, &dlg, apply] {
+      apply ();
+      dlg.accept ();
+      QTimer::singleShot (0, m_nbmUpdater, [this] {m_nbmUpdater->installNow ();});
+    });
   connect (check, &QPushButton::clicked, &dlg, [this, apply] {apply (); m_nbmUpdater->checkNow (true);});
   connect (box, &QDialogButtonBox::accepted, &dlg, [&dlg, apply] {apply (); dlg.accept ();});
   connect (box, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);

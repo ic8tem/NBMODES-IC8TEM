@@ -19296,19 +19296,19 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 הורד ואומת (SHA-256).
 
-להתקין עכשיו? NBMODES מופעל מחדש עם אותו רדיו ברגע שאינך משדר ו-«אפשר Tx» כבוי במשך 2 דקות.
+להתקין עכשיו? NBMODES נסגר ומופעל מחדש מיד עם אותו רדיו.
 
 מאוחר יותר: תישאל שוב בהפעלה הבאה.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>גם העכבר והמקלדת צריכים להיות במנוחה: NBMODES מזהיר אותך דקה לפני שהוא מופעל מחדש.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 עדיין לא הותקן: יש להפסיק לשדר, לכבות את «%2» ולסגור את שאר החלונות, ואז ללחוץ על «%3» בתוך «%4».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

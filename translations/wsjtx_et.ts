@@ -18939,12 +18939,12 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 on alla laaditud ja kontrollitud (SHA-256).
 
-Paigaldada kohe? NBMODES taaskäivitub sama raadioga niipea, kui sa ei saada ja Luba Tx on olnud 2 minutit väljas.
+Paigaldada kohe? NBMODES sulgub ja käivitub kohe uuesti sama raadioga.
 
 Hiljem: sinult küsitakse uuesti järgmisel käivitamisel.</translation>
     </message>
@@ -21941,8 +21941,8 @@ Import käib taustal ega peata dekodeerimist ega TX-i, kuid aeglasel arvutil võ
         <translation>AppImage: uuenda AppImageUpdate&apos;i või Gear Leveriga</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Ka hiir ja klaviatuur peavad seisma: NBMODES hoiatab sind üks minut enne taaskäivitust.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 pole veel paigaldatud: lõpeta saatmine, lülita „%2“ välja ja sulge teised aknad, seejärel vajuta „%3“ aknas „%4“.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

@@ -14273,19 +14273,19 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 je prenesen in preverjen (SHA-256).
 
-Namestim zdaj? NBMODES se z isto postajo znova zažene takoj, ko 2 minuti ne oddajate in je Omogoči TX izklopljen.
+Namestim zdaj? NBMODES se zapre in takoj znova zažene z isto postajo.
 
 Pozneje: ob naslednjem zagonu boste znova vprašani.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mirovati morata tudi miška in tipkovnica: NBMODES vas opozori minuto pred vnovičnim zagonom.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 še ni nameščen: prenehajte oddajati, izklopite »%2« in zaprite druga okna, nato pritisnite »%3« v »%4«.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

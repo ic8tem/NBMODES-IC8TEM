@@ -19296,19 +19296,19 @@ Importen kjører i bakgrunnen og stopper verken dekoding eller TX, men på en tr
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 er lastet ned og verifisert (SHA-256).
 
-Installere nå? NBMODES starter på nytt med samme radio så snart du ikke sender og Aktiver Tx har vært av i 2 minutter.
+Installere nå? NBMODES lukkes og starter på nytt med en gang med samme radio.
 
 Senere: du blir spurt igjen ved neste start.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Mus og tastatur må også være i ro: NBMODES varsler deg ett minutt før den starter på nytt.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 er ikke installert ennå: slutt å sende, slå av «%2» og lukk de andre vinduene, og trykk så på «%3» i «%4».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

@@ -20110,12 +20110,12 @@ A la hora de fin (o al cerrar el programa) se te pregunta si quieres el extracto
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 está descargado y verificado (SHA-256).
 
-¿Instalar ahora? NBMODES se reinicia con la misma radio en cuanto no estés transmitiendo y Activar TX lleve 2 minutos desactivado.
+¿Instalar ahora? NBMODES se cierra y se reinicia enseguida con la misma radio.
 
 Más tarde: se te volverá a preguntar en el próximo arranque.</translation>
     </message>
@@ -23112,8 +23112,8 @@ La importación funciona en segundo plano y no detiene la decodificación ni la 
         <translation>AppImage: actualícela con AppImageUpdate o Gear Lever</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>El ratón y el teclado también deben estar quietos: NBMODES le avisa un minuto antes de reiniciarse.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 aún no está instalado: deja de transmitir, desactiva «%2» y cierra las otras ventanas; después pulsa «%3» en «%4».</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

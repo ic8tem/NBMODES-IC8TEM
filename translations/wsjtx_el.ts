@@ -19296,19 +19296,19 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>Το NBMODES %1 κατέβηκε και επαληθεύτηκε (SHA-256).
 
-Εγκατάσταση τώρα; Το NBMODES επανεκκινεί με το ίδιο ραδιόφωνο μόλις δεν εκπέμπετε και η Ενεργοποίηση TX είναι κλειστή για 2 λεπτά.
+Εγκατάσταση τώρα; Το NBMODES κλείνει και επανεκκινεί αμέσως με το ίδιο ραδιόφωνο.
 
 Αργότερα: θα ερωτηθείτε ξανά στην επόμενη εκκίνηση.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Ποντίκι και πληκτρολόγιο πρέπει επίσης να είναι ακίνητα: το NBMODES σας προειδοποιεί ένα λεπτό πριν επανεκκινήσει.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>Το NBMODES %1 δεν εγκαταστάθηκε ακόμη: σταματήστε την εκπομπή, κλείστε το «%2» και τα άλλα παράθυρα, μετά πατήστε «%3» στο «%4».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>

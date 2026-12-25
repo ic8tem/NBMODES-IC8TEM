@@ -18934,12 +18934,12 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 indirildi ve doğrulandı (SHA-256).
 
-Şimdi kurulsun mu? NBMODES, siz yayın yapmadığınız ve TX Etkinleştir 2 dakika kapalı kaldığı anda aynı telsizle yeniden başlar.
+Şimdi kurulsun mu? NBMODES kapanır ve aynı telsizle hemen yeniden başlar.
 
 Daha sonra: bir sonraki açılışta yeniden sorulacak.</translation>
     </message>
@@ -21935,8 +21935,8 @@ The import runs in the background and does not stop decoding or TX, but on a slo
         <translation>AppImage: AppImageUpdate veya Gear Lever ile güncelleyin</translation>
     </message>
     <message>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Fare ve klavye de hareketsiz olmalı: NBMODES yeniden başlamadan bir dakika önce uyarır.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 henüz kurulmadı: yayını durdurun, «%2» seçeneğini kapatın ve diğer pencereleri kapatın, sonra «%4» içinde «%3» düğmesine basın.</translation>
     </message>
     <message>
         <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>

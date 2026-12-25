@@ -19298,19 +19298,19 @@ Import beží na pozadí a nezastaví dekódovanie ani TX, ale na pomalom PC mô
         <location filename="../widgets/NbmUpdater.cpp" line="434"/>
         <source>NBMODES %1 is downloaded and verified (SHA-256).
 
-Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+Install now? NBMODES closes and restarts at once with the same radio.
 
 Later: you will be asked again at the next start.</source>
         <translation>NBMODES %1 je stiahnutý a overený (SHA-256).
 
-Nainštalovať teraz? NBMODES sa reštartuje s rovnakým rádiom, keď práve nevysielate a Povoliť TX je 2 minúty vypnuté.
+Nainštalovať teraz? NBMODES sa zatvorí a hneď sa reštartuje s rovnakým rádiom.
 
 Neskôr: pri ďalšom spustení sa opýtame znova.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
-        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
-        <translation>Aj myš a klávesnica musia byť v pokoji: NBMODES vás minútu pred reštartom upozorní.</translation>
+        <source>NBMODES %1 is not installed yet: stop transmitting, turn off «%2» and close the other windows, then press «%3» in «%4».</source>
+        <translation>NBMODES %1 ešte nie je nainštalovaný: prestaňte vysielať, vypnite „%2“ a zatvorte ostatné okná, potom stlačte „%3“ v „%4“.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
