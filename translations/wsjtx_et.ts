@@ -17922,6 +17922,10 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <translation>T/R periood: punane = saatmine, roheline = minu saateperiood, hall = vastuvõtt</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Kui «%1» on sees, on roheline ka teise jaama vastuvõtu ajal</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Viimase perioodi dekodeeringud</translation>

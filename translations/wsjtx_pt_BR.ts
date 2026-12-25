@@ -17924,6 +17924,10 @@ No horário de fim (ou ao fechar o programa) você será perguntado se quer o ex
         <translation>Período T/R: vermelho = transmitindo, verde = meu período de transmissão, cinza = recepção</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Com «%1» ligado, verde também enquanto recebo a outra estação</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Decodificações do último período</translation>

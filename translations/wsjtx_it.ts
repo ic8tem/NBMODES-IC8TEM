@@ -21880,6 +21880,10 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Periodo T/R: rosso = in trasmissione, verde = mio periodo di trasmissione, grigio = ricezione</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Con «%1» acceso, verde anche mentre ricevo l&apos;altra stazione</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Decodifiche dell&apos;ultimo periodo</translation>

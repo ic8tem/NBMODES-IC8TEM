@@ -19093,6 +19093,10 @@ A la hora de fin (o al cerrar el programa) se te pregunta si quieres el extracto
         <translation>Periodo T/R: rojo = transmitiendo, verde = mi periodo de transmisión, gris = recepción</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Con «%1» activado, verde también mientras recibo a la otra estación</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Decodificaciones del último periodo</translation>

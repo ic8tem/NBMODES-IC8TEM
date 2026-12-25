@@ -14478,6 +14478,10 @@ NBMODES dapat mematikannya lewat CAT (Hamlib: IC-7300, IC-9700, IC-7610, dan rad
         <translation>Periode T/R: merah = memancar, hijau = periode pancar saya, abu-abu = menerima</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Dengan «%1» aktif, hijau juga saat saya menerima stasiun lain</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekode pada periode terakhir</translation>

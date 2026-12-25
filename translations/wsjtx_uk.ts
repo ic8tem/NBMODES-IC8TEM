@@ -17869,6 +17869,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>Період T/R: червоний = передача, зелений = мій період передачі, сірий = приймання</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Коли «%1» увімкнено, зелений і під час приймання іншої станції</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Декодування за останній період</translation>

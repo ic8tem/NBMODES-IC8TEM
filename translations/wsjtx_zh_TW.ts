@@ -18555,6 +18555,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>T/R 週期：紅色 = 發射中，綠色 = 我的發射週期，灰色 = 接收</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>「%1」開啟時，接收對方電台時也為綠色</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>上一週期的解碼數</translation>

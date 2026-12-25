@@ -17918,6 +17918,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>Período T/R: vermelho = a transmitir, verde = o meu período de transmissão, cinzento = receção</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Com «%1» ligado, verde também enquanto recebo a outra estação</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Descodificações do último período</translation>

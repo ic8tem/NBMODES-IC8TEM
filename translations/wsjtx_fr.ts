@@ -17915,6 +17915,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>Période T/R : rouge = émission, vert = ma période d&apos;émission, gris = réception</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Avec « %1 » activé, vert aussi pendant la réception de l&apos;autre station</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Décodages de la dernière période</translation>

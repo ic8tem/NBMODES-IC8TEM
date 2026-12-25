@@ -14483,6 +14483,10 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <translation>فترة T/R: أحمر = إرسال، أخضر = فترة إرسالي، رمادي = استقبال</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>عند تشغيل «%1» تبقى خضراء أيضًا أثناء استقبال المحطة الأخرى</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>المفكوك في الفترة الأخيرة</translation>

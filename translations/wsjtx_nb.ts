@@ -14479,6 +14479,10 @@ NBMODES kan slå den av via CAT (Hamlib: IC-7300, IC-9700, IC-7610 og andre radi
         <translation>T/R-periode: rød = sender, grønn = min sendeperiode, grå = mottak</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Med «%1» på også grønn mens jeg mottar den andre stasjonen</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodinger i siste periode</translation>

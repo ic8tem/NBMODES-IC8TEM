@@ -17908,6 +17908,10 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <translation>T/R-period: röd = sänder, grön = min sändningsperiod, grå = mottagning</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Med «%1» på även grön medan jag tar emot den andra stationen</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Avkodningar i senaste perioden</translation>

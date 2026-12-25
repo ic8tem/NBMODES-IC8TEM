@@ -18117,6 +18117,10 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <translation>T/R periódus: piros = adás, zöld = saját adási periódus, szürke = vétel</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Bekapcsolt „%1” mellett zöld a másik állomás vétele közben is</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekódolások az utolsó periódusban</translation>

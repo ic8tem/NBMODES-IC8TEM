@@ -17924,6 +17924,10 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <translation>T/R razdoblje: crveno = odašiljanje, zeleno = moje razdoblje odašiljanja, sivo = prijem</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Uz uključeno «%1» zeleno i dok primam drugu postaju</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodiranja u zadnjem razdoblju</translation>

@@ -19085,6 +19085,10 @@ Ved sluttidspunktet (eller når du lukker programmet) bliver du spurgt, om du vi
         <translation>T/R-periode: rød = sender, grøn = min sendeperiode, grå = modtagelse</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Med «%1» slået til også grøn, mens jeg modtager den anden station</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodninger i sidste periode</translation>

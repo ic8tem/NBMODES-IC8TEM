@@ -14480,6 +14480,10 @@ NBMODES jej může vypnout přes CAT (Hamlib: IC-7300, IC-9700, IC-7610 a dalš�
         <translation>Perioda T/R: červená = vysílání, zelená = moje vysílací perioda, šedá = příjem</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Se zapnutým „%1“ zelená i při příjmu druhé stanice</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekódování v poslední periodě</translation>

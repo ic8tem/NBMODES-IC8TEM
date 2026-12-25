@@ -14479,6 +14479,10 @@ NBMODES kan hem uitzetten via CAT (Hamlib: IC-7300, IC-9700, IC-7610 en andere r
         <translation>T/R-periode: rood = zenden, groen = mijn zendperiode, grijs = ontvangen</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Met «%1» aan ook groen terwijl ik het andere station ontvang</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Decodes in de laatste periode</translation>

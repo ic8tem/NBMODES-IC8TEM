@@ -14478,6 +14478,10 @@ NBMODES ปิด AGC ผ่าน CAT ได้ (Hamlib: IC-7300, IC-9700, IC-7
         <translation>ช่วง T/R: แดง = กำลังส่ง, เขียว = ช่วงส่งของฉัน, เทา = รับ</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>เมื่อเปิด «%1» จะเป็นสีเขียวขณะรับสถานีอื่นด้วย</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>การถอดรหัสในช่วงล่าสุด</translation>

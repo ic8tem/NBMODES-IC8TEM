@@ -14480,6 +14480,10 @@ NBMODES îl poate opri prin CAT (Hamlib: IC-7300, IC-9700, IC-7610 și alte radi
         <translation>Perioadă T/R: roșu = transmite, verde = perioada mea de transmisie, gri = recepție</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Cu „%1” pornit, verde și cât timp recepționez cealaltă stație</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Decodări în ultima perioadă</translation>

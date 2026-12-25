@@ -14480,6 +14480,10 @@ NBMODES gali jį išjungti per CAT (Hamlib: IC-7300, IC-9700, IC-7610 ir kiti ra
         <translation>T/R periodas: raudona = perduodama, žalia = mano perdavimo periodas, pilka = priėmimas</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Įjungus „%1“, žalia ir tada, kai priimu kitą stotį</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodavimai paskutiniame periode</translation>

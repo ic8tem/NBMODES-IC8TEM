@@ -17917,6 +17917,10 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <translation>T/R periyodu: kırmızı = gönderiyor, yeşil = benim gönderme periyodum, gri = alış</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>«%1» açıkken karşı istasyonu alırken de yeşil</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Son periyottaki çözümler</translation>

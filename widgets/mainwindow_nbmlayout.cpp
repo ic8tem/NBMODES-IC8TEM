@@ -2846,7 +2846,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       f.setBold (true);
       per->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("%1 UTC · %2 · %3 s").arg ("00:00:00", tr ("2nd odd"), "30")) + 24);
     }
-    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive")
+                      + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
     // 1/12 (G19): orologio UTC grande e riquadro "TX 15/45" come JTDX, sopra la barra del periodo
     auto * clkRow = new QHBoxLayout;
     clkRow->setSpacing (6);
@@ -2983,7 +2984,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         auto const st = nbm::periodbar::compute (ms, m_TRperiod, ui->txFirstCheckBox->isChecked ());
         QString const text = tr ("%1 UTC · %2 · %3 s").arg (QDateTime::fromMSecsSinceEpoch (ms, Qt::UTC).toString ("hh:mm:ss"))
                                .arg (st.even ? tr ("1st even") : tr ("2nd odd")).arg (st.left);
-        // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto
+        // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto; con Abilita TX verde anche li' (voce 786)
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
         QString settingsTheme;   // letto dalle impostazioni al piu' una volta per giro
         for (auto * per : shown)
@@ -3006,7 +3007,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             // pista bianca con scritta nera); il grigio dell'ascolto piu' scuro, cosi' la scritta chiara si legge.
             // Temi chiari e WSJT-X classico come prima.
             bool const dark = nbm::isDarkTheme (theme);
-            QString const color = QLatin1String {nbm::periodbar::color (txNow, st.mine, dark)};
+            QString const color = QLatin1String {nbm::periodbar::color (txNow, nbm::periodbar::green (st.mine, m_auto, m_monitoring), dark)};
             QString const key = dark ? color + QLatin1Char ('|') + theme : color;
             bool const recolor = per->property ("nbmColor").toString () != key;
             if (!newSecond && !recolor) continue;
@@ -9080,7 +9081,8 @@ void MainWindow::nbmBuildCompact ()
     per->setTextVisible (true);
     per->setMinimumHeight (16);
     per->setMaximumHeight (20);
-    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive")
+                      + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
     per->hide ();   // la mostra nbmApplyCompact solo quando quella della scheda e' nascosta
     ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (bar) + 1, per, 0);
     mk.compactPeriodBar = per;
@@ -9619,7 +9621,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         per->setRange (0, 1000);
         per->setTextVisible (true);
         per->setMinimumHeight (16);
-        per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+        per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive")
+                      + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
         g->addWidget (per, 1, 0, 1, 5);
         bars << per;
       }
@@ -11080,7 +11083,8 @@ void MainWindow::nbmApplyCompactSide (bool on)
       mk.footPeriod->setRange (0, 1000);
       mk.footPeriod->setTextVisible (false);
       mk.footPeriod->setFixedSize (140, 8);
-      mk.footPeriod->setToolTip (tr ("T/R period: red = transmitting, green = my transmit period, grey = receive"));
+      mk.footPeriod->setToolTip (tr ("T/R period: red = transmitting, green = my transmit period, grey = receive")
+                                  + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
       fl->addWidget (mk.footPeriod);
       mk.footState = new QLabel {f};
       {QFont b = mk.footState->font (); b.setBold (true); mk.footState->setFont (b);}
@@ -12728,7 +12732,7 @@ void MainWindow::nbmRefreshCompactBar ()
           // di 1-2 s le due barre cambiavano colore in momenti diversi
           auto const st = nbm::periodbar::compute (nbm::clockfix::nowMs (), m_TRperiod, ui->txFirstCheckBox->isChecked ());
           bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-          bool const mine = st.mine;
+          bool const mine = nbm::periodbar::green (st.mine, m_auto, m_monitoring);   // voce 786
           if (mk.footPeriod)
             {
               mk.footPeriod->setValue (st.value);

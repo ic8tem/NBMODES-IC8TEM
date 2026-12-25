@@ -18865,6 +18865,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>T/R 周期：红色 = 发射中，绿色 = 我的发射周期，灰色 = 接收</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>«%1»开启时，接收对方电台时也为绿色</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>上一周期的解码数</translation>

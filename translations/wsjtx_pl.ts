@@ -18452,6 +18452,10 @@ O godzinie końca (lub przy zamykaniu programu) zostaniesz zapytany, czy chcesz 
         <translation>Okres T/R: czerwony = nadawanie, zielony = mój okres nadawania, szary = odbiór</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Przy włączonym „%1” zielony także podczas odbioru drugiej stacji</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodowania z ostatniego okresu</translation>

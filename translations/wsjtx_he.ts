@@ -14479,6 +14479,10 @@ NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-76
         <translation>תקופת T/R: אדום = משדר, ירוק = תקופת השידור שלי, אפור = קליטה</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>כאשר «%1» פעיל, ירוק גם בזמן קליטת התחנה השנייה</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>פענוחים בתקופה האחרונה</translation>

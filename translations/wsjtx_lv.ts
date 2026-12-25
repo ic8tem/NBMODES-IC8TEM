@@ -17796,6 +17796,10 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <translation>T/R periods: sarkans = raida, zaļš = mans raidīšanas periods, pelēks = uztver</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Ja «%1» ir ieslēgts, zaļš arī, kad uztveru otru staciju</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Dekodējumi pēdējā periodā</translation>

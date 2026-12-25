@@ -18299,6 +18299,10 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <translation>Període T/R: vermell = transmetent, verd = el meu període de transmissió, gris = recepció</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Amb «%1» activat, verd també mentre rebo l&apos;altra estació</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Descodificacions de l&apos;últim període</translation>

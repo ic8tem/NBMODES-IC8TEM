@@ -14479,6 +14479,10 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <translation>Περίοδος T/R: κόκκινο = εκπομπή, πράσινο = η περίοδος εκπομπής μου, γκρι = λήψη</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Με «%1» ενεργό, πράσινο και όσο λαμβάνω τον άλλο σταθμό</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Αποκωδικοποιήσεις στην τελευταία περίοδο</translation>

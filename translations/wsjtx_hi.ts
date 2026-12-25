@@ -14479,6 +14479,10 @@ NBMODES इसे CAT से बंद कर सकता है (Hamlib: IC-73
         <translation>T/R पीरियड: लाल = ट्रांसमिट, हरा = मेरा ट्रांसमिट पीरियड, स्लेटी = रिसीव</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>«%1» चालू होने पर दूसरे स्टेशन को रिसीव करते समय भी हरा</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>पिछले पीरियड में डिकोड</translation>

@@ -14478,6 +14478,10 @@ NBMODES가 CAT으로 끄거나(Hamlib: IC-7300, IC-9700, IC-7610 및 AGC 명령�
         <translation>T/R 주기: 빨강 = 송신 중, 초록 = 내 송신 주기, 회색 = 수신</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>«%1»이(가) 켜져 있으면 상대국을 수신하는 동안에도 초록</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>마지막 주기의 디코딩 수</translation>

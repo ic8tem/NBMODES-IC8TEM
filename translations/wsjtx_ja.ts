@@ -18959,6 +18959,10 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>T/R 周期: 赤 = 送信中、緑 = 自分の送信周期、灰 = 受信</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>「%1」がオンのときは、相手局の受信中も緑</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>直前の周期のデコード数</translation>

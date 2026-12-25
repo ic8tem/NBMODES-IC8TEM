@@ -14479,6 +14479,10 @@ NBMODES getur slökkt á því með CAT (Hamlib: IC-7300, IC-9700, IC-7610 og a�
         <translation>T/R-tímabil: rautt = sendi, grænt = mitt senditímabil, grátt = móttaka</translation>
     </message>
     <message>
+        <source>With «%1» on, green also while I receive the other station</source>
+        <translation>Þegar «%1» er á er líka grænt meðan ég tek á móti hinni stöðinni</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7578"/>
         <source>Decodes in the last period</source>
         <translation>Afkóðanir á síðasta tímabili</translation>
