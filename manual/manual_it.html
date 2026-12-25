@@ -4725,6 +4725,11 @@ si rifanno i messaggi standard Tx1-Tx6</td>
 <td>partono prima, ancora col nominativo vecchio</td>
 </tr>
 <tr>
+<td>DX cluster</td>
+<td>se è collegato si ricollega col nominativo nuovo, e gli spot escono
+con quello (dalla 1.16.1)</td>
+</tr>
+<tr>
 <td>Multi Answer</td>
 <td>coda e slot si <strong>azzerano</strong>: chi chiamava il nominativo
 vecchio non riceve risposta dal nominativo nuovo</td>
@@ -5976,6 +5981,10 @@ il numero non si capisce la frequenza non cambia; il messaggio
 «Frequenza non capita: …» compare nella barra di stato, che si vede solo
 nella vista JTDX.</li>
 </ul>
+<p><strong>Col Doppler acceso (EME)</strong>, dalla 1.16.1, il numero
+che scrivi è lo <strong>sked</strong>: scrivi la frequenza concordata,
+per esempio <code>144.125</code>, e NBMODES aggiunge il Doppler. Prima
+si doveva scrivere la frequenza già corretta.</p>
 <p><strong>Esempio.</strong> Sei su 144,174 MHz in MSK144 nella vista
 MSHV e il corrispondente ti chiede un QSY a 144,360. Clic accanto alle
 cifre, scrivi <code>144.360</code>, OK. Per tornare indietro di 10 kHz
@@ -7315,6 +7324,29 @@ JTAlert, GridTracker e un log insieme). Scrivi indirizzo numerico (o
 <code>127.0.0.1:2238, 192.168.1.20:2237</code>. Sotto la casella leggi
 quali verranno usati e quali sono scartati. Funzionano solo se il server
 UDP principale è impostato.</p>
+<p><strong>Mettere a log i QSO di altri programmi</strong> (stesso
+riquadro, dalla 1.16.1, spento di serie). Se fai QSO anche con un altro
+programma, può mandarli a NBMODES via UDP:</p>
+<ul>
+<li>accendi <strong>Metti a log i QSO che altri programmi mandano qui,
+porta</strong> e lascia la <strong>2334</strong>; nell’altro programma
+scrivi indirizzo 127.0.0.1 e la stessa porta. Va bene l’ADIF semplice o
+il messaggio «logged ADIF» di WSJT-X;</li>
+<li>i QSO ricevuti vanno nel log di NBMODES e contano come già lavorati.
+Un QSO già nel log (stesso nominativo, banda e modo entro 10 minuti) non
+si scrive due volte;</li>
+<li><strong>Anche dagli altri PC della rete</strong>: accendila solo se
+l’altro programma sta su un altro computer;</li>
+<li><strong>Mandali anche all’uscita ADIF (UDP), insieme ai miei
+QSO</strong> (accesa di serie): se l’<strong>Uscita ADIF (UDP)</strong>
+è abilitata, di solito sulla porta 2333, il programma di log riceve la
+somma dei due log.</li>
+</ul>
+<p>Non usare per l’ingresso la porta dell’uscita ADIF. I QSO ricevuti
+non vanno a QRZ, Club Log, Cloudlog o eQSL, perché di solito li manda
+già il programma che li ha fatti. Se non lo fa, accendi <strong>Mandali
+anche a QRZ, Club Log, Cloudlog ed eQSL</strong> (spenta di serie):
+vanno solo ai servizi che hai acceso per i tuoi QSO.</p>
 <p><strong>Altre caselle della scheda Segnalazione:</strong></p>
 <ul>
 <li><strong>Avvisa se chiami una stazione già collegata (banda e
@@ -11346,6 +11378,10 @@ il tempo, T ms». La RAM non cresce. Con tanti segnali deboli il calcolo
 è più corto di prima (nelle prove a −27 dB da 11 a 4 secondi di CPU per
 periodo), con segnali forti o una stazione sola dura 1-3 secondi in
 più.</p>
+<p><strong>Se il PC non ci sta dietro</strong> (dalla 1.16.1): se in 3
+degli ultimi 5 periodi la decodifica finisce quando il periodo dopo è
+già iniziato, un avviso te lo dice, una volta sola. NBMODES non riduce
+niente: decidi tu se spegnere la scelta.</p>
 <p><strong>Quanto sono larghe.</strong> Mezza larghezza delle finestre
 in Hz, secondo periodo e sottomodo:</p>
 <table>
@@ -11796,15 +11832,37 @@ Collegarsi</h3>
 <ol style="list-style-type: decimal">
 <li><strong>Accessori › Chat &amp; Cluster ▸ Impostazioni DX
 cluster…</strong>: <strong>Server</strong> (computer:porta, con
-<strong>Aggiungi server…</strong>), <strong>Nominativo</strong>,
-<strong>Password</strong> (solo nel portachiavi di sistema),
-<strong>Comandi all’avvio</strong>, <strong>riconnessione
+<strong>Aggiungi server…</strong>), <strong>SSID</strong> (dalla 1.16.1,
+vedi sotto), <strong>Password</strong> (solo nel portachiavi di
+sistema), <strong>Comandi all’avvio</strong>, <strong>riconnessione
 automatica</strong>, <strong>server di riserva se il primo non
 risponde</strong>, <strong>Abilita gli spot su DXSummit</strong>.
 <strong>Prova collegamento</strong> dice se il server risponde.</li>
 <li>Apri <strong>Accessori › Chat &amp; Cluster ▸ DX cluster…</strong>
 (finestra separata).</li>
 </ol>
+<p><strong>Con quale nominativo</strong> (dalla 1.16.1). Nel cluster
+entri sempre col nominativo del <strong>profilo in uso</strong>: nella
+finestra delle impostazioni si legge soltanto. Se carichi un altro
+profilo leggero (nome, nominativo e locatore), o cambi nominativo nelle
+Impostazioni, NBMODES chiude il collegamento e dopo circa 3 secondi
+rientra col nominativo nuovo: gli spot escono a nome dell’operatore che
+ha caricato il profilo. Se il cluster era spento, resta spento.</p>
+<ul>
+<li>Uno spot che aspettava ancora il collegamento parte dopo il nuovo
+accesso, col nominativo nuovo.</li>
+<li><strong>SSID</strong>: il numero dopo il nominativo, per esempio 2
+per IC8TEM-2. Serve solo se un altro programma usa lo stesso nominativo
+sullo stesso cluster. Vale per tutti i profili leggeri; quello che avevi
+già scritto resta.</li>
+<li>La <strong>password</strong> è del nominativo (con il suo SSID) con
+cui l’hai salvata: a un altro nominativo non viene mandata. Se serve,
+carica il profilo e scrivila una volta per ognuno.</li>
+<li>I <strong>Comandi all’avvio</strong> valgono per tutti, tranne
+password, nome, QTH, locatore e posta (<code>set/password</code>,
+<code>set/name</code>, <code>set/qra</code>…): quelli partono solo col
+nominativo di chi li ha scritti.</li>
+</ul>
 <p><strong>Se il server non risponde</strong> (dalla 1.13). Un server
 che accetta il collegamento e poi tace vale come uno che non risponde.
 NBMODES riprova dopo 1, 2, 4, 8 e poi ogni 15 minuti, mai in

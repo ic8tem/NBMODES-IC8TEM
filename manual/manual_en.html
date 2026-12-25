@@ -4642,6 +4642,11 @@ messages are rebuilt</td>
 <td>they go out first, still with the old callsign</td>
 </tr>
 <tr>
+<td>DX cluster</td>
+<td>if connected, it logs in again with the new callsign, and spots go
+out with that one (from 1.16.1)</td>
+</tr>
+<tr>
 <td>Multi Answer</td>
 <td>queue and slots are <strong>cleared</strong>: stations calling the
 old callsign get no answer from the new callsign</td>
@@ -5911,6 +5916,10 @@ If the number cannot be understood the frequency does not change; the
 message «Frequency not understood: …» appears in the status bar, which
 is visible only in the JTDX view.</li>
 </ul>
+<p><strong>With Doppler tracking on (EME)</strong>, from 1.16.1, the
+number you type is the <strong>sked</strong>: type the agreed frequency,
+for example <code>144.125</code>, and NBMODES adds the Doppler. Before,
+you had to type the frequency already corrected.</p>
 <p><strong>Example.</strong> You are on 144.174 MHz in MSK144 in the
 MSHV view and the other station asks you to QSY to 144.360. Click beside
 the digits, type <code>144.360</code>, OK. To go back down by 10 kHz,
@@ -7215,6 +7224,30 @@ port, separated by commas:
 which ones will be used and which are discarded. They work only if the
 main UDP server is set. The idea comes from Decodium 4.0 Core
 Shannon.</p>
+<p><strong>Logging the QSOs of other programs</strong> (same box, from
+1.16.1, off by default). If you also make QSOs with another program, it
+can send them to NBMODES over UDP:</p>
+<ul>
+<li>switch on <strong>Log the QSOs that other programs send here,
+port</strong> and leave <strong>2334</strong>; in the other program
+enter address 127.0.0.1 and the same port. Plain ADIF or the WSJT-X
+«logged ADIF» message will do;</li>
+<li>the received QSOs go into the NBMODES log and count as worked
+before. A QSO already in the log (same callsign, band and mode within 10
+minutes) is not written twice;</li>
+<li><strong>Also from the other PCs on the network</strong>: only if the
+other program runs on another computer;</li>
+<li><strong>Send them to the ADIF output (UDP) too, together with my
+QSOs</strong> (on by default): if the <strong>ADIF output (UDP)</strong>
+is enabled, usually on port 2333, the logger receives the sum of the two
+logs.</li>
+</ul>
+<p>Do not use the port of the ADIF output for the input. Received QSOs
+do not go to QRZ, Club Log, Cloudlog or eQSL, because usually the
+program that made them already sends them. If it does not, switch on
+<strong>Upload them to QRZ, Club Log, Cloudlog and eQSL too</strong>
+(off by default): they go only to the services you have switched on for
+your own QSOs.</p>
 <p><strong>Servers for other programs.</strong> Two more boxes in the
 same tab:</p>
 <ul>
@@ -11262,6 +11295,10 @@ was over, milliseconds. RAM does not grow. With many weak signals the
 work is shorter than before (in the tests at −27 dB from 11 to 4 seconds
 of CPU per period), with strong signals or a single station it lasts 1-3
 seconds more.</p>
+<p><strong>If the PC cannot keep up</strong> (from 1.16.1): if in 3 of
+the last 5 periods decoding ends after the next period has started, a
+notice tells you, once only. NBMODES reduces nothing: you decide whether
+to turn the choice off.</p>
 <p><strong>How wide they are.</strong> Half width of the windows in Hz,
 by period and submode:</p>
 <table>
@@ -11707,15 +11744,37 @@ Connecting</h3>
 <ol style="list-style-type: decimal">
 <li><strong>Accessories › Chat &amp; Cluster ▸ DX cluster
 settings…</strong>: <strong>Server</strong> (host:port, with <strong>Add
-server…</strong>), <strong>Callsign</strong>, <strong>Password</strong>
-(only in the system keychain), <strong>Startup commands</strong>,
-<strong>automatic reconnection</strong>, <strong>backup server if the
-first does not answer</strong>, <strong>Enable DXSummit
-spotting</strong>. <strong>Test connection</strong> tells you whether
-the server answers.</li>
+server…</strong>), <strong>SSID</strong> (from 1.16.1, see below),
+<strong>Password</strong> (only in the system keychain), <strong>Startup
+commands</strong>, <strong>automatic reconnection</strong>,
+<strong>backup server if the first does not answer</strong>,
+<strong>Enable DXSummit spotting</strong>. <strong>Test
+connection</strong> tells you whether the server answers.</li>
 <li>Open <strong>Accessories › Chat &amp; Cluster ▸ DX cluster…</strong>
 (separate window).</li>
 </ol>
+<p><strong>Which callsign is used</strong> (from 1.16.1). You always log
+in to the cluster with the callsign of the <strong>profile in
+use</strong>: the settings window only shows it. If you load another
+light profile (name, callsign and locator), or change callsign in the
+Settings, NBMODES closes the connection and after about 3 seconds logs
+in again with the new callsign: spots go out in the name of the operator
+who loaded the profile. If the cluster was off, it stays off.</p>
+<ul>
+<li>A spot still waiting for the connection goes out after the new
+login, with the new callsign.</li>
+<li><strong>SSID</strong>: the number after the callsign, for example 2
+for IC8TEM-2. Needed only if another program uses the same callsign on
+the same cluster. It applies to all light profiles; the one you had
+already typed is kept.</li>
+<li>The <strong>password</strong> belongs to the callsign (with its
+SSID) it was saved with: it is not sent for another callsign. If needed,
+load the profile and type it once for each.</li>
+<li>The <strong>Startup commands</strong> apply to everybody, except
+password, name, QTH, locator and e-mail (<code>set/password</code>,
+<code>set/name</code>, <code>set/qra</code>…): those are sent only with
+the callsign of whoever typed them.</li>
+</ul>
 <p><strong>If the server does not answer</strong> (since 1.13). A server
 that accepts the connection and then stays silent counts as one that
 does not answer. NBMODES tries again after 1, 2, 4, 8 and then every 15
