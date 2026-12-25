@@ -21926,8 +21926,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>پچھلے 30 منٹ میں آپ کو وصول کرنے والی ہر اسٹیشن: کال سائن، بینڈ، dB، فاصلہ، ملک، کتنے منٹ پہلے۔ PSK Reporter پڑھتا ہے۔</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>پچھلے 30 منٹ میں آپ کو وصول کرنے والی ہر اسٹیشن: کال سائن، بینڈ، موڈ، dB، فاصلہ، ازیمتھ، ملک، لوکیٹر، کتنے منٹ پہلے۔ ترتیب دینے کے لیے کالم کی سرخی پر کلک کریں۔ PSK Reporter پڑھتا ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>اس کالم کے مطابق ترتیب دینے کے لیے کلک کریں؛ ترتیب الٹنے کے لیے دوبارہ کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

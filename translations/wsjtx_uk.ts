@@ -21577,8 +21577,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>Станції, що мене приймають (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Усі станції, що прийняли вас за останні 30 хвилин: позивний, діапазон, дБ, відстань, країна, скільки хвилин тому. Читає PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Усі станції, що прийняли вас за останні 30 хвилин: позивний, діапазон, режим, дБ, відстань, азимут, країна, локатор, скільки хвилин тому. Клацніть заголовок стовпця, щоб сортувати. Читає PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Клацніть, щоб сортувати за цим стовпцем; клацніть ще раз, щоб змінити порядок на зворотний.</translation>
     </message>
     <message>
         <source>Band</source>

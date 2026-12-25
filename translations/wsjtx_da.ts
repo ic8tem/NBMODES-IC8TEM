@@ -22793,8 +22793,12 @@ Callsign, SNR i dB, afstand eller land, minutter siden. ⧉ åbner den fulde lis
         <translation>Stationer, der hører mig (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Hver station, der har hørt dig inden for de seneste 30 minutter: callsign, bånd, dB, afstand, land, minutter siden. Læser PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Hver station, der har hørt dig inden for de seneste 30 minutter: callsign, bånd, mode, dB, afstand, azimut, land, locator, minutter siden. Klik på en kolonneoverskrift for at sortere. Læser PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klik for at sortere efter denne kolonne; klik igen for at vende rækkefølgen.</translation>
     </message>
     <message>
         <source>Band</source>

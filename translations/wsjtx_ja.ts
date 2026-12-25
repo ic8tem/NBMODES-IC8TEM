@@ -22667,8 +22667,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>自局を受信している局 (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>過去 30 分間に自局を受信したすべての局：コールサイン、バンド、dB、距離、国、何分前か。PSK Reporter を読み込みます。</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>過去 30 分間に自局を受信したすべての局：コールサイン、バンド、モード、dB、距離、方位、国、ロケーター、何分前か。列の見出しをクリックすると並べ替えます。PSK Reporter を読み込みます。</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>クリックするとこの列で並べ替え、もう一度クリックすると逆順になります。</translation>
     </message>
     <message>
         <source>Band</source>

@@ -21926,8 +21926,13 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Elk station dat je in de laatste 30 minuten ontving: call, band, dB, afstand, land, minuten geleden. Leest PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Elk station dat je in de laatste 30 minuten ontving: call, band, modus, dB, afstand, azimut, land, locator, minuten geleden. Klik op een kolomkop om te sorteren. Leest PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Klik om op deze kolom te sorteren; klik nogmaals om de volgorde om te keren.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

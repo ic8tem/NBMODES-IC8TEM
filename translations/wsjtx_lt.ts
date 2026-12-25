@@ -21928,8 +21928,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Visos stotys, priėmusios jus per paskutines 30 minučių: šaukinys, diapazonas, dB, atstumas, šalis, prieš kiek minučių. Skaito PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Visos stotys, priėmusios jus per paskutines 30 minučių: šaukinys, diapazonas, režimas, dB, atstumas, azimutas, šalis, lokatorius, prieš kiek minučių. Norėdami rikiuoti, spustelėkite stulpelio antraštę. Skaito PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Spustelėkite, kad rikiuotumėte pagal šį stulpelį; spustelėkite dar kartą, kad apverstumėte tvarką.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

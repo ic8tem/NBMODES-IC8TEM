@@ -28,8 +28,11 @@ namespace nbm
       QString band;          // calcolata dal programma dalla frequenza (vuota nei dati grezzi)
       qint64 freq {0};       // Hz
       int snr {0};
+      bool hasSnr {true};    // voce 782: false = il rapporto non dice il livello (snr resta 0)
       qint64 t {0};          // secondi UTC della ricezione (flowStartSeconds)
       int km {-1};           // -1 = distanza non nota (locatore mancante o non valido)
+      int az {-1};           // voce 782: puntamento in gradi dalla mia stazione, -1 = non noto
+      QString mode;          // voce 782: FT8, FT4… (vuoto se il rapporto non lo dice)
     };
 
     // receptionReport della risposta XML di retrieve.pskreporter.info (attributi come in NbmWhoHearsMe::parse)
@@ -44,12 +47,22 @@ namespace nbm
           Entry e;
           e.call = a.value (QLatin1String ("receiverCallsign")).toString ().trimmed ().toUpper ();
           e.grid = a.value (QLatin1String ("receiverLocator")).toString ().trimmed ().left (6).toUpper ();
-          e.snr = a.value (QLatin1String ("sNR")).toInt ();
+          e.snr = a.value (QLatin1String ("sNR")).toInt (&e.hasSnr);
+          e.mode = a.value (QLatin1String ("mode")).toString ().trimmed ().toUpper ();
           e.freq = a.value (QLatin1String ("frequency")).toLongLong ();
           e.t = a.value (QLatin1String ("flowStartSeconds")).toLongLong ();
           if (!e.call.isEmpty () && e.t > 0) out.append (e);
         }
       return out;
+    }
+
+    // voce 782: distanza, puntamento e locatore vanno insieme
+    inline void keepPlace (Entry& to, Entry const& from)
+    {
+      if (from.km < 0) return;
+      to.km = from.km;
+      to.az = from.az;
+      to.grid = from.grid;
     }
 
     // Una riga per nominativo: tra le ricezioni con eta' 0..maxAgeS (rispetto a nowS; fino a 60 s «nel futuro» per
@@ -69,11 +82,11 @@ namespace nbm
           auto& cur = out[*it];
           if (e.t > cur.t || (e.t == cur.t && e.snr > cur.snr))
             {
-              int const km = cur.km;
+              auto const old = cur;
               cur = e;
-              if (cur.km < 0) cur.km = km;   // stessa stazione: la distanza nota resta
+              if (cur.km < 0) keepPlace (cur, old);   // stessa stazione: la distanza nota resta
             }
-          else if (cur.km < 0 && e.km >= 0) cur.km = e.km;
+          else if (cur.km < 0) keepPlace (cur, e);
         }
       std::sort (out.begin (), out.end (), [farFirst] (Entry const& a, Entry const& b) {
           if (farFirst && a.km != b.km) return a.km > b.km;   // -1 (sconosciuta) in fondo

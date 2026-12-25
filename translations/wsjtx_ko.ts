@@ -21924,8 +21924,13 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>최근 30분 동안 나를 수신한 모든 국: 호출부호, 밴드, dB, 거리, 국가, 몇 분 전. PSK Reporter를 읽습니다.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>최근 30분 동안 나를 수신한 모든 국: 호출부호, 밴드, 모드, dB, 거리, 방위각, 국가, 로케이터, 몇 분 전. 열 머리글을 클릭하면 정렬됩니다. PSK Reporter를 읽습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>클릭하면 이 열을 기준으로 정렬하고, 다시 클릭하면 순서가 반대로 바뀝니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

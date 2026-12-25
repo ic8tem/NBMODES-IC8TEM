@@ -21825,8 +21825,12 @@ Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a t
         <translation>Engem vevő állomások (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Minden állomás, amely az elmúlt 30 percben vette Önt: hívójel, sáv, dB, távolság, ország, hány perce. A PSK Reportert olvassa.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Minden állomás, amely az elmúlt 30 percben vette Önt: hívójel, sáv, üzemmód, dB, távolság, azimut, ország, lokátor, hány perce. Rendezéshez kattintson egy oszlopfejlécre. A PSK Reportert olvassa.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kattintson az e szerinti rendezéshez; kattintson újra a sorrend megfordításához.</translation>
     </message>
     <message>
         <source>Band</source>

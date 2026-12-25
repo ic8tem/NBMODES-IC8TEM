@@ -21632,8 +21632,12 @@ Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara 
         <translation>Postaje koje me primaju (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta: znak postaje, pojas, dB, udaljenost, država, prije koliko minuta. Čita PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta: znak postaje, pojas, vrsta rada, dB, udaljenost, azimut, država, lokator, prije koliko minuta. Za razvrstavanje kliknite zaglavlje stupca. Čita PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kliknite za razvrstavanje po ovom stupcu; kliknite ponovno za obrnuti redoslijed.</translation>
     </message>
     <message>
         <source>Band</source>

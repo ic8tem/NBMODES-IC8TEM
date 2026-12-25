@@ -22160,8 +22160,12 @@ Znak, SNR w dB, odległość lub kraj, ile minut temu. ⧉ otwiera pełną list�
         <translation>Stacje, które mnie odbierają (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Każda stacja, która odebrała Cię w ciągu ostatnich 30 minut: znak, pasmo, dB, odległość, kraj, ile minut temu. Odczytuje PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Każda stacja, która odebrała Cię w ciągu ostatnich 30 minut: znak, pasmo, tryb, dB, odległość, azymut, kraj, lokator, ile minut temu. Kliknij nagłówek kolumny, aby posortować. Odczytuje PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kliknij, aby posortować według tej kolumny; kliknij ponownie, aby odwrócić kolejność.</translation>
     </message>
     <message>
         <source>Band</source>

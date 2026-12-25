@@ -21778,8 +21778,13 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Vse postaje, ki so vas sprejele v zadnjih 30 minutah: klicni znak, pas, dB, razdalja, država, pred koliko minutami. Bere PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Vse postaje, ki so vas sprejele v zadnjih 30 minutah: klicni znak, pas, način, dB, razdalja, azimut, država, lokator, pred koliko minutami. Za razvrščanje kliknite glavo stolpca. Bere PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Kliknite za razvrščanje po tem stolpcu; kliknite znova za obrnjen vrstni red.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

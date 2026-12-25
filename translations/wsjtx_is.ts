@@ -21926,8 +21926,13 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Allar stöðvar sem tóku á móti þér á síðustu 30 mínútum: kallmerki, band, dB, fjarlægð, land, mínútur síðan. Les PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Allar stöðvar sem tóku á móti þér á síðustu 30 mínútum: kallmerki, band, hamur, dB, fjarlægð, stefnuhorn, land, staðsetning, mínútur síðan. Smelltu á dálkhaus til að raða. Les PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Smelltu til að raða eftir þessum dálki; smelltu aftur til að snúa röðinni við.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>

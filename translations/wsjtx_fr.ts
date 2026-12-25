@@ -21623,8 +21623,12 @@ Indicatif, SNR en dB, distance ou pays, minutes écoulées. ⧉ ouvre la liste c
         <translation>Stations qui me reçoivent (PSK Reporter)…</translation>
     </message>
     <message>
-        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
-        <translation>Toutes les stations qui vous ont reçu ces 30 dernières minutes : indicatif, bande, dB, distance, pays, minutes écoulées. Lit PSK Reporter.</translation>
+        <source>Every station that received you in the last 30 minutes: callsign, band, mode, dB, distance, azimuth, country, locator, minutes ago. Click a column header to sort. Reads PSK Reporter.</source>
+        <translation>Toutes les stations qui vous ont reçu ces 30 dernières minutes : indicatif, bande, mode, dB, distance, azimut, pays, locator, minutes écoulées. Cliquez sur un en-tête de colonne pour trier. Lit PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Click to sort by this column; click again to reverse the order.</source>
+        <translation>Cliquez pour trier selon cette colonne ; cliquez à nouveau pour inverser l&apos;ordre.</translation>
     </message>
     <message>
         <source>Band</source>
