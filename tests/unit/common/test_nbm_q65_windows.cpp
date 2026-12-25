@@ -184,6 +184,7 @@ private slots:
   // voce 791: 3 periodi in ritardo su 5 = un avviso solo
   void slow_pc_is_told_once ()
   {
+    using namespace nbm::q65win;
     LateWatch w;
     int const limit = untilNextPeriodMs (60, true);
     QCOMPARE (limit, 3600);
