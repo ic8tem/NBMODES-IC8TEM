@@ -87,8 +87,6 @@ module q65
 ! bin (peso della somma e periodi dall'ultima pulizia), perche' si pulisce solo dove un chiamante e' stato decodificato
     logical :: windows=.false.,spectra_only=.false.
     logical :: list_done(0:1)=.false.          !su RX +- F Tol la lista ha gia' risposto alle finestre: periodo solo, media
-    integer :: read_count=-1                   !>=0: la ricerca normale con la lista forse non avrebbe risposto, e allora il
-    real :: read_hz(100)=0.                    !sincronismo piu' forte si prova, se non e' di una riga gia' letta (read_hz)
     logical :: singles_done=.true.             !i sincronismi di questo periodo da solo sono gia' stati provati
     integer, allocatable :: bin_weight(:,:),bin_count(:,:)
     character(len=37) :: history(100)
@@ -694,8 +692,6 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
 
 ! voce 564 (listed): se la lista ha gia' risposto non si prova altro qui, come quando risponde la ricerca qui sopra
   enough=listed
-  if(listed .and. q65_work%read_count.ge.0) enough=any(abs(q65_work%read_hz(1:q65_work%read_count)-f0)  &
-       .le.(0.5*mode_q65+1.1)*df)
   if(idec.lt.0 .and. (iavg.eq.0 .or. iavg.eq.2) .and. .not.enough) then
      call q65_dec_q012(s3,LL,snr2,dat4,idec,decoded)
   endif

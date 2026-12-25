@@ -76,6 +76,7 @@ program test_q65_windows
   call check_budget()
   call check_dx_covered()
   call check_strongest_first()
+  call check_late_work()
   call check_time_shared()
   call check_not_used()
   call check_noise()
@@ -598,6 +599,36 @@ contains
     print '(a,2i3)', '       il piu'' forte, finestre spente e accese ',heard
     call verify(heard(0).gt.0 .and. heard(1).ge.heard(0),'tempo finito: un nuovo piu'' forte di tutti si prova per primo')
   end subroutine check_strongest_first
+
+! IC8TEM-Claude (25/12, voce 784): il DX su RX letto con la lista, tempo finito. La decodifica normale non fa piu' tentativi senza
+! lista che a finestre spente: ognuno puo' durare secondi, e la decodifica finiva a TX gia' cominciata
+  subroutine check_late_work()
+    character(len=37), parameter :: ANSWER='K1JT W9XYZ RR73'
+    integer :: n,k,tries(0:1),heard(0:1),more,lost
+    more=0
+    lost=0
+    do n=0,15
+       call make_period([character(len=37) :: ANSWER],[1200.0],[-29.0-0.2*n])
+       do k=0,1
+          call new_session(0)
+          options%contest=0                    ! QSO normale, come le preimpostazioni EME
+          options%pileup=.false.
+          options%tolerance=100
+          options%hiscall='W9XYZ'
+          options%hisgrid='EN37'
+          options%windows=k.eq.1
+          options%window_budget_ms=1
+          call run_period(0)
+          tries(k)=decoder%tried_count
+          heard(k)=times(ANSWER)
+       enddo
+       if(tries(1).gt.tries(0)) more=more+1
+       if(heard(1).lt.heard(0)) lost=lost+1
+       print '(a,f6.1,a,2i3,a,2i3)', '       ',-29.0-0.2*n,' dB, letto ',heard,', tentativi senza lista ',tries
+    enddo
+    call verify(more.eq.0,'tempo finito: nessun tentativo in piu'' che a finestre spente')
+    call verify(lost.eq.0,'tempo finito: il DX su RX non si perde')
+  end subroutine check_late_work
 
 ! Il primo giro lascia alla decodifica normale il tempo che ha usato l'ultima volta: la risposta non tarda
   subroutine check_time_shared()

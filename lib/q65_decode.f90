@@ -645,7 +645,6 @@ contains
     nall=-1
     nfailed=0
     from_average=.false.
-    this%state%read_count=-1
     if(this%state%windows) then
 ! Quello che sta sulla banda di un segnale letto dalle finestre lo provano loro nel secondo giro, a segnale tolto. Se per
 ! il secondo giro non c'e' tempo la ricerca normale fa le stesse prove che farebbe a finestre spente (covered)
@@ -661,14 +660,10 @@ contains
           if(surely) call read_today(i)
           if(i.lt.0) this%state%list_done(0)=.false.
        endif
-       if(.not.surely .and. .not.later) then
-          this%state%read_count=0
-          do i=1,nahead
-             if(this%seen(i)%averaged) cycle
-             this%state%read_count=this%state%read_count+1
-             this%state%read_hz(this%state%read_count)=f0decodes(i)
-          enddo
-       endif
+! IC8TEM-Claude (25/12, voce 784): non e' sicuro che la ricerca normale con la lista avrebbe risposto, e per il secondo giro non
+! c'e' tempo: si lascia fare a lei, che costa poco e se risponde si ferma li', come a finestre spente. Prima si passava dritti ai
+! tentativi senza lista, che durano secondi: su un PC lento la decodifica finiva a 7-8 s, con 3,6 disponibili (voce 781)
+       if(.not.surely .and. .not.later) this%state%list_done(0)=.false.
     endif
 
     call timer('q65_dec0',0)
