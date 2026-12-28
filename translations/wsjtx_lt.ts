@@ -3374,8 +3374,16 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <translation>JT65 sustoja po tiek dekodavimų per periodą (kaip MSHV „Max decoded signals“): lėtuose kompiuteriuose dekoderis spėja. Visi = be ribos</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Naudoti ir kitos programos ADIF (tik skaitymui)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Naudoti ir kitos programos ADIF</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Ten pridėti ir mano naujus QSO</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Kiekvienas naujas NBMODES QSO taip pat pridedamas to failo pabaigoje (WSJT-X, JTDX ar MSHV žurnalas). Tai, kas ten jau yra, niekada nekeičiama, o prieš tai išsaugoma failo kopija. Kita programa šiuos QSO rodo ją paleidus iš naujo.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22050,6 +22058,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>%1 negalima perskaityti. NBMODES dirba su savo žurnalu ir pati bando vėl.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nesibaigia pilnu QSO: ten nieko nerašoma.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Nepavyko padaryti %1 kopijos: ten nieko nerašoma.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Į %1 dabar rašyti negalima.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Jūsų nauji QSO saugūs NBMODES žurnale: į tą failą jie bus pridėti vėliau.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 nėra skaitomo žurnalo. NBMODES dirba su savuoju.</translation>
     </message>
@@ -36349,8 +36373,8 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <translation>Rodo ar paslepia „Multi Answer“ kortelę. Multi Answer lieka įjungta ar išjungta, kaip yra.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Žymėjimui „jau dirbta“ naudoja kitos programos žurnalą: failas tik skaitomas, niekas nekopijuojama.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Žymėjimui „jau dirbta“ naudoja kitos programos žurnalą.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41186,6 +41210,10 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Naudoti: failas tik skaitomas, niekada nekeičiamas. Nauji QSO patenka tik į NBMODES žurnalą, o šio failo QSO niekada nesiunčiami į Club Log, eQSL, LoTW ar kitas paslaugas.
 Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikartojimų.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Jūsų nauji QSO taip pat pridedami šio failo pabaigoje.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

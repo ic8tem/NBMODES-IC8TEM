@@ -3342,8 +3342,16 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <translation>JT65 s&apos;atura després d&apos;aquest nombre de descodificacions en un període (com «Max decoded signals» de MSHV): en ordinadors lents el descodificador acaba a temps. Totes = sense límit</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Fes servir també l&apos;ADIF d&apos;un altre programa (només lectura)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Fes servir també l&apos;ADIF d&apos;un altre programa</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Afegeix-hi també els meus QSO nous</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Cada QSO nou fet amb NBMODES s&apos;afegeix també al final d&apos;aquell fitxer (log de WSJT-X, JTDX o MSHV). El que ja hi ha no es canvia mai, i abans se&apos;n desa una còpia. L&apos;altre programa mostra aquests QSO quan el reinicies.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22850,6 +22858,22 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <translation>%1 no es pot llegir. NBMODES continua amb el seu log i ho torna a provar tot sol.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 no acaba amb un QSO complet: no s&apos;hi escriu res.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>No s&apos;ha pogut fer la còpia de %1: no s&apos;hi escriu res.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Ara no es pot escriure a %1.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Els teus QSO nous són segurs al log de NBMODES: s&apos;afegiran a aquell fitxer més tard.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 no conté un log llegible. NBMODES continua amb el seu.</translation>
     </message>
@@ -40097,8 +40121,8 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <translation>Descodifica d&apos;un sol cop tot el segment del rebot lunar: trieu l&apos;SDR i la banda, i MAP65 o QMAP s&apos;obre ja configurat.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Fa servir el log d&apos;un altre programa per al ja treballat: el fitxer només es llegeix, no es copia res.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Fa servir el log d&apos;un altre programa per al ja treballat.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -41376,6 +41400,10 @@ El canvi es guarda quan prems D'acord a la Configuració; Cancel·la ho deixa to
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Fes-lo servir: el fitxer només es llegeix, no es modifica mai. Els QSO nous van només al log de NBMODES, i els d&apos;aquest fitxer no s&apos;envien mai a Club Log, eQSL, LoTW o altres serveis.
 Importa&apos;l: els seus QSO es copien un sol cop al log de NBMODES, sense duplicats.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Els teus QSO nous també s&apos;afegeixen al final d&apos;aquest fitxer.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

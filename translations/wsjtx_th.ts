@@ -3372,8 +3372,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65 หยุดหลังถอดรหัสได้จำนวนนี้ในหนึ่งคาบ (เหมือน «Max decoded signals» ของ MSHV): บนคอมพิวเตอร์ช้าตัวถอดรหัสเสร็จทันเวลา ทั้งหมด = ไม่จำกัด</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>ใช้ ADIF ของโปรแกรมอื่นด้วย (อ่านอย่างเดียว)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>ใช้ ADIF ของโปรแกรมอื่นด้วย</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>เพิ่ม QSO ใหม่ของฉันที่นั่นด้วย</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>QSO ใหม่ทุกครั้งที่ทำด้วย NBMODES จะถูกเพิ่มที่ท้ายไฟล์นั้นด้วย (บันทึกของ WSJT-X, JTDX หรือ MSHV) สิ่งที่มีอยู่แล้วจะไม่ถูกเปลี่ยนเลย และจะเก็บสำเนาของไฟล์ไว้ก่อน โปรแกรมอื่นจะแสดง QSO เหล่านี้เมื่อคุณเริ่มโปรแกรมนั้นใหม่</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22044,6 +22052,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>อ่าน %1 ไม่ได้ NBMODES ใช้บันทึกของตัวเองต่อและลองใหม่เอง</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 ไม่ได้จบด้วย QSO ที่สมบูรณ์: จะไม่เขียนอะไรลงไป</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>ไม่สามารถทำสำเนาของ %1 ได้: จะไม่เขียนอะไรลงไป</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>ขณะนี้เขียนลง %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>QSO ใหม่ของคุณปลอดภัยอยู่ในบันทึกของ NBMODES: จะถูกเพิ่มลงในไฟล์นั้นภายหลัง</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 ไม่มีบันทึกที่อ่านได้ NBMODES ใช้ของตัวเองต่อ</translation>
     </message>
@@ -36337,8 +36361,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>แสดงหรือซ่อนการ์ด Multi Answer Multi Answer ยังเปิดหรือปิดตามเดิม</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>ใช้บันทึกของโปรแกรมอื่นสำหรับสถานีที่เคยติดต่อ: อ่านไฟล์เท่านั้น ไม่คัดลอกอะไร</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>ใช้บันทึกของโปรแกรมอื่นสำหรับสถานีที่เคยติดต่อ</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41172,6 +41196,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>ใช้: อ่านไฟล์เท่านั้น ไม่เคยเปลี่ยน QSO ใหม่ลงเฉพาะบันทึก NBMODES และ QSO ของไฟล์นี้ไม่เคยส่งไป Club Log, eQSL, LoTW หรือบริการอื่น
 นำเข้า: คัดลอก QSO ครั้งเดียวเข้าบันทึก NBMODES โดยไม่ซ้ำ</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>QSO ใหม่ของคุณจะถูกเพิ่มที่ท้ายไฟล์นี้ด้วย</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

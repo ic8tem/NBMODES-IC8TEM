@@ -3317,8 +3317,16 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <translation>A JT65 egy periódusban ennyi dekódolás után leáll (mint az MSHV «Max decoded signals»): lassú gépeken a dekóder időben végez. Mind = nincs korlát</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Egy másik program ADIF-fájljának használata is (csak olvasás)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Egy másik program ADIF-fájljának használata is</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Az új QSO-im hozzáadása oda is</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Minden NBMODES-szel készült új QSO a megadott fájl végére is bekerül (WSJT-X, JTDX vagy MSHV napló). Ami már benne van, az soha nem változik, és előtte másolat készül a fájlról. A másik program újraindítás után mutatja ezeket a QSO-kat.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22667,6 +22675,22 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <translation>A(z) %1 nem olvasható. Az NBMODES a saját naplójával folytatja, és magától újrapróbálja.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nem teljes QSO-val végződik: oda semmi sem íródik.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>%1 másolata nem készült el: oda semmi sem íródik.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>%1 most nem írható.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Az új QSO-k biztonságban vannak az NBMODES naplójában: később kerülnek be abba a fájlba.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>A(z) %1 nem tartalmaz olvasható naplót. Az NBMODES a sajátjával folytatja.</translation>
     </message>
@@ -39813,8 +39837,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Az egész EME szegmenst egyszerre dekódolja: válassza ki az SDR-t és a sávot, majd a MAP65 vagy a QMAP már beállítva nyílik meg.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez: a fájlt csak olvassa, semmit sem másol.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -41092,6 +41116,10 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Használat: a fájlt csak olvassa, soha nem módosítja. Az új QSO-k csak az NBMODES naplóba kerülnek, és e fájl QSO-it soha nem küldi a Club Logba, eQSL-be, LoTW-re vagy más szolgáltatásba.
 Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések nélkül.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Az új QSO-k ennek a fájlnak a végére is bekerülnek.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

@@ -3340,8 +3340,16 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <translation>JT65 staje nakon ovog broja dekodiranja u jednoj periodi (kao «Max decoded signals» u MSHV-u): na sporim računalima dekoder završi na vrijeme. Sve = bez ograničenja</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Koristi i ADIF drugog programa (samo za čitanje)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Koristi i ADIF drugog programa</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Dodaj i tamo moje nove QSO-e</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Svaki novi QSO napravljen u NBMODES-u dodaje se i na kraj te datoteke (dnevnik WSJT-X-a, JTDX-a ili MSHV-a). Ono što je već tamo nikad se ne mijenja, a prije toga čuva se kopija datoteke. Drugi program prikazuje te QSO-e kad ga ponovno pokrenete.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22476,6 +22484,22 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <translation>%1 se ne može pročitati. NBMODES nastavlja s vlastitim dnevnikom i sam pokušava ponovno.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 ne završava potpunim QSO-om: tamo se ništa ne zapisuje.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Kopiju datoteke %1 nije bilo moguće napraviti: tamo se ništa ne zapisuje.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>U %1 se sada ne može pisati.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Vaši novi QSO-i sigurni su u dnevniku NBMODES-a: u tu će se datoteku dodati kasnije.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 ne sadrži čitljiv dnevnik. NBMODES nastavlja sa svojim.</translation>
     </message>
@@ -39676,8 +39700,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Dekodira odjednom cijeli EME segment: odaberite SDR i opseg, zatim se MAP65 ili QMAP otvara već postavljen.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Koristi dnevnik drugog programa za već odrađeno: datoteka se samo čita, ništa se ne kopira.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Koristi dnevnik drugog programa za već odrađeno.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -40955,6 +40979,10 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Koristi ga: datoteka se samo čita, nikada se ne mijenja. Novi QSO-i idu samo u dnevnik NBMODES-a, a QSO-i iz ove datoteke nikada se ne šalju na Club Log, eQSL, LoTW ni druge usluge.
 Uvezi ga: njegovi QSO-i kopiraju se jednom u dnevnik NBMODES-a, bez duplikata.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Vaši novi QSO-i dodaju se i na kraj ove datoteke.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

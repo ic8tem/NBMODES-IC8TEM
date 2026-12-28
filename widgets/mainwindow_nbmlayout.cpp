@@ -16242,6 +16242,7 @@ void MainWindow::nbmOtherAdifWindow (bool proposal, QWidget * over)
   setup.proposal = proposal;
   setup.state = m_config.nbm_other_adif ();
   setup.ownLog = m_config.adif_log_file_path ();
+  setup.append = m_config.nbm_other_adif_append (m_config.my_callsign ());   // voce 805
   QStringList mshv;
   for (auto const& s : nbm::SettingsImportDialog::findSources ()) if (s.mshv) mshv << s.path;
   setup.found = nbm::otheradif::candidates (mshv);
@@ -16251,8 +16252,9 @@ void MainWindow::nbmOtherAdifWindow (bool proposal, QWidget * over)
   auto * dlg = new nbm::OtherAdifDialog {setup, [this] (Choice choice, QString const& path) {
       if (Choice::Use == choice && !path.isEmpty ())
         {
-          LOG_INFO ("ADIF di un altro programma: in uso, sola lettura");
           m_config.nbm_set_other_adif (true, path);
+          LOG_INFO ("ADIF di un altro programma: in uso, " << (m_config.nbm_other_adif_append (m_config.my_callsign ()).isEmpty ()
+                                                                ? "sola lettura" : "i QSO nuovi si aggiungono anche li'"));
         }
       else if (Choice::Off == choice)
         {

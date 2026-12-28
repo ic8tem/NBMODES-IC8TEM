@@ -3372,8 +3372,16 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
         <translation>JT65 berhenti setelah sejumlah dekode ini dalam satu periode (seperti «Max decoded signals» MSHV): pada komputer lambat dekoder selesai tepat waktu. Semua = tanpa batas</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Pakai juga ADIF dari program lain (hanya baca)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Pakai juga ADIF dari program lain</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Tambahkan juga QSO baru saya ke sana</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Setiap QSO baru yang dibuat dengan NBMODES juga ditambahkan di akhir file itu (log WSJT-X, JTDX atau MSHV). Isi yang sudah ada tidak pernah diubah, dan salinan file disimpan lebih dulu. Program lain menampilkan QSO ini saat Anda memulainya ulang.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22044,6 +22052,22 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
         <translation>%1 tidak dapat dibaca. NBMODES lanjut dengan lognya sendiri dan mencoba lagi sendiri.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 tidak diakhiri dengan QSO yang lengkap: tidak ada yang ditulis di sana.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Salinan %1 tidak dapat dibuat: tidak ada yang ditulis di sana.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>%1 tidak dapat ditulis sekarang.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>QSO baru Anda aman di log NBMODES: nanti akan ditambahkan ke file itu.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 tidak berisi log yang bisa dibaca. NBMODES lanjut dengan lognya sendiri.</translation>
     </message>
@@ -36337,8 +36361,8 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <translation>Menampilkan atau menyembunyikan kartu Multi Answer. Multi Answer tetap menyala atau mati seperti semula.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Memakai log program lain untuk sudah-dikontak: file hanya dibaca, tidak ada yang disalin.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Memakai log program lain untuk sudah-dikontak.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41172,6 +41196,10 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Pakai: file hanya dibaca, tidak pernah diubah. QSO baru hanya masuk log NBMODES, dan QSO file ini tidak pernah dikirim ke Club Log, eQSL, LoTW, atau layanan lain.
 Impor: QSO-nya disalin sekali ke log NBMODES, tanpa duplikat.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>QSO baru Anda juga ditambahkan di akhir file ini.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

@@ -3358,8 +3358,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65 在一个周期内解码到此数量后停止（同 MSHV 的“Max decoded signals”）：在慢电脑上解码器能按时完成。全部 = 不限</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>同时使用其他程序的 ADIF（只读）</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>同时使用其他程序的 ADIF</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>也把我的新 QSO 添加到那里</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>用 NBMODES 完成的每个新 QSO 也会添加到该文件（WSJT-X、JTDX 或 MSHV 的日志）的末尾。已有内容绝不更改，并且会先保留一份文件副本。另一程序重新启动后会显示这些 QSO。</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -23415,6 +23423,22 @@ Until the file is back, decoding does not start.</source>
         <translation>无法读取 %1。NBMODES 继续使用自己的日志，并会自动重试。</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 的末尾不是完整的 QSO：不会向其中写入任何内容。</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>无法创建 %1 的副本：不会向其中写入任何内容。</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>现在无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>你的新 QSO 已安全保存在 NBMODES 日志中：稍后会添加到该文件。</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 不含可读的日志。NBMODES 继续使用自己的日志。</translation>
     </message>
@@ -40671,8 +40695,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>一次解码整个 EME 频段：选择 SDR 和波段，MAP65 或 QMAP 即按设置打开。</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>用另一程序的日志判断是否通联过：文件只读，不复制任何内容。</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>用另一程序的日志判断是否通联过。</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -41950,6 +41974,10 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>使用：文件只读，从不更改。新 QSO 只写入 NBMODES 日志，此文件中的 QSO 绝不发送到 Club Log、eQSL、LoTW 或其他服务。
 导入：其 QSO 一次性复制到 NBMODES 日志，不产生重复。</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>你的新 QSO 也会添加到此文件的末尾。</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

@@ -843,6 +843,15 @@ set_tests_properties (test_nbm_menu_tips PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
+# IC8TEM-Claude (28/12, voce 805, IZ8ESX): QSO nuovi aggiunti in fondo all'ADIF dell'altro programma (solo file inventati)
+add_executable (test_nbm_other_adif_append test_nbm_other_adif_append.cpp)
+target_link_libraries (test_nbm_other_adif_append wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_other_adif_append COMMAND test_nbm_other_adif_append)
+set_tests_properties (test_nbm_other_adif_append PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (22/12, voce 560, IW1DQS): ADIF di un altro programma in sola lettura (scelte e finestra)
 add_executable (test_nbm_other_adif test_nbm_other_adif.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmOtherAdifDialog.cpp)

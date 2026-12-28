@@ -31,6 +31,7 @@ namespace nbm
       otheradif::State state;                      // com'e' adesso
       QList<otheradif::Candidate> found;           // log trovati sul computer
       QString ownLog;                              // log di NBMODES: non si puo' scegliere
+      QString append;                              // voce 805: file in cui si aggiungono anche i QSO nuovi (vuoto = nessuno)
     };
     // chosen: chiamata una volta sola, quando la finestra si chiude
     OtherAdifDialog (Setup const&, std::function<void (Choice, QString const&)> chosen, QWidget * parent = nullptr);
@@ -50,6 +51,8 @@ namespace nbm
     std::function<void (Choice, QString const&)> chosen_;
     QComboBox * files_ {nullptr};
     QLabel * note_ {nullptr};
+    QLabel * readOnly_ {nullptr};
+    QLabel * append_ {nullptr};
     QPushButton * use_ {nullptr};
     QPushButton * import_ {nullptr};
     Choice choice_ {Choice::Nothing};

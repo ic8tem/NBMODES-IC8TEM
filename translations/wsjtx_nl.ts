@@ -3373,8 +3373,16 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
         <translation>JT65 stopt na dit aantal decoderingen in één periode (zoals MSHV «Max decoded signals»): op trage computers is de decoder dan op tijd klaar. Alles = geen limiet</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Ook de ADIF van een ander programma gebruiken (alleen lezen)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Ook de ADIF van een ander programma gebruiken</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Mijn nieuwe QSO&apos;s daar ook toevoegen</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Elk nieuw QSO met NBMODES wordt ook aan het einde van dat bestand toegevoegd (log van WSJT-X, JTDX of MSHV). Wat er al in staat wordt nooit gewijzigd, en eerst wordt een kopie van het bestand bewaard. Het andere programma toont deze QSO&apos;s als u het opnieuw start.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22047,6 +22055,22 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
         <translation>%1 kan niet worden gelezen. NBMODES gaat door met zijn eigen log en probeert het vanzelf opnieuw.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 eindigt niet met een volledig QSO: er wordt niets in geschreven.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>De kopie van %1 kon niet worden gemaakt: er wordt niets in geschreven.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Er kan nu niet in %1 worden geschreven.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Uw nieuwe QSO&apos;s staan veilig in het log van NBMODES: ze worden later aan dat bestand toegevoegd.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 bevat geen leesbaar log. NBMODES gaat door met zijn eigen log.</translation>
     </message>
@@ -36343,8 +36367,8 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <translation>Toont of verbergt de Multi Answer-kaart. Multi Answer blijft aan of uit zoals het is.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Gebruikt het log van een ander programma voor al gewerkt: het bestand wordt alleen gelezen, er wordt niets gekopieerd.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Gebruikt het log van een ander programma voor al gewerkt.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41104,6 +41128,10 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Gebruiken: het bestand wordt alleen gelezen, nooit gewijzigd. Nieuwe QSO&apos;s gaan alleen in het NBMODES-log en de QSO&apos;s van dit bestand worden nooit naar Club Log, eQSL, LoTW of andere diensten gestuurd.
 Importeren: de QSO&apos;s worden eenmaal in het NBMODES-log gekopieerd, zonder duplicaten.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Uw nieuwe QSO&apos;s worden ook aan het einde van dit bestand toegevoegd.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
