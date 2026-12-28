@@ -2645,15 +2645,21 @@ private:
   // voce 810 (widgets/mainwindow_v810.cpp): paracadute, la radio che si sposta da sola
   nbm::RadioGuard m_nbmRadioGuard;
   QPointer<QMessageBox> m_nbmRadioGuardBox;
-  Frequency m_nbmGuardGood {0};     // frequenza a video dell'ultima lettura regolare
-  int m_nbmGuardBacks {0};          // ritorni dopo un blocco, al piu' tre
+  Frequency m_nbmGuardAsked {0};    // ultima frequenza chiesta alla radio
+  Frequency m_nbmGuardBackTo {0};   // ritorno in corso: dove, da dove, quale
+  Frequency m_nbmGuardAway {0};
+  unsigned m_nbmGuardSeq {0};
+  int m_nbmGuardBacks {0};          // ritorni in un minuto, al piu' tre
+  qint64 m_nbmGuardBackMs {0};
   bool m_nbmGuardIgnore {false};    // l'operatore non vuole piu' avvisi in questa sessione
   QString m_nbmGuardZip;            // pacchetto preparato, uno per sessione
   void nbmRadioGuardSetup ();
   void nbmRadioGuardRead (qint64 hz, bool tx);
   void nbmRadioGuardAct (nbm::RadioGuard::Event const& e, Frequency back);
-  void nbmRadioGuardBack (Frequency back, Frequency away, int attempt);
-  void nbmRadioGuardPackage ();
+  void nbmRadioGuardBack (unsigned seq, int attempt);
+  void nbmRadioGuardPackage (QPushButton * report);
+  bool m_nbmGuardZipDone {false};
+  QString nbmRadioGuardZip ();
   void nbmRadioGuardMail (QString const& what);
   void nbmRadioGuardCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_radio_guard)
   // voce 805 (IZ8ESX, widgets/mainwindow_v805.cpp): i miei QSO nuovi anche in fondo all'ADIF dell'altro programma

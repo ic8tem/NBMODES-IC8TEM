@@ -382,6 +382,7 @@ namespace nbm
             if (!hwModel.isEmpty () && hwModel != hwName) label_ += " " + hwModel;
             if (extioCenterIsRadio (hwName + ' ' + hwModel)) radioCenter_ = true;   // voce 806: DLL con un altro nome
             if (radioCenter_) LOG_INFO ("ExtIO: il centro e' la frequenza della radio, NBMODES non lo sposta");
+            else if (onCenterAsked) onCenterAsked (askedHz_);   // voce 810: ci va adesso, l'apertura puo' durare mezzo minuto
             if (hello.rate > 0) rate_ = hello.rate;
             if (hello.center > 0 && !seq_) center_ = hello.center;   // con un centro gia' chiesto vale la sua risposta
             LOG_INFO ("ExtIO: " << hwName << " " << hwModel << ", formato " << hello.type << ", " << rate_.load ()

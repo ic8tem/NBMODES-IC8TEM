@@ -11277,7 +11277,6 @@ void Configuration::impl::send_transceiver (MODE mode)
       radio_mode_policy_.prepare (sequence);
       notify_mode_control (previous);
     }
-  Q_EMIT self_->transceiver_commanded (qint64 (command.frequency ()), qint64 (command.tx_frequency ()));   // voce 810
   Q_EMIT set_transceiver (command, sequence);
 }
 
@@ -11445,6 +11444,8 @@ void Configuration::impl::dispatch_frequencies ()
           cached_rig_state_.tx_frequency (command->target);
           cached_rig_state_.split (command->target != 0);
         }
+      // voce 810: solo quello che si decide qui, non ogni comando (portano anche la frequenza appena letta)
+      Q_EMIT self_->transceiver_commanded (qint64 (command->target), path == RigFrequency::Path::Tx, qint64 (cached_rig_state_.frequency ()));
       send_transceiver (
         frequency_kinds_[path == RigFrequency::Path::Rx ? 0 : 1]
           == RigFrequencyChangePolicy::ChangeKind::NominalQsy
@@ -11507,6 +11508,7 @@ void Configuration::impl::handle_frequency_observation (RigFrequency::Evidence c
       observed_rx_frequency_ = evidence.value;
       if (reread_rx_frequency_) cached_rig_state_.frequency (evidence.value);
       reread_rx_frequency_ = false;
+      Q_EMIT self_->transceiver_read (qint64 (evidence.value), cached_rig_state_.ptt ());   // voce 810
     }
   auto translated = frequency_adapter_.observe (evidence, discovery);
   if (!translated) return;
@@ -11832,7 +11834,6 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
       Q_EMIT self_->transceiver_update (reported_state);
       if (generation == frequency_adapter_.generation ())
         {
-          if (state.online ()) Q_EMIT self_->transceiver_read (qint64 (state.frequency ()), state.ptt ());   // voce 810
           auto const activity_after = frequency_change_activity ();
           if (activity_before.rigPtt != activity_after.rigPtt || activity_before.rigTune != activity_after.rigTune)
             frequency_adapter_.resume_deferred ();

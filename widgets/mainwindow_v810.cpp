@@ -19,6 +19,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QFutureWatcher>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QStandardPaths>
@@ -38,10 +39,10 @@ namespace
 
 void MainWindow::nbmRadioGuardSetup ()
 {
-  connect (&m_config, &Configuration::transceiver_commanded, this, [this] (qint64 rx, qint64 tx) {
+  connect (&m_config, &Configuration::transceiver_commanded, this, [this] (qint64 hz, bool tx, qint64 rx) {
       auto const now = nbm::power::uptimeMs ();
-      m_nbmRadioGuard.commanded (now, tx);
-      m_nbmRadioGuard.commanded (now, rx);   // per ultima: e' quella che si rilegge
+      if (tx) m_nbmRadioGuard.commandedTx (now, hz, rx);
+      else m_nbmRadioGuard.commanded (now, hz);
     });
   connect (&m_config, &Configuration::transceiver_read, this, &MainWindow::nbmRadioGuardRead);
   if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
@@ -56,23 +57,33 @@ void MainWindow::nbmRadioGuardRead (qint64 hz, bool tx)
 {
   if (m_closing || hz <= 0) return;
   auto const e = m_nbmRadioGuard.reading (nbm::power::uptimeMs (), hz, tx || m_transmitting || m_tune || g_iptt == 1);
-  if (!e)
-    {
-      m_nbmGuardGood = m_operatingFrequency.rx ();
-      return;
-    }
-  Frequency const back = m_nbmGuardGood;
-  m_nbmGuardGood = m_operatingFrequency.rx ();
-  nbmRadioGuardAct (e, back);
+  if (!e) return;
+  // la finestra non sa ancora di questa lettura: rx () e' la frequenza di prima, o quella chiesta che si aspettava
+  Frequency const back = m_operatingFrequency.snapshot ().pendingRx && m_nbmGuardAsked ? m_nbmGuardAsked : m_operatingFrequency.rx ();
+  QTimer::singleShot (0, this, [this, e, back] {if (!m_closing) nbmRadioGuardAct (e, back);});
 }
 
 void MainWindow::nbmRadioGuardAct (nbm::RadioGuard::Event const& e, Frequency back)
 {
   bool const sdr = e.kind == nbm::RadioGuard::Kind::SdrMoved;
-  Frequency const away = m_operatingFrequency.rx ();
+  // i centri gia' partiti possono spostarla ancora: si torna sempre alla frequenza di prima della prima fuga, ma non all'infinito
+  bool returning = false;
+  if (sdr && back)
+    {
+      auto const now = nbm::power::uptimeMs ();
+      if (!m_nbmGuardBackTo)
+        {
+          if (now - m_nbmGuardBackMs > 60000) m_nbmGuardBacks = 0;
+          if (++m_nbmGuardBacks <= 3) m_nbmGuardBackTo = back;
+          m_nbmGuardBackMs = now;
+        }
+      else back = m_nbmGuardBackTo;
+      returning = m_nbmGuardBackTo;
+      m_nbmGuardAway = m_operatingFrequency.rx ();
+    }
   LOG_WARN ("PARACADUTE RADIO: la radio si e' spostata da sola da " << e.from << " a " << e.to << " Hz, "
-            << (sdr ? "dove NBMODES aveva mandato l'SDR (" + m_nbmSdrDevice.toStdString () + "): non lo sposto piu', TX ferma e radio di nuovo su "
-                        + std::to_string (back) + " Hz"
+            << (sdr ? "dove NBMODES aveva mandato l'SDR (" + m_nbmSdrDevice.toStdString () + "): non lo sposto piu', TX ferma"
+                        + (returning ? " e la radio torna su " + std::to_string (back) + " Hz" : std::string {", la radio resta li'"})
                     : m_nbmGuardIgnore ? std::string {"l'operatore ha scelto di non fermarsi"}
                                        : std::string {"e non so chi la comanda: TX ferma"}));
   if (!sdr && m_nbmGuardIgnore) return;
@@ -86,16 +97,13 @@ void MainWindow::nbmRadioGuardAct (nbm::RadioGuard::Event const& e, Frequency ba
       if (!dll.isEmpty () && !dlls.contains (dll, Qt::CaseInsensitive))
         m_settings->setValue ("NBM/Sdr/HoldCenterDlls", dlls << dll);
     }
+  // come dopo un guasto (voce 651): la riaccende l'operatore, non l'Aggancio, Wait & Reply o l'Hound
+  if (nbmTxOnOrStarting ()) nbmFaultTxHold ();
+  else nbmCallArmHalt ();
   nbmMaHuntStop (tr ("the radio moved by itself"));
-  // i centri gia' partiti possono spostarla ancora: si riprova, ma non all'infinito
-  if (sdr && back && m_nbmGuardBacks < 3)
-    {
-      ++m_nbmGuardBacks;
-      nbmRadioGuardBack (back, away, 0);
-    }
+  if (returning) nbmRadioGuardBack (++m_nbmGuardSeq, 0);
 
   if (m_nbmRadioGuardBox) return;   // gia' aperto
-  nbmRadioGuardPackage ();
   auto const what = tr ("The radio moved by itself from %1 to %2 MHz.").arg (mhz (e.from), mhz (e.to));
   auto * box = new QMessageBox (this);
   m_nbmRadioGuardBox = box;
@@ -106,14 +114,16 @@ void MainWindow::nbmRadioGuardAct (nbm::RadioGuard::Event const& e, Frequency ba
   box->setWindowTitle (tr ("The radio moved by itself"));
   box->setText (what);
   box->setInformativeText (
-    (sdr ? tr ("The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. "
-               "If the second channel stays silent, turn off dual listening.").arg (mhz (back))
+    (returning ? tr ("The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. "
+                     "If the second channel stays silent, turn off dual listening.").arg (mhz (back))
+         : sdr ? tr ("The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.")
          : tr ("NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio."))
     + QStringLiteral ("\n\n")
     + tr ("The support package is being saved in:\n%1\n«Report…» opens an e-mail to IC8TEM: attach the package and send it.")
-        .arg (QDir::toNativeSeparators (m_nbmGuardZip)));
+        .arg (QDir::toNativeSeparators (nbmRadioGuardZip ())));
   auto * report = box->addButton (tr ("Report…"), QMessageBox::ActionRole);
-  QPushButton * go = sdr || !back ? nullptr : box->addButton (tr ("Back to %1 MHz").arg (mhz (back)), QMessageBox::ActionRole);
+  nbmRadioGuardPackage (report);
+  QPushButton * go = returning || !back ? nullptr : box->addButton (tr ("Back to %1 MHz").arg (mhz (back)), QMessageBox::ActionRole);
   QPushButton * ignore = sdr ? nullptr : box->addButton (tr ("Do not stop me again"), QMessageBox::ActionRole);
   if (ignore) ignore->setToolTip (tr ("Until NBMODES is closed"));
   box->setEscapeButton (box->addButton (QMessageBox::Close));
@@ -130,21 +140,40 @@ void MainWindow::nbmRadioGuardAct (nbm::RadioGuard::Event const& e, Frequency ba
 }
 
 // Appena la TX e' giu' la radio torna dov'era; se intanto l'operatore ha scelto un'altra frequenza vale la sua
-void MainWindow::nbmRadioGuardBack (Frequency back, Frequency away, int attempt)
+void MainWindow::nbmRadioGuardBack (unsigned seq, int attempt)
 {
-  QTimer::singleShot (attempt ? 500 : 1500, this, [this, back, away, attempt] {
-      if (m_closing || m_operatingFrequency.rx () != away) return;
-      if (!m_transmitting && g_iptt != 1 && requestNominalFrequencyChange (back, FrequencyRequestOrigin::User))
-        LOG_INFO ("PARACADUTE RADIO: radio rimandata su " << back << " Hz");
-      else if (attempt < 20) nbmRadioGuardBack (back, away, attempt + 1);
-      else LOG_WARN ("PARACADUTE RADIO: la radio non ha accettato il ritorno su " << back << " Hz");
+  QTimer::singleShot (attempt ? 500 : 1500, this, [this, seq, attempt] {
+      if (m_closing || seq != m_nbmGuardSeq) return;   // spostata di nuovo: c'e' un ritorno piu' recente
+      Frequency const back = m_nbmGuardBackTo;
+      bool const chosen = m_operatingFrequency.rx () != m_nbmGuardAway || m_operatingFrequency.snapshot ().pendingRx;
+      if (!chosen && (m_transmitting || g_iptt == 1 || !requestNominalFrequencyChange (back, FrequencyRequestOrigin::User)))
+        {
+          if (attempt < 20) return nbmRadioGuardBack (seq, attempt + 1);
+          LOG_WARN ("PARACADUTE RADIO: la radio non ha accettato il ritorno su " << back << " Hz");
+        }
+      else if (chosen) LOG_INFO ("PARACADUTE RADIO: intanto e' stata scelta un'altra frequenza, vale quella");
+      else LOG_INFO ("PARACADUTE RADIO: radio rimandata su " << back << " Hz");
+      m_nbmGuardBackTo = 0;
     });
 }
 
 // Lo stesso pacchetto che prepara il cane da guardia della finestra: senza password e senza copia della memoria
-void MainWindow::nbmRadioGuardPackage ()
+QString MainWindow::nbmRadioGuardZip ()
 {
-  if (!m_nbmGuardZip.isEmpty ()) return;   // uno per sessione
+  if (m_nbmGuardZip.isEmpty ())
+    {
+      auto dir = qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR");
+      if (dir.isEmpty ())
+        dir = QStandardPaths::isTestModeEnabled () ? m_config.temp_dir ().absolutePath () : nbm::support::defaultFolder ();
+      m_nbmGuardZip = QDir {dir}.filePath (nbm::support::fileName (QDateTime::currentDateTimeUtc ()));
+    }
+  return m_nbmGuardZip;
+}
+
+void MainWindow::nbmRadioGuardPackage (QPushButton * report)
+{
+  if (m_nbmGuardZipDone) return;   // uno per sessione
+  report->setEnabled (false);      // finche' non c'e' il file da allegare
   m_settings->sync ();
   nbm::support::Inputs in;
   in.iniPath = m_settings->fileName ();
@@ -153,16 +182,20 @@ void MainWindow::nbmRadioGuardPackage ()
   in.instance = QCoreApplication::applicationName ();
   in.testMode = QStandardPaths::isTestModeEnabled ();
   in.screens = nbm::support::screensText ();
-  auto dir = qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR");
-  if (dir.isEmpty ()) dir = in.testMode ? m_config.temp_dir ().absolutePath () : nbm::support::defaultFolder ();
-  auto const zip = m_nbmGuardZip = QDir {dir}.filePath (nbm::support::fileName (QDateTime::currentDateTimeUtc ()));
+  auto const zip = nbmRadioGuardZip ();
   // qualche secondo dopo: nel registro ci sono anche il blocco e il ritorno
-  QTimer::singleShot (5000, this, [in, zip] {
-      QtConcurrent::run ([in, zip] {
+  QTimer::singleShot (5000, this, [this, in, zip, report = QPointer<QPushButton> {report}] {
+      auto * watch = new QFutureWatcher<void> {this};
+      connect (watch, &QFutureWatcher<void>::finished, this, [this, watch, report] {
+          m_nbmGuardZipDone = true;
+          if (report) report->setEnabled (true);
+          watch->deleteLater ();
+        });
+      watch->setFuture (QtConcurrent::run ([in, zip] {
           QString error;
           if (nbm::support::create (zip, in, nbm::support::plan (in), &error)) LOG_INFO ("PARACADUTE RADIO: pacchetto per l'assistenza pronto");
           else LOG_WARN ("PARACADUTE RADIO: pacchetto per l'assistenza non scritto (" << error.toStdString () << ")");
-        });
+        }));
     });
 }
 

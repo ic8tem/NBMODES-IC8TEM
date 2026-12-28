@@ -146,13 +146,42 @@ private slots:
     for (int i = 0; i < 40; ++i)
       {
         qint64 const rx = 435640000 + i * 37, tx = 145965000 - i * 11;
-        g.commanded (t, tx);
+        g.commandedTx (t, tx, rx);
         g.commanded (t, rx);
+        QVERIFY (!g.reading (t + 50, tx, false));   // la radio dice l'altro VFO
         QVERIFY (!g.reading (t + 100, rx, false));
         QVERIFY (!g.reading (t + 300, tx, true));
         QVERIFY (!g.reading (t + 700, rx, false));
         t += 1000;
       }
+  }
+
+  // Fake It: in TX la radio sta sulla frequenza di TX, e dopo la dice ancora per un momento
+  void fake_it_is_quiet ()
+  {
+    Guard g;
+    qint64 t = 0;
+    for (int i = 0; i < 12; ++i)
+      {
+        g.commanded (t, 14074000);
+        QVERIFY (!g.reading (t + 100, 14074000, false));
+        g.commandedTx (t += 15000, 14078000, 14074000);
+        QVERIFY (!g.reading (t + 100, 14078000, true));
+        QVERIFY (!g.reading (t + 12000, 14078000, false));
+        QVERIFY (!g.reading (t + 12500, 14074000, false));
+        t += 15000;
+      }
+  }
+
+  // con lo split NBMODES manda la TX dietro a ogni lettura, anche a quella sbagliata
+  void the_split_does_not_hide_the_move ()
+  {
+    Guard g;
+    g.commanded (0, 3573000);
+    QVERIFY (!g.reading (100, 3573000, false));
+    g.sdrAsked (200, 3543000);
+    g.commandedTx (1300, 3543000, 3543000);
+    QCOMPARE (int (g.reading (1366, 3543000, false).kind), int (Kind::SdrMoved));
   }
 
   void a_reopened_radio_starts_again ()

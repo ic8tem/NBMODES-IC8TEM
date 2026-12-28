@@ -18646,6 +18646,7 @@ bool MainWindow::dispatchNominalFrequency (RigFrequency::Request const& request,
       nbmRefuse (
         tr ("Stop transmitting or tuning before changing the dial frequency."), 5000);
     }
+  if (accepted && request.path == RigFrequency::Path::Rx) m_nbmGuardAsked = request.target;   // voce 810
   // voce 499: solo un cambio mandato davvero alla radio sposta la banda di lavoro (a Monitor spento resta li')
   if (accepted && (monitoring || m_transmitting) && m_config.transceiver_online ())
     m_nbmBandKnobAskedMs = QDateTime::currentMSecsSinceEpoch ();

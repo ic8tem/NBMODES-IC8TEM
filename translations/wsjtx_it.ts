@@ -24420,6 +24420,11 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
     </message>
     <message>
         <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>La spostava il driver dell'SDR. NBMODES ha fermato la trasmissione e non sposta più l'SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
         <translation>NBMODES non lo ha chiesto e ha fermato la trasmissione. Controlla se un altro programma sta comandando la radio.</translation>
     </message>

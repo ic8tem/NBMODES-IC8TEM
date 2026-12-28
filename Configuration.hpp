@@ -711,9 +711,10 @@ public:
 
   // signals a change in one of the TransceiverState members
   Q_SIGNAL void transceiver_update (Transceiver::TransceiverState const&) const;
-  // IC8TEM-Claude (28/12, voce 810): frequenze vere della radio, senza transverter ne' correzioni, per il paracadute: quelle
-  // mandate (0 = nessuna) e quella letta, dopo transceiver_update
-  Q_SIGNAL void transceiver_commanded (qint64 rx, qint64 tx) const;
+  // IC8TEM-Claude (28/12, voce 810): frequenze vere della radio, senza transverter ne' correzioni, per il paracadute. Quella
+  // mandata (rx: dov'e' la ricezione in quel momento) e quella letta. La lettura esce prima di frequency_observation: chi la
+  // riceve risponde subito con la TX dello split, e la frequenza sbagliata sembrerebbe chiesta da noi
+  Q_SIGNAL void transceiver_commanded (qint64 hz, bool tx, qint64 rx) const;
   Q_SIGNAL void transceiver_read (qint64 rx, bool ptt) const;
   // NBMODES (voce 47): potenza RF letta dalla radio; available = false se la radio non la offre via CAT
   Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;

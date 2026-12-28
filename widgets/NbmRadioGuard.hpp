@@ -37,6 +37,7 @@ namespace nbm
     static constexpr qint64 kJumpHz = 3000;
     static constexpr qint64 kSdrMs = 15000;        // la DLL puo' ubbidire in ritardo
     static constexpr qint64 kKnobMs = 3000;        // manopola in movimento
+    static constexpr qint64 kAfterTxMs = 5000;     // la radio puo' dire ancora la frequenza di TX
     static constexpr qint64 kLeaveMs = 5000;       // via da sola entro 5 s dal comando
     static constexpr qint64 kLeaveWindowMs = 180000;
     static constexpr int kLeaves = 3;
@@ -44,13 +45,22 @@ namespace nbm
     static constexpr qint64 kBounceMs = 30000;
     static constexpr int kBounces = 6;         // due colpi avanti e indietro col tasto A/B li fa anche una mano
 
-    // NBMODES ha mandato alla radio questa frequenza (RX, TX, Doppler, split...)
+    // NBMODES ha mandato alla radio questa frequenza di ricezione (banda, Doppler...)
     void commanded (qint64 now, qint64 hz)
     {
       if (hz <= 0) return;
       asked_.push_back ({now, hz});
       while (asked_.size () > 2 && (asked_.size () > 64 || now - asked_.front ().ms > 30000)) asked_.pop_front ();
       left_ = false;
+    }
+
+    // e questa di trasmissione, con la ricezione su rx. Lo split la rimanda dietro a ogni lettura, a pochi kHz: fuori dalla TX
+    // vale solo se e' un'altra banda (satelliti, crossband), se no ogni fuga sembrerebbe chiesta da noi
+    void commandedTx (qint64 now, qint64 hz, qint64 rx)
+    {
+      if (hz <= 0) return;
+      askedTx_.push_back ({now, hz, std::llabs (hz - rx) >= kBounceHz});
+      while (askedTx_.size () > 2 && (askedTx_.size () > 64 || now - askedTx_.front ().ms > 30000)) askedTx_.pop_front ();
     }
 
     // NBMODES ha chiesto questo centro al ricevitore SDR, che non dovrebbe muovere la radio
@@ -73,11 +83,14 @@ namespace nbm
     Event reading (qint64 now, qint64 hz, bool tx)
     {
       if (hz <= 0) return {};
+      if (tx) txMs_ = now;
+      bool const nearTx = tx || (txMs_ && now - txMs_ <= kAfterTxMs);
       qint64 const before = last_;
       last_ = hz;
       if (!before || std::llabs (hz - before) <= kSameHz) return {};
       // chiesta da noi, anche se la radio ci arriva tardi o dice ancora quella di un momento prima
       for (auto const& a : asked_) if (std::llabs (hz - a.hz) <= kAskedHz) return {};
+      for (auto const& a : askedTx_) if ((nearTx || a.apart) && std::llabs (hz - a.hz) <= kAskedHz) return {};
 
       Event e {Kind::None, before, hz};
       for (auto const& s : sdr_)
@@ -119,6 +132,7 @@ namespace nbm
 
   private:
     struct Mark {qint64 ms; qint64 hz;};
+    struct TxMark {qint64 ms; qint64 hz; bool apart;};
 
     Event alone (Event e)
     {
@@ -129,7 +143,9 @@ namespace nbm
     }
 
     std::deque<Mark> asked_, sdr_, leaves_, bounces_;
+    std::deque<TxMark> askedTx_;
     qint64 last_ {0};
+    qint64 txMs_ {0};
     qint64 knobMs_ {0};
     bool left_ {true};     // gia' andata via dopo l'ultimo comando
   };
