@@ -22868,6 +22868,70 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>only in %1</source>
         <translation>yalnızca %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>telsiz kendiliğinden frekans değiştirdi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Telsiz kendiliğinden frekans değiştirdi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Telsiz kendiliğinden frekans değiştirdi: %1 → %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Frekansı SDR sürücüsü değiştiriyordu. NBMODES yayını durdurdu, artık SDR&apos;nin frekansını değiştirmiyor ve telsizi %1 MHz&apos;e geri getiriyor. İkinci kanal sessiz kalırsa çift dinlemeyi kapatın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Frekansı SDR sürücüsü değiştiriyordu. NBMODES yayını durdurdu ve artık SDR&apos;nin frekansını değiştirmiyor.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>Bunu NBMODES istemedi ve yayını durdurdu. Telsizi başka bir programın kontrol edip etmediğine bakın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Destek paketi şuraya kaydediliyor:
+%1
+«Bildir…» IC8TEM&apos;e bir e-posta açar: paketi ekleyip gönderin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Bildir…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Beni bir daha durdurma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>NBMODES kapatılana kadar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Bu dosyayı ekleyin: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>E-posta programı yok: paketi ic8tem@gmail.com adresine gönderin</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -22745,6 +22745,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>only in %1</source>
         <translation>רק ב-%1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>הרדיו שינה תדר מעצמו</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>הרדיו שינה תדר מעצמו</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>הרדיו שינה תדר מעצמו מ-‎%1 ל-‎%2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>מנהל ההתקן של ה-SDR הזיז אותו. NBMODES עצר את השידור, אינו מזיז עוד את ה-SDR ומחזיר את הרדיו ל-‎%1 MHz. אם הערוץ השני נשאר שקט, כבה את ההאזנה הכפולה.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>מנהל ההתקן של ה-SDR הזיז אותו. NBMODES עצר את השידור ואינו מזיז עוד את ה-SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES לא ביקש זאת, ועצר את השידור. בדוק אם תוכנה אחרת שולטת ברדיו.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>חבילת התמיכה נשמרת ב:
+%1
+«דווח…» פותח הודעת דוא״ל אל IC8TEM: צרף את החבילה ושלח.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>דווח…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>אל תעצור אותי שוב</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>עד לסגירת NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>צרף קובץ זה: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>אין תוכנת דוא״ל: שלח את החבילה אל ic8tem@gmail.com</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

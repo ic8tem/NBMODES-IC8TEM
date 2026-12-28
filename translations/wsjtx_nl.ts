@@ -22745,6 +22745,70 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>only in %1</source>
         <translation>alleen in %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>de radio is vanzelf van frequentie veranderd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>De radio is vanzelf van frequentie veranderd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>De radio is vanzelf van %1 naar %2 MHz gegaan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Het SDR-stuurprogramma verplaatste hem. NBMODES heeft de uitzending gestopt, verplaatst de SDR niet meer en zet de radio terug op %1 MHz. Blijft het tweede kanaal stil, zet dan dubbel luisteren uit.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Het SDR-stuurprogramma verplaatste hem. NBMODES heeft de uitzending gestopt en verplaatst de SDR niet meer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES heeft hier niet om gevraagd en heeft de uitzending gestopt. Controleer of een ander programma de radio bestuurt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Het ondersteuningspakket wordt opgeslagen in:
+%1
+«Melden…» opent een e-mail aan IC8TEM: voeg het pakket als bijlage toe en verstuur hem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Melden…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Stop mij niet meer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Tot NBMODES wordt gesloten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Voeg dit bestand als bijlage toe: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Geen e-mailprogramma: stuur het pakket naar ic8tem@gmail.com</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

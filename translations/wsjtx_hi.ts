@@ -22745,6 +22745,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>only in %1</source>
         <translation>केवल %1 में</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>रेडियो की आवृत्ति अपने आप बदल गई</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>रेडियो की आवृत्ति अपने आप बदल गई</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>रेडियो की आवृत्ति अपने आप %1 से %2 MHz हो गई।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>इसे SDR का ड्राइवर बदल रहा था। NBMODES ने प्रसारण रोक दिया है, अब SDR को नहीं बदलता और रेडियो को %1 MHz पर वापस ला रहा है। यदि दूसरा चैनल मौन रहे, तो दोहरा श्रवण बंद करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>इसे SDR का ड्राइवर बदल रहा था। NBMODES ने प्रसारण रोक दिया है और अब SDR को नहीं बदलता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES ने यह नहीं माँगा था और प्रसारण रोक दिया है। जाँचें कि कोई दूसरा प्रोग्राम रेडियो को नियंत्रित तो नहीं कर रहा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>support पैकेज यहाँ सहेजा जा रहा है:
+%1
+«रिपोर्ट करें…» IC8TEM के लिए ई-मेल खोलता है: पैकेज संलग्न करें और भेजें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>रिपोर्ट करें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>मुझे फिर न रोकें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>NBMODES बंद होने तक</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>यह फ़ाइल संलग्न करें: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>कोई ई-मेल प्रोग्राम नहीं: पैकेज ic8tem@gmail.com पर भेजें</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
