@@ -21070,6 +21070,9 @@ void MainWindow::nbmApplySdrConfig (bool restart)
     }
   m_nbmSdrBackend = c["backend"].toString ();
   m_nbmSdrDevice = c["device"].toString ();
+  // voce 810: DLL che il paracadute ha visto muovere la radio
+  c["extioHoldCenter"] = m_nbmSdrBackend == QLatin1String ("extio")
+    && m_settings->value ("NBM/Sdr/HoldCenterDlls").toStringList ().contains (QFileInfo {m_nbmSdrDevice}.completeBaseName (), Qt::CaseInsensitive);
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
   c["angelApi"] = m_settings->value ("NBM/Sdr/AngelApi", "127.0.0.1:8091").toString ();   // popup 9: SDRangel
   c["angelUdp"] = m_settings->value ("NBM/Sdr/AngelUdp", 9998).toInt ();
@@ -21411,6 +21414,8 @@ void MainWindow::nbmSdrDialog ()
   m_settings->setValue ("NBM/Sdr/Enabled", enabled->isChecked ());
   m_settings->setValue ("NBM/Sdr/Backend", backend->currentData ());
   m_settings->setValue ("NBM/Sdr/Device", device->text ());
+  // voce 810: scelta confermata dall'operatore, il centro si riprova a chiedere. Se la DLL muove ancora la radio si ferma al primo colpo
+  m_settings->remove ("NBM/Sdr/HoldCenterDlls");
   m_settings->setValue ("NBM/Sdr/CenterHz", center->value () * 1e6);
   m_settings->setValue ("NBM/Sdr/Rate", rate->currentData ());
   m_settings->setValue ("NBM/Sdr/LoOffsetHz", lo->value () * 1e6);

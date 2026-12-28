@@ -1863,6 +1863,12 @@ target_include_directories (test_nbm_wheel_guard PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wheel_guard Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_wheel_guard COMMAND test_nbm_wheel_guard)
 set_tests_properties (test_nbm_wheel_guard PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (28/12, voce 810, IK0NHT): paracadute, la radio che si sposta da sola (widgets/NbmRadioGuard.hpp)
+add_executable (test_nbm_radio_guard test_nbm_radio_guard.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmRadioGuard.hpp)
+target_include_directories (test_nbm_radio_guard PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_radio_guard Qt5::Test)
+add_test (NAME test_nbm_radio_guard COMMAND test_nbm_radio_guard)
+set_tests_properties (test_nbm_radio_guard PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (28/12, voce 802, DK5EW): la rotella sulla frequenza non torna indietro con la radio lenta
 # (widgets/NbmWheelDial.hpp)
 add_executable (test_nbm_wheel_dial test_nbm_wheel_dial.cpp

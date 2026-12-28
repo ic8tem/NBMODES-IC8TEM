@@ -11277,6 +11277,7 @@ void Configuration::impl::send_transceiver (MODE mode)
       radio_mode_policy_.prepare (sequence);
       notify_mode_control (previous);
     }
+  Q_EMIT self_->transceiver_commanded (qint64 (command.frequency ()), qint64 (command.tx_frequency ()));   // voce 810
   Q_EMIT set_transceiver (command, sequence);
 }
 
@@ -11831,6 +11832,7 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
       Q_EMIT self_->transceiver_update (reported_state);
       if (generation == frequency_adapter_.generation ())
         {
+          if (state.online ()) Q_EMIT self_->transceiver_read (qint64 (state.frequency ()), state.ptt ());   // voce 810
           auto const activity_after = frequency_change_activity ();
           if (activity_before.rigPtt != activity_after.rigPtt || activity_before.rigTune != activity_after.rigTune)
             frequency_adapter_.resume_deferred ();

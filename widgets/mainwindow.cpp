@@ -1904,6 +1904,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   nbmCatPortSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita
+  nbmRadioGuardSetup ();   // IC8TEM-Claude (28/12, voce 810): paracadute, la radio che si sposta da sola
   nbmIniBackupSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono
   nbmPileupTestSetup ();   // IC8TEM-Claude (18/12, voce 499): misura del pile-up, solo nelle prove
   // IC8TEM-Claude (17/12, voce 485, tester IW2DNI, SunSDR + ExpertSDR3; decisione di IC8TEM via sessione generale: se
@@ -16973,6 +16974,7 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
 void MainWindow::handle_transceiver_closing (bool failed)
 {
   m_nbmSpotWatch.closed ();   // voce 579: alla prossima apertura decide la radio
+  m_nbmRadioGuard.offline ();   // voce 810
   m_nbmWsprDialKnown = false;
   nbmClearAlert (QStringLiteral ("txforeign"));   // voce 509: radio chiusa, il suo «finito» puo' non arrivare
   // voce 485: radio chiusa, i tentativi del TCI sono finiti (se e' un guasto riprova la riconnessione del CAT, voce 31)

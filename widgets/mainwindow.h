@@ -65,6 +65,7 @@ namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class Mshv
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 #include "NbmSensAuto.hpp"   // voce 746
+#include "NbmRadioGuard.hpp"   // voce 810
 #include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
 #include "widgets/NbmFt8Light.hpp"   // voce 742
 
@@ -2641,6 +2642,20 @@ private:
   void nbmUdpLogOwn (QByteArray const& adif);
   void nbmUdpLogUpload (nbm::udplog::Qso const& q);   // QRZ, Club Log, Cloudlog, eQSL
   void nbmAdifOut (QByteArray const& adif);
+  // voce 810 (widgets/mainwindow_v810.cpp): paracadute, la radio che si sposta da sola
+  nbm::RadioGuard m_nbmRadioGuard;
+  QPointer<QMessageBox> m_nbmRadioGuardBox;
+  Frequency m_nbmGuardGood {0};     // frequenza a video dell'ultima lettura regolare
+  int m_nbmGuardBacks {0};          // ritorni dopo un blocco, al piu' tre
+  bool m_nbmGuardIgnore {false};    // l'operatore non vuole piu' avvisi in questa sessione
+  QString m_nbmGuardZip;            // pacchetto preparato, uno per sessione
+  void nbmRadioGuardSetup ();
+  void nbmRadioGuardRead (qint64 hz, bool tx);
+  void nbmRadioGuardAct (nbm::RadioGuard::Event const& e, Frequency back);
+  void nbmRadioGuardBack (Frequency back, Frequency away, int attempt);
+  void nbmRadioGuardPackage ();
+  void nbmRadioGuardMail (QString const& what);
+  void nbmRadioGuardCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_radio_guard)
   // voce 805 (IZ8ESX, widgets/mainwindow_v805.cpp): i miei QSO nuovi anche in fondo all'ADIF dell'altro programma
   struct NbmOtherAdif;
   std::shared_ptr<NbmOtherAdif> m_nbmOtherAdif;   // vuoto finche' non serve
