@@ -46,6 +46,7 @@
 #include "widegraph.h"
 #include "NbmBandVisibility.hpp"
 #include "NbmDxped.hpp"
+#include "models/Bands.hpp"
 #include "logbook/NbmLists.hpp"
 #include "Decoder/decodedtext.h"
 
