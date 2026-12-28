@@ -328,10 +328,11 @@ void MainWindow::nbmMenuTree ()
       // la copia si rimette al prossimo avvio: si chiude per la strada di sempre, con le sue domande
       if (QDialog::Accepted == d.exec ()) QTimer::singleShot (0, this, [this] {close ();});
     });
+  nbmFullCopyInstall ();   // voce 798
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
                         ui->menuSave->menuAction (), act ("nbmActSdrSource"), SEP,
                         fileLog->menuAction (), fileLists->menuAction (), fileVerbose->menuAction (), SEP,
-                        act ("nbmActImportSettings"), iniDays, act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
+                        act ("nbmActImportSettings"), iniDays, act ("nbmActFullCopy"), act ("nbmActFullCopyRestore"), act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
                         ui->actionExit});
 
   // ---- Vista ----

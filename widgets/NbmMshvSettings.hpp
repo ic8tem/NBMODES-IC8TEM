@@ -122,7 +122,7 @@ namespace nbm
     // Le password e le chiavi dei servizi non escono mai dal PC: il file si puo' passare a un altro operatore.
     inline bool isSecretKey (QString const& key)
     {
-      static QRegularExpression const re {QStringLiteral ("(passw(or)?d|(^|/)pass$|pwd|api.?key|token|secret|credential|cookie)"),
+      static QRegularExpression const re {QStringLiteral ("(passw(or)?d|(^|/)pass$|pwd|api.?key|token|otp.?seed|secret|credential|cookie)"),
                                           QRegularExpression::CaseInsensitiveOption};
       return re.match (key).hasMatch ();
     }

@@ -242,6 +242,7 @@ void MainWindow::nbmUdpLogUpload (nbm::udplog::Qso const& q)
       m_nbmLogUpload->setMyCall (m_config.my_callsign ());
       m_nbmLogUpload->submit (QString::fromLatin1 (q.record));
     }
+  nbmLotwSubmit (QString::fromLatin1 (q.record), {});   // voce 797
   if (m_config.cloudlog_enabled ())
     {
       if (m_nbmWavelogQueue) m_nbmWavelogQueue->submit (q.record);

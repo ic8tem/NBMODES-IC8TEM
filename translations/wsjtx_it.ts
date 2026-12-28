@@ -3573,6 +3573,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Entrando in MSK144, FSK441, JT6M, JTMS o ISCAT, NBMODES manda alla radio il comando per spegnere l&apos;AGC (Hamlib: IC-7300, IC-9700, IC-7610 e le altre radio che lo accettano). Non spuntata: compare invece un promemoria, se non hai spuntato «Non mostrare più». Stessa scelta del pulsante «Spegni l&apos;AGC via CAT» di quel promemoria.</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Manda i QSO a LoTW da solo</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>I QSO li firma TQSL e partono insieme, al massimo una volta ogni 30 minuti. Se non riesce compare un avviso e i QSO restano in coda</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -4097,6 +4105,14 @@ Errore: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Questa riga è del profilo usato prima: si prende solo il nominativo, non si trasmette niente.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. Nobody else was heard on this frequency in the last minutes.</source>
+        <translation>&lt;...&gt; è un nominativo lungo non ancora letto per intero. Su questa frequenza, negli ultimi minuti, non c&apos;è un nominativo sicuro da proporre.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; potrebbe essere %1, letto per intero a %2 Hz alle %3. È solo un&apos;indicazione dalla frequenza: non si usa mai per chiamare o per il log.</translation>
     </message>
 </context>
 <context>
@@ -33785,6 +33801,22 @@ Il PTT passa dal CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>errore TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>file accettato, Club Log lo elabora in qualche minuto</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>gli stessi QSO erano già stati mandati nei giorni scorsi</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>troppi invii: aspetta %1 minuti e riprova</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>manca il nominativo</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -33832,6 +33864,18 @@ Il PTT passa dal CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log ha rifiutato i QSO di %1: controlla che il nominativo sia nel tuo account o le credenziali (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>manca il tuo nominativo nelle Impostazioni</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>token rifiutato, si usano e-mail e password: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>è un token «Test mode», non registra niente: creane uno normale</translation>
     </message>
 </context>
 <context>
@@ -40658,6 +40702,184 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>Lines to show</source>
         <translation>Righe da mostrare</translation>
     </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>La copia in attesa non si toglie: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Token di Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Token di Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Manca il portachiavi del sistema: il token di Club Log non si può conservare</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Crea il token su clublog.org, Settings › API, e incollalo qui (comincia per cl_). Sostituisce e-mail, password e chiave API, ed è lo stesso token usato per lo stato DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>C&apos;è già un token salvato. Lascia vuota la casella per toglierlo e tornare a e-mail, password e chiave API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Lascia vuota la casella per usare e-mail, password e chiave API come prima.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Token di Club Log tolto</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Non sembra un token di Club Log: deve cominciare per cl_ e non avere spazi.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Token di Club Log salvato nel portachiavi del sistema</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Il token di Club Log non è stato salvato</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: invio non riuscito</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>L&apos;invio automatico a LoTW non è riuscito.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Manda i QSO a LoTW da solo (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Copia completa in un file…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Rimetti una copia completa…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Copia completa</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Copia completa in un file</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Rimetti una copia completa</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Copia completa (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>La copia completa non è stata rimessa: %1.
+
+Impostazioni e log sono quelli di prima.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Impostazioni, log e liste della copia completa sono al loro posto (%1 file).
+
+Prima di trasmettere controlla radio, porte e scheda audio nelle Impostazioni: su un altro PC possono avere altri nomi. Password, chiavi e token non sono nella copia: vanno rimessi.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO che c&apos;erano solo su questo PC sono rimasti nel log.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>I file di prima sono in %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Scrivo la copia completa…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>La copia completa non è stata fatta: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Copia completa pronta:
+%1
+
+Sull&apos;altro PC installa NBMODES, poi File › Rimetti una copia completa.
+
+Contiene dati personali (nominativo, locatore, contatti, log, impostazioni): non darla ad altri. Password, chiavi e token non ci sono.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Alcuni QSO aspettano ancora di partire per i log in rete: restano su questo PC, lascia che li mandi prima di abbandonarlo.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>C&apos;è già una copia completa che aspetta il prossimo avvio. La dimentico e tengo impostazioni e log di adesso?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Controllo la copia completa…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Questo file non si può usare: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Rimetto la copia completa del %1 (%2 file)?
+
+Impostazioni e liste di questo PC vengono sostituite. I QSO che ci sono solo nel log di questo PC restano, e i file di prima vanno in una cartella a parte.
+
+Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Chiudi NBMODES e rimettila</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>La copia non si scrive nella cartella dei dati: non è cambiato niente.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>L&apos;asterisco vale per qualsiasi carattere: K1* nasconde tutti i nominativi che cominciano per K1, *XYZ quelli che finiscono per XYZ. Servono almeno due lettere o cifre.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: troppo largo, nasconderebbe quasi tutti. Con l&apos;asterisco scrivi almeno due lettere o cifre.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::listen::Block</name>
@@ -42547,6 +42769,22 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Quanto si sposta il segnale in ogni passaggio di un aereo e quale Max Drift serve al Q65.</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Il token che crei in Club Log: sostituisce e-mail, password e chiave API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL firma i QSO e li manda a LoTW insieme, al massimo una volta ogni 30 minuti. Un avviso se non riesce.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Mette impostazioni, log e liste in un file solo, per passare a un altro PC. Le password restano fuori.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Rimette impostazioni, log e liste da una copia completa, al prossimo avvio.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -43904,6 +44142,88 @@ NBMODES adesso si chiude: riaprilo e le ritrovi. Quelle di adesso si conservano 
     <message>
         <source>Leave it as it is</source>
         <translation>Lascia com&apos;è</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>manca la posizione di stazione di TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL ha saltato dei QSO fuori dalle date del certificato: %1. Sono conservati in %2: mandali a mano dopo averlo rinnovato.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL non ha finito in 5 minuti: forse il certificato chiede una password</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO di %1 non mandato a LoTW: la posizione di stazione di TQSL è di %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL non trovato</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>non riesco a scrivere il file temporaneo</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>errore di TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO firmati e mandati a LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: alcuni QSO saltati da TQSL (già mandati, o fuori dalle date del certificato)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. I QSO restano in coda e NBMODES riprova da solo.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. I QSO restano in coda: ripartono quando spegni e riaccendi la voce, o al prossimo avvio.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>il file delle impostazioni non si legge</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 non si legge</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>il file non si scrive</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>non è una copia completa fatta da NBMODES, oppure è rovinata</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>il file non si legge</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 non si copia</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 non si scrive</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>le impostazioni non si scrivono</translation>
     </message>
 </context>
 </TS>

@@ -142,6 +142,7 @@
 #include "widgets/NbmSplashRule.hpp"   // IC8TEM-Claude 17/12, voce 489: una volta a ogni versione
 #include "widgets/NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude 18/12, voce 499: copia di sicurezza del .ini
+#include "widgets/NbmFullCopy.hpp"   // IC8TEM-Claude 28/12, voce 798: copia completa in un file
 #include "widgets/NbmUpdateRestart.hpp"   // IC8TEM-Claude 20/12, voce 546: riavvio dopo l'aggiornamento
 #include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude 22/12, voce 650: --config e --rig-name
 #include "widgets/NbmIqPrograms.hpp"   // voce 650: riavvio se la radio di prima resta bloccata
@@ -1602,7 +1603,9 @@ int main(int argc, char *argv[])
       // Revisione: con -r il blocco dell'istanza si guarda solo piu' sotto; se e' ancora tenuto (copia vecchia viva) il
       // .ini non si giudica ne' si riscrive adesso: la copia resta per l'avvio dopo
       bool nbm_upd_lock_busy = false;
-      if (!nbm_ini_path.isEmpty () && (QFileInfo::exists (nbm::updrestart::settingsBackupPath (nbm_ini_path))
+      auto const nbm_data_path = QStandardPaths::writableLocation (QStandardPaths::DataLocation);
+      bool const nbm_copy_waiting = !nbm_ini_path.isEmpty () && QFileInfo::exists (nbm::fullcopy::pendingPath (nbm_data_path));
+      if (!nbm_ini_path.isEmpty () && (nbm_copy_waiting || QFileInfo::exists (nbm::updrestart::settingsBackupPath (nbm_ini_path))
                                        || nbm::inibackup::restorePending (nbm_ini_path)))
         {
           QLockFile peek {QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}
@@ -1627,6 +1630,18 @@ int main(int argc, char *argv[])
                       << (nbm_update_restart.active ? " (riavviato dallo script, dalla " + nbm_update_restart.from.toStdString ()
                                                       + " alla " + nbm_update_restart.to.toStdString () + ")" : std::string {})
                       << ": " << nbm::updrestart::recoverText (upd.what));
+          // IC8TEM-Claude (28/12, voce 798): copia completa scelta in File › «Rimetti una copia completa…»: qui log e liste; il .ini
+          // lo prepara e lo rimette applyRestore, subito sotto
+          if (nbm_copy_waiting)
+            {
+              auto& copy = nbm::fullcopy::lastResult ();
+              copy = nbm::fullcopy::applyPending (nbm_data_path, nbm_ini_path, QDir::homePath ());
+              if (copy.restored)
+                LOG_WARN ("Copia completa: rimessi " << copy.files << " file, " << copy.qsosKept << " QSO di questo PC tenuti nel log; quelli di prima in "
+                          << copy.keptIn.toStdString ());
+              else if (copy.asked)
+                LOG_ERROR ("Copia completa NON rimessa: " << copy.error.toStdString ());
+            }
           // IC8TEM-Claude (23/12, voce 739, IC8TEM: «Sì, ultimi 7 giorni»): copia scelta in File › «Impostazioni dei giorni
           // scorsi…». Per ultima: la scelta dell'operatore vince sui recuperi automatici qui sopra
           auto const daily = nbm::inibackup::applyRestore (nbm_ini_path);
@@ -1699,7 +1714,7 @@ int main(int argc, char *argv[])
 #endif
           for (auto const * key : {"NBM/Late/On", "NBM/Late/Mshv", "NBM/Ft8Activity",
                                    "NBM/Activity/On", "NBM/PskUnderline", "NBM/Rotor/On", "NBM/Upload/Qrz",
-                                   "NBM/Upload/ClubLog", "NBM/AS/On", "NBM/Update/Enabled",
+                                   "NBM/Upload/ClubLog", "NBM/Upload/Lotw", "NBM/AS/On", "NBM/Update/Enabled",
                                    "NBM/Cluster/Connected", "NBM/JtdxParallel", "NBM/Sdr/Enabled"})
             st->setValue (key, false);
           st->setValue ("NBM/CollaudoInit", true);

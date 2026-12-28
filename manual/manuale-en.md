@@ -3168,6 +3168,10 @@ In 1.11.0 the multithreaded FT8 decoder has an extra memory for **compound calls
 default, with no menu item): on 15 minutes of real audio it gave 76 more lines and 6 fewer than 1.10.0, with the same
 CPU.
 
+Resting the mouse on **<...>** (item 799, from 1.17, FT8 and FT4) a tooltip says who it may be: the long callsign heard in full on the
+same frequency (within 3 Hz) in the last 5 minutes. With two candidates it says nothing. It is only a hint: it does not
+change the line and is never used to call or to log.
+
 The **<...> calls** filter (Filters window, see below) hides lines with unresolved callsigns, which you could not answer anyway.
 
 ## Noise and interference
@@ -3350,6 +3354,8 @@ At the top the **Filters on** pill. Then:
    - **Hide**: the line is not shown; in addition the **not on LoTW** pill;
    - **Ignore**: the line is shown, but the automatic answer (W&P, «CQ:») does not pick it. It applies in all modes; details in the **[Wait and Pounce manual](manual_wp-en.html)**;
    - **Highlight**: the line is shown highlighted; in addition the **whitelist** pill.
+   In the **ignore list** an asterisk works (item 800, from 1.17): `K1*` leaves out every callsign that starts with K1, `*XYZ`
+   those that end with XYZ. At least two letters or digits are needed: a wider line is reported and leaves nobody out.
 6. **Hide messages** (as in JTDX): **free text**, **contest** (CQ FD/RU/TEST and contest exchanges), **telemetry**; and in the row below **<...> calls** (unresolved callsign, you cannot answer), **unknown DXCC** (often false decodes), **only CQ/RR73/73** (who is free now or soon).
 7. **worked today also counts for yesterday (UTC)**.
 8. **Territories**: up to four territories to hide or highlight. Write the name as you read it at the right of the line in Band Activity («U.S.A.», «EU Russia», «Germany») or one of its words. Since 1.13.0 capital letters do not matter and the full name works too («United States», «European Russia»).
@@ -5516,6 +5522,8 @@ programs.
 
 - **Upload each QSO to QRZ Logbook**;
 - **Upload each QSO to Club Log**;
+- **Club Log token…** (item 796, from 1.17);
+- **Send the QSOs to LoTW by itself (TQSL)** (item 797, from 1.17);
 - **Club Log DXCC status and Telegram alerts…** (see further on).
 
 ### Steps
@@ -5526,6 +5534,31 @@ programs.
 3. The credentials stay in the **system keychain** (on Windows, Credential Manager), never in the settings file. Without a
    keychain they are valid only for the session.
 4. From then on every logged QSO is sent by itself. The status bar shows the result («Log upload Club Log: ok»).
+
+### Club Log with the token
+
+Instead of e-mail, password and API key you can use a **token** (item 796). On clublog.org open *Settings › API* and create it
+(it starts with `cl_`), then paste it in **Club Log token…**. It is kept in the system keychain. To remove it open the item
+again, leave the box empty and press OK: e-mail, password and API key are used again. A «Test mode» token logs nothing:
+NBMODES notices, stops and tells you.
+
+It is the same token of the **Club Log DXCC status**: if you already entered it there, the QSOs already go with the token. If
+that token cannot send QSOs but e-mail, password and API key are there, NBMODES uses those. If Club Log asks to wait, the
+queue waits for the whole time it says.
+
+### LoTW by itself
+
+With **Send the QSOs to LoTW by itself (TQSL)** (item 797, off by default; also in *Settings › Log and LoTW*) new QSOs go to
+LoTW by themselves:
+
+- TQSL must already be installed, with the certificate. When you turn the item on NBMODES asks for the TQSL station location;
+- they are sent together, at most once every 30 minutes, and an upload never starts during TX or decoding; the waiting ones are in `lotw-in-coda.adi` and are not lost if you
+  close the program;
+- if it fails a warning appears that does not block the window. Without network NBMODES retries by itself; if TQSL refuses,
+  the queue stays still until you turn the item off and on, or until the next start;
+- the location is for one callsign only: QSOs made with another one (for example /P) are not sent, and the status bar says so;
+- if the certificate has a password TQSL asks for it every time: after 5 minutes without an answer NBMODES gives up and warns;
+- the QSOs that TQSL skips (already sent, or outside the dates of the certificate) are kept in `lotw-saltati.adi`.
 
 ### How the queue works
 
@@ -5812,6 +5845,7 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 - **Who turns transmission on again after a fault** (item 651, after 1.12.0). If transmission was on and a fault (sound card, radio, no receive audio, window not responding) or standby turned it off, you turn **Enable Tx** on again yourself. Until then the Wait features, Hound mode and call lock do not answer by themselves, and a reply from JTAlert or GridTracker selects the callsign without transmitting. The red **Transmission stopped** box says so: «TX stays off until you press Enable Tx: a fault or standby had stopped it». If you arm call lock or **DX Call** (Wait & Call) after the fault, NBMODES answers by itself again as always.
 - **Safety copy of the .ini** (item 499): NBMODES keeps a copy of the last healthy settings file (`.ini.lastgood`). If at start the file is empty, cut or damaged, it puts the copy back, keeps the damaged one with a name ending in `.rovinato-<date>` and warns you.
 - **Settings of the past days** (item 739, from 1.14): NBMODES keeps a copy of the settings for each of the last 7 days you used it. With **☰ › File › Settings of the past days…** choose the day and press **Go back to this day…**: NBMODES closes, and when you open it again you find the radio, audio, profiles and options of that day. The log and ALL.TXT are not touched. The settings you had before stay in the same list, so you can go back to those too.
+- **Full copy in one file** (item 798, from 1.17), to change PC: **☰ › File › Full copy in one file…** puts settings, log and lists in a `.zip` file. On the other PC install NBMODES and choose **Put back a full copy…**: the program closes, and when you open it again you find everything. The QSOs that were only on that PC stay in the log, and the files of before go into a folder `prima-della-copia-<date>`. Before transmitting check radio, ports and sound card. Passwords, keys and tokens are not in the copy: enter them again. The file holds personal data (callsign, locator, contacts, log): do not share it. ALL.TXT and the WAV files are not there.
 
 ### Memory, radio and log
 

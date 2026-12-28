@@ -123,7 +123,7 @@ namespace nbm
 
   bool ZipWriter::isOpen () const {return ok_;}
 
-  bool ZipWriter::add (QString const& name, QByteArray const& data)
+  bool ZipWriter::add (QString const& name, QByteArray const& data, bool store)
   {
     if (!ok_) return false;
     Entry e;
@@ -138,7 +138,7 @@ namespace nbm
     // in mezzo c'e' il deflate «grezzo» che vuole lo zip
     QByteArray body;
     e.method = 0;
-    if (data.size () > 64)
+    if (!store && data.size () > 64)
       {
         auto const z = qCompress (data, 6);
         if (z.size () > 10 && z.size () - 10 < data.size ())

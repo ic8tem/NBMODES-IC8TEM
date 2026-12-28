@@ -1,4 +1,5 @@
 #include "NbmAddressedToMe.hpp"
+#include "NbmHashGuess.hpp"   // voce 799
 #include "displaytext.h"
 #include "NbmSmallMore.hpp"
 #include "NbmJtdxLine.hpp"
@@ -851,6 +852,33 @@ bool DisplayText::viewportEvent (QEvent * e)
           else if (st & 128)
             warn = tr ("⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two "
                        "callsigns is often noise. It is only marked, never removed: check it before answering.");
+        }
+      // IC8TEM-Claude (28/12, voce 799, idea vista in Signal DX di K9CJS): sopra un mittente «<...>» il fumetto dice chi c'e' forse
+      // dietro (NbmHashGuess.hpp). Solo testo del fumetto: riga, DX Call, messaggi e log non cambiano
+      int const hashAt = nbm::hashguess::senderPosition (b.text ());
+      if (hashAt >= 0)
+        {
+          QTextCursor c {b};
+          c.setPosition (b.position () + hashAt);
+          int const left = cursorRect (c).left ();
+          c.setPosition (b.position () + hashAt + nbm::hashguess::unresolved ().size ());
+          QRect const r = cursorRect (c);
+          QRect const area {QPoint {left - 2, r.top ()}, QPoint {r.left () + 2, r.bottom ()}};
+          if (area.contains (he->pos ()))
+            {
+              QStringList lines;
+              auto first = b;
+              int at = 0;
+              while (at < nbm::hashguess::kMaxLines && first.previous ().isValid ()) {first = first.previous (); ++at;}
+              for (auto x = first; x.isValid () && lines.size () <= at + nbm::hashguess::kMaxLines; x = x.next ()) lines << x.text ();
+              auto const g = nbm::hashguess::guess (lines, at);
+              auto const text = g.call.isEmpty ()
+                ? tr ("<...> is a long callsign not heard in full yet. Nobody else was heard on this frequency in the last minutes.")
+                : tr ("<...> may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.")
+                    .arg (g.call).arg (g.hz).arg (QTime {0, 0}.addSecs (g.secs).toString (QStringLiteral ("HH:mm:ss")));
+              QToolTip::showText (he->globalPos (), "<qt>" + text.toHtmlEscaped () + "</qt>", viewport (), area);
+              return true;
+            }
         }
       // voce 109: sopra una riga tagliata il fumetto mostra la riga intera (e la spiegazione del ⚠, che puo' essere
       // fuori dal taglio)

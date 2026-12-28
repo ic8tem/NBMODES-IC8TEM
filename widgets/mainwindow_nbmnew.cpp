@@ -262,8 +262,12 @@ void MainWindow::nbmSetupNewFeatures ()
         auto const svc = nbm::LogUpload::service (nbm::LogUpload::Service::ClubLog);
         // IC8TEM-Claude (10/12, voce 152): credenziali richieste anche dopo un rifiuto di Club Log (403), prima di
         // accendere; l'e-mail gia' salvata si ripropone
-        if (on && (m_nbmLogUpload->credentialsRefused (nbm::LogUpload::Service::ClubLog)
-                   || nbm::keychain::load (svc, "email").isEmpty ()))
+        // IC8TEM-Claude (28/12, voce 796): col token niente e-mail, password e chiave API. Chi non ha ancora niente parte dal token:
+        // per i programmi nuovi Club Log non da' piu' le chiavi API; lasciandolo vuoto resta la strada di prima
+        bool const refused = m_nbmLogUpload->credentialsRefused (nbm::LogUpload::Service::ClubLog);
+        bool const hasToken = !nbm::keychain::load (svc, "api-token").isEmpty ();
+        if (on && (hasToken ? refused : nbm::keychain::load (svc, "email").isEmpty ())) nbmClubLogToken ();
+        if (on && nbm::keychain::load (svc, "api-token").isEmpty () && (refused || nbm::keychain::load (svc, "email").isEmpty ()))
           {
             bool ok = false;
             auto const email = QInputDialog::getText (this, tr ("Club Log"), tr ("Club Log e-mail:"), QLineEdit::Normal,
@@ -275,6 +279,14 @@ void MainWindow::nbmSetupNewFeatures ()
         m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, on);
       });
     sub->addAction (club);
+    auto * token = new QAction {tr ("Club Log token…"), this};
+    token->setObjectName (QStringLiteral ("nbmActClubLogToken"));
+    connect (token, &QAction::triggered, this, [this] {
+        nbmClubLogToken ();
+        if (m_nbmLogUpload->enabled (nbm::LogUpload::Service::ClubLog)) m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, true);
+      });
+    sub->addAction (token);
+    nbmLotwInstall (sub);   // voce 797
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addMenu (sub);
   }
 

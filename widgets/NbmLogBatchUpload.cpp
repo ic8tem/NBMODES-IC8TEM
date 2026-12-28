@@ -2,6 +2,8 @@
 #include "widgets/NbmLogBatchUpload.hpp"
 #include "widgets/NbmKeychain.hpp"
 #include "widgets/NbmLogUpload.hpp"
+#include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -122,6 +124,10 @@ namespace nbm
   void LogBatchUpload::clubLog (QStringList const& records, QString const& myCall, QWidget * dialog)
   {
     auto const svc = LogUpload::service (LogUpload::Service::ClubLog);
+    auto const stored = LogUpload::storedCredentials (LogUpload::Service::ClubLog);
+    if (!stored.token.isEmpty () && tokenRefused_ != stored.token) {clubLogToken (records, myCall, stored.token); return;}
+    // nelle prove mai le password vere ne' il Club Log vero
+    if (QStandardPaths::isTestModeEnabled ()) {Q_EMIT finished (name (Target::ClubLog), false, tr ("credentials missing")); return;}
     auto const email = secret (svc, "email", tr ("Club Log e-mail:"), false, dialog);
     auto const pass = email.isEmpty () ? QString {} : secret (svc, "password", tr ("Club Log password:"), true, dialog);
     auto const api = pass.isEmpty () ? QString {} : secret (svc, "api-key", tr ("Club Log application API key:"), true, dialog);
@@ -134,6 +140,59 @@ namespace nbm
         bool const ok = http == 200;
         LOG_INFO ("INVIO LOG a gruppo Club Log: HTTP " << http << " " << body.left (160).toStdString ());
         Q_EMIT finished (name (Target::ClubLog), ok, body.left (200));
+      });
+  }
+
+  // IC8TEM-Claude (28/12, voce 796): lo stesso gruppo con l'interfaccia nuova: un file ADIF per il log del nominativo. Mai il campo
+  // «clear», che cancellerebbe il log intero. 202 = accettato, Club Log lo elabora dopo; 409 = lo stesso file gia' mandato da poco
+  void LogBatchUpload::clubLogToken (QStringList const& records, QString const& myCall, QString const& token)
+  {
+    auto const who = name (Target::ClubLog);
+    auto const call = myCall.trimmed ().toUpper ();
+    if (call.isEmpty ()) {Q_EMIT finished (who, false, tr ("callsign missing")); return;}
+    if (slowSince_.isValid () && slowSince_.elapsed () < slowMs_)
+      {
+        Q_EMIT finished (who, false, tr ("too many uploads: wait %1 minutes and try again").arg ((slowMs_ - slowSince_.elapsed ()) / 60000 + 1));
+        return;
+      }
+    // regola di Club Log: una richiesta rifiutata non si rimanda uguale
+    auto const print = QCryptographicHash::hash ((token + '\n' + call + '\n' + records.join ('\n')).toUtf8 (), QCryptographicHash::Sha256);
+    if (refused_.contains (print)) {Q_EMIT finished (who, false, refused_.value (print)); return;}
+    auto * multi = new QHttpMultiPart {QHttpMultiPart::FormDataType};
+    QHttpPart part;
+    part.setHeader (QNetworkRequest::ContentDispositionHeader, "form-data; name=\"file\"; filename=\"nbmodes.adi\"");
+    part.setHeader (QNetworkRequest::ContentTypeHeader, "application/octet-stream");
+    part.setBody (adif (records).toUtf8 ());
+    multi->append (part);
+    // il nominativo puo' avere una barra (IC8TEM/P): nell'indirizzo va scritta %2F
+    QNetworkRequest req {QUrl::fromEncoded (LogUpload::base (LogUpload::Service::ClubLog).toUtf8 () + "/api/v1/logs/" + QUrl::toPercentEncoding (call)
+                                            + "/uploads")};
+    req.setRawHeader ("User-Agent", uploadpolicy::clubLogUserAgent (QCoreApplication::applicationVersion (), call));
+    req.setRawHeader ("Accept", "application/json");
+    req.setRawHeader ("Authorization", "Bearer " + token.toUtf8 ());
+    req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    req.setTransferTimeout (120000);
+    auto * reply = nam_->post (req, multi);
+    multi->setParent (reply);
+    connect (reply, &QNetworkReply::finished, this, [this, reply, print, token] {
+        reply->deleteLater ();
+        int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
+        auto const text = uploadpolicy::clubLogTokenText (QString::fromUtf8 (reply->readAll ()).trimmed ()).left (200);
+        LOG_INFO ("INVIO LOG a gruppo Club Log (token): HTTP " << http << " " << text.left (160).toStdString ());
+        QString detail;
+        if (http == 202) detail = tr ("file accepted, Club Log processes it within a few minutes");
+        else if (http == 409) detail = tr ("the same QSOs were already sent in the last days");
+        else if (http == 429)
+          {
+            slowMs_ = uploadpolicy::clubLogSlowMs (reply->rawHeader ("Retry-After"));
+            slowSince_.start ();
+            detail = tr ("too many uploads: wait %1 minutes and try again").arg ((slowMs_ + 59999) / 60000);
+          }
+        else detail = http ? QStringLiteral ("HTTP %1: %2").arg (http).arg (text) : reply->errorString ();
+        if (http >= 400 && http < 500 && http != 429) refused_.insert (print, detail);
+        // un token senza il permesso di scrivere: la prossima volta si usano e-mail, password e chiave API
+        if ((http == 401 || http == 403) && !LogUpload::storedCredentials (LogUpload::Service::ClubLog).a.isEmpty ()) tokenRefused_ = token;
+        Q_EMIT finished (name (Target::ClubLog), http == 202 || http == 409, detail);
       });
   }
 
@@ -211,31 +270,41 @@ namespace nbm
       });
   }
 
-  void LogBatchUpload::lotw (QStringList const& records, QWidget * dialog)
+  QString LogBatchUpload::findTqsl (QSettings * settings)
   {
-    // TQSL: percorso e posizione di stazione scelti una volta (QSettings, non sono segreti)
-    auto tqsl = settings_->value ("NBM/Upload/TqslPath").toString ();
-    if (tqsl.isEmpty () || !QFileInfo::exists (tqsl))
-      {
-        tqsl = QStandardPaths::findExecutable ("tqsl");
+    auto tqsl = settings->value ("NBM/Upload/TqslPath").toString ();
+    if (!tqsl.isEmpty () && QFileInfo::exists (tqsl)) return tqsl;
+    tqsl = QStandardPaths::findExecutable ("tqsl");
 #ifdef Q_OS_WIN
-        for (auto const& p : {QStringLiteral ("C:/Program Files (x86)/TrustedQSL/tqsl.exe"),
-                              QStringLiteral ("C:/Program Files/TrustedQSL/tqsl.exe")})
-          if (tqsl.isEmpty () && QFileInfo::exists (p)) tqsl = p;
+    for (auto const& p : {QStringLiteral ("C:/Program Files (x86)/TrustedQSL/tqsl.exe"),
+                          QStringLiteral ("C:/Program Files/TrustedQSL/tqsl.exe")})
+      if (tqsl.isEmpty () && QFileInfo::exists (p)) tqsl = p;
 #endif
-        if (tqsl.isEmpty ())
-          tqsl = QFileDialog::getOpenFileName (dialog, tr ("Where is TQSL (TrustedQSL)?"), QDir::homePath ());
-        if (tqsl.isEmpty ()) {Q_EMIT finished (name (Target::Lotw), false, tr ("TQSL not found")); return;}
-        settings_->setValue ("NBM/Upload/TqslPath", tqsl);
-      }
-    auto location = settings_->value ("NBM/Upload/TqslLocation").toString ();
-    if (location.isEmpty ())
+    return tqsl;
+  }
+
+  // TQSL: percorso e posizione di stazione scelti una volta (QSettings, non sono segreti)
+  bool LogBatchUpload::askTqsl (QSettings * settings, QWidget * dialog, bool askLocation, QString * tqsl, QString * location, QString * error)
+  {
+    *tqsl = findTqsl (settings);
+    if (tqsl->isEmpty ()) *tqsl = QFileDialog::getOpenFileName (dialog, tr ("Where is TQSL (TrustedQSL)?"), QDir::homePath ());
+    if (tqsl->isEmpty ()) {*error = tr ("TQSL not found"); return false;}
+    settings->setValue ("NBM/Upload/TqslPath", *tqsl);
+    *location = settings->value ("NBM/Upload/TqslLocation").toString ();
+    if (askLocation || location->isEmpty ())
       {
         bool ok = false;
-        location = QInputDialog::getText (dialog, tr ("LoTW"), tr ("TQSL station location name:"), QLineEdit::Normal, QString {}, &ok).trimmed ();
-        if (!ok || location.isEmpty ()) {Q_EMIT finished (name (Target::Lotw), false, tr ("station location missing")); return;}
-        settings_->setValue ("NBM/Upload/TqslLocation", location);
+        *location = QInputDialog::getText (dialog, tr ("LoTW"), tr ("TQSL station location name:"), QLineEdit::Normal, *location, &ok).trimmed ();
+        if (!ok || location->isEmpty ()) {*error = tr ("station location missing"); return false;}
+        settings->setValue ("NBM/Upload/TqslLocation", *location);
       }
+    return true;
+  }
+
+  void LogBatchUpload::lotw (QStringList const& records, QWidget * dialog)
+  {
+    QString tqsl, location, error;
+    if (!askTqsl (settings_, dialog, false, &tqsl, &location, &error)) {Q_EMIT finished (name (Target::Lotw), false, error); return;}
     auto * file = new QTemporaryFile {QDir::temp ().absoluteFilePath ("nbmodes-lotw-XXXXXX.adi"), this};
     if (!file->open ()) {Q_EMIT finished (name (Target::Lotw), false, tr ("cannot write the temporary file")); return;}
     file->write (adif (records).toUtf8 ());
@@ -254,6 +323,15 @@ namespace nbm
         LOG_INFO ("INVIO LOG a gruppo LoTW (TQSL): codice " << code << " " << out.left (200).toStdString ());
         Q_EMIT finished (name (Target::Lotw), ok, ok ? (code == 8 ? tr ("all QSOs were already on LoTW") : code == 9 ? tr ("sent (some QSOs were already on LoTW)") : tr ("signed and sent"))
                                                      : tr ("TQSL error %1: %2").arg (code).arg (out.left (160)));
+      });
+    // voce 797: TQSL che non parte non manda mai «finished»: l'invio restava senza risposta
+    connect (proc, &QProcess::errorOccurred, this, [this, proc, file] (QProcess::ProcessError e) {
+        if (e != QProcess::FailedToStart) return;
+        auto const why = proc->errorString ();
+        proc->deleteLater ();
+        file->deleteLater ();
+        LOG_WARN ("INVIO LOG a gruppo LoTW (TQSL): non parte, " << why.toStdString ());
+        Q_EMIT finished (name (Target::Lotw), false, why);
       });
     proc->start (tqsl, args);
   }

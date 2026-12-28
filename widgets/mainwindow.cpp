@@ -15123,6 +15123,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   // nel record e partono con quello (NbmLogUpload)
   if (m_nbmLogUpload) m_nbmLogUpload->setMyCall (my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call);
   if (m_nbmLogUpload) m_nbmLogUpload->submit (QString::fromUtf8 (ADIF));
+  nbmLotwSubmit (QString::fromUtf8 (ADIF), my_call);   // voce 797
 
   // Log to N1MM Logger
   nbmAdifOut (ADIF);      // voce 789: stessa uscita per i miei QSO e per quelli ricevuti via UDP
@@ -21951,6 +21952,7 @@ DecodedMessageReaction::ReactionDisposition MainWindow::processWaitReplyCall(
         break;
       }
     }
+    if (nbm_ignore_has (ignoreList, sender)) snapshot.waitStationIgnored = true;   // voce 800: anche le voci con l'asterisco
   }
   auto const plan = DecodedMessageReaction::planWaitReplyCall(message, snapshot, source);
   if (plan.heldAfterFault) nbmFaultTxHeldNote ("Wait & Reply");   // voce 651
@@ -22688,15 +22690,27 @@ void MainWindow::nbmEditIgnoreList ()
   auto * lay = new QVBoxLayout {&dlg};
   auto * info = new QLabel {tr ("One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P."), &dlg};
   info->setWordWrap (true);
+  // IC8TEM-Claude (28/12, voce 800, IC8TEM: «crea commit e compila»): asterischi, idea vista in Signal DX di K9CJS
+  auto * stars = new QLabel {tr ("An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed."), &dlg};
+  stars->setWordWrap (true);
   auto * ed = new QPlainTextEdit {&dlg};
   ed->setPlainText (calls.join ('\n'));
   ed->setFont (QFont {"Courier New", font ().pointSize ()});
   auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
   bb->button (QDialogButtonBox::Ok)->setText (tr ("Save"));
   bb->button (QDialogButtonBox::Cancel)->setText (tr ("Cancel"));
-  connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  // una voce come «*» o «K*» non varrebbe: lo si dice qui, con la finestra ancora aperta per correggerla
+  connect (bb, &QDialogButtonBox::accepted, &dlg, [this, ed, &dlg] {
+      QStringList wide;
+      for (auto const& e : ed->toPlainText ().split (QRegularExpression {"[,;\\s]+"}, SkipEmptyParts))
+        if (e.contains ('*') && !nbm_ignore_pattern_ok (e)) wide << e.toUpper ();
+      if (wide.isEmpty ()) {dlg.accept (); return;}
+      QMessageBox::warning (&dlg, tr ("Ignore list"),
+                            tr ("%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.").arg (wide.join (", ")));
+    });
   connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   lay->addWidget (info);
+  lay->addWidget (stars);
   lay->addWidget (ed, 1);
   lay->addWidget (bb);
   dlg.resize (360, 420);

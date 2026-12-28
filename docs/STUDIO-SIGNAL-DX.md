@@ -79,6 +79,10 @@ La nota nel README secondo cui l'audio trasmesso «non è una codifica completa�
 
 Sono proposte: decide IC8TEM. Tutte si scriverebbero da zero. I costi sono stime a parole, non misure.
 
+> **28/12, dopo lo studio.** IC8TEM: «crea commit e compila». Le cinque idee sono le voci 796-800. Per Club Log:
+> `realtime.php` e `putlogs.php` rispondono ancora (403 a una richiesta senza dati), ma le pagine «legacy» dicono che restano
+> solo per i programmi vecchi; nessuna data di chiusura. Perciò la strada vecchia resta e il token si aggiunge.
+
 ### 1. Club Log: verificare l'interfaccia nuova
 
 - **Ipotesi.** Club Log oggi documenta l'invio con un token personale, singolo o fino a 100 QSO per volta [7] [8]. K9CJS scrive
