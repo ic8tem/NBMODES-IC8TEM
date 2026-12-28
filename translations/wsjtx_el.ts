@@ -22745,6 +22745,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>only in %1</source>
         <translation>μόνο σε %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>το ραδιόφωνο άλλαξε συχνότητα μόνο του</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Το ραδιόφωνο άλλαξε συχνότητα μόνο του</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Το ραδιόφωνο άλλαξε συχνότητα μόνο του από %1 σε %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Το μετακινούσε ο οδηγός του SDR. Το NBMODES σταμάτησε την εκπομπή, δεν μετακινεί πλέον το SDR και επαναφέρει το ραδιόφωνο στα %1 MHz. Αν το δεύτερο κανάλι μείνει βουβό, κλείστε τη διπλή ακρόαση.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Το μετακινούσε ο οδηγός του SDR. Το NBMODES σταμάτησε την εκπομπή και δεν μετακινεί πλέον το SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>Το NBMODES δεν το ζήτησε και σταμάτησε την εκπομπή. Ελέγξτε αν κάποιο άλλο πρόγραμμα ελέγχει το ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Το πακέτο υποστήριξης αποθηκεύεται στο:
+%1
+Η «Αναφορά…» ανοίγει ένα e-mail προς τον IC8TEM: επισυνάψτε το πακέτο και στείλτε το.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Αναφορά…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Να μη με σταματήσεις ξανά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Μέχρι να κλείσει το NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Επισυνάψτε αυτό το αρχείο: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Δεν υπάρχει πρόγραμμα e-mail: στείλτε το πακέτο στο ic8tem@gmail.com</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

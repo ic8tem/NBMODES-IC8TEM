@@ -23309,6 +23309,70 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>only in %1</source>
         <translation>nur in %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>das Funkgerät hat sich von selbst verstellt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Das Funkgerät hat sich von selbst verstellt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Das Funkgerät hat sich von selbst von %1 auf %2 MHz verstellt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Der SDR-Treiber hat es verstellt. NBMODES hat die Sendung gestoppt, verstellt das SDR nicht mehr und bringt das Funkgerät auf %1 MHz zurück. Bleibt der zweite Kanal stumm, den Doppelempfang ausschalten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Der SDR-Treiber hat es verstellt. NBMODES hat die Sendung gestoppt und verstellt das SDR nicht mehr.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES hat das nicht angefordert und hat die Sendung gestoppt. Prüfen Sie, ob ein anderes Programm das Funkgerät steuert.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Das Support-Paket wird gespeichert in:
+%1
+«Melden…» öffnet eine E-Mail an IC8TEM: Hängen Sie das Paket an und senden Sie sie ab.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Melden…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Nicht mehr stoppen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Bis NBMODES beendet wird</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Diese Datei anhängen: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Kein E-Mail-Programm: Senden Sie das Paket an ic8tem@gmail.com</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

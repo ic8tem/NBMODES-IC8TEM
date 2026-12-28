@@ -23910,6 +23910,70 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>only in %1</source>
         <translation>%1 のみ</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>無線機の周波数が勝手に動きました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>無線機の周波数が勝手に動きました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>無線機の周波数が勝手に %1 から %2 MHz に動きました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>SDR のドライバが動かしていました。NBMODES は送信を停止し、SDR を動かすのをやめ、無線機を %1 MHz に戻します。第2チャンネルが無音のままなら、デュアル受信をオフにしてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>SDR のドライバが動かしていました。NBMODES は送信を停止し、SDR を動かすのをやめました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES が要求したものではないため、送信を停止しました。別のプログラムが無線機を制御していないか確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>サポートパッケージを次の場所に保存しています:
+%1
+«報告…» を押すと IC8TEM 宛てのメールが開きます: パッケージを添付して送信してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>報告…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>今後は停止しない</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>NBMODES を終了するまで</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>このファイルを添付してください: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>メールソフトがありません: パッケージを ic8tem@gmail.com に送ってください</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

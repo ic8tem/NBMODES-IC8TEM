@@ -22742,6 +22742,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>only in %1</source>
         <translation>เฉพาะใน %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>วิทยุเปลี่ยนความถี่เอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>วิทยุเปลี่ยนความถี่เอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>วิทยุเปลี่ยนความถี่เองจาก %1 เป็น %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>ไดรเวอร์ของ SDR เป็นตัวเปลี่ยน NBMODES หยุดการส่งแล้ว จะไม่เปลี่ยนความถี่ SDR อีก และกำลังนำวิทยุกลับไปที่ %1 MHz หากช่องที่สองยังเงียบ ให้ปิดการฟังคู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>ไดรเวอร์ของ SDR เป็นตัวเปลี่ยน NBMODES หยุดการส่งแล้ว และจะไม่เปลี่ยนความถี่ SDR อีก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES ไม่ได้สั่ง และได้หยุดการส่งแล้ว ตรวจสอบว่ามีโปรแกรมอื่นควบคุมวิทยุอยู่หรือไม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>กำลังบันทึกแพ็กเกจสนับสนุนไว้ใน:
+%1
+«รายงาน…» จะเปิดอีเมลถึง IC8TEM: แนบแพ็กเกจแล้วส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>รายงาน…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>อย่าหยุดฉันอีก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>จนกว่าจะปิด NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>แนบไฟล์นี้: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>ไม่มีโปรแกรมอีเมล: ส่งแพ็กเกจไปที่ ic8tem@gmail.com</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
