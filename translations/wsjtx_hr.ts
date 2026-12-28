@@ -22647,6 +22647,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Prikaži tražene stanice i u prozoru RX frekvencija (samo prikaz)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klik: uključeno; ponovni klik: isključeno. Desni klik: uključi ili isključi SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

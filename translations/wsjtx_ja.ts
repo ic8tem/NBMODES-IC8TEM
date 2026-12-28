@@ -23680,6 +23680,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Wanted 局を受信周波数ウィンドウにも表示する (表示のみ)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>クリック：オン、もう一度クリック：オフ。右クリック：SuperFox のオン／オフ。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

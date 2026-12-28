@@ -22512,6 +22512,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Wanted 국을 Rx 주파수 창에도 표시 (표시만)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>클릭: 켜기, 다시 클릭: 끄기. 오른쪽 클릭: SuperFox 켜기 또는 끄기.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

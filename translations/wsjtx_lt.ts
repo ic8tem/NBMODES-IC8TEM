@@ -22518,6 +22518,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Rodyti ieškomas stotis ir lange „Rx dažnis“ (tik rodymas)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Spustelėjimas: įjungta; dar kartą: išjungta. Dešinysis klavišas: įjungti arba išjungti SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

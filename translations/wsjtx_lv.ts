@@ -22519,6 +22519,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Rādīt meklētās stacijas arī logā Rx frekvence (tikai attēlošana)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klikšķis: ieslēgts; vēlreiz: izslēgts. Labais klikšķis: ieslēgt vai izslēgt SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

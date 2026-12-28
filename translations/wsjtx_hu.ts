@@ -22838,6 +22838,10 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>A keresett állomások megjelenítése az RX frekvencia ablakban is (csak kijelzés)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Kattintás: be; újabb kattintás: ki. Jobb gomb: SuperFox be vagy ki.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

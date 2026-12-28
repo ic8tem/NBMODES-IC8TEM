@@ -166,6 +166,32 @@ private Q_SLOTS:
     QVERIFY (c.profile);
   }
 
+  // IC8TEM-Claude (28/12, voce 801): H e SH in piu' nella barra; il pulsante Fox/Hound si accorcia e nessun altro pezzo cede prima
+  void foxHoundButtonGetsShortInstead ()
+  {
+    auto w = typical ();
+    w.labels = 60;
+    int const pair = 60;
+    auto now = w;
+    now.buttons += pair;
+    now.dxpedSave = pair + 4;
+    for (bool profile : {false, true})
+      for (bool hidden : {false, true})
+        for (int row : {0, 540})
+          for (int available = 300; available <= 2300; ++available)
+            {
+              w.menuRow = now.menuRow = row;
+              auto const a = plan (available, w, profile, hidden), b = plan (available, now, profile, hidden);
+              QVERIFY (b.profile >= a.profile && b.labels >= a.labels && b.combos == a.combos && b.menuRow >= a.menuRow);
+            }
+    w.menuRow = now.menuRow = 0;
+    QVERIFY (!plan (1800, now, true, true).dxpedShort);   // larga: intero
+    int const need = now.title + now.menus + now.buttons + now.profile + now.combos;
+    QVERIFY (!plan (need, now, true, true).dxpedShort);
+    QVERIFY (plan (need - 1, now, true, true).dxpedShort);
+    QVERIFY (!plan (300, w, true, true).dxpedShort);      // niente da accorciare
+  }
+
   void rowsAutomaticHideBelow1100 ()
   {
     using rows::Choice;

@@ -799,6 +799,14 @@ namespace nbm
     scheduleHeaderFit ();
   }
 
+  void TopBars::setDxpedButton (QWidget * button, std::function<int (bool)> width, std::function<void (bool)> apply)
+  {
+    dxpedButton_ = button;
+    dxpedWidth_ = std::move (width);
+    dxpedApply_ = std::move (apply);
+    scheduleHeaderFit ();
+  }
+
   int TopBars::headerFirstButtonIndex () const
   {
     auto * l = headerRight_->layout ();
@@ -846,7 +854,13 @@ namespace nbm
       int b = m.left () + m.right (), n = 0;
       for (int i = 0; i < l->count (); ++i)
         if (auto * it = l->itemAt (i)->widget ())
-          if (it != headerExtra_ && !it->isHidden ()) b += it->sizeHint ().width () + (n++ ? gap : 0);
+          if (it != headerExtra_ && !it->isHidden ())
+            {
+              // voce 801: il pulsante Fox/Hound si conta intero, comunque sia adesso
+              bool const dxped = it == dxpedButton_.data () && dxpedWidth_;
+              if (dxped) w.dxpedSave = std::max (0, dxpedWidth_ (false) - dxpedWidth_ (true));
+              b += (dxped ? dxpedWidth_ (false) : it->sizeHint ().width ()) + (n++ ? gap : 0);
+            }
       w.buttons = b;
     }
     w.profile = slotFilled ? profileSlot_->sizeHint ().width () + headerLeft_->layout ()->spacing () : 0;
@@ -871,6 +885,12 @@ namespace nbm
         mainmenu::setRow (bar_, menuRoot_, menuRow_);
         changed = true;
       }
+    if (p.dxpedShort != dxpedShort_ && dxpedApply_)   // voce 801
+      {
+        dxpedShort_ = p.dxpedShort;
+        dxpedApply_ (dxpedShort_);
+        changed = true;
+      }
     subtitleFit_ = p.subtitle;
     set (subtitle_, p.subtitle && !compact);
     set (profileSlot_, p.profile);
@@ -885,7 +905,7 @@ namespace nbm
         LOG_INFO ("Barra blu: finestra " << bar_->width () << " px, servono titolo " << w.title << " + sottotitolo " << w.subtitle
                   << " + menu " << w.menus << " + voci " << w.menuRow << " + pulsanti " << w.buttons << " + profilo " << w.profile << " + tendine " << w.combos
                   << " (etichette " << w.labels << "): sottotitolo " << p.subtitle << ", voci in orizzontale " << p.menuRow << ", etichette " << p.labels
-                  << ", profilo " << p.profile << ", tendine " << p.combos);
+                  << ", profilo " << p.profile << ", tendine " << p.combos << ", Fox/Hound corto " << p.dxpedShort);
       }
     // l'angolo della barra dei menu non si ridispone da solo: rimettere gli angoli la fa rimisurare (QMenuBar::setCornerWidget
     // chiama il suo aggiornamento). Anche quando cambia solo la misura (nome del profilo piu' lungo, voci delle tendine)

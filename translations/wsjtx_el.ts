@@ -22515,6 +22515,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Εμφάνιση των Ζητούμενων σταθμών και στο παράθυρο Συχνότητα Rx (μόνο εμφάνιση)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Κλικ: ενεργό· ξανά κλικ: ανενεργό. Δεξί κλικ: ενεργοποίηση ή απενεργοποίηση του SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

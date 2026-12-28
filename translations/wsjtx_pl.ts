@@ -23175,6 +23175,10 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Pokazuj stacje Poszukiwane także w oknie Częstotliwość RX (tylko wyświetlanie)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Kliknięcie: włącz; ponowne kliknięcie: wyłącz. Prawy przycisk: włącz lub wyłącz SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

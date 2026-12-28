@@ -22515,6 +22515,10 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Vis Ønsket-stasjoner også i vinduet Rx-frekvens (bare visning)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klikk: på; klikk igjen: av. Høyreklikk: SuperFox på eller av.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

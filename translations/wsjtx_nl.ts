@@ -22515,6 +22515,10 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Stations uit Gezocht ook in het venster RX-frequentie tonen (alleen weergave)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klik: aan; nog een klik: uit. Rechtsklik: SuperFox aan of uit.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

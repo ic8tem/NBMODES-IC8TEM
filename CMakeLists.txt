@@ -1530,13 +1530,13 @@ if (WSJT_ENABLE_TESTS)
     set_property (TEST test_wsjtx_ft4_alert APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
   # IC8TEM-Claude (24/12, voce 741): i 12 comandi portati nelle viste compatta, 1024 e JTDX: si vedono interi, le copie seguono
-  # il comando vero nei due versi, tornano al loro posto e non accendono mai la TX
+  # il comando vero nei due versi, tornano al loro posto e non accendono mai la TX. Voce 801: H e SH in ogni vista, d'accordo con lo stato
   add_test (NAME test_wsjtx_comandi_viste COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VISTE)
   set_tests_properties (test_wsjtx_comandi_viste PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V741_CHECK=${CMAKE_BINARY_DIR}/comandi-viste.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_comandi_viste"
     LABELS "gui;integration"
     PROCESSORS 1
-    TIMEOUT 300)
+    TIMEOUT 420)
   if (WIN32)
     set_property (TEST test_wsjtx_comandi_viste APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()

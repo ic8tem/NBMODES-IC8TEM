@@ -24346,6 +24346,10 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Mostra i Ricercati anche nella finestra Frequenza Rx (solo a video)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Clic: acceso; un altro clic: spento. Tasto destro: accende o spegne SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

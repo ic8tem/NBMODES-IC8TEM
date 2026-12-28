@@ -22518,6 +22518,10 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Afișează stațiile Căutate și în fereastra Frecvență Rx (doar afișare)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Clic: pornit; încă un clic: oprit. Clic dreapta: pornește sau oprește SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

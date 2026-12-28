@@ -23021,6 +23021,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Mostra les estacions buscades també a la finestra Freqüència RX (només visualització)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Clic: activa; un altre clic: desactiva. Clic dret: activa o desactiva SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -644,7 +644,7 @@ Full description in the **The main window** chapter.
 
 ## Fox, Hound, SuperFox and SuperHound in every view
 
-**DXpedition (Fox/Hound)** submenu in **☰ › Automation** and in **☰ › Decode › Mode**, with a single choice marked (Off, Hound, SuperHound, Fox, SuperFox), plus «Automatic Hound» and «Recognize SuperFox»; a red button shows the state (item 402). With Fox or SuperFox the Multi Answer switches off and comes back with normal FT8 (item 445). Leaving FT8, Fox and Hound switch off by themselves, together with Enable Tx (item 460). See «Automatic Hound and SuperFox» in the **Making a QSO** chapter.
+**DXpedition (Fox/Hound)** submenu in **☰ › Automation** and in **☰ › Decode › Mode**, with a single choice marked (Off, Hound, SuperHound, Fox, SuperFox), plus «Automatic Hound» and «Recognize SuperFox»; a red button shows the state (item 402). With Fox or SuperFox the Multi Answer switches off and comes back with normal FT8 (item 445). Leaving FT8, Fox and Hound switch off by themselves, together with Enable Tx (item 460). Since 1.17.0 the **H** and **SH** buttons are always in sight in every view (item 801). See «Automatic Hound and SuperFox» in the **Making a QSO** chapter.
 
 ## Filters, Bypass, Highlight and red lines
 
@@ -3612,6 +3612,17 @@ Automation** and in **☰ › Decode › Mode**, with a single choice marked: **
 **SuperHound**, **Fox**, **SuperFox**. Below there are **Automatic Hound when a Fox is heard** and **Recognize SuperFox
 in normal FT8**. A button at the top shows the state and is red when Fox or Hound is on: in the normal and JTDX views it
 is always visible, in the compact and MSHV views only when they are on.
+
+**The H and SH buttons (since 1.17.0).** **H** is Hound, **SH** is SuperHound: they are always in sight, without opening a
+menu. One click turns it on (the button is coloured), another click turns it off. They are the same choice as the
+DXpedition menu: the same rules apply and the state stays when you change view. Right-click turns SuperFox on or off (from
+H to SH and back). Outside FT8 they stay in sight, off: a click switches to FT8. During transmission they are greyed out.
+Where they are:
+
+- normal view: in the blue bar, next to the **Fox/Hound** button, which in narrow windows is shortened to **Fox**; with the
+  menu bar hidden, in a row at the top right;
+- compact, 1024 and MSHV views: to the right of the seconds bar, below the strip at the top;
+- JTDX view: among the controls, where there used to be only **H**.
 
 - Every change switches off **Enable Tx**; during transmission it cannot be changed.
 - If a QSO is in progress, and before turning on Fox or SuperFox, the program asks for confirmation.

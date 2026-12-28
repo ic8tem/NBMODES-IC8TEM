@@ -9,7 +9,10 @@
 
 #include <QAction>
 #include <QActionGroup>
+#include <QHBoxLayout>
 #include <QMenu>
+#include <QMouseEvent>
+#include <QPushButton>
 #include <QString>
 #include <QToolButton>
 
@@ -133,6 +136,116 @@ namespace nbm
       if (button->styleSheet () != css) button->setStyleSheet (css);
       if (hideWhenOff) button->setVisible (!off);
     }
+
+    // IC8TEM-Claude (28/12, voce 801, IU1TKT; IC8TEM: «il pulsante hound e super hound sempre visibile in tutte le GUI»):
+    // il pulsante in alto quando nella barra blu manca posto. Accanto ci sono H e SH, che dicono gia' Hound e SuperHound:
+    // resta «Fox», rosso col Fox e col SuperFox («SFox»)
+    inline QString shortName (Choice c) {return c == Choice::SuperFox ? QStringLiteral ("SFox") : QStringLiteral ("Fox");}
+
+    inline int headerWidth (QToolButton const * button, bool small)
+    {
+      QFont bold = button->font ();
+      bold.setBold (true);
+      QFontMetrics const fm {bold};
+      // largo sempre quanto la scritta piu' lunga in grassetto: l'angolo della barra dei menu non si ridispone da solo
+      return small ? fm.horizontalAdvance (shortName (Choice::SuperFox)) + 20
+        : fm.horizontalAdvance (QStringLiteral ("SuperHound")) + 40;
+    }
+
+    inline void setHeaderChoice (QToolButton * button, Choice current, bool small)
+    {
+      if (!button) return;
+      int const w = headerWidth (button, small);
+      if (button->minimumWidth () != w) button->setMinimumWidth (w);
+      int const maxW = small ? w : QWIDGETSIZE_MAX;
+      if (button->maximumWidth () != maxW) button->setMaximumWidth (maxW);
+      if (!small) {setButtonChoice (button, current, false); return;}
+      auto const text = shortName (current);
+      auto const css = QStringLiteral ("QToolButton {padding: 0px 13px 0px 3px;%1}QToolButton::menu-indicator {right: 2px;}")
+        .arg (isFox (current) ? QStringLiteral (" background: #c01818; color: #ffffff; font-weight: 700; border: 1px solid #ff8080;")
+                              : QString {});
+      if (button->text () != text) button->setText (text);
+      if (button->styleSheet () != css) button->setStyleSheet (css);
+    }
+
+    // voce 801: i due pulsanti H e SH, uguali in ogni vista. Non hanno uno stato proprio: un clic chiede il cambio (la
+    // stessa strada del menu) e subito tornano a dire quello che e' acceso davvero, finche' setState non dice altro
+    class Pair final : public QWidget
+    {
+    public:
+      Pair (QWidget * parent, std::function<void (Choice)> request, std::function<void ()> rightClick)
+        : QWidget {parent}
+      {
+        auto * l = new QHBoxLayout {this};
+        l->setContentsMargins (0, 0, 0, 0);
+        l->setSpacing (2);
+        // l'altezza e' quella della riga in cui stanno (nella Vista 1024 la barra dei secondi e' alta 16 px)
+        setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Ignored);
+        for (auto c : {Choice::Hound, Choice::SuperHound})
+          {
+            auto * b = new QPushButton {c == Choice::Hound ? QStringLiteral ("H") : QStringLiteral ("SH"), this};
+            b->setObjectName (c == Choice::Hound ? QStringLiteral ("nbmHound") : QStringLiteral ("nbmSuperHound"));
+            b->setAccessibleName (name (c));
+            b->setCheckable (true);
+            b->setFocusPolicy (Qt::NoFocus);   // non toglie il cursore al nominativo DX
+            b->setCursor (Qt::PointingHandCursor);
+            b->setSizePolicy (QSizePolicy::Minimum, QSizePolicy::Ignored);
+            b->setContextMenuPolicy (Qt::CustomContextMenu);
+            b->setStyleSheet (css (false, true));
+            l->addWidget (b);
+            (c == Choice::Hound ? hound_ : superHound_) = b;
+            connect (b, &QPushButton::clicked, this, [this, c, request] {
+                auto const wanted = current_ == c ? Choice::Off : c;
+                apply ();   // il clic ha gia' girato il pulsante: torna a dire il vero anche se il cambio e' rifiutato
+                request (wanted);
+              });
+            connect (b, &QWidget::customContextMenuRequested, this, [rightClick] {rightClick ();});
+          }
+      }
+
+      QPushButton * hound () const {return hound_;}
+      QPushButton * superHound () const {return superHound_;}
+
+      // colour: falso con «colori dei pulsanti» spenti nelle Impostazioni: acceso = bianco col bordo nero spesso
+      void setState (Choice current, bool enabled, bool colour)
+      {
+        current_ = current;
+        colour_ = colour;
+        for (auto * b : {hound_, superHound_})
+          if (b->isEnabledTo (this) != enabled) b->setEnabled (enabled);
+        apply ();
+      }
+
+    protected:
+      // il tasto destro sul pulsante non deve arrivare alla finestra: li' vale per il comando che ha il fuoco (Ricerca, Aggiungi...)
+      void mousePressEvent (QMouseEvent * e) override {e->accept ();}
+
+    private:
+      static QString css (bool on, bool colour)
+      {
+        return QStringLiteral ("QPushButton {min-height: 0px; min-width: 0px; padding: 0px 5px; font-weight: 700;%1}")
+          .arg (!on ? QString {}
+                : colour ? QStringLiteral (" background: #c01818; color: #ffffff; border: 1px solid #ff8080;")
+                         : QStringLiteral (" background: #ffffff; color: #000000; border: 2px solid #000000; padding: 0px 4px;"));
+      }
+
+      void apply ()
+      {
+        for (auto * b : {hound_, superHound_})
+          {
+            bool const on = current_ == (b == hound_ ? Choice::Hound : Choice::SuperHound);
+            if (b->isChecked () != on) b->setChecked (on);
+            // si tocca solo se cambia: rimettere il foglio di stile costa, sui PC vecchi si vede
+            auto const want = css (on, colour_);
+            if (b->styleSheet () != want) b->setStyleSheet (want);
+          }
+      }
+
+      QPushButton * hound_ {nullptr};
+      QPushButton * superHound_ {nullptr};
+      Choice current_ {Choice::Off};
+      bool colour_ {true};
+    };
   }
 }
 

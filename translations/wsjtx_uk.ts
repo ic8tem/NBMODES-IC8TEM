@@ -22592,6 +22592,10 @@ Until the file is back, decoding does not start.</source>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Показувати бажані станції також у вікні «Частота прийому» (лише відображення)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Клацання: увімкнути; ще раз: вимкнути. Права кнопка: увімкнути або вимкнути SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

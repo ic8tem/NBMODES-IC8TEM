@@ -22638,6 +22638,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Aranan istasyonları RX Frekansı penceresinde de göster (yalnızca görüntü)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Tıklama: açık; yeniden tıklama: kapalı. Sağ tıklama: SuperFox açık veya kapalı.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
