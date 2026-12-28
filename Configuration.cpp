@@ -7004,6 +7004,9 @@ void Configuration::impl::nbm_more_build ()
     f->addRow (tr ("TQSL station location:"),
                m->line ("NBM/Upload/TqslLocation", QString {}, tr ("asked at the first upload"),
                         tr ("Name of the Station Location in TQSL used to sign the QSOs sent to LoTW")));
+    // IC8TEM-Claude (28/12, voce 797): l'interruttore vero e' la voce di menu, che chiede TQSL e posizione se mancano
+    f->addRow (m->check ("NBM/Upload/Lotw", false, tr ("Send the QSOs to LoTW by itself"),
+                         tr ("The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue")));
     f->addRow (m->check ("NBM/DailyUpdates", true, tr ("Update CALL3.TXT and LoTW every day"),
                          tr ("Once a day downloads the locators and the list of LoTW users by itself.")));
     f->addRow (m->check ("NBM/G7VRD", true, tr ("Fill in missing locators from G7VRD"),

@@ -3569,6 +3569,10 @@ Nella 1.11.0 il decoder FT8 multithread ha una memoria in più per i **nominativ
 (accesa di serie, senza voce di menu): su 15 minuti di audio vero ha dato 76 righe in più e 6 in meno della 1.10.0, con la
 stessa CPU.
 
+Fermando il mouse sopra **<...>** (voce 799, dalla 1.17, FT8 e FT4) un fumetto dice chi potrebbe essere: il nominativo lungo letto
+per intero sulla stessa frequenza (entro 3 Hz) negli ultimi 5 minuti. Se i candidati sono due non dice niente. È solo
+un'indicazione: non cambia la riga e non si usa mai per chiamare o per il log.
+
 Il filtro **nominativi <...>** (finestra Filtri, vedi più avanti) nasconde le righe con nominativi non risolti, a cui non potresti comunque rispondere.
 
 ## Rumore e disturbi
@@ -3754,6 +3758,8 @@ In alto la pillola **Filtri accesi**. Poi:
    - **Nascondi**: la riga non si vede; in più la pillola **non su LoTW**;
    - **Ignora**: la riga si vede, ma la risposta automatica (W&P, «CQ:») non la sceglie. Vale in tutti i modi; dettagli nel manuale Wait and Pounce;
    - **Evidenzia**: la riga si vede evidenziata; in più la pillola **lista bianca**.
+   Nell'**elenco esclusi** vale l'asterisco (voce 800, dalla 1.17): `K1*` esclude tutti i nominativi che cominciano per K1,
+   `*XYZ` quelli che finiscono per XYZ. Servono almeno due lettere o cifre: una riga più larga viene segnalata e non esclude nessuno.
 6. **Nascondi messaggi** (come JTDX): **liberi**, **contest** (CQ FD/RU/TEST e scambi di contest), **telemetria**; e nella riga sotto **nominativi <...>** (nominativo non risolto, non puoi rispondere), **DXCC sconosciuti** (spesso decodifiche false), **solo CQ/RR73/73** (chi è libero adesso o fra poco).
 7. **lavorati oggi vale anche per ieri (UTC)**.
 8. **Territori**: fino a quattro territori da nascondere o evidenziare. Scrivi il nome come si legge a destra della riga in Attività di banda («U.S.A.», «EU Russia», «Germany») o una sua parola. Dalla 1.13.0 le maiuscole non contano e vale anche il nome intero inglese («United States», «European Russia»).
@@ -6175,6 +6181,8 @@ A ogni QSO registrato NBMODES lo manda da solo a **QRZ Logbook** e/o a **Club Lo
 
 - **Carica ogni QSO su QRZ Logbook**;
 - **Carica ogni QSO su Club Log**;
+- **Token di Club Log…** (voce 796, dalla 1.17);
+- **Manda i QSO a LoTW da solo (TQSL)** (voce 797, dalla 1.17);
 - **Stato DXCC Club Log e avvisi Telegram…** (vedi più avanti).
 
 ### Passi
@@ -6186,6 +6194,27 @@ A ogni QSO registrato NBMODES lo manda da solo a **QRZ Logbook** e/o a **Club Lo
    impostazioni. Senza portachiavi valgono solo per la sessione.
 4. Da quel momento ogni QSO registrato parte da solo. La barra di stato dice l'esito («Caricamento del log su Club Log:
    ok»).
+
+### Club Log con il token
+
+Al posto di e-mail, password e chiave API puoi usare un **token** (voce 796). Su clublog.org apri *Settings › API* e crealo
+(comincia per `cl_`), poi incollalo in **Token di Club Log…**. Sta nel portachiavi del sistema. Per toglierlo riapri la voce,
+lascia vuota la casella e premi OK: tornano e-mail, password e chiave API. Un token «Test mode» non registra niente: NBMODES
+se ne accorge, si ferma e te lo dice.
+
+### LoTW da solo
+
+Con **Manda i QSO a LoTW da solo (TQSL)** (voce 797, spenta di serie; c'è anche in *Impostazioni › Registro e LoTW*) i QSO
+nuovi partono da soli per LoTW:
+
+- serve TQSL già installato, col certificato. Quando accendi la voce NBMODES chiede la posizione di stazione di TQSL;
+- partono insieme, al massimo una volta ogni 30 minuti; quelli in attesa stanno in `lotw-in-coda.adi` e non si perdono se
+  chiudi il programma;
+- se l'invio non riesce compare un avviso che non blocca la finestra. Senza rete NBMODES riprova da solo; se TQSL rifiuta,
+  la coda resta ferma finché non spegni e riaccendi la voce, o al prossimo avvio;
+- la posizione vale per un nominativo solo: i QSO fatti con un altro (per esempio /P) non partono, e la barra di stato lo dice;
+- se il certificato ha una password TQSL la chiede ogni volta: dopo 5 minuti senza risposta NBMODES rinuncia e avvisa;
+- i QSO che TQSL salta (già mandati, o fuori dalle date del certificato) restano copiati in `lotw-saltati.adi`.
 
 ### Come lavora la coda
 
@@ -6501,6 +6530,11 @@ l'elenco, con le voci dei lavori fra parentesi.
   ultimi 7 giorni in cui l'hai usato. Con **☰ › File › Impostazioni dei giorni scorsi…** scegli il giorno e premi **Torna a
   questo giorno…**: NBMODES si chiude, e quando lo riapri trovi radio, audio, profili e opzioni di quel giorno. Il log e
   ALL.TXT non si toccano. Quelle che avevi prima restano nello stesso elenco, così puoi tornare anche a quelle.
+- **Copia completa in un file** (voce 798, dalla 1.17), per cambiare PC: **☰ › File › Copia completa in un file…** mette
+  impostazioni, log e liste in un file `.zip`. Sull'altro PC installa NBMODES e scegli **Rimetti una copia completa…**: il
+  programma si chiude, e quando lo riapri trovi tutto. I QSO che c'erano solo su quel PC restano nel log, e i file di prima
+  vanno in una cartella `prima-della-copia-<data>`. Prima di trasmettere controlla radio, porte e scheda audio. Password,
+  chiavi e token non sono nella copia: vanno rimessi. ALL.TXT e i WAV non ci sono.
 
 ### Memoria, radio e log
 

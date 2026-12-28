@@ -185,7 +185,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
-namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
+namespace nbm {class LotwAuto; class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
@@ -2048,6 +2048,14 @@ private:
   void nbmMsRxTxToDisplay ();                        // 234
   void nbmLogDailyCopy ();                           // 223
   void nbmSettingsExport ();
+  // voci 796-798 (mainwindow_v796.cpp)
+  void nbmClubLogToken ();
+  void nbmLotwInstall (QMenu * menu);
+  void nbmLotwSubmit (QString const& adif, QString const& call);
+  void nbmLotwSetup ();
+  void nbmFullCopyInstall ();
+  void nbmFullCopyCreate ();
+  void nbmFullCopyRestore ();
   void nbmSettingsImport ();
   void nbmPowerWarnFeed (Transceiver::TransceiverState const& s);   // 224
   void nbmDupeWarn (QString const& dxBefore);      // 229
@@ -2259,6 +2267,7 @@ private:
   nbm::TropoAlert * m_nbmTropo {nullptr};
   QPointer<nbm::Rotator> m_nbmRotator;
   QPointer<nbm::LogUpload> m_nbmLogUpload;
+  QPointer<nbm::LotwAuto> m_nbmLotwAuto;   // voce 797
   QPointer<nbm::wavelog::Queue> m_nbmWavelogQueue;   // IC8TEM-Claude (10/12, voce 203): QSO a Wavelog in coda
   QPointer<nbm::LogBatchUpload> m_nbmBatchUpload;   // IC8TEM-Claude (7/12, voce 57)
   int m_nbmRotorAz {-1};

@@ -2717,3 +2717,25 @@ target_include_directories (test_nbm_small_more PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_small_more Qt5::Test)
 add_test (NAME test_nbm_small_more COMMAND test_nbm_small_more)
 set_tests_properties (test_nbm_small_more PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (28/12, voci 796-800, idee dello studio di Signal DX, K9CJS): token di Club Log contro un server finto, suggerimento per
+# <...>, asterischi negli ignorati; coda di LoTW con un TQSL finto; copia completa fra due PC finti
+add_executable (test_nbm_signaldx_ideas test_nbm_signaldx_ideas.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_signaldx_ideas PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_signaldx_ideas wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_signaldx_ideas COMMAND test_nbm_signaldx_ideas)
+set_tests_properties (test_nbm_signaldx_ideas PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 90)
+add_executable (test_nbm_lotw_auto test_nbm_lotw_auto.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLotwAuto.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogUpload.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogBatchUpload.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_lotw_auto PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_lotw_auto wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_lotw_auto COMMAND test_nbm_lotw_auto)
+set_tests_properties (test_nbm_lotw_auto PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 90)
+add_executable (test_nbm_full_copy test_nbm_full_copy.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFullCopy.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCollaudo.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_full_copy PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_full_copy wsjt_qt wsjt_cxx Qt5::Test Qt5::Widgets Qt5::Concurrent Boost::log_setup)
+add_test (NAME test_nbm_full_copy COMMAND test_nbm_full_copy)
+set_tests_properties (test_nbm_full_copy PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)

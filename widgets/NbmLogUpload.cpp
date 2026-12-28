@@ -9,6 +9,8 @@
 #include <QCryptographicHash>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -42,6 +44,8 @@ namespace nbm
     clock_.start ();
     // la coda rimasta dalla volta scorsa riparte dopo 30 s, non mentre il programma si apre
     qrz_.state.notBeforeMs = club_.state.notBeforeMs = uploadpolicy::kStartDelayMs;
+    if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_UPLOAD_NOW"))
+      qrz_.state.notBeforeMs = club_.state.notBeforeMs = 0;   // nelle prove senza i 30 s di attesa
     timer_.setSingleShot (true);
     connect (&timer_, &QTimer::timeout, this, &LogUpload::pump);
   }
@@ -94,7 +98,7 @@ namespace nbm
         // --test-mode: mai il portachiavi vero, solo credenziali finte (email|password|api|chiave QRZ)
         auto const parts = qEnvironmentVariable ("NBM_TEST_UPLOAD_CRED").split ('|');
         if (s == Service::Qrz) c.a = parts.value (3);
-        else {c.a = parts.value (0); c.b = parts.value (1); c.c = parts.value (2);}
+        else {c.a = parts.value (0); c.b = parts.value (1); c.c = parts.value (2); c.token = parts.value (4);}
       }
     else if (s == Service::Qrz) c.a = keychain::load (service (s), "api-key");
     else
@@ -102,17 +106,18 @@ namespace nbm
         c.a = keychain::load (service (s), "email");
         c.b = keychain::load (service (s), "password");
         c.c = keychain::load (service (s), "api-key");
+        c.token = keychain::load (service (s), "token");
       }
-    c.complete = s == Service::Qrz ? !c.a.isEmpty () : !c.a.isEmpty () && !c.b.isEmpty () && !c.c.isEmpty ();
+    c.complete = s == Service::Qrz ? !c.a.isEmpty () : !c.token.isEmpty () || (!c.a.isEmpty () && !c.b.isEmpty () && !c.c.isEmpty ());
     return c;
   }
 
   QByteArray LogUpload::print (Creds const& c)
   {
-    return QCryptographicHash::hash ((c.a + '\n' + c.b + '\n' + c.c).toUtf8 (), QCryptographicHash::Sha256);
+    return QCryptographicHash::hash ((c.a + '\n' + c.b + '\n' + c.c + '\n' + c.token).toUtf8 (), QCryptographicHash::Sha256);
   }
 
-  QString LogUpload::url (Service s, bool batch) const
+  QString LogUpload::url (Service s, bool batch, bool token) const
   {
     if (QStandardPaths::isTestModeEnabled ())
       {
@@ -123,9 +128,10 @@ namespace nbm
         if (u.scheme () != QLatin1String ("http") || u.host () != QLatin1String ("127.0.0.1") || !u.userInfo ().isEmpty ()
             || !u.path ().isEmpty ())
           base = QStringLiteral ("http://127.0.0.1:1");
-        return base + (s == Service::Qrz ? QStringLiteral ("/qrz-api") : batch ? QStringLiteral ("/putlogs.php")
+        return base + (token ? QStringLiteral ("/api/v1/qso") : s == Service::Qrz ? QStringLiteral ("/qrz-api") : batch ? QStringLiteral ("/putlogs.php")
                                                                                 : QStringLiteral ("/realtime.php"));
       }
+    if (token) return QStringLiteral ("https://clublog.org/api/v1/qso");
     if (s == Service::Qrz) return QStringLiteral ("https://logbook.qrz.com/api");
     return batch ? QStringLiteral ("https://clublog.org/putlogs.php") : QStringLiteral ("https://clublog.org/realtime.php");
   }
@@ -181,11 +187,13 @@ namespace nbm
   void LogUpload::pump ()
   {
     qint64 wait = -1;
+    // voce 796: col token un QSO alla volta (12 al minuto, il limite e' 60). Per i gruppi Club Log non descrive la risposta di ogni
+    // QSO, e senza quella non si sa quale togliere dalla coda
     for (auto s : {Service::Qrz, Service::ClubLog})
       {
         if (!enabled (s)) continue;
         auto& l = lane (s);
-        auto const st = uploadpolicy::nextStep (l.state, queue (s).size (), now (), s == Service::ClubLog);
+        auto st = uploadpolicy::nextStep (l.state, queue (s).size (), now (), s == Service::ClubLog && !tokenInUse_);
         switch (st.action)
           {
           case uploadpolicy::Action::Idle: break;
@@ -195,6 +203,11 @@ namespace nbm
             {
               auto const c = credentials (s);
               if (!c.complete) {stop (s, true, print (c), tr ("credentials missing")); break;}
+              if (s == Service::ClubLog)
+                {
+                  tokenInUse_ = !c.token.isEmpty ();
+                  if (tokenInUse_) {sendToken (c); break;}
+                }
               if (st.action == uploadpolicy::Action::SendBatch) sendBatch (s, c, st.count);
               else sendOne (s, c);
             }
@@ -248,6 +261,33 @@ namespace nbm
         int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
         auto const o = s == Service::Qrz ? uploadpolicy::qrzOutcome (http, body) : uploadpolicy::clubLogOutcome (http, body);
         finish (s, 1, o, http, http ? body : reply->errorString (), false, sent);
+      });
+  }
+
+  void LogUpload::sendToken (Creds const& c)
+  {
+    auto const s = Service::ClubLog;
+    auto record = queue (s).first ();
+    if (!record.contains (QStringLiteral ("<EOR>"), Qt::CaseInsensitive)) record += QStringLiteral (" <EOR>");
+    QNetworkRequest req {QUrl {url (s, false, true)}};
+    req.setHeader (QNetworkRequest::ContentTypeHeader, "application/json");
+    req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
+    req.setRawHeader ("Accept", "application/json");
+    req.setRawHeader ("Authorization", "Bearer " + c.token.toUtf8 ());
+    // il token non deve seguire un rinvio verso un altro indirizzo
+    req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    req.setTransferTimeout (30000);
+    lane (s).state.busy = true;
+    auto const sent = print (c);
+    QJsonObject const body {{QStringLiteral ("call"), callOf (record)}, {QStringLiteral ("adif"), record}};
+    auto * reply = nam_->post (req, QJsonDocument {body}.toJson (QJsonDocument::Compact));
+    connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent] {
+        reply->deleteLater ();
+        auto const answer = QString::fromUtf8 (reply->readAll ()).trimmed ();
+        int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
+        auto const text = uploadpolicy::clubLogTestToken (http, answer)
+          ? tr ("this is a «Test mode» token, nothing is logged: create a normal one") : uploadpolicy::clubLogTokenText (answer);
+        finish (s, 1, uploadpolicy::clubLogTokenOutcome (http, answer), http, http ? text : reply->errorString (), false, sent);
       });
   }
 
@@ -307,6 +347,7 @@ namespace nbm
           stop (s, false, {}, tr ("%1 QSOs refused in a row, check callsign and settings (last answer: %2)")
                 .arg (uploadpolicy::kMaxRejectedInARow).arg (oneLine (body)));
         break;
+      case Outcome::SlowDown:
       case Outcome::RetryLater:
         // un solo messaggio per serie di errori, non uno ogni volta che il timer riprova
         if (l.state.attempts == 1)

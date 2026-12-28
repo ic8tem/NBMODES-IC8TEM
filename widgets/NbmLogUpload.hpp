@@ -10,6 +10,8 @@
 //  2. un invio alla volta con 5 s di pausa; con 20 o piu' QSO in coda Club Log riceve blocchi putlogs.php,
 //     5 minuti fra due blocchi;
 //  3. la coda riparte da sola con un timer (10 s ... 5 min) anche senza QSO nuovi; nessun timer a coda vuota.
+// IC8TEM-Claude (28/12, voce 796): con un token di Club Log nel portachiavi si usa l'interfaccia nuova (POST /api/v1/qso), senza
+// token resta tutto come prima. L'interfaccia vecchia non e' stata chiusa, ma Club Log non la da' piu' ai programmi nuovi.
 // Con --test-mode niente portachiavi e niente server veri: credenziali finte e indirizzo da variabili d'ambiente.
 #ifndef NBM_LOG_UPLOAD_HPP
 #define NBM_LOG_UPLOAD_HPP
@@ -49,7 +51,7 @@ namespace nbm
     // una sola volta per stop: credenziali rifiutate o servizio che chiede di fermarsi
     Q_SIGNAL void stopped (QString service, QString detail);
   private:
-    struct Creds {QString a, b, c; bool complete {false};};   // Club Log: email, password, api; QRZ: chiave in a
+    struct Creds {QString a, b, c, token; bool complete {false};};   // Club Log: email, password, api (o token); QRZ: chiave in a
     struct Lane
     {
       uploadpolicy::State state;
@@ -60,11 +62,12 @@ namespace nbm
     QStringList& queue (Service s) {return s == Service::Qrz ? queueQrz_ : queueClub_;}
     Creds credentials (Service s) const;
     static QByteArray print (Creds const& c);
-    QString url (Service s, bool batch) const;
+    QString url (Service s, bool batch, bool token = false) const;
     qint64 now () const {return clock_.elapsed ();}
     void pump ();
     QString callOf (QString const& record) const;
     void sendOne (Service s, Creds const& c);
+    void sendToken (Creds const& c);
     void sendBatch (Service s, Creds const& c, int count);
     void finish (Service s, int count, uploadpolicy::Outcome o, int http, QString const& body, bool batch,
                  QByteArray const& sentPrint);
@@ -77,6 +80,7 @@ namespace nbm
     Lane qrz_, club_;
     QString myCall_;
     bool qrzOn_ {false}, clubOn_ {false};
+    bool tokenInUse_ {false};   // voce 796: letto a ogni invio
     QElapsedTimer clock_;
     QTimer timer_;   // uno solo, a scatto singolo, acceso solo con la coda non vuota
   };

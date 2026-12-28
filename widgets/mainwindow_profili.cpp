@@ -34,6 +34,7 @@
 #include "logbook/WorkedBefore.hpp"
 #include "logbook/NbmClubLogDxcc.hpp"
 #include "widgets/NbmLogUpload.hpp"
+#include "widgets/NbmLotwAuto.hpp"   // voce 797: qui si distrugge
 #include "widgets/NbmWavelogQueue.hpp"
 #include "widgets/NbmCompactBarFit.hpp"
 #include "widgets/logqso.h"
@@ -601,6 +602,7 @@ void MainWindow::nbmFullTake ()
   // QSO ancora in coda per Wavelog, QRZ e Club Log
   delete m_nbmWavelogQueue;
   delete m_nbmLogUpload;
+  delete m_nbmLotwAuto;   // voce 797: ogni QSO in coda ha la sua posizione di TQSL, la coda resta com'e'
   holdQueues (*m_settings, {}, nbm::fullprof::groupOf (m_multi_settings->configuration_name ()) + '/');
   // stati che nel programma sono uno solo e che la finestra nuova troverebbe accesi: con Wait & Pounce armato avrebbe chiamato da
   // sola il primo CQ, col nominativo e la radio dell'altro profilo
