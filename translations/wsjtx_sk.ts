@@ -22510,6 +22510,14 @@ Značka, SNR v dB, vzdialenosť alebo krajina, pred koľkými minútami. ⧉ otv
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Zobrazovať hľadané stanice aj v okne Frekvencia RX (iba zobrazenie)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nový štát USA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>len v %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24132,6 +24140,22 @@ Značka, SNR v dB, vzdialenosť alebo krajina, pred koľkými minútami. ⧉ otv
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC nepotvrdené na LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nový štát USA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nový štvorec %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nový štát USA na pásme: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>v mojom zozname: %1</translation>
     </message>
 </context>
 <context>
@@ -30346,6 +30370,34 @@ Poškodený súbor je uložený ako:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Malý bonus tomu, kto silnie, malus tomu, kto slabne (trend SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Štát USA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Štvorec</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nikdy nenadviazané</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>len tieto (prázdne = všetky)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nerozpoznané: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Štát sa určuje z lokátora, rovnako ako v denníku. Ak štvorec leží vo viacerých štátoch, stanica sa z tohto dôvodu nevolá.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Oddeľte ich čiarkami. Ak je tu niečo zapísané, volajú sa len stanice v týchto štátoch alebo štvorcoch; prioritná fronta a tí, čo volajú mňa, sa nemenia.</translation>
     </message>
 </context>
 <context>

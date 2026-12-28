@@ -23013,6 +23013,14 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Mostra les estacions buscades també a la finestra Freqüència RX (només visualització)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nou estat dels EUA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>només a %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24639,6 +24647,22 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>dibuixat per la CPU (Auto a macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nou estat dels EUA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nou locator %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nou estat dels EUA a la banda: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>a la meva llista: %1</translation>
     </message>
 </context>
 <context>
@@ -31120,6 +31144,34 @@ El fitxer malmès es conserva com a:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Petita bonificació a qui s'enforteix, penalització a qui s'afebleix (tendència del SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Estat dels EUA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>mai treballat</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>només aquests (buit = tots)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>No reconegut: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>L&apos;estat surt del locator, com al log. Si el quadrat cau en més d&apos;un estat, l&apos;estació no es crida per aquest motiu.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Separa&apos;ls amb comes. Si hi ha alguna cosa escrita, només es criden les estacions d&apos;aquests estats o quadrats; la cua de prioritat i qui em crida no canvien.</translation>
     </message>
 </context>
 <context>

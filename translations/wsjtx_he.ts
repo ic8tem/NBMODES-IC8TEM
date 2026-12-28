@@ -22507,6 +22507,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>הצג תחנות מבוקשות גם בחלון תדר Rx (לתצוגה בלבד)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>מדינה חדשה בארה&quot;ב</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>רק ב-%1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24129,6 +24137,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC לא אושר ב-LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>מדינה חדשה בארה&quot;ב %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>ריבוע חדש %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>מדינה חדשה בארה&quot;ב בפס: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>ברשימה שלי: %1</translation>
     </message>
 </context>
 <context>
@@ -30343,6 +30367,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>בונוס קטן למי שמתחזק, קנס למי שדועך (מגמת SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>מדינה בארה&quot;ב</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>ריבוע</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>מעולם לא נעבד</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>רק אלה (ריק = הכול)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>לא מזוהה: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>המדינה נקבעת לפי הלוקייטור, כמו ביומן. אם הריבוע נמצא ביותר ממדינה אחת, לא קוראים לתחנה מסיבה זו.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>הפרידו בפסיקים. אם כתוב כאן משהו, קוראים רק לתחנות במדינות או בריבועים האלה; תור העדיפות ומי שקורא לי לא משתנים.</translation>
     </message>
 </context>
 <context>

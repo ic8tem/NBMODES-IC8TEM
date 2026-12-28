@@ -22109,6 +22109,14 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Prikaži iskane postaje tudi v oknu Frekvenca RX (samo prikaz)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nova zvezna država ZDA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>samo v %1</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -23897,6 +23905,22 @@ Ločilna števka + moja pripona = %SO   Ločilna števka + njegova pripona = %SH
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC ni potrjen na LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nova zvezna država ZDA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nov lokator %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nova zvezna država ZDA na pasu: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>na mojem seznamu: %1</translation>
     </message>
 </context>
 <context>
@@ -30204,6 +30228,34 @@ Poškodovana datoteka je shranjena kot:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Majhen pribitek tistim, ki se krepijo, odbitek tistim, ki slabijo (gibanje SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Zvezna država ZDA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nikoli delano</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>samo te (prazno = vse)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Ni prepoznano: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Država se določi iz lokatorja, kot v dnevniku. Če je polje v več državah, se postaja iz tega razloga ne kliče.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Ločite jih z vejicami. Če je tu kaj zapisano, se kličejo samo postaje v teh državah ali poljih; prednostna vrsta in kdor me kliče se ne spremenita.</translation>
     </message>
 </context>
 <context>

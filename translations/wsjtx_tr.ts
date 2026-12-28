@@ -22630,6 +22630,14 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Aranan istasyonları RX Frekansı penceresinde de göster (yalnızca görüntü)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>yeni ABD eyaleti</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>yalnızca %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24255,6 +24263,22 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>CPU çiziyor (macOS&apos;ta Otomatik)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>yeni ABD eyaleti %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>yeni kare %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>bantta yeni ABD eyaleti: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>listemde: %1</translation>
     </message>
 </context>
 <context>
@@ -30672,6 +30696,34 @@ Bozuk dosya şu adla saklandı:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Güçlenene küçük bir bonus, zayıflayana ceza (SNR eğilimi)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>ABD eyaleti</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Kare</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>hiç çalışılmadı</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>yalnızca bunlar (boş = tümü)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Tanınmadı: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Eyalet, logdaki gibi lokatörden bulunur. Kare birden fazla eyalette yer alıyorsa istasyon bu nedenle çağrılmaz.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Virgülle ayırın. Buraya bir şey yazılırsa yalnızca bu eyaletlerdeki veya karelerdeki istasyonlar çağrılır; öncelik kuyruğu ve beni çağıranlar değişmez.</translation>
     </message>
 </context>
 <context>

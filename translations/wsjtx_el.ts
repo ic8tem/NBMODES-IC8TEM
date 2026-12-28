@@ -22507,6 +22507,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Εμφάνιση των Ζητούμενων σταθμών και στο παράθυρο Συχνότητα Rx (μόνο εμφάνιση)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>νέα πολιτεία ΗΠΑ</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>μόνο σε %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24129,6 +24137,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC μη επιβεβαιωμένο στο LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>νέα πολιτεία ΗΠΑ %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>νέο τετράγωνο %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>νέα πολιτεία ΗΠΑ στη μπάντα: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>στη λίστα μου: %1</translation>
     </message>
 </context>
 <context>
@@ -30343,6 +30367,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Μικρό μπόνους σε όποιον δυναμώνει, ποινή σε όποιον σβήνει (τάση SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Πολιτεία ΗΠΑ</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Τετράγωνο</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>ποτέ δουλεμένο</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>μόνο αυτά (κενό = όλα)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Δεν αναγνωρίστηκε: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Η πολιτεία προκύπτει από τον locator, όπως στο ημερολόγιο. Αν το τετράγωνο ανήκει σε περισσότερες πολιτείες, ο σταθμός δεν καλείται για αυτόν τον λόγο.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Χωρίστε τα με κόμματα. Αν γραφτεί κάτι εδώ, καλούνται μόνο σταθμοί σε αυτές τις πολιτείες ή τα τετράγωνα· η ουρά προτεραιότητας και όσοι με καλούν δεν αλλάζουν.</translation>
     </message>
 </context>
 <context>

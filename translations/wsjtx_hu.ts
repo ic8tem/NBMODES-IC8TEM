@@ -22830,6 +22830,14 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>A keresett állomások megjelenítése az RX frekvencia ablakban is (csak kijelzés)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>új USA-állam</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>csak itt: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24452,6 +24460,22 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>a CPU rajzolja (macOS-en Auto)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>új USA-állam %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>új négyzet %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>új USA-állam a sávon: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>a listámon: %1</translation>
     </message>
 </context>
 <context>
@@ -30840,6 +30864,34 @@ A sérült fájl ezen a néven maradt meg:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Kis bónusz annak, aki erősödik, levonás annak, aki halkul (SNR trend)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>USA-állam</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Négyzet</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>még sosem volt</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>csak ezek (üres = mind)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nem felismerhető: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Az állam a lokátorból adódik, mint a naplóban. Ha a négyzet több államban fekszik, az állomást emiatt nem hívja.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Vesszővel válaszd el őket. Ha ide írsz valamit, csak az ezekben az államokban vagy négyzetekben lévő állomásokat hívja; a prioritási sor és az engem hívók nem változnak.</translation>
     </message>
 </context>
 <context>

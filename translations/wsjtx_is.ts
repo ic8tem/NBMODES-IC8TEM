@@ -22507,6 +22507,14 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Sýna eftirsóttar stöðvar líka í glugganum RX tíðni (aðeins birting)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nýtt ríki í BNA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>aðeins í %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24129,6 +24137,22 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC ekki staðfest á LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nýtt ríki í BNA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nýr reitur %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nýtt ríki í BNA á bandinu: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>á listanum mínum: %1</translation>
     </message>
 </context>
 <context>
@@ -30343,6 +30367,34 @@ Skemmda skráin er geymd sem:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Lítill bónus til þeirra sem eru að styrkjast, refsing til þeirra sem eru að dofna (SNR þróun)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Ríki í BNA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Reitur</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>aldrei haft samband</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>aðeins þessi (autt = öll)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Ekki þekkt: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Ríkið er fundið út frá staðsetningarreitnum, eins og í loggnum. Ef reiturinn er í fleiri en einu ríki er ekki kallað í stöðina af þeirri ástæðu.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Aðskilið með kommum. Ef eitthvað er skrifað hér er aðeins kallað í stöðvar í þessum ríkjum eða reitum; forgangsröðin og þeir sem kalla í mig breytast ekki.</translation>
     </message>
 </context>
 <context>

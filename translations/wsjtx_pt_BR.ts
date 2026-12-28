@@ -22638,6 +22638,14 @@ Até o arquivo voltar, a decodificação não começa.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Mostrar as estações Procuradas também na janela Frequência de RX (só exibição)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>novo estado dos EUA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>somente em %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24264,6 +24272,22 @@ Até o arquivo voltar, a decodificação não começa.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>desenhado pela CPU (Auto no macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>novo estado dos EUA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>novo grid %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>novo estado dos EUA na banda: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>na minha lista: %1</translation>
     </message>
 </context>
 <context>
@@ -30721,6 +30745,34 @@ O arquivo danificado foi mantido como:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Pequeno bônus para quem está ficando mais forte, penalidade para quem está sumindo (tendência do SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Estado dos EUA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grid</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nunca trabalhado</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>somente estes (vazio = todos)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Não reconhecido: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>O estado vem do locator, como no log. Se o grid ficar em mais de um estado, a estação não é chamada por esse motivo.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Separe-os com vírgulas. Se houver algo escrito aqui, somente as estações destes estados ou grids são chamadas; a fila de prioridade e quem me chama não mudam.</translation>
     </message>
 </context>
 <context>

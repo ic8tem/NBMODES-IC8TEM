@@ -22636,6 +22636,14 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Näita Otsitud jaamu ka Rx sageduse aknas (ainult kuvamine)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>uus USA osariik</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>ainult %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24262,6 +24270,22 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>joonistab CPU (Auto macOS-il)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>uus USA osariik %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>uus ruut %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>uus USA osariik sagedusalal: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>minu loendis: %1</translation>
     </message>
 </context>
 <context>
@@ -30703,6 +30727,34 @@ Kahjustatud fail on säilitatud nimega:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Väike boonus tugevnevatele, miinus nõrgenevatele (SNR-i trend)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>USA osariik</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Ruut</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>pole kunagi töötatud</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>ainult need (tühi = kõik)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Tundmatu: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Osariik saadakse lokaatorist nagu logis. Kui ruut asub mitmes osariigis, siis sel põhjusel jaama ei kutsuta.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Eralda komadega. Kui siia on midagi kirjutatud, kutsutakse ainult nende osariikide või ruutude jaamu; prioriteetne järjekord ja minu kutsujad ei muutu.</translation>
     </message>
 </context>
 <context>

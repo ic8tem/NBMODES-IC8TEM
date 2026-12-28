@@ -22507,6 +22507,14 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Stations uit Gezocht ook in het venster RX-frequentie tonen (alleen weergave)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nieuwe Amerikaanse staat</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>alleen in %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24129,6 +24137,22 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC niet bevestigd op LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nieuwe Amerikaanse staat %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nieuwe grid %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nieuwe Amerikaanse staat op de band: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>in mijn lijst: %1</translation>
     </message>
 </context>
 <context>
@@ -30343,6 +30367,34 @@ Het beschadigde bestand is bewaard als:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Kleine bonus voor wie sterker wordt, malus voor wie wegvalt (SNR-trend)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Amerikaanse staat</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grid</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nooit gewerkt</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>alleen deze (leeg = alle)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Niet herkend: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>De staat komt uit de locator, net als in het log. Ligt het grid in meer dan één staat, dan wordt het station om deze reden niet geroepen.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Scheid ze met komma&apos;s. Staat hier iets, dan worden alleen stations in deze staten of grids geroepen; de prioriteitswachtrij en wie mij roept veranderen niet.</translation>
     </message>
 </context>
 <context>

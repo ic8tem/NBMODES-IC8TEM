@@ -22519,6 +22519,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>إظهار المحطات المطلوبة أيضاً في نافذة تردد Rx (للعرض فقط)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>ولاية أمريكية جديدة</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>فقط في %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24141,6 +24149,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC غير مؤكد على LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>ولاية أمريكية جديدة %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>مربع جديد %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>ولاية أمريكية جديدة على النطاق: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>في قائمتي: %1</translation>
     </message>
 </context>
 <context>
@@ -30355,6 +30379,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>مكافأة صغيرة لمن تقوى إشارته، وعقوبة لمن تخفت (اتجاه SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>ولاية أمريكية</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>المربع</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>لم يُعمل قط</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>هذه فقط (فارغ = الكل)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>غير معروف: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>تُؤخذ الولاية من المربع كما في السجل. إذا كان المربع يقع في أكثر من ولاية فلا تُنادى المحطة لهذا السبب.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>افصل بينها بفواصل. إذا كُتب شيء هنا تُنادى فقط المحطات الموجودة في هذه الولايات أو المربعات؛ لا يتغير طابور الأولوية ولا من ينادي علي.</translation>
     </message>
 </context>
 <context>

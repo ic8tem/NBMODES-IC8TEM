@@ -13,7 +13,10 @@
 #include <QStringList>
 
 class QSettings;
+class QEvent;
 class QHBoxLayout;
+class QLabel;
+class QLineEdit;
 
 namespace nbm
 {
@@ -24,6 +27,14 @@ namespace nbm
     QStringList queue;
     bool newDxcc {true};
     bool newGridBand {true};
+    // IC8TEM-Claude (28/12, voce 804, IZ8ESX Davide): stato USA e quadrato, ognuno per conto suo. Spente di serie;
+    // newGridBand qui sopra (quadrato o nominativo nuovo sulla banda, insieme) resta com'era
+    bool newState {false};         // stato USA mai lavorato
+    bool newStateBand {false};     // stato USA nuovo sulla banda
+    bool newGrid {false};          // quadrato mai lavorato
+    bool newGridOnBand {false};    // quadrato nuovo sulla banda
+    QStringList onlyStates;        // solo questi stati e questi quadrati (vuoti tutti e due = nessun limite)
+    QStringList onlyGrids;
     bool lotwOnly {false};
     bool lotwUnconfirmed {false};  // 10/12 (voce 201): solo DXCC non confermati su LoTW (conferme dal log)
     bool pskFirst {true};
@@ -57,6 +68,13 @@ namespace nbm
     int snr {-99};
     bool newDxcc {false};
     bool newGridBand {false};
+    // voce 804: gli stessi fatti dei colori «Nuovo stato» e «Nuovo quadrato», gia' calcolati per la riga
+    QString state;                 // stato USA sicuro (nbm::sureUsState), vuoto = non USA o incerto
+    QString grid;                  // quadrato a 4 caratteri, vuoto = non noto
+    bool newState {false};
+    bool newStateBand {false};
+    bool newGrid {false};
+    bool newGridOnBand {false};
     bool newCallBand {false};
     bool workedCallBand {false};
     bool lotw {false};
@@ -69,6 +87,11 @@ namespace nbm
     QString continent;
     int trend {0};                 // voce 182: +1 SNR in salita, -1 in calo, 0 stabile o non noto
   };
+
+  // voce 804: elenchi scritti dall'operatore («WY, ND», «JN63 KM71»): maiuscole, senza doppioni; i quadrati a 6
+  // caratteri valgono per i primi 4. Quello che non e' uno stato USA o un quadrato va in *bad
+  QStringList parseHuntStates (QString const& text, QStringList * bad = nullptr);
+  QStringList parseHuntGrids (QString const& text, QStringList * bad = nullptr);
 
   // posizione nella coda (0 = primo) o -1; punteggio per gli altri (piu' alto = prima); <0 = da scartare
   int huntScore (HuntSettings const&, HuntCandidate const&, QString * reason);
@@ -87,9 +110,15 @@ namespace nbm
     void refreshQueue ();
   Q_SIGNALS:
     void changed ();
+  protected:
+    bool event (QEvent *) override;
   private:
+    void applyLists ();            // voce 804: i due elenchi, a scrittura finita
     HuntSettings * s_;
     QHBoxLayout * chips_ {nullptr};
+    QLineEdit * states_ {nullptr};
+    QLineEdit * grids_ {nullptr};
+    QLabel * listError_ {nullptr};
   };
 }
 

@@ -23578,6 +23578,14 @@ Until the file is back, decoding does not start.</source>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>在接收频率窗口中也显示需求电台（仅显示）</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>新的美国州</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>仅 %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25200,6 +25208,22 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>由 CPU 绘制（macOS 上为自动）</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>新的美国州 %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>新网格 %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>该波段新的美国州:%1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>在我的列表中:%1</translation>
     </message>
 </context>
 <context>
@@ -31698,6 +31722,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>信号正在增强的给予小幅加分，正在衰落的给予减分（SNR 趋势）</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>美国州</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>从未通联</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>仅限这些(留空 = 全部)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>无法识别:%1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>州由网格定位得出,与日志相同。如果网格跨越多个州,则不会因此呼叫该电台。</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>用逗号分隔。此处有内容时,只呼叫这些州或网格中的电台;优先队列和呼叫我的电台不受影响。</translation>
     </message>
 </context>
 <context>

@@ -22504,6 +22504,14 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Tampilkan stasiun Dicari juga di jendela Frekuensi Rx (hanya tampilan)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>negara bagian AS baru</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>hanya di %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24126,6 +24134,22 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC belum dikonfirmasi di LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>negara bagian AS baru %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>grid baru %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>negara bagian AS baru di band: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>ada di daftar saya: %1</translation>
     </message>
 </context>
 <context>
@@ -30340,6 +30364,34 @@ File yang rusak disimpan sebagai:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Bonus kecil untuk yang makin kuat, pengurangan untuk yang makin lemah (tren SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Negara bagian AS</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grid</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>belum pernah dikerjakan</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>hanya ini (kosong = semua)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Tidak dikenali: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Negara bagian diambil dari locator, seperti di log. Jika grid berada di lebih dari satu negara bagian, stasiun tidak dipanggil karena alasan ini.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Pisahkan dengan koma. Jika ada yang ditulis di sini, hanya stasiun di negara bagian atau grid ini yang dipanggil; antrean prioritas dan yang memanggil saya tidak berubah.</translation>
     </message>
 </context>
 <context>

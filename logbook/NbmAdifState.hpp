@@ -11,14 +11,21 @@
 
 namespace nbm
 {
+  // IC8TEM-Claude (28/12, voce 804, IZ8ESX): la stessa regola serve alla Caccia W&P+. Stato sicuro di una stazione USA
+  // (K, KL, KH6: Alaska e Hawaii sono stati come gli altri), oppure vuoto se non e' USA o se il quadrato e' a cavallo
+  inline QString sureUsState (QString const& primaryPrefix, QString const& state)
+  {
+    if (primaryPrefix != QLatin1String ("K") && primaryPrefix != QLatin1String ("KL")
+        && primaryPrefix != QLatin1String ("KH6"))
+      return {};
+    static QRegularExpression const twoLetters {"^[A-Z]{2}$"};
+    return twoLetters.match (state).hasMatch () ? state : QString {};
+  }
+
   inline QByteArray adifWithUsState (QByteArray record, QString const& primaryPrefix, QString const& state)
   {
     if (record.toLower ().contains ("<state:")) return record;
-    if (primaryPrefix != QLatin1String ("K") && primaryPrefix != QLatin1String ("KL")
-        && primaryPrefix != QLatin1String ("KH6"))
-      return record;
-    static QRegularExpression const twoLetters {"^[A-Z]{2}$"};
-    if (!twoLetters.match (state).hasMatch ()) return record;
+    if (sureUsState (primaryPrefix, state).isEmpty ()) return record;
     if (!record.isEmpty ()) record += ' ';
     record += "<state:2>" + state.toLatin1 ();
     return record;

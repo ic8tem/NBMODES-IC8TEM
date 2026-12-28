@@ -23071,6 +23071,14 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Gesuchte Stationen auch im Fenster Rx-Frequenz zeigen (nur Anzeige)</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>neuer US-Bundesstaat</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>nur in %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24693,6 +24701,22 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>von der CPU gezeichnet (Auto unter macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>neuer US-Bundesstaat %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>neuer Locator %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>neuer US-Bundesstaat auf dem Band: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>in meiner Liste: %1</translation>
     </message>
 </context>
 <context>
@@ -31145,6 +31169,34 @@ Die beschädigte Datei wurde aufbewahrt als:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Kleiner Bonus für stärker werdende, Malus für schwächer werdende Stationen (SNR-Trend)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>US-Bundesstaat</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nie gearbeitet</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>nur diese (leer = alle)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nicht erkannt: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Der Bundesstaat kommt aus dem Locator, wie im Log. Liegt das Feld in mehreren Staaten, wird die Station aus diesem Grund nicht gerufen.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Mit Kommas trennen. Steht hier etwas, werden nur Stationen in diesen Bundesstaaten oder Feldern gerufen; die Prioritätswarteschlange und wer mich anruft bleiben unverändert.</translation>
     </message>
 </context>
 <context>
