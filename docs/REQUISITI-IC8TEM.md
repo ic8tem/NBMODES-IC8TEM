@@ -9,7 +9,7 @@ Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 5/12/2026, dopo la
 - **1.16.1, quando esce (25/12)**: IC8TEM: «Dopo i riscontri». Si aspettano i commenti dei tester sulla 1.16.0, si corregge tutto insieme e prima di pubblicare glielo si chiede.
 - **Breve, FATTA il 28/12 per la 1.17.0 (voci 796-800)**: idee dello studio di Signal DX (K9CJS), solo idee, codice da zero. IC8TEM, sulle cinque proposte: «crea commit e compila».
   - **796**, Club Log col token personale accanto a e-mail, password e chiave API: le pagine vecchie rispondono ancora ma Club Log non le dà più ai programmi nuovi. Senza token non cambia niente. Prova `test_nbm_signaldx_ideas` (server finto).
-  - **797**, invio automatico a LoTW con TQSL, spento di serie: al massimo uno ogni 30 minuti, coda su disco, avviso se fallisce. Prova `test_nbm_lotw_auto` (TQSL finto).
+  - **797**, invio automatico a LoTW con TQSL (IC8TEM: «lotw automatico con opzione»): opzione spenta di serie, in File › Log e in Impostazioni › Registro e LoTW: al massimo uno ogni 30 minuti, coda su disco, avviso se fallisce. Prova `test_nbm_lotw_auto` (TQSL finto).
   - **798**, copia completa in un file per cambiare PC: impostazioni, log e liste, mai password, chiavi o token; al ritorno nessun QSO di quel PC si perde. Prova `test_nbm_full_copy`.
   - **799**, fumetto su `<...>` con chi potrebbe essere, dalla frequenza (3 Hz, 5 minuti): solo indicazione, mai per trasmettere o per il log. Prova `test_nbm_signaldx_ideas`.
   - **800**, asterischi negli ignorati (`K1*`, `*XYZ`), almeno due lettere o cifre. Prova `test_nbm_signaldx_ideas`.
