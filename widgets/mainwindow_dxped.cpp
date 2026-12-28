@@ -12,12 +12,14 @@
 
 #include <QBoxLayout>
 #include <QDir>
+#include <QEvent>
 #include <QFile>
 #include <QMenu>
 #include <QMenuBar>
 #include <QStandardPaths>
 #include <QPushButton>
 #include <QTimer>
+#include <functional>
 #include <QToolButton>
 
 extern qint32 g_iptt;
@@ -120,6 +122,7 @@ void MainWindow::nbmDxpedPlaceButtons (QWidget * header, QWidget * compactBar, Q
         m_nbmDxpedBarBtn->hide ();
       }
   nbmDxpedSync ();
+  new BarWatch {menuBar (), [this] {if (!m_closing) nbmDxpedPairsPlace ();}};
   nbmDxpedPairsPlace ();
 }
 
@@ -154,6 +157,21 @@ void MainWindow::nbmDxpedPairsSync ()
     if (p) static_cast<nbm::dxped::Pair *> (p.data ())->setState (current, enabled, colour);
 }
 
+namespace
+{
+  // la barra blu si mostra e si nasconde da piu' strade (cambio di modo, di vista, «Menu'»): la coppia giusta si sceglie dopo
+  struct BarWatch final : QObject
+  {
+    std::function<void ()> changed;
+    BarWatch (QObject * bar, std::function<void ()> f) : QObject {bar}, changed {std::move (f)} {bar->installEventFilter (this);}
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      if (e->type () == QEvent::ShowToParent || e->type () == QEvent::HideToParent) QTimer::singleShot (0, this, changed);
+      return false;
+    }
+  };
+}
+
 // La coppia della JTDX si vede con la sua griglia. Le altre due: nella barra blu (tranne che nella JTDX) e nella riga dei
 // secondi, che c'e' con la fascia (compatta, 1024, MSHV) e, senza la barra dei secondi, quando la barra blu non si vede: «Menu'»
 // senza spunta, o i menu del Mac fuori dalla finestra. Vale in ogni modo, anche in WSPR, dove la scheda dei comandi sparisce
@@ -173,6 +191,9 @@ void MainWindow::nbmDxpedPairsPlace ()
   if (!row || !per) return;
   if (per->isHidden () == compact) per->setVisible (compact);
   bool const want = compact || (!jtdx && !header);
+  // 29/12, foto di notte: con «Menu'» spuntata la barra blu torna anche in compatta, 1024 e MSHV, con la sua coppia: una basta
+  if (auto * top = row->findChild<QWidget *> (QStringLiteral ("nbmDxpedPairTop")))
+    if (top->isHidden () == (jtdx || !header)) top->setVisible (jtdx || !header);
   if (row->isHidden () == want) row->setVisible (want);
 }
 

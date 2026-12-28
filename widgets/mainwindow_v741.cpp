@@ -666,6 +666,8 @@ void MainWindow::nbmV741Check (QString const& file)
           }
       } << view ("nbmActViewCompact") << hound (QStringLiteral ("H/SH compatta"), Choice::Hound)
          << view ("nbmActView1024") << hound (QStringLiteral ("H/SH 1024"), Choice::SuperHound)
+         << [=] {ui->cbMenus->setChecked (false);} << [=] {ui->cbMenus->setChecked (true);}
+         << [=] {pairIn (QStringLiteral ("H/SH 1024, barra dei menu tolta e rimessa"));}
          << view ("nbmActViewMshv") << hound (QStringLiteral ("H/SH MSHV"), Choice::Hound)
          << view ("nbmActViewNormal") << hound (QStringLiteral ("H/SH normale"), Choice::SuperHound)
          << [=] {
