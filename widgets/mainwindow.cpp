@@ -6148,7 +6148,10 @@ void MainWindow::displayDialFrequency ()
   // a riposo nelle misure, più la parte della ridisposizione)
   static QString const darkCombo {QStringLiteral ("QLineEdit {background-color: #31363b}")};
   if (ui->actionUse_Dark_Style->isChecked() && ui->bandComboBox->styleSheet () != darkCombo) ui->bandComboBox->setStyleSheet (darkCombo);
-  auto const dial_frequency = displayedDialFrequency ();
+  // IC8TEM-Claude (28/12, voce 802): mentre si gira la rotella, e finche' la radio non ha confermato, resta la frequenza della
+  // rotella: qui passano ogni secondo e a ogni lettura della radio, e la cifra tornava al valore vecchio
+  auto const dial_frequency = m_nbmWheel.active () && !m_rigState.ptt () ? Frequency (m_nbmWheel.shown ())
+    : displayedDialFrequency ();
   updateBandEditor ();
 
   // search working frequencies for one we are within 10kHz of (1 Mhz
@@ -14646,28 +14649,17 @@ void MainWindow::wheelEvent(QWheelEvent *event)         // mouse wheel events
   // IC8TEM-Claude (12/12, IZ7NLJ): anche sulla frequenza grande della fascia (viste MSHV e compatta)
   QLabel * const dialLab = nbmDialLabelUnderMouse ();
   if (dialLab && !m_rigState.ptt ()) {
-    int const dy = event->angleDelta ().y () ? event->angleDelta ().y () : event->angleDelta ().x ();
-    if (dy == 0) { QMainWindow::wheelEvent (event); return; }
-    m_nbmWheelAccum += dy;
-    int const steps = m_nbmWheelAccum / 120;              // un notch = 120
-    if (steps == 0) { event->accept (); return; }         // sotto un notch: accumula e aspetta
-    m_nbmWheelAccum -= steps * 120;
-    Frequency const base = m_nbmWheelTarget ? m_nbmWheelTarget : m_operatingFrequency.correctedRx ();
-    double weight = 1000.0;                               // altrove: 1 kHz a scatto
-    double const w = nbmFreqDigitWeightAt (dialLab->mapFromGlobal (event->globalPosition ().toPoint ()).x (), dialLab);
-    if (w > 0.0) weight = w;                              // sopra una cifra: quella cifra
-    qint64 nf = qint64 (base) + qint64 (weight) * steps;
-    if (nf < 1) nf = 1;
-    m_nbmWheelTarget = Frequency (nf);
-    ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (m_nbmWheelTarget));   // subito a video
-    if (dialLab != ui->labDialFreq) dialLab->setText (ui->labDialFreq->text ());
-    if (!m_nbmWheelTimer) {
-      m_nbmWheelTimer = new QTimer (this);
-      m_nbmWheelTimer->setSingleShot (true);
-      connect (m_nbmWheelTimer, &QTimer::timeout, this, [this] {nbmWheelApply ();});
-    }
-    m_nbmWheelTimer->start (150);
+    // IC8TEM-Claude (28/12, voce 802, DK5EW: «it jumps back and forth»): la regola sta in NbmWheelDial.hpp. Lo spostamento
+    // di lato del touchpad non conta piu' (cambiava verso da solo); con Alt Qt manda la rotella come orizzontale
+    int const dy = event->angleDelta ().y () ? event->angleDelta ().y ()
+      : event->modifiers () & Qt::AltModifier ? event->angleDelta ().x () : 0;
     event->accept ();
+    if (dy == 0) return;
+    qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+    int const steps = m_nbmWheel.notches (dy, nowMs);
+    if (steps == 0) return;                               // sotto un notch: accumula e aspetta
+    int const x = dialLab->mapFromGlobal (event->globalPosition ().toPoint ()).x ();
+    nbmWheelTurn (steps, m_nbmWheel.weight (x, qRound64 (nbmFreqDigitWeightAt (x, dialLab)), nowMs));
     return;
   }
   QMainWindow::wheelEvent (event);
@@ -16234,6 +16226,7 @@ bool MainWindow::requestBandChange (Frequency frequency, FrequencyRequestOrigin 
       return false;
     }
 
+  m_nbmWheel.cancel ();   // voce 802: vale l'ultima scelta, non la rotella di prima
   m_pendingModeRetune.cancel ();
   synchronizeOperatingBandState (FrequencyChangeIntent::BandSelection);
   updateBandEditor (true);
@@ -17025,6 +17018,7 @@ void MainWindow::handle_transceiver_closing (bool failed)
 
 void MainWindow::handle_transceiver_failure (QString const& reason)
 {
+  m_nbmWheel.cancel ();   // voce 802: frequenza rifiutata o radio guasta, si mostra di nuovo quella vera
   if (m_operatingFrequency.recoveryRequired ()) m_first_error = false;
   noteTxStopReason (TxEvidence::TxStopReason::Error);
   // IC8TEM-Claude (4/12, revisione): guasto del rig/audio con TX in corso o abilitata: Caccia e MA non riaccendono
@@ -18670,6 +18664,8 @@ bool MainWindow::requestNominalFrequencyChange (Frequency frequency,
                                                 FrequencyRequestOrigin origin)
 {
   if (!tryRequestNominalFrequencyChange (frequency, origin, nbmMonitorForRig ())) return false;
+  // voce 802: un'altra strada ha cambiato la frequenza, la rotella non la copre (nbmWheelApply chiede proprio la sua)
+  if (qint64 (frequency) != m_nbmWheel.target ()) m_nbmWheel.cancel ();
   m_pendingModeRetune.cancel ();
   synchronizeOperatingBandState (FrequencyChangeIntent::NominalRequest);
   return true;

@@ -1842,6 +1842,14 @@ target_include_directories (test_nbm_wheel_guard PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wheel_guard Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_wheel_guard COMMAND test_nbm_wheel_guard)
 set_tests_properties (test_nbm_wheel_guard PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (28/12, voce 802, DK5EW): la rotella sulla frequenza non torna indietro con la radio lenta
+# (widgets/NbmWheelDial.hpp)
+add_executable (test_nbm_wheel_dial test_nbm_wheel_dial.cpp
+  ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmWheelDial.hpp)
+target_include_directories (test_nbm_wheel_dial PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_wheel_dial Qt5::Test)
+add_test (NAME test_nbm_wheel_dial COMMAND test_nbm_wheel_dial)
+set_tests_properties (test_nbm_wheel_dial PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (16/12, voce 446): rotella su Vol RX/TX solo dopo un clic, ogni cambio di volume nel registro con la
 # causa, media del livello audio ogni 5 minuti (widgets/NbmVolumeWatch.hpp)
 add_executable (test_nbm_volume_watch test_nbm_volume_watch.cpp

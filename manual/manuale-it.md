@@ -2611,6 +2611,7 @@ La frequenza grande si cambia col mouse, senza aprire menu. Vale nella scheda de
 - **Rotella**, senza cliccare, col mouse sopra la frequenza: sopra una cifra cambia quella cifra; sulla frequenza ma
   fuori dalle cifre sposta di ±1 kHz a scatto. La frequenza nuova si vede
   subito e va alla radio 150 ms dopo l'ultimo scatto, una volta sola. Durante la trasmissione la rotella non fa nulla.
+  Dalla 1.17.0, se la radio è lenta a rispondere, gli scatti non si perdono e la cifra non torna più indietro.
 - **Clic sulla metà alta** di una cifra: la alza di uno. **Clic sulla metà bassa**: la abbassa di uno. Il **clic
   destro** la alza. Funziona anche col dito su uno schermo tattile. I clic veloci contano tutti: quattro clic rapidi sulla
   cifra dei kHz = 4 kHz.

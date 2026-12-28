@@ -78,6 +78,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Audio/TxRequest.hpp"
 #include "Audio/WavLoadCoordinator.hpp"
 #include "commons.h"
+#include "widgets/NbmWheelDial.hpp"   // voce 802
 #include "widgets/NbmQsoDone.hpp"   // voci 769 e 770
 #include "widgets/NbmCallArm.hpp"   // IC8TEM-Claude (9/12, voce 90)
 #include "widgets/NbmWaitCallKeep.hpp"
@@ -2204,6 +2205,7 @@ private:
   bool nbmDialDigitClick (QMouseEvent *, QLabel * lab = nullptr);   // lab: etichetta cliccata (nullptr = labDialFreq)
   double nbmFreqDigitWeightAt (int xInLabel, QLabel const * lab = nullptr) const;  // F1: peso in Hz della cifra sotto la x data (0 = non su una cifra)
   QLabel * nbmDialLabelUnderMouse () const;          // labDialFreq o la frequenza grande della fascia, se il mouse e' sopra
+  void nbmWheelTurn (int steps, double weight);      // voce 802: scatti della rotella (o clic sulla cifra mentre si gira)
   void nbmWheelApply ();                             // F1: invia alla radio la frequenza impostata con la rotella
   void nbmActivityLogged (QString const& grid);     // #1: un QSO loggato entra nel tabellone FT8 Activity
   void nbmWantedQsoLogged (QString const& call, QString const& grid);  // IC8TEM-Claude (4/12, JTDX-2): via dai Ricercati dopo il log
@@ -2674,9 +2676,8 @@ private:
   QString m_nbmFastModeLabel;
   Frequency m_nbmFastFreqOverride {0};
   bool m_nbmSecondChannelLine {false};               // frequenza da scrivere in ALL.TXT per il secondo canale
-  int m_nbmWheelAccum {0};                           // F1: accumulo dei 120 per notch (rotelle hi-res, touchpad)
-  Frequency m_nbmWheelTarget {0};                    // F1: frequenza di dial (corretta) in corso di modifica con la rotella
-  QTimer * m_nbmWheelTimer {nullptr};                // F1: invio alla radio 150 ms dopo l'ultimo scatto
+  nbm::WheelDial m_nbmWheel;                         // F1 e voce 802: frequenza in corso di modifica con la rotella
+  QTimer * m_nbmWheelTimer {nullptr};                // F1: invio alla radio 150 ms dopo l'ultimo scatto, poi attesa della conferma
   bool m_nbmActActive {false};                       // #19: tabellone FT8 Activity attivo solo se acceso dal menu
   QPointer<QWidget> m_nbmActCard;                     // #19: scheda del tabellone (mostrata solo quando attivo)
   int m_nbmActQso {0};                               // #1: QSO del tabellone FT8 Activity

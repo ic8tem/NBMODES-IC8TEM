@@ -6893,6 +6893,9 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e, QLabel * label)
   // stesso motivo: meta' alta della cifra = su, meta' bassa = giu' (anche col dito); il clic destro alza come prima
   bool const up = e->button () == Qt::RightButton
     || e->pos ().y () < lab->contentsRect ().center ().y ();
+  // voce 802: clic mentre la frequenza della rotella non e' ancora arrivata alla radio: uno scatto in piu', non una
+  // richiesta che la radio occupata rifiuterebbe
+  if (m_nbmWheel.active () && !m_rigState.ptt ()) {nbmWheelTurn (up ? 1 : -1, weight); return true;}
   qint64 const delta = qint64 (weight) * (up ? 1 : -1);
   qint64 const nf = cur + delta;
   if (nf <= 0) return true;
@@ -6901,18 +6904,55 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e, QLabel * label)
   return true;
 }
 
+// IC8TEM-Claude (28/12, voce 802): scatti della rotella, subito a video; alla radio ci pensa nbmWheelApply
+void MainWindow::nbmWheelTurn (int steps, double weight)
+{
+  m_nbmWheel.turn (steps, qRound64 (weight), qint64 (m_operatingFrequency.rx ()),
+                   qint64 (m_operatingFrequency.correctedRx ()) - qint64 (m_operatingFrequency.rx ()),
+                   QDateTime::currentMSecsSinceEpoch ());
+  ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (Frequency (m_nbmWheel.shown ())));
+  if (m_nbmMock && m_nbmMock->compactFreq) m_nbmMock->compactFreq->setText (ui->labDialFreq->text ());
+  if (!m_nbmWheelTimer)
+    {
+      m_nbmWheelTimer = new QTimer (this);
+      m_nbmWheelTimer->setSingleShot (true);
+      connect (m_nbmWheelTimer, &QTimer::timeout, this, [this] {nbmWheelApply ();});
+    }
+  m_nbmWheelTimer->start (nbm::WheelDial::kSendMs);
+}
+
 // F1: invia alla radio la frequenza impostata con la rotella, 150 ms dopo l'ultimo scatto (un solo QSY).
+// IC8TEM-Claude (28/12, voce 802): se la radio non ha ancora confermato quella di prima si aspetta (prima la richiesta era
+// rifiutata in silenzio e la cifra tornava indietro); poi si tiene la frequenza della rotella fino a poco dopo la conferma.
 void MainWindow::nbmWheelApply ()
 {
-  if (!m_nbmWheelTarget) return;
-  Frequency const dial = m_nbmWheelTarget;           // frequenza di dial mostrata (corretta dal transverter)
-  m_nbmWheelTarget = 0;
-  // riporta all'offset nominale come fa la rotella storica
-  Frequency requested = dial;
-  requested -= m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ();
-  LOG_INFO ("Frequenza: rotella -> " << dial << " Hz di dial (nominale " << requested << ")");
-  if (requestNominalFrequencyChange (requested, FrequencyRequestOrigin::User))
-    setXIT (ui->TxFreqSpinBox->value ());
+  // in TX non si aspetta: la richiesta qui sotto viene rifiutata con il suo avviso e la rotella finisce li'.
+  // Radio ferma nel driver: la strada della voce 479 accetta la frequenza senza aspettare la conferma
+  bool const awaiting = m_operatingFrequency.awaitingNominal ()
+    && rigFrequencyChangeDecision (RigFrequencyChangePolicy::ChangeKind::NominalQsy).allowed
+    && (m_config.is_tci () || !m_config.cat_thread_stuck ());
+  switch (m_nbmWheel.tick (awaiting, qint64 (m_operatingFrequency.rx ()), QDateTime::currentMSecsSinceEpoch ()))
+    {
+    case nbm::WheelDial::Do::Send:
+      {
+        Frequency const requested = Frequency (m_nbmWheel.target ());
+        LOG_INFO ("Frequenza: rotella -> " << m_nbmWheel.shown () << " Hz di dial (nominale " << requested << ")");
+        bool const ok = requestNominalFrequencyChange (requested, FrequencyRequestOrigin::User);
+        m_nbmWheel.sent (ok, QDateTime::currentMSecsSinceEpoch ());
+        if (ok) setXIT (ui->TxFreqSpinBox->value ());
+      }
+      break;
+    case nbm::WheelDial::Do::Wait:
+    case nbm::WheelDial::Do::Release:
+    case nbm::WheelDial::Do::Nothing:
+      break;
+    }
+  if (m_nbmWheel.active ()) m_nbmWheelTimer->start (nbm::WheelDial::kRetryMs);
+  else
+    {
+      displayDialFrequency ();   // il valore vero, senza aspettare il giro di un secondo
+      nbmRefreshCompactBar ();
+    }
 }
 
 // 1/12: filtro del log come JTDX (Impostazioni › Generale › Filtro del log)
