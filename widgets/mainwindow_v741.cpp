@@ -462,6 +462,22 @@ void MainWindow::nbmV741Check (QString const& file)
       return [=] {
           nbmDropAlerts (true);
           QString const w = ms ? QStringLiteral ("JTDX MSK144") : QStringLiteral ("JTDX FT8");
+          // voce 793: la tendina Modo accanto alla banda dice il modo vero ed e' grigia quando lo e' il menu Modo
+          auto * mc = findChild<QComboBox *> (QStringLiteral ("nbmJtdxMode"));
+          seen (w, mc, true);
+          seen (w, ui->bandComboBox, true);
+          seen (w, ui->cbMenus, true);
+          seen (w, child ("nbmJtdxSpot"), true);
+          check (w + QStringLiteral (": tendina Modo «%1»").arg (mc ? mc->currentText () : QString {}), mc && mc->currentText () == (ms ? "MSK144" : "FT8"));
+          if (mc)
+            {
+              bool const was = ui->menuMode->isEnabled ();
+              ui->menuMode->setEnabled (false);
+              bool const off = !mc->isEnabled ();
+              ui->menuMode->setEnabled (true);
+              check (w + QStringLiteral (": tendina Modo grigia col menu Modo"), off && mc->isEnabled ());
+              ui->menuMode->setEnabled (was);
+            }
           seen (w, ui->ignoreButton, true);
           seen (w, child ("nbmJtdxVolRx"), true);
           seen (w, child ("nbmJtdxAgc"), true);
@@ -561,10 +577,25 @@ void MainWindow::nbmV741Check (QString const& file)
         auto * jt = child ("nbmJtdxTop");
         auto * bo = child ("nbmJtdxBottom");
         bool home = true;
-        for (QWidget * x : std::initializer_list<QWidget *> {ui->ignoreButton, ui->sbFtol, ui->sbTR, ui->cbShMsgs, ui->lookupButton})
+        for (QWidget * x : std::initializer_list<QWidget *> {ui->ignoreButton, ui->sbFtol, ui->sbTR, ui->cbShMsgs, ui->lookupButton,
+                                                             ui->bandComboBox, ui->cbMenus})
           home = home && !(jt && jt->isAncestorOf (x)) && !(bo && bo->isAncestorOf (x)) && layoutOf (x->parentWidget ()->layout (), x);
         check (QStringLiteral ("Normale: comandi veri tornati al loro posto"), home);
-      } << view ("nbmActViewJtdx") << jtdx (false);   // seconda entrata: niente doppioni ne' puntatori morti
+        check (QStringLiteral ("Normale: niente tendina Modo della vista JTDX"), !child ("nbmJtdxMode") && !child ("nbmJtdxBandMode"));
+      } << view ("nbmActViewJtdx") << jtdx (false)   // seconda entrata: niente doppioni ne' puntatori morti
+         << [=] {
+        // voce 793: dalla tendina si torna in FT8 (jtdx (false) ha lasciato MSK144)
+        auto * mc = findChild<QComboBox *> (QStringLiteral ("nbmJtdxMode"));
+        int const at = mc ? mc->findText (QStringLiteral ("FT8")) : -1;
+        check (QStringLiteral ("JTDX: tendina Modo, uno solo e con FT8"), at >= 0 && findChildren<QComboBox *> (QStringLiteral ("nbmJtdxMode")).size () == 1);
+        if (at < 0) return;
+        mc->setCurrentIndex (at);
+        emit mc->activated (at);
+      } << [=] {
+        auto * mc = findChild<QComboBox *> (QStringLiteral ("nbmJtdxMode"));
+        check (QStringLiteral ("JTDX: la tendina cambia il modo come il menu"), m_mode == QLatin1String ("FT8") && ui->actionFT8->isChecked ()
+               && mc && mc->currentText () == QLatin1String ("FT8"));
+      };
   auto run = std::make_shared<std::function<void (int)>> ();
   *run = [=] (int i) {
       if (i >= steps->size ())
