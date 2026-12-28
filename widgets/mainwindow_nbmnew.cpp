@@ -37,6 +37,7 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QTableWidget>
+#include <QScreen>
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QComboBox>
@@ -541,7 +542,7 @@ void MainWindow::nbmHeardWindow ()
       m_nbmHeardWin->setProperty ("nbmWindow", true);   // sfondo del tema (vedi NbmTheme)
       m_nbmHeardWin->setAttribute (Qt::WA_StyledBackground);
       m_nbmHeardWin->setWindowTitle (tr ("Stations receiving me (PSK Reporter)"));
-      if (!m_nbmHeardWin->restoreGeometry (m_settings->value ("NBM/Heard/Geometry").toByteArray ())) m_nbmHeardWin->resize (820, 460);
+      bool const placed = m_nbmHeardWin->restoreGeometry (m_settings->value ("NBM/Heard/Geometry").toByteArray ());
       auto * v = new QVBoxLayout {m_nbmHeardWin};
       auto * top = new QHBoxLayout;
       auto * bandBox = new QComboBox {m_nbmHeardWin};
@@ -557,6 +558,13 @@ void MainWindow::nbmHeardWindow ()
                                                tr ("Click to sort by this column; click again to reverse the order."), m_nbmHeardWin};
       tree->setObjectName ("nbmHeardTree");
       tree->restoreLayoutState (m_settings->value ("NBM/Heard/Columns").toByteArray ());
+      // IC8TEM-Claude (29/12, foto di notte): a 820 px «Minuti fa» restava fuori alla prima apertura: larga quanto le colonne,
+      // se lo schermo basta
+      if (!placed)
+        {
+          int const room = (screen () ? screen ()->availableGeometry ().width () : 1024) - 40;
+          m_nbmHeardWin->resize (std::min (room, std::max (820, tree->header ()->length () + 60)), 460);
+        }
       {
         auto const save = [this, tree] {
             m_settings->setValue ("NBM/Heard/Columns", tree->layoutState ());
