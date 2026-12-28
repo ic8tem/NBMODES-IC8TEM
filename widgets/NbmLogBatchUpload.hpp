@@ -8,6 +8,8 @@
 #ifndef NBM_LOG_BATCH_UPLOAD_HPP
 #define NBM_LOG_BATCH_UPLOAD_HPP
 
+#include <QElapsedTimer>
+#include <QHash>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -50,6 +52,11 @@ namespace nbm
     void lotw (QStringList const& records, QWidget * dialog);
     QNetworkAccessManager * nam_;
     QSettings * settings_;
+    // voce 796: regole di Club Log per il token
+    QElapsedTimer slowSince_;                // 429: si aspetta tutto il Retry-After
+    qint64 slowMs_ {0};
+    QHash<QByteArray, QString> refused_;     // richieste gia' rifiutate (impronta) e motivo: non si rimandano uguali
+    QString tokenRefused_;
   };
 }
 

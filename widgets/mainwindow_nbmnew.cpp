@@ -265,9 +265,9 @@ void MainWindow::nbmSetupNewFeatures ()
         // IC8TEM-Claude (28/12, voce 796): col token niente e-mail, password e chiave API. Chi non ha ancora niente parte dal token:
         // per i programmi nuovi Club Log non da' piu' le chiavi API; lasciandolo vuoto resta la strada di prima
         bool const refused = m_nbmLogUpload->credentialsRefused (nbm::LogUpload::Service::ClubLog);
-        bool const hasToken = !nbm::keychain::load (svc, "token").isEmpty ();
+        bool const hasToken = !nbm::keychain::load (svc, "api-token").isEmpty ();
         if (on && (hasToken ? refused : nbm::keychain::load (svc, "email").isEmpty ())) nbmClubLogToken ();
-        if (on && nbm::keychain::load (svc, "token").isEmpty () && (refused || nbm::keychain::load (svc, "email").isEmpty ()))
+        if (on && nbm::keychain::load (svc, "api-token").isEmpty () && (refused || nbm::keychain::load (svc, "email").isEmpty ()))
           {
             bool ok = false;
             auto const email = QInputDialog::getText (this, tr ("Club Log"), tr ("Club Log e-mail:"), QLineEdit::Normal,

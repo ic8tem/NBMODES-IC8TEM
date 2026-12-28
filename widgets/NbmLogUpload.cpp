@@ -6,6 +6,7 @@
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmKeychain.hpp"
 #include "widgets/NbmLogBatchUpload.hpp"
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QFile>
 #include <QFileInfo>
@@ -90,7 +91,7 @@ namespace nbm
     return l.state.stopped && l.stoppedForCredentials;
   }
 
-  LogUpload::Creds LogUpload::credentials (Service s) const
+  LogUpload::Creds LogUpload::storedCredentials (Service s)
   {
     Creds c;
     if (QStandardPaths::isTestModeEnabled ())
@@ -106,9 +107,18 @@ namespace nbm
         c.a = keychain::load (service (s), "email");
         c.b = keychain::load (service (s), "password");
         c.c = keychain::load (service (s), "api-key");
-        c.token = keychain::load (service (s), "token");
+        c.token = keychain::load (service (s), "api-token");   // lo stesso dello stato DXCC (NbmDxccOnline)
       }
     c.complete = s == Service::Qrz ? !c.a.isEmpty () : !c.token.isEmpty () || (!c.a.isEmpty () && !c.b.isEmpty () && !c.c.isEmpty ());
+    return c;
+  }
+
+  // chi aveva gia' un token per lo stato DXCC puo' averlo senza il permesso di scrivere: rifiutato quello, valgono e-mail, password e
+  // chiave API come prima
+  LogUpload::Creds LogUpload::credentials (Service s) const
+  {
+    auto c = storedCredentials (s);
+    if (!c.token.isEmpty () && !tokenRefused_.isEmpty () && print (c) == tokenRefused_) c.token.clear ();
     return c;
   }
 
@@ -117,7 +127,7 @@ namespace nbm
     return QCryptographicHash::hash ((c.a + '\n' + c.b + '\n' + c.c + '\n' + c.token).toUtf8 (), QCryptographicHash::Sha256);
   }
 
-  QString LogUpload::url (Service s, bool batch, bool token) const
+  QString LogUpload::base (Service s)
   {
     if (QStandardPaths::isTestModeEnabled ())
       {
@@ -128,12 +138,16 @@ namespace nbm
         if (u.scheme () != QLatin1String ("http") || u.host () != QLatin1String ("127.0.0.1") || !u.userInfo ().isEmpty ()
             || !u.path ().isEmpty ())
           base = QStringLiteral ("http://127.0.0.1:1");
-        return base + (token ? QStringLiteral ("/api/v1/qso") : s == Service::Qrz ? QStringLiteral ("/qrz-api") : batch ? QStringLiteral ("/putlogs.php")
-                                                                                : QStringLiteral ("/realtime.php"));
+        return base;
       }
-    if (token) return QStringLiteral ("https://clublog.org/api/v1/qso");
-    if (s == Service::Qrz) return QStringLiteral ("https://logbook.qrz.com/api");
-    return batch ? QStringLiteral ("https://clublog.org/putlogs.php") : QStringLiteral ("https://clublog.org/realtime.php");
+    return s == Service::Qrz ? QStringLiteral ("https://logbook.qrz.com") : QStringLiteral ("https://clublog.org");
+  }
+
+  QString LogUpload::url (Service s, bool batch, bool token) const
+  {
+    if (token) return base (s) + QStringLiteral ("/api/v1/qso");
+    if (s == Service::Qrz) return base (s) + (QStandardPaths::isTestModeEnabled () ? QStringLiteral ("/qrz-api") : QStringLiteral ("/api"));
+    return base (s) + (batch ? QStringLiteral ("/putlogs.php") : QStringLiteral ("/realtime.php"));
   }
 
   void LogUpload::saveQueue ()
@@ -268,10 +282,12 @@ namespace nbm
   {
     auto const s = Service::ClubLog;
     auto record = queue (s).first ();
+    auto const user = myCall_.trimmed ().isEmpty () ? callOf (record) : myCall_;
+    if (user.trimmed ().isEmpty ()) {stop (s, false, {}, tr ("your callsign is missing in the Settings")); return;}
     if (!record.contains (QStringLiteral ("<EOR>"), Qt::CaseInsensitive)) record += QStringLiteral (" <EOR>");
     QNetworkRequest req {QUrl {url (s, false, true)}};
     req.setHeader (QNetworkRequest::ContentTypeHeader, "application/json");
-    req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
+    req.setRawHeader ("User-Agent", uploadpolicy::clubLogUserAgent (QCoreApplication::applicationVersion (), user));
     req.setRawHeader ("Accept", "application/json");
     req.setRawHeader ("Authorization", "Bearer " + c.token.toUtf8 ());
     // il token non deve seguire un rinvio verso un altro indirizzo
@@ -279,15 +295,28 @@ namespace nbm
     req.setTransferTimeout (30000);
     lane (s).state.busy = true;
     auto const sent = print (c);
+    bool const other = !c.a.isEmpty () && !c.b.isEmpty () && !c.c.isEmpty ();
     QJsonObject const body {{QStringLiteral ("call"), callOf (record)}, {QStringLiteral ("adif"), record}};
     auto * reply = nam_->post (req, QJsonDocument {body}.toJson (QJsonDocument::Compact));
-    connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent] {
+    connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent, other] {
         reply->deleteLater ();
         auto const answer = QString::fromUtf8 (reply->readAll ()).trimmed ();
         int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
         auto const text = uploadpolicy::clubLogTestToken (http, answer)
           ? tr ("this is a «Test mode» token, nothing is logged: create a normal one") : uploadpolicy::clubLogTokenText (answer);
-        finish (s, 1, uploadpolicy::clubLogTokenOutcome (http, answer), http, http ? text : reply->errorString (), false, sent);
+        auto const o = uploadpolicy::clubLogTokenOutcome (http, answer);
+        if (o == uploadpolicy::Outcome::CredentialsRefused && other)
+          {
+            tokenRefused_ = sent;
+            lane (s).state.busy = false;
+            lane (s).state.lastEndMs = now ();
+            LOG_WARN ("INVIO LOG Club Log: token rifiutato (HTTP " << http << ") " << oneLine (text).toStdString ()
+                      << ", si usano e-mail, password e chiave API");
+            Q_EMIT result (serviceName (s), false, tr ("token refused, e-mail and password are used: %1").arg (oneLine (text)));
+            pump ();
+            return;
+          }
+        finish (s, 1, o, http, http ? text : reply->errorString (), false, sent, uploadpolicy::clubLogSlowMs (reply->rawHeader ("Retry-After")));
       });
   }
 
@@ -313,13 +342,13 @@ namespace nbm
   }
 
   void LogUpload::finish (Service s, int count, uploadpolicy::Outcome o, int http, QString const& body, bool batch,
-                          QByteArray const& sentPrint)
+                          QByteArray const& sentPrint, qint64 slowMs)
   {
     using uploadpolicy::Outcome;
     auto& l = lane (s);
     auto& q = queue (s);
     auto const name = serviceName (s);
-    uploadpolicy::apply (l.state, o, now (), batch, http > 0);
+    uploadpolicy::apply (l.state, o, now (), batch, http > 0, slowMs);
     // nel registro non vanno chiavi o password: solo esito e risposta del servizio (senza i campi inviati)
     LOG_INFO ("INVIO LOG " << name.toStdString () << (batch ? " (blocco)" : "") << ": esito " << int (o) << " (HTTP " << http
               << ") " << oneLine (body).toStdString () << " - in coda " << q.size ());

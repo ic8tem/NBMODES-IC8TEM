@@ -12,6 +12,7 @@
 
 #include "NbmCallLists.hpp"
 #include "widgets/NbmHashGuess.hpp"
+#include "widgets/NbmLogBatchUpload.hpp"
 #include "widgets/NbmLogUpload.hpp"
 
 using namespace nbm;
@@ -53,7 +54,7 @@ class TestNbmSignaldxIdeas : public QObject
 {
   Q_OBJECT
 private Q_SLOTS:
-  void initTestCase () {QStandardPaths::setTestModeEnabled (true);}
+  void initTestCase () {QStandardPaths::setTestModeEnabled (true); QCoreApplication::setApplicationVersion ("1.17.0");}
 
   // ---- 800
   void ignoreStars ()
@@ -143,6 +144,12 @@ private Q_SLOTS:
     QVERIFY (!s.stopped);
     QCOMPARE (nextStep (s, 1, 2000, false).action, Action::Wait);
     QCOMPARE (nextStep (s, 1, 1000 + kRetryMaxMs, false).action, Action::SendOne);
+    QCOMPARE (clubLogSlowMs ("900"), qint64 (900 * 1000));     // tutto il Retry-After
+    QCOMPARE (clubLogSlowMs (""), kRetryMaxMs);
+    QCOMPARE (clubLogSlowMs ("20"), kRetryMaxMs);
+    apply (s, Outcome::SlowDown, 1000, false, true, clubLogSlowMs ("900"));
+    QCOMPARE (nextStep (s, 1, 1000 + 899 * 1000, false).action, Action::Wait);
+    QCOMPARE (clubLogUserAgent ("1.17.0", "n0me/p"), QByteArray {"NBMODES-IC8TEM/1.17.0 (N0ME/P)"});
   }
   void tokenUpload ()
   {
@@ -164,6 +171,7 @@ private Q_SLOTS:
     auto const& r = server.got[0];
     QVERIFY (r.startsWith ("POST /api/v1/qso HTTP/1.1"));
     QVERIFY (r.contains ("Authorization: Bearer cl_prova123"));
+    QVERIFY (r.contains ("User-Agent: NBMODES-IC8TEM/1.17.0 (N0ME)\r\n"));
     auto const o = QJsonDocument::fromJson (r.mid (r.indexOf ("\r\n\r\n") + 4)).object ();
     QCOMPARE (o.value ("call").toString (), QString {"N0ME/P"});      // il nominativo del QSO, non quello di adesso
     QVERIFY (o.value ("adif").toString ().contains ("<CALL:5>N0AAA"));
@@ -178,6 +186,63 @@ private Q_SLOTS:
     QVERIFY (up.credentialsRefused (LogUpload::Service::ClubLog));
     QVERIFY (QFile::exists (dir.filePath ("coda.adi")));
   }
+  // token di sola lettura (messo per lo stato DXCC) e credenziali di prima: il QSO parte lo stesso, per la strada vecchia
+  void refusedTokenUsesTheOldWay ()
+  {
+    Server server;
+    server.status = "403 Forbidden";
+    server.body = "{\"message\":\"read only\"}";
+    QTemporaryDir dir;
+    qputenv ("NBM_TEST_UPLOAD_URL", "http://127.0.0.1:" + QByteArray::number (server.srv.serverPort ()));
+    qputenv ("NBM_TEST_UPLOAD_CRED", "a|b|c|key|cl_solalettura");
+    QNetworkAccessManager nam;
+    LogUpload up {&nam, dir.filePath ("coda.adi")};
+    QSignalSpy result {&up, &LogUpload::result}, stopped {&up, &LogUpload::stopped};
+    up.setMyCall ("N0ME");
+    up.setEnabled (LogUpload::Service::ClubLog, true);
+    up.submit (kRecord);
+    QTRY_COMPARE_WITH_TIMEOUT (result.size (), 1, 10000);
+    server.status = "200 OK";
+    server.body = "QSO OK";
+    QTRY_COMPARE_WITH_TIMEOUT (up.queued (LogUpload::Service::ClubLog), 0, 15000);
+    QCOMPARE (stopped.size (), 0);
+    QCOMPARE (server.got.size (), 2);
+    QVERIFY (server.got[1].startsWith ("POST /realtime.php HTTP/1.1"));
+  }
+
+  // invio a mano col token: indirizzo, mai «clear», rifiuto non ripetuto, Retry-After rispettato
+  void batchWithToken ()
+  {
+    Server server;
+    qputenv ("NBM_TEST_UPLOAD_URL", "http://127.0.0.1:" + QByteArray::number (server.srv.serverPort ()));
+    qputenv ("NBM_TEST_UPLOAD_CRED", "||||cl_prova123");
+    QNetworkAccessManager nam;
+    LogBatchUpload up {&nam, nullptr};
+    QSignalSpy done {&up, &LogBatchUpload::finished};
+    auto const send = [&] (QString const& rec) {
+        int const n = done.size ();
+        up.upload (LogBatchUpload::Target::ClubLog, {rec}, "N0ME/P", nullptr);
+        QTRY_COMPARE_WITH_TIMEOUT (done.size (), n + 1, 10000);
+      };
+    server.status = "202 Accepted";
+    server.body = "{}";
+    send (kRecord);
+    QVERIFY (done.last ()[1].toBool ());
+    QVERIFY (server.got[0].startsWith ("POST /api/v1/logs/N0ME%2FP/uploads HTTP/1.1"));
+    QVERIFY (server.got[0].contains ("(N0ME/P)\r\n") && !server.got[0].contains ("clear"));
+    server.status = "422 Unprocessable Entity";
+    server.body = "{\"message\":\"bad file\"}";
+    send (kRecord);
+    send (kRecord);                                        // la stessa: risposta di prima, senza rete
+    QCOMPARE (server.got.size (), 2);
+    QVERIFY (done.last ()[2].toString ().contains ("bad file"));
+    server.status = "429 Too Many Requests\r\nRetry-After: 900";
+    send (kRecord + " <COMMENT:1>x");
+    send (kRecord + " <COMMENT:1>y");
+    QCOMPARE (server.got.size (), 3);
+    QVERIFY (done.last ()[2].toString ().contains ("15"));
+  }
+
   // senza token resta l'indirizzo di prima
   void withoutTokenAsBefore ()
   {

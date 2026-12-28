@@ -2,6 +2,8 @@
 #include "widgets/NbmLogBatchUpload.hpp"
 #include "widgets/NbmKeychain.hpp"
 #include "widgets/NbmLogUpload.hpp"
+#include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -122,8 +124,10 @@ namespace nbm
   void LogBatchUpload::clubLog (QStringList const& records, QString const& myCall, QWidget * dialog)
   {
     auto const svc = LogUpload::service (LogUpload::Service::ClubLog);
-    auto const token = keychain::load (svc, "token");
-    if (!token.isEmpty ()) {clubLogToken (records, myCall, token); return;}
+    auto const stored = LogUpload::storedCredentials (LogUpload::Service::ClubLog);
+    if (!stored.token.isEmpty () && tokenRefused_ != stored.token) {clubLogToken (records, myCall, stored.token); return;}
+    // nelle prove mai le password vere ne' il Club Log vero
+    if (QStandardPaths::isTestModeEnabled ()) {Q_EMIT finished (name (Target::ClubLog), false, tr ("credentials missing")); return;}
     auto const email = secret (svc, "email", tr ("Club Log e-mail:"), false, dialog);
     auto const pass = email.isEmpty () ? QString {} : secret (svc, "password", tr ("Club Log password:"), true, dialog);
     auto const api = pass.isEmpty () ? QString {} : secret (svc, "api-key", tr ("Club Log application API key:"), true, dialog);
@@ -143,6 +147,17 @@ namespace nbm
   // «clear», che cancellerebbe il log intero. 202 = accettato, Club Log lo elabora dopo; 409 = lo stesso file gia' mandato da poco
   void LogBatchUpload::clubLogToken (QStringList const& records, QString const& myCall, QString const& token)
   {
+    auto const who = name (Target::ClubLog);
+    auto const call = myCall.trimmed ().toUpper ();
+    if (call.isEmpty ()) {Q_EMIT finished (who, false, tr ("callsign missing")); return;}
+    if (slowSince_.isValid () && slowSince_.elapsed () < slowMs_)
+      {
+        Q_EMIT finished (who, false, tr ("too many uploads: wait %1 minutes and try again").arg ((slowMs_ - slowSince_.elapsed ()) / 60000 + 1));
+        return;
+      }
+    // regola di Club Log: una richiesta rifiutata non si rimanda uguale
+    auto const print = QCryptographicHash::hash ((token + '\n' + call + '\n' + records.join ('\n')).toUtf8 (), QCryptographicHash::Sha256);
+    if (refused_.contains (print)) {Q_EMIT finished (who, false, refused_.value (print)); return;}
     auto * multi = new QHttpMultiPart {QHttpMultiPart::FormDataType};
     QHttpPart part;
     part.setHeader (QNetworkRequest::ContentDispositionHeader, "form-data; name=\"file\"; filename=\"nbmodes.adi\"");
@@ -150,16 +165,16 @@ namespace nbm
     part.setBody (adif (records).toUtf8 ());
     multi->append (part);
     // il nominativo puo' avere una barra (IC8TEM/P): nell'indirizzo va scritta %2F
-    QNetworkRequest req {QUrl::fromEncoded ("https://clublog.org/api/v1/logs/" + QUrl::toPercentEncoding (myCall.trimmed ().toUpper ())
+    QNetworkRequest req {QUrl::fromEncoded (LogUpload::base (LogUpload::Service::ClubLog).toUtf8 () + "/api/v1/logs/" + QUrl::toPercentEncoding (call)
                                             + "/uploads")};
-    req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
+    req.setRawHeader ("User-Agent", uploadpolicy::clubLogUserAgent (QCoreApplication::applicationVersion (), call));
     req.setRawHeader ("Accept", "application/json");
     req.setRawHeader ("Authorization", "Bearer " + token.toUtf8 ());
     req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
     req.setTransferTimeout (120000);
     auto * reply = nam_->post (req, multi);
     multi->setParent (reply);
-    connect (reply, &QNetworkReply::finished, this, [this, reply] {
+    connect (reply, &QNetworkReply::finished, this, [this, reply, print, token] {
         reply->deleteLater ();
         int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
         auto const text = uploadpolicy::clubLogTokenText (QString::fromUtf8 (reply->readAll ()).trimmed ()).left (200);
@@ -167,8 +182,16 @@ namespace nbm
         QString detail;
         if (http == 202) detail = tr ("file accepted, Club Log processes it within a few minutes");
         else if (http == 409) detail = tr ("the same QSOs were already sent in the last days");
-        else if (http == 429) detail = tr ("too many uploads: wait 5 minutes and try again");
+        else if (http == 429)
+          {
+            slowMs_ = uploadpolicy::clubLogSlowMs (reply->rawHeader ("Retry-After"));
+            slowSince_.start ();
+            detail = tr ("too many uploads: wait %1 minutes and try again").arg ((slowMs_ + 59999) / 60000);
+          }
         else detail = http ? QStringLiteral ("HTTP %1: %2").arg (http).arg (text) : reply->errorString ();
+        if (http >= 400 && http < 500 && http != 429) refused_.insert (print, detail);
+        // un token senza il permesso di scrivere: la prossima volta si usano e-mail, password e chiave API
+        if ((http == 401 || http == 403) && !LogUpload::storedCredentials (LogUpload::Service::ClubLog).a.isEmpty ()) tokenRefused_ = token;
         Q_EMIT finished (name (Target::ClubLog), http == 202 || http == 409, detail);
       });
   }

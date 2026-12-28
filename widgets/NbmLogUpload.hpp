@@ -50,8 +50,11 @@ namespace nbm
     Q_SIGNAL void result (QString service, bool ok, QString detail);
     // una sola volta per stop: credenziali rifiutate o servizio che chiede di fermarsi
     Q_SIGNAL void stopped (QString service, QString detail);
+    // Club Log: email, password, api (o token, lo stesso dello stato DXCC: «api-token»); QRZ: chiave in a
+    struct Creds {QString a, b, c, token; bool complete {false};};
+    static Creds storedCredentials (Service s);   // in --test-mode solo quelle finte di NBM_TEST_UPLOAD_CRED
+    static QString base (Service s);              // in --test-mode solo un server su 127.0.0.1
   private:
-    struct Creds {QString a, b, c, token; bool complete {false};};   // Club Log: email, password, api (o token); QRZ: chiave in a
     struct Lane
     {
       uploadpolicy::State state;
@@ -70,7 +73,7 @@ namespace nbm
     void sendToken (Creds const& c);
     void sendBatch (Service s, Creds const& c, int count);
     void finish (Service s, int count, uploadpolicy::Outcome o, int http, QString const& body, bool batch,
-                 QByteArray const& sentPrint);
+                 QByteArray const& sentPrint, qint64 slowMs = uploadpolicy::kRetryMaxMs);
     void stop (Service s, bool forCredentials, QByteArray const& print, QString const& detail);
     void saveQueue ();
     void saveRejected (Service s, QString const& record, QString const& reason);
@@ -81,6 +84,7 @@ namespace nbm
     QString myCall_;
     bool qrzOn_ {false}, clubOn_ {false};
     bool tokenInUse_ {false};   // voce 796: letto a ogni invio
+    QByteArray tokenRefused_;   // impronta di un token che non puo' mandare QSO (per esempio di sola lettura): si usa il resto
     QElapsedTimer clock_;
     QTimer timer_;   // uno solo, a scatto singolo, acceso solo con la coda non vuota
   };

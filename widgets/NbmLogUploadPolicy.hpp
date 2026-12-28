@@ -44,7 +44,7 @@ namespace nbm
     {
       Sent,                 // accettato (anche «duplicato»): fuori dalla coda
       Rejected,             // il servizio non lo vuole (400, RESULT=FAIL): fuori dalla coda, messo da parte
-      SlowDown,             // 429 con il token di Club Log: si riprova, ma non prima di 5 minuti
+      SlowDown,             // 429 con il token di Club Log: si riprova passato tutto il Retry-After
       CredentialsRefused,   // 403, «Login rejected», RESULT=AUTH o credenziali mancanti: stop con un avviso
       RetryLater,           // rete assente, 500/502/503/504: si riprova con attesa crescente
       Stop                  // codice inatteso: il servizio chiede di fermarsi, stop con un avviso
@@ -84,6 +84,17 @@ namespace nbm
       if (http == 429) return Outcome::SlowDown;
       if (retryableHttp (http)) return Outcome::RetryLater;
       return Outcome::Stop;
+    }
+    // «Retry-After» intero (secondi), mai meno di 5 minuti; se manca o e' una data, 5 minuti
+    inline qint64 clubLogSlowMs (QByteArray const& retryAfter)
+    {
+      return std::max (kRetryMaxMs, std::min<qint64> (retryAfter.trimmed ().toLongLong (), 7 * 24 * 3600) * 1000);
+    }
+    // regola di Club Log (rest-api/for-llms): prodotto, versione e in fondo il nominativo di chi usa il programma fra parentesi;
+    // senza nominativo bloccano, quindi senza non si manda
+    inline QByteArray clubLogUserAgent (QString const& version, QString const& call)
+    {
+      return QStringLiteral ("NBMODES-IC8TEM/%1 (%2)").arg (version.isEmpty () ? QStringLiteral ("1") : version, call.trimmed ().toUpper ()).toUtf8 ();
     }
     // da mostrare: il «message» del servizio se c'e', se no la risposta com'e'
     inline QString clubLogTokenText (QString const& body)
@@ -171,7 +182,7 @@ namespace nbm
     }
 
     // Stato dopo una risposta. gotHttp: e' arrivata una risposta del servizio (per la pausa fra blocchi).
-    inline void apply (State& s, Outcome o, qint64 nowMs, bool batch, bool gotHttp)
+    inline void apply (State& s, Outcome o, qint64 nowMs, bool batch, bool gotHttp, qint64 slowMs = kRetryMaxMs)
     {
       s.busy = false;
       s.lastEndMs = nowMs;
@@ -194,7 +205,7 @@ namespace nbm
           break;
         case Outcome::SlowDown:
           ++s.attempts;
-          s.retryAtMs = s.slowUntilMs = nowMs + kRetryMaxMs;
+          s.retryAtMs = s.slowUntilMs = nowMs + slowMs;
           break;
         case Outcome::CredentialsRefused:
           s.stopped = true;

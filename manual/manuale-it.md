@@ -6202,13 +6202,17 @@ Al posto di e-mail, password e chiave API puoi usare un **token** (voce 796). Su
 lascia vuota la casella e premi OK: tornano e-mail, password e chiave API. Un token «Test mode» non registra niente: NBMODES
 se ne accorge, si ferma e te lo dice.
 
+È lo stesso token dello **Stato DXCC Club Log**: se lo hai già messo lì, i QSO partono già col token. Se quel token non può
+mandare QSO ma ci sono e-mail, password e chiave API, NBMODES usa quelle. Se Club Log chiede di aspettare, la coda aspetta
+tutto il tempo che dice.
+
 ### LoTW da solo
 
 Con **Manda i QSO a LoTW da solo (TQSL)** (voce 797, spenta di serie; c'è anche in *Impostazioni › Registro e LoTW*) i QSO
 nuovi partono da soli per LoTW:
 
 - serve TQSL già installato, col certificato. Quando accendi la voce NBMODES chiede la posizione di stazione di TQSL;
-- partono insieme, al massimo una volta ogni 30 minuti; quelli in attesa stanno in `lotw-in-coda.adi` e non si perdono se
+- partono insieme, al massimo una volta ogni 30 minuti, e l'invio non comincia mai durante la TX o la decodifica; quelli in attesa stanno in `lotw-in-coda.adi` e non si perdono se
   chiudi il programma;
 - se l'invio non riesce compare un avviso che non blocca la finestra. Senza rete NBMODES riprova da solo; se TQSL rifiuta,
   la coda resta ferma finché non spegni e riaccendi la voce, o al prossimo avvio;
@@ -6534,7 +6538,8 @@ l'elenco, con le voci dei lavori fra parentesi.
   impostazioni, log e liste in un file `.zip`. Sull'altro PC installa NBMODES e scegli **Rimetti una copia completa…**: il
   programma si chiude, e quando lo riapri trovi tutto. I QSO che c'erano solo su quel PC restano nel log, e i file di prima
   vanno in una cartella `prima-della-copia-<data>`. Prima di trasmettere controlla radio, porte e scheda audio. Password,
-  chiavi e token non sono nella copia: vanno rimessi. ALL.TXT e i WAV non ci sono.
+  chiavi e token non sono nella copia: vanno rimessi. Il file contiene dati personali (nominativo, locatore, contatti, log):
+  non darlo ad altri. ALL.TXT e i WAV non ci sono.
 
 ### Memoria, radio e log
 

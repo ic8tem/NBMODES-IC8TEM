@@ -59,9 +59,9 @@ void MainWindow::nbmClubLogToken ()
       return;
     }
   auto const svc = nbm::LogUpload::service (nbm::LogUpload::Service::ClubLog);
-  bool const has = !nbm::keychain::load (svc, "token").isEmpty ();
+  bool const has = !nbm::keychain::load (svc, "api-token").isEmpty ();
   QString text = tr ("Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). "
-                     "It replaces e-mail, password and API key.");
+                     "It replaces e-mail, password and API key, and it is the same token used for the DXCC status.");
   text += '\n' + (has ? tr ("A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.")
                       : tr ("Leave the box empty to use e-mail, password and API key as before."));
   for (;;)
@@ -73,7 +73,7 @@ void MainWindow::nbmClubLogToken ()
         {
           if (has)
             {
-              nbm::keychain::remove (svc, "token");
+              nbm::keychain::remove (svc, "api-token");
               LOG_INFO ("Club Log: token tolto, si torna a e-mail, password e chiave API");
               showStatusMessage (tr ("Club Log token removed"));
             }
@@ -84,7 +84,7 @@ void MainWindow::nbmClubLogToken ()
           QMessageBox::warning (this, title, tr ("This does not look like a Club Log token: it must start with cl_ and have no spaces."));
           continue;
         }
-      bool const stored = nbm::keychain::store (svc, "token", token);
+      bool const stored = nbm::keychain::store (svc, "api-token", token);
       LOG_INFO ("Club Log: token " << (stored ? "salvato" : "NON salvato") << " nel portachiavi");
       showStatusMessage (stored ? tr ("Club Log token saved in the system keychain") : tr ("The Club Log token could not be saved"));
       return;
@@ -102,6 +102,8 @@ void MainWindow::nbmLotwInstall (QMenu * menu)
       showStatusWarning (tr ("LoTW: upload failed"));
       notice (this, QMessageBox::Warning, tr ("LoTW"), tr ("The automatic upload to LoTW failed.") + "\n\n" + d);
     });
+  // mai durante TX o decodifica: TQSL aspetta un momento libero
+  m_nbmLotwAuto->setBusyCheck ([this] {return nbmRigBusy () || m_tx_when_ready || decoderBusy ();});
   auto * lotw = new QAction {tr ("Send the QSOs to LoTW by itself (TQSL)"), this};
   lotw->setObjectName (QStringLiteral ("nbmActUploadLotw"));
   lotw->setCheckable (true);
@@ -219,8 +221,8 @@ void MainWindow::nbmFullCopyCreate ()
           return;
         }
       LOG_INFO ("Copia completa scritta, " << QFileInfo {file}.size () << " byte");
-      QString text = tr ("Full copy ready:\n%1\n\nOn the other PC install NBMODES, then File › Put back a full copy.\n\nIt holds your log and your "
-                         "settings: keep it for yourself. Passwords, keys and tokens are not inside.").arg (QDir::toNativeSeparators (file));
+      QString text = tr ("Full copy ready:\n%1\n\nOn the other PC install NBMODES, then File › Put back a full copy.\n\nIt holds personal data "
+                         "(callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.").arg (QDir::toNativeSeparators (file));
       if (!nbm::fullcopy::waitingQueues (from.dataDir).isEmpty ())
         text += "\n\n" + tr ("Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.");
       notice (this, QMessageBox::Information, tr ("Full copy"), text);

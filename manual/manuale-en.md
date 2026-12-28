@@ -5515,13 +5515,17 @@ Instead of e-mail, password and API key you can use a **token** (item 796). On c
 again, leave the box empty and press OK: e-mail, password and API key are used again. A «Test mode» token logs nothing:
 NBMODES notices, stops and tells you.
 
+It is the same token of the **Club Log DXCC status**: if you already entered it there, the QSOs already go with the token. If
+that token cannot send QSOs but e-mail, password and API key are there, NBMODES uses those. If Club Log asks to wait, the
+queue waits for the whole time it says.
+
 ### LoTW by itself
 
 With **Send the QSOs to LoTW by itself (TQSL)** (item 797, off by default; also in *Settings › Log and LoTW*) new QSOs go to
 LoTW by themselves:
 
 - TQSL must already be installed, with the certificate. When you turn the item on NBMODES asks for the TQSL station location;
-- they are sent together, at most once every 30 minutes; the waiting ones are in `lotw-in-coda.adi` and are not lost if you
+- they are sent together, at most once every 30 minutes, and an upload never starts during TX or decoding; the waiting ones are in `lotw-in-coda.adi` and are not lost if you
   close the program;
 - if it fails a warning appears that does not block the window. Without network NBMODES retries by itself; if TQSL refuses,
   the queue stays still until you turn the item off and on, or until the next start;
@@ -5814,7 +5818,7 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 - **Who turns transmission on again after a fault** (item 651, after 1.12.0). If transmission was on and a fault (sound card, radio, no receive audio, window not responding) or standby turned it off, you turn **Enable Tx** on again yourself. Until then the Wait features, Hound mode and call lock do not answer by themselves, and a reply from JTAlert or GridTracker selects the callsign without transmitting. The red **Transmission stopped** box says so: «TX stays off until you press Enable Tx: a fault or standby had stopped it». If you arm call lock or **DX Call** (Wait & Call) after the fault, NBMODES answers by itself again as always.
 - **Safety copy of the .ini** (item 499): NBMODES keeps a copy of the last healthy settings file (`.ini.lastgood`). If at start the file is empty, cut or damaged, it puts the copy back, keeps the damaged one with a name ending in `.rovinato-<date>` and warns you.
 - **Settings of the past days** (item 739, from 1.14): NBMODES keeps a copy of the settings for each of the last 7 days you used it. With **☰ › File › Settings of the past days…** choose the day and press **Go back to this day…**: NBMODES closes, and when you open it again you find the radio, audio, profiles and options of that day. The log and ALL.TXT are not touched. The settings you had before stay in the same list, so you can go back to those too.
-- **Full copy in one file** (item 798, from 1.17), to change PC: **☰ › File › Full copy in one file…** puts settings, log and lists in a `.zip` file. On the other PC install NBMODES and choose **Put back a full copy…**: the program closes, and when you open it again you find everything. The QSOs that were only on that PC stay in the log, and the files of before go into a folder `prima-della-copia-<date>`. Before transmitting check radio, ports and sound card. Passwords, keys and tokens are not in the copy: enter them again. ALL.TXT and the WAV files are not there.
+- **Full copy in one file** (item 798, from 1.17), to change PC: **☰ › File › Full copy in one file…** puts settings, log and lists in a `.zip` file. On the other PC install NBMODES and choose **Put back a full copy…**: the program closes, and when you open it again you find everything. The QSOs that were only on that PC stay in the log, and the files of before go into a folder `prima-della-copia-<date>`. Before transmitting check radio, ports and sound card. Passwords, keys and tokens are not in the copy: enter them again. The file holds personal data (callsign, locator, contacts, log): do not share it. ALL.TXT and the WAV files are not there.
 
 ### Memory, radio and log
 
