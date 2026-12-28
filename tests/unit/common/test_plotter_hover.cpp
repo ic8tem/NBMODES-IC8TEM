@@ -237,6 +237,50 @@ private slots:
     qInfo ("MISURA voce 564, segni della cascata 1600x400: %.3f ms, con 25 finestre strette %.3f ms", plain, windows);
   }
 
+  // IC8TEM-Claude (28/12, voce 809): il plotter si dichiara opaco solo se dipinge davvero ogni suo pixel, e dei segni di RX, TX
+  // e marcatori stende solo le parti disegnate. Le «IMPRONTA» devono essere uguali a quelle col plotter.cpp di prima; valgono
+  // anche con QT_SCALE_FACTOR=2 (Retina) e 1.25 (a mano, come replotCost)
+  void opaqueOnlyWhenCovered ()
+  {
+    CPlotter p;
+    setup (p);
+    auto const shot = [&p] (char const * what) {
+      qreal const ratio = p.devicePixelRatioF ();
+      QImage img {(QSizeF (p.size ()) * ratio).toSize (), QImage::Format_ARGB32_Premultiplied};
+      img.setDevicePixelRatio (ratio);
+      img.fill (Qt::magenta);
+      p.render (&img, {}, {}, QWidget::RenderFlags {});   // senza il fondo: quello che resta magenta non l'ha dipinto nessuno
+      int bare = 0;
+      for (int y = 0; y < img.height (); ++y)
+        for (int x = 0; x < img.width (); ++x) bare += img.pixel (x, y) == qRgb (255, 0, 255);
+      qInfo ("IMPRONTA %s %s, scoperti %d", what
+             , QCryptographicHash::hash (QByteArray::fromRawData (reinterpret_cast<char const *> (img.constBits ())
+                                                                  , int (img.sizeInBytes ())), QCryptographicHash::Md5).toHex ().constData ()
+             , bare);
+      return !p.testAttribute (Qt::WA_OpaquePaintEvent) || !bare;
+    };
+    QVERIFY (shot ("linee RX e TX"));
+    if (p.devicePixelRatioF () == 1.) QVERIFY (p.testAttribute (Qt::WA_OpaquePaintEvent));
+    p.setRxFreq (2700);
+    p.setTxFreq (300);
+    QVERIFY (shot ("linee spostate"));
+    p.setMode ("Q65");
+    p.setNbmQ65Windows ({700, 900, 2000}, 20, "FTOL multiplo");
+    QVERIFY (shot ("finestre Q65"));
+    p.setNbmQ65Windows ({}, 0, {});
+    p.setMode ("FT8");
+    p.setBars (false);
+    QVERIFY (shot ("senza segni"));
+    p.setBars (true);
+    for (auto const& size : {QSize {2400, 500}, QSize {900, 100}, QSize {300, 40}, QSize {1600, 400}})
+      {
+        p.resize (size);
+        QCoreApplication::processEvents ();
+        QVERIFY (shot (qPrintable (QString {"%1x%2"}.arg (size.width ()).arg (size.height ()))));
+        if (size.width () > 2048) QVERIFY (!p.testAttribute (Qt::WA_OpaquePaintEvent));
+      }
+  }
+
   void measure ()
   {
     CPlotter p;
