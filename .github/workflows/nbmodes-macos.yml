@@ -174,7 +174,8 @@ jobs:
           # singola precisione (libfftw3f, decoder di WSJT-X) con lo script di WSJT-X: lascia fftw.tar.gz qui
           .github/scripts/build-fftw-macos.sh "$DEPLOYMENT_TARGET" "${GITHUB_WORKSPACE}/fftw-prefix"
           # doppia precisione (libfftw3) nello stesso prefisso, per MSHV (CMake/Mshv.cmake, NBM_FFTW3_DOUBLE_LIBRARY).
-          # NEON di FFTW vale solo in singola precisione: su arm64 la doppia resta senza SIMD esplicito.
+          # Su arm64 la doppia resta senza SIMD esplicito. FFTW accetta --enable-neon anche in doppia (configure.ac, caso aarch64):
+          # candidata della voce 809, da provare su un Mac contando le decodifiche (docs/STUDIO-MAC-809.md).
           case "$ARCH" in
             x86_64) simd="--enable-sse2 --enable-avx" ;;
             *) simd="" ;;
@@ -585,6 +586,26 @@ jobs:
             exit 1; }
           # tutte e 13: se un nome cambia, ctest salterebbe quella prova senza dirlo
           grep -q "out of 13" prove-551.log || { echo "::error::non sono girate tutte le 13 prove"; exit 1; }
+
+      # IC8TEM-Claude (28/12, voce 809, IC8TEM: «controlla sempre il listato del MAC ... la 1.17 deve andare almeno bene come la
+      # 1.16»): le ottimizzazioni della 1.17.0 anche con clang e gfortran del Mac: LDPC di MSHV e classica uguali al codice di
+      # prima bit per bit, cascata senza pixel scoperti a ingrandimento 1 e 2 (Retina). Come le altre: dopo il caricamento.
+      - name: Prove delle ottimizzazioni sul Mac (voce 809)
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        timeout-minutes: 40
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
+        run: |
+          set -euo pipefail
+          PROVE="test_nbm_mshv_ldpc test_osd174_91_fast test_plotter_hover"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
+          # test_osd174_91_fast sono quattro prove: k91, k85, k77 e ties
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(test_nbm_mshv_ldpc|test_osd174_91_fast_.*|test_plotter_hover)\$" | tee prove-809.log
+          grep -q "out of 6" prove-809.log || { echo "::error::non sono girate tutte le 6 prove"; exit 1; }
+          QT_SCALE_FACTOR=2 ctest --test-dir build --output-on-failure --no-tests=error -R "^test_plotter_hover\$"
 
       # IC8TEM-Claude (22/12, voce 706, seguito della 565): QMAP adesso e' anche nel .dmg, e sul Mac non l'aveva mai provato
       # nessuno. Prima il QMAP del bundle firmato si apre come fa NBMODES e deve mettersi in ascolto; poi cinque ricevitori

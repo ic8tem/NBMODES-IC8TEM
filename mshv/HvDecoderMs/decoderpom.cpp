@@ -222,7 +222,7 @@ template <typename T> static T * hvWorkBuf (T *& p)
         char * raw = static_cast<char *> (calloc ((NPAMAX+NPAMA_) * sizeof (T) + ALIGN, 1));
         // IC8TEM-Claude (22/12, voce 551, revisione avversaria): prima tornava nullptr e la FFT ci scriveva sopra (il
         // programma cadeva). Nel thread di decodifica l'eccezione la prende DecoderMs::ThreadDecode: si perde quel periodo.
-        // Alla creazione del decoder FT8, nel thread della finestra, il programma si chiude ancora
+        // Dalla voce 809 anche la prima FFT di FT8 sta li', non piu' nel thread della finestra
         if (!raw) throw std::bad_alloc ();
         p = reinterpret_cast<T *> (raw + (ALIGN - reinterpret_cast<uintptr_t> (raw) % ALIGN));
     }
