@@ -2796,7 +2796,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         }
       h.layout->insertWidget (0, head);
       h.headings->hide ();
-      h.headings->setMaximumHeight (0);   // WSJT-X la rimostra al cambio modo: resta a zero
+      // IC8TEM-Claude (29/12, foto di notte): torna col cambio modo o vista. Con altezza massima 0 e minima 20 il layout le
+      // lasciava un vuoto sopra e il testo la copriva: nella 1024 e nella MSHV «UTC dB DT Freq» era tagliata a meta'
+      h.headings->setFixedHeight (20);
       h.layout->setSpacing (0);
     }
   ui->lh_decodes_title_label->setText (tr ("Band activity"));

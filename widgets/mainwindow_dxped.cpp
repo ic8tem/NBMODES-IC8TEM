@@ -44,6 +44,21 @@ bool MainWindow::nbmDxpedOtherActivity () const
   return op != SpecOp::NONE && op != SpecOp::FOX && op != SpecOp::HOUND;
 }
 
+namespace
+{
+  // la barra blu si mostra e si nasconde da piu' strade (cambio di modo, di vista, «Menu'»): la coppia giusta si sceglie dopo
+  struct BarWatch final : QObject
+  {
+    std::function<void ()> changed;
+    BarWatch (QObject * bar, std::function<void ()> f) : QObject {bar}, changed {std::move (f)} {bar->installEventFilter (this);}
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      if (e->type () == QEvent::ShowToParent || e->type () == QEvent::HideToParent) QTimer::singleShot (0, this, changed);
+      return false;
+    }
+  };
+}
+
 void MainWindow::nbmDxpedSetup ()
 {
   m_nbmDxpedMenu = new QMenu {tr ("DXpedition (Fox/Hound)"), this};
@@ -155,21 +170,6 @@ void MainWindow::nbmDxpedPairsSync ()
   bool const colour = !m_config.button_coloring_disabled ();
   for (auto const& p : m_nbmDxpedPairs)
     if (p) static_cast<nbm::dxped::Pair *> (p.data ())->setState (current, enabled, colour);
-}
-
-namespace
-{
-  // la barra blu si mostra e si nasconde da piu' strade (cambio di modo, di vista, «Menu'»): la coppia giusta si sceglie dopo
-  struct BarWatch final : QObject
-  {
-    std::function<void ()> changed;
-    BarWatch (QObject * bar, std::function<void ()> f) : QObject {bar}, changed {std::move (f)} {bar->installEventFilter (this);}
-    bool eventFilter (QObject *, QEvent * e) override
-    {
-      if (e->type () == QEvent::ShowToParent || e->type () == QEvent::HideToParent) QTimer::singleShot (0, this, changed);
-      return false;
-    }
-  };
 }
 
 // La coppia della JTDX si vede con la sua griglia. Le altre due: nella barra blu (tranne che nella JTDX) e nella riga dei
