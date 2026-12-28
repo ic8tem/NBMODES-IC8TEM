@@ -21778,9 +21778,9 @@ Zdaj najbolje za sporadične meteorje: stran %9 = HOT %10. Poslano rotatorju: %1
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Postaje, ki so vas po podatkih PSK Reporter sprejele na %1 v zadnjih %2 minutah (posodobljeno %3 UTC).
-Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre celoten seznam.</translation>
+Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ odpre celoten seznam.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

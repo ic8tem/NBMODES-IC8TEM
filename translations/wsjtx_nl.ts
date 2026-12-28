@@ -21926,9 +21926,9 @@ Nu het beste voor sporadische meteoren: kant %9 = HOT %10. Naar de rotor gestuur
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stations die je op %1 in de laatste %2 minuten ontvingen, volgens PSK Reporter (bijgewerkt %3 UTC).
-Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.</translation>
+Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledige lijst.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

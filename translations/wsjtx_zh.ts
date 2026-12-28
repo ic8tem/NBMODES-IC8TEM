@@ -22580,9 +22580,9 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>根据 PSK Reporter，过去 %2 分钟内在 %1 上接收到您的电台（%3 UTC 更新）。
-呼号、以 dB 为单位的 SNR、距离或国家/地区、几分钟前。⧉ 可打开完整列表。</translation>
+呼号、以 dB 为单位的 SNR、距离或国家/地区、方位角、几分钟前。⧉ 可打开完整列表。</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

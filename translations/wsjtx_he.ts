@@ -21926,9 +21926,9 @@ HOT A ‏%5° · HOT B ‏%6° · היסט %7° · הגבהה %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>תחנות שקלטו אותך ב-%1 ב-%2 הדקות האחרונות, לפי PSK Reporter (עודכן ‎%3 UTC).
-אות קריאה, SNR ב-dB, מרחק או מדינה, לפני כמה דקות. ⧉ פותח את הרשימה המלאה.</translation>
+אות קריאה, SNR ב-dB, מרחק או מדינה, אזימוט, לפני כמה דקות. ⧉ פותח את הרשימה המלאה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

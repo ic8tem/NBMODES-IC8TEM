@@ -21632,9 +21632,9 @@ Dosya geri gelene kadar çözme başlamaz.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Sizi %1 bandında son %2 dakikada alan istasyonlar, PSK Reporter&apos;a göre (%3 UTC&apos;de güncellendi).
-Çağrı işareti, dB cinsinden SNR, mesafe veya ülke, kaç dakika önce. ⧉ tam listeyi açar.</translation>
+Çağrı işareti, dB cinsinden SNR, mesafe veya ülke, azimut, kaç dakika önce. ⧉ tam listeyi açar.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

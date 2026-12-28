@@ -21832,9 +21832,9 @@ Amíg a fájl vissza nem kerül, a dekódolás nem indul el.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Az állomások, amelyek az elmúlt %2 percben vettek Önt a(z) %1 sávon, a PSK Reporter szerint (frissítve %3 UTC-kor).
-Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a teljes listát.</translation>
+Hívójel, SNR dB-ben, távolság vagy ország, azimut, hány perce. A ⧉ megnyitja a teljes listát.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

@@ -21924,9 +21924,9 @@ HOT A %5° · HOT B %6° · 오프셋 %7° · 앙각 %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>PSK Reporter에 따르면 최근 %2분 동안 %1에서 나를 수신한 국(%3 UTC 업데이트).
-호출부호, SNR(dB), 거리 또는 국가, 몇 분 전. ⧉는 전체 목록을 엽니다.</translation>
+호출부호, SNR(dB), 거리 또는 국가, 방위각, 몇 분 전. ⧉는 전체 목록을 엽니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

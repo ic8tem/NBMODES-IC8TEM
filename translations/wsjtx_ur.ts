@@ -21926,9 +21926,9 @@ sporadic شہابیوں کے لیے ابھی بہترین: %9 طرف = HOT %10۔
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>PSK Reporter کے مطابق پچھلے %2 منٹ میں %1 پر آپ کو وصول کرنے والی اسٹیشنیں (‎%3 UTC کو اپ ڈیٹ)۔
-کال سائن، SNR dB میں، فاصلہ یا ملک، کتنے منٹ پہلے۔ ⧉ پوری فہرست کھولتا ہے۔</translation>
+کال سائن، SNR dB میں، فاصلہ یا ملک، ازیمتھ، کتنے منٹ پہلے۔ ⧉ پوری فہرست کھولتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

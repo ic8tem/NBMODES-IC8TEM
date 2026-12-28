@@ -22808,9 +22808,9 @@ Mientras el archivo no vuelva, la decodificación no arranca.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Estaciones que te han recibido en %1 en los últimos %2 minutos, según PSK Reporter (actualizado a las %3 UTC).
-Indicativo, SNR en dB, distancia o país, minutos atrás. ⧉ abre la lista completa.</translation>
+Indicativo, SNR en dB, distancia o país, azimut, minutos atrás. ⧉ abre la lista completa.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

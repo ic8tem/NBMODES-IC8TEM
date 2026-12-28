@@ -2253,7 +2253,7 @@ private:
   // IC8TEM-Claude (18/12, voce 503, IU1DOF): «Chi mi riceve», le stazioni che mi hanno ricevuto secondo PSK Reporter, nella
   // scheda Multi Answer spenta della vista compatta e in una finestra a parte (dati gia' scaricati: nbm_heard_list.hpp)
   void nbmHeardEnrich ();                       // banda e distanza delle ricezioni nuove (una volta per risposta)
-  QString nbmHeardWhere (QString const& call, int km) const;   // «1234 km» o il paese
+  QString nbmHeardCountry (QString const& call) const;   // il paese di chi non ha il locatore, «—» se non e' noto
   void nbmHeardWindow ();
   void nbmRefreshCompactHeard (bool want, bool force);
   QPointer<QWidget> m_nbmHeardWin;

@@ -21511,9 +21511,9 @@ Kamēr fails nav atpakaļ, dekodēšana nesākas.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stacijas, kas jūs uztvēra joslā %1 pēdējo %2 minūšu laikā, pēc PSK Reporter datiem (atjaunots plkst. %3 UTC).
-Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno sarakstu.</translation>
+Zvana signāls, SNR dB, attālums vai valsts, azimuts, minūtes atpakaļ. ⧉ atver pilno sarakstu.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

@@ -21926,9 +21926,9 @@ Best núna fyrir stopular loftsteinahrinur: %9 hlið = HOT %10. Sent í snúning
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stöðvar sem tóku á móti þér á %1 á síðustu %2 mínútum, samkvæmt PSK Reporter (uppfært %3 UTC).
-Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan listann.</translation>
+Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ opnar allan listann.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

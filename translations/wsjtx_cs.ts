@@ -21928,9 +21928,9 @@ Nyní nejlepší pro sporadické meteory: strana %9 = HOT %10. Posláno rotátor
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stanice, které vás podle PSK Reporteru přijaly na %1 za posledních %2 minut (aktualizováno %3 UTC).
-Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře celý seznam.</translation>
+Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ otevře celý seznam.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

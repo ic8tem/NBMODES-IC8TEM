@@ -21637,9 +21637,9 @@ Kuni fail pole tagasi, dekodeerimine ei käivitu.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Jaamad, mis said sind viimase %2 minuti jooksul bändil %1 vastu, PSK Reporteri järgi (uuendatud kell %3 UTC).
-kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku loendi.</translation>
+kutsung, SNR dB-des, kaugus või riik, asimuut, mitu minutit tagasi. ⧉ avab täieliku loendi.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

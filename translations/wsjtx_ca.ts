@@ -22014,9 +22014,9 @@ Mentre el fitxer no torni, la descodificació no arrenca.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Estacions que t&apos;han rebut a %1 en els darrers %2 minuts, segons PSK Reporter (actualitzat a les %3 UTC).
-Indicatiu, SNR en dB, distància o país, minuts enrere. ⧉ obre la llista completa.</translation>
+Indicatiu, SNR en dB, distància o país, azimut, minuts enrere. ⧉ obre la llista completa.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

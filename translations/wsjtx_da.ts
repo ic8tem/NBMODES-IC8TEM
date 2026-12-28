@@ -22800,9 +22800,9 @@ Indtil filen er tilbage, starter afkodningen ikke.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stationer, der har hørt dig på %1 inden for de seneste %2 minutter, ifølge PSK Reporter (opdateret kl. %3 UTC).
-Callsign, SNR i dB, afstand eller land, minutter siden. ⧉ åbner den fulde liste.</translation>
+Callsign, SNR i dB, afstand eller land, azimut, minutter siden. ⧉ åbner den fulde liste.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

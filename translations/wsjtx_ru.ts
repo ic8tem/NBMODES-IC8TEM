@@ -21851,9 +21851,9 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Станции, принявшие вас на %1 за последние %2 мин, по данным PSK Reporter (обновлено в %3 UTC).
-Позывной, SNR в дБ, расстояние или страна, сколько минут назад. ⧉ открывает полный список.</translation>
+Позывной, SNR в дБ, расстояние или страна, азимут, сколько минут назад. ⧉ открывает полный список.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

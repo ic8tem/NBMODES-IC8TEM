@@ -21928,9 +21928,9 @@ Dabar geriausia pavieniams meteorams: %9 pusė = HOT %10. Rotatoriui išsiųsta:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stotys, pagal PSK Reporter priėmusios jus %1 diapazone per paskutines %2 minučių (atnaujinta %3 UTC).
-Šaukinys, SNR dB, atstumas ar šalis, prieš kiek minučių. ⧉ atveria visą sąrašą.</translation>
+Šaukinys, SNR dB, atstumas ar šalis, azimutas, prieš kiek minučių. ⧉ atveria visą sąrašą.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

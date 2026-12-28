@@ -2276,6 +2276,14 @@ l'ordine e **⧉** apre l'elenco completo in una finestra a parte, che c'è anch
 (PSK Reporter)**. Non fa richieste nuove: usa quelle che NBMODES fa già ogni 10 minuti. Con la Multi Answer accesa
 torna la sua scheda. In prova (`--test-mode`) non legge PSK Reporter.
 
+**In tabella e in ogni vista (dalla 1.17.0, voce 808, IU1DOF e IK6BFH).** Nel riquadro **Chi mi riceve** (vista compatta, e
+colonna Stato della vista normale quando c'è posto) nominativo, dB, distanza, **azimut in gradi** e minuti stanno in colonna.
+Se il riquadro è stretto spariscono prima i minuti, poi l'azimut, poi la distanza; il nominativo resta intero. Chi non
+dichiara il locatore ha il paese al posto di distanza e azimut. Il riquadro non c'è nelle viste JTDX, MSHV e 1024, nella
+compatta con la Multi Answer accesa e nella normale con la finestra piccola: lì, e in ogni altra vista, il pulsante
+**Chi mi riceve ⧉** nella testata di **Attività di banda** (solo **⧉** quando il posto è poco) apre l'elenco completo. La
+finestra non si apre da sola e ricorda posizione e misure.
+
 **L'elenco completo in tabella (voce 782, IK6BFH).** La finestra **Stazioni che mi ricevono (PSK Reporter)** ha una riga
 per stazione, con l'ultima ricezione della mezz'ora: nominativo, banda, modo, livello in dB, distanza (km, o miglia se
 le hai scelte nelle Impostazioni), azimut in gradi verso cui puntare l'antenna, paese, locatore e minuti fa.

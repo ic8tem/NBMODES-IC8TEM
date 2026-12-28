@@ -21926,9 +21926,9 @@ HOT A %5° · HOT B %6° · offset %7° · elevation %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>PSK Reporter के अनुसार पिछले %2 मिनट में %1 पर आपको रिसीव करने वाले स्टेशन (%3 UTC पर अपडेट)।
-कॉलसाइन, dB में SNR, दूरी या देश, कितने मिनट पहले। ⧉ पूरी सूची खोलता है।</translation>
+कॉलसाइन, dB में SNR, दूरी या देश, दिगंश, कितने मिनट पहले। ⧉ पूरी सूची खोलता है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
