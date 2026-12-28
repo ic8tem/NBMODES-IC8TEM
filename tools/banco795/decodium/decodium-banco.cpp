@@ -4,6 +4,7 @@
 //
 //   decodium-banco --elenco file.txt --uscita righe.jsonl [--strada finestra|integrata] [--deep 0|1]
 //                  [--prime serie|spento|advanced|ambiente] [--fili 3] [--dial 14074000] [--da 200] [--a 4000]
+//                  [--extra gal,neurale,turbo]
 //
 // --elenco  un WAV per riga (.../gruppo/aammgg_hhmmss.wav), in ordine di tempo. Un solo processo per tutto l'elenco, perche'
 //           la memoria fra i periodi, Combine e le «leve di sensibilita'» (accese dopo 4 decodifiche comode) vivono li'.
@@ -11,6 +12,8 @@
 // --deep    1 = pulsante Deep Search acceso (profondita' 4). Senza, PrimeSync non puo' partire: e' spento di serie.
 // --prime   serie = come appena installato;  spento = PrimeSync 0;  advanced = profilo Prime Advanced (spento di serie);
 //           ambiente = decidono le variabili DECODIUM_* di chi lancia, per togliere una funzione alla volta
+// --extra   interruttori spenti di serie: gal = pulsante GAL (terzo passaggio dopo quello profondo, solo strada finestra con Deep
+//           Search e almeno 3 fili); neurale, turbo = Neural Sync e Turbo Feedback delle impostazioni
 // Uscita: 0 bene; 1 argomenti; 2 file; 5 PrimeSync richiesto ma nessun recupero concluso (la misura non vale).
 #include <algorithm>
 #include <cstdio>
@@ -77,7 +80,7 @@ bool leggiWav (QString const& nome, QVector<short>& x)
   return false;
 }
 
-struct Passo { int simboli, profondita, ap, ms; bool seguito; double pronto; };   // pronto = ms dall'inizio del periodo
+struct Passo { int simboli, profondita, ap, ms; bool seguito; double pronto; bool gal {false}; };   // pronto = ms dall'inizio del periodo
 }
 
 int main (int argc, char** argv)
@@ -93,12 +96,17 @@ int main (int argc, char** argv)
   QCommandLineParser p;
   p.addOptions ({{"elenco", "", "file"}, {"uscita", "", "file"}, {"strada", "", "s", "finestra"}, {"deep", "", "n", "1"},
                  {"prime", "", "s", "serie"}, {"fili", "", "n", "3"}, {"dial", "", "hz", "14074000"},
-                 {"da", "", "hz", "200"}, {"a", "", "hz", "4000"}});
+                 {"da", "", "hz", "200"}, {"a", "", "hz", "4000"}, {"extra", "", "elenco", ""}});
   p.process (app);
   bool const integrata = p.value ("strada") == "integrata", deep = p.value ("deep") == "1";
   QString const prime = p.value ("prime");
   int const fili = p.value ("fili").toInt (), da = p.value ("da").toInt (), a = p.value ("a").toInt ();
   qint64 const dial = p.value ("dial").toLongLong ();
+  QStringList const extra = p.value ("extra").split (',', Qt::SkipEmptyParts);
+  bool const gal = extra.contains ("gal");
+  for (QString const& e : extra)
+    if (!QStringList {"gal", "neurale", "turbo"}.contains (e)) return errore (1, "interruttore sconosciuto: " + e);
+  if (gal && (integrata || !deep || fili < 3)) return errore (1, "gal vuole la strada finestra, Deep Search e almeno 3 fili");
   if (p.value ("elenco").isEmpty () || p.value ("uscita").isEmpty () || (!integrata && p.value ("strada") != "finestra")
       || !QStringList {"serie", "spento", "advanced", "ambiente"}.contains (prime) || fili < 1 || dial <= 0 || a < da + 50)
     return errore (1, "argomenti sbagliati: vedi in testa a decodium-banco.cpp");
@@ -142,7 +150,7 @@ int main (int argc, char** argv)
   };
   quint64 seriale = 0;
   QObject::connect (&w, &FT8DecodeWorker::decodedEntriesReady, &app, [&] (quint64 s, QVector<DecodedEntry> const& v) {
-    if (s == seriale) for (auto const& e : v) aggiungi (e.message, e.audioFrequency, e.dt, e.snr, passo.seguito ? "seguito" : passo.simboli >= 50 ? "finale" : "anticipo", false);
+    if (s == seriale) for (auto const& e : v) aggiungi (e.message, e.audioFrequency, e.dt, e.snr, passo.gal ? "gal" : passo.seguito ? "seguito" : passo.simboli >= 50 ? "finale" : "anticipo", false);
   });
   QObject::connect (&w, &FT8DecodeWorker::primeLateRecovery, &app, [&] (QString, QString m, int snr, double dt, int hz, double, qint64) { aggiungi (m, hz, dt, snr, "prime", false); });
   // Arriva prima delle altre: segna quali righe sono di Combine, che il programma mostra senza usarle per il QSO
@@ -182,6 +190,7 @@ int main (int argc, char** argv)
       else if (!deep) passi = {{41, 2, 0, 2200, false, 10900.}, {50, 2, 0, 4500, false, 15000.}};
       else if (fili < 3) passi = {{41, 3, 0, 2200, false, 10900.}, {50, 4, 1, 6500, false, 15000.}};
       else passi = {{41, 3, 0, 2200, false, 10900.}, {50, 2, 0, LiveBudget::fastLimitMs (6500, LiveBudget::deepMinimumMs ()), false, 15000.}, {50, 4, 1, -1, true, 15000.}};
+      if (gal) passi.push_back ({50, 4, 1, -1, true, 15000., true});
 
       QJsonArray tempi;
       catena.invalidate ();
@@ -190,7 +199,14 @@ int main (int argc, char** argv)
           passo = q;
           if (q.simboli >= 50 && !catena.isValid ()) catena.start ();
           if (q.simboli < 50) anticipo.start ();
-          if (passo.ms < 0)
+          if (q.gal)
+            {
+              // DecodiumBridgeFt8Ready.cpp, «subpass harvest»: parte solo se il passaggio profondo e' partito, quando ha finito
+              int const spazio = std::max (0, 15000 - int (catena.elapsed ()) - 1500);
+              passo.ms = std::min (spazio, 6500);
+              if (tempi.last ().toInt () < 0 || passo.ms < 4000) { tempi.append (-1); continue; }
+            }
+          else if (passo.ms < 0)
             {
               int const resta = (integrata ? kIntegrata : kFinestra) - int (catena.elapsed ());
               passo.ms = std::min (integrata ? 5200 : 10500, resta);
@@ -210,6 +226,8 @@ int main (int argc, char** argv)
           r.napwid = dial < 30000000 ? 5 : dial < 100000000 ? 15 : 50;
           r.supplemental = integrata ? q.seguito && q.profondita >= 4 : q.profondita >= 4;
           r.osdFollowup = integrata && q.seguito;
+          r.subpass = q.gal;
+          r.neuralSyncEnabled = extra.contains ("neurale"); r.turboFeedbackEnabled = extra.contains ("turbo");
           r.mycall = r.hiscall = QByteArray (12, ' '); r.hisgrid = QByteArray (6, ' ');
           r.primeDialHz = dial; r.primeSlot = slot;
           w.markLatestDecodeSerial (seriale);
@@ -241,7 +259,7 @@ int main (int argc, char** argv)
     }
   QFile rie {p.value ("uscita") + ".riepilogo.json"};
   if (!rie.open (QIODevice::WriteOnly)) return errore (2, "riepilogo non scritto");
-  rie.write (QJsonDocument (QJsonObject {{"file", int (file.size ())}, {"strada", p.value ("strada")}, {"deep", deep}, {"prime", prime}, {"fili", fili}, {"dial", double (dial)}, {"primesync", esiti}, {"contatori", cont}, {"leve_alla_fine", ftx_ft8_leve_adattive_attive_c ()}}).toJson ());
+  rie.write (QJsonDocument (QJsonObject {{"file", int (file.size ())}, {"strada", p.value ("strada")}, {"deep", deep}, {"prime", prime}, {"extra", extra.join (',')}, {"fili", fili}, {"dial", double (dial)}, {"primesync", esiti}, {"contatori", cont}, {"leve_alla_fine", ftx_ft8_leve_adattive_attive_c ()}}).toJson ());
   rie.close ();
   shutdownHashSeedWorker ();
   if (primeAtteso && !conclusi) return errore (5, "PrimeSync richiesto ma nessun recupero concluso: la misura non vale");

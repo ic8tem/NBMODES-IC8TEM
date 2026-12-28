@@ -101,9 +101,9 @@ jobs:
           mkdir -p prova && cp samples/FT8/210703_133430.wav prova/
           cygpath -m "$PWD/prova/210703_133430.wav" > elenco.txt
           export PATH=/usr/bin
-          for c in "0 serie" "1 serie" "1 spento" "1 advanced"; do
+          for c in "0 serie" "1 serie" "1 spento" "1 advanced" "1 advanced gal,neurale,turbo"; do
             set -- $c; rc=0
-            timeout 180 ./pronto/decodium-banco.exe --elenco elenco.txt --uscita "d$1-$2.jsonl" --deep "$1" --prime "$2" || rc=$?
-            echo "::notice::deep $1, prime $2: uscita $rc, righe $(grep -o '"msg"' "d$1-$2.jsonl" | wc -l), $(tr -d '\n ' < "d$1-$2.jsonl.riepilogo.json" | cut -c1-900)"
+            timeout 180 ./pronto/decodium-banco.exe --elenco elenco.txt --uscita "d$1-$2-${3:-}.jsonl" --deep "$1" --prime "$2" --extra "${3:-}" || rc=$?
+            echo "::notice::deep $1, prime $2, extra ${3:-nessuno}: uscita $rc, righe $(grep -o '"msg"' "d$1-$2-${3:-}.jsonl" | wc -l), passi $(grep -o '"passi":[^]]*]' "d$1-$2-${3:-}.jsonl"), $(tr -d '\n ' < "d$1-$2-${3:-}.jsonl.riepilogo.json" | cut -c1-900)"
             test "$rc" -eq 0
           done
