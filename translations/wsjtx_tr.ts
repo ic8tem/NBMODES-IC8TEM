@@ -3374,6 +3374,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Bir FT4 çözümü TX periyodunuz başladıktan sonra geldiğinde. İşaretsiz (varsayılan): TX periyodun ilk 1,8 s&apos;si içinde başlar, daha geç olursa 15 s sonraki TX periyodunuzu bekler. İşaretli: TX yaklaşık 2,3 s&apos;ye kadar başlar (TX gecikmesi uzunsa biraz daha az). Mesajın başı eksik kalır: sizi iyi duyan bir DX yine de çözebilir, zayıf olan çözemeyebilir. Böyle gönderilen RR73 veya 73 sonraki TX periyodunda baştan sona yinelenir.</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>QSO&apos;ları LoTW&apos;ye kendiliğinden gönder</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO&apos;lar TQSL tarafından imzalanır ve en fazla 30 dakikada bir toplu gönderilir. Başarısız olursa uyarı görünür ve QSO&apos;lar kuyrukta kalır</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3889,6 +3897,14 @@ Hata: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Bu satır önceki profilden: yalnızca çağrı işareti alınır, yayın yapılmaz.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; henüz tamamı duyulmamış uzun bir çağrı işaretidir. Frekanstan kim olduğu söylenemez.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; %1 olabilir; %3 saatinde %2 Hz&apos;de tamamı duyuldu. Frekanstan yalnızca bir ipucudur: çağrı yapmak veya log tutmak için asla kullanılmaz.</translation>
     </message>
 </context>
 <context>
@@ -7133,6 +7149,184 @@ Hata: %2 - %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Sked frekansı MHz olarak, Doppler&apos;i NBMODES ekler (örn. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Bekleyen kopya kaldırılamıyor: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log belirteci…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log belirteci</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Sistem anahtarlığı yok: Club Log belirteci saklanamıyor</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Belirteci clublog.org sitesinde, Settings › API bölümünde oluşturup buraya yapıştırın (cl_ ile başlar). E-posta, parola ve API anahtarının yerine geçer; DXCC durumu için kullanılan belirtecin aynısıdır.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Zaten kayıtlı bir belirteç var. Kaldırıp e-posta, parola ve API anahtarına dönmek için kutuyu boş bırakın.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Eskisi gibi e-posta, parola ve API anahtarını kullanmak için kutuyu boş bırakın.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log belirteci kaldırıldı</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Bu bir Club Log belirtecine benzemiyor: cl_ ile başlamalı ve boşluk içermemeli.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log belirteci sistem anahtarlığına kaydedildi</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Log belirteci kaydedilemedi</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: yükleme başarısız</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>LoTW&apos;ye otomatik yükleme başarısız oldu.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>QSO&apos;ları LoTW&apos;ye kendiliğinden gönder (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Tek dosyada tam kopya…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Tam kopyayı geri yükle…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Tam kopya</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Tek dosyada tam kopya</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Tam kopyayı geri yükle</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Tam kopya (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Tam kopya geri yüklenmedi: %1.
+
+Ayarlar ve log önceki gibi.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Tam kopyadaki ayarlar, log ve listeler geri geldi (%1 dosya).
+
+Gönderimden önce Ayarlar&apos;da telsizi, bağlantı noktalarını ve ses kartını kontrol edin: başka bir bilgisayarda adları farklı olabilir. Parolalar, anahtarlar ve belirteçler kopyada yok: yeniden girin.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>Yalnızca bu bilgisayarda bulunan %1 QSO logda korundu.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Önceki dosyalar %1 içinde</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Tam kopya yazılıyor…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Tam kopya oluşturulmadı: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Tam kopya hazır:
+%1
+
+Diğer bilgisayara NBMODES kurun, sonra Dosya › Tam kopyayı geri yükle.
+
+Kişisel veriler içerir (çağrı işareti, locator, kişiler, log, ayarlar): paylaşmayın. Parolalar, anahtarlar ve belirteçler içinde yoktur.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Bazı QSO&apos;lar hâlâ çevrim içi loglara gönderilmeyi bekliyor: bu bilgisayarda kalırlar, bilgisayarı bırakmadan önce gönderilmelerine izin verin.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Bir sonraki açılışı bekleyen bir tam kopya zaten var. Unutulup mevcut ayarlar ve log korunsun mu?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Tam kopya denetleniyor…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Bu dosya kullanılamıyor: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>%1 tarihli tam kopya (%2 dosya) geri yüklensin mi?
+
+Bu bilgisayarın ayarları ve listeleri değiştirilir. Yalnızca bu bilgisayarın logunda bulunan QSO&apos;lar korunur, önceki dosyalar ayrı bir klasöre taşınır.
+
+NBMODES şimdi kapanacak: yeniden açın, her şey yerinde olacak.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>NBMODES&apos;u kapat ve geri yükle</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Kopya veri klasörüne yazılamıyor: hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Yıldız işareti herhangi karakterlerin yerine geçer: K1* K1 ile başlayan, *XYZ ise XYZ ile biten tüm çağrı işaretlerini gizler. En az iki harf veya rakam gerekir.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: çok geniş, neredeyse herkesi gizlerdi. Yıldızla birlikte en az iki harf veya rakam yazın.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -31432,6 +31626,22 @@ PTT, CAT üzerinden yapılır.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL hatası %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>dosya kabul edildi, Club Log birkaç dakika içinde işler</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>aynı QSO&apos;lar son günlerde zaten gönderilmişti</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>çok fazla yükleme: %1 dakika bekleyip yeniden deneyin</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>çağrı işareti eksik</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31479,6 +31689,18 @@ PTT, CAT üzerinden yapılır.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log %1 QSO'larını reddetti: çağrı işaretinin hesabınızda olduğunu veya kimlik bilgilerini kontrol edin (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>Ayarlar&apos;da çağrı işaretiniz eksik</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>belirteç reddedildi, e-posta ve parola kullanılıyor: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>bu bir «Test mode» belirteci, hiçbir şey kaydedilmez: normal bir tane oluşturun</translation>
     </message>
 </context>
 <context>
@@ -39677,6 +39899,22 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Her uçak geçişinde sinyalin ne kadar hızlı kaydığı ve Q65 için hangi Max Drift gerektiği.</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Club Log&apos;da oluşturduğunuz belirteç: e-posta, parola ve API anahtarının yerine geçer.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL, QSO&apos;ları imzalayıp en fazla 30 dakikada bir toplu olarak LoTW&apos;ye gönderir. Başarısız olursa uyarı verir.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Başka bir bilgisayara taşımak için ayarları, logu ve listeleri tek dosyaya koyar. Parolalar dışarıda bırakılır.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Bir sonraki açılışta ayarları, logu ve listeleri tam kopyadan geri yükler.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41488,6 +41726,88 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
     <message>
         <source>Leave it as it is</source>
         <translation>Olduğu gibi bırak</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>TQSL station location eksik</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL, sertifika tarihleri dışındaki QSO&apos;ları atladı: %1. %2 içinde saklanıyorlar: sertifikayı yeniledikten sonra elle gönderin.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL 5 dakikada bitmedi: belki sertifika parola istiyor</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>%1 QSO&apos;su LoTW&apos;ye gönderilmedi: TQSL station location %2 için</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL bulunamadı</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>geçici dosya yazılamıyor</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL hatası %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO imzalanıp LoTW&apos;ye gönderildi</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: bazı QSO&apos;lar TQSL tarafından atlandı (zaten gönderilmiş veya sertifika tarihleri dışında)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO&apos;lar kuyrukta kalır ve NBMODES kendiliğinden yeniden dener.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO&apos;lar kuyrukta kalır: seçeneği kapatıp açtığınızda veya bir sonraki açılışta yeniden gönderilirler.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>ayar dosyası okunamıyor</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 okunamıyor</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>dosya yazılamıyor</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>bu NBMODES&apos;un oluşturduğu bir tam kopya değil veya bozuk</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>dosya okunamıyor</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 kopyalanamıyor</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 yazılamıyor</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>ayarlar yazılamıyor</translation>
     </message>
 </context>
 </TS>

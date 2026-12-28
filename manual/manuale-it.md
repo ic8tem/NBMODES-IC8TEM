@@ -3570,7 +3570,7 @@ Nella 1.11.0 il decoder FT8 multithread ha una memoria in più per i **nominativ
 stessa CPU.
 
 Fermando il mouse sopra **<...>** (voce 799, dalla 1.17, FT8 e FT4) un fumetto dice chi potrebbe essere: il nominativo lungo letto
-per intero sulla stessa frequenza (entro 3 Hz) negli ultimi 5 minuti. Se i candidati sono due non dice niente. È solo
+per intero sulla stessa frequenza (entro 3 Hz) negli ultimi 5 minuti. Se i candidati sono due dice che non si può sapere chi è. È solo
 un'indicazione: non cambia la riga e non si usa mai per chiamare o per il log.
 
 Il filtro **nominativi <...>** (finestra Filtri, vedi più avanti) nasconde le righe con nominativi non risolti, a cui non potresti comunque rispondere.

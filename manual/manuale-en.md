@@ -3156,7 +3156,7 @@ default, with no menu item): on 15 minutes of real audio it gave 76 more lines a
 CPU.
 
 Resting the mouse on **<...>** (item 799, from 1.17, FT8 and FT4) a tooltip says who it may be: the long callsign heard in full on the
-same frequency (within 3 Hz) in the last 5 minutes. With two candidates it says nothing. It is only a hint: it does not
+same frequency (within 3 Hz) in the last 5 minutes. With two candidates it says that it is not possible to know who it is. It is only a hint: it does not
 change the line and is never used to call or to log.
 
 The **<...> calls** filter (Filters window, see below) hides lines with unresolved callsigns, which you could not answer anyway.

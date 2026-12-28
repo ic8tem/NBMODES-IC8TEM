@@ -3413,6 +3413,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>FT4 のデコードが自分の送信周期の開始後に届いた場合。チェックなし(既定): 周期開始から 1.8 秒までは送信を始め、それより遅いと 15 秒後の次の送信周期を待ちます。チェック: 約 2.3 秒まで送信を始めます(送信遅延が長いと少し短くなります)。メッセージの先頭が欠けます: こちらがよく聞こえる DX ならデコードできますが、弱いとできないことがあります。こうして送った RR73 や 73 は次の送信周期で全体をもう一度送ります。</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>QSO を自動で LoTW に送る</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO は TQSL が署名し、まとめて送られます。多くても 30 分に 1 回です。失敗すると警告が出て、QSO は待ち行列に残ります</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3908,6 +3916,14 @@ Error: %2 - %3</source>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>この行は前のプロファイルのものです: コールサインだけを取り込み、送信はしません。</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; はまだ全体を受信していない長いコールサインです。周波数からは誰なのか判断できません。</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; は %1 かもしれません (%2 Hz で %3 に全体を受信)。周波数からの推測にすぎず、呼び出しやログには使いません。</translation>
     </message>
 </context>
 <context>
@@ -7189,6 +7205,184 @@ Error(%2): %3</source>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>スケジュール周波数 (MHz)。ドップラーは NBMODES が加えます(例 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>待機中のコピーを削除できません: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log トークン…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log トークン</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>システムのキーチェーンがありません: Club Log トークンを保管できません</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>clublog.org の Settings › API でトークンを作成し、ここに貼り付けてください (cl_ で始まります)。メール、パスワード、API キーの代わりになり、DXCC ステータスに使うものと同じトークンです。</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>トークンはすでに保存されています。欄を空にすると削除され、メール、パスワード、API キーに戻ります。</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>欄を空にすると、これまでどおりメール、パスワード、API キーを使います。</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log トークンを削除しました</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Club Log トークンではないようです: cl_ で始まり、空白を含まない必要があります。</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log トークンをシステムのキーチェーンに保存しました</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Log トークンを保存できませんでした</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: 送信に失敗しました</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>LoTW への自動送信に失敗しました。</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>QSO を自動で LoTW に送る (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>完全コピーを 1 つのファイルに…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>完全コピーを戻す…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>完全コピー</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>完全コピーを 1 つのファイルに</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>完全コピーを戻す</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>完全コピー (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>完全コピーは戻されませんでした: %1。
+
+設定とログは以前のままです。</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>完全コピーの設定、ログ、リストを戻しました (%1 ファイル)。
+
+送信する前に、設定で無線機、ポート、サウンドカードを確認してください: 別の PC では名前が違うことがあります。パスワード、キー、トークンはコピーに含まれません: 再入力してください。</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>この PC にしかなかった %1 件の QSO はログに残しました。</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>以前のファイルは %1 にあります</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>完全コピーを書き込み中…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>完全コピーは作成されませんでした: %1。</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>完全コピーができました:
+%1
+
+別の PC に NBMODES をインストールし、ファイル › 完全コピーを戻す を実行してください。
+
+個人データ (コールサイン、ロケーター、交信相手、ログ、設定) が含まれます: 他人に渡さないでください。パスワード、キー、トークンは含まれていません。</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>オンラインログへの送信待ちの QSO があります: この PC に残るので、使わなくなる前に送信させてください。</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>完全コピーがすでに次回起動を待っています。それを破棄して現在の設定とログを残しますか?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>完全コピーを確認中…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>このファイルは使えません: %1。</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>%1 の完全コピー (%2 ファイル) を戻しますか?
+
+この PC の設定とリストは置き換えられます。この PC のログにしかない QSO は残り、以前のファイルは専用のフォルダーに移されます。
+
+NBMODES を今終了します: 再び起動すればすべて揃っています。</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>NBMODES を終了して戻す</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>データフォルダーにコピーを書き込めません: 何も変更していません。</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>アスタリスクは任意の文字列を表します: K1* は K1 で始まるすべてのコールサインを、*XYZ は XYZ で終わるものを隠します。英字か数字が 2 文字以上必要です。</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: 範囲が広すぎて、ほぼ全員が隠れます。アスタリスクと一緒に英字か数字を 2 文字以上書いてください。</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -32599,6 +32793,22 @@ PTT は CAT 経由です。</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL エラー %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>ファイルを受け付けました。Club Log が数分以内に処理します</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>同じ QSO は数日前にすでに送信されています</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>送信が多すぎます: %1 分待ってからやり直してください</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>コールサインがありません</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -32646,6 +32856,18 @@ PTT は CAT 経由です。</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log が %1 の QSO を拒否しました: コールサインがアカウントにあるか、または認証情報を確認してください(HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>設定にあなたのコールサインがありません</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>トークンが拒否されたため、メールとパスワードを使います: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>これは「Test mode」トークンで、何も記録されません: 通常のトークンを作成してください</translation>
     </message>
 </context>
 <context>
@@ -40843,6 +41065,22 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>航空機が通過するごとに信号がどれだけ速く動くか、Q65 に必要な Max Drift はいくつかを示します。</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Club Log で作成するトークン: メール、パスワード、API キーの代わりになります。</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL が QSO に署名し、まとめて LoTW に送ります。多くても 30 分に 1 回です。失敗すると警告します。</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>別の PC に移すため、設定、ログ、リストを 1 つのファイルにまとめます。パスワードは含みません。</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>次回起動時に完全コピーから設定、ログ、リストを戻します。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42654,6 +42892,88 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
     <message>
         <source>Leave it as it is</source>
         <translation>このままにする</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>TQSL の station location がありません</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL は証明書の期間外の QSO を飛ばしました: %1。%2 に保管しています: 証明書を更新してから手動で送ってください。</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL が 5 分以内に終わりませんでした: 証明書がパスワードを求めているのかもしれません</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>%1 の QSO は LoTW に送っていません: TQSL の station location は %2 用です</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL が見つかりません</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>一時ファイルを書き込めません</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL エラー %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 件の QSO に署名して LoTW に送りました</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL が一部の QSO を飛ばしました (送信済み、または証明書の期間外)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1。QSO は待ち行列に残り、NBMODES が自動で再試行します。</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1。QSO は待ち行列に残ります: このオプションをオフにしてオンにするか、次回起動時に再送します。</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>設定ファイルを読み込めません</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 を読み込めません</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>ファイルを書き込めません</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>これは NBMODES が作成した完全コピーではないか、破損しています</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>ファイルを読み込めません</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 をコピーできません</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 を書き込めません</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>設定を書き込めません</translation>
     </message>
 </context>
 </TS>

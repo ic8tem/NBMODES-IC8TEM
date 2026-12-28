@@ -3393,6 +3393,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>当 FT4 解码在您的发射周期开始之后才到达时。不勾选（默认）：周期开始后 1.8 秒内仍开始发射，再晚则等待 15 秒后的下一个发射周期。勾选：约 2.3 秒内仍开始发射（发射延迟较长时略短）。消息开头会缺失：能清楚听到您的 DX 仍可解码，信号弱的可能不行。这样发出的 RR73 或 73 会在下一个发射周期完整重发。</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>自动将 QSO 发送到 LoTW</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO 由 TQSL 签名后一起发送，最多每 30 分钟一次。失败时会出现警告，QSO 保留在队列中</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3882,6 +3890,14 @@ Error: %2 - %3</source>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>此行来自之前使用的配置文件：只取呼号，不会发射。</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; 是一个尚未完整收到的长呼号。仅凭频率无法判断是谁。</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; 可能是 %1，曾于 %3 在 %2 Hz 完整收到。这只是根据频率的提示：绝不用于呼叫或记录日志。</translation>
     </message>
 </context>
 <context>
@@ -7085,6 +7101,184 @@ Error: %2 - %3</source>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>预约频率 (MHz),多普勒由 NBMODES 加上(例如 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>无法移除等待中的副本：%1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log 令牌…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log 令牌</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>没有系统钥匙串：无法保存 Club Log 令牌</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>在 clublog.org 的 Settings › API 中创建令牌，然后粘贴到这里（以 cl_ 开头）。它取代电子邮件、密码和 API 密钥，与用于 DXCC 状态的是同一个令牌。</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>已保存了一个令牌。将输入框留空即可删除它，并改回使用电子邮件、密码和 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>将输入框留空，像以前一样使用电子邮件、密码和 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>已删除 Club Log 令牌</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>这不像 Club Log 令牌：它必须以 cl_ 开头且不含空格。</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log 令牌已保存到系统钥匙串</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>无法保存 Club Log 令牌</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW：上传失败</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>自动上传到 LoTW 失败。</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>自动将 QSO 发送到 LoTW（TQSL）</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW：%1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>完整副本存为一个文件…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>恢复完整副本…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>完整副本</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>完整副本存为一个文件</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>恢复完整副本</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>完整副本 (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>完整副本未恢复：%1。
+
+设置和日志保持原样。</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>完整副本中的设置、日志和列表已恢复（%1 个文件）。
+
+发射前请在“设置”中检查电台、端口和声卡：在另一台电脑上它们的名称可能不同。密码、密钥和令牌不在副本中：请重新输入。</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>仅存在于本机的 %1 个 QSO 已保留在日志中。</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>以前的文件位于 %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>正在写入完整副本…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>未能生成完整副本：%1。</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>完整副本已就绪：
+%1
+
+在另一台电脑上安装 NBMODES，然后选择 文件 › 恢复完整副本。
+
+其中包含个人数据（呼号、网格定位、联系人、日志、设置）：请勿分享。其中不含密码、密钥和令牌。</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>还有一些 QSO 等待发送到在线日志：它们留在本机上，弃用本机前请让它发送完。</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>已有一个完整副本在等待下次启动。要忘掉它并保留当前的设置和日志吗？</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>正在检查完整副本…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>无法使用此文件：%1。</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>要恢复 %1 的完整副本（%2 个文件）吗？
+
+本机的设置和列表将被替换。仅存在于本机日志中的 QSO 会保留，以前的文件会移到单独的文件夹中。
+
+NBMODES 现在关闭：重新打开即可看到所有内容。</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>关闭 NBMODES 并恢复</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>无法将副本写入数据文件夹：未做任何更改。</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>星号代表任意字符：K1* 隐藏所有以 K1 开头的呼号，*XYZ 隐藏以 XYZ 结尾的呼号。至少需要两个字母或数字。</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1：范围太广，几乎会隐藏所有人。请在星号之外至少写两个字母或数字。</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -32458,6 +32652,22 @@ PTT 通过 CAT。</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL 错误 %1:%2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>文件已接收，Club Log 将在几分钟内处理</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>相同的 QSO 在最近几天已经发送过</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>上传次数过多：请等待 %1 分钟后重试</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>缺少呼号</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -32505,6 +32715,18 @@ PTT 通过 CAT。</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log 拒绝了 %1 的 QSO：请检查该呼号是否在您的账户中，或检查凭据（HTTP %2：%3）</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>设置中缺少您的呼号</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>令牌被拒绝，改用电子邮件和密码：%1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>这是一个“Test mode”令牌，不会记录任何内容：请创建普通令牌</translation>
     </message>
 </context>
 <context>
@@ -40702,6 +40924,22 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>每次飞机过境时信号移动有多快，以及 Q65 需要多大的 Max Drift。</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>您在 Club Log 中创建的令牌：取代电子邮件、密码和 API 密钥。</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL 对 QSO 签名并一起发送到 LoTW，最多每 30 分钟一次。失败时发出警告。</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>将设置、日志和列表放入一个文件，便于迁移到另一台电脑。不包含密码。</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>下次启动时从完整副本恢复设置、日志和列表。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42513,6 +42751,88 @@ NBMODES 现在将关闭：重新打开后即可看到这些设置。当前设置
     <message>
         <source>Leave it as it is</source>
         <translation>保持不变</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>缺少 TQSL 的 station location</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL 跳过了证书日期范围之外的 QSO：%1。它们保存在 %2 中：更新证书后请手动发送。</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL 在 5 分钟内未完成：可能证书要求输入密码</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>与 %1 的 QSO 未发送到 LoTW：TQSL 的 station location 属于 %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>未找到 TQSL</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>无法写入临时文件</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL 错误 %1：%2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>已签名并发送 %1 个 QSO 到 LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW：TQSL 跳过了部分 QSO（已发送过，或超出证书日期范围）</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1。QSO 保留在队列中，NBMODES 会自动重试。</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1。QSO 保留在队列中：关闭再打开该选项时或下次启动时会重新发送。</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>无法读取设置文件</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>无法读取 %1</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>无法写入文件</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>这不是 NBMODES 生成的完整副本，或文件已损坏</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>无法读取文件</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>无法复制 %1</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>无法写入 %1</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>无法写入设置</translation>
     </message>
 </context>
 </TS>

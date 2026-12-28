@@ -4099,8 +4099,8 @@ Errore: %2 - %3</translation>
         <translation>Questa riga è del profilo usato prima: si prende solo il nominativo, non si trasmette niente.</translation>
     </message>
     <message>
-        <source>&lt;...&gt; is a long callsign not heard in full yet. Nobody else was heard on this frequency in the last minutes.</source>
-        <translation>&lt;...&gt; è un nominativo lungo non ancora letto per intero. Su questa frequenza, negli ultimi minuti, non c&apos;è un nominativo sicuro da proporre.</translation>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; è un nominativo lungo non ancora letto per intero. Dalla frequenza non si può dire chi è.</translation>
     </message>
     <message>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
