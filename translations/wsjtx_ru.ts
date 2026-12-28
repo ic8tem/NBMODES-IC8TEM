@@ -22851,6 +22851,10 @@ Until the file is back, decoding does not start.</source>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Показывать нужные (Wanted) станции и в окне «Частота RX» (только отображение)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Щелчок: включить; ещё щелчок: выключить. Правая кнопка: включить или выключить SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

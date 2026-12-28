@@ -22622,6 +22622,10 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Visa eftersökta stationer även i fönstret Rx-frekvens (endast visning)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klick: på; klick igen: av. Högerklick: SuperFox på eller av.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

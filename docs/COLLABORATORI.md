@@ -22,7 +22,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IU2SLB | Davide | prove delle versioni di collaudo | — |
 | DK5EW | Erwin | richieste per MSHV, prove, registro della 1.11.0 (voce 538: MA ferma dopo il QSO, RIG failure con IC-9700) | — |
 | IW1DQS | Davide | righe dei pannelli, invio UDP al log (EasyLog), cambio profilo in compatta, evidenziazione di nominativi e locatori, chiamanti in rosso | 109, 300, 440-442 |
-| IU1TKT | Tamara | righe dei pannelli | 109 |
+| IU1TKT | Tamara | righe dei pannelli | 109, 801 |
 | IZ0JNY | Ivan | guadagno di ricezione col TCI, ExpertSDR in TCI, rotori e amplificatore in una finestra, schede delle Impostazioni tagliate | 91, 428, 429 |
 | IU6PPX | Cristian | prove delle versioni di collaudo; registro con l'FTDX-10 e il CAT muto, col nominativo del suo club IQ6TC (4/12, «Cerca CAT») | — |
 | IT9FTP | Giuseppe | QO-100 con up-converter, split libero, log del satellite | 300, 432 |

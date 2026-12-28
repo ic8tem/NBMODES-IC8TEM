@@ -22510,6 +22510,10 @@ Značka, SNR v dB, vzdialenosť alebo krajina, pred koľkými minútami. ⧉ otv
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Zobrazovať hľadané stanice aj v okne Frekvencia RX (iba zobrazenie)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Kliknutie: zapnúť; ďalšie kliknutie: vypnúť. Pravé tlačidlo: zapnúť alebo vypnúť SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

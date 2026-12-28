@@ -23578,6 +23578,10 @@ Until the file is back, decoding does not start.</source>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>在接收频率窗口中也显示需求电台（仅显示）</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>单击：开启；再次单击：关闭。右键单击：开启或关闭 SuperFox。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -959,7 +959,8 @@ Descrizione completa nel capitolo **La finestra principale**.
 Sottomenu **DXpedition (Fox/Hound)** in **☰ › Automatismi** e in **☰ › Decodifica › Modo**, con una sola scelta
 segnata (Spento, Hound, SuperHound, Fox, SuperFox), più «Hound automatico» e «Riconosci il SuperFox»; un pulsante rosso
 mostra lo stato (voce 402). Col Fox o col SuperFox la Multi Answer si spegne e torna con l'FT8 normale (voce 445).
-Uscendo dall'FT8 Fox e Hound si spengono da soli, con Abilita TX (voce 460). Vedi «Hound automatico e SuperFox» nel
+Uscendo dall'FT8 Fox e Hound si spengono da soli, con Abilita TX (voce 460). Dalla 1.17.0 i pulsanti **H** e **SH** sono
+sempre in vista in ogni GUI (voce 801). Vedi «Hound automatico e SuperFox» nel
 capitolo **Fare un QSO**.
 
 ## Filtri, Bypass, Evidenzia e righe rosse
@@ -4027,6 +4028,16 @@ Automatismi** e in **☰ › Decodifica › Modo**, con una sola scelta segnata:
 **SuperHound**, **Fox**, **SuperFox**. Sotto ci sono **Hound automatico quando si sente un Fox** e **Riconosci il SuperFox
 anche in FT8 normale**. Un pulsante in alto mostra lo stato ed è rosso quando Fox o Hound sono accesi: nelle viste
 normale e JTDX si vede sempre, nelle viste compatta e MSHV solo quando sono accesi.
+
+**I pulsanti H e SH (dalla 1.17.0).** **H** è Hound, **SH** è SuperHound: si vedono sempre, senza aprire menu. Un clic
+accende (il pulsante si colora), un altro clic spegne. Sono la stessa scelta del menu DXpedition: valgono le stesse regole
+e lo stato resta cambiando vista. Il tasto destro accende o spegne il SuperFox (da H a SH e viceversa). Fuori dall'FT8
+restano in vista, spenti: un clic porta in FT8. Durante la trasmissione sono grigi. Dove si trovano:
+
+- vista normale: nella barra blu, accanto al pulsante **Fox/Hound**, che nelle finestre strette si accorcia in **Fox**; con
+  la barra dei menu nascosta, in una riga in alto a destra;
+- viste compatta, 1024 e MSHV: a destra della barra dei secondi, sotto la fascia in alto;
+- vista JTDX: fra i comandi, dove prima c'era il solo **H**.
 
 - Ogni cambio spegne **Abilita TX**; durante la trasmissione non si cambia.
 - Se c'è un QSO in corso, e prima di accendere Fox o SuperFox, il programma chiede conferma.

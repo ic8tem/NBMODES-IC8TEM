@@ -22507,6 +22507,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>वांछित स्टेशनों को Rx आवृत्ति विंडो में भी दिखाएँ (केवल प्रदर्शन)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>क्लिक: चालू; फिर क्लिक: बंद। राइट-क्लिक: SuperFox चालू या बंद।</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

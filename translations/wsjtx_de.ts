@@ -23071,6 +23071,10 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Gesuchte Stationen auch im Fenster Rx-Frequenz zeigen (nur Anzeige)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klick: ein; erneuter Klick: aus. Rechtsklick: SuperFox ein oder aus.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -23799,6 +23799,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Vis også Ønskede stationer i vinduet Rx frekvens (kun visning)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klik: til; klik igen: fra. Højreklik: SuperFox til eller fra.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

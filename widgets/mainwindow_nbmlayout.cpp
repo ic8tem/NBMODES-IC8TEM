@@ -793,6 +793,7 @@ struct MainWindow::NbmMockup
   // di conteggio»): tutte le barre del periodo (scheda della normale, riga sotto la fascia della compatta e della MSHV,
   // riga sotto l'orologio della JTDX); le aggiorna lo stesso timer dell'orologio, solo quelle sullo schermo
   QList<QPointer<QProgressBar>> periodBars;
+  QPointer<QWidget> compactPeriodRow;       // voce 801: la barra qui sotto con H e SH a destra (nbmPeriodRowTop)
   QPointer<QProgressBar> compactPeriodBar;  // voce 527: sotto la fascia, quando quella della scheda e' un doppione
   QPointer<QToolButton> compactMenuBtn;
   int compactTxH {0};   // voce 402: altezza del riquadro TX in compatta (tre righe), col Fox ne serve di piu'
@@ -8120,6 +8121,7 @@ void MainWindow::nbmSyncLowerPanel ()
   // voci 405 e 420: nascosta dalla vista, non dal modo ne' da SWL: i comandi rimasti dentro valgono ancora (nbm::shown)
   m_nbmMock->qsoCard->setProperty ("nbmHiddenByView", want && (m_nbmMock->jtdxView || m_nbmMock->g19));
   ui->lower_panel_widget->hide ();
+  nbmDxpedPairsPlace ();          // voce 801: change_layout () ha mostrato o nascosto la barra dei menu
   nbmFitMainArrangementSoon ();   // IC8TEM-Claude (4/12, layout banda a tutta altezza): vista SWL
 }
 
@@ -9101,8 +9103,21 @@ void MainWindow::nbmBuildCompact ()
     per->setMaximumHeight (20);
     per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive")
                       + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
-    per->hide ();   // la mostra nbmApplyCompact solo quando quella della scheda e' nascosta
-    ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (bar) + 1, per, 0);
+    // IC8TEM-Claude (28/12, voce 801, IU1TKT): in coda alla barra H e SH, uguali in compatta, 1024 e MSHV. Li' la fascia e'
+    // contata al pixel e la barra invece cede larghezza: niente righe in piu' e la finestra non si allarga
+    auto * row = new QWidget {ui->centralWidget};
+    row->setObjectName (QStringLiteral ("nbmPeriodRowTop"));
+    row->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+    row->setMinimumHeight (16);   // quando ci sono solo H e SH
+    auto * rowL = new QHBoxLayout {row};
+    rowL->setContentsMargins (0, 0, 0, 0);
+    rowL->setSpacing (4);
+    rowL->addWidget (per, 1);
+    rowL->addStretch (0);   // senza la barra H e SH restano a destra
+    rowL->addWidget (nbmDxpedMakePair (row, "nbmDxpedPairTop"));
+    row->hide ();   // la mostra nbmDxpedPairsPlace (da nbmApplyCompact e change_layout)
+    ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (bar) + 1, row, 0);
+    mk.compactPeriodRow = row;
     mk.compactPeriodBar = per;
     mk.periodBars << per;
   }
@@ -9373,7 +9388,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
           l->setContentsMargins (0, 0, 0, 0);   // O9: bordi a zero come MSHV
           l->setSpacing (0);
           // voce 527: sotto la riga dei secondi, che resta attaccata alla fascia (sotto l'orologio)
-          QWidget * const above = mk.compactPeriodBar ? static_cast<QWidget *> (mk.compactPeriodBar.data ()) : mk.compactBar.data ();
+          QWidget * const above = mk.compactPeriodRow ? mk.compactPeriodRow.data () : mk.compactBar.data ();
           ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (above) + 1, top, 0);
           mk.mshvTop = top;
         }
@@ -9589,7 +9604,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       // riga 2: DX Call, Locatore DX, [▲▼: fase 2], [CL: fase 3], Hound
       put (ui->DX_Call_Button, 2, 0);
       put (ui->label_4, 2, 1);
-      put (ui->houndButton, 2, 4);
+      // (voce 801: al posto del pulsante H ora ci sono H e SH, piu' sotto)
       // riga 3: nominativo DX, locatore DX, Rx Hz, [DT: fase 3], [Auto TX: fase 2]
       put (ui->dxCallEntry, 3, 0);
       put (ui->dxGridEntry, 3, 1);
@@ -9643,6 +9658,13 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                       + QStringLiteral ("\n") + tr ("With «%1» on, green also while I receive the other station").arg (tr ("Enable TX")));
         g->addWidget (per, 1, 0, 1, 5);
         bars << per;
+      }
+      // IC8TEM-Claude (28/12, voce 801, IU1TKT): H e SH nella casella che aveva il solo H (riga 2, ultima colonna)
+      {
+        auto * pair = nbmDxpedMakePair (mk.jtdxTop, "nbmDxpedPairJtdx");
+        own (pair);
+        pair->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Ignored);
+        g->addWidget (pair, jr (2), 4);
       }
       auto mirror = [this, &mk] (QAbstractButton * b, std::function<bool ()> get, std::function<void (bool)> set) {
           b->setCheckable (true);
@@ -10007,7 +10029,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       }
       for (QWidget * w : std::initializer_list<QWidget *> {ui->readFreq, ui->bandComboBox, ui->TxFreqSpinBox, ui->rptSpinBox,
                                                           ui->dxCallEntry, ui->dxGridEntry, ui->RxFreqSpinBox, ui->lookupButton,
-                                                          ui->addButton, ui->houndButton, ui->DX_Call_Button})
+                                                          ui->addButton, ui->DX_Call_Button})
         {
           w->setMinimumWidth (0);
           w->setSizePolicy (QSizePolicy::Expanding, w->sizePolicy ().verticalPolicy ());
@@ -10706,8 +10728,8 @@ void MainWindow::nbmApplyCompact (bool on)
     // IC8TEM-Claude (19/12, voce 527, IT9SVJ): la barra del periodo sparisce dalla scheda solo se c'e' quella sotto la
     // fascia: c'e' una barra sola sullo schermo, in ogni vista (in WSPR resta quella della scheda, come prima)
     // voce 581: MSHV in WSPR: li' quella della scheda e' in un riquadro nascosto, e gli avvisi non avevano un posto
-    bool const top = noDup || (mk.mshvView && !mk.compactView && mk.wspr);
-    if (mk.compactPeriodBar && mk.compactPeriodBar->isHidden () == top) mk.compactPeriodBar->setVisible (top);
+    // voce 801: e anche la compatta in WSPR, dove la scheda e' nascosta: la riga c'e' sempre con la fascia, con H e SH
+    nbmDxpedPairsPlace ();
   }
   nbmApplyCompactSide (on && !mk.wspr);
   nbmApplyInstanceLook (on);

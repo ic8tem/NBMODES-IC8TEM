@@ -22504,6 +22504,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Tampilkan stasiun Dicari juga di jendela Frekuensi Rx (hanya tampilan)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klik: aktif; klik lagi: nonaktif. Klik kanan: SuperFox aktif atau nonaktif.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -1583,6 +1583,15 @@ private:
   QMenu * m_nbmDxpedMenu {nullptr};
   QPointer<QToolButton> m_nbmDxpedHeaderBtn;
   QPointer<QToolButton> m_nbmDxpedBarBtn;
+  // IC8TEM-Claude (28/12, voce 801, IU1TKT): i pulsanti H e SH, sempre in vista. Una coppia per posto, una sola visibile:
+  // barra blu (normale), griglia dei comandi (JTDX), riga dei secondi (compatta, 1024, MSHV, e dove la barra blu non c'e')
+  QWidget * nbmDxpedMakePair (QWidget * parent, char const * name);
+  void nbmDxpedPairsSync ();      // stato, blocco e colori: tocca i pulsanti solo se cambia qualcosa
+  void nbmDxpedPairsPlace ();     // quale coppia si vede
+  void nbmDxpedRightClick ();     // tasto destro su H: SuperFox si' o no
+  QList<QPointer<QWidget>> m_nbmDxpedPairs;
+  QPointer<QWidget> m_nbmDxpedHeaderPair;
+  bool m_nbmDxpedShort {false};   // pulsante Fox/Hound corto nella barra blu stretta
   int m_nbmDxpedShown {-1};       // ultima scelta mostrata: un cambio spegne Abilita TX
   bool m_nbmDxpedNoAsk {false};   // solo prova a vista (--test-mode): senza domande di conferma
   // voce 445 (16/12, IC8TEM: «C: MA spenta col Fox»): Multi Answer spenta dal Fox/SuperFox, torna con l'FT8 normale

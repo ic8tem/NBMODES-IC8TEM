@@ -12683,6 +12683,7 @@ void MainWindow::updateModeControlLock ()
     {
       button->setEnabled (enabled);
     }
+  nbmDxpedPairsSync ();   // voce 801: H e SH grigi insieme al pulsante H
 }
 
 int MainWindow::txStopTailMs (bool tciAudio) const
@@ -14725,25 +14726,8 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
       ui->jt65Button->clearFocus();
   }
   if(ui->houndButton->hasFocus() && (event->button() & Qt::RightButton)) {     // toggle SuperFox mode
-
-      not_erase = true;         // prevent erasing the decodedTextBrowser
-      QTimer::singleShot (250, this, [=] {
-
-        not_erase = false;
-      });
       ui->houndButton->clearFocus();
-      // IC8TEM-Claude (16/12, voce 402): con Hound o Fox accesi e' un cambio di scelta come dal menu (stesse domande,
-      // mai durante la TX); spenti, come prima: si cambia la casella SuperFox e si va in FT8
-      auto const choice = nbmDxpedCurrent ();
-      bool const sf = m_config.superFox ();
-      if (nbm::dxped::isHound (choice))
-        nbmDxpedRequest (sf ? nbm::dxped::Choice::Hound : nbm::dxped::Choice::SuperHound);
-      else if (nbm::dxped::isFox (choice))
-        nbmDxpedRequest (sf ? nbm::dxped::Choice::Fox : nbm::dxped::Choice::SuperFox);
-      else if (!m_transmitting && !m_tune) {
-        m_config.toggle_SF();
-        set_mode("FT8", ModeEntry::RetunePolicy::Preserve);
-      }
+      nbmDxpedRightClick ();   // voce 801: lo stesso tasto destro dei pulsanti H e SH (mainwindow_dxped.cpp)
   }
   // Search callsign on qrz.com, qrzcq.com or hamqth.com
   if(ui->lookupButton->hasFocus() && (event->button() & Qt::RightButton)) {   // search callsign on QRZ.com
@@ -21535,6 +21519,7 @@ void MainWindow::check_button_color()
           }
         }
       }
+      nbmDxpedPairsSync ();   // voce 801: H e SH, anche quando cambia l'opzione dei colori dei pulsanti
       if (m_mode=="FT8") {
           set_style_sheet_if_changed(ui->ft8Button, g_nbmSel);
       } else {

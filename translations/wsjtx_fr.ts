@@ -22629,6 +22629,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Afficher aussi les stations recherchées dans la fenêtre Fréquence Rx (affichage seulement)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Clic : activer ; nouveau clic : désactiver. Clic droit : activer ou désactiver SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

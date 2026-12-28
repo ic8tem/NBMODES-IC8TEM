@@ -22507,6 +22507,10 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Sýna eftirsóttar stöðvar líka í glugganum RX tíðni (aðeins birting)</translation>
     </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Smellur: kveikt; annar smellur: slökkt. Hægrismellur: kveikja eða slökkva á SuperFox.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
