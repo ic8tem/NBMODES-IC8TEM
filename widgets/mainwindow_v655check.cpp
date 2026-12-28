@@ -11,6 +11,7 @@
 //            nominativo composto; vale nella Multi Answer; si vede ovunque. Finisce con Tx1 saltato
 //   riavvio  voce 658: al riavvio Tx1 e' ancora saltato (dopo tx1, stesse impostazioni)
 //   hsh      voce 801: H e SH in ogni vista e misura, con le foto (solo a mano, di notte)
+//   finestre voci 789-810: le finestre e gli avvisi nuovi della 1.17.0, con le foto, e la rotella (solo a mano, di notte)
 //   cascata  voce 657: linee RX e TX e ora si scelgono da ☰ › Vista e dal pulsante «Linee e ora» dello Spettro, in ogni vista
 // Scrive OK/ERRORE nel file ed esce con 1 se c'e' un errore. NBM_V655_GRAB=<cartella> salva anche le foto (solo di notte).
 
@@ -24,6 +25,7 @@
 #include <QAbstractButton>
 #include <QAction>
 #include <QCoreApplication>
+#include <QApplication>
 #include <QDialog>
 #include <QDir>
 #include <QEventLoop>
@@ -33,6 +35,9 @@
 #include <QMenu>
 #include <QMouseEvent>
 #include <QScopedValueRollback>
+#include <QScrollArea>
+#include <QTabWidget>
+#include <QTextDocument>
 #include <QTextStream>
 #include <QTimer>
 
@@ -41,6 +46,8 @@
 #include "widegraph.h"
 #include "NbmBandVisibility.hpp"
 #include "NbmDxped.hpp"
+#include "logbook/NbmLists.hpp"
+#include "Decoder/decodedtext.h"
 
 extern bool keepTx5;
 
@@ -670,6 +677,114 @@ void MainWindow::nbmV655Check (QString const& file)
                        << [=] {shot (where + QStringLiteral ("-SWL")); ui->actionSWL_Mode->trigger ();};
               }
         }
+    }
+  else if (part == QLatin1String ("finestre"))
+    {
+      // foto della finestra aperta da un'azione, anche modale: la scatta un timer partito prima, che poi la chiude
+      auto window = [=] (QString const& name, std::function<void ()> const& open) {
+          auto const before = QApplication::topLevelWidgets ();
+          auto photo = [=] {
+              QWidget * w = QApplication::activeModalWidget ();
+              if (!w)
+                for (auto * t : QApplication::topLevelWidgets ())
+                  if (t != this && t->isVisible () && t->isWindow () && qobject_cast<QDialog *> (t) && !before.contains (t)) w = t;
+              if (!w)   // finestra che esisteva gia' ed e' tornata a vista
+                for (auto * t : QApplication::topLevelWidgets ())
+                  if (t != this && t->isVisible () && qobject_cast<QDialog *> (t)) w = t;
+              check (name, w != nullptr, w ? QStringLiteral ("«%1» %2x%3, minimo %4x%5").arg (w->windowTitle ()).arg (w->width ()).arg (w->height ())
+                                                 .arg (w->minimumSizeHint ().width ()).arg (w->minimumSizeHint ().height ()) : QStringLiteral ("non si e' aperta"));
+              if (!w) return;
+              grabTo (name, w);
+              if (auto * d = qobject_cast<QDialog *> (w)) d->reject (); else w->close ();
+            };
+          QTimer::singleShot (2500, this, photo);
+          open ();
+        };
+      auto settings = [=] (QString const& name, QString const& control) {
+          window (name, [=] {
+              QTimer::singleShot (1200, this, [=] {
+                  auto * w = QApplication::activeModalWidget ();
+                  auto * c = w ? w->findChild<QWidget *> (control) : nullptr;
+                  check (name + QStringLiteral (", controllo"), c != nullptr, control);
+                  for (QWidget * p = c, * q = c ? c->parentWidget () : nullptr; q; p = q, q = q->parentWidget ())
+                    {
+                      if (auto * t = qobject_cast<QTabWidget *> (q))
+                        for (int i = 0; i < t->count (); ++i) if (t->widget (i) == p || t->widget (i)->isAncestorOf (c)) t->setCurrentIndex (i);
+                    }
+                  for (QWidget * q = c ? c->parentWidget () : nullptr; q; q = q->parentWidget ())
+                    if (auto * a = qobject_cast<QScrollArea *> (q)) a->ensureWidgetVisible (c, 20, 160);
+                });
+              on_actionSettings_triggered ();
+            });
+        };
+      auto rows = [=] {
+          for (auto const& c : {QStringLiteral ("K1ABC"), QStringLiteral ("VK9XX")})
+            if (!nbm::wantedList ().entries.contains (c)) nbm::wantedList ().entries << c;   // solo in memoria
+          auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+          ui->decodedTextBrowser->new_period ();
+          for (auto const * l : {"120000 -08  0.2 1500 ~  CQ K1ABC FN42", "120000 -12  0.1  820 ~  CQ SP9ABC KN09", "120000 -15  0.3 1130 ~  EA3XYZ VK9XX -10",
+                                 "120000 -03  0.1 2210 ~  CQ IK4ZZZ JN54", "120000 -19  0.4  640 ~  <...> DL1XYZ R-12", "120000 -17  0.2 1890 ~  IZ0ZZZ <...> RR73"})
+            ui->decodedTextBrowser->displayDecodedText (DecodedText {QString::fromLatin1 (l)}, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook, band, m_config.ppfx ());
+        };
+      for (bool const dark : {false, true})
+        {
+          auto const t = dark ? QStringLiteral ("-scuro") : QStringLiteral ("-chiaro");
+          *steps << [=] {theme (dark ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro"));} << [=] {mode (ui->actionFT8);};
+          for (auto const& v : views)
+            *steps << [=] {nbmDropAlerts (); for (auto const& a : v.acts) act (a); resize (1024, 705);} << [=] {resize (1024, 705);} << [=] {steady ();}
+                   << [=] {
+                        rows ();
+                        // 794: solo i due Ricercati in grassetto
+                        QStringList bold;
+                        for (auto b = ui->decodedTextBrowser->document ()->begin (); b.isValid (); b = b.next ())
+                          for (auto it = b.begin (); !it.atEnd (); ++it)
+                            if (it.fragment ().charFormat ().fontWeight () > QFont::Normal) {bold << b.text ().mid (24, 18).trimmed (); break;}
+                        check (QStringLiteral ("794 grassetto %1%2").arg (QString::fromUtf8 (v.name), t), true, bold.join (QStringLiteral (" | ")));
+                      }
+                   << [=] {nbmDropAlerts (); grabTo (QStringLiteral ("righe-") + QString::fromUtf8 (v.name) + t);};
+          *steps << [=] {for (auto const& a : views[0].acts) act (a); resize (1366, 705);}
+                 << [=] {window (QStringLiteral ("804-caccia") + t, [=] {act (QStringLiteral ("nbmActHuntOptions"));});}
+                 << [] {} << [] {} << [] {} << [] {} << [] {}
+                 << [=] {window (QStringLiteral ("805-altro-log") + t, [=] {act (QStringLiteral ("nbmActOtherAdif"));});}
+                 << [] {} << [] {} << [] {} << [] {} << [] {}
+                 << [=] {window (QStringLiteral ("792-cluster-impostazioni") + t, [=] {act (QStringLiteral ("nbmActClusterSettings"));});}
+                 << [] {} << [] {} << [] {} << [] {} << [] {}
+                 << [=] {window (QStringLiteral ("792-cluster") + t, [=] {act (QStringLiteral ("nbmActCluster"));});}
+                 << [] {} << [] {} << [] {} << [] {} << [] {}
+                 << [=] {window (QStringLiteral ("796-clublog-token") + t, [=] {act (QStringLiteral ("nbmActClubLogToken"));});}
+                 << [] {} << [] {} << [] {} << [] {} << [] {}
+                 << [=] {settings (QStringLiteral ("789-udp") + t, QStringLiteral ("nbmUdpLogUpload"));}
+                 << [] {} << [] {} << [] {} << [] {} << [] {};
+          for (bool const sdr : {true, false})
+            *steps << [=] {
+                         m_nbmSdrDevice = QStringLiteral ("C:/prova/ExtIO_PROVA.dll");
+                         window (QStringLiteral ("810-avviso-%1").arg (sdr ? QStringLiteral ("sdr") : QStringLiteral ("sola")) + t, [=] {
+                             nbmRadioGuardAct ({sdr ? nbm::RadioGuard::Kind::SdrMoved : nbm::RadioGuard::Kind::Alone, 7074000, 7044000}, 7074000);
+                           });
+                       }
+                   << [] {} << [] {} << [] {} << [] {} << [] {} << [] {} << [] {} << [] {}
+                   << [=] {m_settings->remove ("NBM/Sdr/HoldCenterDlls"); QFile::remove (m_nbmGuardZip); m_nbmGuardZip.clear ();};
+        }
+      // 802: scatti fitti in su, poi in giu': la cifra a video non torna mai indietro e alla fine la frequenza e' quella
+      for (int const dir : {1, -1})
+        *steps << [=] {
+          Frequency const from = m_operatingFrequency.rx ();
+          double last = 0;
+          int back = 0;
+          for (int i = 0; i < 60; ++i)
+            {
+              if (i < 25) nbmWheelTurn (dir, 1000.);
+              QEventLoop loop;
+              QTimer::singleShot (i < 25 ? 60 : 50, &loop, &QEventLoop::quit);
+              loop.exec ();
+              double const now = ui->labDialFreq->text ().remove (QLatin1Char (' ')).replace (QLatin1Char (','), QLatin1Char ('.')).toDouble ();
+              if (i && (now - last) * dir < 0) ++back;
+              last = now;
+            }
+          qint64 const moved = qint64 (m_operatingFrequency.rx ()) - qint64 (from);
+          check (QStringLiteral ("802 rotella, 25 scatti da 1 kHz %1").arg (dir > 0 ? QStringLiteral ("in su") : QStringLiteral ("in giu'")),
+                 !back && moved == dir * 25000, QStringLiteral ("spostata di %1 Hz, passi indietro %2, a video %3").arg (moved).arg (back).arg (ui->labDialFreq->text ()));
+        };
     }
   else if (part == QLatin1String ("riavvio"))
     {
