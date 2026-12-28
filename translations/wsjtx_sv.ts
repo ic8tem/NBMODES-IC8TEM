@@ -22275,6 +22275,14 @@ Stationer som anropar dig, aktuell DX, jaktkön, det automatiska anropet av öns
         <translation>%1; gula understrykningar endast från PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (vem som hör dig, från PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>inte ansluten, NBMODES försöker igen av sig självt; under tiden kommer de gula understrykningarna endast från PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Efter två misslyckade försök mot den första servern används reservservern. Den första provas igen var 15:e minut, aldrig under sändning.</translation>
     </message>

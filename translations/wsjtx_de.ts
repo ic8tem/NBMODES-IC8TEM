@@ -22724,6 +22724,14 @@ Stationen, die Sie rufen, der aktuelle DX, die Jagd-Warteschlange, der automatis
         <translation>%1; gelbe Unterstreichungen nur von PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (wer Sie hört, von PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>nicht verbunden, NBMODES versucht es von selbst erneut; inzwischen kommen die gelben Unterstreichungen nur von PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Nach zwei Fehlversuchen auf dem ersten Server wird der Ersatzserver verwendet. Der erste wird alle 15 Minuten erneut versucht, nie beim Senden.</translation>
     </message>

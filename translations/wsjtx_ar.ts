@@ -19908,6 +19908,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1؛ الخطوط الصفراء تحت الأسطر من PSK Reporter فقط</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (من يستقبلك، من PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>غير متصل، يعيد NBMODES المحاولة من تلقاء نفسه؛ وفي هذه الأثناء تأتي الخطوط الصفراء تحت الأسطر من PSK Reporter فقط</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>بعد محاولتين فاشلتين على الخادم الأول يُستخدم الاحتياطي. يعاد تجربة الخادم الأول كل 15 دقيقة، أبدًا أثناء الإرسال.</translation>
     </message>

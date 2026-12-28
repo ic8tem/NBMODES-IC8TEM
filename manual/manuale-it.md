@@ -5217,6 +5217,9 @@ nominativo e «-7».
 - Il locatore a 6 caratteri che chi spotta dichiara di sé corregge CALL3.TXT.
 - Collegamento atteso fino a 60 s; nuovi tentativi dopo 1, 2, 4, 8 e poi ogni 15 minuti (dalla 1.13). Se DM4X tace, le
   sottolineature gialle arrivano solo da PSK Reporter.
+- **Avviso «DM4X (chi ti riceve, da PSK Reporter): non collegato»** (dalla 1.17.0): non è un guasto e non devi fare niente.
+  DM4X serve solo a sapere subito chi ti riceve; senza, lo sai da PSK Reporter, ogni 10 minuti. NBMODES riprova da solo e la
+  riga si toglie quando il collegamento torna. L’avviso è **rosso** solo se un altro programma usa lo stesso nominativo su DM4X.
 
 ## Chi mi sente e avviso tropo/Es
 

@@ -22921,6 +22921,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1；黃色底線僅來自 PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X（誰收到了您，來自 PSK Reporter）</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>未連線，NBMODES 會自動重試；在此期間黃色底線僅來自 PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>第一台伺服器兩次嘗試失敗後改用備用伺服器。每 15 分鐘再試第一台，發送時絕不嘗試。</translation>
     </message>

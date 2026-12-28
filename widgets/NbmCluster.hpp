@@ -71,6 +71,8 @@ namespace nbm
     // voce 506: mentre e' vero (trasmissione in corso) nessun nuovo tentativo e nessun ritorno al principale
     void setBusy (std::function<bool ()> busy) {busy_ = std::move (busy);}
     QString currentServer () const {return current_;}
+    // voce 807: l'ultimo collegamento e' finito perche' un altro programma usa lo stesso nominativo: riprovare non basta
+    bool nameClash () const {return nameClash_;}
     // riga di comando (es. "sh/dx 20"); secret = riga che risponde a un «password:» (voce 409: mai a schermo ne' in coda)
     void sendCommand (QString const& command, bool secret = false);
     bool expectsSecret () const {return secretNext_;}   // voce 409: il server ha appena chiesto una password
@@ -108,6 +110,7 @@ namespace nbm
     bool wanted_ {false};
     qint64 bannedUntilMs_ {0};  // 1/12: «banned for N seconds» / «login delayed for N secs» del server
     QString bannedServer_;      // voce 506: il blocco vale per il server che l'ha detto, non per la riserva
+    bool nameClash_ {false};
     int quickDrops_ {0};        // chiusure entro 20 s dopo il nominativo (altro programma con lo stesso nominativo?)
     // IC8TEM-Claude (22/12, voce 506): tentativi per server, silenzio, riserva (decisioni in NbmClusterRetry.hpp)
     bool haveBackup () const;

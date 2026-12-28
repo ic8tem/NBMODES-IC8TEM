@@ -22285,6 +22285,14 @@ As estações que o chamam, o DX atual, a fila do Hunt, a chamada automática do
         <translation>%1; sublinhados amarelos apenas do PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (quem o recebe, do PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>não ligado, o NBMODES volta a tentar sozinho; entretanto os sublinhados amarelos chegam apenas do PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Após duas tentativas falhadas no primeiro servidor usa-se o de reserva. O primeiro volta a ser tentado de 15 em 15 minutos, nunca durante a transmissão.</translation>
     </message>

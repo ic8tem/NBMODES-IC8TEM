@@ -4620,6 +4620,7 @@ The **DM4X** cluster (dm4x.ddns.net:8500) forwards the PSK Reporter spots. NBMOD
 - Whoever spots you is **underlined in yellow at once**, for 30 minutes.
 - The 6-character locator that the spotter declares for himself corrects CALL3.TXT.
 - Connection awaited up to 60 s; new attempts after 1, 2, 4, 8 and then every 15 minutes (since 1.13). If DM4X is silent, the yellow underlines come only from PSK Reporter.
+- **«DM4X (who hears you, from PSK Reporter): not connected» notice** (since 1.17.0): it is not a fault and there is nothing to do. DM4X only tells you at once who hears you; without it you learn it from PSK Reporter, every 10 minutes. NBMODES tries again by itself and the row goes away when the connection is back. The notice is **red** only if another program uses the same callsign on DM4X.
 
 ## Who hears me and tropo/Es alert
 

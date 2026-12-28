@@ -16684,6 +16684,14 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <translation>%1; rumeno podčrtano samo iz PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (kdo vas sprejema, iz PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>ni povezano, NBMODES sam poskuša znova; medtem rumena podčrtanja prihajajo samo iz PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Po dveh neuspelih poskusih na prvem strežniku se uporabi nadomestni. Prvi strežnik se znova preizkusi vsakih 15 minut, nikoli med oddajo.</translation>
     </message>

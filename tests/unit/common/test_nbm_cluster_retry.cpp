@@ -11,6 +11,7 @@
 
 #include "widgets/NbmCluster.hpp"
 #include "widgets/NbmClusterRetry.hpp"
+#include "widgets/NbmSideService.hpp"
 
 using namespace nbm;
 using namespace nbm::clusterretry;
@@ -196,6 +197,75 @@ private Q_SLOTS:
     for (auto const * s : {"DM4X", "POTA", "Wavelog", "N1MM"})
       QCOMPARE (rowColour (QString::fromLatin1 (s), false), orange);
     QCOMPARE (rowColour (QStringLiteral ("DX cluster"), true), orange);              // lavora la riserva
+  }
+
+  // ---------- voce 807: avvisi di DM4X (IK0LYL) ----------
+  void sideServiceInfoOrProblem ()
+  {
+    using N = nbm::SideService::Notice;
+    qint64 const hour = nbm::SideService::kQuietMs;
+    nbm::SideService s;
+    // cadute brevi: torna al primo tentativo, mai un avviso
+    for (int i = 0; i < 5; ++i) {QCOMPARE (s.failed (false, i * 1000), N::None); s.healthy ();}
+    // guasto lungo: un'informazione sola, anche se dura ore
+    QCOMPARE (s.failed (false, 10000), N::None);
+    QCOMPARE (s.failed (false, 20000), N::Info);
+    for (int i = 1; i < 20; ++i) QCOMPARE (s.failed (false, 20000 + i * hour), N::None);
+    // serve l'operatore: rosso subito, anche dentro lo stesso guasto e dopo l'informazione
+    QCOMPARE (s.failed (true, 20000 + 20 * hour), N::Problem);
+    QCOMPARE (s.failed (true, 20001 + 20 * hour), N::None);
+    // torna e ricade ogni pochi minuti: non si ripete prima di un'ora
+    s.healthy ();
+    QCOMPARE (s.failed (true, 20000 + 20 * hour + hour / 2), N::None);
+    s.healthy ();
+    QCOMPARE (s.failed (true, 20000 + 21 * hour), N::Problem);
+    // un problema non consuma l'informazione, e viceversa
+    s.healthy ();
+    s.failed (false, 20001 + 21 * hour);
+    QCOMPARE (s.failed (false, 20002 + 21 * hour), N::Info);
+  }
+
+  // il client vero contro i server finti: quali avvisi escono, e quando il servizio torna
+  void sideServiceWithTheClient_data ()
+  {
+    QTest::addColumn<int> ("mode");
+    QTest::addColumn<int> ("closeAfter");
+    QTest::addColumn<int> ("infos");
+    QTest::addColumn<int> ("problems");
+    QTest::newRow ("mute") << int (Fake::Mute) << 0 << 1 << 0;
+    QTest::newRow ("short drops") << int (Fake::Good) << kLongMinute << 0 << 0;
+    QTest::newRow ("refused") << int (Fake::CloseNow) << 0 << 1 << 0;
+    QTest::newRow ("banned") << int (Fake::Banned) << 0 << 0 << 0;
+    QTest::newRow ("same callsign elsewhere") << int (Fake::KickAfterCall) << 0 << 0 << 1;
+  }
+  void sideServiceWithTheClient ()
+  {
+    QFETCH (int, mode);
+    QFETCH (int, closeAfter);
+    Fake f {Fake::Mode (mode)};
+    f.closeAfterMs = closeAfter;
+    ClusterClient c;
+    c.setSettings (settingsFor (f, nullptr, QStringLiteral ("IZ0TST"), kLongMinute));
+    nbm::SideService s;
+    int infos = 0, problems = 0, fails = 0;
+    bool down = false;
+    connect (&c, &ClusterClient::problem, &c, [&] {
+        if (c.isConnected ()) return;   // come in nbmSetupCluster: il blocco annunciato non conta due volte
+        ++fails;
+        down = true;
+        auto const n = s.failed (c.nameClash (), fails);
+        infos += n == nbm::SideService::Notice::Info;
+        problems += n == nbm::SideService::Notice::Problem;
+      });
+    connect (&c, &ClusterClient::healthy, &c, [&] {s.healthy (); down = false;});
+    c.connectToCluster ();
+    int const enough = mode == Fake::Banned ? 1 : 3;   // dopo un blocco si aspetta la sua fine
+    QTRY_VERIFY_WITH_TIMEOUT (fails >= enough, 30000);
+    if (mode == Fake::Good) QTRY_VERIFY (!down);       // tornato da solo: riga Rete tolta
+    c.disconnectFromCluster ();
+    QVERIFY (!down);
+    QTEST (infos, "infos");
+    QTEST (problems, "problems");
   }
 
   // ---------- server finti ----------

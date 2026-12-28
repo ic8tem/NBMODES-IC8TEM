@@ -331,6 +331,7 @@ namespace nbm
     LOG_INFO ("DX cluster " << current_ << ": fine del collegamento dopo " << livedMs / 1000 << " s, " << bytes_
               << " byte ricevuti, inizio: " << (said.isEmpty () ? QStringLiteral ("(niente)") : said).toStdString ());
 
+    nameClash_ = quickDrops_ >= 2 && end == End::Dropped && !bannedNow ();   // voce 807
     QString why;
     switch (end)
       {

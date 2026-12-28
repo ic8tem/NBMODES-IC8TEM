@@ -19900,6 +19900,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1· κίτρινες υπογραμμίσεις μόνο από το PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (ποιος σας ακούει, από το PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>χωρίς σύνδεση, το NBMODES ξαναδοκιμάζει μόνο του· στο μεταξύ οι κίτρινες υπογραμμίσεις έρχονται μόνο από το PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Μετά από δύο αποτυχημένες προσπάθειες στον πρώτο διακομιστή χρησιμοποιείται ο εφεδρικός. Ο πρώτος δοκιμάζεται ξανά κάθε 15 λεπτά, ποτέ κατά την εκπομπή.</translation>
     </message>

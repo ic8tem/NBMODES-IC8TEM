@@ -23460,6 +23460,14 @@ Las estaciones que le llaman, el DX actual, la cola de Caza, la llamada automát
         <translation>%1; subrayados amarillos solo de PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (quién le recibe, de PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>no conectado, NBMODES lo reintenta solo; mientras tanto los subrayados amarillos llegan solo de PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Tras dos intentos fallidos con el primer servidor se usa el de reserva. El primero se vuelve a probar cada 15 minutos, nunca mientras se transmite.</translation>
     </message>
