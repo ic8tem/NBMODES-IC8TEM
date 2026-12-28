@@ -221,13 +221,19 @@ void MainWindow::nbmV655Check (QString const& file)
     };
 
   // voce 808: in ogni vista il pulsante «Chi mi riceve» della testata, intero e senza alzarla; un clic apre la finestra di sempre
+  auto headRow = [] (QWidget * b) {   // la testata intera, per capire chi ha tolto il posto
+      QString s = QStringLiteral (", chiesti %1; testata %2:").arg (b->sizeHint ().width ()).arg (b->parentWidget ()->width ());
+      for (auto * w : b->parentWidget ()->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly))
+        if (w->isVisible ()) s += QStringLiteral (" %1 %2/%3").arg (w->objectName ()).arg (w->width ()).arg (w->sizeHint ().width ());
+      return s;
+    };
   auto heardLook = [=] (QString const& where, QString const&) {
       auto * b = findChild<QAbstractButton *> (QStringLiteral ("nbmPanelHeard"));
       auto * clr = b ? b->parentWidget ()->findChild<QAbstractButton *> (QStringLiteral ("nbmPanelErase")) : nullptr;
       bool const whole = b && clr && b->isVisible () && b->visibleRegion ().boundingRect ().size () == b->size ()
         && b->width () >= b->sizeHint ().width () && b->height () <= clr->height ();
       check (where + QStringLiteral (", «Chi mi riceve»"), whole,
-             b ? QStringLiteral ("«%1» %2x%3").arg (b->text ()).arg (b->width ()).arg (b->height ()) : QStringLiteral ("manca"));
+             b ? QStringLiteral ("«%1» %2x%3").arg (b->text ()).arg (b->width ()).arg (b->height ()) + (whole ? QString {} : headRow (b)) : QStringLiteral ("manca"));
       if (!b) return;
       bool const before = m_nbmHeardWin && m_nbmHeardWin->isVisible ();
       b->click ();

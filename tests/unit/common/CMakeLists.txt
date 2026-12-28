@@ -28,6 +28,10 @@ target_include_directories (test_heard_table PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_heard_table Qt5::Widgets Qt5::Test)
 add_test (NAME test_heard_table COMMAND test_heard_table)
 set_tests_properties (test_heard_table PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# voce 808: le colonne si misurano sul disegno; senza la cartella dei caratteri offscreen non scrive niente
+if (WIN32)
+  set_property (TEST test_heard_table APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+endif ()
 
 # voce 107 (voce 79): correzioni RX/TX al passo della radio senza tremolio (widgets/nbm_doppler_step.hpp)
 add_executable (test_doppler_step test_doppler_step.cpp)

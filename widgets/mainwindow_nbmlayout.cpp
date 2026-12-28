@@ -2676,7 +2676,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           QString const statSample = tr ("%1 · avg DT %4 s\ndelivered %2 s (avg %3 s)")
             .arg (tr ("%1 decodes (%2 shown)").arg (888).arg (888))
             .arg (QStringLiteral ("-88.8"), QStringLiteral ("-88.8"), QStringLiteral ("-8.88"));
-          auto * fitHead = new NbmArrangeWatch {[head, rows, row = hl, title, bp, clr, stat, full, statSample, links, kofi, heard] {
+          // voce 808: gli spazi fissi della riga (dopo il titolo, prima di «Bypass» e di «Cancella»); si tolgono se non c'e' posto
+          QVector<QPair<QSpacerItem *, int>> gaps;
+          for (int i = 0; i < hl->count (); ++i)
+            if (auto * sp = hl->itemAt (i)->spacerItem (); sp && sp->sizeHint ().width () > 0) gaps << qMakePair (sp, sp->sizeHint ().width ());
+          auto * fitHead = new NbmArrangeWatch {[head, rows, row = hl, title, bp, clr, stat, full, statSample, links, kofi, heard, gaps] {
               auto const * hl = head->layout ();   // voce 539: margini di rows (12/12 come prima), spaziatura della riga
               auto const spacing = row->spacing ();
               auto const width = [] (QString const& text, QWidget const * b) {return b->fontMetrics ().horizontalAdvance (text);};
@@ -2697,7 +2701,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               QString const heardShort = QStringLiteral ("⧉"), heardFull = heard->accessibleName () + QStringLiteral (" ⧉");
               int const heardShortW = heard->sizeHint ().width () - width (heard->text (), heard) + width (heardShort, heard) + spacing;
               int const heardMore = width (heardFull, heard) - width (heardShort, heard);
-              int const base0 = hl->contentsMargins ().left () + hl->contentsMargins ().right ()
+              // IC8TEM-Claude (28/12, voce 808, giro 61): titleGap e' lo spazio fisso di 16 px dopo il titolo. C'e' anche col
+              // rapporto nella riga sotto, ma si contava solo col rapporto accanto: nella testata stretta (normale e MSHV a
+              // 1024 px, scala 125%) li pagava il pulsante «⧉», schiacciato fino a 4 px
+              int const titleGap = 16;
+              int const base0 = hl->contentsMargins ().left () + hl->contentsMargins ().right () + titleGap
                   + bypass_w + width (full, clr) + frame + 8 + 4 * spacing + heardShortW;
               // GitHub e Ko-fi: con poco posto «♥ Ko-fi» diventa «♥»; se il titolo resterebbe corto si nascondono (menu Aiuto)
               QString const heart = QStringLiteral ("♥"), kofiFull = QStringLiteral ("♥ Ko-fi");
@@ -2705,7 +2713,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               int const linksShort = linksNow - width (kofi->text (), kofi) + width (heart, kofi);
               int const linksFull = linksShort - width (heart, kofi) + width (kofiFull, kofi);
               int const statRoom = !stat || stat->text ().isEmpty () ? 0
-                : 16 + std::max (QFontMetrics {stat->font ()}.size (0, stat->text ()).width (), QFontMetrics {stat->font ()}.size (0, statSample).width ());
+                : std::max (QFontMetrics {stat->font ()}.size (0, stat->text ()).width (), QFontMetrics {stat->font ()}.size (0, statSample).width ());
               bool const heardWide = head->width () >= base0 + title_want + heardMore + statRoom;
               if (heard->text () != (heardWide ? heardFull : heardShort)) heard->setText (heardWide ? heardFull : heardShort);
               int const base = base0 + (heardWide ? heardMore : 0);
@@ -2736,9 +2744,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               int const stat_w = stat ? std::max (statFm.size (0, stat->text ()).width (), statFm.size (0, statSample).width ())
                   + 2 * stat->margin ()
                   + stat->contentsMargins ().left () + stat->contentsMargins ().right () : 0;
-              bool const show = stat && head->width () >= need + 16 + stat_w;
-              int const room = head->width () - (others - width (full, clr) + width (text, clr))
-                  - (show ? 16 + stat_w + spacing : 0);
+              bool const show = stat && head->width () >= need + stat_w;
+              int room = head->width () - (others - width (full, clr) + width (text, clr))
+                  - (show ? stat_w + spacing : 0);
+              // IC8TEM-Claude (28/12, voce 808, giro 62): testata di 247 px (finestra di 819 px in scala 125%). Coi pezzi gia' al
+              // minimo mancano ancora 27 px: cedono gli spazi vuoti, non il pulsante «⧉»
+              int const title_min = std::min (title_full_w, 4 * title->fontMetrics ().averageCharWidth ());
+              bool const tight = !show && room < title_min;
+              bool moved = false;
+              for (auto const& g : gaps)
+                {
+                  int const w = tight ? 0 : g.second;
+                  if (tight) room += g.second;
+                  if (g.first->sizeHint ().width () == w) continue;
+                  g.first->changeSize (w, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+                  moved = true;
+                }
+              if (moved) row->invalidate ();
               QString const shown = title_full_w > room
                 ? title->fontMetrics ().elidedText (full_title, Qt::ElideRight, std::max (room, 4 * title->fontMetrics ().averageCharWidth ()))
                 : full_title;
