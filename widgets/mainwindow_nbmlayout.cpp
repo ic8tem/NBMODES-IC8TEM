@@ -17573,6 +17573,28 @@ bool MainWindow::nbmFilterAlwaysShown (DecodedText const& decoded) const
                            +baseOf);
 }
 
+// IC8TEM-Claude (28/12, voce 803, DD0VF): il DX resta nella casella anche a QSO finito (T77RN dopo il suo RR73): in corso
+// vuol dire che sto trasmettendo a lui e il QSO non e' ancora registrato
+bool MainWindow::nbmDxQsoOpen () const
+{
+  nbm::DxQso q;
+  q.hasDx = !m_hisCall.isEmpty ();
+  q.txOn = m_auto;
+  q.pastCq = m_QSOProgress != CALLING || !m_nbmMaTarget.isEmpty ();
+  q.logged = m_qsoCompletion && m_qsoCompletion->logState != QsoCompletion::LogState::None
+    && m_qsoCompletion->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod);
+  return q.open ();
+}
+
+// voce 803: le righe che la vista non nasconde mai. nbmFilterAlwaysShown resta per sequenza e scelta di chi chiamare
+bool MainWindow::nbmFilterAlwaysInView (DecodedText const& decoded) const
+{
+  auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
+  return nbm::alwaysInView (decoded.message (), m_config.my_callsign (),
+                            {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()), Radio::base_callsign (m_hisCall)},
+                            +baseOf, nbmDxQsoOpen ());
+}
+
 // «TNX 73 GL» non porta nominativi, ma con un DX in corso puo' essere suo, e il suo 73 chiude il QSO
 bool MainWindow::nbmFreeTextInQso (DecodedText const& decoded) const
 {
@@ -17603,12 +17625,12 @@ bool MainWindow::nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByV
   if (!m_nbmFilter.forRxFrequency) return false;   // di serie: nessun lavoro in piu' per riga
   nbm::RxFrequencyLine line;
   line.averaged = averaged;
-  line.alwaysShown = forUs || nbmFilterAlwaysShown (decoded);
+  line.alwaysShown = forUs || nbmFilterAlwaysInView (decoded);   // voce 803
   line.freeTextInQso = nbmFreeTextInQso (decoded);
   line.hiddenByVisibility = hiddenByVisibility;
   line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();   // voce 576
   line.hiddenByCqOnly = nbmCqOnlyHides (decoded);
-  return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterAccepts (decoded);});
+  return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterPasses (decoded);});
 }
 
 // IC8TEM-Claude (22/12, voce 599): chi e' scritto in «passa sempre» passa anche da paesi, quadrati e continenti (prima solo da
@@ -17632,9 +17654,14 @@ bool MainWindow::nbmAlwaysPassCall (QString const& call) const
   return m_config.filters_for_word2 () ? MessageFilter::startsWithAny (call, words) : MessageFilter::containsAny (call, words);
 }
 
+// per la scelta di chi chiamare (nbmFilterSkipsCall): la voce 803 non la cambia
 bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
 {
-  if (nbmFilterAlwaysShown (decoded)) return true;
+  return nbmFilterAlwaysShown (decoded) || nbmFilterPasses (decoded);
+}
+
+bool MainWindow::nbmFilterPasses (DecodedText const& decoded)
+{
   QString call, grid;
   decoded.deCallAndGrid (call, grid);
   nbm::filterSenderAndGrid (call, grid);   // «R-10», «73» non sono locatori: rapporti e 73 seguono il mittente
@@ -17661,7 +17688,8 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
 // «solo per W&P e CQ: il primo (si vede tutto)»
 bool MainWindow::nbmFilterHides (DecodedText const& decoded)
 {
-  return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAccepts (decoded);
+  return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAlwaysInView (decoded)
+    && !nbmFilterPasses (decoded);
 }
 
 // IC8TEM-Claude (22/12, voce 576): con «Wait and Pounce» o «solo per W&P…» accese chi risponde da solo ai CQ (W&P, Best

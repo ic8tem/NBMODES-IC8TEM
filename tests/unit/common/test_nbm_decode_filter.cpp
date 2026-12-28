@@ -217,6 +217,79 @@ private Q_SLOTS:
     return nbm::alwaysShown (msg, myCall, dx, &baseCall) || f.accept ({}, continent, {}, {}, true);
   }
 
+  // IC8TEM-Claude (28/12, voce 803, DD0VF): le righe della sua foto, FT8, con Germania e Rep. Ceca in «nascondi». shownLine
+  // decide come nbmFilterHides: la regola della vista, poi il paese di chi trasmette
+  static bool shownLine (QString const& msg, bool qsoOpen, QString const& me = QStringLiteral ("DD0VF"))
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.dxccNo = QStringList {"DL", "OK"};
+    auto const sender = msg.section (QStringLiteral ("; "), -1).split (' ').value (1).remove ('<').remove ('>');
+    QString const prefix = sender.startsWith ("DL") || sender.startsWith ("DO") ? "DL" : sender.startsWith ("OK") ? "OK" : "T7";
+    return nbm::alwaysInView (msg, me, {"T77RN", "T77RN"}, &baseCall, qsoOpen) || f.accept ({}, "EU", {}, prefix, true);
+  }
+
+  void localStationsCallingTheWorkedDx ()
+  {
+    QStringList const locals {"T77RN DL4DWA JO61", "T77RN DL4DWA R-11", "T77RN DL4DWA 73",
+                              "T77RN OK1UM JO60", "T77RN OK1UM R+02", "T77RN OK1UM 73"};
+    for (auto const& l : locals)
+      {
+        QVERIFY2 (!shownLine (l, false), qPrintable (l));   // QSO finito: nascoste
+        QVERIFY2 (shownLine (l, true), qPrintable (l));     // QSO in corso: si vede chi chiama sopra il DX
+        // sequenza, Multi Answer e Caccia non cambiano
+        QVERIFY2 (nbm::alwaysShown (l, "DD0VF", {"T77RN", "T77RN"}, &baseCall), qPrintable (l));
+      }
+    // le righe del DX e quelle per me si vedono sempre, prima, durante e dopo
+    for (bool const open : {false, true})
+      for (auto const& l : QStringList {"CQ T77RN JN63", "IZ4DJD T77RN +05", "DO1AYJ T77RN JN63", "DD0VF T77RN R-05",
+                                        "DD0VF T77RN RR73", "I2WDK T77RN -13", "DL4DWA T77RN RR73",
+                                        "DL4DWA RR73; OK1UM <T77RN> -10", "DD0VF DL4DWA JO61", "<DD0VF> OK1UM -10",
+                                        "OK1UM RR73; DD0VF <DL4DWA> -10"})
+        QVERIFY2 (shownLine (l, open), qPrintable (l));
+    // altri modi di chiamare il DX: nominativo fra <>, con /P, riga doppia, gara
+    for (auto const& l : QStringList {"<T77RN> DL4DWA -10", "T77RN/P DL4DWA JO61", "K1ABC RR73; T77RN <DL4DWA> -10",
+                                      "TU; T77RN DL4DWA 579 001"})
+      {
+        QVERIFY2 (!shownLine (l, false), qPrintable (l));
+        QVERIFY2 (shownLine (l, true), qPrintable (l));
+      }
+    QVERIFY (shownLine ("T77RN I2WDK JN45", false));        // chi non e' escluso continua a vedersi
+    QVERIFY (!shownLine ("CQ DL4DWA JO61", true));          // chi e' escluso e non chiama il DX resta nascosto
+    QVERIFY (!nbm::onlyCallsCurrentDx ("T77RN", {"T77RN"}, &baseCall));
+    QVERIFY (!nbm::onlyCallsCurrentDx ("T77RN DL4DWA 73", {QString {}, QString {}}, &baseCall));
+  }
+
+  // voce 803: quando il QSO col DX e' in corso
+  void theQsoWithTheDxIsOpen ()
+  {
+    auto const open = [] (bool dx, bool tx, bool pastCq, bool logged) {
+        nbm::DxQso q;
+        q.hasDx = dx;
+        q.txOn = tx;
+        q.pastCq = pastCq;
+        q.logged = logged;
+        return q.open ();
+      };
+    QVERIFY (open (true, true, true, false));
+    QVERIFY (!open (false, true, true, false));
+    QVERIFY (!open (true, false, true, false));    // Abilita TX spenta a fine QSO, o DX solo scelto
+    QVERIFY (!open (true, true, false, false));    // sto chiamando CQ col DX di prima nella casella
+    QVERIFY (!open (true, true, true, true));      // gia' registrato, ultimo 73 in aria
+    auto const layout = source ("widgets/mainwindow_nbmlayout.cpp");
+    for (auto const * what : {
+          "q.hasDx = !m_hisCall.isEmpty (); q.txOn = m_auto; "
+            "q.pastCq = m_QSOProgress != CALLING || !m_nbmMaTarget.isEmpty (); "
+            "q.logged = m_qsoCompletion && m_qsoCompletion->logState != QsoCompletion::LogState::None "
+            "&& m_qsoCompletion->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod); return q.open ();",
+          "return nbm::alwaysInView (decoded.message (), m_config.my_callsign (), "
+            "{Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()), Radio::base_callsign (m_hisCall)}, "
+            "+baseOf, nbmDxQsoOpen ());"})
+      QVERIFY2 (layout.contains (QString::fromLatin1 (what)), what);
+    // le scelte «nascondi messaggi» (solo CQ/RR73/73, <...>, DXCC sconosciuti) hanno la stessa regola
+    QVERIFY (source ("widgets/mainwindow.cpp").contains ("visibilityContext.involvesCurrentDx = nbm::dxInView ("));
+  }
+
   void myContinentHiddenButNeverLinesForMe ()
   {
     nbm::DecodeFilter f;
@@ -260,11 +333,11 @@ private Q_SLOTS:
   // IC8TEM-Claude (22/12, voce 561, IK0NHT): col filtro sugli europei MW7 e PA0 si vedevano in Frequenza RX.
   // La riga e' descritta come fa MainWindow::nbmRxFrequencyHides
   static bool hiddenRight (nbm::DecodeFilter const& f, QString const& msg, QStringList const& dx,
-                           QString const& continent, bool worked = false, bool averaged = false)
+                           QString const& continent, bool worked = false, bool averaged = false, bool qsoOpen = true)
   {
     nbm::RxFrequencyLine line;
     line.averaged = averaged;
-    line.alwaysShown = nbm::alwaysShown (msg, QStringLiteral ("I0TST"), dx, &baseCall);
+    line.alwaysShown = nbm::alwaysInView (msg, QStringLiteral ("I0TST"), dx, &baseCall, qsoOpen);
     line.hiddenByVisibility = worked;
     return nbm::hiddenInRxFrequency (f, line, [&] {return f.accept ({}, continent, {}, {}, true);});
   }
@@ -290,6 +363,9 @@ private Q_SLOTS:
     QVERIFY (!hiddenRight (f, "I0TST PD1TST JO21", dx, "EU", true));
     QVERIFY (!hiddenRight (f, "VK2WN MW7TST IO73", dx, "EU", true));
     QVERIFY (!hiddenRight (f, "PD3TST VK2WN QG61", dx, "OC", true));
+    // voce 803: a QSO finito chi chiama il DX segue i filtri, le righe del DX no
+    QVERIFY (hiddenRight (f, "VK2WN MW7TST IO73", dx, "EU", false, false, false));
+    QVERIFY (!hiddenRight (f, "PD3TST VK2WN QG61", dx, "OC", true, false, false));
     QVERIFY (!hiddenRight (f, european, dx, "EU", true, true));
     // «Filtri» spenti: contano solo gli altri filtri
     f.enabled = false;
@@ -411,6 +487,8 @@ private Q_SLOTS:
     QTest::newRow ("gia' lavorata, chiama me") << false << true << false << false << true << false << right;
     QTest::newRow ("gia' lavorata, chiama me, W&P armato") << false << true << false << false << true << true << everywhere;
     QTest::newRow ("continente") << false << false << true << false << false << false << nowhere;
+    // voce 803: a QSO finito chi chiama il DX da un paese escluso; in Frequenza RX come le righe normali
+    QTest::newRow ("paese escluso, chiama il DX lavorato") << false << false << true << false << true << false << right;
     QTest::newRow ("solo per W&P: parola chiave o gia' lavorata") << false << true << false << true << false << false << everywhere;
     QTest::newRow ("solo per W&P: gia' lavorata, chiama me") << false << true << false << true << true << false << everywhere;
   }
@@ -535,12 +613,12 @@ private Q_SLOTS:
           "nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByVisibility, bool averaged, bool forUs) {",
           "if (!m_nbmFilter.forRxFrequency) return false;",
           "line.averaged = averaged;",
-          "line.alwaysShown = forUs || nbmFilterAlwaysShown (decoded);",
+          "line.alwaysShown = forUs || nbmFilterAlwaysInView (decoded);",
           "line.freeTextInQso = nbmFreeTextInQso (decoded);",
           "line.hiddenByVisibility = hiddenByVisibility;",
           "line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();",
           "line.hiddenByCqOnly = nbmCqOnlyHides (decoded);",
-          "return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterAccepts (decoded);});"})
+          "return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterPasses (decoded);});"})
       QVERIFY2 (body.contains (QString::fromLatin1 (what)), what);
     // la pillola: spenta di serie, letta, salvata, spenta da «Ripristina»; e la finestra di sinistra usa la stessa CQ/73
     for (auto const * what : {
@@ -556,7 +634,7 @@ private Q_SLOTS:
           "bool MainWindow::nbmFreeTextInQso (DecodedText const& decoded) const { "
             "return (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ()) "
             "&& DecodeOutputPlan::freeTextWithoutSender (decoded); }",
-          "bool MainWindow::nbmFilterAccepts (DecodedText const& decoded) { if (nbmFilterAlwaysShown (decoded)) return true;"})
+          "bool MainWindow::nbmFilterAccepts (DecodedText const& decoded) { return nbmFilterAlwaysShown (decoded) || nbmFilterPasses (decoded); }"})
       QVERIFY2 (layout.contains (QString::fromLatin1 (what)), what);
     QVERIFY (source ("widgets/displaytext.cpp").contains (
         "if (nbm::listen::keptByCqOnly (decodedText.string (), messageWords, m_config->highlight_73 ()))"));
@@ -633,6 +711,7 @@ private Q_SLOTS:
       {
         QVERIFY (!text->contains ("m_nbmFilter."));
         QVERIFY (!text->contains ("!nbmFilterAccepts ("));
+        QVERIFY (!text->contains ("nbmFilterPasses ("));
       }
     // la scelta di chi chiamare: W&P e «CQ:», Best S+P, Caccia (la coda e chi chiama me restano fuori)
     QVERIFY (main.contains ("bool const pounceCq = pounce && text.contains(\" CQ \") && m_config.Wait_features_enabled() "
@@ -644,7 +723,7 @@ private Q_SLOTS:
     QVERIFY (layout.contains ("if (!callsMe && !(m_nbmHunt.queueOn && m_nbmHunt.queue.contains (facts.sender)) "
                               "&& nbmFilterSkipsCall (d, \"CACCIA\")) continue;"));
     for (auto const * what : {
-          "return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAccepts (decoded);",
+          "return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAlwaysInView (decoded) && !nbmFilterPasses (decoded);",
           "if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;",
           // voce 599: «passa sempre» in un punto solo, cosi' vale per la vista, per Frequenza RX e per la scelta di chi chiamare
           "newOnBand, nbmIsMsMode (), id.abbreviated_name) || nbmAlwaysPassWord (decoded); }",
