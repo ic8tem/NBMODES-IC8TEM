@@ -142,6 +142,7 @@ namespace nbm
   void LotwAuto::run ()
   {
     if (!on_ || state_.busy || state_.stopped || queue_.isEmpty ()) return;
+    if (busy_ && busy_ ()) {timer_.start (1000); return;}
     state_.busy = true;
     if (tqsl_.isEmpty () || !QFile::exists (tqsl_)) {ended (-1, tr ("TQSL not found")); return;}
     // un avvio solo con QSO della stessa posizione: gli altri al giro dopo. Entrati senza posizione = quella di adesso

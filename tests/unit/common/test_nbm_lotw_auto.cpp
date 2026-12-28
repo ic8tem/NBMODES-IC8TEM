@@ -75,6 +75,23 @@ private Q_SLOTS:
     QVERIFY (sent.contains ("<EOH>") && sent.contains ("N0AAA") && sent.contains ("N0BBB") && !sent.contains ("N0CCC"));
   }
 
+  void neverDuringTxOrDecoding ()
+  {
+    QTemporaryDir dir;
+    qputenv ("NBM_FAKE_TQSL_CODE", "0");
+    LotwAuto a {dir.filePath ("lotw.adi")};
+    bool busy = true;
+    int asked = 0;
+    a.setBusyCheck ([&] {++asked; return busy;});
+    a.setup (true, QCoreApplication::applicationFilePath (), "Casa", "N0ME");
+    a.submit (record ("N0AAA"), "N0ME");
+    a.sendNow ();
+    QTRY_VERIFY_WITH_TIMEOUT (asked >= 2, 5000);
+    QCOMPARE (a.queued (), 1);
+    busy = false;
+    QTRY_COMPARE_WITH_TIMEOUT (a.queued (), 0, 15000);
+  }
+
   void failuresKeepTheQueue ()
   {
     QTemporaryDir dir;

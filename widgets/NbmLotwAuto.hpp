@@ -7,6 +7,7 @@
 #ifndef NBM_LOTW_AUTO_HPP
 #define NBM_LOTW_AUTO_HPP
 
+#include <functional>
 #include <QElapsedTimer>
 #include <QObject>
 #include <QPointer>
@@ -87,6 +88,8 @@ namespace nbm
     // location: posizione di stazione di TQSL; call: il nominativo di quella posizione. Accendere riapre anche uno stop
     void setup (bool on, QString const& tqsl, QString const& location, QString const& call);
     bool enabled () const {return on_;}
+    // vero = radio in trasmissione o decodifica in corso: TQSL non si avvia e si riguarda dopo un secondo
+    void setBusyCheck (std::function<bool ()> f) {busy_ = std::move (f);}
     // myCall: vale se il record non ha STATION_CALLSIGN. Un QSO di un altro nominativo non si firma con questa posizione
     void submit (QString const& adifRecord, QString const& myCall);
     int queued () const {return queue_.size ();}
@@ -110,6 +113,7 @@ namespace nbm
     QString tqsl_, location_, call_;
     lotwpolicy::State state_;
     int sent_ {0};
+    std::function<bool ()> busy_;
     QPointer<QProcess> process_;
     QTemporaryFile * file_ {nullptr};
     QElapsedTimer clock_;
