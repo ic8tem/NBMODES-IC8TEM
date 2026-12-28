@@ -231,7 +231,7 @@
 #include "NbmMshvEngine.hpp"
 #include "NbmFsk441NRunner.hpp"   // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N»
 #include "nbm_ms_txgen.hpp"
-#include "widgets/nbm_heard_list.hpp"
+#include "widgets/nbm_heard_lines.hpp"
 #include "widgets/NbmWhoHearsMe.hpp"   // voce 503: «Chi mi riceve» (PSK Reporter) nella vista compatta
 #include "widgets/nbm_dual_listen.hpp"   // voce 396: S+R, nostra TX e periodi trasmessi del doppio ascolto
 #include "Audio/NbmSdrInput.hpp"
@@ -962,7 +962,7 @@ struct MainWindow::NbmMockup
   // IC8TEM-Claude (18/12, voce 503, IU1DOF): a Multi Answer spenta, chi mi riceve secondo PSK Reporter
   QPointer<QWidget> heardBox;
   QPointer<QLabel> heardTitle;
-  QPointer<QLabel> heardText;
+  QPointer<nbm::heard::LinesLabel> heardText;   // voce 808: righe in colonna
   QPointer<QTimer> heardTimer;
   bool heardPskHooked {false}, heardWhoHooked {false};   // arrivo di dati nuovi collegato
   QString heardBand;                       // ultima banda mostrata
@@ -972,13 +972,12 @@ struct MainWindow::NbmMockup
   // la stessa lista nella vista normale, in una scheda in fondo alla colonna Stato che prende tutta l'altezza rimasta
   QPointer<QWidget> heardCard;
   QPointer<QLabel> heardCardTitle;
-  QPointer<QLabel> heardCardText;
+  QPointer<nbm::heard::LinesLabel> heardCardText;
   QPointer<QTimer> heardCardTimer;
   bool heardCardPskHooked {false}, heardCardWhoHooked {false};
   QString heardCardBand;
   quint32 heardCardGen {0};
   int heardCardRows {0};
-  int heardCardWhereW {0};
   bool heardAside {false};                 // la scheda si vede (scelta di nbmFitMainArrangement)
   int asideGap {-1};                       // spaziatura di serie fra le schede della colonna (quella vera puo' crescere)
   std::function<void (bool)> heardCardSync;   // ridisegna la scheda (force = anche senza dati nuovi)
@@ -1013,10 +1012,11 @@ struct MainWindow::NbmMockup
 namespace
 {
   // IC8TEM-Claude (19/12, voce 523): titolo, righe e messaggio di «Chi mi riceve», comuni alla scheda della vista compatta
-  // (voce 503) e a quella in fondo alla colonna Stato della vista normale. whereW = colonne per distanza o paese
-  struct NbmHeardShown {QString title; QString text; QString tip; bool msg {true};};
-  NbmHeardShown nbmHeardShown (QString const& band, int rows, int whereW, bool far, bool underline,
-                               std::function<QString (QString const&, int)> const& whereOf)
+  // (voce 503) e a quella in fondo alla colonna Stato della vista normale. Voce 808 (28/12): si disegnano le righe di lines
+  // (tabella, widgets/nbm_heard_lines.hpp); text resta come prima e da' le misure al layout, che cosi' non cambia di un pixel
+  struct NbmHeardShown {QString title; QString text; QString tip; bool msg {true}; QVector<nbm::heard::Line> lines;};
+  NbmHeardShown nbmHeardShown (QString const& band, int rows, bool far, bool underline, bool miles,
+                               std::function<QString (QString const&)> const& countryOf)
   {
     NbmHeardShown r;
     auto const& st = nbm::heard::store ();
@@ -1031,16 +1031,16 @@ namespace
     for (int i = 0; i < std::min (rows, int (all.size ())); ++i)
       {
         auto const& e = all[i];
-        auto where = whereOf (e.call, e.km);
-        if (where.size () > whereW) where = where.left (whereW);
-        lines << QStringLiteral ("%1 %2 %3 %4'").arg (e.call.left (10), -10).arg (e.snr, 3).arg (where, whereW)
-                   .arg (nbm::heard::minutesAgo (nowS, e.t), 2);
+        auto const l = nbm::heard::lineOf (e, nowS, miles, e.km < 0 ? countryOf (e.call) : QString {});
+        r.lines << l;
+        lines << QStringLiteral ("%1 %2 %3 %4'").arg (e.call.left (10), -10).arg (e.snr, 3)
+                   .arg ((e.km < 0 ? l.country : l.cell[nbm::heard::LineDistance]).left (8), 8).arg (nbm::heard::minutesAgo (nowS, e.t), 2);
       }
     if (!lines.isEmpty ())
       {
         r.text = lines.join (QLatin1Char ('\n'));
         r.tip = MainWindow::tr ("Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).\n"
-                                "Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.")
+                                "Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.")
                   .arg (band).arg (maxAgeMin).arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"));
         r.msg = false;
       }
@@ -1069,7 +1069,7 @@ namespace
   }
 
   // il carattere a spaziatura fissa solo per le righe; il messaggio va a capo col carattere del titolo
-  void nbmHeardApply (QLabel * text, QLabel * title, NbmHeardShown const& s, int pointSize, QString const& theme)
+  void nbmHeardApply (nbm::heard::LinesLabel * text, QLabel * title, NbmHeardShown const& s, int pointSize, QString const& theme)
   {
     auto const head = nbmThemeLinks (s.title, theme);   // voce 715
     if (title->text () != head) title->setText (head);
@@ -1085,6 +1085,7 @@ namespace
           }
       }
     if (text->text () != s.text) text->setText (s.text);
+    text->setLines (s.lines);   // voce 808
     if (text->toolTip () != s.tip) text->setToolTip (s.tip);
   }
 }
@@ -2647,6 +2648,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (!git) {kofi = b; b->setStyleSheet (QString {b->styleSheet ()}.replace (QStringLiteral ("#1F6FD1"), QStringLiteral ("#D6336C")));}
             }
           hl->insertWidget (hl->count () - 3, links);
+          // IC8TEM-Claude (28/12, voce 808, IU1DOF e IK6BFH; IC8TEM: «per le altre gui una finestra popup»): JTDX, MSHV, 1024, la
+          // compatta con la Multi Answer accesa e la normale piccola non hanno il riquadro «Chi mi riceve». Il pulsante che
+          // apre la finestra della voce 782 sta qui, nella testata che c'e' in ogni vista: con poco posto resta «⧉» e cedono
+          // prima GitHub e Ko-fi. Non allarga la colonna (minimo 1 px) e non alza la testata (alto al massimo come «Cancella»)
+          auto * heard = new QToolButton {head};
+          heard->setObjectName (QStringLiteral ("nbmPanelHeard"));
+          heard->setText (QStringLiteral ("⧉"));
+          heard->setAccessibleName (tr ("Who receives me"));
+          heard->setToolTip (tr ("Who receives me") + QLatin1Char ('\n') + tr ("Open the full list in a separate window"));
+          heard->setCursor (Qt::PointingHandCursor);
+          heard->setFocusPolicy (Qt::NoFocus);
+          heard->setAutoRaise (true);
+          heard->setMinimumWidth (1);
+          heard->setStyleSheet (QStringLiteral ("QToolButton {border: none; background: transparent; padding: 0px 4px;}"
+                                                "QToolButton:hover {text-decoration: underline;}"));
+          connect (heard, &QToolButton::clicked, this, [this] {nbmHeardWindow ();});
+          hl->insertWidget (hl->indexOf (links), heard);
           // nel pannello stretto (vista normale a 1024x768: «Attivita' di Ba») cede prima il rapporto delle
           // decodifiche, poi «Cancella» si accorcia in «✕»: titolo e «Bypass» restano interi
           auto * title = h.title;
@@ -2658,7 +2676,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           QString const statSample = tr ("%1 · avg DT %4 s\ndelivered %2 s (avg %3 s)")
             .arg (tr ("%1 decodes (%2 shown)").arg (888).arg (888))
             .arg (QStringLiteral ("-88.8"), QStringLiteral ("-88.8"), QStringLiteral ("-8.88"));
-          auto * fitHead = new NbmArrangeWatch {[head, rows, row = hl, title, bp, clr, stat, full, statSample, links, kofi] {
+          auto * fitHead = new NbmArrangeWatch {[head, rows, row = hl, title, bp, clr, stat, full, statSample, links, kofi, heard] {
               auto const * hl = head->layout ();   // voce 539: margini di rows (12/12 come prima), spaziatura della riga
               auto const spacing = row->spacing ();
               auto const width = [] (QString const& text, QWidget const * b) {return b->fontMetrics ().horizontalAdvance (text);};
@@ -2674,8 +2692,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               int const title_want = std::min (title_full_w, 20 * title->fontMetrics ().averageCharWidth ());
               // il «Bypass» della testata non c'e' nella vista JTDX (resta quello dei comandi): niente spazio per lui
               int const bypass_w = bp->isHidden () ? 0 : bp->sizeHint ().width () + 8;
-              int const base = hl->contentsMargins ().left () + hl->contentsMargins ().right ()
-                  + bypass_w + width (full, clr) + frame + 8 + 4 * spacing;
+              // voce 808: «Chi mi riceve» col nome intero solo se non toglie niente a titolo, «Cancella» e rapporto
+              if (heard->maximumHeight () != clr->sizeHint ().height ()) heard->setMaximumHeight (clr->sizeHint ().height ());
+              QString const heardShort = QStringLiteral ("⧉"), heardFull = heard->accessibleName () + QStringLiteral (" ⧉");
+              int const heardShortW = heard->sizeHint ().width () - width (heard->text (), heard) + width (heardShort, heard) + spacing;
+              int const heardMore = width (heardFull, heard) - width (heardShort, heard);
+              int const base0 = hl->contentsMargins ().left () + hl->contentsMargins ().right ()
+                  + bypass_w + width (full, clr) + frame + 8 + 4 * spacing + heardShortW;
               // GitHub e Ko-fi: con poco posto «♥ Ko-fi» diventa «♥»; se il titolo resterebbe corto si nascondono (menu Aiuto)
               QString const heart = QStringLiteral ("♥"), kofiFull = QStringLiteral ("♥ Ko-fi");
               int const linksNow = links->layout ()->sizeHint ().width () + spacing;
@@ -2683,6 +2706,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               int const linksFull = linksShort - width (heart, kofi) + width (kofiFull, kofi);
               int const statRoom = !stat || stat->text ().isEmpty () ? 0
                 : 16 + std::max (QFontMetrics {stat->font ()}.size (0, stat->text ()).width (), QFontMetrics {stat->font ()}.size (0, statSample).width ());
+              bool const heardWide = head->width () >= base0 + title_want + heardMore + statRoom;
+              if (heard->text () != (heardWide ? heardFull : heardShort)) heard->setText (heardWide ? heardFull : heardShort);
+              int const base = base0 + (heardWide ? heardMore : 0);
               int const free = head->width () - base - title_want;
               bool const linksOn = free + width (full, clr) - width (QStringLiteral ("✕"), clr) >= linksShort;
               // il nome intero solo se non manda a capo il rapporto delle decodifiche
@@ -4606,7 +4632,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (m_nbmMock && m_nbmMock->heardCardSync) m_nbmMock->heardCardSync (true);
       });
     l->addWidget (t);
-    auto * x = new QLabel {c};
+    auto * x = new nbm::heard::LinesLabel {c};
     x->setObjectName ("nbmHeardText");
     {
       QFont mono {"Courier New", font ().pointSize ()};
@@ -4663,20 +4689,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         QFont mono {"Courier New", font ().pointSize ()};
         QFontMetrics const fm {mono};
         int const rows = std::max (1, x->height () / std::max (1, fm.lineSpacing ()));
-        // colonne per distanza o paese: quelle che avanzano sulla riga (nominativo 10, dB 3, minuti 3, spazi 3)
-        int const whereW = std::max (8, std::min (13, x->width () / std::max (1, fm.horizontalAdvance (QLatin1Char ('0'))) - 19));
         // revisione: almeno 2 righe nel carattere di adesso (Courier) o 2 righe di messaggio (carattere del titolo)
         int const minH = std::max (2 * fm.lineSpacing (), 2 * QFontMetrics {m.heardCardTitle->font ()}.lineSpacing ()) + 2;
         if (x->minimumHeight () != minH) x->setMinimumHeight (minH);
-        if (!force && band == m.heardCardBand && rows == m.heardCardRows && whereW == m.heardCardWhereW && st.gen == m.heardCardGen) return;
-        m.heardCardWhereW = whereW;
+        if (!force && band == m.heardCardBand && rows == m.heardCardRows && st.gen == m.heardCardGen) return;
         m.heardCardBand = band;
         m.heardCardRows = rows;
         m.heardCardGen = st.gen;
         nbmHeardEnrich ();
-        nbmHeardApply (x, m.heardCardTitle, nbmHeardShown (band, rows, whereW, m_settings->value ("NBM/Heard/FarFirst", false).toBool (),
-                                                           m_settings->value ("NBM/PskUnderline", true).toBool (),
-                                                           [this] (QString const& call, int km) {return nbmHeardWhere (call, km);}),
+        nbmHeardApply (x, m.heardCardTitle, nbmHeardShown (band, rows, m_settings->value ("NBM/Heard/FarFirst", false).toBool (),
+                                                           m_settings->value ("NBM/PskUnderline", true).toBool (), m_config.miles (),
+                                                           [this] (QString const& call) {return nbmHeardCountry (call);}),
                        font ().pointSize (),
                        m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
         // revisione: col messaggio il testo va a capo e QLabel chiederebbe la sua altezza alla colonna (la colonna
@@ -11143,7 +11166,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
             nbmRefreshCompactHeard (true, true);
           });
         hv->addWidget (mk.heardTitle);
-        mk.heardText = new QLabel {hb};
+        mk.heardText = new nbm::heard::LinesLabel {hb};
         mk.heardText->setObjectName ("nbmHeardText");
         {
           QFont mono {"Courier New", font ().pointSize ()};
@@ -12495,9 +12518,9 @@ void MainWindow::nbmRefreshCompactHeard (bool want, bool force)
   mk.heardGen = st.gen;
   nbmHeardEnrich ();
   // IC8TEM-Claude (19/12, voce 523): titolo, righe e messaggio in comune con la scheda della colonna Stato (nbmHeardShown)
-  auto const shown = nbmHeardShown (band, rows, 8, m_settings->value ("NBM/Heard/FarFirst", false).toBool (),
-                                    m_settings->value ("NBM/PskUnderline", true).toBool (),
-                                    [this] (QString const& call, int km) {return nbmHeardWhere (call, km);});
+  auto const shown = nbmHeardShown (band, rows, m_settings->value ("NBM/Heard/FarFirst", false).toBool (),
+                                    m_settings->value ("NBM/PskUnderline", true).toBool (), m_config.miles (),
+                                    [this] (QString const& call) {return nbmHeardCountry (call);});
   // (revisione 503: in Courier la riga in piu' non entrava nell'altezza data alla scheda nella colonna stretta)
   nbmHeardApply (mk.heardText, mk.heardTitle, shown, font ().pointSize (),
                  m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());

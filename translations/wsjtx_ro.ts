@@ -21944,9 +21944,9 @@ Cea mai bună acum pentru meteori sporadici: partea %9 = HOT %10. Trimis la roto
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stațiile care te-au recepționat pe %1 în ultimele %2 minute, după PSK Reporter (actualizat %3 UTC).
-Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide lista completă.</translation>
+Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ deschide lista completă.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

@@ -22682,9 +22682,9 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>PSK Reporter によると、過去 %2 分間に %1 で自局を受信した局（%3 UTC 更新）。
-コールサイン、dB 単位の SNR、距離または国、何分前か。⧉ で完全なリストを開きます。</translation>
+コールサイン、dB 単位の SNR、距離または国、方位、何分前か。⧉ で完全なリストを開きます。</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

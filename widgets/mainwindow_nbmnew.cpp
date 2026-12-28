@@ -497,9 +497,8 @@ void MainWindow::nbmHeardEnrich ()
     }
 }
 
-QString MainWindow::nbmHeardWhere (QString const& call, int km) const
+QString MainWindow::nbmHeardCountry (QString const& call) const
 {
-  if (km >= 0) return QStringLiteral ("%1 km").arg (km);
   auto const country = m_nbmWho && m_nbmWho->countryOf ? m_nbmWho->countryOf (call) : QString {};
   return country.isEmpty () ? QStringLiteral ("—") : country;
 }
@@ -645,6 +644,8 @@ void MainWindow::nbmHeardWindow ()
       connect (timer, &QTimer::timeout, m_nbmHeardWin, tick);
       connect (kick, &QTimer::timeout, m_nbmHeardWin, tick);
     }
+  // voce 808: dal pulsante in vista una finestra ridotta a icona deve tornare su, non restare giu'
+  if (m_nbmHeardWin->isMinimized ()) m_nbmHeardWin->setWindowState (m_nbmHeardWin->windowState () & ~Qt::WindowMinimized);
   m_nbmHeardWin->show ();
   m_nbmHeardWin->raise ();
   m_nbmHeardWin->activateWindow ();

@@ -220,6 +220,22 @@ void MainWindow::nbmV655Check (QString const& file)
       check (where + QStringLiteral (", locatore da solo"), dxEmpty (), dxText ());
     };
 
+  // voce 808: in ogni vista il pulsante «Chi mi riceve» della testata, intero e senza alzarla; un clic apre la finestra di sempre
+  auto heardLook = [=] (QString const& where, QString const&) {
+      auto * b = findChild<QAbstractButton *> (QStringLiteral ("nbmPanelHeard"));
+      auto * clr = b ? b->parentWidget ()->findChild<QAbstractButton *> (QStringLiteral ("nbmPanelErase")) : nullptr;
+      bool const whole = b && clr && b->isVisible () && b->visibleRegion ().boundingRect ().size () == b->size ()
+        && b->width () >= b->sizeHint ().width () && b->height () <= clr->height ();
+      check (where + QStringLiteral (", «Chi mi riceve»"), whole,
+             b ? QStringLiteral ("«%1» %2x%3").arg (b->text ()).arg (b->width ()).arg (b->height ()) : QStringLiteral ("manca"));
+      if (!b) return;
+      bool const before = m_nbmHeardWin && m_nbmHeardWin->isVisible ();
+      b->click ();
+      check (where + QStringLiteral (", finestra «Chi mi riceve»"), !before && m_nbmHeardWin && m_nbmHeardWin->isVisible (),
+             before ? QStringLiteral ("era gia' aperta") : QStringLiteral ("aperta dal pulsante"));
+      if (m_nbmHeardWin) m_nbmHeardWin->hide ();
+    };
+
   auto steps = std::make_shared<QList<std::function<void ()>>> ();
   auto settle = [steps] {for (int i = 0; i < 6; ++i) *steps << [] {};};   // la vista normale si rimisura in piu' passate
   auto const part = qEnvironmentVariable ("NBM_V655_PART", QStringLiteral ("tx1"));
@@ -359,7 +375,7 @@ void MainWindow::nbmV655Check (QString const& file)
           act (QStringLiteral ("nbmActViewNormal"));
           mode (ui->actionFT8);
         };
-      everyView (clearDxLook);
+      everyView ([=] (QString const& where, QString const& view) {clearDxLook (where, view); heardLook (where, view);});
       *steps << [=] {theme (QStringLiteral ("WSJT-X classico"));};
       settle ();
       *steps << [=] {clearDxLook (QStringLiteral ("tema WSJT-X classico"), QStringLiteral ("normale"));};

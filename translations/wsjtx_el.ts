@@ -21942,9 +21942,9 @@ HOT A %5° · HOT B %6° · offset %7° · ανύψωση %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Σταθμοί που σας έλαβαν στα %1 τα τελευταία %2 λεπτά, σύμφωνα με το PSK Reporter (ενημέρωση %3 UTC).
-Σήμα κλήσης, SNR σε dB, απόσταση ή χώρα, πριν από πόσα λεπτά. Το ⧉ ανοίγει την πλήρη λίστα.</translation>
+Σήμα κλήσης, SNR σε dB, απόσταση ή χώρα, αζιμούθιο, πριν από πόσα λεπτά. Το ⧉ ανοίγει την πλήρη λίστα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

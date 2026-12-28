@@ -21950,9 +21950,9 @@ HOT A %5° · HOT B %6° · الإزاحة %7° · الارتفاع %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>المحطات التي استقبلتك على %1 في آخر %2 دقيقة، وفق PSK Reporter (حُدّث ‎%3 UTC).
-النداء وSNR بالـ dB والمسافة أو البلد وقبل كم دقيقة. ⧉ يفتح القائمة الكاملة.</translation>
+النداء وSNR بالـ dB والمسافة أو البلد والسمت وقبل كم دقيقة. ⧉ يفتح القائمة الكاملة.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

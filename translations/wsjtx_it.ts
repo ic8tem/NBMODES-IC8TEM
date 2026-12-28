@@ -24057,9 +24057,9 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stazioni che ti hanno ricevuto su %1 negli ultimi %2 minuti secondo PSK Reporter (aggiornato alle %3 UTC).
-Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco completo.</translation>
+Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elenco completo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

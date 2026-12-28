@@ -21940,9 +21940,9 @@ Terbaik saat ini untuk meteor sporadis: sisi %9 = HOT %10. Dikirim ke rotator: %
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stasiun yang menerima Anda pada %1 dalam %2 menit terakhir, menurut PSK Reporter (diperbarui %3 UTC).
-Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka daftar lengkap.</translation>
+Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ membuka daftar lengkap.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

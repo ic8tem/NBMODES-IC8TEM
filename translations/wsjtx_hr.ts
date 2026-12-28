@@ -21647,9 +21647,9 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Postaje koje su vas primile na %1 u zadnjih %2 minuta, prema PSK Reporteru (ažurirano u %3 UTC).
-Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara cijeli popis.</translation>
+Znak postaje, SNR u dB, udaljenost ili država, azimut, prije koliko minuta. ⧉ otvara cijeli popis.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

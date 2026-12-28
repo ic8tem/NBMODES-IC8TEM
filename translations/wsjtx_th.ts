@@ -21940,9 +21940,9 @@ HOT A %5° · HOT B %6° · offset %7° · มุมเงย %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>สถานีที่รับคุณได้บน %1 ใน %2 นาทีล่าสุด ตาม PSK Reporter (อัปเดต %3 UTC)
-คอลล์ SNR เป็น dB ระยะหรือประเทศ กี่นาทีก่อน ⧉ เปิดรายการเต็ม</translation>
+คอลล์ SNR เป็น dB ระยะหรือประเทศ แอซิมุท กี่นาทีก่อน ⧉ เปิดรายการเต็ม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

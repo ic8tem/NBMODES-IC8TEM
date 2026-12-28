@@ -21631,9 +21631,9 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stationer som tog emot dig på %1 de senaste %2 minuterna, enligt PSK Reporter (uppdaterad kl. %3 UTC).
-Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela listan.</translation>
+Anropssignal, SNR i dB, avstånd eller land, azimut, minuter sedan. ⧉ öppnar hela listan.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>

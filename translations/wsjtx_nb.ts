@@ -21942,9 +21942,9 @@ Best nå for sporadiske meteorer: %9 side = HOT %10. Sendt til rotoren: %11°.</
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stasjoner som har mottatt deg på %1 de siste %2 minuttene ifølge PSK Reporter (oppdatert %3 UTC).
-Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele listen.</translation>
+Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner hele listen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
