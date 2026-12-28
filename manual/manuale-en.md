@@ -2213,6 +2213,7 @@ and, from 1.10.0, also in the large frequency of the strip in the compact and MS
 - **Wheel**, without clicking, with the mouse over the frequency: over a digit it changes that digit; on the frequency
   but outside the digits it moves by ±1 kHz per step. The new frequency is shown at once and goes to the radio 150 ms
   after the last step, only once. While transmitting the wheel does nothing.
+  Since 1.17.0, if the radio is slow to answer, no steps are lost and the digit no longer jumps back.
 - **Click on the upper half** of a digit: raises it by one. **Click on the lower half**: lowers it by one. A
   **right-click** raises it. It also works with a finger on a touch screen. Fast clicks all count: four quick clicks on
   the kHz digit = 4 kHz.

@@ -80,6 +80,10 @@ public:
   std::optional<Delta> sentCorrection (Path) const;
   // Una frequenza nuova aspetta che la radio confermi la correzione di prima: fino ad allora la radio e' ancora la', non si trasmette
   bool queued () const;
+  // IC8TEM-Claude (28/12, voce 802): la radio non ha ancora confermato una frequenza nuova: finche' e' cosi' un'altra richiesta
+  // viene rifiutata (dispatch). La rotella aspetta invece di perdere gli scatti
+  bool awaitingNominal () const
+  { return online_ && !recoveryRequired_ && rxState_.pending && !rxState_.pending->correctionOnly; }
   bool requestNominal (Frequency, Dispatch const&, bool dispatchToRig = true);
   bool requestTx (Frequency, Dispatch const&, bool dispatchToRig = true);
   bool requestTxPlan (TxPlan const&, Dispatch const&, bool dispatchToRig = true,
