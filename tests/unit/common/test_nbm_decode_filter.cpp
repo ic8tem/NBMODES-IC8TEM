@@ -660,7 +660,9 @@ private Q_SLOTS:
     QVERIFY (main.contains ("if (hiddenByFilters) return; bool displayed;"));
     int const fastHeard = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text, m_TRperiod);");
     int const fastFilters = main.indexOf ("auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);");
+    // la riga in mezzo e' della voce 794: la copia del Ricercato in Frequenza RX sa se la riga e' scritta a sinistra
     int const fast = main.indexOf ("bool const writtenLeft = !nbmCqOnlyHides (decodedtext); "
+                                   "nbmCopy.writtenLeft = writtenLeft; "
                                    "if (!m_diskData && writtenLeft) ui->decodedTextBrowser->nbmPeriodLine (text, m_TRperiod);");
     // anche una riga tardiva o a priori confermata puo' essere la prima che si vede del suo periodo
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains ("ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);"));
