@@ -1,0 +1,121 @@
+# IC8TEM-Claude (28/12, voce 809, IC8TEM: «Prepara la prova»): FFTW in doppia precisione con NEON sui Mac Apple Silicon, usata dal
+# decoder MSHV della fase tardiva. Confronta la libreria del pacchetto di oggi con quella con NEON, sullo stesso Mac: messaggi
+# trovati e tempo. Non fa pacchetti e non cambia niente in nbmodes-macos.yml. Segnali finti (tools/mshv_ms/prova_fftw) e i
+# campioni gia' pubblici in samples/. Parte solo col push sul ramo prova-mac-neon. Rosso = un messaggio perso: si scarta.
+name: Prova FFTW NEON sul Mac
+
+on:
+  push:
+    branches: [prova-mac-neon]
+
+permissions:
+  contents: read
+
+jobs:
+  neon:
+    runs-on: macos-15
+    # senza cache (quella di macos-pacchetti da un altro ramo non si vede) la Qt si compila da sorgente
+    timeout-minutes: 300
+    env:
+      ARCH: arm64
+      RUNNER: macos-15
+      DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Strumenti
+        run: |
+          brew install cmake pkg-config || true
+          cmake --version
+          sysctl -n machdep.cpu.brand_string hw.ncpu
+
+      - name: FFTW in doppia, di oggi e con NEON
+        run: |
+          set -euo pipefail
+          . .github/scripts/fftw-version.sh
+          curl -L --fail --retry 5 --retry-delay 10 -o fftw.tar.gz "https://www.fftw.org/fftw-${FFTW_VERSION}.tar.gz"
+          printf '%s  %s\n' "$FFTW_SHA256" fftw.tar.gz | shasum -a 256 --check
+          for w in oggi neon; do
+            simd=""
+            if [ "$w" = neon ]; then simd="--enable-neon"; fi
+            mkdir "fftw-$w"
+            tar -xzf fftw.tar.gz -C "fftw-$w" --strip-components 1
+            # come il passo «Compila FFTW» di nbmodes-macos.yml, ma statica: i due banchi non possono scambiarsi la libreria
+            # shellcheck disable=SC2086
+            ( cd "fftw-$w" && ./configure --prefix="${GITHUB_WORKSPACE}/prefix-$w" \
+                --enable-threads --disable-shared --enable-static $simd \
+                CFLAGS="-O3 -mmacosx-version-min=${DEPLOYMENT_TARGET}" \
+                LDFLAGS="-mmacosx-version-min=${DEPLOYMENT_TARGET}" > configure.txt 2>&1 ) || { tail -n 30 "fftw-$w/configure.txt"; exit 1; }
+            grep -E 'host system type|cycle counter' "fftw-$w/configure.txt"
+            make -C "fftw-$w" -j"$(sysctl -n hw.ncpu)" > "fftw-$w/make.txt" 2>&1 || { tail -n 30 "fftw-$w/make.txt"; exit 1; }
+            make -C "fftw-$w" install > /dev/null
+          done
+          # le due librerie devono essere davvero diverse
+          grep -q '^#define HAVE_NEON 1' fftw-neon/config.h || { echo "::error::NEON non e' attivo nella libreria nuova"; exit 1; }
+          ! grep -q '^#define HAVE_NEON 1' fftw-oggi/config.h || { echo "::error::NEON e' attivo anche in quella di oggi"; exit 1; }
+
+      - name: Controllo dei conti di FFTW con NEON
+        timeout-minutes: 30
+        run: make -C fftw-neon/tests check
+
+      - name: Chiave della cache di Qt
+        id: qt-key
+        run: |
+          .github/scripts/macos-qt-cache-key.sh \
+            --arch "$ARCH" --runner "$RUNNER" --deployment-target "$DEPLOYMENT_TARGET" --github-output
+
+      - name: Qt dalla cache
+        id: qt-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: qt-prefix
+          key: nbm-${{ steps.qt-key.outputs.key }}
+
+      - name: Compila Qt
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        run: |
+          .github/scripts/build-qt-macos.sh \
+            --arch "$ARCH" --deployment-target "$DEPLOYMENT_TARGET" --prefix "${GITHUB_WORKSPACE}/qt-prefix"
+
+      - name: Salva Qt nella cache
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: qt-prefix
+          key: nbm-${{ steps.qt-key.outputs.key }}
+
+      - name: Compila i due banchi e il generatore
+        run: |
+          set -euo pipefail
+          cmake -S tools/mshv_ms/prova_fftw -B banco -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET="$DEPLOYMENT_TARGET" \
+            -DCMAKE_PREFIX_PATH="$PWD/qt-prefix" -DFFTW_OGGI="$PWD/prefix-oggi" -DFFTW_NEON="$PWD/prefix-neon"
+          cmake --build banco -j"$(sysctl -n hw.ncpu)"
+
+      - name: Confronto
+        timeout-minutes: 90
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -uo pipefail
+          mkdir -p segnali risultati
+          ./banco/ft_gen ft8 60 segnali && ./banco/ft_gen ft4 60 segnali || exit 1
+          ko=0
+          c () { node tools/mshv_ms/prova_fftw/confronta.js ./banco/banco_oggi ./banco/banco_neon 5 risultati/confronto.md "$@" || ko=1; }
+          c ft8 segnali/ft8_messaggi.txt segnali/ft8_*.wav
+          c ft4 segnali/ft4_messaggi.txt segnali/ft4_*.wav
+          c ft8 - samples/FT8/210703_133430.wav
+          c ft4 - samples/FT4/000000_000002.wav
+          cat risultati/confronto.md >> "$GITHUB_STEP_SUMMARY"
+          exit $ko
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: confronto-fftw-neon
+          path: |
+            risultati
+            fftw-*/configure.txt
+            fftw-*/config.h
+          if-no-files-found: ignore

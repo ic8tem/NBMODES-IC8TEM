@@ -24,8 +24,9 @@ Cambiano 51 file di codice e prove (elenco da `9a5c46f8a`, senza i punti 4, 5 e 
 
 1. **FFT in doppia precisione con NEON (Apple Silicon).** È la candidata più promettente. La fase tardiva di MSHV passa per la libreria FFTW in doppia, che per arm64 si compila senza istruzioni vettoriali. Il workflow diceva che NEON vale solo in singola: non è vero, il `configure.ac` di FFTW lo accetta in doppia quando il processore è `aarch64`.
    - Modifica: `simd="--enable-neon"` per arm64 nel passo «Compila FFTW». Va cambiata anche la chiave della cache (`nbm-fftw-sd-macos-…`), se no si riusa la libreria vecchia.
-   - Rischio: gli ultimi bit dei conti cambiano, quindi le righe vanno contate prima e dopo sullo stesso Mac. Le registrazioni non vanno online: su GitHub si possono usare solo i WAV in `samples/`, che sono pochi. Se manca una riga si scarta.
-   - Il banco `nbm_ft8_late_bench` oggi si compila solo su Windows (`psapi`): va adattato.
+   - Rischio: gli ultimi bit dei conti cambiano, quindi le righe vanno contate prima e dopo sullo stesso Mac. Le registrazioni non vanno online. Se manca una riga si scarta.
+   - **Prova pronta, non ancora lanciata** (IC8TEM: «Prepara la prova»): `.github/workflows/prova-mac-neon.yml`, parte col push sul ramo `prova-mac-neon`. Lo stesso decoder collegato alle due librerie, 60 periodi FT8 e 60 FT4 finti e affollati coi messaggi noti (`tools/mshv_ms/prova_fftw`), più i due campioni di `samples/`, cinque giri a turno. Rosso se manca anche un solo messaggio. Il pacchetto non cambia.
+   - Su Windows, con la stessa libreria dalle due parti, i messaggi sono identici ma il tempo oscilla di circa il 10% con pochi file e il PC occupato: sotto quella soglia un guadagno non si dichiara.
    - Non verificato: che il `configure` della 3.3.11 riconosca il Mac come `aarch64`. Se no si ferma con un errore chiaro.
 2. **Fortran per Apple Silicon** (`-mcpu=apple-m1`). clang per arm64 parte già da M1, gfortran no. Guadagno incerto; da provare con la stessa regola delle righe.
 3. **Codice mai usato tolto dal programma** (`-Wl,-dead_strip`). Su Windows e Linux si fa già (`--gc-sections`), sul Mac no. File più piccolo; RAM e velocità quasi uguali. Priorità bassa.
