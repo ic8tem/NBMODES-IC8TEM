@@ -22506,6 +22506,10 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Afișează stațiile Căutate și în fereastra Frecvență Rx (doar afișare)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

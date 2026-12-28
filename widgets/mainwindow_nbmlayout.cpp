@@ -6264,6 +6264,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
   {
     nbm::wantedList ().entries = m_settings->value ("NBM/Wanted").toStringList ();
+    m_nbmWantedCopyRx = m_settings->value ("NBM/WantedCopyRx", false).toBool ();   // voce 794
     nbmDxcalApply ();   // voce 235: DXpedition scritte a mano + quelle in corso dal calendario DXCAL (se accese)
     auto * act = new QAction {tr ("Wanted (W&P) and DXpedition lists…"), this};
     act->setObjectName (QStringLiteral ("nbmActWantedLists"));
@@ -6303,6 +6304,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         autoCall->setObjectName (QStringLiteral ("nbmWantedAutoCall"));   // per NBM_WANTED_TEST (prova a vista)
         autoCall->setChecked (m_settings->value ("NBM/WantedAutoCall", false).toBool ());
         v->addWidget (autoCall);
+        // IC8TEM-Claude (28/12, voce 794, IK4ICZ: «ancora meglio farli slittare nella finestra RX»): copia solo a video
+        auto * copyRx = new QCheckBox {tr ("Also show Wanted stations in the Rx Frequency window (display only)"), &dlg};
+        copyRx->setObjectName (QStringLiteral ("nbmWantedCopyRx"));
+        copyRx->setChecked (m_nbmWantedCopyRx);
+        v->addWidget (copyRx);
         // IC8TEM-Claude (11/12, voce 235, idea da Decodium 4 di IU8LMC): DXpedition in corso oggi dal calendario
         // DXCAL (KK7DS, dati NG3K ADXO), aggiunte all'elenco senza scriverle a mano. Spento di serie: niente rete.
         auto * ng = new QGroupBox {tr ("DXpeditions active today (NG3K calendar, DXCAL)"), &dlg};
@@ -6350,6 +6356,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (dlg.exec () != QDialog::Accepted) return;
         m_settings->setValue ("NBM/WantedClearAtLog", clearAtLog->isChecked ());
         m_settings->setValue ("NBM/WantedAutoCall", autoCall->isChecked ());
+        m_nbmWantedCopyRx = copyRx->isChecked ();
+        m_settings->setValue ("NBM/WantedCopyRx", m_nbmWantedCopyRx);
         // IC8TEM-Claude (4/12, JTDX-2): un QSO loggato mentre la finestra era aperta (AutoLog, exec
         // annidato) puo' aver gia' tolto delle voci: non rimetterle con la copia vecchia del riquadro
         QStringList goneMeanwhile;
@@ -6364,7 +6372,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         m_settings->setValue ("NBM/Ng3kAuto", ngAuto->isChecked ());
         nbmDxcalApply ();   // voce 235: a mano + calendario
         LOG_INFO ("Ricercati: " << nbm::wantedList ().entries.size () << " voci, DXpedition: "
-                  << nbm::dxpeditionList ().entries.size () << " voci");
+                  << nbm::dxpeditionList ().entries.size () << " voci, copia in Frequenza RX " << (m_nbmWantedCopyRx ? "accesa" : "spenta"));
       });
   }
 

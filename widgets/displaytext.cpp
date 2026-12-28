@@ -6,6 +6,7 @@
 #include "NbmBandLineFit.hpp"
 #include "NbmEmeDt.hpp"
 #include "NbmLogTally.hpp"
+#include "NbmWantedRows.hpp"   // voce 794
 #include "NbmListenOptions.hpp"
 #include <QToolTip>
 #include <QHelpEvent>
@@ -1784,6 +1785,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      DecodeClassification const * classification)
 {
   bool nbmGreyRow = false;   // voce 441: riga grigia (dubbia N2/N5/MS, CQ non per me): l'evidenza non la ricolora
+  bool nbmDoubtRow = false;   // voce 794: solo le dubbie (N2/N5/MS/a priori non confermate), non i CQ per altri
   bool const nbmHeld = m_nbmHeldId != 0;   // voce 646: a priori non confermata, si vede solo per il Bypass
   nbm::colourBand () = logBook.alert_band (currentBand);   // C5; IC8TEM-Claude (5/12, V9): banda di salita col crossband
   auto const ownClassification = classification ? DecodeClassification {}
@@ -2181,6 +2183,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + ms.text;
       if (ms.doubtful || nbmHeld)
         {
+          nbmDoubtRow = true;
           fg = QColor {0x9a, 0x9a, 0x9a};
           bg = QColor {};
           m_nbmBold = false;
@@ -2303,6 +2306,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                     << "): " << line.trimmed ().toStdString ());
           if (nbm::workedStyle ().n2Mode == 1)
             {
+              nbmDoubtRow = true;
               fg = QColor {0x9a, 0x9a, 0x9a};
               bg = QColor {};
               m_nbmBold = false;
@@ -2323,6 +2327,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     if (n5Cpu.on ()
         && nbm::n5MsSuspect (decodedText.message (), myCall, nbm::currentDxCall ()))
       {
+        nbmDoubtRow = true;
         LOG_INFO ("N5 SOSPETTA (" << lineMode.toStdString () << ", segnata): " << decodedText.string ().trimmed ().toStdString ());
         fg = QColor {0x9a, 0x9a, 0x9a};
         bg = QColor {};
@@ -2417,6 +2422,19 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       m_nbmStrike = m_nbmUnderline = false;
     }
   m_nbmToMeRow = nbmMyCallLine;
+  // IC8TEM-Claude (28/12, voce 794, IK4ICZ: «i nominativi ricercati a parte il cambio colore della stringa è possibile farli
+  // visualizzare in grassetto»): la riga di un Ricercato e' in grassetto qualunque sia il messaggio; si decide qui e si
+  // applica subito prima di scrivere, perche' lo stile JTDX toglie il grassetto alle righe che non sono CQ o 73
+  bool nbmWantedBold = false;
+  if (std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::Wanted) != facts.highlights.end ())
+    {
+      auto const& items = m_config->decode_highlighting_for_band (nbm::colourBand ()).items ();
+      bool const on = std::any_of (items.begin (), items.end (), [] (DecodeHighlightingModel::HighlightInfo const& i) {
+          return i.type_ == Highlight::Wanted && i.enabled_;
+        });
+      nbmWantedBold = nbm::wantedBold (true, on, nbmDoubtRow, nbmTxLine);
+    }
+  if (nbmWantedBold) m_nbmBold = true;
   // IC8TEM-Claude (16/12, voce 441): liste della vista JTDX (vedi NbmJtdxHighlight.hpp). Il mittente o il destinatario,
   // il locatore scritto nel messaggio, il paese del mittente (DXCC o, se diverso, WAE); mai le righe trasmesse.
   // Revisione: il locatore e' quello del messaggio (facts.grid puo' venire dai locatori gia' noti, e la riga senza
@@ -2529,6 +2547,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       if (nbm::workedStyle ().showDx && st.countryEnd > st.marker + 1) m_nbmShowDxEnd = st.countryEnd;
     }
   m_nbmHlColor = nbmHl;
+  if (nbmWantedBold) m_nbmBold = true;   // voce 794
   insertText (nbmJtdxStyle ? message : message.trimmed (), bg, fg, decodedText.call (), dxCall);
   if (!decodesFromTop ()) nbmRemember ();
   // IC8TEM-Claude (9/12, voce 8): chi mi chiama resta in vista (striscia in cima) anche se la riga scorre via

@@ -705,6 +705,52 @@ private slots:
     nbm::currentDxCall ().clear ();
   }
 
+  // voce 794 (IK4ICZ): la riga di un Ricercato e' in grassetto anche quando non e' un CQ, dove lo stile JTDX lo toglie;
+  // le altre righe, quelle dubbie e quelle con la categoria spenta restano normali
+  void wantedRowsAreBold ()
+  {
+    createConfigurationAllHighlights ();
+    auto logbook = std::make_unique<LogBook> (configuration_.get ());
+    QSignalSpy loaded {logbook.get (), &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    auto const before = nbm::wantedList ().entries;
+    nbm::wantedList ().entries = QStringList {"VK2XYZ"};
+    auto const bold = [&] (QString const& line, quint64 held = 0) {
+        DisplayText display;
+        display.set_configuration (configuration_.get ());
+        display.setNbmHeldRow (held);
+        display.displayDecodedText (DecodedText {line}, "W1AAA", "FT8", true, *logbook, "20m");
+        return lastBlockOf (display).blockCharFormat ().fontWeight () == int (QFont::Bold);
+      };
+    bool const report = bold ("060515 -10  0.3  815 ~  K1ABC VK2XYZ -12");
+    bool const cq = bold ("060530 -10  0.3  815 ~  CQ VK2XYZ QF56");
+    bool const late = bold ("060545 -10  0.3  815 ~  K1ABC VK2XYZ R-12                     (L)");
+    bool const other = bold ("060515 -10  0.3  915 ~  K1ABC VK3AAA -12");
+    bool const doubtful = bold ("060515 -24  0.3  815 ~  K1ABC VK2XYZ -12                      a1  [BYP]", 7);
+    auto highlights = DecodeHighlightingModel::default_items ();
+    for (auto& h : highlights) h.enabled_ = h.type_ != DecodeHighlightingModel::Highlight::Wanted;
+    logbook.reset ();
+    configuration_.reset ();
+    settings_->setValue ("Configuration/DecodeHighlighting", QVariant::fromValue (highlights));
+    settings_->sync ();
+    configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    logbook = std::make_unique<LogBook> (configuration_.get ());
+    QSignalSpy reloaded {logbook.get (), &LogBook::finished_loading};
+    QTRY_VERIFY (!reloaded.isEmpty ());
+    bool const off = bold ("060515 -10  0.3  815 ~  K1ABC VK2XYZ -12");
+    nbm::wantedList ().entries = before;
+    style = nbm::WorkedStyle {};
+    QVERIFY (report);
+    QVERIFY (cq);
+    QVERIFY (late);
+    QVERIFY (!other);
+    QVERIFY (!doubtful);
+    QVERIFY (!off);
+  }
+
   // voce 646: con Bypass le a priori non confermate si vedono grigie. Non prendono il posto di quella buona della stessa stazione,
   // e quando arriva la conferma si tolgono senza toccare le righe accanto
   void heldRowIsGreyAndLeavesOnConfirmation ()

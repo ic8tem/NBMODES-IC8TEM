@@ -150,5 +150,15 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
   if (right)
     ui->decodedTextBrowser2->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                                  m_logBook, nominalRxBand (), m_config.ppfx ());
+  else
+    {
+      // voce 794: l'a priori confermata di un Ricercato, come le righe normali (quella del Bypass e' ancora dubbia)
+      nbm::WantedCopy c;
+      c.enabled = m_nbmWantedCopyRx;
+      c.writtenLeft = view == nbm::LineView::Everywhere && !nbmFoxQueueLeft () && !nbmCqOnlyHides (dt);
+      c.goesRight = nbmLateRouting (dt).displayRight;
+      c.doubtful = held;
+      nbmWantedToRight (c, dt, dt);
+    }
   for (auto * const pane : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) pane->setNbmHeldRow (0);
 }

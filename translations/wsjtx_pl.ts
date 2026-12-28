@@ -23163,6 +23163,10 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Pokazuj stacje Poszukiwane także w oknie Częstotliwość RX (tylko wyświetlanie)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

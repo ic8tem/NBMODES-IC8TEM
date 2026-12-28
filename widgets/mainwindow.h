@@ -86,6 +86,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "ReferenceSpectrum.hpp"
 #include "Radio.hpp"
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
+#include "widgets/NbmWantedRows.hpp"   // IC8TEM-Claude (28/12, voce 794)
 #include "widgets/NbmMemGuard.hpp"     // IC8TEM-Claude (18/12, voce 497): memoria della x86
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (22/12, voce 555): cambio della TX in corsa
 #include "widgets/NbmTxDefer.hpp"   // IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo
@@ -2474,6 +2475,11 @@ private:
   bool m_nbmNetsReady {false};   // letto all'avvio: solo allora si salva
   // IC8TEM-Claude (9/12, voce 6): chiamata automatica dei Ricercati (widgets/mainwindow_nbmwanted.cpp)
   void nbmWantedCollect (DecodedText const&);
+  // IC8TEM-Claude (28/12, voce 794, IK4ICZ): la riga di un Ricercato anche in Frequenza RX, solo a video (NBM/WantedCopyRx)
+  void nbmWantedToRight (nbm::WantedCopy, DecodedText const& shown, DecodedText const& logic, DecodeClassification const * = nullptr);
+  void nbmRightBandSeparator (bool consume);   // Frequenza RX: riga col nome della banda dopo un cambio di banda
+  QString m_nbmRightSepBand;   // banda la cui riga l'ha gia' scritta la copia di un Ricercato
+  bool m_nbmWantedCopyRx {false};
   void nbmWantedComplete ();
   void nbmWantedGuiTest ();   // prova a vista (NBM_WANTED_TEST, solo --test-mode)
   nbm::WantedCallState m_nbmWanted;

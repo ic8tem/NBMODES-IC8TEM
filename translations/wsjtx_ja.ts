@@ -23668,6 +23668,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Doppler (Hz)</source>
         <translation>ドップラー (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Wanted 局を受信周波数ウィンドウにも表示する (表示のみ)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -22632,6 +22632,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Näita Otsitud jaamu ka Rx sageduse aknas (ainult kuvamine)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

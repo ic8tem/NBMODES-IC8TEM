@@ -23264,6 +23264,10 @@ Until the file is back, decoding does not start.</source>
         <source>Doppler (Hz)</source>
         <translation>都卜勒 (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>在接收頻率視窗中也顯示需求電台（僅顯示）</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

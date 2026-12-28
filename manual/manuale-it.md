@@ -4011,10 +4011,11 @@ che va nel log (la salita, per i satelliti).
 - un'entità DXCC fra virgolette (`"Bouvet"`);
 - un locatore di 4 caratteri (`JN70`).
 
-Le righe che corrispondono prendono il colore **Ricercato** o **DXpedition** (*Impostazioni › Registro e LoTW › Evidenziazione Decodifica*). Nella stessa finestra:
+Le righe che corrispondono prendono il colore **Ricercato** o **DXpedition** (*Impostazioni › Registro e LoTW › Evidenziazione Decodifica*). Dalla 1.16.1 le righe dei **Ricercati** sono anche in **grassetto**, qualunque sia il messaggio (chiesto da IK4ICZ); restano normali se spegni il colore «Ricercato» o se la decodifica è dubbia. Nella stessa finestra:
 
 - **Togli una voce dai Ricercati quando il suo QSO viene registrato nel log** (accesa di serie): un ricercato lavorato si toglie da solo; i prefissi con `*` restano. La barra di stato dice «Tolto dai Ricercati: …».
 - **Chiama da solo un Ricercato quando fa CQ** (spenta di serie): NBMODES risponde da solo al CQ di un ricercato, come l'autocall di JTDX. Solo in FT8/FT4, solo con **Abilita TX** già acceso (non lo accende mai), senza QSO in corso, con Caccia W&P+ e Multi Answer spente. Se non risponde lo lascia e non lo richiama per 10 minuti. Le regole complete sono nel manuale W&P.
+- **Mostra i Ricercati anche nella finestra Frequenza Rx (solo a video)** (dalla 1.16.1, spenta di serie): la riga di un ricercato resta in Attività di banda e compare anche in Frequenza RX, su qualunque frequenza sia, comprese le righe tardive «(L)». Se ci andava già per conto suo non si ripete. Non cambia nominativo DX, frequenze, sequenza automatica, Multi Answer, log e spot. Non si copiano le righe nascoste dai filtri, quelle dubbie in grigio e, con W&P armato o in Fox, nessuna.
 - **DXpedition attive oggi (calendario NG3K, DXCAL)**: **Aggiungile all'elenco DXpedition**, **Scarica il calendario una volta al giorno (circa 12 KB)** e **Aggiorna ora**. Spente di serie.
 
 ## Hound automatico e SuperFox

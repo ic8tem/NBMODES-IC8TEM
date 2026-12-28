@@ -3595,10 +3595,11 @@ goes into the log (the uplink, for satellites).
 - a DXCC entity in quotes (`"Bouvet"`);
 - a 4-character locator (`JN70`).
 
-Matching lines get the **Wanted (W&P)** or **DXpedition** color (*Settings › Notifications*). In the same window:
+Matching lines get the **Wanted (W&P)** or **DXpedition** color (*Settings › Notifications*). From 1.16.1 the lines of **Wanted** stations are also in **bold**, whatever the message (asked for by IK4ICZ); they stay normal if you turn the «Wanted» color off or if the decode is doubtful. In the same window:
 
 - **Remove an entry from the Wanted list when its QSO is logged** (on by default): a wanted station that you have worked is removed by itself; prefixes with `*` stay. The status bar says «Removed from the Wanted list: …».
 - **Call a Wanted station automatically when it calls CQ** (off by default): NBMODES answers a wanted station's CQ by itself, like JTDX autocall. Only in FT8/FT4, only with **Enable Tx** already on (it never turns it on), with no QSO in progress, with Hunt W&P+ and Multi Answer off. If the station does not answer, NBMODES leaves it and does not call it again for 10 minutes. The full rules are in the W&P manual.
+- **Also show Wanted stations in the Rx Frequency window (display only)** (from 1.16.1, off by default): the line of a wanted station stays in Band Activity and also appears in RX Frequency, whatever its frequency, including the late «(L)» lines. If it was going there anyway it is not repeated. It does not change DX call, frequencies, auto sequence, Multi Answer, log and spots. Lines hidden by the filters and doubtful grey lines are not copied; with W&P armed or in Fox none are.
 - **DXpeditions active today (NG3K calendar, DXCAL)**: **Add them to the DXpedition list**, **Download the calendar once a day (about 12 KB)** and **Update now**. Off by default.
 
 ## Automatic Hound and SuperFox

@@ -24334,6 +24334,10 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Mostra i Ricercati anche nella finestra Frequenza Rx (solo a video)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

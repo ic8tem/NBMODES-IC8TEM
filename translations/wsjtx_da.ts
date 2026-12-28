@@ -23795,6 +23795,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Vis også Ønskede stationer i vinduet Rx frekvens (kun visning)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

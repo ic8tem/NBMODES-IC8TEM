@@ -22847,6 +22847,10 @@ Until the file is back, decoding does not start.</source>
         <source>Doppler (Hz)</source>
         <translation>Доплер (Гц)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Показывать нужные (Wanted) станции и в окне «Частота RX» (только отображение)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -22635,6 +22635,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Prikaži tražene stanice i u prozoru RX frekvencija (samo prikaz)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

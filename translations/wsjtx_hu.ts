@@ -22826,6 +22826,10 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>A keresett állomások megjelenítése az RX frekvencia ablakban is (csak kijelzés)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

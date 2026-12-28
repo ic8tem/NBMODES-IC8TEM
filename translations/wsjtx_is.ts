@@ -22503,6 +22503,10 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Sýna eftirsóttar stöðvar líka í glugganum RX tíðni (aðeins birting)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

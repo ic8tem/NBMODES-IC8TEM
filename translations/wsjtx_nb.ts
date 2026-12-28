@@ -22503,6 +22503,10 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Vis Ønsket-stasjoner også i vinduet Rx-frekvens (bare visning)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

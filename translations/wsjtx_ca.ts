@@ -23009,6 +23009,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Mostra les estacions buscades també a la finestra Freqüència RX (només visualització)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
