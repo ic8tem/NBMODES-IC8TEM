@@ -10,6 +10,7 @@
 //   tx1      voce 658: il doppio clic salta Tx1 e la scelta resta dopo Esc, F4, un DX nuovo, Hound, Pile-up, cambio di modo e
 //            nominativo composto; vale nella Multi Answer; si vede ovunque. Finisce con Tx1 saltato
 //   riavvio  voce 658: al riavvio Tx1 e' ancora saltato (dopo tx1, stesse impostazioni)
+//   hsh      voce 801: H e SH in ogni vista e misura, con le foto (solo a mano, di notte)
 //   cascata  voce 657: linee RX e TX e ora si scelgono da ☰ › Vista e dal pulsante «Linee e ora» dello Spettro, in ogni vista
 // Scrive OK/ERRORE nel file ed esce con 1 se c'e' un errore. NBM_V655_GRAB=<cartella> salva anche le foto (solo di notte).
 
@@ -39,6 +40,7 @@
 #include "widgets/NbmBoxClear.hpp"
 #include "widegraph.h"
 #include "NbmBandVisibility.hpp"
+#include "NbmDxped.hpp"
 
 extern bool keepTx5;
 
@@ -614,6 +616,60 @@ void MainWindow::nbmV655Check (QString const& file)
           check (QStringLiteral ("ora a destra"), right && combo && combo->currentIndex () == 2 && m_settings->value (QStringLiteral ("WideGraph/Timestamp")).toInt () == 2,
                  QStringLiteral ("salvato %1").arg (m_settings->value (QStringLiteral ("WideGraph/Timestamp")).toString ()));
         };
+    }
+  else if (part == QLatin1String ("hsh"))
+    {
+      // voce 801 (IU1TKT; IC8TEM: «molta attenzione ai test video della presenza del pulsante hound e superhound in tutte le gui»):
+      // ogni vista a ogni misura di NBM_V655_SIZES, chiaro e scuro, con e senza barra dei menu; poi gli altri modi e l'SWL
+      auto pairs = [=] (QString const& where) {
+          int n = 0;
+          for (auto const& p : m_nbmDxpedPairs)
+            {
+              if (!p || !p->isVisibleTo (this)) continue;
+              ++n;
+              auto * pair = static_cast<nbm::dxped::Pair *> (p.data ());
+              for (auto * b : {pair->hound (), pair->superHound ()})
+                {
+                  int const text = b->fontMetrics ().horizontalAdvance (b->text ());
+                  auto const in = b->visibleRegion ().boundingRect ();
+                  QPoint const at = b->mapTo (this, b->rect ().center ());
+                  bool const top = childAt (at) == b;   // nessuno sopra
+                  check (where + QStringLiteral (", ") + b->text (), in.size () == b->size () && b->width () >= text + 4 && b->height () >= b->fontMetrics ().height () && top && rect ().contains (at),
+                         QStringLiteral ("%1x%2 a %3,%4, in vista %5x%6, scritta %7%8").arg (b->width ()).arg (b->height ()).arg (at.x ()).arg (at.y ())
+                           .arg (in.width ()).arg (in.height ()).arg (text).arg (top ? QString {} : QStringLiteral (", COPERTO")));
+                }
+            }
+          check (where + QStringLiteral (", una coppia"), n == 1, QString::number (n));
+        };
+      auto shot = [=] (QString const& where) {
+          steady ();
+          nbmDropAlerts ();
+          pairs (where + QStringLiteral (" [%1x%2]").arg (width ()).arg (height ()));
+          grabTo (where);
+        };
+      auto all = views;
+      all.insert (1, {"banda", {QStringLiteral ("nbmActViewNormal"), QStringLiteral ("nbmActArr_band")}, 1600, 900});
+      QList<QSize> sizes;
+      for (auto const& s : qEnvironmentVariable ("NBM_V655_SIZES", QStringLiteral ("1024x705,1366x705,1600x860,1900x980")).split (QLatin1Char (',')))
+        sizes << QSize {s.section (QLatin1Char ('x'), 0, 0).toInt (), s.section (QLatin1Char ('x'), 1).toInt ()};
+      for (bool const dark : {false, true})
+        {
+          *steps << [=] {theme (dark ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro"));};
+          for (auto const& v : all)
+            for (auto const& size : sizes)
+              {
+                auto const where = QStringLiteral ("%1-%2-%3").arg (QString::fromUtf8 (v.name)).arg (size.width ()).arg (dark ? QStringLiteral ("scuro") : QStringLiteral ("chiaro"));
+                *steps << [=] {mode (ui->actionFT8); nbmDropAlerts (); resize (size); for (auto const& a : v.acts) act (a); resize (size);}
+                       << [=] {resize (size);} << [=] {shot (where + QStringLiteral ("-menu"));}
+                       << [=] {ui->cbMenus->setChecked (false);} << [=] {shot (where + QStringLiteral ("-senzamenu"));}
+                       << [=] {ui->cbMenus->setChecked (true);};
+                if (dark || (size.width () != 1024 && size.width () != 1366)) continue;
+                for (auto * m : {ui->actionFT4, ui->actionQ65, ui->actionMSK144, ui->actionWSPR})
+                  *steps << [=] {mode (m);} << [=] {resize (size);} << [=] {shot (where + QLatin1Char ('-') + m_mode);};
+                *steps << [=] {mode (ui->actionFT8);} << [=] {ui->actionSWL_Mode->trigger ();} << [=] {resize (size);}
+                       << [=] {shot (where + QStringLiteral ("-SWL")); ui->actionSWL_Mode->trigger ();};
+              }
+        }
     }
   else if (part == QLatin1String ("riavvio"))
     {

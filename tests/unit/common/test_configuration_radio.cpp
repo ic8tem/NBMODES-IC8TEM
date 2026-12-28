@@ -677,7 +677,7 @@ private slots:
         ++reads;
         if (auto const e = guard.reading (1000 + clock.elapsed (), hz, ptt)) events << e;
       });
-    Frequency seen = 0;
+    Radio::Frequency seen = 0;
     connect (configuration_.get (), &Configuration::frequency_observation, &here, [&] (RigFrequency::Evidence const& e) {
         if (e.path != RigFrequency::Path::Rx || e.value == seen) return;
         seen = e.value;
@@ -694,7 +694,7 @@ private slots:
     QVERIFY (dialog ().open_rig ());
     s.frequency.setConnectionGeneration (configuration_->frequency_generation ());
     QVERIFY (s.server.wait_for ([&] { return s.previous.online || !s.failures.isEmpty (); }, 7000));
-    for (Frequency f : {7074000, 3573000})
+    for (Radio::Frequency f : {7074000, 3573000})
       {
         guard.sdrAsked (1000 + clock.elapsed (), qint64 (f) - 30000);
         QVERIFY (s.frequency.requestNominal (f, s.dispatch));
