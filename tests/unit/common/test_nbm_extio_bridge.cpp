@@ -500,6 +500,33 @@ private slots:
     link->stop (true);
   }
 
+  // voce 806 (IK0NHT): il centro della DLL dell'IC-7610 e' la frequenza della radio. NBMODES non la sposta mai, nemmeno mentre si
+  // apre, e segue il centro che dice lei
+  void radioCenter ()
+  {
+    for (auto const& dll : {dll32, dll64})
+      {
+        QTemporaryDir temp;
+        QString const icom = temp.filePath ("ExtIO_IC7610.dll");
+        QVERIFY (QFile::copy (dll, icom));
+        Receiver r;
+        QVERIFY (r.begin (icom));
+        QVERIFY (!r.b->setCenterHz (7020000));
+        QTRY_VERIFY (!r.b->opening ());
+        QVERIFY2 (r.error.isEmpty (), qPrintable (r.error));
+        QVERIFY (!r.b->setCenterHz (7020000));
+        QTest::qWait (200);
+        QCOMPARE (r.b->centerHz (), 7050000.0);
+        QVERIFY (r.centers.empty ());
+        r.b->showWindow (true);                                  // la radio cambia frequenza (qui di 3 kHz) e la DLL lo dice
+        QTRY_COMPARE (r.centers, std::vector<double> {7053000});
+        QCOMPARE (r.b->centerHz (), 7053000.0);
+        QVERIFY (r.inPlace ());
+        r.b->close ();
+        QVERIFY (closed (10000));
+      }
+  }
+
   // DLL coi nomi decorati e le sole funzioni obbligatorie, in una cartella con spazi e accenti, che importa una DLL accanto e
   // ne carica un'altra per nome
   void poorDll ()

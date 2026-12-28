@@ -4,6 +4,7 @@
 #include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmIqOut.hpp"
 #include "Audio/NbmIqSources.hpp"
+#include "Audio/NbmRadioCenter.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "Audio/NbmSmartBlanker.hpp"
 
@@ -19,6 +20,7 @@
 #include <QDataStream>
 #include <QDateTime>
 #include <QFile>
+#include <QFileInfo>
 #include <QHostAddress>
 #include <QUdpSocket>
 #include <QMutexLocker>
@@ -728,7 +730,12 @@ namespace nbm
     backend_->setTransmitting (tx_);
     startSide ();                                  // voce 380, punto 3: prima di open (i motori a thread mandano subito)
     QString err;
-    if (!backend_->open (config_, &err))
+    auto config = config_;
+    // IC8TEM-Claude (28/12, voce 806, IK0NHT): la DLL ExtIO dell'IC-7610 si apre dove sta la radio, se no la sposterebbe
+    if (name == QLatin1String ("extio") && extioCenterIsRadio (QFileInfo {config.value ("device").toString ()}.completeBaseName ()))
+      config["centerHz"] = radioStartCenter (config.value ("centerHz").toDouble (), dialRf_, radioShift_,
+                                             config.value ("loOffsetHz").toDouble ());
+    if (!backend_->open (config, &err))
       {
         stopSide ();
         backend_.reset ();
