@@ -55,6 +55,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | CE3SX | Felipe | pulsante «Pulisci DX» in tutte le viste, pillole delle bande tolte che restavano (QO-100), linee e ora della cascata a scelta, Tx1 saltato che tornava dopo Esc | 655-658 |
 | IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione | 782 |
 | IK4ICZ | — | cambio del modo accanto alla banda nella vista JTDX; Ricercati in grassetto e copiati in Frequenza RX | 793, 794 |
+| DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato | 803 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

@@ -22034,9 +22034,9 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   if (visibilityContext.hideHashCall || visibilityContext.hideUnknownDxcc || visibilityContext.onlyCqAndEnds)
     {
       auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
-      visibilityContext.involvesCurrentDx = nbm::involvesCurrentDx (
+      visibilityContext.involvesCurrentDx = nbm::dxInView (   // voce 803: a QSO finito non chi chiama il DX
           decodedtext.message (), {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()),
-                                   Radio::base_callsign (m_hisCall)}, +baseOf);
+                                   Radio::base_callsign (m_hisCall)}, +baseOf, nbmDxQsoOpen ());
     }
   visibilityContext.myCall = m_config.my_callsign ();
   visibilityContext.isLotwUser = [this] (QString const& call) { return nbmIsLotwUser (call); };
