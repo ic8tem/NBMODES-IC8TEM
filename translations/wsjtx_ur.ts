@@ -3418,6 +3418,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>جب FT4 ڈی کوڈ آپ کا TX پیریڈ شروع ہونے کے بعد آئے۔ ٹک نہ ہو (طے شدہ): TX پیریڈ کے 1.8 سیکنڈ تک شروع ہوتا ہے، اس کے بعد 15 سیکنڈ بعد آپ کے اگلے TX پیریڈ کا انتظار کرتا ہے۔ ٹک ہو: TX تقریباً 2.3 سیکنڈ تک شروع ہوتا ہے (TX تاخیر زیادہ ہو تو کچھ کم)۔ پیغام کا آغاز رہ جاتا ہے: آپ کو اچھی طرح سننے والا DX اسے پھر بھی ڈی کوڈ کر سکتا ہے، کمزور شاید نہیں۔ اس طرح بھیجا گیا RR73 یا 73 اگلے TX پیریڈ میں پورا دہرایا جاتا ہے۔</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>QSO خود بخود LoTW پر بھیجیں</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO پر TQSL دستخط کرتا ہے اور وہ اکٹھے بھیجے جاتے ہیں، ہر 30 منٹ میں زیادہ سے زیادہ ایک بار۔ ناکامی پر انتباہ ظاہر ہوتا ہے اور QSO قطار میں رہتے ہیں</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3879,6 +3887,14 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ مشتبہ لائن: meteor scatter متن والے موڈز (خرابی جانچ کے بغیر) میں دو سے کم کال سائنز والی لائن اکثر شور ہوتی ہے۔ صرف نشان لگتا ہے، کبھی ہٹایا نہیں جاتا: جواب دینے سے پہلے جانچیں۔</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; ایک لمبا کال سائن ہے جو ابھی پورا نہیں سنا گیا۔ فریکوئنسی سے یہ نہیں بتایا جا سکتا کہ وہ کون ہے۔</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; شاید %1 ہے، جو %2 Hz پر %3 بجے پورا سنا گیا تھا۔ یہ فریکوئنسی سے محض ایک اشارہ ہے: اسے کال کرنے یا لاگ کرنے کے لیے کبھی استعمال نہیں کیا جاتا۔</translation>
     </message>
 </context>
 <context>
@@ -7058,6 +7074,184 @@ Error: %2 - %3</source>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>sked کی فریکوئنسی MHz میں، ڈاپلر NBMODES شامل کرتا ہے (مثلاً 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>منتظر کاپی ہٹائی نہیں جا سکتی: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log ٹوکن…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log ٹوکن</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>سسٹم کی چین موجود نہیں: Club Log ٹوکن محفوظ نہیں رکھا جا سکتا</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>clublog.org پر Settings › API میں ٹوکن بنائیں اور اسے یہاں چسپاں کریں (یہ cl_ سے شروع ہوتا ہے)۔ یہ ای میل، پاس ورڈ اور API کلید کی جگہ لیتا ہے، اور یہی ٹوکن DXCC کی حالت کے لیے استعمال ہوتا ہے۔</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>ایک ٹوکن پہلے سے محفوظ ہے۔ اسے ہٹانے اور ای میل، پاس ورڈ اور API کلید پر واپس جانے کے لیے خانہ خالی چھوڑیں۔</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>پہلے کی طرح ای میل، پاس ورڈ اور API کلید استعمال کرنے کے لیے خانہ خالی چھوڑیں۔</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log ٹوکن ہٹا دیا گیا</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>یہ Club Log ٹوکن نہیں لگتا: اسے cl_ سے شروع ہونا چاہیے اور اس میں خالی جگہ نہ ہو۔</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log ٹوکن سسٹم کی چین میں محفوظ کر دیا گیا</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Log ٹوکن محفوظ نہیں کیا جا سکا</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: اپ لوڈ ناکام</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>LoTW پر خودکار اپ لوڈ ناکام رہا۔</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>QSO خود بخود LoTW پر بھیجیں (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>ایک فائل میں مکمل کاپی…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>مکمل کاپی واپس رکھیں…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>مکمل کاپی</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>ایک فائل میں مکمل کاپی</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>مکمل کاپی واپس رکھیں</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>مکمل کاپی (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>مکمل کاپی واپس نہیں رکھی گئی: %1۔
+
+ترتیبات اور لاگ پہلے جیسے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>مکمل کاپی کی ترتیبات، لاگ اور فہرستیں واپس آ گئی ہیں (%1 فائلیں)۔
+
+نشریات سے پہلے ترتیبات میں ریڈیو، پورٹس اور ساؤنڈ کارڈ چیک کریں: دوسرے PC پر ان کے نام مختلف ہو سکتے ہیں۔ پاس ورڈ، کلیدیں اور ٹوکن کاپی میں نہیں ہیں: انہیں دوبارہ درج کریں۔</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>صرف اس PC پر موجود %1 QSO لاگ میں برقرار رکھے گئے۔</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>پہلے والی فائلیں %1 میں ہیں</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>مکمل کاپی لکھی جا رہی ہے…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>مکمل کاپی نہیں بنی: %1۔</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>مکمل کاپی تیار ہے:
+%1
+
+دوسرے PC پر NBMODES انسٹال کریں، پھر فائل › مکمل کاپی واپس رکھیں۔
+
+اس میں ذاتی ڈیٹا ہے (کال سائن، لوکیٹر، رابطے، لاگ، ترتیبات): اسے شیئر نہ کریں۔ پاس ورڈ، کلیدیں اور ٹوکن اس میں نہیں ہیں۔</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>کچھ QSO ابھی آن لائن لاگز میں بھیجے جانے کے منتظر ہیں: وہ اسی PC پر رہتے ہیں، اسے چھوڑنے سے پہلے انہیں بھیج لینے دیں۔</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>ایک مکمل کاپی پہلے سے اگلی شروعات کی منتظر ہے۔ اسے بھول کر موجودہ ترتیبات اور لاگ رکھیں؟</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>مکمل کاپی کی جانچ ہو رہی ہے…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>یہ فائل استعمال نہیں ہو سکتی: %1۔</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>%1 کی مکمل کاپی (%2 فائلیں) واپس رکھیں؟
+
+اس PC کی ترتیبات اور فہرستیں بدل دی جائیں گی۔ جو QSO صرف اس PC کے لاگ میں ہیں وہ برقرار رہیں گے، اور پہلے والی فائلیں اپنے الگ فولڈر میں جائیں گی۔
+
+NBMODES اب بند ہوگا: اسے دوبارہ کھولیں اور سب کچھ مل جائے گا۔</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>NBMODES بند کریں اور واپس رکھیں</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>کاپی ڈیٹا فولڈر میں نہیں لکھی جا سکتی: کچھ نہیں بدلا۔</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>ستارہ کسی بھی حروف کی جگہ لیتا ہے: K1* ہر اُس کال سائن کو چھپاتا ہے جو K1 سے شروع ہو، *XYZ اُن کو جو XYZ پر ختم ہوں۔ کم از کم دو حروف یا ہندسے درکار ہیں۔</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: بہت وسیع، یہ تقریباً سب کو چھپا دے گا۔ ستارے کے ساتھ کم از کم دو حروف یا ہندسے لکھیں۔</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -31195,6 +31389,22 @@ PTT بذریعہ CAT جاتا ہے۔</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL خرابی %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>فائل قبول ہو گئی، Club Log اسے چند منٹ میں پروسیس کرے گا</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>یہی QSO گزشتہ دنوں میں پہلے ہی بھیجے جا چکے ہیں</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>بہت زیادہ اپ لوڈ: %1 منٹ انتظار کریں اور دوبارہ کوشش کریں</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>کال سائن موجود نہیں</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31242,6 +31452,18 @@ PTT بذریعہ CAT جاتا ہے۔</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log نے %1 کے QSOs رد کیے: جانچیں کہ کال سائن آپ کے اکاؤنٹ میں ہے، یا اسناد (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>ترتیبات میں آپ کا کال سائن موجود نہیں</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>ٹوکن مسترد، ای میل اور پاس ورڈ استعمال ہو رہے ہیں: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>یہ «Test mode» ٹوکن ہے، کچھ درج نہیں ہوتا: ایک عام ٹوکن بنائیں</translation>
     </message>
 </context>
 <context>
@@ -36454,6 +36676,22 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>ہر طیارے کے گزرنے پر سگنل کتنی تیزی سے سرکتا ہے اور Q65 کو کتنا Max Drift چاہیے۔</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Club Log میں آپ کا بنایا ہوا ٹوکن: یہ ای میل، پاس ورڈ اور API کلید کی جگہ لیتا ہے۔</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL QSO پر دستخط کرتا ہے اور انہیں اکٹھا LoTW پر بھیجتا ہے، ہر 30 منٹ میں زیادہ سے زیادہ ایک بار۔ ناکامی پر انتباہ۔</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>ترتیبات، لاگ اور فہرستیں ایک فائل میں رکھتا ہے، دوسرے PC پر منتقل کرنے کے لیے۔ پاس ورڈ شامل نہیں ہوتے۔</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>اگلی شروعات پر مکمل کاپی سے ترتیبات، لاگ اور فہرستیں واپس رکھتا ہے۔</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41319,6 +41557,88 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>In use now.</source>
         <translation>ابھی استعمال میں۔</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>TQSL کی station location موجود نہیں</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL نے سرٹیفکیٹ کی تاریخوں سے باہر کے QSO چھوڑ دیے: %1۔ وہ %2 میں محفوظ ہیں: سرٹیفکیٹ کی تجدید کے بعد انہیں ہاتھ سے بھیجیں۔</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL 5 منٹ میں مکمل نہیں ہوا: شاید سرٹیفکیٹ پاس ورڈ مانگ رہا ہے</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>%1 کا QSO LoTW پر نہیں بھیجا گیا: TQSL کی station location %2 کے لیے ہے</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL نہیں ملا</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>عارضی فائل نہیں لکھی جا سکتی</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL کی خرابی %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO پر دستخط کر کے LoTW پر بھیج دیے گئے</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL نے کچھ QSO چھوڑ دیے (پہلے ہی بھیجے گئے، یا سرٹیفکیٹ کی تاریخوں سے باہر)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1۔ QSO قطار میں رہتے ہیں اور NBMODES خود دوبارہ کوشش کرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1۔ QSO قطار میں رہتے ہیں: آپشن بند کر کے دوبارہ چالو کرنے پر، یا اگلی شروعات پر دوبارہ بھیجے جائیں گے۔</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>ترتیبات کی فائل نہیں پڑھی جا سکتی</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 نہیں پڑھا جا سکتا</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>فائل نہیں لکھی جا سکتی</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>یہ NBMODES کی بنائی ہوئی مکمل کاپی نہیں ہے، یا خراب ہے</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>فائل نہیں پڑھی جا سکتی</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 کی کاپی نہیں ہو سکتی</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 نہیں لکھا جا سکتا</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>ترتیبات نہیں لکھی جا سکتیں</translation>
     </message>
 </context>
 </TS>

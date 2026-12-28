@@ -3385,6 +3385,14 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Quan una descodificació FT4 arriba amb el teu període de TX ja començat. Sense marcar (per defecte): la TX comença fins a 1,8 s dins del període; més tard espera el teu pròxim període de TX, 15 s després. Marcat: la TX comença fins a uns 2,3 s (una mica menys amb un retard de TX més llarg). Falta l&apos;inici del missatge: un DX que et sent bé encara el pot descodificar, un de feble potser no. Un RR73 o 73 enviat així es repeteix sencer al pròxim període de TX.</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Envia els QSO a LoTW automàticament</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>Els QSO els signa TQSL i s&apos;envien junts, com a màxim un cop cada 30 minuts. Si falla apareix un avís i els QSO queden a la cua</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3874,6 +3882,14 @@ Error: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Aquesta línia és del perfil usat abans: només se n&apos;agafa l&apos;indicatiu, no es transmet res.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; és un indicatiu llarg que encara no s&apos;ha rebut sencer. Per la freqüència no es pot saber qui és.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; podria ser %1, rebut sencer a %2 Hz a les %3. És només una pista per la freqüència: no s&apos;usa mai per trucar ni per registrar.</translation>
     </message>
 </context>
 <context>
@@ -7127,6 +7143,184 @@ Error(%2): %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Freqüència de l&apos;sked en MHz, NBMODES hi afegeix el Doppler (p. ex. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>No es pot treure la còpia en espera: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Testimoni de Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Testimoni de Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>No hi ha clauer del sistema: el testimoni de Club Log no es pot conservar</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Creeu el testimoni a clublog.org, Settings › API, i enganxeu-lo aquí (comença per cl_). Substitueix el correu, la contrasenya i la clau API, i és el mateix testimoni que s&apos;usa per a l&apos;estat DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Ja hi ha un testimoni desat. Deixeu la casella buida per treure&apos;l i tornar al correu, la contrasenya i la clau API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Deixeu la casella buida per usar el correu, la contrasenya i la clau API com abans.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Testimoni de Club Log eliminat</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Això no sembla un testimoni de Club Log: ha de començar per cl_ i no tenir espais.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Testimoni de Club Log desat al clauer del sistema</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>No s&apos;ha pogut desar el testimoni de Club Log</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: ha fallat l&apos;enviament</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>L&apos;enviament automàtic a LoTW ha fallat.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Envia els QSO a LoTW automàticament (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Còpia completa en un fitxer…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Restaura una còpia completa…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Còpia completa</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Còpia completa en un fitxer</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Restaura una còpia completa</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Còpia completa (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>No s&apos;ha restaurat la còpia completa: %1.
+
+La configuració i el log són els d&apos;abans.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>La configuració, el log i les llistes de la còpia completa han tornat (%1 fitxers).
+
+Abans de transmetre, comproveu la ràdio, els ports i la targeta de so a la configuració: en un altre PC poden tenir altres noms. Les contrasenyes, claus i testimonis no són a la còpia: torneu-los a introduir.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>S&apos;han conservat al log %1 QSO que només eren en aquest PC.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Els fitxers d&apos;abans són a %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>S&apos;està escrivint la còpia completa…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>No s&apos;ha fet la còpia completa: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Còpia completa a punt:
+%1
+
+A l&apos;altre PC instal·leu NBMODES i després Fitxer › Restaura una còpia completa.
+
+Conté dades personals (indicatiu, locator, contactes, log, configuració): no la compartiu. Les contrasenyes, claus i testimonis no hi són.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Alguns QSO encara esperen ser enviats als logs en línia: es queden en aquest PC, deixeu que els enviï abans d&apos;abandonar-lo.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Ja hi ha una còpia completa esperant la propera arrencada. L&apos;oblido i conservo la configuració i el log actuals?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>S&apos;està comprovant la còpia completa…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Aquest fitxer no es pot usar: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Voleu restaurar la còpia completa del %1 (%2 fitxers)?
+
+La configuració i les llistes d&apos;aquest PC se substitueixen. Els QSO que només són al log d&apos;aquest PC es conserven, i els fitxers d&apos;abans van a una carpeta a part.
+
+NBMODES es tanca ara: torneu-lo a obrir i ho trobareu tot.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Tanca NBMODES i restaura-la</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>La còpia no es pot escriure a la carpeta de dades: no s&apos;ha canviat res.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Un asterisc val per qualsevol caràcter: K1* amaga tots els indicatius que comencen per K1, *XYZ els que acaben en XYZ. Calen almenys dues lletres o xifres.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: massa ampli, amagaria gairebé tothom. Escriviu almenys dues lletres o xifres amb l&apos;asterisc.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -31972,6 +32166,22 @@ El PTT passa pel CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>error de TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>fitxer acceptat, Club Log el processa en pocs minuts</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>els mateixos QSO ja s&apos;han enviat els darrers dies</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>massa enviaments: espereu %1 minuts i torneu-ho a provar</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>falta l&apos;indicatiu</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -32019,6 +32229,18 @@ El PTT passa pel CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log ha rebutjat els QSO de %1: comprova que l'indicatiu és al teu compte, o les credencials (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>falta el vostre indicatiu a la configuració</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>testimoni rebutjat, s&apos;usen el correu i la contrasenya: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>aquest és un testimoni «Test mode», no registra res: creeu-ne un de normal</translation>
     </message>
 </context>
 <context>
@@ -40220,6 +40442,22 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Amb quina rapidesa es desplaça el senyal en cada pas d&apos;avió i quin Max Drift necessita Q65.</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>El testimoni que creeu a Club Log: substitueix el correu, la contrasenya i la clau API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL signa els QSO i els envia junts a LoTW, com a màxim un cop cada 30 minuts. Un avís si falla.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Posa la configuració, el log i les llistes en un sol fitxer, per passar a un altre PC. Les contrasenyes en queden fora.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Restaura la configuració, el log i les llistes d&apos;una còpia completa a la propera arrencada.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42035,6 +42273,88 @@ NBMODES es tanca ara: torneu-lo a obrir i la trobareu. La configuració actual e
     <message>
         <source>Leave it as it is</source>
         <translation>Deixa-ho com està</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>falta la station location de TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL ha omès QSO fora de les dates del certificat: %1. Es conserven a %2: envieu-los a mà després de renovar-lo.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL no ha acabat en 5 minuts: potser el certificat demana una contrasenya</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO de %1 no enviat a LoTW: la station location de TQSL és de %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>No s&apos;ha trobat TQSL</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>no es pot escriure el fitxer temporal</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>error de TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO signats i enviats a LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL ha omès alguns QSO (ja enviats o fora de les dates del certificat)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. Els QSO queden a la cua i NBMODES ho torna a provar tot sol.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. Els QSO queden a la cua: es tornen a enviar quan desactiveu i activeu l&apos;opció, o a la propera arrencada.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>no es pot llegir el fitxer de configuració</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>no es pot llegir %1</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>no es pot escriure el fitxer</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>aquesta no és una còpia completa feta per NBMODES, o està malmesa</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>no es pot llegir el fitxer</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>no es pot copiar %1</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>no es pot escriure %1</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>no es pot escriure la configuració</translation>
     </message>
 </context>
 </TS>

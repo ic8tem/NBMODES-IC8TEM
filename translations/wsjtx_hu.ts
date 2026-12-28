@@ -3360,6 +3360,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Ha egy FT4 dekódolás a saját Tx periódusod kezdete után érkezik. Bejelölés nélkül (alapértelmezés): a Tx a periódus kezdetétől 1,8 s-ig indul, később a következő Tx periódusra vár, 15 s múlva. Bejelölve: a Tx kb. 2,3 s-ig indul (hosszabb Tx késleltetésnél kicsit kevesebb). Az üzenet eleje hiányzik: a téged jól halló DX így is dekódolhatja, a gyenge talán nem. Az így küldött RR73 vagy 73 a következő Tx periódusban teljes egészében megismétlődik.</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>A QSO-k automatikus küldése a LoTW-re</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>A QSO-kat a TQSL írja alá, és együtt mennek el, legfeljebb 30 percenként egyszer. Hiba esetén figyelmeztetés jelenik meg, és a QSO-k a sorban maradnak</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3849,6 +3857,14 @@ Hiba: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Ez a sor a korábban használt profilból való: csak a hívójelet veszi át, adás nem történik.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>A &lt;...&gt; egy hosszú hívójel, amely még nem jött be teljesen. A frekvenciából nem lehet megmondani, ki az.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>A &lt;...&gt; lehet %1, amely teljesen bejött %2 Hz-en, ekkor: %3. Csak a frekvencia alapján adott tipp: hívásra vagy naplózásra soha nem használja a program.</translation>
     </message>
 </context>
 <context>
@@ -7102,6 +7118,184 @@ Hiba(%2): %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>A sked frekvenciája MHz-ben, a Dopplert az NBMODES adja hozzá (pl. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>A várakozó másolat nem távolítható el: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log token…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log token</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Nincs rendszerkulcstartó: a Club Log token nem őrizhető meg</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Hozza létre a tokent a clublog.org oldalon, Settings › API, majd illessze be ide (cl_ kezdetű). Helyettesíti az e-mailt, a jelszót és az API-kulcsot, és ugyanaz a token, amelyet a DXCC állapothoz használ.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Már van mentett token. Hagyja üresen a mezőt az eltávolításához és az e-mail, jelszó és API-kulcs használatához.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Hagyja üresen a mezőt, hogy a korábbiak szerint az e-mailt, jelszót és API-kulcsot használja.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log token eltávolítva</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Ez nem tűnik Club Log tokennek: cl_ kezdetű legyen, és ne tartalmazzon szóközt.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>A Club Log token mentve a rendszerkulcstartóba</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>A Club Log tokent nem sikerült menteni</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: a feltöltés nem sikerült</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Az automatikus feltöltés a LoTW-re nem sikerült.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>A QSO-k automatikus küldése a LoTW-re (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Teljes másolat egy fájlban…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Teljes másolat visszaállítása…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Teljes másolat</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Teljes másolat egy fájlban</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Teljes másolat visszaállítása</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Teljes másolat (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>A teljes másolat nem lett visszaállítva: %1.
+
+A beállítások és a napló a korábbiak.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>A teljes másolat beállításai, naplója és listái visszakerültek (%1 fájl).
+
+Adás előtt ellenőrizze a Beállításokban a rádiót, a portokat és a hangkártyát: másik gépen más nevük lehet. A jelszavak, kulcsok és tokenek nincsenek a másolatban: adja meg újra őket.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO, amely csak ezen a gépen volt, megmaradt a naplóban.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>A korábbi fájlok itt vannak: %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>A teljes másolat írása…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>A teljes másolat nem készült el: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>A teljes másolat elkészült:
+%1
+
+Telepítse a másik gépen az NBMODES programot, majd Fájl › Teljes másolat visszaállítása.
+
+Személyes adatokat tartalmaz (hívójel, lokátor, kapcsolatok, napló, beállítások): ne ossza meg. A jelszavak, kulcsok és tokenek nincsenek benne.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Néhány QSO még küldésre vár az online naplókba: ezek ezen a gépen maradnak, hagyja elküldeni őket, mielőtt leváltja a gépet.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Egy teljes másolat már vár a következő indításra. Elveti, és megtartja a mostani beállításokat és naplót?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>A teljes másolat ellenőrzése…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Ez a fájl nem használható: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Visszaállítja a(z) %1 keltű teljes másolatot (%2 fájl)?
+
+A gép beállításai és listái lecserélődnek. A csak ezen gép naplójában lévő QSO-k megmaradnak, a korábbi fájlok pedig külön mappába kerülnek.
+
+Az NBMODES most bezárul: nyissa meg újra, és mindent megtalál.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>NBMODES bezárása és visszaállítás</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>A másolat nem írható az adatmappába: semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>A csillag tetszőleges karaktereket helyettesít: a K1* minden K1-gyel kezdődő hívójelet elrejt, a *XYZ az XYZ-re végződőket. Legalább két betű vagy számjegy szükséges.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: túl tág, szinte mindenkit elrejtene. A csillag mellé írjon legalább két betűt vagy számjegyet.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -31692,6 +31886,22 @@ A PTT a CAT-on keresztül megy.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL hiba %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>a fájl elfogadva, a Club Log néhány percen belül feldolgozza</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>ugyanezek a QSO-k már el lettek küldve az elmúlt napokban</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>túl sok feltöltés: várjon %1 percet, majd próbálja újra</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>hiányzik a hívójel</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31739,6 +31949,18 @@ A PTT a CAT-on keresztül megy.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>A Club Log elutasította a(z) %1 QSO-it: ellenőrizze, hogy a hívójel szerepel-e a fiókjában, vagy a hitelesítő adatokat (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>a Beállításokban hiányzik az Ön hívójele</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>a token elutasítva, az e-mail és a jelszó lesz használva: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>ez egy «Test mode» token, semmit sem rögzít: hozzon létre egy rendeset</translation>
     </message>
 </context>
 <context>
@@ -39936,6 +40158,22 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Milyen gyorsan mozdul el a jel az egyes repülőgép-áthaladásoknál, és mekkora Max Drift kell a Q65-höz.</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>A Club Logban létrehozott token: helyettesíti az e-mailt, a jelszót és az API-kulcsot.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>A TQSL aláírja a QSO-kat, és együtt küldi el a LoTW-re, legfeljebb 30 percenként egyszer. Hiba esetén figyelmeztet.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>A beállításokat, a naplót és a listákat egy fájlba teszi, másik gépre való átvitelhez. A jelszavak kimaradnak.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>A következő indításkor visszaállítja a beállításokat, a naplót és a listákat egy teljes másolatból.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41751,6 +41989,88 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
     <message>
         <source>Leave it as it is</source>
         <translation>Maradjon így</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>hiányzik a TQSL állomáshelye</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>A TQSL kihagyta a tanúsítvány időszakán kívüli QSO-kat: %1. Itt vannak megőrizve: %2: a tanúsítvány megújítása után küldje el őket kézzel.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>A TQSL 5 perc alatt nem fejezte be: talán a tanúsítvány jelszót kér</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>A(z) %1 QSO-ja nem lett elküldve a LoTW-re: a TQSL állomáshelye ehhez tartozik: %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>A TQSL nem található</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>nem sikerül megírni az ideiglenes fájlt</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL hiba %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO aláírva és elküldve a LoTW-re</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: a TQSL néhány QSO-t kihagyott (már el lettek küldve, vagy a tanúsítvány időszakán kívül esnek)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. A QSO-k a sorban maradnak, és az NBMODES magától újra próbálkozik.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. A QSO-k a sorban maradnak: újra elmennek, ha ki-, majd bekapcsolja a lehetőséget, vagy a következő indításkor.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>a beállításfájl nem olvasható</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 nem olvasható</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>a fájl nem írható</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>ez nem az NBMODES által készített teljes másolat, vagy sérült</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>a fájl nem olvasható</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 nem másolható</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 nem írható</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>a beállítások nem írhatók</translation>
     </message>
 </context>
 </TS>

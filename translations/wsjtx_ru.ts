@@ -3388,6 +3388,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Когда декодирование FT4 приходит после начала вашего периода TX. Не отмечено (по умолчанию): TX начинается не позже 1,8 с от начала периода, иначе ждёт вашего следующего периода TX, через 15 с. Отмечено: TX начинается примерно до 2,3 с (чуть меньше при большей задержке TX). Начало сообщения теряется: DX, который хорошо вас слышит, всё же может его декодировать, слабый может и нет. Отправленное так RR73 или 73 повторяется целиком в следующем периоде TX.</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Отправлять QSO в LoTW автоматически</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO подписывает TQSL, и они отправляются вместе, не чаще раза в 30 минут. При неудаче появляется предупреждение, а QSO остаются в очереди</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3878,6 +3886,14 @@ Error: %2 - %3</source>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Эта строка из прежнего профиля: берётся только позывной, передачи нет.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; это длинный позывной, ещё не принятый полностью. По частоте нельзя сказать, кто это.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; может быть %1, принятым полностью на %2 Hz в %3. Это лишь подсказка по частоте: она никогда не используется для вызова или записи в журнал.</translation>
     </message>
 </context>
 <context>
@@ -7131,6 +7147,184 @@ Error(%2): %3</source>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Частота скеда в МГц, доплер добавит NBMODES (например, 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Ожидающую копию не удаётся убрать: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Токен Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Токен Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Нет системной связки ключей: токен Club Log негде хранить</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Создайте токен на clublog.org, Settings › API, и вставьте его сюда (начинается с cl_). Он заменяет e-mail, пароль и ключ API, это тот же токен, что используется для статуса DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Токен уже сохранён. Оставьте поле пустым, чтобы удалить его и вернуться к e-mail, паролю и ключу API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Оставьте поле пустым, чтобы, как раньше, использовать e-mail, пароль и ключ API.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Токен Club Log удалён</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Это не похоже на токен Club Log: он должен начинаться с cl_ и не содержать пробелов.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Токен Club Log сохранён в системной связке ключей</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Не удалось сохранить токен Club Log</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: отправка не удалась</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Автоматическая отправка в LoTW не удалась.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Отправлять QSO в LoTW автоматически (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Полная копия в одном файле…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Восстановить полную копию…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Полная копия</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Полная копия в одном файле</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Восстановить полную копию</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Полная копия (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Полная копия не восстановлена: %1.
+
+Настройки и журнал остались прежними.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Настройки, журнал и списки из полной копии восстановлены (файлов: %1).
+
+Перед передачей проверьте в Настройках трансивер, порты и звуковую карту: на другом компьютере они могут называться иначе. Паролей, ключей и токенов в копии нет: введите их заново.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>В журнале сохранены QSO, которые были только на этом компьютере: %1.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Прежние файлы находятся в %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Запись полной копии…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Полная копия не создана: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Полная копия готова:
+%1
+
+На другом компьютере установите NBMODES, затем Файл › Восстановить полную копию.
+
+В ней есть личные данные (позывной, локатор, контакты, журнал, настройки): не передавайте её другим. Паролей, ключей и токенов в ней нет.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Некоторые QSO ещё ждут отправки в онлайн-журналы: они остаются на этом компьютере, дайте ему отправить их, прежде чем отказаться от него.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Полная копия уже ждёт следующего запуска. Забыть о ней и оставить текущие настройки и журнал?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Проверка полной копии…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Этот файл нельзя использовать: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Восстановить полную копию от %1 (файлов: %2)?
+
+Настройки и списки этого компьютера будут заменены. QSO, которые есть только в журнале этого компьютера, сохранятся, а прежние файлы будут помещены в отдельную папку.
+
+NBMODES сейчас закроется: откройте его снова, и всё будет на месте.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Закрыть NBMODES и восстановить</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Копию нельзя записать в папку данных: ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Звёздочка заменяет любые символы: K1* скрывает все позывные, начинающиеся с K1, *XYZ те, что оканчиваются на XYZ. Нужно не менее двух букв или цифр.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: слишком широко, скрылись бы почти все. Вместе со звёздочкой напишите не менее двух букв или цифр.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -31731,6 +31925,22 @@ PTT через CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>ошибка TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>файл принят, Club Log обработает его за несколько минут</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>эти же QSO уже отправлялись в последние дни</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>слишком много отправок: подождите %1 мин и повторите</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>нет позывного</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31778,6 +31988,18 @@ PTT через CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log отклонил QSO %1: проверьте, что позывной есть в вашей учётной записи, или учётные данные (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>в Настройках не указан ваш позывной</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>токен отклонён, используются e-mail и пароль: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>это токен «Test mode», ничего не записывается: создайте обычный</translation>
     </message>
 </context>
 <context>
@@ -39983,6 +40205,22 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Как быстро смещается сигнал при каждом пролёте самолёта и какой Max Drift нужен для Q65.</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Токен, который вы создаёте в Club Log: заменяет e-mail, пароль и ключ API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL подписывает QSO и отправляет их вместе в LoTW, не чаще раза в 30 минут. При неудаче предупреждение.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Складывает настройки, журнал и списки в один файл для переноса на другой компьютер. Пароли не включаются.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Восстанавливает настройки, журнал и списки из полной копии при следующем запуске.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41798,6 +42036,88 @@ NBMODES сейчас закроется: откройте программу с�
     <message>
         <source>Leave it as it is</source>
         <translation>Оставить как есть</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>не задана station location в TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL пропустил QSO вне дат действия сертификата: %1. Они сохранены в %2: после его продления отправьте их вручную.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL не завершился за 5 минут: возможно, сертификат запрашивает пароль</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO с %1 не отправлено в LoTW: station location в TQSL относится к %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL не найден</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>не удаётся записать временный файл</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>ошибка TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>Подписано и отправлено в LoTW QSO: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: часть QSO пропущена TQSL (уже отправлены или вне дат действия сертификата)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO остаются в очереди, и NBMODES сам повторит попытку.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO остаются в очереди: они отправятся снова, когда вы выключите и включите эту опцию, или при следующем запуске.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>не удаётся прочитать файл настроек</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>не удаётся прочитать %1</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>не удаётся записать файл</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>это не полная копия, созданная NBMODES, или она повреждена</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>не удаётся прочитать файл</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>не удаётся скопировать %1</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>не удаётся записать %1</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>не удаётся записать настройки</translation>
     </message>
 </context>
 </TS>

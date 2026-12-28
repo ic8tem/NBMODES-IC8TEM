@@ -3417,6 +3417,14 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Bila dekode FT4 tiba setelah periode Tx Anda dimulai. Tidak dicentang (bawaan): Tx mulai hingga 1,8 s dalam periode, lewat itu menunggu periode Tx Anda berikutnya, 15 s kemudian. Dicentang: Tx mulai hingga sekitar 2,3 s (sedikit kurang bila tunda Tx lebih lama). Awal pesan hilang: DX yang mendengar Anda dengan baik masih bisa mendekodenya, yang lemah mungkin tidak. RR73 atau 73 yang dikirim begini diulang utuh pada periode Tx berikutnya.</translation>
     </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Kirim QSO ke LoTW secara otomatis</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO ditandatangani oleh TQSL dan dikirim bersama, paling banyak sekali tiap 30 menit. Jika gagal muncul peringatan, dan QSO tetap dalam antrean</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3878,6 +3886,14 @@ Kesalahan: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Baris mencurigakan: pada mode teks meteor scatter (tanpa pemeriksaan kesalahan) baris dengan kurang dari dua tanda panggil sering kali derau. Hanya ditandai, tidak pernah dihapus: periksa sebelum menjawab.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; adalah tanda panggil panjang yang belum diterima secara lengkap. Dari frekuensi tidak bisa dikatakan siapa dia.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; mungkin %1, yang diterima lengkap pada %2 Hz pukul %3. Hanya petunjuk dari frekuensi: tidak pernah dipakai untuk memanggil atau mencatat log.</translation>
     </message>
 </context>
 <context>
@@ -7057,6 +7073,184 @@ Kesalahan: %2 - %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Frekuensi sked dalam MHz, NBMODES menambahkan Doppler (mis. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Salinan yang menunggu tidak dapat dihapus: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Token Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Token Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Tidak ada keychain sistem: token Club Log tidak dapat disimpan</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Buat token di clublog.org, Settings › API, lalu tempel di sini (diawali cl_). Token ini menggantikan e-mail, kata sandi, dan kunci API, dan merupakan token yang sama yang dipakai untuk status DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Token sudah tersimpan. Kosongkan kotak untuk menghapusnya dan kembali ke e-mail, kata sandi, dan kunci API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Kosongkan kotak untuk memakai e-mail, kata sandi, dan kunci API seperti sebelumnya.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Token Club Log dihapus</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Ini tidak tampak seperti token Club Log: harus diawali cl_ dan tanpa spasi.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Token Club Log disimpan di keychain sistem</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Token Club Log tidak dapat disimpan</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: unggah gagal</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Unggah otomatis ke LoTW gagal.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Kirim QSO ke LoTW secara otomatis (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Salinan lengkap dalam satu berkas…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Pulihkan salinan lengkap…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Salinan lengkap</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Salinan lengkap dalam satu berkas</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Pulihkan salinan lengkap</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Salinan lengkap (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Salinan lengkap tidak dipulihkan: %1.
+
+Pengaturan dan log tetap seperti sebelumnya.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Pengaturan, log, dan daftar dari salinan lengkap sudah kembali (%1 berkas).
+
+Sebelum memancar, periksa radio, port, dan kartu suara di Pengaturan: di PC lain namanya mungkin berbeda. Kata sandi, kunci, dan token tidak ada dalam salinan: masukkan lagi.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO yang hanya ada di PC ini tetap disimpan di log.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Berkas sebelumnya ada di %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Menulis salinan lengkap…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Salinan lengkap tidak dibuat: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Salinan lengkap siap:
+%1
+
+Di PC lain pasang NBMODES, lalu File › Pulihkan salinan lengkap.
+
+Berisi data pribadi (tanda panggil, locator, kontak, log, pengaturan): jangan dibagikan. Kata sandi, kunci, dan token tidak disertakan.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Beberapa QSO masih menunggu dikirim ke log online: tetap berada di PC ini, biarkan dikirim dulu sebelum Anda meninggalkannya.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Sebuah salinan lengkap sudah menunggu untuk start berikutnya. Lupakan dan pertahankan pengaturan serta log saat ini?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Memeriksa salinan lengkap…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Berkas ini tidak dapat digunakan: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Pulihkan salinan lengkap tanggal %1 (%2 berkas)?
+
+Pengaturan dan daftar di PC ini akan diganti. QSO yang hanya ada di log PC ini dipertahankan, dan berkas sebelumnya dipindahkan ke folder tersendiri.
+
+NBMODES akan ditutup sekarang: buka lagi dan semuanya akan ada.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Tutup NBMODES dan pulihkan</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Salinan tidak dapat ditulis di folder data: tidak ada yang berubah.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Tanda bintang mewakili karakter apa saja: K1* menyembunyikan semua tanda panggil yang diawali K1, *XYZ yang diakhiri XYZ. Perlu setidaknya dua huruf atau angka.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: terlalu luas, hampir semua akan tersembunyi. Tulis setidaknya dua huruf atau angka bersama tanda bintang.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -31192,6 +31386,22 @@ PTT melalui CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>Kesalahan TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>berkas diterima, Club Log memprosesnya dalam beberapa menit</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>QSO yang sama sudah dikirim beberapa hari terakhir</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>terlalu banyak unggahan: tunggu %1 menit lalu coba lagi</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>tanda panggil tidak ada</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31239,6 +31449,18 @@ PTT melalui CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log menolak QSO %1: periksa apakah tanda panggil ada di akun Anda, atau kredensialnya (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>tanda panggil Anda belum diisi di Pengaturan</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>token ditolak, e-mail dan kata sandi digunakan: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>ini token «Test mode», tidak ada yang dicatat: buat token biasa</translation>
     </message>
 </context>
 <context>
@@ -36448,6 +36670,22 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Seberapa cepat sinyal bergeser pada tiap lintasan pesawat dan Max Drift yang dibutuhkan Q65.</translation>
     </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Token yang Anda buat di Club Log: menggantikan e-mail, kata sandi, dan kunci API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL menandatangani QSO dan mengirimnya bersama ke LoTW, paling banyak sekali tiap 30 menit. Ada peringatan jika gagal.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Menyimpan pengaturan, log, dan daftar dalam satu berkas untuk dipindahkan ke PC lain. Kata sandi tidak disertakan.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Memulihkan pengaturan, log, dan daftar dari salinan lengkap pada start berikutnya.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41312,6 +41550,88 @@ Impor: QSO-nya disalin sekali ke log NBMODES, tanpa duplikat.</translation>
     <message>
         <source>In use now.</source>
         <translation>Sedang dipakai.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>station location TQSL tidak ada</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL melewati QSO di luar tanggal sertifikat: %1. QSO disimpan di %2: kirim secara manual setelah memperbaruinya.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL tidak selesai dalam 5 menit: mungkin sertifikat meminta kata sandi</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO dengan %1 tidak dikirim ke LoTW: station location TQSL adalah untuk %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL tidak ditemukan</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>tidak dapat menulis berkas sementara</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>galat TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO ditandatangani dan dikirim ke LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: beberapa QSO dilewati TQSL (sudah dikirim, atau di luar tanggal sertifikat)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO tetap dalam antrean dan NBMODES akan mencoba lagi sendiri.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO tetap dalam antrean: dikirim lagi saat opsi dimatikan lalu dinyalakan, atau pada start berikutnya.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>berkas pengaturan tidak dapat dibaca</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 tidak dapat dibaca</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>berkas tidak dapat ditulis</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>ini bukan salinan lengkap buatan NBMODES, atau rusak</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>berkas tidak dapat dibaca</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 tidak dapat disalin</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 tidak dapat ditulis</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>pengaturan tidak dapat ditulis</translation>
     </message>
 </context>
 </TS>

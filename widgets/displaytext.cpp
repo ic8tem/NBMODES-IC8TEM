@@ -873,7 +873,7 @@ bool DisplayText::viewportEvent (QEvent * e)
               for (auto x = first; x.isValid () && lines.size () <= at + nbm::hashguess::kMaxLines; x = x.next ()) lines << x.text ();
               auto const g = nbm::hashguess::guess (lines, at);
               auto const text = g.call.isEmpty ()
-                ? tr ("<...> is a long callsign not heard in full yet. Nobody else was heard on this frequency in the last minutes.")
+                ? tr ("<...> is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.")
                 : tr ("<...> may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.")
                     .arg (g.call).arg (g.hz).arg (QTime {0, 0}.addSecs (g.secs).toString (QStringLiteral ("HH:mm:ss")));
               QToolTip::showText (he->globalPos (), "<qt>" + text.toHtmlEscaped () + "</qt>", viewport (), area);
