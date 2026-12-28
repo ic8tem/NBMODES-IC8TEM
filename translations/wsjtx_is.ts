@@ -3373,8 +3373,16 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <translation>JT65 hættir eftir þennan fjölda afkóðana á einu tímabili (eins og „Max decoded signals“ í MSHV): á hægum tölvum lýkur afkóðarinn í tæka tíð. Allt = engin takmörk</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Nota líka ADIF annars forrits (aðeins lesið)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Nota líka ADIF annars forrits</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Bæta nýju QSO-unum mínum þar við líka</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Hverju nýju QSO-i sem gert er með NBMODES er líka bætt aftast í þá skrá (loggur WSJT-X, JTDX eða MSHV). Því sem er þar fyrir er aldrei breytt og fyrst er afrit af skránni geymt. Hitt forritið sýnir þessi QSO þegar þú endurræsir það.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3409,6 +3417,14 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Þegar FT4 afkóðun berst eftir að Tx tímabilið þitt er hafið. Ekki hakað (sjálfgefið): Tx byrjar allt að 1,8 s inn í tímabilið, síðar bíður það næsta Tx tímabils þíns, 15 s síðar. Hakað: Tx byrjar allt að um 2,3 s inn í tímabilið (aðeins minna með lengri Tx töf). Upphaf skeytisins vantar: DX sem heyrir vel í þér getur samt afkóðað það, veik kannski ekki. RR73 eða 73 sent svona er endurtekið í heild í næsta Tx tímabili.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Senda QSO sjálfkrafa til LoTW</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>TQSL undirritar QSO-in og þau eru send saman, í mesta lagi einu sinni á 30 mínútna fresti. Viðvörun birtist ef það mistekst og QSO-in bíða áfram í biðröðinni</translation>
     </message>
 </context>
 <context>
@@ -3871,6 +3887,14 @@ Villa: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Grunsamleg lína: í textahömum meteor scatter (engin villuathugun) er lína með færri en tveimur kallmerkjum oft hávaði. Hún er aðeins merkt, aldrei fjarlægð: athugaðu hana áður en þú svarar.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; er langt kallmerki sem hefur ekki enn heyrst í heild. Út frá tíðninni er ekki hægt að segja hver það er.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; gæti verið %1, sem heyrðist í heild á %2 Hz kl. %3. Aðeins vísbending út frá tíðninni: hún er aldrei notuð til að kalla eða skrá í logg.</translation>
     </message>
 </context>
 <context>
@@ -7050,6 +7074,184 @@ Villa: %2 - %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Tíðni skeds í MHz, NBMODES bætir Doppler við (t.d. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Ekki er hægt að fjarlægja afritið sem bíður: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log tóki…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log tóki</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Engin lyklakippa í kerfinu: ekki er hægt að geyma Club Log tókann</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Búðu tókann til á clublog.org, Settings › API, og límdu hann hér (hann byrjar á cl_). Hann kemur í stað netfangs, lykilorðs og API-lykils og er sami tóki og notaður er fyrir DXCC-stöðuna.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Tóki er þegar vistaður. Skildu reitinn eftir auðan til að fjarlægja hann og nota aftur netfang, lykilorð og API-lykil.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Skildu reitinn eftir auðan til að nota netfang, lykilorð og API-lykil eins og áður.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log tóki fjarlægður</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Þetta lítur ekki út eins og Club Log tóki: hann verður að byrja á cl_ og vera án bila.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log tóki vistaður í lyklakippu kerfisins</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Ekki tókst að vista Club Log tókann</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: sending mistókst</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Sjálfvirk sending til LoTW mistókst.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Senda QSO sjálfkrafa til LoTW (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Fullt afrit í einni skrá…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Setja fullt afrit til baka…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Fullt afrit</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Fullt afrit í einni skrá</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Setja fullt afrit til baka</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Fullt afrit (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Fulla afritið var ekki sett til baka: %1.
+
+Stillingar og loggur eru eins og áður.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Stillingar, loggur og listar úr fulla afritinu eru komin aftur (%1 skrár).
+
+Áður en þú sendir skaltu athuga talstöð, tengi og hljóðkort í Stillingum: á annarri tölvu geta þau heitið annað. Lykilorð, lyklar og tókar eru ekki í afritinu: sláðu þau inn aftur.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO sem voru aðeins á þessari tölvu voru áfram í loggnum.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Fyrri skrárnar eru í %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Skrifa fulla afritið…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Fulla afritið var ekki búið til: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Fullt afrit tilbúið:
+%1
+
+Settu NBMODES upp á hinni tölvunni og veldu síðan Skrá › Setja fullt afrit til baka.
+
+Það geymir persónuupplýsingar (kallmerki, staðarreit, tengiliði, logg, stillingar): deildu því ekki. Lykilorð, lyklar og tókar fylgja ekki.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Sum QSO bíða enn eftir sendingu í netloggana: þau verða eftir á þessari tölvu, leyfðu henni að senda þau áður en þú hættir að nota hana.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Fullt afrit bíður þegar næstu ræsingar. Gleyma því og halda núverandi stillingum og logg?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Athuga fulla afritið…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Ekki er hægt að nota þessa skrá: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Setja fulla afritið frá %1 (%2 skrár) til baka?
+
+Stillingum og listum þessarar tölvu verður skipt út. QSO sem eru aðeins í logg þessarar tölvu halda sér og fyrri skrárnar fara í sérstaka möppu.
+
+NBMODES lokast núna: opnaðu það aftur og allt verður á sínum stað.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Loka NBMODES og setja það til baka</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Ekki er hægt að skrifa afritið í gagnamöppuna: engu var breytt.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Stjarna stendur fyrir hvaða stafi sem er: K1* felur öll kallmerki sem byrja á K1, *XYZ þau sem enda á XYZ. Að minnsta kosti tvo bókstafi eða tölustafi þarf.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: of vítt, það myndi fela næstum alla. Skrifaðu að minnsta kosti tvo bókstafi eða tölustafi með stjörnunni.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -21934,9 +22136,9 @@ Best núna fyrir stopular loftsteinahrinur: %9 hlið = HOT %10. Sent í snúning
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stöðvar sem tóku á móti þér á %1 á síðustu %2 mínútum, samkvæmt PSK Reporter (uppfært %3 UTC).
-Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan listann.</translation>
+Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ opnar allan listann.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22053,6 +22255,22 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>Ekki er hægt að lesa %1. NBMODES heldur áfram með eigið logg og reynir aftur sjálft.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 endar ekki á heilu QSO-i: ekkert er skrifað þar.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Ekki tókst að gera afrit af %1: ekkert er skrifað þar.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Ekki er hægt að skrifa í %1 núna.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Nýju QSO-in þín eru örugg í loggi NBMODES: þeim verður bætt við þá skrá síðar.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22514,6 +22732,82 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
     <message>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Sýna eftirsóttar stöðvar líka í glugganum RX tíðni (aðeins birting)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Smellur: kveikt; annar smellur: slökkt. Hægrismellur: kveikja eða slökkva á SuperFox.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>nýtt ríki í BNA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>aðeins í %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>talstöðin skipti sjálf um tíðni</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Talstöðin skipti sjálf um tíðni</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Talstöðin skipti sjálf um tíðni, úr %1 í %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Rekill SDR-tækisins færði hana. NBMODES hefur stöðvað sendinguna, færir SDR-tækið ekki lengur og stillir talstöðina aftur á %1 MHz. Ef önnur rásin er áfram þögul skaltu slökkva á tvöfaldri hlustun.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Rekill SDR-tækisins færði hana. NBMODES hefur stöðvað sendinguna og færir SDR-tækið ekki lengur.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES bað ekki um þetta og hefur stöðvað sendinguna. Athugaðu hvort annað forrit stjórnar talstöðinni.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Verið er að vista stuðningspakkann í:
+%1
+«Tilkynna…» opnar tölvupóst til IC8TEM: hengdu pakkann við og sendu póstinn.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Tilkynna…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Ekki stöðva mig aftur</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Þar til NBMODES er lokað</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Hengdu þessa skrá við: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Ekkert tölvupóstforrit: sendu pakkann á ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24137,6 +24431,22 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC ekki staðfest á LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nýtt ríki í BNA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nýr reitur %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nýtt ríki í BNA á bandinu: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>á listanum mínum: %1</translation>
     </message>
 </context>
 <context>
@@ -30352,6 +30662,34 @@ Skemmda skráin er geymd sem:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Lítill bónus til þeirra sem eru að styrkjast, refsing til þeirra sem eru að dofna (SNR þróun)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>Ríki í BNA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Reitur</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>aldrei haft samband</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>aðeins þessi (autt = öll)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Ekki þekkt: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Ríkið er fundið út frá staðsetningarreitnum, eins og í loggnum. Ef reiturinn er í fleiri en einu ríki er ekki kallað í stöðina af þeirri ástæðu.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Aðskilið með kommum. Ef eitthvað er skrifað hér er aðeins kallað í stöðvar í þessum ríkjum eða reitum; forgangsröðin og þeir sem kalla í mig breytast ekki.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31115,6 +31453,22 @@ PTT fer í gegnum CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL villa %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>skrá móttekin, Club Log vinnur úr henni innan fárra mínútna</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>sömu QSO voru þegar send undanfarna daga</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>of margar sendingar: bíddu í %1 mínútur og reyndu aftur</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>kallmerki vantar</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31162,6 +31516,18 @@ PTT fer í gegnum CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log hafnaði QSO-um %1: athugaðu að kallmerkið sé í aðganginum þínum, eða skilríkin (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>kallmerkið þitt vantar í Stillingum</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>tóka hafnað, netfang og lykilorð eru notuð: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>þetta er «Test mode» tóki, ekkert er skráð: búðu til venjulegan</translation>
     </message>
 </context>
 <context>
@@ -36351,8 +36717,8 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <translation>Sýnir eða felur Multi Answer spjaldið. Multi Answer helst á eða af óbreytt.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Notar logg annars forrits fyrir áður unnið: skráin er aðeins lesin, ekkert afritað.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Notar logg annars forrits fyrir áður unnið.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36373,6 +36739,22 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Hversu hratt merkið færist í hverri yfirferð flugvélar og hvaða Max Drift Q65 þarf.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Tókinn sem þú býrð til í Club Log: hann kemur í stað netfangs, lykilorðs og API-lykils.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL undirritar QSO-in og sendir þau saman til LoTW, í mesta lagi einu sinni á 30 mínútna fresti. Viðvörun ef það mistekst.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Setur stillingar, logg og lista í eina skrá til að flytja á aðra tölvu. Lykilorðum er sleppt.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Setur stillingar, logg og lista úr fullu afriti til baka við næstu ræsingu.</translation>
     </message>
 </context>
 <context>
@@ -41189,6 +41571,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekninga.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Nýju QSO-unum þínum er líka bætt aftast í þessa skrá.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Þessarar spurningar er aðeins spurt einu sinni. Þú finnur hana aftur í Skrá › Log og í Stillingar › Log og LoTW.</translation>
     </message>
@@ -41235,6 +41621,88 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
     <message>
         <source>In use now.</source>
         <translation>Í notkun núna.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>staðsetningu stöðvar í TQSL vantar</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL sleppti QSO utan gildistíma skírteinisins: %1. Þau eru geymd í %2: sendu þau handvirkt eftir endurnýjun þess.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL lauk ekki á 5 mínútum: kannski biður skírteinið um lykilorð</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO við %1 var ekki sent til LoTW: staðsetning stöðvar í TQSL er fyrir %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL fannst ekki</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>ekki er hægt að skrifa bráðabirgðaskrána</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL villa %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO undirrituð og send til LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL sleppti sumum QSO (þegar send eða utan gildistíma skírteinisins)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO-in bíða áfram í biðröðinni og NBMODES reynir aftur af sjálfu sér.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO-in bíða áfram í biðröðinni: þau eru send aftur þegar þú slekkur og kveikir á valkostinum, eða við næstu ræsingu.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>ekki er hægt að lesa stillingaskrána</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>ekki er hægt að lesa %1</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>ekki er hægt að skrifa skrána</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>þetta er ekki fullt afrit gert af NBMODES, eða það er skemmt</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>ekki er hægt að lesa skrána</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>ekki er hægt að afrita %1</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>ekki er hægt að skrifa %1</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>ekki er hægt að skrifa stillingarnar</translation>
     </message>
 </context>
 </TS>

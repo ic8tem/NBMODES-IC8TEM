@@ -65,10 +65,12 @@ namespace nbm
         {"actionOpen_log_directory", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files."), nullptr, false, false},
         {"actionOpen_ADIF_log_folder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder that contains the ADIF log."), nullptr, false, false},
         {"nbmMenuImportQso", QT_TRANSLATE_NOOP ("NbmMenuTips", "Copies into the NBMODES log the QSOs made with another program."), nullptr, true, false},
-        {"nbmActOtherAdif", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses the log of another program for worked before: the file is only read, nothing is copied."), nullptr, false, false},
+        {"nbmActOtherAdif", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses the log of another program for worked before."), nullptr, false, false},
         {"nbmMenuLogUpload", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sends each QSO to the online logs by itself. Needs the Internet."), nullptr, false, false},
         {"nbmActUploadQrz", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook."), nullptr, false, false},
         {"nbmActUploadClubLog", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to Club Log. Needs your Club Log login."), nullptr, false, false},
+        {"nbmActClubLogToken", QT_TRANSLATE_NOOP ("NbmMenuTips", "The token you create in Club Log: it replaces e-mail, password and API key."), nullptr, false, false},   // voce 796
+        {"nbmActUploadLotw", QT_TRANSLATE_NOOP ("NbmMenuTips", "TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails."), nullptr, false, false},   // voce 797
         {"nbmActionDxccOnline", QT_TRANSLATE_NOOP ("NbmMenuTips", "Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones."), nullptr, false, false},
         {"actionExport_Cabrillo_log", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the log of the current contest in Cabrillo format, to send to the organisers."), nullptr, false, false},
         {"actionExport_EME_Cabrillo_log", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the Cabrillo log for the ARRL EME contest."), nullptr, false, false},
@@ -89,6 +91,8 @@ namespace nbm
         {"nbmActVerboseFolder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder where NBMODES-verbose.log is."), nullptr, false, false},
         {"nbmActVerboseArchiveFolder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder with the logs of past days."), nullptr, false, false},
         {"nbmActIniCopies", QT_TRANSLATE_NOOP ("NbmMenuTips", "Goes back to the settings of one of the last 7 days."), nullptr, false, false},   // voce 739
+        {"nbmActFullCopy", QT_TRANSLATE_NOOP ("NbmMenuTips", "Puts settings, log and lists in one file, to move to another PC. Passwords are left out."), nullptr, false, false},   // voce 798
+        {"nbmActFullCopyRestore", QT_TRANSLATE_NOOP ("NbmMenuTips", "Puts back settings, log and lists from a full copy, at the next start."), nullptr, false, false},   // voce 798
         {"nbmActImportSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Copies callsign, locator, radio and audio from a program already installed on this PC."), nullptr, false, false},
         {"nbmActExportOwnSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Saves your NBMODES settings to a file, as a copy or for another PC."), nullptr, false, false},
         {"nbmActImportOwnSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Loads NBMODES settings saved before to a file."), nullptr, false, false},

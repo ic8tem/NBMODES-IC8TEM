@@ -752,7 +752,7 @@ void MainWindow::nbm1024FitBar ()
 void MainWindow::nbm1024BarBelow (bool below)
 {
   auto& s = *m_nbm1024;
-  auto * per = findChild<QWidget *> (QStringLiteral ("nbmPeriodBarTop"));
+  auto * per = findChild<QWidget *> (QStringLiteral ("nbmPeriodRowTop"));   // voce 801: la barra dei secondi con H e SH
   auto * bl = s.bar ? qobject_cast<QBoxLayout *> (s.bar->layout ()) : nullptr;
   if (!per || !bl || !s.level || !s.vol || s.belowOn == below) return;
   auto * col = ui->verticalLayout_6;

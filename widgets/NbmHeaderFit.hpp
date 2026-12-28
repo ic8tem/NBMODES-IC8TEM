@@ -10,8 +10,9 @@
 //
 // Ordine di rinuncia quando non c'e' posto:
 //   1. il sottotitolo («narrow-band digital modes ...»), che e' solo un'etichetta;
-//   2. le etichette «Modo» e «Banda» davanti alle tendine;
-//   3. la pillola del profilo (resta ☰ › Profili e il pulsante nella barra di stato, voce 440).
+//   2. voce 801: il pulsante «Fox/Hound» si accorcia in «Fox» (accanto ci sono sempre H e SH);
+//   3. le etichette «Modo» e «Banda» davanti alle tendine;
+//   4. la pillola del profilo (resta ☰ › Profili e il pulsante nella barra di stato, voce 440).
 // Voce 568 (IK0NHT, scelta facoltativa, spenta di serie): le voci del menu in orizzontale accanto a «☰ Menu». Stanno solo se ci
 // stanno tutte intere: cede prima il sottotitolo, poi le voci tutte insieme, e la barra torna quella di sempre.
 // Le tendine Modo e Banda, quando le righe sono nascoste, restano SEMPRE: sono l'unico modo di scegliere modo e banda
@@ -32,6 +33,7 @@ namespace nbm
       int profile {0};    // pillola del profilo e «+»
       int combos {0};     // tendine Modo e Banda con le loro etichette (e «Stato» quando sta qui)
       int labels {0};     // di cui le sole etichette «Modo» e «Banda»
+      int dxpedSave {0};  // voce 801: di cui, nei pulsanti, quanto si risparmia col pulsante Fox/Hound corto
     };
 
     struct Plan
@@ -41,6 +43,7 @@ namespace nbm
       bool labels {true};   // etichette «Modo» e «Banda» davanti alle tendine
       bool profile {false};
       bool combos {false};
+      bool dxpedShort {false};   // voce 801
     };
 
     // available: larghezza della barra dei menu; wantProfile: la vista chiede la pillola (normale, JTDX); rowsHidden: le
@@ -51,7 +54,7 @@ namespace nbm
       p.profile = wantProfile;
       p.combos = rowsHidden;
       auto const total = [&] (Plan const& q) {
-          return w.title + (q.subtitle ? w.subtitle : 0) + w.menus + w.buttons
+          return w.title + (q.subtitle ? w.subtitle : 0) + w.menus + w.buttons - (q.dxpedShort ? w.dxpedSave : 0)
               + (q.profile ? w.profile : 0) + (q.combos ? w.combos - (q.labels ? 0 : w.labels) : 0);
         };
       if (w.menuRow > 0)
@@ -61,11 +64,20 @@ namespace nbm
             q.subtitle = subtitle;
             q.menuRow = true;
             if (total (q) + w.menuRow <= available) return q;
+            if (subtitle || w.dxpedSave <= 0) continue;
+            q.dxpedShort = true;
+            if (total (q) + w.menuRow <= available) return q;
           }
-      if (!wantProfile && !rowsHidden) return p;   // niente di nuovo da mettere: la barra resta com'era
+      if (!wantProfile && !rowsHidden)   // niente di nuovo da mettere: la barra resta com'era
+        {
+          p.dxpedShort = w.dxpedSave > 0 && total (p) > available;
+          return p;
+        }
       if (total (p) <= available) return p;
       p.subtitle = false;
       if (total (p) <= available) return p;
+      p.dxpedShort = w.dxpedSave > 0;
+      if (p.dxpedShort && total (p) <= available) return p;
       p.labels = false;   // le tendine si capiscono dal fumetto e dal contenuto («FT8», «2 m»)
       if (total (p) <= available) return p;
       p.profile = false;

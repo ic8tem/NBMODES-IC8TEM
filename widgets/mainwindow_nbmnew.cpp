@@ -37,6 +37,7 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QTableWidget>
+#include <QScreen>
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QComboBox>
@@ -262,8 +263,12 @@ void MainWindow::nbmSetupNewFeatures ()
         auto const svc = nbm::LogUpload::service (nbm::LogUpload::Service::ClubLog);
         // IC8TEM-Claude (10/12, voce 152): credenziali richieste anche dopo un rifiuto di Club Log (403), prima di
         // accendere; l'e-mail gia' salvata si ripropone
-        if (on && (m_nbmLogUpload->credentialsRefused (nbm::LogUpload::Service::ClubLog)
-                   || nbm::keychain::load (svc, "email").isEmpty ()))
+        // IC8TEM-Claude (28/12, voce 796): col token niente e-mail, password e chiave API. Chi non ha ancora niente parte dal token:
+        // per i programmi nuovi Club Log non da' piu' le chiavi API; lasciandolo vuoto resta la strada di prima
+        bool const refused = m_nbmLogUpload->credentialsRefused (nbm::LogUpload::Service::ClubLog);
+        bool const hasToken = !nbm::keychain::load (svc, "api-token").isEmpty ();
+        if (on && (hasToken ? refused : nbm::keychain::load (svc, "email").isEmpty ())) nbmClubLogToken ();
+        if (on && nbm::keychain::load (svc, "api-token").isEmpty () && (refused || nbm::keychain::load (svc, "email").isEmpty ()))
           {
             bool ok = false;
             auto const email = QInputDialog::getText (this, tr ("Club Log"), tr ("Club Log e-mail:"), QLineEdit::Normal,
@@ -275,6 +280,14 @@ void MainWindow::nbmSetupNewFeatures ()
         m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, on);
       });
     sub->addAction (club);
+    auto * token = new QAction {tr ("Club Log token…"), this};
+    token->setObjectName (QStringLiteral ("nbmActClubLogToken"));
+    connect (token, &QAction::triggered, this, [this] {
+        nbmClubLogToken ();
+        if (m_nbmLogUpload->enabled (nbm::LogUpload::Service::ClubLog)) m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, true);
+      });
+    sub->addAction (token);
+    nbmLotwInstall (sub);   // voce 797
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addMenu (sub);
   }
 
@@ -497,9 +510,8 @@ void MainWindow::nbmHeardEnrich ()
     }
 }
 
-QString MainWindow::nbmHeardWhere (QString const& call, int km) const
+QString MainWindow::nbmHeardCountry (QString const& call) const
 {
-  if (km >= 0) return QStringLiteral ("%1 km").arg (km);
   auto const country = m_nbmWho && m_nbmWho->countryOf ? m_nbmWho->countryOf (call) : QString {};
   return country.isEmpty () ? QStringLiteral ("—") : country;
 }
@@ -530,7 +542,7 @@ void MainWindow::nbmHeardWindow ()
       m_nbmHeardWin->setProperty ("nbmWindow", true);   // sfondo del tema (vedi NbmTheme)
       m_nbmHeardWin->setAttribute (Qt::WA_StyledBackground);
       m_nbmHeardWin->setWindowTitle (tr ("Stations receiving me (PSK Reporter)"));
-      if (!m_nbmHeardWin->restoreGeometry (m_settings->value ("NBM/Heard/Geometry").toByteArray ())) m_nbmHeardWin->resize (820, 460);
+      bool const placed = m_nbmHeardWin->restoreGeometry (m_settings->value ("NBM/Heard/Geometry").toByteArray ());
       auto * v = new QVBoxLayout {m_nbmHeardWin};
       auto * top = new QHBoxLayout;
       auto * bandBox = new QComboBox {m_nbmHeardWin};
@@ -546,6 +558,13 @@ void MainWindow::nbmHeardWindow ()
                                                tr ("Click to sort by this column; click again to reverse the order."), m_nbmHeardWin};
       tree->setObjectName ("nbmHeardTree");
       tree->restoreLayoutState (m_settings->value ("NBM/Heard/Columns").toByteArray ());
+      // IC8TEM-Claude (29/12, foto di notte): a 820 px «Minuti fa» restava fuori alla prima apertura: larga quanto le colonne,
+      // se lo schermo basta
+      if (!placed)
+        {
+          int const room = (screen () ? screen ()->availableGeometry ().width () : 1024) - 40;
+          m_nbmHeardWin->resize (std::min (room, std::max (820, tree->header ()->length () + 60)), 460);
+        }
       {
         auto const save = [this, tree] {
             m_settings->setValue ("NBM/Heard/Columns", tree->layoutState ());
@@ -645,6 +664,8 @@ void MainWindow::nbmHeardWindow ()
       connect (timer, &QTimer::timeout, m_nbmHeardWin, tick);
       connect (kick, &QTimer::timeout, m_nbmHeardWin, tick);
     }
+  // voce 808: dal pulsante in vista una finestra ridotta a icona deve tornare su, non restare giu'
+  if (m_nbmHeardWin->isMinimized ()) m_nbmHeardWin->setWindowState (m_nbmHeardWin->windowState () & ~Qt::WindowMinimized);
   m_nbmHeardWin->show ();
   m_nbmHeardWin->raise ();
   m_nbmHeardWin->activateWindow ();

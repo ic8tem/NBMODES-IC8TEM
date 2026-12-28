@@ -3341,8 +3341,16 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <translation>JT65 lõpetab pärast nii mitut dekodeeringut ühes perioodis (nagu MSHV «Max decoded signals»): aeglastel arvutitel jõuab dekooder õigeks ajaks valmis. Kõik = piiranguta</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Kasuta ka teise programmi ADIF-i (ainult lugemiseks)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Kasuta ka teise programmi ADIF-i</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Lisa ka sinna minu uued QSO-d</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Iga NBMODESiga tehtud uus QSO lisatakse ka selle faili lõppu (WSJT-X-i, JTDX-i või MSHV logi). Seal juba olevat ei muudeta kunagi ja enne hoitakse failist koopia. Teine programm näitab neid QSO-sid pärast taaskäivitamist.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3375,6 +3383,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Kui FT4 dekodeering saabub pärast sinu Tx-perioodi algust. Märkimata (vaikimisi): Tx algab kuni 1,8 s pärast perioodi algust, hiljem ootab see sinu järgmist Tx-perioodi, 15 s hiljem. Märgitud: Tx algab kuni umbes 2,3 s pärast algust (pikema Tx viivituse korral veidi vähem). Sõnumi algus puudub: DX, kes kuuleb sind hästi, võib selle siiski dekodeerida, nõrk ehk mitte. Nii saadetud RR73 või 73 korratakse järgmisel Tx-perioodil tervikuna.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Saada QSO-d LoTW-sse automaatselt</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO-d allkirjastab TQSL ja need saadetakse koos, kõige rohkem kord 30 minuti jooksul. Ebaõnnestumisel ilmub hoiatus ja QSO-d jäävad järjekorda</translation>
     </message>
 </context>
 <context>
@@ -3892,6 +3908,14 @@ Viga: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>See rida on eelmisest profiilist: võetakse ainult kutsung, midagi ei saadeta eetrisse.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; on pikk kutsung, mida pole veel tervikuna vastu võetud. Sageduse järgi ei saa öelda, kes see on.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; võib olla %1, mis võeti tervikuna vastu sagedusel %2 Hz kell %3. Ainult vihje sageduse põhjal: seda ei kasutata kunagi kutsumiseks ega logimiseks.</translation>
     </message>
 </context>
 <context>
@@ -7137,6 +7161,184 @@ Viga: %2 - %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Skedi sagedus MHz-ides, Doppleri lisab NBMODES (nt 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Ootel koopiat ei saa eemaldada: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Logi token…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Logi token</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Süsteemi võtmehoidja puudub: Club Logi tokenit ei saa hoida</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Loo token aadressil clublog.org, Settings › API, ja kleebi see siia (algab cl_). See asendab e-posti, parooli ja API võtme ning on sama token, mida kasutatakse DXCC oleku jaoks.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Token on juba salvestatud. Jäta väli tühjaks, et see eemaldada ja naasta e-posti, parooli ja API võtme juurde.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Jäta väli tühjaks, et kasutada e-posti, parooli ja API võtit nagu varem.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Logi token eemaldatud</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>See ei paista olevat Club Logi token: see peab algama cl_ ja olema tühikuteta.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Logi token salvestatud süsteemi võtmehoidjasse</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Logi tokenit ei õnnestunud salvestada</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: üleslaadimine ebaõnnestus</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Automaatne üleslaadimine LoTW-sse ebaõnnestus.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Saada QSO-d LoTW-sse automaatselt (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Täielik koopia ühes failis…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Taasta täielik koopia…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Täielik koopia</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Täielik koopia ühes failis</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Taasta täielik koopia</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Täielik koopia (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Täielikku koopiat ei taastatud: %1.
+
+Seaded ja logi on endised.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Täieliku koopia seaded, logi ja loendid on tagasi (faile: %1).
+
+Enne saatmist kontrolli Seadetes raadiot, porte ja helikaarti: teises arvutis võivad neil olla teised nimed. Paroole, võtmeid ja tokeneid koopias ei ole: sisesta need uuesti.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>Logisse jäid alles ainult selles arvutis olnud QSO-d: %1.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Varasemad failid on asukohas %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Täieliku koopia kirjutamine…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Täielikku koopiat ei tehtud: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Täielik koopia on valmis:
+%1
+
+Paigalda teise arvutisse NBMODES ja vali Fail › Taasta täielik koopia.
+
+See sisaldab isikuandmeid (kutsung, lokaator, kontaktid, logi, seaded): ära jaga seda. Paroole, võtmeid ja tokeneid selles ei ole.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Mõned QSO-d ootavad veel saatmist võrgulogidesse: need jäävad sellesse arvutisse, lase need ära saata, enne kui sellest loobud.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Täielik koopia juba ootab järgmist käivitust. Kas unustada see ja jätta alles praegused seaded ja logi?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Täieliku koopia kontrollimine…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Seda faili ei saa kasutada: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Kas taastada täielik koopia kuupäevaga %1 (faile: %2)?
+
+Selle arvuti seaded ja loendid asendatakse. QSO-d, mis on ainult selle arvuti logis, jäävad alles ning varasemad failid pannakse eraldi kausta.
+
+NBMODES sulgub nüüd: ava see uuesti ja kõik on olemas.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Sulge NBMODES ja taasta</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Koopiat ei saa andmekausta kirjutada: midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Tärn asendab suvalisi märke: K1* peidab kõik kutsungid, mis algavad K1-ga, *XYZ need, mis lõpevad XYZ-ga. Vaja on vähemalt kahte tähte või numbrit.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: liiga lai, peidaks peaaegu kõik. Kirjuta koos tärniga vähemalt kaks tähte või numbrit.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -21637,9 +21839,9 @@ Kuni fail pole tagasi, dekodeerimine ei käivitu.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Jaamad, mis said sind viimase %2 minuti jooksul bändil %1 vastu, PSK Reporteri järgi (uuendatud kell %3 UTC).
-kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku loendi.</translation>
+kutsung, SNR dB-des, kaugus või riik, asimuut, mitu minutit tagasi. ⧉ avab täieliku loendi.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
@@ -22481,6 +22683,22 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <translation>%1 ei saa lugeda. NBMODES jätkab oma logiga ja proovib ise uuesti.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 ei lõpe tervikliku QSO-ga: sinna ei kirjutata midagi.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Failist %1 ei õnnestunud koopiat teha: sinna ei kirjutata midagi.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Faili %1 ei saa praegu kirjutada.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Sinu uued QSO-d on NBMODESi logis kindlas kohas: need lisatakse sellesse faili hiljem.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 ei sisalda loetavat logi. NBMODES jätkab oma logiga.</translation>
     </message>
@@ -22643,6 +22861,82 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
     <message>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Näita Otsitud jaamu ka Rx sageduse aknas (ainult kuvamine)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klõps: sisse; uus klõps: välja. Paremklõps: SuperFox sisse või välja.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>uus USA osariik</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>ainult %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>raadio muutis ise sagedust</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Raadio muutis ise sagedust</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Raadio muutis ise sagedust: %1 → %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Seda muutis SDR-i draiver. NBMODES peatas saate, ei muuda enam SDR-i sagedust ja viib raadio tagasi sagedusele %1 MHz. Kui teine kanal jääb tummaks, lülita topeltkuulamine välja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Seda muutis SDR-i draiver. NBMODES peatas saate ega muuda enam SDR-i sagedust.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES ei palunud seda ja peatas saate. Kontrolli, kas mõni teine programm juhib raadiot.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Tugipakett salvestatakse siia:
+%1
+«Teata…» avab e-kirja IC8TEM-ile: lisa pakett manusesse ja saada kiri ära.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Teata…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Ära mind enam peata</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Kuni NBMODES suletakse</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Lisa see fail manusesse: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>E-posti programmi pole: saada pakett aadressile ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24270,6 +24564,22 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>joonistab CPU (Auto macOS-il)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>uus USA osariik %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>uus ruut %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>uus USA osariik sagedusalal: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>minu loendis: %1</translation>
     </message>
 </context>
 <context>
@@ -30712,6 +31022,34 @@ Kahjustatud fail on säilitatud nimega:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Väike boonus tugevnevatele, miinus nõrgenevatele (SNR-i trend)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>USA osariik</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Ruut</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>pole kunagi töötatud</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>ainult need (tühi = kõik)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Tundmatu: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Osariik saadakse lokaatorist nagu logis. Kui ruut asub mitmes osariigis, siis sel põhjusel jaama ei kutsuta.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Eralda komadega. Kui siia on midagi kirjutatud, kutsutakse ainult nende osariikide või ruutude jaamu; prioriteetne järjekord ja minu kutsujad ei muutu.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31475,6 +31813,22 @@ PTT käib CAT kaudu.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL-i viga %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>fail vastu võetud, Club Log töötleb selle mõne minuti jooksul</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>samad QSO-d saadeti juba viimastel päevadel</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>liiga palju üleslaadimisi: oota %1 minutit ja proovi uuesti</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>kutsung puudub</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31522,6 +31876,18 @@ PTT käib CAT kaudu.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log lükkas tagasi kutsungi %1 QSO-d: kontrolli, kas kutsung on sinu kontol, või mandaate (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>Seadetes puudub sinu kutsung</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>token lükati tagasi, kasutatakse e-posti ja parooli: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>see on «Test mode» token, midagi ei logita: loo tavaline</translation>
     </message>
 </context>
 <context>
@@ -39689,8 +40055,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Dekodeerib kogu EME lõigu korraga: vali SDR ja sagedusala, siis avaneb MAP65 või QMAP juba seadistatult.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Kasutab teise programmi logi «varem töötatud» jaoks: faili ainult loetakse, midagi ei kopeerita.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Kasutab teise programmi logi «varem töötatud» jaoks.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -39723,6 +40089,22 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Kui kiiresti signaal iga lennuki ülelennu ajal nihkub ja millist Max Drifti Q65 vajab.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Club Logis loodud token: asendab e-posti, parooli ja API võtme.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL allkirjastab QSO-d ja saadab need koos LoTW-sse, kõige rohkem kord 30 minuti jooksul. Ebaõnnestumisel hoiatus.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Paneb seaded, logi ja loendid ühte faili, et need teise arvutisse viia. Paroole ei lisata.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Taastab järgmisel käivitusel seaded, logi ja loendid täielikust koopiast.</translation>
     </message>
 </context>
 <context>
@@ -40970,6 +41352,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplikaatideta.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Sinu uued QSO-d lisatakse ka selle faili lõppu.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Seda küsitakse ainult üks kord. Leiad selle uuesti menüüst Fail › Logi ja jaotisest Seaded › Logi ja LoTW.</translation>
     </message>
@@ -41610,6 +41996,88 @@ NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded s�
     <message>
         <source>Restore Defaults</source>
         <translation>Taasta vaikeväärtused</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>TQSL-i jaama asukoht puudub</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL jättis vahele sertifikaadi kuupäevadest väljapoole jäävad QSO-d: %1. Need on alles asukohas %2: saada need pärast sertifikaadi uuendamist käsitsi.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL ei lõpetanud 5 minutiga: võib-olla küsib sertifikaat parooli</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO jaamaga %1 ei saadetud LoTW-sse: TQSL-i jaama asukoht on kutsungile %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL-i ei leitud</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>ajutist faili ei saa kirjutada</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL-i viga %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>Allkirjastatud ja LoTW-sse saadetud QSO-sid: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL jättis mõned QSO-d vahele (juba saadetud või väljaspool sertifikaadi kuupäevi)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO-d jäävad järjekorda ja NBMODES proovib ise uuesti.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO-d jäävad järjekorda: need saadetakse uuesti, kui lülitad valiku välja ja sisse, või järgmisel käivitusel.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>seadete faili ei saa lugeda</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 ei saa lugeda</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>faili ei saa kirjutada</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>see ei ole NBMODESi tehtud täielik koopia või on see rikutud</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>faili ei saa lugeda</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 ei saa kopeerida</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 ei saa kirjutada</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>seadeid ei saa kirjutada</translation>
     </message>
 </context>
 </TS>

@@ -3374,8 +3374,16 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
         <translation>JT65 se po tomto počtu dekódování v jedné periodě zastaví (jako „Max decoded signals“ v MSHV): na pomalých počítačích pak dekodér stihne skončit. Vše = bez omezení</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Používat také ADIF jiného programu (jen ke čtení)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Používat také ADIF jiného programu</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Přidávat tam i moje nová QSO</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Každé nové QSO navázané v NBMODES se přidá také na konec toho souboru (log WSJT-X, JTDX nebo MSHV). To, co už v něm je, se nikdy nemění, a nejdřív se uloží kopie souboru. Druhý program tato QSO ukáže po restartu.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3410,6 +3418,14 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Když dekódování FT4 přijde až po začátku vaší periody TX. Nezaškrtnuto (výchozí): TX začne do 1,8 s od začátku periody, později čeká na vaši další periodu TX, o 15 s později. Zaškrtnuto: TX začne asi do 2,3 s (o něco méně při delším zpoždění TX). Začátek zprávy chybí: DX, který vás slyší dobře, ji přesto dekóduje, slabý nemusí. Takto odeslané RR73 nebo 73 se v další periodě TX zopakuje celé.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Posílat QSO do LoTW automaticky</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO podepíše TQSL a odešlou se najednou, nejvýše jednou za 30 minut. Při neúspěchu se zobrazí varování a QSO zůstanou ve frontě</translation>
     </message>
 </context>
 <context>
@@ -3872,6 +3888,14 @@ Chyba: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Podezřelý řádek: v textových režimech meteor scatter (bez kontroly chyb) je řádek s méně než dvěma značkami často jen šum. Je jen označen, nikdy odstraněn: před odpovědí ho zkontrolujte.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; je dlouhá volací značka, která ještě nebyla zachycena celá. Z frekvence nelze říct, o koho jde.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; může být %1, zachycená celá na %2 Hz v %3. Jen náznak podle frekvence: nikdy se nepoužije k volání ani k zápisu do deníku.</translation>
     </message>
 </context>
 <context>
@@ -7051,6 +7075,184 @@ Chyba: %2 - %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Kmitočet skedu v MHz, Doppler přidá NBMODES (např. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Čekající kopii nelze odstranit: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Token Club Logu…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Token Club Logu</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Chybí systémová klíčenka: token Club Logu nelze uchovat</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Vytvořte token na clublog.org, Settings › API, a vložte ho sem (začíná cl_). Nahrazuje e-mail, heslo i klíč API a je to stejný token, který se používá pro stav DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Token už je uložen. Nechte pole prázdné, chcete-li ho odstranit a vrátit se k e-mailu, heslu a klíči API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Nechte pole prázdné, chcete-li jako dosud používat e-mail, heslo a klíč API.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Token Club Logu odstraněn</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Tohle nevypadá jako token Club Logu: musí začínat cl_ a nesmí obsahovat mezery.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Token Club Logu uložen do systémové klíčenky</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Token Club Logu se nepodařilo uložit</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: odeslání se nezdařilo</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Automatické odeslání do LoTW se nezdařilo.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Posílat QSO do LoTW automaticky (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Úplná kopie v jednom souboru…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Obnovit úplnou kopii…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Úplná kopie</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Úplná kopie v jednom souboru</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Obnovit úplnou kopii</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Úplná kopie (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Úplná kopie nebyla obnovena: %1.
+
+Nastavení a deník zůstaly jako předtím.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Nastavení, deník a seznamy z úplné kopie jsou zpět (souborů: %1).
+
+Před vysíláním zkontrolujte v Nastavení rádio, porty a zvukovou kartu: na jiném počítači se mohou jmenovat jinak. Hesla, klíče a tokeny v kopii nejsou: zadejte je znovu.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>V deníku zůstala QSO, která byla jen na tomto počítači: %1.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Předchozí soubory jsou v %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Zapisuji úplnou kopii…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Úplná kopie nebyla vytvořena: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Úplná kopie je připravena:
+%1
+
+Na druhém počítači nainstalujte NBMODES a potom Soubor › Obnovit úplnou kopii.
+
+Obsahuje osobní údaje (volací značku, lokátor, kontakty, deník, nastavení): nesdílejte ji. Hesla, klíče a tokeny v ní nejsou.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Některá QSO ještě čekají na odeslání do online deníků: zůstávají na tomto počítači, nechte je odeslat, než ho opustíte.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Na příští spuštění už čeká úplná kopie. Zapomenout ji a ponechat současné nastavení a deník?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Kontroluji úplnou kopii…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Tento soubor nelze použít: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Obnovit úplnou kopii z %1 (souborů: %2)?
+
+Nastavení a seznamy tohoto počítače budou nahrazeny. QSO, která jsou jen v deníku tohoto počítače, zůstanou a předchozí soubory se uloží do vlastní složky.
+
+NBMODES se teď zavře: otevřete ho znovu a vše tam najdete.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Zavřít NBMODES a obnovit ji</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Kopii nelze zapsat do datové složky: nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Hvězdička zastupuje libovolné znaky: K1* skryje každou značku začínající na K1, *XYZ ty končící na XYZ. Jsou potřeba alespoň dvě písmena nebo číslice.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: příliš široké, skrylo by skoro všechny. Spolu s hvězdičkou napište alespoň dvě písmena nebo číslice.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -21936,9 +22138,9 @@ Nyní nejlepší pro sporadické meteory: strana %9 = HOT %10. Posláno rotátor
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stanice, které vás podle PSK Reporteru přijaly na %1 za posledních %2 minut (aktualizováno %3 UTC).
-Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře celý seznam.</translation>
+Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ otevře celý seznam.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22056,6 +22258,22 @@ Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře ce
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>%1 nelze přečíst. NBMODES pokračuje se svým logem a sám to zkouší znovu.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nekončí úplným QSO: nic se tam nezapisuje.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Kopii %1 se nepodařilo vytvořit: nic se tam nezapisuje.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Do %1 teď nelze zapisovat.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Vaše nová QSO jsou bezpečně v logu NBMODES: do toho souboru se přidají později.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22517,6 +22735,82 @@ Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře ce
     <message>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Zobrazovat hledané stanice také v okně Frekvence Rx (jen zobrazení)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Kliknutí: zapnout; další kliknutí: vypnout. Pravé tlačítko: zapnout nebo vypnout SuperFox.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>nový stát USA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>jen v %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>rádio se samo přeladilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Rádio se samo přeladilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Rádio se samo přeladilo z %1 na %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Přelaďoval ho ovladač SDR. NBMODES zastavil vysílání, SDR už nepřelaďuje a vrací rádio na %1 MHz. Pokud druhý kanál zůstane němý, vypněte dvojitý poslech.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Přelaďoval ho ovladač SDR. NBMODES zastavil vysílání a SDR už nepřelaďuje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES o to nežádal a zastavil vysílání. Zkontrolujte, zda rádio neovládá jiný program.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Balíček pro podporu se ukládá do:
+%1
+«Nahlásit…» otevře e-mail pro IC8TEM: přiložte balíček a odešlete ho.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Nahlásit…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Už mě nezastavovat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Do ukončení NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Přiložte tento soubor: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Žádný e-mailový program: pošlete balíček na ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24140,6 +24434,22 @@ Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře ce
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC nepotvrzeno na LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nový stát USA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nový čtverec %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nový stát USA na pásmu: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>v mém seznamu: %1</translation>
     </message>
 </context>
 <context>
@@ -30355,6 +30665,34 @@ Poškozený soubor je uložen jako:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Malý bonus tomu, kdo zesiluje, malus tomu, kdo slábne (trend SNR)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>Stát USA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Čtverec</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nikdy nenavázáno</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>jen tyto (prázdné = vše)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nerozpoznáno: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Stát se určuje z lokátoru, stejně jako v deníku. Leží-li čtverec ve více státech, stanice se z tohoto důvodu nevolá.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Oddělujte čárkami. Je-li zde něco zapsáno, volají se jen stanice v těchto státech nebo čtvercích; prioritní fronta a ti, kdo volají mě, se nemění.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31118,6 +31456,22 @@ PTT jde přes CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>Chyba TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>soubor přijat, Club Log ho zpracuje během několika minut</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>stejná QSO už byla v posledních dnech odeslána</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>příliš mnoho odeslání: počkejte %1 minut a zkuste to znovu</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>chybí volací značka</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31165,6 +31519,18 @@ PTT jde přes CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log odmítl QSO značky %1: zkontrolujte, že značka je ve vašem účtu, nebo přihlašovací údaje (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>v Nastavení chybí vaše volací značka</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>token odmítnut, použijí se e-mail a heslo: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>toto je token „Test mode“, nic nezaznamená: vytvořte běžný</translation>
     </message>
 </context>
 <context>
@@ -36357,8 +36723,8 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <translation>Zobrazí nebo skryje kartu Multi Answer. Multi Answer zůstane zapnutý nebo vypnutý, jak je.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Použije log jiného programu pro „již navázané“: soubor se jen čte, nic se nekopíruje.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Použije log jiného programu pro „již navázané“.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36379,6 +36745,22 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Jak rychle se signál posouvá při každém přeletu letadla a jaký Max Drift potřebuje Q65.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Token, který vytvoříte v Club Logu: nahrazuje e-mail, heslo i klíč API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL podepíše QSO a pošle je do LoTW najednou, nejvýše jednou za 30 minut. Při neúspěchu se zobrazí varování.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Uloží nastavení, deník a seznamy do jednoho souboru pro přenos na jiný počítač. Hesla se nezahrnují.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Obnoví nastavení, deník a seznamy z úplné kopie při příštím spuštění.</translation>
     </message>
 </context>
 <context>
@@ -41121,6 +41503,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Importovat: jeho QSO se jednou zkopírují do logu NBMODES, bez duplicit.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Vaše nová QSO se přidávají také na konec tohoto souboru.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Tato otázka se položí jen jednou. Najdete ji znovu v Soubor › Log a v Nastavení › Log a LoTW.</translation>
     </message>
@@ -41167,6 +41553,88 @@ Importovat: jeho QSO se jednou zkopírují do logu NBMODES, bez duplicit.</trans
     <message>
         <source>In use now.</source>
         <translation>Právě se používá.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>chybí stanoviště stanice v TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL přeskočil QSO mimo období platnosti certifikátu: %1. Jsou uložena v %2: po obnovení certifikátu je pošlete ručně.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL neskončil do 5 minut: certifikát možná vyžaduje heslo</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO s %1 nebylo odesláno do LoTW: stanoviště stanice v TQSL je pro %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL nenalezen</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>nelze zapsat dočasný soubor</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>chyba TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>Podepsáno a odesláno do LoTW QSO: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL některá QSO přeskočil (už odeslaná nebo mimo období platnosti certifikátu)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO zůstávají ve frontě a NBMODES to zkusí znovu sám.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO zůstávají ve frontě: odešlou se znovu, až volbu vypnete a zapnete, nebo při příštím spuštění.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>soubor s nastavením nelze přečíst</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 nelze přečíst</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>soubor nelze zapsat</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>toto není úplná kopie vytvořená programem NBMODES, nebo je poškozená</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>soubor nelze přečíst</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 nelze zkopírovat</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 nelze zapsat</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>nastavení nelze zapsat</translation>
     </message>
 </context>
 </TS>

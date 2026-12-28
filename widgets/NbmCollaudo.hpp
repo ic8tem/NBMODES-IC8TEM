@@ -31,7 +31,8 @@ namespace nbm
     explicit ZipWriter (QString const& path);
     ~ZipWriter ();
     bool isOpen () const;
-    bool add (QString const& name, QByteArray const& data);
+    // store: senza compressione (voce 798: l'indice della copia completa, che si legge per primo)
+    bool add (QString const& name, QByteArray const& data, bool store = false);
     bool close ();
 
   private:

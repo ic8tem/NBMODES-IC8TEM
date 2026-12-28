@@ -65,6 +65,7 @@ namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class Mshv
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 #include "NbmSensAuto.hpp"   // voce 746
+#include "NbmRadioGuard.hpp"   // voce 810
 #include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
 #include "widgets/NbmFt8Light.hpp"   // voce 742
 
@@ -187,7 +188,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
-namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
+namespace nbm {class LotwAuto; class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
@@ -1584,6 +1585,15 @@ private:
   QMenu * m_nbmDxpedMenu {nullptr};
   QPointer<QToolButton> m_nbmDxpedHeaderBtn;
   QPointer<QToolButton> m_nbmDxpedBarBtn;
+  // IC8TEM-Claude (28/12, voce 801, IU1TKT): i pulsanti H e SH, sempre in vista. Una coppia per posto, una sola visibile:
+  // barra blu (normale), griglia dei comandi (JTDX), riga dei secondi (compatta, 1024, MSHV, e dove la barra blu non c'e')
+  QWidget * nbmDxpedMakePair (QWidget * parent, char const * name);
+  void nbmDxpedPairsSync ();      // stato, blocco e colori: tocca i pulsanti solo se cambia qualcosa
+  void nbmDxpedPairsPlace ();     // quale coppia si vede
+  void nbmDxpedRightClick ();     // tasto destro su H: SuperFox si' o no
+  QList<QPointer<QWidget>> m_nbmDxpedPairs;
+  QPointer<QWidget> m_nbmDxpedHeaderPair;
+  bool m_nbmDxpedShort {false};   // pulsante Fox/Hound corto nella barra blu stretta
   int m_nbmDxpedShown {-1};       // ultima scelta mostrata: un cambio spegne Abilita TX
   bool m_nbmDxpedNoAsk {false};   // solo prova a vista (--test-mode): senza domande di conferma
   // voce 445 (16/12, IC8TEM: «C: MA spenta col Fox»): Multi Answer spenta dal Fox/SuperFox, torna con l'FT8 normale
@@ -2050,6 +2060,14 @@ private:
   void nbmMsRxTxToDisplay ();                        // 234
   void nbmLogDailyCopy ();                           // 223
   void nbmSettingsExport ();
+  // voci 796-798 (mainwindow_v796.cpp)
+  void nbmClubLogToken ();
+  void nbmLotwInstall (QMenu * menu);
+  void nbmLotwSubmit (QString const& adif, QString const& call);
+  void nbmLotwSetup ();
+  void nbmFullCopyInstall ();
+  void nbmFullCopyCreate ();
+  void nbmFullCopyRestore ();
   void nbmSettingsImport ();
   void nbmPowerWarnFeed (Transceiver::TransceiverState const& s);   // 224
   void nbmDupeWarn (QString const& dxBefore);      // 229
@@ -2255,13 +2273,14 @@ private:
   // IC8TEM-Claude (18/12, voce 503, IU1DOF): «Chi mi riceve», le stazioni che mi hanno ricevuto secondo PSK Reporter, nella
   // scheda Multi Answer spenta della vista compatta e in una finestra a parte (dati gia' scaricati: nbm_heard_list.hpp)
   void nbmHeardEnrich ();                       // banda e distanza delle ricezioni nuove (una volta per risposta)
-  QString nbmHeardWhere (QString const& call, int km) const;   // «1234 km» o il paese
+  QString nbmHeardCountry (QString const& call) const;   // il paese di chi non ha il locatore, «—» se non e' noto
   void nbmHeardWindow ();
   void nbmRefreshCompactHeard (bool want, bool force);
   QPointer<QWidget> m_nbmHeardWin;
   nbm::TropoAlert * m_nbmTropo {nullptr};
   QPointer<nbm::Rotator> m_nbmRotator;
   QPointer<nbm::LogUpload> m_nbmLogUpload;
+  QPointer<nbm::LotwAuto> m_nbmLotwAuto;   // voce 797
   QPointer<nbm::wavelog::Queue> m_nbmWavelogQueue;   // IC8TEM-Claude (10/12, voce 203): QSO a Wavelog in coda
   QPointer<nbm::LogBatchUpload> m_nbmBatchUpload;   // IC8TEM-Claude (7/12, voce 57)
   int m_nbmRotorAz {-1};
@@ -2623,6 +2642,34 @@ private:
   void nbmUdpLogOwn (QByteArray const& adif);
   void nbmUdpLogUpload (nbm::udplog::Qso const& q);   // QRZ, Club Log, Cloudlog, eQSL
   void nbmAdifOut (QByteArray const& adif);
+  // voce 810 (widgets/mainwindow_v810.cpp): paracadute, la radio che si sposta da sola
+  nbm::RadioGuard m_nbmRadioGuard;
+  QPointer<QMessageBox> m_nbmRadioGuardBox;
+  Frequency m_nbmGuardAsked {0};    // ultima frequenza chiesta alla radio
+  Frequency m_nbmGuardBackTo {0};   // ritorno in corso: dove, da dove, quale
+  Frequency m_nbmGuardAway {0};
+  unsigned m_nbmGuardSeq {0};
+  int m_nbmGuardBacks {0};          // ritorni in un minuto, al piu' tre
+  qint64 m_nbmGuardBackMs {0};
+  bool m_nbmGuardIgnore {false};    // l'operatore non vuole piu' avvisi in questa sessione
+  QString m_nbmGuardZip;            // pacchetto preparato, uno per sessione
+  void nbmRadioGuardSetup ();
+  void nbmRadioGuardRead (qint64 hz, bool tx);
+  void nbmRadioGuardAct (nbm::RadioGuard::Event const& e, Frequency back);
+  void nbmRadioGuardBack (unsigned seq, int attempt);
+  void nbmRadioGuardPackage (QPushButton * report);
+  bool m_nbmGuardZipDone {false};
+  QString nbmRadioGuardZip ();
+  void nbmRadioGuardMail (QString const& what);
+  void nbmRadioGuardCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_radio_guard)
+  // voce 805 (IZ8ESX, widgets/mainwindow_v805.cpp): i miei QSO nuovi anche in fondo all'ADIF dell'altro programma
+  struct NbmOtherAdif;
+  std::shared_ptr<NbmOtherAdif> m_nbmOtherAdif;   // vuoto finche' non serve
+  QString nbmOtherAdifQueue () const;
+  void nbmOtherAdifQso (QByteArray const& adif, QString const& myCall);
+  void nbmOtherAdifFlush (QString const& target);
+  void nbmOtherAdifStart ();
+  void nbmOtherAdifClose ();
   // voce 770 (DK5EW, widgets/mainwindow_v770.cpp): dopo il QSO si torna al CQ, a scelta (spento di serie)
   QAction * nbmCqAfterQsoAction ();
   void nbmQsoDoneCqSent ();
@@ -2776,7 +2823,10 @@ private:
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);
+  bool nbmFilterPasses (DecodedText const&);              // paesi, quadrati, continenti, «solo nuovi», «passa sempre»
   bool nbmFilterAlwaysShown (DecodedText const&) const;   // per me o del DX in corso
+  bool nbmDxQsoOpen () const;                             // voce 803: il QSO col DX della casella e' in corso
+  bool nbmFilterAlwaysInView (DecodedText const&) const;  // voce 803: per me o del DX; chi chiama il DX solo a QSO in corso
   bool nbmFreeTextInQso (DecodedText const&) const;       // testo libero con un DX in corso: puo' essere suo
   bool nbmFilterHides (DecodedText const&);               // voce 576: la finestra Filtri toglie la riga dalla vista
   bool nbmCqOnlyHides (DecodedText const&) const;         // «CQ/73» toglie la riga da Attivita' di banda

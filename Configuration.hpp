@@ -20,7 +20,7 @@
 #include "Transceiver/Transceiver.hpp"
 #include "Network/CloudlogConfiguration.hpp"
 #include "logbook/HistoryFolder.hpp"
-#include "logbook/NbmOtherAdif.hpp"   // voce 560
+#include "logbook/NbmOtherAdifAppend.hpp"   // voci 560 e 805
 
 // Qt 5 moc generates unqualified argument names for these value types.
 using TxSessionId = TxEvidence::TxSessionId;
@@ -365,6 +365,8 @@ public:
   // La modifica dal menu si salva e vale subito, come l'OK delle Impostazioni.
   nbm::otheradif::State nbm_other_adif () const;
   void nbm_set_other_adif (bool on, QString const& path);
+  // voce 805 (IZ8ESX): file dell'altro programma in cui aggiungere i QSO fatti con questo nominativo; vuoto = nessuno, di serie
+  QString nbm_other_adif_append (QString const& call) const;
   void set_worked_before_status (QString const& status, QString const& errors);
   bool highlight_only_fields () const;
   bool include_WAE_entities () const;
@@ -709,6 +711,11 @@ public:
 
   // signals a change in one of the TransceiverState members
   Q_SIGNAL void transceiver_update (Transceiver::TransceiverState const&) const;
+  // IC8TEM-Claude (28/12, voce 810): frequenze vere della radio, senza transverter ne' correzioni, per il paracadute. Quella
+  // mandata (rx: dov'e' la ricezione in quel momento) e quella letta. La lettura esce prima di frequency_observation: chi la
+  // riceve risponde subito con la TX dello split, e la frequenza sbagliata sembrerebbe chiesta da noi
+  Q_SIGNAL void transceiver_commanded (qint64 hz, bool tx, qint64 rx) const;
+  Q_SIGNAL void transceiver_read (qint64 rx, bool ptt) const;
   // NBMODES (voce 47): potenza RF letta dalla radio; available = false se la radio non la offre via CAT
   Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;
   // IC8TEM-Claude (17/12, voce 485): collegamento TCI perso / tornato, la radio resta aperta (MainWindow: avviso, niente TX)

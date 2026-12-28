@@ -6,12 +6,19 @@
 #include <QComboBox>
 #include <QDateTime>
 #include <QEvent>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLineEdit>
+#include <QRegularExpression>
+#include <QScreen>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSettings>
 #include <QSpinBox>
 #include <QToolButton>
 #include <QVBoxLayout>
+#include <QWindow>
 
 #include <cmath>
 
@@ -25,6 +32,13 @@ namespace nbm
     queue = s->value ("Queue").toStringList ();
     newDxcc = s->value ("NewDxcc", newDxcc).toBool ();
     newGridBand = s->value ("NewGridBand", newGridBand).toBool ();
+    // voce 804: chiavi nuove; chi aggiorna non le ha e resta tutto spento
+    newState = s->value ("NewState", newState).toBool ();
+    newStateBand = s->value ("NewStateBand", newStateBand).toBool ();
+    newGrid = s->value ("NewGrid", newGrid).toBool ();
+    newGridOnBand = s->value ("NewGridOnBand", newGridOnBand).toBool ();
+    onlyStates = parseHuntStates (s->value ("OnlyStates").toStringList ().join (' '));
+    onlyGrids = parseHuntGrids (s->value ("OnlyGrids").toStringList ().join (' '));
     lotwOnly = s->value ("LotwOnly", lotwOnly).toBool ();
     lotwUnconfirmed = s->value ("LotwUnconfirmed", lotwUnconfirmed).toBool ();
     pskFirst = s->value ("PskFirst", pskFirst).toBool ();
@@ -57,6 +71,12 @@ namespace nbm
     s->setValue ("Queue", queue);
     s->setValue ("NewDxcc", newDxcc);
     s->setValue ("NewGridBand", newGridBand);
+    s->setValue ("NewState", newState);   // voce 804
+    s->setValue ("NewStateBand", newStateBand);
+    s->setValue ("NewGrid", newGrid);
+    s->setValue ("NewGridOnBand", newGridOnBand);
+    s->setValue ("OnlyStates", onlyStates);
+    s->setValue ("OnlyGrids", onlyGrids);
     s->setValue ("LotwOnly", lotwOnly);
     s->setValue ("LotwUnconfirmed", lotwUnconfirmed);
     s->setValue ("PskFirst", pskFirst);
@@ -102,6 +122,38 @@ namespace nbm
     return int (std::acos (qBound (-1.0, c, 1.0)) * 6371.0 + 0.5);
   }
 
+  namespace
+  {
+    template <typename Accept>
+    QStringList parseHuntList (QString const& text, QStringList * bad, Accept accept)
+    {
+      static QRegularExpression const separators {QStringLiteral ("[\\s,;]+")};
+      QStringList out;
+      for (auto const& word : text.toUpper ().split (separators, Qt::SkipEmptyParts))
+        {
+          QString const item = accept (word);
+          if (item.isEmpty ()) {if (bad) *bad << word;}
+          else if (!out.contains (item)) out << item;
+        }
+      return out;
+    }
+  }
+
+  QStringList parseHuntStates (QString const& text, QStringList * bad)
+  {
+    // le sigle di due lettere di state_data.bin (JTDX): 50 stati e DC
+    static QStringList const known = QStringLiteral (
+      "AK AL AR AZ CA CO CT DC DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR "
+      "PA RI SC SD TN TX UT VA VT WA WI WV WY").split (' ');
+    return parseHuntList (text, bad, [] (QString const& w) {return known.contains (w) ? w : QString {};});
+  }
+
+  QStringList parseHuntGrids (QString const& text, QStringList * bad)
+  {
+    static QRegularExpression const locator {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2})?$")};
+    return parseHuntList (text, bad, [] (QString const& w) {return locator.match (w).hasMatch () ? w.left (4) : QString {};});
+  }
+
   int huntScore (HuntSettings const& s, HuntCandidate const& c, QString * reason)
   {
     if (c.call.isEmpty ()) return -1;
@@ -140,8 +192,31 @@ namespace nbm
         if (!s.myContinent.isEmpty () && c.continent == s.myContinent) return -1;
       }
     else if (s.continents != "*" && !s.continents.split (' ', Qt::SkipEmptyParts).contains (c.continent)) return -1;
+    // IC8TEM-Claude (28/12, voce 804, IZ8ESX Davide: «se lo metto in attesa di nuovi stati o nuovi grid me li chiama
+    // lui?»). Un elenco scritto restringe la Caccia: si chiama solo chi sta in uno di quegli stati o quadrati
+    bool const inStates = !c.state.isEmpty () && s.onlyStates.contains (c.state);
+    bool const inGrids = !c.grid.isEmpty () && s.onlyGrids.contains (c.grid);
+    if (!(s.onlyStates.isEmpty () && s.onlyGrids.isEmpty ()) && !inStates && !inGrids) return -1;
+    // con una casella accesa conta la novita'; senza caselle basta essere nell'elenco
+    bool const stateEver = s.newState && c.newState && !c.state.isEmpty ();
+    bool const stateBand = s.newStateBand && c.newStateBand && !c.state.isEmpty ();
+    bool const gridEver = s.newGrid && c.newGrid && !c.grid.isEmpty ();
+    bool const gridBand = s.newGridOnBand && c.newGridOnBand && !c.grid.isEmpty ();
+    bool const wantedState = inStates && !s.newState && !s.newStateBand;
+    bool const wantedGrid = inGrids && !s.newGrid && !s.newGridOnBand;
+    // Ogni gradino dista almeno 1000: sopra ci stanno PSK Reporter (450) e l'ordine fra pari (al massimo 430, o -50).
+    // Il DXCC nuovo valeva 3000 ed era gia' sopra tutto il resto: a 9000 l'ordine di prima non cambia
     int score = 0;
-    if (s.newDxcc && c.newDxcc) {score += 3000; if (reason) *reason = QObject::tr ("new DXCC");}
+    if (s.newDxcc && c.newDxcc) {score += 9000; if (reason) *reason = QObject::tr ("new DXCC");}
+    else if (stateEver) {score += 8000; if (reason) *reason = QObject::tr ("new US state %1").arg (c.state);}
+    else if (gridEver) {score += 7000; if (reason) *reason = QObject::tr ("new grid %1").arg (c.grid);}
+    else if (stateBand) {score += 6000; if (reason) *reason = QObject::tr ("new US state on the band: %1").arg (c.state);}
+    else if (gridBand) {score += 5000; if (reason) *reason = QObject::tr ("new grid on the band");}
+    else if (wantedState || wantedGrid)
+      {
+        score += 4000;
+        if (reason) *reason = QObject::tr ("in my list: %1").arg (wantedState ? c.state : c.grid);
+      }
     else if (s.newGridBand && (c.newGridBand || c.newCallBand))
       {
         score += c.newGridBand ? 2000 : 1500;
@@ -198,18 +273,33 @@ namespace nbm
   {
     setWindowTitle (tr ("Hunt W&P+"));
     setMinimumWidth (380);
-    auto * v = new QVBoxLayout {this};
-    v->setSpacing (6);
+    // IC8TEM-Claude (28/12, voce 804): la finestra era gia' alta 799 punti, troppo per 1024x768. Righe piu' vicine, due
+    // sezioni affiancate, e se non basta (testi grandi) scorre invece di uscire dallo schermo
+    auto * outer = new QVBoxLayout {this};
+    outer->setContentsMargins (0, 0, 0, 0);
+    auto * scroll = new QScrollArea {this};
+    scroll->setObjectName (QStringLiteral ("nbmHuntScroll"));
+    scroll->setFrameShape (QFrame::NoFrame);
+    scroll->setWidgetResizable (true);
+    outer->addWidget (scroll);
+    auto * body = new QWidget;
+    auto * v = new QVBoxLayout {body};
+    v->setSpacing (3);
     auto * title = new QLabel {tr ("Hunt W&P+"), this};
     QFont tf = title->font (); tf.setBold (true); tf.setPointSizeF (tf.pointSizeF () * 1.15); title->setFont (tf);
-    v->addWidget (title);
     auto * sub = new QLabel {tr ("opens with ⚙ next to the button"), this};
     sub->setObjectName ("nbmMuted");
-    v->addWidget (sub);
+    {
+      auto * row = new QHBoxLayout;
+      row->addWidget (title);
+      row->addWidget (sub);
+      row->addStretch (1);
+      v->addLayout (row);
+    }
     auto section = [&] (QString const& t) {
         auto * l = new QLabel {t.toUpper (), this};
         QFont f = l->font (); f.setBold (true); f.setPointSizeF (f.pointSizeF () * 0.92); l->setFont (f);
-        l->setContentsMargins (0, 8, 0, 0);
+        l->setContentsMargins (0, 5, 0, 0);
         v->addWidget (l);
       };
     auto check = [&] (QString const& t, bool * value, QHBoxLayout * row = nullptr) {
@@ -245,8 +335,52 @@ namespace nbm
     refreshQueue ();
 
     section (tr ("Who to call next (Auto Call Next)"));
-    check (tr ("New DXCC"), &s_->newDxcc);
-    check (tr ("New grid / new band"), &s_->newGridBand);
+    {
+      auto * row = new QHBoxLayout;
+      row->setSpacing (16);
+      check (tr ("New DXCC"), &s_->newDxcc, row);
+      check (tr ("New grid / new band"), &s_->newGridBand, row);
+      row->addStretch (1);
+      v->addLayout (row);
+    }
+    // IC8TEM-Claude (28/12, voce 804, IZ8ESX Davide): stati USA e quadrati, due righe sole per stare a 1024x768
+    {
+      auto * g = new QGridLayout;
+      g->setHorizontalSpacing (8);
+      g->setVerticalSpacing (4);
+      auto line = [&] (int row, QString const& name, QString const& tip, bool * ever, bool * band, QStringList const& only,
+                       QString const& objectName) {
+          auto * l = new QLabel {name, this};
+          l->setToolTip (tip);
+          g->addWidget (l, row, 0);
+          int col = 1;
+          for (auto const& b : {std::make_pair (tr ("never worked"), ever), std::make_pair (tr ("new on the band"), band)})
+            {
+              auto * c = check (b.first, b.second, nullptr);
+              v->removeWidget (c);
+              c->setToolTip (tip);
+              c->setObjectName (objectName + (col == 1 ? QStringLiteral ("Ever") : QStringLiteral ("Band")));
+              g->addWidget (c, row, col++);
+            }
+          auto * e = new QLineEdit {only.join (QStringLiteral (", ")), this};
+          e->setObjectName (objectName + QStringLiteral ("Only"));
+          e->setPlaceholderText (tr ("only these (empty = all)"));
+          e->setToolTip (tr ("Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change."));
+          connect (e, &QLineEdit::editingFinished, this, &HuntDialog::applyLists);
+          g->addWidget (e, row, col);
+          return e;
+        };
+      states_ = line (0, tr ("US state"), tr ("The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason."),
+                      &s_->newState, &s_->newStateBand, s_->onlyStates, QStringLiteral ("nbmHuntState"));
+      grids_ = line (1, tr ("Grid"), {}, &s_->newGrid, &s_->newGridOnBand, s_->onlyGrids, QStringLiteral ("nbmHuntGrid"));
+      g->setColumnStretch (3, 1);
+      v->addLayout (g);
+      listError_ = new QLabel {this};
+      listError_->setObjectName (QStringLiteral ("nbmHuntListError"));
+      listError_->setStyleSheet (QStringLiteral ("color: #c0392b;"));
+      listError_->hide ();
+      v->addWidget (listError_);
+    }
     check (tr ("Farthest first (distance from my locator)"), &s_->farthest);
     // IC8TEM-Claude (10/12, voce 200, idea di F4NJU/FT8-Autopilot): solo spareggio fra due candidati con lo stesso punteggio
     check (tr ("Same score: first the path most open now (UTC time, band, distance, day/night at both ends)"), &s_->pathTieBreak);
@@ -278,6 +412,15 @@ namespace nbm
       v->addLayout (row);
     }
 
+    // voce 804: le ultime due sezioni affiancate; section e check scrivono nella colonna messa in v
+    auto * const page = v;
+    auto * columns = new QHBoxLayout;
+    columns->setSpacing (20);
+    auto * left = new QVBoxLayout;
+    auto * right = new QVBoxLayout;
+    for (auto * column : {left, right}) {column->setSpacing (3); columns->addLayout (column);}
+    page->addLayout (columns);
+    v = left;
     section (tr ("Automatic (Auto CQ / Auto Answer)"));
     {
       auto * row = new QHBoxLayout;
@@ -289,6 +432,9 @@ namespace nbm
     check (tr ("Auto Answer: answers the filtered stations by itself"), &s_->autoAnswer);
     check (tr ("Alternate CQ and answers"), &s_->alternate);
 
+    left->addStretch (1);
+
+    v = right;
     section (tr ("Limits and safety"));
     {
       auto * row = new QHBoxLayout;
@@ -314,10 +460,58 @@ namespace nbm
       row->addStretch (1);
       v->addLayout (row);
     }
+    right->addStretch (1);
+    v = page;
     auto * foot = new QLabel {tr ("The TX watchdog and the inactivity stop stay always at hand; they can be switched off."), this};
     foot->setObjectName ("nbmMuted");
     foot->setWordWrap (true);
     v->addWidget (foot);
+    scroll->setWidget (body);
+    // lo sfondo resta quello della finestra, in ogni tema (setWidget accende il riempimento del contenuto)
+    body->setAutoFillBackground (false);
+    scroll->viewport ()->setAutoFillBackground (false);
+    {
+      auto * w = parent && parent->window () ? parent->window ()->windowHandle () : nullptr;
+      auto * screen = w && w->screen () ? w->screen () : QGuiApplication::primaryScreen ();
+      QSize const room = screen ? screen->availableGeometry ().size () - QSize {16, 40} : QSize {1000, 690};   // bordi e titolo
+      QSize want = body->sizeHint ().expandedTo (QSize {380, 0});
+      if (want.height () > room.height ()) want.rwidth () += scroll->verticalScrollBar ()->sizeHint ().width ();
+      resize (want.boundedTo (room));
+    }
+  }
+
+  // IC8TEM-Claude (28/12, voce 804): gli elenchi valgono a scrittura finita (Invio, altro campo, finestra chiusa), non a ogni
+  // tasto: cancellando «WY» per scrivere «ND» l'elenco sarebbe vuoto per un attimo e la Caccia chiamerebbe chiunque.
+  // Se non si riconosce niente resta l'elenco di prima; il campo mostra sempre quello che vale
+  void HuntDialog::applyLists ()
+  {
+    // solo se l'operatore ha scritto: setText azzera isModified, e l'avviso resta fino alla scrittura dopo
+    if (!states_ || !grids_ || !(states_->isModified () || grids_->isModified ())) return;
+    QStringList bad;
+    bool any = false;
+    auto apply = [&] (QLineEdit * e, QStringList * value, QStringList (*parse) (QString const&, QStringList *)) {
+        QStringList wrong;
+        auto const list = parse (e->text (), &wrong);
+        if (!list.isEmpty () || wrong.isEmpty ())
+          {
+            any = any || list != *value;
+            *value = list;
+          }
+        bad << wrong;
+        e->setText (value->join (QStringLiteral (", ")));
+      };
+    apply (states_, &s_->onlyStates, &parseHuntStates);
+    apply (grids_, &s_->onlyGrids, &parseHuntGrids);
+    if (!bad.isEmpty ()) listError_->setText (tr ("Not recognized: %1").arg (bad.join (QStringLiteral (", "))));
+    listError_->setVisible (!bad.isEmpty ());
+    if (any) Q_EMIT changed ();
+  }
+
+  bool HuntDialog::event (QEvent * e)
+  {
+    // passando alla finestra principale (es. per accendere la Caccia) QLineEdit non manda editingFinished
+    if (e->type () == QEvent::WindowDeactivate || e->type () == QEvent::Hide) applyLists ();
+    return QDialog::event (e);
   }
 
   void HuntDialog::refreshQueue ()

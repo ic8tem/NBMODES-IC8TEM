@@ -3,6 +3,7 @@
 // numerico per colonna, dati mancanti in fondo nei due versi, ordine, selezione e scorrimento conservati agli aggiornamenti.
 #include <QtTest>
 #include "widgets/nbm_heard_table.hpp"
+#include "widgets/nbm_heard_lines.hpp"
 
 using namespace nbm::heard;
 
@@ -177,6 +178,98 @@ private Q_SLOTS:
     view.restoreLayoutState ("non e' uno stato");
     QCOMPARE (view.header ()->sectionSize (ColCountry), 211);
     QCOMPARE (view.table ().sortColumn (), int (ColSnr));
+  }
+
+  // voce 808 (IU1DOF, IK6BFH): le colonne del riquadro «Chi mi riceve»
+  void linesColumnsByWidth ()
+  {
+    int const need[LineColumns] = {63, 21, 56, 28, 21};   // 189 px piu' quattro spazi da 7
+    auto const shown = [&need] (int room) {
+        auto const p = planLines (need, room, 7);
+        QString s;
+        for (int c = 0; c < LineColumns; ++c) if (p.shown[c]) s += QString::number (c);
+        return s;
+      };
+    QCOMPARE (shown (400), QStringLiteral ("01234"));
+    QCOMPARE (shown (217), QStringLiteral ("01234"));
+    QCOMPARE (shown (216), QStringLiteral ("0123"));    // prima i minuti
+    QCOMPARE (shown (188), QStringLiteral ("012"));     // poi l'azimut
+    QCOMPARE (shown (153), QStringLiteral ("01"));      // poi la distanza
+    QCOMPARE (shown (90), QStringLiteral ("0"));
+    QCOMPARE (shown (10), QStringLiteral ("0"));        // il nominativo mai
+    for (int room = 63; room < 600; ++room)
+      {
+        auto const p = planLines (need, room, 7);
+        int end = -7;
+        for (int c = 0; c < LineColumns; ++c)
+          if (p.shown[c])
+            {
+              QVERIFY (p.x[c] >= end + 7);   // mai una sull'altra
+              QCOMPARE (p.w[c], need[c]);
+              end = p.x[c] + p.w[c];
+            }
+        QVERIFY (end <= room);
+      }
+  }
+
+  void linesMissingLocator ()
+  {
+    auto const width = [] (QString const& s) {return 7 * s.size ();};
+    auto a = mk ("ZL2005SWL", "20m", 14074000, -13, 18785, 7, "", 1140).e;
+    auto b = mk ("EA8XYZ", "20m", 14074000, 4, -1, -1, "", 60).e;
+    b.hasSnr = false;
+    auto const la = lineOf (a, now, false, {}), lb = lineOf (b, now, false, "Canary Islands");
+    QCOMPARE (la.cell[LineCall], QStringLiteral ("ZL2005SWL"));
+    QCOMPARE (la.cell[LineDistance], QStringLiteral ("18785 km"));
+    QCOMPARE (la.cell[LineAzimuth], QStringLiteral ("7") + QChar {0x00b0});
+    QCOMPARE (la.cell[LineAge], QStringLiteral ("19'"));
+    QVERIFY (la.country.isEmpty ());
+    QVERIFY (lb.cell[LineSnr].isEmpty () && lb.cell[LineDistance].isEmpty () && lb.cell[LineAzimuth].isEmpty ());
+    QCOMPARE (lb.country, QStringLiteral ("Canary Islands"));
+    QCOMPARE (lineOf (a, now, true, {}).cell[LineDistance], QStringLiteral ("11672 mi"));
+    auto const p = planLines ({la, lb}, width, 300, 7);
+    QCOMPARE (p.w[LineCall], 63);   // largo quanto il nominativo piu' lungo
+    // nessuna distanza: niente azimut, ma il paese ha il suo posto
+    auto const q = planLines ({lb}, width, 300, 7);
+    QVERIFY (!q.shown[LineAzimuth] && !q.shown[LineSnr] && q.w[LineDistance] > 0);
+  }
+
+  void linesAreAlignedOnScreen ()
+  {
+    LinesLabel l;
+    QFont mono {"Courier New", 9};   // come nel programma
+    mono.setStyleHint (QFont::Monospace);
+    l.setFont (mono);
+    QPalette pal;
+    pal.setColor (QPalette::Window, Qt::white);
+    pal.setColor (QPalette::WindowText, Qt::black);
+    l.setPalette (pal);
+    l.setAlignment (Qt::AlignLeft | Qt::AlignTop);
+    l.setText ("riga\nriga\nriga");
+    auto const size = l.sizeHint ();
+    QVector<Line> v {lineOf (mk ("K1A", "20m", 1, -9, 900, 9, "", 60).e, now, false, {}),
+                     lineOf (mk ("ZL2005SWL", "20m", 1, -13, 18785, 219, "", 1140).e, now, false, {}),
+                     lineOf (mk ("EA8XYZ", "20m", 1, 4, -1, -1, "", 60).e, now, false, "Canary Islands")};
+    l.setLines (v);
+    QCOMPARE (l.sizeHint (), size);   // le misure per il layout non cambiano
+    l.resize (400, size.height ());
+    auto const img = l.grab ().toImage ().convertToFormat (QImage::Format_RGB32);
+    if (qEnvironmentVariableIsSet ("NBM_HEARD_GRAB")) img.save (qEnvironmentVariable ("NBM_HEARD_GRAB"));
+    QFontMetrics const fm {l.font ()};
+    auto const p = planLines (v, [&fm] (QString const& s) {return s.isEmpty () ? 0 : fm.horizontalAdvance (s);}, 400, fm.horizontalAdvance ('0'));
+    // ultimo pixel scritto della colonna, riga per riga: sotto i minuti e la distanza finisce nello stesso punto
+    auto const last = [&] (int row, int c) {
+        int x = -1;
+        for (int y = row * fm.lineSpacing (); y < std::min (img.height (), (row + 1) * fm.lineSpacing ()); ++y)
+          for (int i = p.x[c]; i < p.x[c] + p.w[c]; ++i) if (qGray (img.pixel (i, y)) < 160) x = std::max (x, i);
+        return x;
+      };
+    QVERIFY (last (0, LineAge) > 0);
+    QVERIFY (std::abs (last (0, LineAge) - last (1, LineAge)) <= 1);
+    QVERIFY (std::abs (last (0, LineDistance) - last (1, LineDistance)) <= 1);
+    QVERIFY (last (2, LineAzimuth) > 0);    // il paese usa anche il posto dell'azimut
+    l.setLines ({});                        // messaggio: etichetta normale
+    QVERIFY (!l.grab ().isNull ());
   }
 
   void thousandRowsAreCheap ()

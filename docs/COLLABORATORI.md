@@ -22,7 +22,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IU2SLB | Davide | prove delle versioni di collaudo | — |
 | DK5EW | Erwin | richieste per MSHV, prove, registro della 1.11.0 (voce 538: MA ferma dopo il QSO, RIG failure con IC-9700); rotella sulla frequenza che saltava avanti e indietro | 802 |
 | IW1DQS | Davide | righe dei pannelli, invio UDP al log (EasyLog), cambio profilo in compatta, evidenziazione di nominativi e locatori, chiamanti in rosso | 109, 300, 440-442 |
-| IU1TKT | Tamara | righe dei pannelli | 109 |
+| IU1TKT | Tamara | righe dei pannelli | 109, 801 |
 | IZ0JNY | Ivan | guadagno di ricezione col TCI, ExpertSDR in TCI, rotori e amplificatore in una finestra, schede delle Impostazioni tagliate | 91, 428, 429 |
 | IU6PPX | Cristian | prove delle versioni di collaudo; registro con l'FTDX-10 e il CAT muto, col nominativo del suo club IQ6TC (4/12, «Cerca CAT») | — |
 | IT9FTP | Giuseppe | QO-100 con up-converter, split libero, log del satellite | 300, 432 |
@@ -30,7 +30,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IU5HIU | Simona | **prove e programmi su Linux**, parametri da riga di comando | 147 |
 | IC8FAX | Giacobbe | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12), DX cluster col nominativo del profilo | 415, 792 |
 | IU8RYQ | Claudio | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
-| IU1DOF | Mario | registro sul motore sensibile e sul doppio NB | — |
+| IU1DOF | Mario | registro sul motore sensibile e sul doppio NB, «Chi mi riceve» in tabella | 808 |
 | IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
 | IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
 | IK5AEQ | Luca | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
@@ -53,8 +53,10 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ1KGY | Carlo | prova del CAT: «Test CAT» lento rispetto ad altri programmi, prova PTT riuscita | 556 |
 | I5MZY | Massimo | riflessione sugli aerei (aircraft scatter) in 2 QSO, con il segnale passato da -21 a -15 quando NBMODES segnalava l'aereo sulla tratta; MSK144 su un PC con Q8200 e Windows 7 a 64 bit, dove gira bene; con Windows a 32 bit non andava bene | 556 |
 | CE3SX | Felipe | pulsante «Pulisci DX» in tutte le viste, pillole delle bande tolte che restavano (QO-100), linee e ora della cascata a scelta, Tx1 saltato che tornava dopo Esc | 655-658 |
-| IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione | 782 |
+| IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione; azimut anche nel riquadro piccolo | 782, 808 |
 | IK4ICZ | — | cambio del modo accanto alla banda nella vista JTDX; Ricercati in grassetto e copiati in Frequenza RX | 793, 794 |
+| DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato | 803 |
+| IZ8ESX | Davide | Caccia W&P+ su stati USA e quadrati nuovi, con l'elenco di quelli cercati | 804 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

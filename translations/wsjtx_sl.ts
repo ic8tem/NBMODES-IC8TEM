@@ -3367,8 +3367,16 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <translation>JT65 se ustavi po toliko dekodiranih v enem obdobju (kot »Max decoded signals« v MSHV): na počasnih računalnikih dekodirnik konča pravočasno. Vse = brez omejitve</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Uporabi tudi ADIF drugega programa (samo branje)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Uporabi tudi ADIF drugega programa</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Dodaj tja tudi moje nove QSO-je</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Vsak nov QSO, narejen z NBMODES, se doda tudi na konec te datoteke (dnevnik WSJT-X, JTDX ali MSHV). Kar je že tam, se nikoli ne spremeni, prej pa se shrani kopija datoteke. Drugi program te QSO-je pokaže, ko ga znova zaženete.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3407,6 +3415,14 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Ko dekodiranje FT4 prispe po začetku vašega obdobja TX. Neoznačeno (privzeto): TX se začne do 1,8 s od začetka obdobja, pozneje počaka na vaše naslednje obdobje TX, 15 s kasneje. Označeno: TX se začne do približno 2,3 s (malo manj pri daljši zakasnitvi TX). Začetek sporočila manjka: DX, ki vas dobro sliši, ga vseeno lahko dekodira, šibek morda ne. Tako poslan RR73 ali 73 se v naslednjem obdobju TX ponovi v celoti.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Samodejno pošiljaj zveze QSO na LoTW</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>Zveze QSO podpiše TQSL in se pošljejo skupaj, največ enkrat na 30 minut. Če ne uspe, se pokaže opozorilo, zveze QSO pa ostanejo v vrsti</translation>
     </message>
 </context>
 <context>
@@ -3869,6 +3885,14 @@ Napaka: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Ta vrstica je iz prej uporabljenega profila: prevzame se samo klicni znak, nič se ne oddaja.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; je dolg klicni znak, ki še ni bil v celoti sprejet. Po frekvenci ni mogoče reči, kdo je.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; je morda %1, v celoti sprejet na %2 Hz ob %3. Le namig po frekvenci: nikoli se ne uporabi za klicanje ali vpis v dnevnik.</translation>
     </message>
 </context>
 <context>
@@ -21786,9 +21810,9 @@ Zdaj najbolje za sporadične meteorje: stran %9 = HOT %10. Poslano rotatorju: %1
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Postaje, ki so vas po podatkih PSK Reporter sprejele na %1 v zadnjih %2 minutah (posodobljeno %3 UTC).
-Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre celoten seznam.</translation>
+Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ odpre celoten seznam.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21907,6 +21931,22 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>%1 ni mogoče prebrati. NBMODES nadaljuje s svojim dnevnikom in sam poskusi znova.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 se ne konča s popolnim QSO-jem: tja se ne zapiše nič.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Kopije datoteke %1 ni bilo mogoče narediti: tja se ne zapiše nič.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>V %1 zdaj ni mogoče pisati.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Vaši novi QSO-ji so varni v dnevniku NBMODES: v to datoteko bodo dodani pozneje.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22116,6 +22156,82 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
     <message>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Prikaži iskane postaje tudi v oknu Frekvenca RX (samo prikaz)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klik: vklop; ponovni klik: izklop. Desni klik: vklop ali izklop SuperFox.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>nova zvezna država ZDA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>samo v %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>postaja je sama spremenila frekvenco</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Postaja je sama spremenila frekvenco</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Postaja je sama spremenila frekvenco s %1 na %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Premikal jo je gonilnik SDR. NBMODES je ustavil oddajo, SDR ne premika več in vrača postajo na %1 MHz. Če drugi kanal ostane nem, izklopite dvojni sprejem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Premikal jo je gonilnik SDR. NBMODES je ustavil oddajo in SDR ne premika več.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES tega ni zahteval in je ustavil oddajo. Preverite, ali postajo upravlja drug program.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Paket za podporo se shranjuje v:
+%1
+«Prijavi…» odpre e-pošto za IC8TEM: priložite paket in jo pošljite.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Prijavi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Ne ustavljaj me več</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Do zaprtja NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Priložite to datoteko: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Ni programa za e-pošto: pošljite paket na ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -23905,6 +24021,22 @@ Ločilna števka + moja pripona = %SO   Ločilna števka + njegova pripona = %SH
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC ni potrjen na LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nova zvezna država ZDA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nov lokator %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nova zvezna država ZDA na pasu: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>na mojem seznamu: %1</translation>
     </message>
 </context>
 <context>
@@ -30213,6 +30345,34 @@ Poškodovana datoteka je shranjena kot:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Majhen pribitek tistim, ki se krepijo, odbitek tistim, ki slabijo (gibanje SNR)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>Zvezna država ZDA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nikoli delano</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>samo te (prazno = vse)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Ni prepoznano: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Država se določi iz lokatorja, kot v dnevniku. Če je polje v več državah, se postaja iz tega razloga ne kliče.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Ločite jih z vejicami. Če je tu kaj zapisano, se kličejo samo postaje v teh državah ali poljih; prednostna vrsta in kdor me kliče se ne spremenita.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -30964,6 +31124,22 @@ PTT gre prek CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>Napaka TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>datoteka sprejeta, Club Log jo obdela v nekaj minutah</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>iste zveze QSO so bile že poslane v zadnjih dneh</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>preveč pošiljanj: počakajte %1 minut in poskusite znova</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>manjka klicni znak</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31011,6 +31187,18 @@ PTT gre prek CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log je zavrnil zveze %1: preverite, ali je klicni znak v vašem računu, ali poverilnice (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>v Nastavitvah manjka vaš klicni znak</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>žeton zavrnjen, uporabita se e-pošta in geslo: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>to je žeton «Test mode», nič se ne beleži: ustvarite navadnega</translation>
     </message>
 </context>
 <context>
@@ -37592,6 +37780,184 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>Disk je skoraj poln (prosto %1 MB): izbrisane so bile shranjene datoteke WAV, starejše od enega dne: %2 (%3 MB). Datoteke WAV zadnjega dne ostanejo.</translation>
     </message>
     <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Čakajoče kopije ni mogoče odstraniti: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Žeton za Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Žeton za Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Ni sistemske shrambe ključev: žetona za Club Log ni mogoče hraniti</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Ustvarite žeton na clublog.org, Settings › API, in ga prilepite sem (začne se s cl_). Nadomesti e-pošto, geslo in ključ API, in je isti žeton, ki se uporablja za stanje DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Žeton je že shranjen. Pustite polje prazno, da ga odstranite in se vrnete na e-pošto, geslo in ključ API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Pustite polje prazno, da tako kot doslej uporabljate e-pošto, geslo in ključ API.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Žeton za Club Log odstranjen</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>To ni videti kot žeton za Club Log: začeti se mora s cl_ in ne sme imeti presledkov.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Žeton za Club Log shranjen v sistemsko shrambo ključev</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Žetona za Club Log ni bilo mogoče shraniti</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: pošiljanje ni uspelo</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Samodejno pošiljanje na LoTW ni uspelo.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Samodejno pošiljaj zveze QSO na LoTW (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Popolna kopija v eni datoteki…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Obnovi popolno kopijo…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Popolna kopija</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Popolna kopija v eni datoteki</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Obnovi popolno kopijo</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Popolna kopija (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Popolna kopija ni bila obnovljena: %1.
+
+Nastavitve in dnevnik so kot prej.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Nastavitve, dnevnik in seznami iz popolne kopije so nazaj (datotek: %1).
+
+Pred oddajanjem v Nastavitvah preverite radijsko postajo, vrata in zvočno kartico: na drugem računalniku imajo lahko druga imena. Gesel, ključev in žetonov v kopiji ni: vnesite jih znova.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>V dnevniku so ostale zveze QSO, ki so bile samo na tem računalniku: %1.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Prejšnje datoteke so v %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Zapisujem popolno kopijo…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Popolna kopija ni bila narejena: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Popolna kopija je pripravljena:
+%1
+
+Na drugem računalniku namestite NBMODES, nato Datoteka › Obnovi popolno kopijo.
+
+Vsebuje osebne podatke (klicni znak, lokator, stike, dnevnik, nastavitve): ne delite je. Gesel, ključev in žetonov v njej ni.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Nekatere zveze QSO še čakajo na pošiljanje v spletne dnevnike: ostanejo na tem računalniku, pustite, da jih pošlje, preden ga opustite.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Popolna kopija že čaka na naslednji zagon. Naj jo pozabim in obdržim trenutne nastavitve in dnevnik?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Preverjam popolno kopijo…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Te datoteke ni mogoče uporabiti: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Obnovim popolno kopijo z dne %1 (datotek: %2)?
+
+Nastavitve in seznami tega računalnika bodo zamenjani. Zveze QSO, ki so samo v dnevniku tega računalnika, ostanejo, prejšnje datoteke pa gredo v svojo mapo.
+
+NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Zapri NBMODES in jo obnovi</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Kopije ni mogoče zapisati v podatkovno mapo: nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Zvezdica nadomešča poljubne znake: K1* skrije vsak klicni znak, ki se začne s K1, *XYZ tiste, ki se končajo z XYZ. Potrebni sta vsaj dve črki ali števki.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: preširoko, skrilo bi skoraj vse. Poleg zvezdice napišite vsaj dve črki ali števki.</translation>
+    </message>
+    <message>
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>Disk je skoraj poln (prosto %1 MB). Shranjenih datotek WAV, starejših od enega dne, ni: sprostite nekaj prostora na disku.</translation>
     </message>
@@ -39613,8 +39979,8 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>Pokaže ali skrije kartico Multi Answer. Multi Answer ostane vklopljen ali izklopljen, kot je.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Za že delane uporabi dnevnik drugega programa: datoteka se samo bere, nič se ne kopira.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Za že delane uporabi dnevnik drugega programa.</translation>
     </message>
     <message>
         <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
@@ -39663,6 +40029,22 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Kako hitro se signal premika pri vsakem preletu letala in kateri Max Drift potrebuje Q65.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Žeton, ki ga ustvarite v Club Logu: nadomesti e-pošto, geslo in ključ API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL podpiše zveze QSO in jih skupaj pošlje na LoTW, največ enkrat na 30 minut. Opozorilo, če ne uspe.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Nastavitve, dnevnik in sezname shrani v eno datoteko za prenos na drug računalnik. Gesla so izpuščena.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Ob naslednjem zagonu obnovi nastavitve, dnevnik in sezname iz popolne kopije.</translation>
     </message>
 </context>
 <context>
@@ -40827,6 +41209,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Uvozi: zveze se enkrat prekopirajo v dnevnik NBMODES, brez dvojnikov.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Vaši novi QSO-ji se dodajo tudi na konec te datoteke.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>To vprašanje se pokaže samo enkrat. Znova ga najdete v Datoteka › Dnevnik in v Nastavitve › Dnevnik in LoTW.</translation>
     </message>
@@ -41092,6 +41478,88 @@ NBMODES se zdaj zapre: znova ga odprite in nastavitve bodo tam. Trenutne nastavi
     <message>
         <source>Restore Defaults</source>
         <translation>Obnovi privzeto</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>manjka lokacija postaje v TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL je preskočil zveze QSO zunaj datumov potrdila: %1. Shranjene so v %2: po obnovi potrdila jih pošljite ročno.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL ni končal v 5 minutah: morda potrdilo zahteva geslo</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>Zveza QSO z %1 ni bila poslana na LoTW: lokacija postaje v TQSL je za %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL ni najden</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>začasne datoteke ni mogoče zapisati</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>napaka TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>Podpisane in poslane na LoTW zveze QSO: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL je nekatere zveze QSO preskočil (že poslane ali zunaj datumov potrdila)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. Zveze QSO ostanejo v vrsti in NBMODES bo sam poskusil znova.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. Zveze QSO ostanejo v vrsti: znova se pošljejo, ko možnost izklopite in vklopite, ali ob naslednjem zagonu.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>datoteke z nastavitvami ni mogoče prebrati</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 ni mogoče prebrati</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>datoteke ni mogoče zapisati</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>to ni popolna kopija, ki jo je naredil NBMODES, ali pa je poškodovana</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>datoteke ni mogoče prebrati</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 ni mogoče kopirati</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 ni mogoče zapisati</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>nastavitev ni mogoče zapisati</translation>
     </message>
 </context>
 </TS>

@@ -3349,8 +3349,16 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <translation>JT65 apstājas pēc šāda dekodējumu skaita vienā periodā (kā MSHV «Max decoded signals»): lēnos datoros dekoderis pabeidz laikā. Visi = bez ierobežojuma</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Izmantot arī citas programmas ADIF (tikai lasīšanai)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Izmantot arī citas programmas ADIF</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Pievienot tur arī manus jaunos QSO</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Katrs jauns ar NBMODES veikts QSO tiek pievienots arī tā faila beigās (WSJT-X, JTDX vai MSHV žurnāls). Tas, kas tur jau ir, nekad netiek mainīts, un vispirms tiek saglabāta faila kopija. Otra programma šos QSO parāda pēc restartēšanas.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3383,6 +3391,14 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Ja FT4 dekodējums pienāk pēc jūsu Tx perioda sākuma. Nav atzīmēts (noklusējums): Tx sākas līdz 1,8 s no perioda sākuma, vēlāk gaida jūsu nākamo Tx periodu, pēc 15 s. Atzīmēts: Tx sākas līdz apmēram 2,3 s (nedaudz mazāk ar garāku Tx aizkavi). Trūkst ziņojuma sākuma: DX, kas jūs labi dzird, to tomēr var dekodēt, vājš varbūt ne. Šādi nosūtīts RR73 vai 73 nākamajā Tx periodā tiek atkārtots pilnībā.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Sūtīt QSO uz LoTW automātiski</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO paraksta TQSL, un tie tiek sūtīti kopā, ne biežāk kā reizi 30 minūtēs. Ja neizdodas, parādās brīdinājums, un QSO paliek rindā</translation>
     </message>
 </context>
 <context>
@@ -3879,6 +3895,14 @@ Kļūda: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Šī rinda ir no iepriekš lietotā profila: tiek paņemts tikai izsaukuma signāls, nekas netiek raidīts.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; ir garš izsaukuma signāls, kas vēl nav uztverts pilnībā. Pēc frekvences nevar pateikt, kas tas ir.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; varētu būt %1, pilnībā uztverts %2 Hz plkst. %3. Tikai mājiens pēc frekvences: to nekad neizmanto izsaukšanai vai ierakstīšanai žurnālā.</translation>
     </message>
 </context>
 <context>
@@ -7082,6 +7106,184 @@ Kļūda: %2 - %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Skeda frekvence MHz, Dopleru pieskaita NBMODES (piem., 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Gaidošo kopiju nevar noņemt: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log pilnvara…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log pilnvara</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Nav sistēmas atslēgu krātuves: Club Log pilnvaru nevar saglabāt</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Izveidojiet pilnvaru vietnē clublog.org, Settings › API, un ielīmējiet to šeit (sākas ar cl_). Tā aizstāj e-pastu, paroli un API atslēgu, un tā ir tā pati pilnvara, ko izmanto DXCC statusam.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Pilnvara jau ir saglabāta. Atstājiet lauku tukšu, lai to noņemtu un atgrieztos pie e-pasta, paroles un API atslēgas.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Atstājiet lauku tukšu, lai tāpat kā līdz šim izmantotu e-pastu, paroli un API atslēgu.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log pilnvara noņemta</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Šī neizskatās pēc Club Log pilnvaras: tai jāsākas ar cl_ un nedrīkst būt atstarpju.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log pilnvara saglabāta sistēmas atslēgu krātuvē</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Log pilnvaru neizdevās saglabāt</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: augšupielāde neizdevās</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Automātiskā augšupielāde LoTW neizdevās.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Sūtīt QSO uz LoTW automātiski (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Pilna kopija vienā failā…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Atjaunot pilnu kopiju…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Pilna kopija</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Pilna kopija vienā failā</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Atjaunot pilnu kopiju</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Pilna kopija (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Pilnā kopija netika atjaunota: %1.
+
+Iestatījumi un žurnāls ir kā iepriekš.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Pilnās kopijas iestatījumi, žurnāls un saraksti ir atpakaļ (faili: %1).
+
+Pirms raidīšanas Iestatījumos pārbaudiet raidītāju, portus un skaņas karti: citā datorā tiem var būt citi nosaukumi. Paroļu, atslēgu un pilnvaru kopijā nav: ievadiet tās vēlreiz.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>Žurnālā saglabāti QSO, kas bija tikai šajā datorā: %1.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Iepriekšējie faili ir %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Raksta pilno kopiju…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Pilnā kopija netika izveidota: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Pilnā kopija gatava:
+%1
+
+Otrā datorā instalējiet NBMODES, pēc tam Fails › Atjaunot pilnu kopiju.
+
+Tajā ir personas dati (izsaukuma signāls, lokators, kontakti, žurnāls, iestatījumi): nedalieties ar to. Paroļu, atslēgu un pilnvaru tajā nav.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Daži QSO vēl gaida nosūtīšanu uz tiešsaistes žurnāliem: tie paliek šajā datorā, ļaujiet tos nosūtīt, pirms no tā atsakāties.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Pilna kopija jau gaida nākamo palaišanu. Aizmirst to un paturēt pašreizējos iestatījumus un žurnālu?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Pārbauda pilno kopiju…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Šo failu nevar izmantot: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Atjaunot %1 pilno kopiju (faili: %2)?
+
+Šī datora iestatījumi un saraksti tiks aizstāti. QSO, kas ir tikai šī datora žurnālā, tiks paturēti, un iepriekšējie faili nonāks atsevišķā mapē.
+
+NBMODES tagad aizveras: atveriet to vēlreiz, un viss būs vietā.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Aizvērt NBMODES un atjaunot</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Kopiju nevar ierakstīt datu mapē: nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Zvaigznīte aizstāj jebkādas rakstzīmes: K1* paslēpj visus signālus, kas sākas ar K1, *XYZ tos, kas beidzas ar XYZ. Vajag vismaz divus burtus vai ciparus.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: pārāk plaši, paslēptu gandrīz visus. Kopā ar zvaigznīti uzrakstiet vismaz divus burtus vai ciparus.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -21511,9 +21713,9 @@ Kamēr fails nav atpakaļ, dekodēšana nesākas.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stacijas, kas jūs uztvēra joslā %1 pēdējo %2 minūšu laikā, pēc PSK Reporter datiem (atjaunots plkst. %3 UTC).
-Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno sarakstu.</translation>
+Zvana signāls, SNR dB, attālums vai valsts, azimuts, minūtes atpakaļ. ⧉ atver pilno sarakstu.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
@@ -22356,6 +22558,22 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <translation>%1 nevar nolasīt. NBMODES turpina ar savu žurnālu un mēģina vēlreiz pats.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nebeidzas ar pilnu QSO: tur nekas netiek rakstīts.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Neizdevās izveidot %1 kopiju: tur nekas netiek rakstīts.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Failā %1 pašlaik nevar rakstīt.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Jūsu jaunie QSO ir drošībā NBMODES žurnālā: tam failam tos pievienos vēlāk.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 nesatur nolasāmu žurnālu. NBMODES turpina ar savu.</translation>
     </message>
@@ -22518,6 +22736,82 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Rādīt meklētās stacijas arī logā Rx frekvence (tikai attēlošana)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klikšķis: ieslēgts; vēlreiz: izslēgts. Labais klikšķis: ieslēgt vai izslēgt SuperFox.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>jauns ASV štats</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>tikai %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>radio pats nomainīja frekvenci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Radio pats nomainīja frekvenci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Radio pats nomainīja frekvenci no %1 uz %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>To pārskaņoja SDR draiveris. NBMODES ir apturējis raidīšanu, vairs nepārskaņo SDR un atgriež radio uz %1 MHz. Ja otrais kanāls paliek kluss, izslēdziet divkāršo klausīšanos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>To pārskaņoja SDR draiveris. NBMODES ir apturējis raidīšanu un vairs nepārskaņo SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES to nepieprasīja un ir apturējis raidīšanu. Pārbaudiet, vai radio nevada cita programma.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Atbalsta pakotne tiek saglabāta šeit:
+%1
+«Ziņot…» atver e-pastu IC8TEM: pievienojiet pakotni un nosūtiet to.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Ziņot…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Vairs mani neapturēt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Līdz NBMODES aizvēršanai</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Pievienojiet šo failu: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Nav e-pasta programmas: nosūtiet pakotni uz ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24138,6 +24432,22 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>zīmē CPU (Auto operētājsistēmā macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>jauns ASV štats %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>jauns lokators %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>jauns ASV štats diapazonā: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>manā sarakstā: %1</translation>
     </message>
 </context>
 <context>
@@ -30400,6 +30710,34 @@ Bojātais fails ir saglabāts kā:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Neliels bonuss tiem, kas kļūst stiprāki, sods tiem, kas vājinās (SNR tendence)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>ASV štats</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Lokators</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nekad nav strādāts</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>tikai šie (tukšs = visi)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nav atpazīts: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Štatu nosaka pēc lokatora, tāpat kā žurnālā. Ja kvadrāts atrodas vairākos štatos, šī iemesla dēļ staciju nesauc.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Atdaliet ar komatiem. Ja šeit kaut kas ierakstīts, sauc tikai stacijas šajos štatos vai kvadrātos; prioritātes rinda un tie, kas mani sauc, nemainās.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31163,6 +31501,22 @@ PTT notiek caur CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL kļūda %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>fails pieņemts, Club Log to apstrādās dažu minūšu laikā</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>tie paši QSO jau tika nosūtīti pēdējās dienās</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>pārāk daudz augšupielāžu: pagaidiet %1 min. un mēģiniet vēlreiz</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>trūkst izsaukuma signāla</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31210,6 +31564,18 @@ PTT notiek caur CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log atteica %1 QSO: pārbaudiet, vai izsaukuma signāls ir jūsu kontā, vai akreditācijas datus (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>Iestatījumos trūkst jūsu izsaukuma signāla</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>pilnvara noraidīta, tiek izmantots e-pasts un parole: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>šī ir «Test mode» pilnvara, nekas netiek reģistrēts: izveidojiet parastu</translation>
     </message>
 </context>
 <context>
@@ -39381,8 +39747,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Dekodē visu EME segmentu uzreiz: izvēlieties SDR un joslu, tad MAP65 vai QMAP atveras jau iestatīts.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Izmanto citas programmas žurnālu «jau nostrādāts» noteikšanai: fails tiek tikai lasīts, nekas netiek kopēts.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Izmanto citas programmas žurnālu «jau nostrādāts» noteikšanai.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -39415,6 +39781,22 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Cik ātri signāls nobīdās katrā lidmašīnas pārlidojumā un kāds Max Drift vajadzīgs Q65.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Pilnvara, ko izveidojat Club Log: aizstāj e-pastu, paroli un API atslēgu.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL paraksta QSO un nosūta tos kopā uz LoTW, ne biežāk kā reizi 30 minūtēs. Brīdinājums, ja neizdodas.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Apvieno iestatījumus, žurnālu un sarakstus vienā failā pārcelšanai uz citu datoru. Paroles netiek iekļautas.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Nākamajā palaišanā atjauno iestatījumus, žurnālu un sarakstus no pilnas kopijas.</translation>
     </message>
 </context>
 <context>
@@ -40662,6 +41044,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikātiem.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Jūsu jaunie QSO tiek pievienoti arī šī faila beigās.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Šo jautā tikai vienu reizi. To atradīsiet vēlreiz izvēlnē Fails › Žurnāls un sadaļā Iestatījumi › Žurnāls un LoTW.</translation>
     </message>
@@ -41227,6 +41613,88 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
     <message>
         <source>Leave it as it is</source>
         <translation>Atstāt, kā ir</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>trūkst TQSL stacijas atrašanās vietas</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL izlaida QSO ārpus sertifikāta datumiem: %1. Tie glabājas %2: pēc sertifikāta atjaunošanas nosūtiet tos ar roku.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL nepabeidza 5 minūtēs: iespējams, sertifikāts prasa paroli</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO ar %1 netika nosūtīts uz LoTW: TQSL stacijas atrašanās vieta ir paredzēta %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL nav atrasts</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>nevar ierakstīt pagaidu failu</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL kļūda %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>Parakstīti un nosūtīti uz LoTW QSO: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL dažus QSO izlaida (jau nosūtīti vai ārpus sertifikāta datumiem)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO paliek rindā, un NBMODES pats mēģinās vēlreiz.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO paliek rindā: tie tiks sūtīti vēlreiz, kad izslēgsiet un ieslēgsiet opciju, vai nākamajā palaišanā.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>iestatījumu failu nevar nolasīt</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 nevar nolasīt</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>failu nevar ierakstīt</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>šī nav NBMODES izveidota pilna kopija, vai arī tā ir bojāta</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>failu nevar nolasīt</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 nevar nokopēt</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 nevar ierakstīt</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>iestatījumus nevar ierakstīt</translation>
     </message>
 </context>
 </TS>

@@ -1060,6 +1060,10 @@ private:
   QCheckBox * nbm_other_adif_check_ {nullptr};
   QLineEdit * nbm_other_adif_line_ {nullptr};
   QString next_other_adif_path_;
+  // IC8TEM-Claude (28/12, voce 805, IZ8ESX): «Aggiungi anche li' i miei QSO nuovi» (logbook/NbmOtherAdifAppend.hpp)
+  QCheckBox * nbm_other_append_check_ {nullptr};
+  bool next_other_append_ {false};
+  bool other_append_touched_ {false};   // cambiata adesso dall'operatore: se no un nominativo nuovo non eredita la scelta
   Q_SLOT void on_CTY_download_button_clicked (bool);
   Q_SLOT void on_CALL3_download_button_clicked (bool);
   Q_SLOT void on_CALL3_EME_download_button_clicked (bool);
@@ -2037,6 +2041,12 @@ nbm::otheradif::State Configuration::nbm_other_adif () const
   return nbm::otheradif::state (m_->supplemental_history_files_, m_->settings_->value (nbm::otheradif::pathKey ()).toString ());
 }
 
+QString Configuration::nbm_other_adif_append (QString const& call) const
+{
+  return nbm::otheradif::appendTarget (nbm_other_adif (), m_->settings_->value (nbm::otheradif::appendKey ()).toStringList (),
+                                       Radio::base_callsign (call));
+}
+
 void Configuration::nbm_set_other_adif (bool on, QString const& path)
 {
   auto& m = *m_;
@@ -2044,6 +2054,7 @@ void Configuration::nbm_set_other_adif (bool on, QString const& path)
   auto const files = WorkedBefore::normalize_history_files (
     nbm::otheradif::apply (m.supplemental_history_files_, remembered, on, path), adif_log_file_path ());
   if (!path.isEmpty ()) m.settings_->setValue (nbm::otheradif::pathKey (), path);
+  if (!on) m.settings_->remove (nbm::otheradif::appendKey ());   // voce 805: riacceso, non ricomincia a scrivere da solo
   bool const changed = files != m.supplemental_history_files_;
   {
     SettingsGroup g {m.settings_, "Configuration"};
@@ -2052,6 +2063,8 @@ void Configuration::nbm_set_other_adif (bool on, QString const& path)
   m.supplemental_history_files_ = files;
   m.next_supplemental_history_files_ = files;
   m.next_other_adif_path_ = m.settings_->value (nbm::otheradif::pathKey ()).toString ();
+  m.next_other_append_ = !nbm_other_adif_append (my_callsign ()).isEmpty ();
+  m.other_append_touched_ = false;
   m.nbm_other_adif_show ();
   if (changed) Q_EMIT supplemental_history_sources_changed ();
 }
@@ -5425,6 +5438,11 @@ void Configuration::impl::initialize_models ()
   next_supplemental_history_files_ = supplemental_history_files_;
   next_supplemental_history_folders_ = supplemental_history_folders_;
   next_other_adif_path_ = settings_->value (nbm::otheradif::pathKey ()).toString ();   // voce 560
+  // voce 805 (senza passare da self_: qui la finestra puo' essere ancora in costruzione)
+  next_other_append_ = !nbm::otheradif::appendTarget (nbm::otheradif::state (supplemental_history_files_, next_other_adif_path_),
+                                                      settings_->value (nbm::otheradif::appendKey ()).toStringList (),
+                                                      Radio::base_callsign (my_callsign_)).isEmpty ();
+  other_append_touched_ = false;
   nbm_other_adif_show ();
   ui_->only_fields_check_box->setChecked (highlight_only_fields_);
   ui_->include_WAE_check_box->setChecked (include_WAE_entities_);
@@ -7004,6 +7022,9 @@ void Configuration::impl::nbm_more_build ()
     f->addRow (tr ("TQSL station location:"),
                m->line ("NBM/Upload/TqslLocation", QString {}, tr ("asked at the first upload"),
                         tr ("Name of the Station Location in TQSL used to sign the QSOs sent to LoTW")));
+    // IC8TEM-Claude (28/12, voce 797): l'interruttore vero e' la voce di menu, che chiede TQSL e posizione se mancano
+    f->addRow (m->check ("NBM/Upload/Lotw", false, tr ("Send the QSOs to LoTW by itself"),
+                         tr ("The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue")));
     f->addRow (m->check ("NBM/DailyUpdates", true, tr ("Update CALL3.TXT and LoTW every day"),
                          tr ("Once a day downloads the locators and the list of LoTW users by itself.")));
     f->addRow (m->check ("NBM/G7VRD", true, tr ("Fill in missing locators from G7VRD"),
@@ -8305,6 +8326,13 @@ void Configuration::impl::accept ()
   supplemental_history_folders_ = history_folders;
   next_supplemental_history_folders_ = history_folders;
   if (!next_other_adif_path_.isEmpty ()) settings_->setValue (nbm::otheradif::pathKey (), next_other_adif_path_);   // voce 560
+  // voce 805: la scelta vale per questo nominativo e questo file; spento il file, non si scrive piu' per nessuno
+  if (auto const other = nbm::otheradif::state (history_files, next_other_adif_path_); !other.on)
+    settings_->remove (nbm::otheradif::appendKey ());
+  else if (other_append_touched_)
+    settings_->setValue (nbm::otheradif::appendKey (),
+                         nbm::otheradif::setAppend (settings_->value (nbm::otheradif::appendKey ()).toStringList (),
+                                                    Radio::base_callsign (my_callsign_), other.path, next_other_append_));
   if (nbm_tx_macros_panel_) nbm_tx_macros_panel_->save (settings_);   // voce 427
   write_settings ();		// make visible to all
   flex_dax_applied_ = false;   // voce 280
@@ -8749,11 +8777,14 @@ void Configuration::impl::nbm_other_adif_build ()
   auto * box = new QWidget {ui_->groupBox_12};
   auto * v = new QVBoxLayout {box};
   v->setContentsMargins (0, 0, 0, 0);
-  nbm_other_adif_check_ = new QCheckBox {tr ("Also use the ADIF of another program (read only)"), box};
+  nbm_other_adif_check_ = new QCheckBox {tr ("Also use the ADIF of another program"), box};
   nbm_other_adif_check_->setObjectName (QStringLiteral ("nbm_other_adif_check_box"));
-  nbm_other_adif_check_->setToolTip (tr ("The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, "
-                                        "following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, "
-                                        "and the QSOs of this file are never sent to online services."));
+  // IC8TEM-Claude (28/12, voce 805, IZ8ESX: «Lo legge solamente o ci scrive?»): spenta di serie
+  nbm_other_append_check_ = new QCheckBox {tr ("Also add my new QSOs there"), box};
+  nbm_other_append_check_->setObjectName (QStringLiteral ("nbm_other_adif_append_check_box"));
+  nbm_other_append_check_->setToolTip (tr ("Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). "
+                                          "What is already there is never changed, and a copy of the file is kept first. "
+                                          "The other program shows these QSOs when you restart it."));
   nbm_other_adif_line_ = new QLineEdit {box};
   nbm_other_adif_line_->setObjectName (QStringLiteral ("nbm_other_adif_line_edit"));
   nbm_other_adif_line_->setReadOnly (true);
@@ -8766,7 +8797,13 @@ void Configuration::impl::nbm_other_adif_build ()
   row->addWidget (pick);
   v->addWidget (nbm_other_adif_check_);
   v->addLayout (row);
+  v->addWidget (nbm_other_append_check_);
   grid->addWidget (box, grid->rowCount (), 0, 1, qMax (1, grid->columnCount ()));
+  connect (nbm_other_append_check_, &QCheckBox::clicked, this, [this] (bool on) {
+      next_other_append_ = on;
+      other_append_touched_ = true;
+      nbm_other_adif_show ();
+    });
   connect (nbm_other_adif_check_, &QCheckBox::clicked, this, [this] (bool on) {nbm_other_adif_change (on, false);});
   connect (pick, &QPushButton::clicked, this, [this] {nbm_other_adif_change (true, true);});
 }
@@ -8780,6 +8817,14 @@ void Configuration::impl::nbm_other_adif_show ()
   nbm_other_adif_line_->setToolTip (QDir::toNativeSeparators (s.path));
   nbm_other_adif_line_->setCursorPosition (0);
   nbm_other_adif_line_->setEnabled (s.on);
+  bool const append = s.on && next_other_append_;
+  nbm_other_append_check_->setEnabled (s.on);
+  nbm_other_append_check_->setChecked (append);
+  // il fumetto «il file viene solo letto» vale solo finche' e' vero
+  nbm_other_adif_check_->setToolTip (append ? nbm_other_append_check_->toolTip ()
+    : tr ("The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, "
+          "following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, "
+          "and the QSOs of this file are never sent to online services."));
 }
 
 void Configuration::impl::nbm_other_adif_change (bool on, bool pick)
@@ -8799,6 +8844,11 @@ void Configuration::impl::nbm_other_adif_change (bool on, bool pick)
         MessageBox::information_message (this, tr ("This is the NBMODES log: it is already used."));
       else path = chosen;
       if (chosen.isEmpty () || path != chosen) {nbm_other_adif_show (); return;}   // rinuncia: resta com'era
+    }
+  if (!on || !nbm::otheradif::sameFile (path, next_other_adif_path_))   // voce 805: su un altro file si scrive solo se lo si chiede
+    {
+      next_other_append_ = false;
+      other_append_touched_ = true;
     }
   next_supplemental_history_files_ = nbm::otheradif::apply (next_supplemental_history_files_, next_other_adif_path_, on, path);
   next_other_adif_path_ = path;
@@ -11394,6 +11444,8 @@ void Configuration::impl::dispatch_frequencies ()
           cached_rig_state_.tx_frequency (command->target);
           cached_rig_state_.split (command->target != 0);
         }
+      // voce 810: solo quello che si decide qui, non ogni comando (portano anche la frequenza appena letta)
+      Q_EMIT self_->transceiver_commanded (qint64 (command->target), path == RigFrequency::Path::Tx, qint64 (cached_rig_state_.frequency ()));
       send_transceiver (
         frequency_kinds_[path == RigFrequency::Path::Rx ? 0 : 1]
           == RigFrequencyChangePolicy::ChangeKind::NominalQsy
@@ -11456,6 +11508,7 @@ void Configuration::impl::handle_frequency_observation (RigFrequency::Evidence c
       observed_rx_frequency_ = evidence.value;
       if (reread_rx_frequency_) cached_rig_state_.frequency (evidence.value);
       reread_rx_frequency_ = false;
+      Q_EMIT self_->transceiver_read (qint64 (evidence.value), cached_rig_state_.ptt ());   // voce 810
     }
   auto translated = frequency_adapter_.observe (evidence, discovery);
   if (!translated) return;

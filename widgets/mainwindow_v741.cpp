@@ -22,11 +22,13 @@
 #include <QSlider>
 #include <QSpinBox>
 #include <QTimer>
+#include <QToolButton>
 #include <QToolTip>
 #include <QWidgetAction>
 
 #include "Logger.hpp"
 #include "NbmCheckReport.hpp"
+#include "NbmDxped.hpp"
 #include "NbmHunt.hpp"
 #include "NbmTxRowsFit.hpp"
 #include "NbmWheelGuard.hpp"
@@ -392,7 +394,8 @@ void MainWindow::nbmV741WatchdogMenu ()
 // versi, scritte intere, nessuna TX accesa
 void MainWindow::nbmV741Check (QString const& file)
 {
-  struct State {QStringList out; int errors {0}; bool tx {false}; int gap {0};};
+  using nbm::dxped::Choice;
+  struct State {QStringList out; int errors {0}; bool tx {false}; int gap {0}; Choice dx {Choice::Off};};
   auto st = std::make_shared<State> ();
   auto check = [st] (QString const& what, bool ok) {
       st->out << (ok ? QStringLiteral ("ok      ") : QStringLiteral ("ERRORE  ")) + what;
@@ -428,6 +431,59 @@ void MainWindow::nbmV741Check (QString const& file)
       check (QStringLiteral ("%1: %2 segue nei due versi").arg (where, copy->objectName ()), a && b && copy->value () == was);
     };
   auto child = [this] (char const * n) {return findChild<QWidget *> (QString::fromLatin1 (n));};
+  // voce 801 (IU1TKT): in ogni vista una coppia H e SH, una sola, intera e dentro la finestra
+  auto pairIn = [=] (QString const& where) {
+      nbm::dxped::Pair * out {nullptr};
+      int n = 0;
+      for (auto const& p : m_nbmDxpedPairs)
+        if (p && p->isVisibleTo (this)) {out = static_cast<nbm::dxped::Pair *> (p.data ()); ++n;}
+      check (where + QStringLiteral (": H e SH in un posto solo (%1)").arg (n), n == 1);
+      seen (where, out ? out->hound () : nullptr, true);
+      seen (where, out ? out->superHound () : nullptr, true);
+      return out;
+    };
+  // tutti i comandi dicono la stessa scelta: Impostazioni, menu, pulsante H, pulsante in alto e ogni coppia
+  auto agree = [=] (QString const& where, Choice want) {
+      bool ok = nbmDxpedCurrent () == want && ui->houndButton->isChecked () == nbm::dxped::isHound (want);
+      if (m_nbmDxpedMenu)
+        for (auto * a : m_nbmDxpedMenu->actions ())
+          if (a->property ("nbmDxped").isValid ()) ok = ok && a->isChecked () == (a->property ("nbmDxped").toInt () == static_cast<int> (want));
+      for (auto const& p : m_nbmDxpedPairs)
+        if (auto * pair = static_cast<nbm::dxped::Pair *> (p.data ()))
+          ok = ok && pair->hound ()->isChecked () == (want == Choice::Hound) && pair->superHound ()->isChecked () == (want == Choice::SuperHound);
+      if (m_nbmDxpedHeaderBtn && !m_nbmDxpedShort)
+        ok = ok && m_nbmDxpedHeaderBtn->text () == (want == Choice::Off ? QStringLiteral ("Fox/Hound") : nbm::dxped::name (want));
+      if (m_nbmDxpedBarBtn) ok = ok && m_nbmDxpedBarBtn->isHidden () == (want == Choice::Off);
+      check (where + QStringLiteral (": tutti d'accordo su «%1»").arg (want == Choice::Off ? QStringLiteral ("spento") : nbm::dxped::name (want)), ok);
+    };
+  // un clic accende, un altro spegne; la scelta lasciata nella vista di prima c'e' ancora
+  auto hound = [=] (QString const& where, Choice leave) {
+      return [=] {
+          nbmDropAlerts (true);
+          m_nbmDxpedNoAsk = true;
+          agree (where + QStringLiteral (", appena entrati"), st->dx);
+          auto * pair = pairIn (where);
+          if (!pair) return;
+          auto press = [&] (QPushButton * b, Choice want) {
+              b->click ();
+              QCoreApplication::processEvents ();   // la richiesta parte al giro dopo
+              agree (where, want);
+            };
+          if (st->dx != Choice::Off) press (st->dx == Choice::Hound ? pair->hound () : pair->superHound (), Choice::Off);
+          press (pair->hound (), Choice::Hound);
+          press (pair->superHound (), Choice::SuperHound);
+          press (pair->superHound (), Choice::Off);
+          bool const was = m_modeLocked;
+          m_modeLocked = true;
+          updateModeControlLock ();
+          bool const grey = !pair->hound ()->isEnabled () && !pair->superHound ()->isEnabled ();
+          m_modeLocked = was;
+          updateModeControlLock ();
+          check (where + QStringLiteral (": H e SH grigi col modo bloccato"), grey && pair->hound ()->isEnabled () && pair->superHound ()->isEnabled ());
+          if (leave != Choice::Off) press (leave == Choice::Hound ? pair->hound () : pair->superHound (), leave);
+          st->dx = leave;
+        };
+    };
   auto rightClick = [] (QWidget * w) {
       if (!w) return;
       QContextMenuEvent e {QContextMenuEvent::Mouse, w->rect ().center (), w->mapToGlobal (w->rect ().center ())};
@@ -462,6 +518,7 @@ void MainWindow::nbmV741Check (QString const& file)
       return [=] {
           nbmDropAlerts (true);
           QString const w = ms ? QStringLiteral ("JTDX MSK144") : QStringLiteral ("JTDX FT8");
+          pairIn (w);
           // voce 793: la tendina Modo accanto alla banda dice il modo vero ed e' grigia quando lo e' il menu Modo
           auto * mc = findChild<QComboBox *> (QStringLiteral ("nbmJtdxMode"));
           seen (w, mc, true);
@@ -535,6 +592,7 @@ void MainWindow::nbmV741Check (QString const& file)
       return [=] {
           nbmDropAlerts (true);
           QString const w = (small ? QStringLiteral ("1024 ") : QStringLiteral ("Compatta ")) + (ms ? "MSK144" : "FT8");
+          pairIn (w);
           seen (w, ui->lookupButton, true);
           seen (w, ui->addButton, true);
           auto * box = child ("nbmG19CommandsInner");
@@ -595,7 +653,43 @@ void MainWindow::nbmV741Check (QString const& file)
         auto * mc = findChild<QComboBox *> (QStringLiteral ("nbmJtdxMode"));
         check (QStringLiteral ("JTDX: la tendina cambia il modo come il menu"), m_mode == QLatin1String ("FT8") && ui->actionFT8->isChecked ()
                && mc && mc->currentText () == QLatin1String ("FT8"));
-      };
+      }
+         // voce 801 (IU1TKT): H e SH in ogni vista, con la scelta che passa da una all'altra
+         << hound (QStringLiteral ("H/SH JTDX"), Choice::Hound)
+         << [=] {
+        if (auto * pair = pairIn (QStringLiteral ("H/SH JTDX")))
+          {
+            rightClick (pair->hound ());
+            QCoreApplication::processEvents ();
+            agree (QStringLiteral ("H/SH JTDX, tasto destro su H"), Choice::SuperHound);
+            st->dx = Choice::SuperHound;
+          }
+      } << view ("nbmActViewCompact") << hound (QStringLiteral ("H/SH compatta"), Choice::Hound)
+         << view ("nbmActView1024") << hound (QStringLiteral ("H/SH 1024"), Choice::SuperHound)
+         << [=] {ui->cbMenus->setChecked (false);} << [=] {ui->cbMenus->setChecked (true);}
+         << [=] {pairIn (QStringLiteral ("H/SH 1024, barra dei menu tolta e rimessa"));}
+         << view ("nbmActViewMshv") << hound (QStringLiteral ("H/SH MSHV"), Choice::Hound)
+         << view ("nbmActViewNormal") << hound (QStringLiteral ("H/SH normale"), Choice::SuperHound)
+         << [=] {
+        seen (QStringLiteral ("H/SH normale"), m_nbmDxpedHeaderBtn, true);
+        ui->cbMenus->setChecked (false);
+      } << hound (QStringLiteral ("H/SH normale senza barra dei menu"), Choice::Hound)
+         << [=] {
+        ui->cbMenus->setChecked (true);
+        ui->actionSWL_Mode->trigger ();
+      } << hound (QStringLiteral ("H/SH normale SWL"), Choice::Off)
+         << [=] {ui->actionSWL_Mode->trigger ();}
+         << mode (ui->actionMSK144) << [=] {
+        // fuori dall'FT8 restano in vista, spenti; un clic porta in FT8 come il menu
+        QString const w = QStringLiteral ("H/SH normale MSK144");
+        agree (w, Choice::Off);
+        auto * pair = pairIn (w);
+        if (!pair) return;
+        pair->hound ()->click ();
+        QCoreApplication::processEvents ();
+        agree (w + QStringLiteral (", clic su H"), Choice::Hound);
+        check (w + QStringLiteral (": il clic porta in FT8"), m_mode == QLatin1String ("FT8"));
+      } << mode (ui->actionMSK144) << [=] {agree (QStringLiteral ("H/SH da FT8 a MSK144"), Choice::Off);};
   auto run = std::make_shared<std::function<void (int)>> ();
   *run = [=] (int i) {
       if (i >= steps->size ())

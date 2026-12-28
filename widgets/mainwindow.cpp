@@ -1904,6 +1904,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   nbmCatPortSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita
+  nbmRadioGuardSetup ();   // IC8TEM-Claude (28/12, voce 810): paracadute, la radio che si sposta da sola
   nbmIniBackupSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono
   nbmPileupTestSetup ();   // IC8TEM-Claude (18/12, voce 499): misura del pile-up, solo nelle prove
   // IC8TEM-Claude (17/12, voce 485, tester IW2DNI, SunSDR + ExpertSDR3; decisione di IC8TEM via sessione generale: se
@@ -5680,6 +5681,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     // IC8TEM-Claude (18/12, voce 495): porte UDP e N1MM aggiornate nel file comune, per le copie che partono dopo
     if (m_nbmUdpPortsLock) nbmUdpPortsRegister ();
     nbmUdpLogApply ();   // voce 789: la porta dell'uscita ADIF puo' essere cambiata
+    nbmOtherAdifStart ();   // voce 805: QSO in coda per il file appena scelto
 
     inSettings = false;
     LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));
@@ -7158,6 +7160,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
       nbmActivityExportExtract ();
       nbmLogHeldQsosNow ();   // revisione: chi ha confermato mentre la finestra era aperta
     }
+  nbmOtherAdifClose ();   // voce 805: chi chiude NBMODES per aprire JTDX ci trova anche gli ultimi QSO
   // IC8TEM-Claude (22/12, voce 623): acceptQSO accende «blocked» e lo spegne con un timer da 50 ms di questa finestra, che
   // muore prima. In un cambio di configurazione il processo e' lo stesso: nella finestra nuova Tune e accordatore non
   // partivano piu' (e un Tune della taratura ALC non si fermava col suo pulsante)
@@ -12686,6 +12689,7 @@ void MainWindow::updateModeControlLock ()
     {
       button->setEnabled (enabled);
     }
+  nbmDxpedPairsSync ();   // voce 801: H e SH grigi insieme al pulsante H
 }
 
 int MainWindow::txStopTailMs (bool tciAudio) const
@@ -14717,25 +14721,8 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
       ui->jt65Button->clearFocus();
   }
   if(ui->houndButton->hasFocus() && (event->button() & Qt::RightButton)) {     // toggle SuperFox mode
-
-      not_erase = true;         // prevent erasing the decodedTextBrowser
-      QTimer::singleShot (250, this, [=] {
-
-        not_erase = false;
-      });
       ui->houndButton->clearFocus();
-      // IC8TEM-Claude (16/12, voce 402): con Hound o Fox accesi e' un cambio di scelta come dal menu (stesse domande,
-      // mai durante la TX); spenti, come prima: si cambia la casella SuperFox e si va in FT8
-      auto const choice = nbmDxpedCurrent ();
-      bool const sf = m_config.superFox ();
-      if (nbm::dxped::isHound (choice))
-        nbmDxpedRequest (sf ? nbm::dxped::Choice::Hound : nbm::dxped::Choice::SuperHound);
-      else if (nbm::dxped::isFox (choice))
-        nbmDxpedRequest (sf ? nbm::dxped::Choice::Fox : nbm::dxped::Choice::SuperFox);
-      else if (!m_transmitting && !m_tune) {
-        m_config.toggle_SF();
-        set_mode("FT8", ModeEntry::RetunePolicy::Preserve);
-      }
+      nbmDxpedRightClick ();   // voce 801: lo stesso tasto destro dei pulsanti H e SH (mainwindow_dxped.cpp)
   }
   // Search callsign on qrz.com, qrzcq.com or hamqth.com
   if(ui->lookupButton->hasFocus() && (event->button() & Qt::RightButton)) {   // search callsign on QRZ.com
@@ -15137,6 +15124,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   // nel record e partono con quello (NbmLogUpload)
   if (m_nbmLogUpload) m_nbmLogUpload->setMyCall (my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call);
   if (m_nbmLogUpload) m_nbmLogUpload->submit (QString::fromUtf8 (ADIF));
+  nbmLotwSubmit (QString::fromUtf8 (ADIF), my_call);   // voce 797
 
   // Log to N1MM Logger
   nbmAdifOut (ADIF);      // voce 789: stessa uscita per i miei QSO e per quelli ricevuti via UDP
@@ -15153,6 +15141,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
 
   // Log to eqsl.cc
   if (m_config.send_to_eqsl()) Eqsl->upload(m_config.eqsl_username(),m_config.eqsl_passwd(),m_config.eqsl_nickname(),call,mode,QSO_date_on,rpt_sent,m_config.bands ()->find (dial_freq),comments);
+  // voce 805: dopo il log di NBMODES. Non i QSO della Multi Answer col log diviso, come gli altri log; e solo da qui: i QSO
+  // importati, scritti a mano nella finestra Log o ricevuti via UDP non passano di qua
+  nbmOtherAdifQso (ADIF, my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call);
   }   // voce 553: fine dei log esterni
 
   if (request && request->context->defersClear ()
@@ -16983,6 +16974,7 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
 void MainWindow::handle_transceiver_closing (bool failed)
 {
   m_nbmSpotWatch.closed ();   // voce 579: alla prossima apertura decide la radio
+  m_nbmRadioGuard.offline ();   // voce 810
   m_nbmWsprDialKnown = false;
   nbmClearAlert (QStringLiteral ("txforeign"));   // voce 509: radio chiusa, il suo «finito» puo' non arrivare
   // voce 485: radio chiusa, i tentativi del TCI sono finiti (se e' un guasto riprova la riconnessione del CAT, voce 31)
@@ -18654,6 +18646,7 @@ bool MainWindow::dispatchNominalFrequency (RigFrequency::Request const& request,
       nbmRefuse (
         tr ("Stop transmitting or tuning before changing the dial frequency."), 5000);
     }
+  if (accepted && request.path == RigFrequency::Path::Rx) m_nbmGuardAsked = request.target;   // voce 810
   // voce 499: solo un cambio mandato davvero alla radio sposta la banda di lavoro (a Monitor spento resta li')
   if (accepted && (monitoring || m_transmitting) && m_config.transceiver_online ())
     m_nbmBandKnobAskedMs = QDateTime::currentMSecsSinceEpoch ();
@@ -21531,6 +21524,7 @@ void MainWindow::check_button_color()
           }
         }
       }
+      nbmDxpedPairsSync ();   // voce 801: H e SH, anche quando cambia l'opzione dei colori dei pulsanti
       if (m_mode=="FT8") {
           set_style_sheet_if_changed(ui->ft8Button, g_nbmSel);
       } else {
@@ -21961,6 +21955,7 @@ DecodedMessageReaction::ReactionDisposition MainWindow::processWaitReplyCall(
         break;
       }
     }
+    if (nbm_ignore_has (ignoreList, sender)) snapshot.waitStationIgnored = true;   // voce 800: anche le voci con l'asterisco
   }
   auto const plan = DecodedMessageReaction::planWaitReplyCall(message, snapshot, source);
   if (plan.heldAfterFault) nbmFaultTxHeldNote ("Wait & Reply");   // voce 651
@@ -22049,9 +22044,9 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   if (visibilityContext.hideHashCall || visibilityContext.hideUnknownDxcc || visibilityContext.onlyCqAndEnds)
     {
       auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
-      visibilityContext.involvesCurrentDx = nbm::involvesCurrentDx (
+      visibilityContext.involvesCurrentDx = nbm::dxInView (   // voce 803: a QSO finito non chi chiama il DX
           decodedtext.message (), {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()),
-                                   Radio::base_callsign (m_hisCall)}, +baseOf);
+                                   Radio::base_callsign (m_hisCall)}, +baseOf, nbmDxQsoOpen ());
     }
   visibilityContext.myCall = m_config.my_callsign ();
   visibilityContext.isLotwUser = [this] (QString const& call) { return nbmIsLotwUser (call); };
@@ -22698,15 +22693,27 @@ void MainWindow::nbmEditIgnoreList ()
   auto * lay = new QVBoxLayout {&dlg};
   auto * info = new QLabel {tr ("One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P."), &dlg};
   info->setWordWrap (true);
+  // IC8TEM-Claude (28/12, voce 800, IC8TEM: «crea commit e compila»): asterischi, idea vista in Signal DX di K9CJS
+  auto * stars = new QLabel {tr ("An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed."), &dlg};
+  stars->setWordWrap (true);
   auto * ed = new QPlainTextEdit {&dlg};
   ed->setPlainText (calls.join ('\n'));
   ed->setFont (QFont {"Courier New", font ().pointSize ()});
   auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
   bb->button (QDialogButtonBox::Ok)->setText (tr ("Save"));
   bb->button (QDialogButtonBox::Cancel)->setText (tr ("Cancel"));
-  connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  // una voce come «*» o «K*» non varrebbe: lo si dice qui, con la finestra ancora aperta per correggerla
+  connect (bb, &QDialogButtonBox::accepted, &dlg, [this, ed, &dlg] {
+      QStringList wide;
+      for (auto const& e : ed->toPlainText ().split (QRegularExpression {"[,;\\s]+"}, SkipEmptyParts))
+        if (e.contains ('*') && !nbm_ignore_pattern_ok (e)) wide << e.toUpper ();
+      if (wide.isEmpty ()) {dlg.accept (); return;}
+      QMessageBox::warning (&dlg, tr ("Ignore list"),
+                            tr ("%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.").arg (wide.join (", ")));
+    });
   connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   lay->addWidget (info);
+  lay->addWidget (stars);
   lay->addWidget (ed, 1);
   lay->addWidget (bb);
   dlg.resize (360, 420);

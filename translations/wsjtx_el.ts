@@ -3373,8 +3373,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>Το JT65 σταματά μετά από τόσες αποκωδικοποιήσεις σε μια περίοδο (όπως το «Max decoded signals» του MSHV): σε αργούς υπολογιστές ο αποκωδικοποιητής τελειώνει εγκαίρως. Όλες = χωρίς όριο</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Χρήση και του ADIF άλλου προγράμματος (μόνο ανάγνωση)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Χρήση και του ADIF άλλου προγράμματος</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Προσθήκη και εκεί των νέων μου QSO</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Κάθε νέο QSO με το NBMODES προστίθεται και στο τέλος εκείνου του αρχείου (log του WSJT-X, του JTDX ή του MSHV). Ό,τι υπάρχει ήδη δεν αλλάζει ποτέ, και πρώτα κρατιέται αντίγραφο του αρχείου. Το άλλο πρόγραμμα δείχνει αυτά τα QSO όταν το επανεκκινήσετε.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3409,6 +3417,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Όταν μια αποκωδικοποίηση FT4 φτάνει αφού έχει αρχίσει η περίοδος Tx σας. Μη επιλεγμένο (προεπιλογή): η Tx ξεκινά έως 1,8 s μέσα στην περίοδο, αργότερα περιμένει την επόμενη περίοδο Tx, 15 s μετά. Επιλεγμένο: η Tx ξεκινά έως περίπου 2,3 s (λίγο λιγότερο με μεγαλύτερη καθυστέρηση Tx). Λείπει η αρχή του μηνύματος: ένας DX που σας ακούει καλά μπορεί να το αποκωδικοποιήσει, ένας ασθενής ίσως όχι. Ένα RR73 ή 73 που στάλθηκε έτσι επαναλαμβάνεται ολόκληρο στην επόμενη περίοδο Tx.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Αυτόματη αποστολή των QSO στο LoTW</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>Τα QSO υπογράφονται από το TQSL και στέλνονται μαζί, το πολύ μία φορά κάθε 30 λεπτά. Αν αποτύχει, εμφανίζεται προειδοποίηση και τα QSO μένουν στην ουρά</translation>
     </message>
 </context>
 <context>
@@ -3871,6 +3887,14 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Ύποπτη γραμμή: στους τρόπους κειμένου meteor scatter (χωρίς έλεγχο σφαλμάτων) μια γραμμή με λιγότερα από δύο σήματα κλήσης είναι συχνά θόρυβος. Μόνο σημειώνεται, ποτέ δεν αφαιρείται: ελέγξτε την πριν απαντήσετε.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>Το &lt;...&gt; είναι ένα μακρύ διακριτικό που δεν έχει ακόμη ληφθεί ολόκληρο. Από τη συχνότητα δεν μπορεί να ειπωθεί ποιος είναι.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>Το &lt;...&gt; μπορεί να είναι ο %1, που λήφθηκε ολόκληρος στα %2 Hz στις %3. Μόνο μια ένδειξη από τη συχνότητα: δεν χρησιμοποιείται ποτέ για κλήση ή καταγραφή.</translation>
     </message>
 </context>
 <context>
@@ -7050,6 +7074,184 @@ Error: %2 - %3</source>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Συχνότητα του sked σε MHz, το NBMODES προσθέτει το Doppler (π.χ. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Το αντίγραφο σε αναμονή δεν μπορεί να αφαιρεθεί: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Token του Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Token του Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Δεν υπάρχει κλειδοθήκη συστήματος: το token του Club Log δεν μπορεί να φυλαχθεί</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Δημιουργήστε το token στο clublog.org, Settings › API, και επικολλήστε το εδώ (αρχίζει με cl_). Αντικαθιστά το e-mail, τον κωδικό και το κλειδί API και είναι το ίδιο token που χρησιμοποιείται για την κατάσταση DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Υπάρχει ήδη αποθηκευμένο token. Αφήστε το πεδίο κενό για να το αφαιρέσετε και να επιστρέψετε σε e-mail, κωδικό και κλειδί API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Αφήστε το πεδίο κενό για να χρησιμοποιείτε e-mail, κωδικό και κλειδί API όπως πριν.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Το token του Club Log αφαιρέθηκε</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Αυτό δεν μοιάζει με token του Club Log: πρέπει να αρχίζει με cl_ και να μην έχει κενά.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Το token του Club Log αποθηκεύτηκε στην κλειδοθήκη του συστήματος</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση του token του Club Log</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: η αποστολή απέτυχε</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Η αυτόματη αποστολή στο LoTW απέτυχε.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Αυτόματη αποστολή των QSO στο LoTW (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Πλήρες αντίγραφο σε ένα αρχείο…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Επαναφορά πλήρους αντιγράφου…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Πλήρες αντίγραφο</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Πλήρες αντίγραφο σε ένα αρχείο</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Επαναφορά πλήρους αντιγράφου</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Πλήρες αντίγραφο (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Το πλήρες αντίγραφο δεν επαναφέρθηκε: %1.
+
+Οι ρυθμίσεις και το log είναι όπως πριν.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Οι ρυθμίσεις, το log και οι λίστες του πλήρους αντιγράφου επέστρεψαν (%1 αρχεία).
+
+Πριν εκπέμψετε, ελέγξτε στις Ρυθμίσεις τον πομποδέκτη, τις θύρες και την κάρτα ήχου: σε άλλο υπολογιστή μπορεί να έχουν άλλα ονόματα. Κωδικοί, κλειδιά και token δεν υπάρχουν στο αντίγραφο: καταχωρίστε τα ξανά.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO που υπήρχαν μόνο σε αυτόν τον υπολογιστή διατηρήθηκαν στο log.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Τα προηγούμενα αρχεία βρίσκονται στο %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Εγγραφή του πλήρους αντιγράφου…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Το πλήρες αντίγραφο δεν δημιουργήθηκε: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Το πλήρες αντίγραφο είναι έτοιμο:
+%1
+
+Στον άλλο υπολογιστή εγκαταστήστε το NBMODES και μετά Αρχείο › Επαναφορά πλήρους αντιγράφου.
+
+Περιέχει προσωπικά δεδομένα (διακριτικό, locator, επαφές, log, ρυθμίσεις): μην το μοιραστείτε. Κωδικοί, κλειδιά και token δεν περιλαμβάνονται.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Κάποια QSO περιμένουν ακόμη να σταλούν στα διαδικτυακά log: μένουν σε αυτόν τον υπολογιστή, αφήστε το να τα στείλει πριν τον εγκαταλείψετε.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Ένα πλήρες αντίγραφο περιμένει ήδη την επόμενη εκκίνηση. Να αγνοηθεί και να κρατηθούν οι τρέχουσες ρυθμίσεις και το log;</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Έλεγχος του πλήρους αντιγράφου…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Αυτό το αρχείο δεν μπορεί να χρησιμοποιηθεί: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Να επαναφερθεί το πλήρες αντίγραφο της %1 (%2 αρχεία);
+
+Οι ρυθμίσεις και οι λίστες αυτού του υπολογιστή θα αντικατασταθούν. Τα QSO που υπάρχουν μόνο στο log αυτού του υπολογιστή διατηρούνται και τα προηγούμενα αρχεία πηγαίνουν σε δικό τους φάκελο.
+
+Το NBMODES κλείνει τώρα: ανοίξτε το ξανά και θα τα βρείτε όλα.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Κλείσιμο του NBMODES και επαναφορά</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Το αντίγραφο δεν μπορεί να γραφτεί στον φάκελο δεδομένων: δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Ο αστερίσκος αντιστοιχεί σε οποιουσδήποτε χαρακτήρες: το K1* κρύβει κάθε διακριτικό που αρχίζει με K1, το *XYZ όσα τελειώνουν σε XYZ. Χρειάζονται τουλάχιστον δύο γράμματα ή ψηφία.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: πολύ γενικό, θα έκρυβε σχεδόν όλους. Μαζί με τον αστερίσκο γράψτε τουλάχιστον δύο γράμματα ή ψηφία.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -21934,9 +22136,9 @@ HOT A %5° · HOT B %6° · offset %7° · ανύψωση %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Σταθμοί που σας έλαβαν στα %1 τα τελευταία %2 λεπτά, σύμφωνα με το PSK Reporter (ενημέρωση %3 UTC).
-Σήμα κλήσης, SNR σε dB, απόσταση ή χώρα, πριν από πόσα λεπτά. Το ⧉ ανοίγει την πλήρη λίστα.</translation>
+Σήμα κλήσης, SNR σε dB, απόσταση ή χώρα, αζιμούθιο, πριν από πόσα λεπτά. Το ⧉ ανοίγει την πλήρη λίστα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22053,6 +22255,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>Το %1 δεν μπορεί να διαβαστεί. Το NBMODES συνεχίζει με το δικό του log και ξαναδοκιμάζει μόνο του.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>Το %1 δεν τελειώνει με πλήρες QSO: δεν γράφεται τίποτα εκεί.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Δεν ήταν δυνατό να γίνει αντίγραφο του %1: δεν γράφεται τίποτα εκεί.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Δεν είναι δυνατή τώρα η εγγραφή στο %1.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Τα νέα σας QSO είναι ασφαλή στο log του NBMODES: θα προστεθούν σε εκείνο το αρχείο αργότερα.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22514,6 +22732,82 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Εμφάνιση των Ζητούμενων σταθμών και στο παράθυρο Συχνότητα Rx (μόνο εμφάνιση)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Κλικ: ενεργό· ξανά κλικ: ανενεργό. Δεξί κλικ: ενεργοποίηση ή απενεργοποίηση του SuperFox.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>νέα πολιτεία ΗΠΑ</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>μόνο σε %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>το ραδιόφωνο άλλαξε συχνότητα μόνο του</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Το ραδιόφωνο άλλαξε συχνότητα μόνο του</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Το ραδιόφωνο άλλαξε συχνότητα μόνο του από %1 σε %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Το μετακινούσε ο οδηγός του SDR. Το NBMODES σταμάτησε την εκπομπή, δεν μετακινεί πλέον το SDR και επαναφέρει το ραδιόφωνο στα %1 MHz. Αν το δεύτερο κανάλι μείνει βουβό, κλείστε τη διπλή ακρόαση.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Το μετακινούσε ο οδηγός του SDR. Το NBMODES σταμάτησε την εκπομπή και δεν μετακινεί πλέον το SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>Το NBMODES δεν το ζήτησε και σταμάτησε την εκπομπή. Ελέγξτε αν κάποιο άλλο πρόγραμμα ελέγχει το ραδιόφωνο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Το πακέτο υποστήριξης αποθηκεύεται στο:
+%1
+Η «Αναφορά…» ανοίγει ένα e-mail προς τον IC8TEM: επισυνάψτε το πακέτο και στείλτε το.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Αναφορά…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Να μη με σταματήσεις ξανά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Μέχρι να κλείσει το NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Επισυνάψτε αυτό το αρχείο: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Δεν υπάρχει πρόγραμμα e-mail: στείλτε το πακέτο στο ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24137,6 +24431,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC μη επιβεβαιωμένο στο LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>νέα πολιτεία ΗΠΑ %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>νέο τετράγωνο %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>νέα πολιτεία ΗΠΑ στη μπάντα: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>στη λίστα μου: %1</translation>
     </message>
 </context>
 <context>
@@ -30352,6 +30662,34 @@ The damaged file is kept as:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Μικρό μπόνους σε όποιον δυναμώνει, ποινή σε όποιον σβήνει (τάση SNR)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>Πολιτεία ΗΠΑ</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Τετράγωνο</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>ποτέ δουλεμένο</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>μόνο αυτά (κενό = όλα)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Δεν αναγνωρίστηκε: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Η πολιτεία προκύπτει από τον locator, όπως στο ημερολόγιο. Αν το τετράγωνο ανήκει σε περισσότερες πολιτείες, ο σταθμός δεν καλείται για αυτόν τον λόγο.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Χωρίστε τα με κόμματα. Αν γραφτεί κάτι εδώ, καλούνται μόνο σταθμοί σε αυτές τις πολιτείες ή τα τετράγωνα· η ουρά προτεραιότητας και όσοι με καλούν δεν αλλάζουν.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31115,6 +31453,22 @@ The PTT goes through CAT.</source>
         <source>TQSL error %1: %2</source>
         <translation>σφάλμα TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>το αρχείο έγινε δεκτό, το Club Log το επεξεργάζεται σε λίγα λεπτά</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>τα ίδια QSO είχαν ήδη σταλεί τις τελευταίες ημέρες</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>πάρα πολλές αποστολές: περιμένετε %1 λεπτά και δοκιμάστε ξανά</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>λείπει το διακριτικό</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31162,6 +31516,18 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Το Club Log απέρριψε τα QSO του %1: ελέγξτε ότι το σήμα είναι στον λογαριασμό σας, ή τα στοιχεία σύνδεσης (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>λείπει το διακριτικό σας στις Ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>το token απορρίφθηκε, χρησιμοποιούνται e-mail και κωδικός: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>αυτό είναι token «Test mode», δεν καταγράφεται τίποτα: δημιουργήστε ένα κανονικό</translation>
     </message>
 </context>
 <context>
@@ -36351,8 +36717,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Εμφανίζει ή κρύβει την κάρτα Multi Answer. Το Multi Answer μένει ενεργό ή ανενεργό όπως είναι.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Χρησιμοποιεί το log άλλου προγράμματος για το «ήδη δουλεμένο»: το αρχείο μόνο διαβάζεται, δεν αντιγράφεται τίποτα.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Χρησιμοποιεί το log άλλου προγράμματος για το «ήδη δουλεμένο».</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36373,6 +36739,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Πόσο γρήγορα μετατοπίζεται το σήμα σε κάθε διέλευση αεροπλάνου και ποιο Max Drift χρειάζεται το Q65.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Το token που δημιουργείτε στο Club Log: αντικαθιστά το e-mail, τον κωδικό και το κλειδί API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>Το TQSL υπογράφει τα QSO και τα στέλνει μαζί στο LoTW, το πολύ μία φορά κάθε 30 λεπτά. Προειδοποίηση αν αποτύχει.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Βάζει ρυθμίσεις, log και λίστες σε ένα αρχείο, για μεταφορά σε άλλο υπολογιστή. Οι κωδικοί δεν περιλαμβάνονται.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Επαναφέρει ρυθμίσεις, log και λίστες από πλήρες αντίγραφο στην επόμενη εκκίνηση.</translation>
     </message>
 </context>
 <context>
@@ -41189,6 +41571,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Εισαγωγή του: τα QSO του αντιγράφονται μία φορά στο log του NBMODES, χωρίς διπλότυπα.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Τα νέα σας QSO προστίθενται και στο τέλος αυτού του αρχείου.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Αυτή η ερώτηση γίνεται μόνο μία φορά. Θα τη βρείτε ξανά στο Αρχείο › Log και στις Ρυθμίσεις › Log και LoTW.</translation>
     </message>
@@ -41235,6 +41621,88 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>In use now.</source>
         <translation>Σε χρήση τώρα.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>λείπει η τοποθεσία σταθμού του TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>Το TQSL παρέλειψε QSO εκτός των ημερομηνιών του πιστοποιητικού: %1. Φυλάσσονται στο %2: στείλτε τα με το χέρι αφού το ανανεώσετε.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>Το TQSL δεν τελείωσε σε 5 λεπτά: ίσως το πιστοποιητικό ζητά κωδικό</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>Το QSO με %1 δεν στάλθηκε στο LoTW: η τοποθεσία σταθμού του TQSL είναι για %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>Το TQSL δεν βρέθηκε</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>δεν είναι δυνατή η εγγραφή του προσωρινού αρχείου</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>σφάλμα TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO υπογράφηκαν και στάλθηκαν στο LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: κάποια QSO παραλείφθηκαν από το TQSL (ήδη σταλμένα ή εκτός των ημερομηνιών του πιστοποιητικού)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. Τα QSO μένουν στην ουρά και το NBMODES ξαναδοκιμάζει από μόνο του.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. Τα QSO μένουν στην ουρά: θα σταλούν ξανά όταν απενεργοποιήσετε και ενεργοποιήσετε την επιλογή ή στην επόμενη εκκίνηση.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>το αρχείο ρυθμίσεων δεν μπορεί να διαβαστεί</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>το %1 δεν μπορεί να διαβαστεί</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>το αρχείο δεν μπορεί να γραφτεί</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>αυτό δεν είναι πλήρες αντίγραφο του NBMODES ή είναι κατεστραμμένο</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>το αρχείο δεν μπορεί να διαβαστεί</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>το %1 δεν μπορεί να αντιγραφεί</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>το %1 δεν μπορεί να γραφτεί</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>οι ρυθμίσεις δεν μπορούν να γραφτούν</translation>
     </message>
 </context>
 </TS>

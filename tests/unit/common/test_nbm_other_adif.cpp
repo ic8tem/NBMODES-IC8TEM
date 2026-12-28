@@ -3,6 +3,7 @@
 // provata in test_worked_before_adif (nbm_other_adif_*).
 #include <QtTest>
 #include <QComboBox>
+#include <QLabel>
 #include <QPushButton>
 #include <QTemporaryDir>
 
@@ -174,6 +175,31 @@ private slots:
     QCOMPARE (got, choice);
     QCOMPARE (path, file);
     QVERIFY (!dlg.isVisible ());
+  }
+
+  // voce 805: «solo letto» non si dice del file in cui si aggiungono anche i QSO nuovi
+  void dialogSaysWhenNewQsosGoThere ()
+  {
+    QTemporaryDir dir;
+    auto const a = dir.filePath ("a.adi"), b = dir.filePath ("b.adi");
+    write (a, "<call:5>K1ABC<eor>");
+    write (b, "<call:5>K1ABC<eor>");
+    nbm::OtherAdifDialog::Setup s;
+    s.state.on = true;
+    s.state.path = a;
+    s.found = {{"WSJT-X", b}};
+    {
+      nbm::OtherAdifDialog dlg {s, {}};
+      QVERIFY (dlg.findChild<QLabel *> ("nbmOtherAdifAppend")->isHidden ());     // di serie
+    }
+    s.append = a;
+    nbm::OtherAdifDialog dlg {s, {}};
+    auto * const files = dlg.findChild<QComboBox *> ("nbmOtherAdifFiles");
+    auto * const label = dlg.findChild<QLabel *> ("nbmOtherAdifAppend");
+    files->setCurrentIndex (files->findData (a));
+    QVERIFY (!label->isHidden ());
+    files->setCurrentIndex (files->findData (b));                                // un altro file: solo letto
+    QVERIFY (label->isHidden ());
   }
 
   void dialogWithoutLogsAsksForAFile ()

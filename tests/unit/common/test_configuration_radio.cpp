@@ -17,6 +17,7 @@
 #include <qt_windows.h>
 #endif
 #include "logbook/WorkedBefore.hpp"
+#include "widgets/NbmRadioGuard.hpp"
 
 // Exercise the private dialog and its auto-connected slots without exposing a test API.
 #include "Configuration.cpp"
@@ -647,6 +648,68 @@ private slots:
   // Voce 92 (QO-100): transverter 13 cm con FI 432 MHz, offset -1968 MHz, split emulato e radio
   // che rilegge 432,041. 2400,040 mostrati devono arrivare alla radio come 432,040 (mai 4367,040)
   // e la rilettura della radio deve tornare 2400,040.
+  // voce 810 (IK0NHT): la radio si sposta da sola con lo split acceso. Come nel programma, chi riceve la lettura manda subito la
+  // frequenza di TX: il paracadute deve accorgersene lo stesso, e non scattare per i cambi chiesti
+  void radioGuardSeesAMoveWithSplit_data ()
+  {
+    QTest::addColumn<bool> ("emulated");
+    QTest::newRow ("Rig") << false;
+    QTest::newRow ("Fake It") << true;
+  }
+  void radioGuardSeesAMoveWithSplit ()
+  {
+    QFETCH (bool, emulated);
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    s.appliedRx = s.appliedTx = 14074000;
+    QVERIFY (s.server.listen ());
+    nbm::RadioGuard guard;
+    QVector<nbm::RadioGuard::Event> events;
+    QElapsedTimer clock;
+    clock.start ();
+    QObject here;
+    connect (configuration_.get (), &Configuration::transceiver_commanded, &here, [&] (qint64 hz, bool tx, qint64 rx) {
+        if (tx) guard.commandedTx (1000 + clock.elapsed (), hz, rx);
+        else guard.commanded (1000 + clock.elapsed (), hz);
+      });
+    int reads = 0;
+    connect (configuration_.get (), &Configuration::transceiver_read, &here, [&] (qint64 hz, bool ptt) {
+        ++reads;
+        if (auto const e = guard.reading (1000 + clock.elapsed (), hz, ptt)) events << e;
+      });
+    Radio::Frequency seen = 0;
+    connect (configuration_.get (), &Configuration::frequency_observation, &here, [&] (RigFrequency::Evidence const& e) {
+        if (e.path != RigFrequency::Path::Rx || e.value == seen) return;
+        seen = e.value;
+        s.frequency.requestTx (e.value + 1000, s.dispatch);
+      });
+    ui ().rig_combo_box->setCurrentText ("TCI-client1");
+    ui ().CAT_port_combo_box->setEditText (QString {"127.0.0.1:%1"}.arg (s.server.port ()));
+    ui ().PTT_CAT_radio_button->setChecked (true);
+    (emulated ? ui ().split_emulate_radio_button : ui ().split_rig_radio_button)->setChecked (true);
+    ui ().tci_audio_check_box->setChecked (false);
+    ui ().CAT_poll_interval_spin_box->setValue (0);
+    dialog ().rig_params_ = dialog ().gather_rig_data ();
+    dialog ().rig_is_dummy_ = false;
+    QVERIFY (dialog ().open_rig ());
+    s.frequency.setConnectionGeneration (configuration_->frequency_generation ());
+    QVERIFY (s.server.wait_for ([&] { return s.previous.online || !s.failures.isEmpty (); }, 7000));
+    for (Radio::Frequency f : {7074000, 3573000})
+      {
+        guard.sdrAsked (1000 + clock.elapsed (), qint64 (f) - 30000);
+        QVERIFY (s.frequency.requestNominal (f, s.dispatch));
+        QVERIFY (s.server.wait_for ([&] { return !s.frequency.snapshot ().pendingRx && s.appliedRx == f; }, 3000));
+      }
+    QVERIFY (events.isEmpty ());
+    s.appliedRx = 3543000;   // la DLL sposta la radio
+    s.server.send_text ("vfo:0,0,3543000");
+    s.server.flush ();
+    QVERIFY2 (s.server.wait_for ([&] { return !events.isEmpty (); }, 3000), qPrintable (QString {"letture %1"}.arg (reads)));
+    QCOMPARE (int (events.first ().kind), int (nbm::RadioGuard::Kind::SdrMoved));
+    QCOMPARE (events.first ().from, qint64 (3573000));
+    QCOMPARE (events.first ().to, qint64 (3543000));
+  }
+
   void qo100TransverterOffsetWithEmulatedSplit ()
   {
     dialog ().stations_.station_list ({{"13cm", -1968000000, {}}});

@@ -16,6 +16,8 @@
 #define NBM_LOG_UPLOAD_POLICY_HPP
 
 #include <QByteArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QString>
 #include <QtGlobal>
 #include <algorithm>
@@ -42,6 +44,7 @@ namespace nbm
     {
       Sent,                 // accettato (anche «duplicato»): fuori dalla coda
       Rejected,             // il servizio non lo vuole (400, RESULT=FAIL): fuori dalla coda, messo da parte
+      SlowDown,             // 429 con il token di Club Log: si riprova passato tutto il Retry-After
       CredentialsRefused,   // 403, «Login rejected», RESULT=AUTH o credenziali mancanti: stop con un avviso
       RetryLater,           // rete assente, 500/502/503/504: si riprova con attesa crescente
       Stop                  // codice inatteso: il servizio chiede di fermarsi, stop con un avviso
@@ -60,6 +63,50 @@ namespace nbm
       if (http == 400) return Outcome::Rejected;
       if (retryableHttp (http)) return Outcome::RetryLater;
       return Outcome::Stop;
+    }
+
+    // IC8TEM-Claude (28/12, voce 796, IC8TEM: «crea commit e compila» sulle idee dello studio di Signal DX, K9CJS): interfaccia
+    // nuova di Club Log, POST /api/v1/qso con un token (clublog.org/support/knowledgebase/rest-api): 201 = registrato, 200 = gia'
+    // presente o aggiornato, 422 = non accettato col motivo in «message», 429 = troppe richieste (Retry-After di 5 minuti).
+    // Un token «Test mode» risponde 201 senza numero del QSO e non registra niente: e' un token da cambiare, non un QSO mandato
+    inline QJsonObject clubLogReply (QString const& body) {return QJsonDocument::fromJson (body.toUtf8 ()).object ();}
+    inline bool clubLogTestToken (int http, QString const& body)
+    {
+      if (http != 201) return false;
+      auto const o = clubLogReply (body);
+      return o.contains (QStringLiteral ("qsoid")) && o.value (QStringLiteral ("qsoid")).isNull ();
+    }
+    inline Outcome clubLogTokenOutcome (int http, QString const& body)
+    {
+      if (http == 401 || http == 403 || clubLogTestToken (http, body)) return Outcome::CredentialsRefused;
+      if (http == 200 || http == 201) return Outcome::Sent;
+      if (http == 422 || http == 400) return Outcome::Rejected;   // come il 400 del sistema vecchio: un QSO storto non ferma la coda
+      if (http == 429) return Outcome::SlowDown;
+      if (retryableHttp (http)) return Outcome::RetryLater;
+      return Outcome::Stop;
+    }
+    // «Retry-After» intero (secondi), mai meno di 5 minuti; se manca o e' una data, 5 minuti
+    inline qint64 clubLogSlowMs (QByteArray const& retryAfter)
+    {
+      return std::max (kRetryMaxMs, std::min<qint64> (retryAfter.trimmed ().toLongLong (), 7 * 24 * 3600) * 1000);
+    }
+    // regola di Club Log (rest-api/for-llms): prodotto, versione e in fondo il nominativo di chi usa il programma fra parentesi;
+    // senza nominativo bloccano, quindi senza non si manda
+    inline QByteArray clubLogUserAgent (QString const& version, QString const& call)
+    {
+      return QStringLiteral ("NBMODES-IC8TEM/%1 (%2)").arg (version.isEmpty () ? QStringLiteral ("1") : version, call.trimmed ().toUpper ()).toUtf8 ();
+    }
+    // da mostrare: il «message» del servizio se c'e', se no la risposta com'e'
+    inline QString clubLogTokenText (QString const& body)
+    {
+      auto const text = clubLogReply (body).value (QStringLiteral ("message")).toString ();
+      return text.isEmpty () ? body : text;
+    }
+    // i token cominciano per «cl_»: una password incollata per sbaglio non parte verso l'indirizzo sbagliato
+    inline bool clubLogTokenLooksRight (QString const& token)
+    {
+      if (!token.startsWith (QStringLiteral ("cl_")) || token.size () < 8) return false;
+      return std::all_of (token.begin (), token.end (), [] (QChar c) {return c.unicode () > 32 && c.unicode () < 127;});
     }
 
     // putlogs.php: conta solo il codice HTTP (come IK2JUB); niente «Rejected» per un blocco intero
@@ -104,6 +151,7 @@ namespace nbm
       qint64 lastBatchMs {-1};    // ultimo blocco a cui il servizio ha risposto (-1 = mai)
       qint64 retryAtMs {0};       // non prima di questo istante dopo un errore di rete
       qint64 notBeforeMs {0};     // ritardo di avvio
+      qint64 slowUntilMs {0};     // 429: neanche un QSO nuovo accorcia questa attesa
       int attempts {0};           // tentativi falliti di fila (rete/5xx)
       int rejectedInARow {0};     // QSO rifiutati di fila
       bool tooManyRejected {false};   // stop per troppi rifiuti di fila (non per le credenziali)
@@ -124,7 +172,7 @@ namespace nbm
     inline Step nextStep (State const& s, int queued, qint64 nowMs, bool batchAllowed)
     {
       if (queued <= 0 || s.stopped || s.busy) return {};
-      qint64 t = std::max (s.retryAtMs, s.notBeforeMs);
+      qint64 t = std::max ({s.retryAtMs, s.notBeforeMs, s.slowUntilMs});
       if (s.lastEndMs >= 0) t = std::max (t, s.lastEndMs + kMinGapMs);
       bool const batch = batchAllowed && !s.noBatch && queued >= kBatchThreshold;
       if (batch && s.lastBatchMs >= 0) t = std::max (t, s.lastBatchMs + kBatchGapMs);   // intanto niente uno per uno
@@ -134,7 +182,7 @@ namespace nbm
     }
 
     // Stato dopo una risposta. gotHttp: e' arrivata una risposta del servizio (per la pausa fra blocchi).
-    inline void apply (State& s, Outcome o, qint64 nowMs, bool batch, bool gotHttp)
+    inline void apply (State& s, Outcome o, qint64 nowMs, bool batch, bool gotHttp, qint64 slowMs = kRetryMaxMs)
     {
       s.busy = false;
       s.lastEndMs = nowMs;
@@ -154,6 +202,10 @@ namespace nbm
         case Outcome::RetryLater:
           ++s.attempts;
           s.retryAtMs = nowMs + retryDelayMs (s.attempts);
+          break;
+        case Outcome::SlowDown:
+          ++s.attempts;
+          s.retryAtMs = s.slowUntilMs = nowMs + slowMs;
           break;
         case Outcome::CredentialsRefused:
           s.stopped = true;

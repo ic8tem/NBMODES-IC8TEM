@@ -3372,8 +3372,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65 หยุดหลังถอดรหัสได้จำนวนนี้ในหนึ่งคาบ (เหมือน «Max decoded signals» ของ MSHV): บนคอมพิวเตอร์ช้าตัวถอดรหัสเสร็จทันเวลา ทั้งหมด = ไม่จำกัด</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>ใช้ ADIF ของโปรแกรมอื่นด้วย (อ่านอย่างเดียว)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>ใช้ ADIF ของโปรแกรมอื่นด้วย</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>เพิ่ม QSO ใหม่ของฉันที่นั่นด้วย</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>QSO ใหม่ทุกครั้งที่ทำด้วย NBMODES จะถูกเพิ่มที่ท้ายไฟล์นั้นด้วย (บันทึกของ WSJT-X, JTDX หรือ MSHV) สิ่งที่มีอยู่แล้วจะไม่ถูกเปลี่ยนเลย และจะเก็บสำเนาของไฟล์ไว้ก่อน โปรแกรมอื่นจะแสดง QSO เหล่านี้เมื่อคุณเริ่มโปรแกรมนั้นใหม่</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3408,6 +3416,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>เมื่อการถอดรหัส FT4 มาถึงหลังคาบ Tx ของคุณเริ่มแล้ว ไม่ติ๊ก (ค่าเริ่มต้น): Tx เริ่มได้ถึง 1.8 วินาทีของคาบ ช้ากว่านั้นจะรอคาบ Tx ถัดไปของคุณ อีก 15 วินาที ติ๊ก: Tx เริ่มได้ถึงราว 2.3 วินาที (น้อยลงเล็กน้อยถ้าหน่วงเวลา Tx นานขึ้น) ต้นข้อความจะขาดไป: DX ที่รับคุณได้ดียังถอดรหัสได้ แต่ถ้าอ่อนอาจไม่ได้ RR73 หรือ 73 ที่ส่งแบบนี้จะส่งซ้ำทั้งข้อความในคาบ Tx ถัดไป</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>ส่ง QSO ไป LoTW เองอัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>TQSL ลงนาม QSO แล้วส่งพร้อมกัน ไม่เกินหนึ่งครั้งทุก 30 นาที หากไม่สำเร็จจะมีคำเตือน และ QSO จะยังอยู่ในคิว</translation>
     </message>
 </context>
 <context>
@@ -3870,6 +3886,14 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ บรรทัดน่าสงสัย: ในโหมดข้อความ meteor scatter (ไม่มีการตรวจข้อผิดพลาด) บรรทัดที่มีคอลล์น้อยกว่าสองมักเป็นสัญญาณรบกวน เพียงทำเครื่องหมาย ไม่ลบ: ตรวจก่อนตอบ</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; คือสัญญาณเรียกขานแบบยาวที่ยังรับได้ไม่ครบ จากความถี่บอกไม่ได้ว่าเป็นใคร</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; อาจเป็น %1 ซึ่งรับได้ครบที่ %2 Hz เวลา %3 เป็นเพียงข้อสังเกตจากความถี่: ไม่ใช้เรียกหรือบันทึกล็อกเด็ดขาด</translation>
     </message>
 </context>
 <context>
@@ -7049,6 +7073,184 @@ Error: %2 - %3</source>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>ความถี่ sked เป็น MHz โดย NBMODES จะบวกดอปเปลอร์ให้ (เช่น 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>ลบสำเนาที่รออยู่ไม่ได้: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>โทเค็น Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>โทเค็น Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>ไม่มีพวงกุญแจของระบบ: เก็บโทเค็น Club Log ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>สร้างโทเค็นที่ clublog.org, Settings › API แล้ววางที่นี่ (ขึ้นต้นด้วย cl_) โทเค็นนี้ใช้แทนอีเมล รหัสผ่าน และคีย์ API และเป็นโทเค็นเดียวกับที่ใช้สำหรับสถานะ DXCC</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>มีโทเค็นบันทึกไว้แล้ว เว้นช่องว่างไว้เพื่อลบและกลับไปใช้อีเมล รหัสผ่าน และคีย์ API</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>เว้นช่องว่างไว้เพื่อใช้อีเมล รหัสผ่าน และคีย์ API เหมือนเดิม</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>ลบโทเค็น Club Log แล้ว</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>นี่ดูไม่เหมือนโทเค็น Club Log: ต้องขึ้นต้นด้วย cl_ และไม่มีช่องว่าง</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>บันทึกโทเค็น Club Log ในพวงกุญแจของระบบแล้ว</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>บันทึกโทเค็น Club Log ไม่ได้</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: อัปโหลดไม่สำเร็จ</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>การอัปโหลดอัตโนมัติไปยัง LoTW ไม่สำเร็จ</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>ส่ง QSO ไป LoTW เองอัตโนมัติ (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>สำเนาครบถ้วนในไฟล์เดียว…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>นำสำเนาครบถ้วนกลับมา…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>สำเนาครบถ้วน</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>สำเนาครบถ้วนในไฟล์เดียว</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>นำสำเนาครบถ้วนกลับมา</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>สำเนาครบถ้วน (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>ไม่ได้นำสำเนาครบถ้วนกลับมา: %1
+
+การตั้งค่าและล็อกยังเป็นของเดิม</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>การตั้งค่า ล็อก และรายการจากสำเนาครบถ้วนกลับมาแล้ว (%1 ไฟล์)
+
+ก่อนส่งสัญญาณ ให้ตรวจวิทยุ พอร์ต และการ์ดเสียงในการตั้งค่า: บนพีซีเครื่องอื่นอาจมีชื่อต่างกัน รหัสผ่าน คีย์ และโทเค็นไม่อยู่ในสำเนา: ป้อนอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>เก็บ QSO %1 รายการที่มีเฉพาะในพีซีเครื่องนี้ไว้ในล็อก</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>ไฟล์เดิมอยู่ใน %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>กำลังเขียนสำเนาครบถ้วน…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>ไม่ได้สร้างสำเนาครบถ้วน: %1</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>สำเนาครบถ้วนพร้อมแล้ว:
+%1
+
+บนพีซีอีกเครื่องให้ติดตั้ง NBMODES แล้วเลือก ไฟล์ › นำสำเนาครบถ้วนกลับมา
+
+มีข้อมูลส่วนบุคคล (สัญญาณเรียกขาน โลเคเตอร์ ผู้ติดต่อ ล็อก การตั้งค่า): อย่าแบ่งปัน รหัสผ่าน คีย์ และโทเค็นไม่ได้อยู่ในนี้</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>บาง QSO ยังรอส่งไปยังล็อกออนไลน์: ยังอยู่ในพีซีเครื่องนี้ ให้ส่งให้เสร็จก่อนเลิกใช้เครื่อง</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>มีสำเนาครบถ้วนรอการเริ่มครั้งถัดไปอยู่แล้ว จะลืมสำเนานั้นและเก็บการตั้งค่าและล็อกปัจจุบันไว้หรือไม่</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>กำลังตรวจสอบสำเนาครบถ้วน…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>ใช้ไฟล์นี้ไม่ได้: %1</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>นำสำเนาครบถ้วนวันที่ %1 (%2 ไฟล์) กลับมาหรือไม่
+
+การตั้งค่าและรายการของพีซีเครื่องนี้จะถูกแทนที่ QSO ที่มีเฉพาะในล็อกของพีซีเครื่องนี้จะคงอยู่ และไฟล์เดิมจะย้ายไปโฟลเดอร์แยกต่างหาก
+
+NBMODES จะปิดตอนนี้: เปิดอีกครั้งแล้วจะพบทุกอย่าง</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>ปิด NBMODES และนำกลับมา</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>เขียนสำเนาในโฟลเดอร์ข้อมูลไม่ได้: ไม่มีอะไรเปลี่ยนแปลง</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>ดอกจันแทนอักขระใดก็ได้: K1* ซ่อนสัญญาณเรียกขานทุกรายการที่ขึ้นต้นด้วย K1, *XYZ ซ่อนที่ลงท้ายด้วย XYZ ต้องมีตัวอักษรหรือตัวเลขอย่างน้อยสองตัว</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: กว้างเกินไป จะซ่อนเกือบทุกคน เขียนตัวอักษรหรือตัวเลขอย่างน้อยสองตัวคู่กับดอกจัน</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -21932,9 +22134,9 @@ HOT A %5° · HOT B %6° · offset %7° · มุมเงย %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>สถานีที่รับคุณได้บน %1 ใน %2 นาทีล่าสุด ตาม PSK Reporter (อัปเดต %3 UTC)
-คอลล์ SNR เป็น dB ระยะหรือประเทศ กี่นาทีก่อน ⧉ เปิดรายการเต็ม</translation>
+คอลล์ SNR เป็น dB ระยะหรือประเทศ แอซิมุท กี่นาทีก่อน ⧉ เปิดรายการเต็ม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22050,6 +22252,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>อ่าน %1 ไม่ได้ NBMODES ใช้บันทึกของตัวเองต่อและลองใหม่เอง</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 ไม่ได้จบด้วย QSO ที่สมบูรณ์: จะไม่เขียนอะไรลงไป</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>ไม่สามารถทำสำเนาของ %1 ได้: จะไม่เขียนอะไรลงไป</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>ขณะนี้เขียนลง %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>QSO ใหม่ของคุณปลอดภัยอยู่ในบันทึกของ NBMODES: จะถูกเพิ่มลงในไฟล์นั้นภายหลัง</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22511,6 +22729,82 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>แสดงสถานีที่ต้องการ (Wanted) ในหน้าต่างความถี่ Rx ด้วย (แสดงผลเท่านั้น)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>คลิก: เปิด คลิกอีกครั้ง: ปิด คลิกขวา: เปิดหรือปิด SuperFox</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>รัฐใหม่ของสหรัฐฯ</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>เฉพาะใน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>วิทยุเปลี่ยนความถี่เอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>วิทยุเปลี่ยนความถี่เอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>วิทยุเปลี่ยนความถี่เองจาก %1 เป็น %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>ไดรเวอร์ของ SDR เป็นตัวเปลี่ยน NBMODES หยุดการส่งแล้ว จะไม่เปลี่ยนความถี่ SDR อีก และกำลังนำวิทยุกลับไปที่ %1 MHz หากช่องที่สองยังเงียบ ให้ปิดการฟังคู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>ไดรเวอร์ของ SDR เป็นตัวเปลี่ยน NBMODES หยุดการส่งแล้ว และจะไม่เปลี่ยนความถี่ SDR อีก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES ไม่ได้สั่ง และได้หยุดการส่งแล้ว ตรวจสอบว่ามีโปรแกรมอื่นควบคุมวิทยุอยู่หรือไม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>กำลังบันทึกแพ็กเกจสนับสนุนไว้ใน:
+%1
+«รายงาน…» จะเปิดอีเมลถึง IC8TEM: แนบแพ็กเกจแล้วส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>รายงาน…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>อย่าหยุดฉันอีก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>จนกว่าจะปิด NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>แนบไฟล์นี้: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>ไม่มีโปรแกรมอีเมล: ส่งแพ็กเกจไปที่ ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24134,6 +24428,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC ยังไม่ยืนยันบน LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>รัฐใหม่ของสหรัฐฯ %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>กริดใหม่ %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>รัฐใหม่ของสหรัฐฯ บนย่าน: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>อยู่ในรายการของฉัน: %1</translation>
     </message>
 </context>
 <context>
@@ -30349,6 +30659,34 @@ The damaged file is kept as:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>โบนัสเล็กน้อยให้ผู้ที่แรงขึ้น หักผู้ที่จางลง (แนวโน้ม SNR)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>รัฐของสหรัฐฯ</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>กริด</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>ไม่เคยติดต่อ</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>เฉพาะรายการนี้ (ว่าง = ทั้งหมด)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>ไม่รู้จัก: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>รัฐได้มาจากโลเคเตอร์เหมือนในล็อก หากกริดอยู่ในหลายรัฐ จะไม่เรียกสถานีด้วยเหตุผลนี้</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>คั่นด้วยเครื่องหมายจุลภาค หากเขียนไว้ที่นี่ จะเรียกเฉพาะสถานีในรัฐหรือกริดเหล่านี้ คิวลำดับความสำคัญและผู้ที่เรียกฉันไม่เปลี่ยนแปลง</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31112,6 +31450,22 @@ PTT ผ่าน CAT</translation>
         <source>TQSL error %1: %2</source>
         <translation>ข้อผิดพลาด TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>รับไฟล์แล้ว Club Log จะประมวลผลภายในไม่กี่นาที</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>QSO ชุดเดียวกันถูกส่งไปแล้วในช่วงไม่กี่วันที่ผ่านมา</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>อัปโหลดบ่อยเกินไป: รอ %1 นาทีแล้วลองใหม่</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>ไม่มีสัญญาณเรียกขาน</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31159,6 +31513,18 @@ PTT ผ่าน CAT</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log ปฏิเสธ QSO ของ %1: ตรวจว่าคอลล์อยู่ในบัญชีของคุณ หรือข้อมูลรับรอง (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>ไม่มีสัญญาณเรียกขานของคุณในการตั้งค่า</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>โทเค็นถูกปฏิเสธ ใช้อีเมลและรหัสผ่านแทน: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>นี่คือโทเค็น «Test mode» จะไม่บันทึกอะไร: สร้างโทเค็นแบบปกติ</translation>
     </message>
 </context>
 <context>
@@ -36345,8 +36711,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>แสดงหรือซ่อนการ์ด Multi Answer Multi Answer ยังเปิดหรือปิดตามเดิม</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>ใช้บันทึกของโปรแกรมอื่นสำหรับสถานีที่เคยติดต่อ: อ่านไฟล์เท่านั้น ไม่คัดลอกอะไร</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>ใช้บันทึกของโปรแกรมอื่นสำหรับสถานีที่เคยติดต่อ</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36367,6 +36733,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>สัญญาณเลื่อนเร็วเพียงใดเมื่อเครื่องบินแต่ละลำผ่าน และ Q65 ต้องใช้ Max Drift เท่าใด</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>โทเค็นที่คุณสร้างใน Club Log: ใช้แทนอีเมล รหัสผ่าน และคีย์ API</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL ลงนาม QSO และส่งไป LoTW พร้อมกัน ไม่เกินหนึ่งครั้งทุก 30 นาที เตือนหากไม่สำเร็จ</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>รวมการตั้งค่า ล็อก และรายการไว้ในไฟล์เดียว เพื่อย้ายไปพีซีเครื่องอื่น ไม่รวมรหัสผ่าน</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>นำการตั้งค่า ล็อก และรายการจากสำเนาครบถ้วนกลับมาเมื่อเริ่มครั้งถัดไป</translation>
     </message>
 </context>
 <context>
@@ -41182,6 +41564,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 นำเข้า: คัดลอก QSO ครั้งเดียวเข้าบันทึก NBMODES โดยไม่ซ้ำ</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>QSO ใหม่ของคุณจะถูกเพิ่มที่ท้ายไฟล์นี้ด้วย</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>คำถามนี้ถามครั้งเดียว หาได้อีกใน ไฟล์ › บันทึก และใน การตั้งค่า › บันทึกและ LoTW</translation>
     </message>
@@ -41228,6 +41614,88 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>In use now.</source>
         <translation>กำลังใช้อยู่</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>ไม่มี station location ของ TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL ข้าม QSO ที่อยู่นอกช่วงวันที่ของใบรับรอง: %1 เก็บไว้ใน %2: ต่ออายุใบรับรองแล้วส่งด้วยตนเอง</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL ทำงานไม่เสร็จใน 5 นาที: ใบรับรองอาจกำลังถามรหัสผ่าน</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>ไม่ได้ส่ง QSO กับ %1 ไป LoTW: station location ของ TQSL เป็นของ %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>ไม่พบ TQSL</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>เขียนไฟล์ชั่วคราวไม่ได้</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>ข้อผิดพลาด TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>ลงนามและส่ง QSO %1 รายการไป LoTW แล้ว</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL ข้ามบาง QSO (ส่งไปแล้ว หรืออยู่นอกช่วงวันที่ของใบรับรอง)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1 QSO ยังอยู่ในคิว และ NBMODES จะลองใหม่เอง</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1 QSO ยังอยู่ในคิว: จะส่งใหม่เมื่อคุณปิดแล้วเปิดตัวเลือก หรือเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>อ่านไฟล์การตั้งค่าไม่ได้</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>อ่าน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>เขียนไฟล์ไม่ได้</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>นี่ไม่ใช่สำเนาครบถ้วนที่ NBMODES สร้าง หรือเสียหาย</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>อ่านไฟล์ไม่ได้</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>คัดลอก %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>เขียน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>เขียนการตั้งค่าไม่ได้</translation>
     </message>
 </context>
 </TS>

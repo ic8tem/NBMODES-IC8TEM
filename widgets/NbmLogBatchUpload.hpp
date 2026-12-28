@@ -8,6 +8,8 @@
 #ifndef NBM_LOG_BATCH_UPLOAD_HPP
 #define NBM_LOG_BATCH_UPLOAD_HPP
 
+#include <QElapsedTimer>
+#include <QHash>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -36,15 +38,25 @@ namespace nbm
     static QNetworkReply * postClubLog (QNetworkAccessManager * nam, QUrl const& url, QString const& email,
                                         QString const& password, QString const& api, QString const& myCall,
                                         QStringList const& records);
+    // IC8TEM-Claude (28/12, voce 797): dove sta TQSL (impostazioni, PATH, cartelle solite; vuoto se non c'e') e domanda del percorso e
+    // della posizione di stazione, usate anche dall'invio automatico. askLocation: anche se c'e' gia', per confermarla
+    static QString findTqsl (QSettings * settings);
+    static bool askTqsl (QSettings * settings, QWidget * dialog, bool askLocation, QString * tqsl, QString * location, QString * error);
     Q_SIGNAL void finished (QString target, bool ok, QString detail);
   private:
     QString secret (QString const& service, QString const& account, QString const& prompt, bool password, QWidget * dialog);
+    void clubLogToken (QStringList const& records, QString const& myCall, QString const& token);
     void clubLog (QStringList const& records, QString const& myCall, QWidget * dialog);
     void qrz (QStringList const& records, QWidget * dialog);
     void eqsl (QStringList const& records, QWidget * dialog);
     void lotw (QStringList const& records, QWidget * dialog);
     QNetworkAccessManager * nam_;
     QSettings * settings_;
+    // voce 796: regole di Club Log per il token
+    QElapsedTimer slowSince_;                // 429: si aspetta tutto il Retry-After
+    qint64 slowMs_ {0};
+    QHash<QByteArray, QString> refused_;     // richieste gia' rifiutate (impronta) e motivo: non si rimandano uguali
+    QString tokenRefused_;
   };
 }
 

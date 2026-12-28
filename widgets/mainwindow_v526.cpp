@@ -88,6 +88,8 @@ void MainWindow::nbmV526Apply (QStringList const& keys)
       return false;
     };
 
+  if (hasPrefix ("NBM/Upload/Tqsl")) nbmLotwSetup ();   // voce 797: posizione o programma nuovi valgono subito
+
   // voci di menu con le stesse chiavi: l'etichetta si mette qui e non alla creazione, perche' il menu ad albero
   // puo' rifare alcune voci
   struct Tag {char const * name; char const * key; QVariant def;};
@@ -98,6 +100,7 @@ void MainWindow::nbmV526Apply (QStringList const& keys)
     {"nbmActSend73AfterRr73", "NBM/Send73AfterRr73", true},
     {"nbmActUploadQrz", "NBM/Upload/Qrz", false},
     {"nbmActUploadClubLog", "NBM/Upload/ClubLog", false},
+    {"nbmActUploadLotw", "NBM/Upload/Lotw", false},   // voce 797
     {"nbmActCall3Auto", "NBM/DailyUpdates", true},
     {"nbmActG7vrd", "NBM/G7VRD", true},
     {"nbmActDupeWarn", "NBM/DupeWarn", true},

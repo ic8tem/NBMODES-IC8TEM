@@ -3373,8 +3373,16 @@ Aldri under en sending, etter en CAT-feil eller et krasj, eller mens NBMODES del
         <translation>JT65 stopper etter så mange dekodinger i én periode (som MSHV «Max decoded signals»): på trege maskiner blir dekoderen ferdig i tide. Alle = ingen grense</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Bruk også ADIF fra et annet program (skrivebeskyttet)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Bruk også ADIF fra et annet program</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Legg også til mine nye QSO-er der</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Hver ny QSO gjort med NBMODES legges også til på slutten av den filen (loggen til WSJT-X, JTDX eller MSHV). Det som allerede står der, endres aldri, og først lagres en kopi av filen. Det andre programmet viser disse QSO-ene når du starter det på nytt.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3409,6 +3417,14 @@ Aldri under en sending, etter en CAT-feil eller et krasj, eller mens NBMODES del
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Når en FT4-dekoding kommer etter at Tx-perioden din har begynt. Ikke avkrysset (standard): Tx starter opptil 1,8 s inn i perioden, senere venter den på din neste Tx-periode, 15 s senere. Avkrysset: Tx starter opptil ca. 2,3 s inn i perioden (litt mindre med lengre Tx-forsinkelse). Begynnelsen av meldingen mangler: en DX som hører deg godt, kan likevel dekode den, en svak kanskje ikke. En RR73 eller 73 sendt slik gjentas i sin helhet i neste Tx-periode.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Send QSO-er til LoTW automatisk</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO-ene signeres av TQSL og sendes samlet, høyst én gang hvert 30. minutt. Det vises et varsel hvis det mislykkes, og QSO-ene blir stående i køen</translation>
     </message>
 </context>
 <context>
@@ -3871,6 +3887,14 @@ Feil: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Mistenkelig linje: i meteor scatter-tekstmodusene (uten feilkontroll) er en linje med færre enn to kallesignaler ofte støy. Den blir bare merket, aldri fjernet: kontroller før du svarer.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; er et langt kallesignal som ennå ikke er hørt i sin helhet. Ut fra frekvensen kan man ikke si hvem det er.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; kan være %1, hørt i sin helhet på %2 Hz kl. %3. Bare et hint ut fra frekvensen: det brukes aldri til å kalle eller loggføre.</translation>
     </message>
 </context>
 <context>
@@ -7050,6 +7074,184 @@ Feil: %2 - %3</translation>
     <message>
         <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
         <translation>Sked-frekvens i MHz, NBMODES legger til Doppler (f.eks. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Kopien som venter, kan ikke fjernes: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log-token…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log-token</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Ingen nøkkelring i systemet: Club Log-tokenet kan ikke lagres</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Lag tokenet på clublog.org, Settings › API, og lim det inn her (det begynner med cl_). Det erstatter e-post, passord og API-nøkkel, og er samme token som brukes for DXCC-status.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Et token er allerede lagret. La feltet stå tomt for å fjerne det og gå tilbake til e-post, passord og API-nøkkel.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>La feltet stå tomt for å bruke e-post, passord og API-nøkkel som før.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log-token fjernet</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Dette ser ikke ut som et Club Log-token: det må begynne med cl_ og være uten mellomrom.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log-token lagret i systemets nøkkelring</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Log-tokenet kunne ikke lagres</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: opplasting mislyktes</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Den automatiske opplastingen til LoTW mislyktes.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Send QSO-er til LoTW automatisk (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Full kopi i én fil…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Legg tilbake en full kopi…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Full kopi</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Full kopi i én fil</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Legg tilbake en full kopi</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Full kopi (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Den fulle kopien ble ikke lagt tilbake: %1.
+
+Innstillinger og logg er som før.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Innstillinger, logg og lister fra den fulle kopien er tilbake (%1 filer).
+
+Før du sender, kontroller radio, porter og lydkort i Innstillinger: på en annen PC kan de ha andre navn. Passord, nøkler og token er ikke med i kopien: skriv dem inn på nytt.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO-er som bare fantes på denne PC-en, er beholdt i loggen.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Filene fra før ligger i %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Skriver den fulle kopien…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Den fulle kopien ble ikke laget: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Full kopi klar:
+%1
+
+Installer NBMODES på den andre PC-en, og velg deretter Fil › Legg tilbake en full kopi.
+
+Den inneholder personopplysninger (kallesignal, lokator, kontakter, logg, innstillinger): ikke del den. Passord, nøkler og token er ikke med.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Noen QSO-er venter fortsatt på å bli sendt til nettloggene: de blir på denne PC-en, så la den sende dem før du forlater den.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>En full kopi venter allerede på neste oppstart. Glemme den og beholde gjeldende innstillinger og logg?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Kontrollerer den fulle kopien…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Denne filen kan ikke brukes: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Legge tilbake den fulle kopien fra %1 (%2 filer)?
+
+Innstillinger og lister på denne PC-en blir erstattet. QSO-er som bare finnes i loggen på denne PC-en, beholdes, og filene fra før legges i en egen mappe.
+
+NBMODES lukkes nå: åpne det igjen, så finner du alt.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Lukk NBMODES og legg den tilbake</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Kopien kan ikke skrives i datamappen: ingenting er endret.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>En stjerne står for vilkårlige tegn: K1* skjuler alle kallesignaler som begynner med K1, *XYZ de som slutter på XYZ. Minst to bokstaver eller sifre kreves.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: for bredt, det ville skjule nesten alle. Skriv minst to bokstaver eller sifre sammen med stjernen.</translation>
     </message>
     <message>
         <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
@@ -21934,9 +22136,9 @@ Best nå for sporadiske meteorer: %9 side = HOT %10. Sendt til rotoren: %11°.</
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stasjoner som har mottatt deg på %1 de siste %2 minuttene ifølge PSK Reporter (oppdatert %3 UTC).
-Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele listen.</translation>
+Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner hele listen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22053,6 +22255,22 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>%1 kan ikke leses. NBMODES fortsetter med sin egen logg og prøver igjen av seg selv.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 slutter ikke med en fullstendig QSO: ingenting skrives der.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Kopien av %1 kunne ikke lages: ingenting skrives der.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Det går ikke an å skrive til %1 nå.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>De nye QSO-ene dine er trygge i NBMODES-loggen: de legges til i den filen senere.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22514,6 +22732,82 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
     <message>
         <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
         <translation>Vis Ønsket-stasjoner også i vinduet Rx-frekvens (bare visning)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klikk: på; klikk igjen: av. Høyreklikk: SuperFox på eller av.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>ny amerikansk delstat</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>bare i %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>radioen flyttet seg av seg selv</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Radioen flyttet seg av seg selv</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Radioen flyttet seg av seg selv fra %1 til %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Det var SDR-driveren som flyttet den. NBMODES har stoppet sendingen, flytter ikke lenger SDR-en og setter radioen tilbake på %1 MHz. Hvis den andre kanalen forblir taus, slå av dobbel lytting.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Det var SDR-driveren som flyttet den. NBMODES har stoppet sendingen og flytter ikke lenger SDR-en.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES ba ikke om det, og har stoppet sendingen. Sjekk om et annet program styrer radioen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Støttepakken lagres i:
+%1
+«Rapporter…» åpner en e-post til IC8TEM: legg ved pakken og send den.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Rapporter…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Ikke stopp meg igjen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Til NBMODES lukkes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Legg ved denne filen: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Ingen e-postprogram: send pakken til ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24137,6 +24431,22 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC ikke bekreftet på LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>ny amerikansk delstat %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>ny rute %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>ny amerikansk delstat på båndet: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>på listen min: %1</translation>
     </message>
 </context>
 <context>
@@ -30352,6 +30662,34 @@ Den skadde filen er beholdt som:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Liten bonus til den som blir sterkere, trekk til den som fader ut (SNR-trend)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>Amerikansk delstat</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Rute</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>aldri kjørt</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>bare disse (tomt = alle)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Ikke gjenkjent: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Delstaten finnes fra lokatoren, som i loggen. Ligger ruten i mer enn én delstat, kalles ikke stasjonen av den grunn.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Skill dem med komma. Står det noe her, kalles bare stasjoner i disse delstatene eller rutene; prioritetskøen og de som kaller meg endres ikke.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31115,6 +31453,22 @@ PTT går via CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL-feil %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>filen er mottatt, Club Log behandler den innen få minutter</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>de samme QSO-ene er allerede sendt de siste dagene</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>for mange opplastinger: vent %1 minutter og prøv igjen</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>kallesignal mangler</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31162,6 +31516,18 @@ PTT går via CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log avviste QSO-ene til %1: kontroller at kallesignalet ligger på kontoen din, eller innloggingsopplysningene (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>kallesignalet ditt mangler i Innstillinger</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>token avvist, e-post og passord brukes: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>dette er et «Test mode»-token, ingenting loggføres: lag et vanlig</translation>
     </message>
 </context>
 <context>
@@ -36351,8 +36717,8 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <translation>Viser eller skjuler Multi Answer-kortet. Multi Answer forblir på eller av som den er.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Bruker loggen til et annet program for kontaktet-før: filen leses bare, ingenting kopieres.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Bruker loggen til et annet program for kontaktet-før.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36373,6 +36739,22 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Hvor raskt signalet flytter seg ved hver flypassasje, og hvilken Max Drift Q65 trenger.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Tokenet du lager i Club Log: det erstatter e-post, passord og API-nøkkel.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL signerer QSO-ene og sender dem samlet til LoTW, høyst én gang hvert 30. minutt. Et varsel hvis det mislykkes.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Samler innstillinger, logg og lister i én fil for flytting til en annen PC. Passord utelates.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Legger tilbake innstillinger, logg og lister fra en full kopi ved neste oppstart.</translation>
     </message>
 </context>
 <context>
@@ -41189,6 +41571,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Importer den: QSO-ene kopieres én gang inn i NBMODES-loggen, uten duplikater.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>De nye QSO-ene dine legges også til på slutten av denne filen.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Dette spørsmålet stilles bare én gang. Du finner det igjen i Fil › Logg og i Innstillinger › Logg og LoTW.</translation>
     </message>
@@ -41235,6 +41621,88 @@ Importer den: QSO-ene kopieres én gang inn i NBMODES-loggen, uten duplikater.</
     <message>
         <source>In use now.</source>
         <translation>I bruk nå.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>stasjonsplasseringen i TQSL mangler</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL hoppet over QSO-er utenfor datoene til sertifikatet: %1. De tas vare på i %2: send dem for hånd etter å ha fornyet det.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL ble ikke ferdig på 5 minutter: kanskje sertifikatet ber om et passord</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO med %1 ble ikke sendt til LoTW: stasjonsplasseringen i TQSL gjelder %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL ble ikke funnet</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>kan ikke skrive den midlertidige filen</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL-feil %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO-er signert og sendt til LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: noen QSO-er hoppet over av TQSL (allerede sendt, eller utenfor datoene til sertifikatet)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO-ene blir stående i køen, og NBMODES prøver selv på nytt.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO-ene blir stående i køen: de sendes på nytt når du slår valget av og på, eller ved neste oppstart.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>innstillingsfilen kan ikke leses</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 kan ikke leses</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>filen kan ikke skrives</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>dette er ikke en full kopi laget av NBMODES, eller den er skadet</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>filen kan ikke leses</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 kan ikke kopieres</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 kan ikke skrives</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>innstillingene kan ikke skrives</translation>
     </message>
 </context>
 </TS>

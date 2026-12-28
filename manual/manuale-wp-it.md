@@ -205,6 +205,9 @@ La **Caccia W&P+** (idee dei fork di WSJT-Z, riscritte) è il W&P «sempre acces
 | **Coda di priorità** | acceso | Ctrl+doppio clic su una riga la mette in coda (▶ n a fine riga); la coda viene prima di tutto. Clic sul nominativo nella finestra ⚙ per toglierlo |
 | **Nuovo DXCC** | acceso | chiama i DXCC nuovi |
 | **Nuovo quadrato / nuova banda** | acceso | chiama i quadrati nuovi sulla banda e i nominativi nuovi sulla banda |
+| **Stato USA: mai lavorato / nuovo sulla banda** (dalla 1.17.0) | spenti | chiama le stazioni di uno stato USA che non hai mai lavorato, o non ancora su questa banda |
+| **Quadrato: mai lavorato / nuovo sulla banda** (dalla 1.17.0) | spenti | lo stesso per i quadrati (JN63) |
+| **solo questi** (stati e quadrati, dalla 1.17.0) | vuoti | la Caccia chiama solo chi sta negli stati o nei quadrati scritti qui |
 | **Prima il più lontano** | spento | ordina per distanza invece che per segnale; da solo fa chiamare anche chi non è una novità |
 | **A parità di punteggio: prima la tratta più aperta adesso** | acceso | solo spareggio (ora UTC, banda, distanza, giorno/notte ai due capi) |
 | **Rispondi a chi mi chiama** | acceso | chi risponde al tuo CQ viene subito dopo la coda, senza i filtri di continente e novità |
@@ -222,6 +225,19 @@ La **Caccia W&P+** (idee dei fork di WSJT-Z, riscritte) è il W&P «sempre acces
 | **Ascolto senza TX ogni … QSO per … cicli** | 10 QSO, 2 cicli | pause di solo ascolto |
 | **RR73 rapido (doppio clic su Tx2)** | acceso | con la Caccia accesa, il doppio clic su Tx2 manda subito l'RR73 (scambio senza rapporto) |
 | **Fermati se l'operatore non tocca nulla per** | acceso, 10 min | la Caccia si spegne e la TX si ferma |
+
+### Cacciare stati USA, quadrati o un nominativo preciso (dalla 1.17.0)
+
+Chiesto da Davide, IZ8ESX. Le caselle degli stati e dei quadrati sono spente di serie; **Nuovo quadrato / nuova banda** funziona come prima.
+
+- **Tutti gli stati nuovi**: spunta **Stato USA › mai lavorato**. Per rifarli su ogni banda spunta anche **nuovo sulla banda**.
+- **Solo certi stati o quadrati**: scrivili in **solo questi**, separati da virgole (`WY, ND` oppure `JN63, KM71`), e premi Invio. Da quel momento la Caccia chiama solo stazioni di quegli stati o quadrati, anche per i DXCC nuovi. Con una casella della stessa riga accesa chiama per quel motivo solo finché lo stato o il quadrato è nuovo; con le caselle spente chiama tutti quelli che stanno lì e che non hai già lavorato sulla banda. Per tornare a cacciare tutto svuota i campi.
+- **Se vuoi solo stati o quadrati nuovi**, togli la spunta a **Nuovo quadrato / nuova banda**: di serie è accesa e chiama ogni nominativo nuovo sulla banda.
+- **Un nominativo preciso**: a Caccia accesa, **Ctrl+doppio clic** sulla sua riga lo mette nella **coda di priorità**, che passa davanti a tutto e non guarda gli elenchi. La Caccia lo chiama quando fa CQ e, a QSO registrato, lo toglie dalla coda. Per farti segnalare un nominativo che non si è ancora sentito usa i **Ricercati**.
+
+Lo stato si ricava dal locatore, come nel log, e vale solo per le stazioni USA; Alaska (AK) e Hawaii (HI) sono stati come gli altri. Se il quadrato cade in più stati (EM28 è a metà fra Kansas e Missouri) lo stato non è sicuro e la Caccia non chiama per quel motivo. Undici sigle non hanno nessun quadrato tutto loro e quindi non si possono cacciare come stato: CT, DC, DE, IN, MA, MD, MS, NH, NJ, VT, WV. Per quelle scrivi i quadrati (per esempio `FM29, FN20` per il New Jersey). «Nuovo» vuol dire la stessa cosa dei colori dello stato nuovo e del quadrato nuovo in Attività di banda, compresa la scelta «per modo» delle notifiche.
+
+Ordine: coda, chi mi chiama, DXCC nuovo, stato o quadrato nuovo, elenco, tutto il resto. SNR minimo, continenti, filtri, limiti e «mai due volte sulla banda» valgono come sempre.
 
 Regole fisse della Caccia: mai due volte la stessa stazione sulla banda (salvo «rispondi a tutti» per chi ti chiama); non riaccende mai una TX fermata da Halt, watchdog o errore; se stai chiamando tu una stazione di tua scelta non interviene; i CQ direzionali non per te li salta. Ogni scelta è nel registro dettagliato (righe `CACCIA`). Caccia e Multi Answer non stanno accesi insieme, e FT8 Activity spegne la Caccia.
 
