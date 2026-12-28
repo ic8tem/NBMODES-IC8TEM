@@ -24,6 +24,7 @@
 
 #include <QAbstractButton>
 #include <QAction>
+#include <QComboBox>
 #include <QCoreApplication>
 #include <QApplication>
 #include <QDialog>
@@ -47,6 +48,7 @@
 #include "NbmBandVisibility.hpp"
 #include "NbmDxped.hpp"
 #include "models/Bands.hpp"
+#include "NbmCluster.hpp"
 #include "logbook/NbmLists.hpp"
 #include "Decoder/decodedtext.h"
 
@@ -688,10 +690,10 @@ void MainWindow::nbmV655Check (QString const& file)
               QWidget * w = QApplication::activeModalWidget ();
               if (!w)
                 for (auto * t : QApplication::topLevelWidgets ())
-                  if (t != this && t->isVisible () && t->isWindow () && qobject_cast<QDialog *> (t) && !before.contains (t)) w = t;
+                  if (t != this && t != m_wideGraph.data () && t != m_nbmHeardWin && t->isVisible () && qobject_cast<QDialog *> (t) && !before.contains (t)) w = t;
               if (!w)   // finestra che esisteva gia' ed e' tornata a vista
                 for (auto * t : QApplication::topLevelWidgets ())
-                  if (t != this && t->isVisible () && qobject_cast<QDialog *> (t)) w = t;
+                  if (t != this && t != m_wideGraph.data () && t->isVisible () && qobject_cast<QDialog *> (t)) w = t;
               check (name, w != nullptr, w ? QStringLiteral ("«%1» %2x%3, minimo %4x%5").arg (w->windowTitle ()).arg (w->width ()).arg (w->height ())
                                                  .arg (w->minimumSizeHint ().width ()).arg (w->minimumSizeHint ().height ()) : QStringLiteral ("non si e' aperta"));
               if (!w) return;
@@ -727,6 +729,13 @@ void MainWindow::nbmV655Check (QString const& file)
                                  "120000 -03  0.1 2210 ~  CQ IK4ZZZ JN54", "120000 -19  0.4  640 ~  <...> DL1XYZ R-12", "120000 -17  0.2 1890 ~  IZ0ZZZ <...> RR73"})
             ui->decodedTextBrowser->displayDecodedText (DecodedText {QString::fromLatin1 (l)}, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook, band, m_config.ppfx ());
         };
+      settle ();   // benvenuto e altre finestre dell'avvio
+      settle ();
+      *steps << [=] {
+          for (auto * w : QApplication::topLevelWidgets ())
+            if (auto * d = qobject_cast<QDialog *> (w))
+              if (d != m_wideGraph.data () && d->isVisible ()) d->reject ();
+        };
       for (bool const dark : {false, true})
         {
           auto const t = dark ? QStringLiteral ("-scuro") : QStringLiteral ("-chiaro");
@@ -752,7 +761,36 @@ void MainWindow::nbmV655Check (QString const& file)
                  << [] {} << [] {} << [] {} << [] {} << [] {}
                  << [=] {window (QStringLiteral ("792-cluster") + t, [=] {act (QStringLiteral ("nbmActCluster"));});}
                  << [] {} << [] {} << [] {} << [] {} << [] {}
-                 << [=] {window (QStringLiteral ("796-clublog-token") + t, [=] {act (QStringLiteral ("nbmActClubLogToken"));});}
+                 << [=] {
+                      window (QStringLiteral ("805-log-jtdx") + t, [=] {
+                          QTimer::singleShot (900, this, [=] {
+                              for (auto * w : QApplication::topLevelWidgets ())
+                                if (auto * files = w->isVisible () ? w->findChild<QComboBox *> (QStringLiteral ("nbmOtherAdifFiles")) : nullptr)
+                                  {
+                                    int const i = files->findText (QStringLiteral ("JTDX"), Qt::MatchContains);
+                                    if (i >= 0) files->setCurrentIndex (i);
+                                    auto * box = w->findChild<QWidget *> (QStringLiteral ("nbmOtherAdifAppend"));
+                                    check (QStringLiteral ("805 casella nel log JTDX") + t, i < 0 || (box && box->isVisible ()), i < 0 ? QStringLiteral ("nessun JTDX su questo PC") : QStringLiteral ("in vista"));
+                                  }
+                            });
+                          act (QStringLiteral ("nbmActOtherAdif"));
+                        });
+                    }
+                 << [] {} << [] {} << [] {} << [] {} << [] {}
+                 << [=] {act (QStringLiteral ("nbmActHeardList"));} << [] {} << [] {}
+                 << [=] {
+                      check (QStringLiteral ("808 Chi mi riceve") + t, m_nbmHeardWin && m_nbmHeardWin->isVisible (), {});
+                      if (!m_nbmHeardWin) return;
+                      grabTo (QStringLiteral ("808-chi-mi-riceve") + t, m_nbmHeardWin);
+                      m_nbmHeardWin->hide ();
+                    }
+                 << [=] {
+                      nbmDropAlerts ();
+                      if (m_nbmDm4x) for (int i = 0; i < 2; ++i) emit m_nbmDm4x->problem (QStringLiteral ("prova"));
+                      resize (1600, 860);
+                    }
+                 << [] {} << [] {}
+                 << [=] {grabTo (QStringLiteral ("807-dm4x") + t);}
                  << [] {} << [] {} << [] {} << [] {} << [] {}
                  << [=] {settings (QStringLiteral ("789-udp") + t, QStringLiteral ("nbmUdpLogUpload"));}
                  << [] {} << [] {} << [] {} << [] {} << [] {};
