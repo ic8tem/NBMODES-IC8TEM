@@ -2,6 +2,7 @@
 // sorgente SDR (Audio/NbmSdrCal.hpp): correzione in ppm del quarzo, calibrazione da un segnale noto, pausa in TX
 // (con le corsie della banda larga di widgets/NbmWideModes.hpp: il periodo coperto dalla TX non va al decoder).
 #include <QtTest>
+#include "Audio/NbmRadioCenter.hpp"
 #include "Audio/NbmSdrCal.hpp"
 #include "widgets/NbmWideModes.hpp"
 #include "widgets/NbmClockFix.hpp"   // revisione della sera punto 8: corsie sull'orologio corretto
@@ -199,6 +200,25 @@ private Q_SLOTS:
     QFETCH (double, shown);
     QFETCH (double, asked);
     QCOMPARE (dialFor (rf, lo, shown), asked);
+  }
+
+  // voce 806 (IK0NHT): con la DLL ExtIO dell'IC-7610 il centro e' la frequenza della radio
+  void extio_center_is_the_radio ()
+  {
+    for (auto const * n : {"ExtIO_IC7610", "extio_ic7610", "ExtIO IC-7610 (2)", "ICOM IC-7610"})
+      QVERIFY2 (nbm::extioCenterIsRadio (n), n);
+    for (auto const * n : {"", "ExtIO_RTL2832U", "ExtIO_SDRplay", "ExtIO_ELAD", "ExtIO_IC17610", "ExtIO_76100"})
+      QVERIFY2 (!nbm::extioCenterIsRadio (n), n);
+  }
+
+  void radio_start_center ()
+  {
+    using nbm::radioStartCenter;
+    QCOMPARE (radioStartCenter (7074000, 3573000, 0, 0), 3573000.0);            // la radio non si sposta
+    QCOMPARE (radioStartCenter (7074000, 0, 0, 0), 7074000.0);                  // senza CAT la frequenza non si sa
+    QCOMPARE (radioStartCenter (7074000, 144174000, -116e6, 0), 28174000.0);    // transverter delle Impostazioni
+    QCOMPARE (radioStartCenter (7074000, 144174000, 0, 116e6), 28174000.0);     // oscillatore della finestra SDR
+    QCOMPARE (radioStartCenter (7074000, 10489540000., 0, 0), 7074000.0);       // QO-100 senza oscillatore: non e' la radio
   }
 
   void digital_silence ()

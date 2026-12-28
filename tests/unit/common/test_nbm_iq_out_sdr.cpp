@@ -6,6 +6,7 @@
 // ricevitore fermo, DLL che va in errore, stato per la finestra. Niente radio.
 // I decoder veri dei due programmi li provano test_nbm_iq_map65 e test_nbm_iq_qmap.
 #include "Audio/AudioDevice.hpp"
+#include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "Network/LinradPacket.hpp"
 #include "Network/LinradSequence.hpp"
@@ -13,7 +14,9 @@
 
 #include <QAudioDeviceInfo>
 #include <QElapsedTimer>
+#include <QFile>
 #include <QLibrary>
+#include <QTemporaryDir>
 #include <QUdpSocket>
 #include <QtTest>
 
@@ -532,6 +535,46 @@ private Q_SLOTS:
         QVERIFY2 (up > before, "il ricevitore si e' riaperto");
       }
     QVERIFY2 (qmap.almostNoneLost (), qPrintable (QString::number (qmap.lost)));
+  }
+
+  // Voce 806, IK0NHT: «Quando mi sposto di banda il software mi manda su una qrg non standard». Doppio ascolto con la DLL
+  // dell'IC-7610: al cambio di banda l'SDR chiedeva il centro 30 kHz sotto, e la radio ci andava. Con le altre DLL si fa ancora
+  void extioBandChange_data ()
+  {
+    QTest::addColumn<QString> ("name");
+    QTest::addColumn<double> ("start");
+    QTest::addColumn<double> ("after");
+    QTest::newRow ("IC-7610") << "ExtIO_IC7610.dll" << 7074000.0 << 7074000.0;
+    QTest::newRow ("SDR a parte") << "ExtIO_Altro.dll" << 7100000.0 << 3543000.0;
+  }
+
+  void extioBandChange ()
+  {
+    QFETCH (QString, name);
+    QFETCH (double, start);
+    QFETCH (double, after);
+    QTemporaryDir temp;
+    QString const dll = temp.filePath (name);
+    QVERIFY (QFile::copy (FINTA32_DLL, dll));
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    auto c = extio (qmap, map65, qPrintable (dll), 240000);
+    c["ch2Enabled"] = true;
+    c["ch2FollowDial"] = true;
+    sdr.setConfig (c);
+    sdr.setDial (7074000.0);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (48000), 20000);
+    QTRY_COMPARE_WITH_TIMEOUT (status.center, start, 5000);
+    sdr.setDial (3573000.0);                     // il clic sulla banda: la radio e' gia' li'
+    status.center = 0;
+    QTRY_VERIFY_WITH_TIMEOUT (status.center > 0, 5000);
+    QCOMPARE (status.center, after);
+    sdr.stop ();
+    QVERIFY (nbm::SdrClosings::wait (nbm::SdrClosings::last (), 10000));
   }
 
   // «Ricevi dall'SDR» acceso, con la DLL al suo campionamento: accendendo l'uscita I/Q sale a quello che serve
