@@ -22618,6 +22618,10 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Visa eftersökta stationer även i fönstret Rx-frekvens (endast visning)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

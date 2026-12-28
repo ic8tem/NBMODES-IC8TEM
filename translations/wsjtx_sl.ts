@@ -22105,6 +22105,10 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Prikaži iskane postaje tudi v oknu Frekvenca RX (samo prikaz)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

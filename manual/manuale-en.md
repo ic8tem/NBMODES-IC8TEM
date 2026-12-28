@@ -1931,6 +1931,9 @@ are gone (they had RX Frequency as tall as the window, unlike JTDX).
 
 Things to know:
 
+- **Band and mode** are side by side (from 1.17.0, asked for by IK4ICZ): to the right of the band box there is the **mode**
+  box, with the same modes as the *☰ › Decode › Mode* menu. It is grey when the mode cannot be changed, for example while
+  transmitting; if you change mode somewhere else it follows by itself;
 - above RX Frequency, next to **Wanted**, the **Hide** box removes the three filter rows (callsigns, locators,
   countries) to save space; the filters stay active and the choice is kept from one start to the next;
 - in the VHF modes you also see the **Tx CQ** box with its frequency and the **Back to CQ** button next to it;
@@ -3592,10 +3595,11 @@ goes into the log (the uplink, for satellites).
 - a DXCC entity in quotes (`"Bouvet"`);
 - a 4-character locator (`JN70`).
 
-Matching lines get the **Wanted (W&P)** or **DXpedition** color (*Settings › Notifications*). In the same window:
+Matching lines get the **Wanted (W&P)** or **DXpedition** color (*Settings › Notifications*). From 1.17.0 the lines of **Wanted** stations are also in **bold**, whatever the message (asked for by IK4ICZ); they stay normal if you turn the «Wanted» color off or if the decode is doubtful. In the same window:
 
 - **Remove an entry from the Wanted list when its QSO is logged** (on by default): a wanted station that you have worked is removed by itself; prefixes with `*` stay. The status bar says «Removed from the Wanted list: …».
 - **Call a Wanted station automatically when it calls CQ** (off by default): NBMODES answers a wanted station's CQ by itself, like JTDX autocall. Only in FT8/FT4, only with **Enable Tx** already on (it never turns it on), with no QSO in progress, with Hunt W&P+ and Multi Answer off. If the station does not answer, NBMODES leaves it and does not call it again for 10 minutes. The full rules are in the W&P manual.
+- **Also show Wanted stations in the Rx Frequency window (display only)** (from 1.17.0, off by default): the line of a wanted station stays in Band Activity and also appears in RX Frequency, whatever its frequency, including the late «(L)» lines. If it was going there anyway it is not repeated. It does not change DX call, frequencies, auto sequence, Multi Answer, log and spots. Lines hidden by the filters and doubtful grey lines are not copied; with W&P armed or in Fox none are.
 - **DXpeditions active today (NG3K calendar, DXCAL)**: **Add them to the DXpedition list**, **Download the calendar once a day (about 12 KB)** and **Update now**. Off by default.
 
 ## Automatic Hound and SuperFox
@@ -6947,7 +6951,7 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Special thanks** to Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH.
+**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ.
 
 **Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
 

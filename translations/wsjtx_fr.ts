@@ -22625,6 +22625,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Afficher aussi les stations recherchées dans la fenêtre Fréquence Rx (affichage seulement)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

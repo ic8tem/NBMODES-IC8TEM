@@ -22503,6 +22503,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Doppler (Hz)</source>
         <translation>डॉप्लर (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>वांछित स्टेशनों को Rx आवृत्ति विंडो में भी दिखाएँ (केवल प्रदर्शन)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

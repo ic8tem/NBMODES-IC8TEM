@@ -23067,6 +23067,10 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Gesuchte Stationen auch im Fenster Rx-Frequenz zeigen (nur Anzeige)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

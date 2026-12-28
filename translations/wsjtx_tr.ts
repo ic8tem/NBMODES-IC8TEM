@@ -22626,6 +22626,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Aranan istasyonları RX Frekansı penceresinde de göster (yalnızca görüntü)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

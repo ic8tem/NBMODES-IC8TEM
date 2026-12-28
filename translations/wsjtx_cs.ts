@@ -22506,6 +22506,10 @@ Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře ce
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Zobrazovat hledané stanice také v okně Frekvence Rx (jen zobrazení)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -22628,6 +22628,10 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Mostrar as estações Procuradas também na janela Frequência Rx (só visualização)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -22500,6 +22500,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Doppler (Hz)</source>
         <translation>도플러 (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Wanted 국을 Rx 주파수 창에도 표시 (표시만)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

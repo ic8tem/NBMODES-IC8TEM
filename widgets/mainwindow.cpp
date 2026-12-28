@@ -4977,6 +4977,10 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // voce 576 (revisione): la riga «S» del doppio ascolto che chiama me si vede sempre. Di qui in Frequenza RX vanno solo
   // le righe tardive: se un filtro la toglie da Attivita' di banda resta li'. Cambia solo la vista
   bool const hiddenLeft = filtered && (m_nbmLateLine || !nbmMineOnlyLeft (decodedtext, true));
+  nbm::WantedCopy nbmCopy;   // voce 794: il Ricercato anche in Frequenza RX
+  nbmCopy.enabled = m_nbmWantedCopyRx;
+  nbmCopy.goesRight = m_nbmWantedCopyRx && m_nbmLateLine && nbmLateRouting (decodedtext).displayRight;
+  nbmCopy.doubtful = nbmMsDoubt;
   // show distance and bearing for MSK144
   if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide   // voce 145: Filtri, solo la vista
       && !nbmFoxQueueLeft ()) {   // voce 701: riga tardiva o del secondo canale SDR, non nella coda di chi chiama la Fox
@@ -5025,6 +5029,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       // voce 597: come le righe normali. Anche una riga tardiva puo' essere la prima che si vede del suo periodo, se i filtri
       // hanno tolto le altre: con «Nuovo periodo in alto» si scriveva sotto la parte visibile
       bool const writtenLeft = !nbmCqOnlyHides (decodedtext);
+      nbmCopy.writtenLeft = writtenLeft;
       if (!m_diskData && writtenLeft) ui->decodedTextBrowser->nbmPeriodLine (text, m_TRperiod);
 
       // insert blank line for MSK144
@@ -5081,6 +5086,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
 
       // display "73" messages for us also in the right pane
       if (m_mode=="MSK144" && text.mid(22).contains(m_baseCall + " " + m_hisCall + " 73")) {
+          nbmCopy.goesRight = true;
           ui->decodedTextBrowser2->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
             m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, false, -99, "", m_muted);
           applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall);
@@ -5092,7 +5098,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, false, -99, "", m_muted);
       applyHighlighting (decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall);
     }
-
+  else nbmWantedToRight (nbmCopy, decodedtext, decodedtext);   // voce 794
 
   // highlight orange and blue callsigns for MSK144
   if(m_config.highlight_orange() or (m_config.highlight_blue()) or ui->actionHighlight_Whitelist_entries->isChecked()) {
@@ -10299,6 +10305,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                   &block_right_display)
              == DecodedMessageReaction::ReactionDisposition::IgnoreDecode) return;
 
+      bool nbmLeftWritten {false};   // voce 794: scritta davvero in Attivita' di banda
 //Left (Band activity) window
       if(!bAvgMsg) {
         if(m_mode=="FT8" and SpecOp::FOX == m_specOp) {
@@ -10423,6 +10430,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                                 m_config.filters_for_Wait_and_Pounce_only())) {
           QString distance = calculateDistanceAndBearing(decodedtext);
           displayDecodedTextLine(decodedtext1, line_read, distance, haveFSpread, fSpread, bDisplayPoints, classification, hiddenByWindow);
+          nbmLeftWritten = writtenLeft;
           if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
           // IC8TEM-Claude (23/12, voce 737): nominativo sopra il segnale nello Spettro, solo per le righe scritte davvero
           if (writtenLeft && m_wideGraph->nbmDecodeCallsOn () && decodeContext.mode == m_mode && decodeContext.band == nominalRxBand ())
@@ -10604,15 +10612,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         // This msg is within 10 hertz of our tuned frequency, or a JT4 or JT65 avg, or contains MyCall
 
         if (!nbmRightClosed ()) {
-          // insert blank line when band was changed
-          if (m_config.insert_blank () && SpecOp::FOX!=m_specOp && m_band_changed && (m_currentBandPeriod == nominalRxBand ())) {
-            if (ui->actionUse_Dark_Style->isChecked()) {
-              ui->decodedTextBrowser2->insertText(("------------------- " + m_currentBandPeriod + " -----------------"), "#a2a2a2", "#000000");
-            } else {
-              ui->decodedTextBrowser2->insertLineSpacer ("------------------- " + m_currentBandPeriod + " -----------------");
-            }
-            m_band_changed = false;
-          }
+          nbmRightBandSeparator (true);   // insert blank line when band was changed
           if (m_config.alert_Enabled() && ui->actionInclude_averaging->isVisible() && ui->actionInclude_averaging->isChecked()) ui->decodedTextBrowser->new_period (); // ensure alerts are played
           ui->decodedTextBrowser2->displayDecodedText (decodedtext0, m_config.my_callsign (), m_mode, m_config.DXCC (),
             m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, bDisplayPoints, m_points, "", m_muted, &classification);
@@ -10624,6 +10624,13 @@ void MainWindow::readFromStdout()                             //readFromStdout
             m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, bDisplayPoints, m_points, "", m_muted, &classification);
         }
         m_QSOText = decodedtext.string ().trimmed ();
+      } else {
+        // IC8TEM-Claude (28/12, voce 794, IK4ICZ): copia di un Ricercato in Frequenza RX, solo a video (m_QSOText non cambia)
+        nbm::WantedCopy c;
+        c.enabled = m_nbmWantedCopyRx;
+        c.writtenLeft = nbmLeftWritten;
+        c.goesRight = bDisplayRight || block_right_display;
+        nbmWantedToRight (c, decodedtext0, decodedtext, &classification);
       }
 
       postDecode (true, decodedtext.string ());
@@ -13937,6 +13944,7 @@ void MainWindow::refreshQsoPane(DecodedText const& message)
     }
     BlankLineInserted = true;
     m_band_changed = false;
+    m_nbmRightSepBand.clear ();   // voce 794
   }
   if (!current.contains(m_baseCall) || m_mode == "MSK144") {
     ui->decodedTextBrowser2->displayDecodedText(
@@ -22146,6 +22154,27 @@ void MainWindow::completeBestSP (quint64 backendRequest)
     .arg (parseDecodedMessage (selected->message.message ()).sender, reason));
   QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
   processSyntheticMessage (selected->message, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+}
+
+// IC8TEM-Claude (28/12, voce 794): tolto da readFromStdout, serve anche alla copia dei Ricercati (m_band_changed vive in questo file)
+// Revisione: m_band_changed lo leggono anche il decoder (lbandchanged) e la frequenza di MSK144. La copia, solo a video, scrive
+// la riga della banda ma non lo azzera ('consume' falso): ricorda la banda gia' scritta, per non ripeterla
+void MainWindow::nbmRightBandSeparator (bool consume)
+{
+  if (!m_config.insert_blank () || SpecOp::FOX == m_specOp || !m_band_changed || m_currentBandPeriod != nominalRxBand ()) return;
+  if (m_nbmRightSepBand != m_currentBandPeriod)
+    {
+      if (ui->actionUse_Dark_Style->isChecked ())
+        ui->decodedTextBrowser2->insertText ("------------------- " + m_currentBandPeriod + " -----------------", "#a2a2a2", "#000000");
+      else
+        ui->decodedTextBrowser2->insertLineSpacer ("------------------- " + m_currentBandPeriod + " -----------------");
+    }
+  if (consume)
+    {
+      m_band_changed = false;
+      m_nbmRightSepBand.clear ();
+    }
+  else m_nbmRightSepBand = m_currentBandPeriod;
 }
 
 void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText * decodePane, bool updateAlertState,

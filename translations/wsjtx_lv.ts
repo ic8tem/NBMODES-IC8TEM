@@ -22507,6 +22507,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Doppler (Hz)</source>
         <translation>Doplers (Hz)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Rādīt meklētās stacijas arī logā Rx frekvence (tikai attēlošana)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

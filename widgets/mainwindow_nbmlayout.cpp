@@ -6264,6 +6264,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
   {
     nbm::wantedList ().entries = m_settings->value ("NBM/Wanted").toStringList ();
+    m_nbmWantedCopyRx = m_settings->value ("NBM/WantedCopyRx", false).toBool ();   // voce 794
     nbmDxcalApply ();   // voce 235: DXpedition scritte a mano + quelle in corso dal calendario DXCAL (se accese)
     auto * act = new QAction {tr ("Wanted (W&P) and DXpedition lists…"), this};
     act->setObjectName (QStringLiteral ("nbmActWantedLists"));
@@ -6303,6 +6304,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         autoCall->setObjectName (QStringLiteral ("nbmWantedAutoCall"));   // per NBM_WANTED_TEST (prova a vista)
         autoCall->setChecked (m_settings->value ("NBM/WantedAutoCall", false).toBool ());
         v->addWidget (autoCall);
+        // IC8TEM-Claude (28/12, voce 794, IK4ICZ: «ancora meglio farli slittare nella finestra RX»): copia solo a video
+        auto * copyRx = new QCheckBox {tr ("Also show Wanted stations in the Rx Frequency window (display only)"), &dlg};
+        copyRx->setObjectName (QStringLiteral ("nbmWantedCopyRx"));
+        copyRx->setChecked (m_nbmWantedCopyRx);
+        v->addWidget (copyRx);
         // IC8TEM-Claude (11/12, voce 235, idea da Decodium 4 di IU8LMC): DXpedition in corso oggi dal calendario
         // DXCAL (KK7DS, dati NG3K ADXO), aggiunte all'elenco senza scriverle a mano. Spento di serie: niente rete.
         auto * ng = new QGroupBox {tr ("DXpeditions active today (NG3K calendar, DXCAL)"), &dlg};
@@ -6350,6 +6356,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (dlg.exec () != QDialog::Accepted) return;
         m_settings->setValue ("NBM/WantedClearAtLog", clearAtLog->isChecked ());
         m_settings->setValue ("NBM/WantedAutoCall", autoCall->isChecked ());
+        m_nbmWantedCopyRx = copyRx->isChecked ();
+        m_settings->setValue ("NBM/WantedCopyRx", m_nbmWantedCopyRx);
         // IC8TEM-Claude (4/12, JTDX-2): un QSO loggato mentre la finestra era aperta (AutoLog, exec
         // annidato) puo' aver gia' tolto delle voci: non rimetterle con la copia vecchia del riquadro
         QStringList goneMeanwhile;
@@ -6364,7 +6372,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         m_settings->setValue ("NBM/Ng3kAuto", ngAuto->isChecked ());
         nbmDxcalApply ();   // voce 235: a mano + calendario
         LOG_INFO ("Ricercati: " << nbm::wantedList ().entries.size () << " voci, DXpedition: "
-                  << nbm::dxpeditionList ().entries.size () << " voci");
+                  << nbm::dxpeditionList ().entries.size () << " voci, copia in Frequenza RX " << (m_nbmWantedCopyRx ? "accesa" : "spenta"));
       });
   }
 
@@ -9669,6 +9677,79 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             LOG_INFO ("Vista JTDX: Spot (PSK Reporter) " << (v ? "acceso" : "spento"));
           });
         g->addWidget (spot, jr (1), 1);
+        // IC8TEM-Claude (28/12, voce 793, IK4ICZ: «nella vista come JTDX ora presente solo il cambio banda, avere il cambio modo
+        // + cambio banda a destra»): banda, modo, Spot e Menu in una cella sola larga come le tre di prima: le due caselle
+        // prendono la loro scritta e il resto va alle due tendine, cosi' la riga ci sta anche a 1024x768. La tendina e' una copia
+        // di quella della vista compatta (stesso elenco, stesse azioni del menu Modo) e la segue ogni mezzo secondo; e' grigia
+        // quando il menu Modo lo e' (TX in corso, modo bloccato: updateModeControlLock)
+        auto * cell = new QWidget {mk.jtdxTop};   // non fra i jtdxOwn: tiene widget prestati, si cancella dopo averli resi
+        cell->setObjectName ("nbmJtdxBandMode");
+        auto * h = new QHBoxLayout {cell};
+        h->setContentsMargins (0, 0, 0, 0);
+        h->setSpacing (3);
+        auto * mode = new NbmPopupCombo {cell};
+        own (mode);
+        mode->setObjectName ("nbmJtdxMode");
+        mode->setToolTip (tr ("Choose the mode"));
+        mode->setAccessibleName (tr ("Choose the mode"));
+        mode->setSizeAdjustPolicy (QComboBox::AdjustToMinimumContentsLengthWithIcon);
+        mode->setMinimumContentsLength (5);   // piu' il posto dell'icona: ci stanno «MSK144» e «FSK441»
+        mode->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
+        auto sync = [this, c = QPointer<QComboBox> {mode}] {
+            if (!c || !m_nbmMock || !m_nbmMock->compactMode) return;
+            nbmFillCompactCombos (false);
+            auto * src = m_nbmMock->compactMode.data ();
+            bool same = c->count () == src->count ();
+            for (int i = 0; same && i < src->count (); ++i)
+              same = c->itemText (i) == src->itemText (i) && c->itemData (i) == src->itemData (i);
+            QSignalBlocker blk {c};
+            if (!same)
+              {
+                c->clear ();
+                for (int i = 0; i < src->count (); ++i)
+                  {
+                    c->addItem (src->itemIcon (i), src->itemText (i), src->itemData (i));
+                    c->setItemData (i, src->itemData (i, Qt::ToolTipRole), Qt::ToolTipRole);
+                  }
+              }
+            if (c->currentIndex () != src->currentIndex ()) c->setCurrentIndex (src->currentIndex ());
+            nbm::showBandNow (c, src->currentIndex () < 0 ? m_mode : QString {});   // modo fuori elenco (FST4, JT9, nascosto): si legge
+            if (c->minimumContentsLength () < 5) c->setMinimumContentsLength (5);
+          };
+        auto lock = [this, c = QPointer<QComboBox> {mode}] {
+            if (!c || c->isEnabled () == ui->menuMode->isEnabled ()) return;
+            if (!ui->menuMode->isEnabled ()) c->hidePopup ();   // la TX parte con l'elenco aperto
+            c->setEnabled (ui->menuMode->isEnabled ());
+          };
+        mode->beforePopup = sync;
+        connect (mode, QOverload<int>::of (&QComboBox::activated), this, [this, mode, sync] (int i) {
+            // al giro dopo: il cambio di modo puo' rifare la vista, e con lei la tendina che sta mandando il segnale
+            QPointer<QAction> const a {qobject_cast<QAction *> (mode->itemData (i).value<QObject *> ())};
+            QTimer::singleShot (0, this, [this, a, sync] {
+                if (a && a->isEnabled () && ui->menuMode->isEnabled ())
+                  {
+                    if (!a->isChecked ())
+                      {
+                        LOG_INFO ("Vista JTDX: modo " << a->text ().remove (QLatin1Char {'&'}) << " dalla tendina");
+                        a->trigger ();
+                      }
+                    // da MSKMS, FSK441... a MSK144: la voce del menu e' gia' accesa (la radio e' in MSK144), cambia il display MS
+                    else if (a == ui->actionMSK144 && m_nbmPing && m_nbmPing->msMode () != QLatin1String ("MSK144"))
+                      nbmSelectMsMode (QStringLiteral ("MSK144"));
+                  }
+                sync ();   // cambio rifiutato: torna a leggersi il modo vero
+              });
+          });
+        connect (ui->menuMode->menuAction (), &QAction::changed, mode, lock);   // subito, non al prossimo mezzo secondo
+        sync ();
+        lock ();
+        mk.jtdxSyncs << sync << lock;
+        for (QWidget * w : std::initializer_list<QWidget *> {ui->bandComboBox, spot, ui->cbMenus}) g->removeWidget (w);
+        h->addWidget (ui->bandComboBox, 1);
+        h->addWidget (mode, 1);
+        h->addWidget (spot);
+        h->addWidget (ui->cbMenus);
+        g->addWidget (cell, jr (1), 0, 1, 3);
       }
       // riga 2: ▲ = Tx come Rx, ▼ = Rx come Tx (i due pulsanti di WSJT-X accanto a Tx e Rx)
       {
@@ -10234,6 +10315,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               {
                 w->setMaximumHeight (rowH);
                 for (auto * b : w->findChildren<QPushButton *> (QString {}, Qt::FindDirectChildrenOnly)) b->setMaximumHeight (rowH);   // ▲▼
+                for (auto * b : w->findChildren<QComboBox *> (QString {}, Qt::FindDirectChildrenOnly)) b->setMaximumHeight (rowH);   // banda e modo (voce 793)
               }
           }
         if (auto * fg = qobject_cast<QGridLayout *> (filt->layout ()))
@@ -10424,6 +10506,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           ++returned;
         }
       mk.jtdxBorrowed.clear ();
+      // voce 793: la cella di banda e modo, vuota ora che banda e Menu sono tornati al loro posto
+      if (mk.jtdxTop) delete mk.jtdxTop->findChild<QWidget *> (QStringLiteral ("nbmJtdxBandMode"));
       // voce 535: Accorda torna alla sua larghezza minima (tolta nella griglia dei pulsanti stretti), se nel frattempo la scheda
       // non gliene ha gia' data una nuova (revisione: cambio da scheda larga a stretta nell'ultimo mezzo secondo)
       if (auto const tw = ui->tuneButton->property ("nbmJtdxTuneMinW"); tw.isValid ())
@@ -12532,7 +12616,7 @@ void MainWindow::nbmFillCompactCombos (bool force)
 {
   if (!m_nbmMock || !m_nbmMock->compactBand || !m_nbmMock->compactMode) return;
   auto& mk = *m_nbmMock;
-  if (!mk.compactView && !mk.mshvView && !force) return;
+  if (!mk.compactView && !mk.mshvView && !mk.jtdxView && !force) return;   // JTDX: la tendina Modo (voce 793) copia questa
   // bande
   {
     QList<QPushButton *> list;

@@ -22580,6 +22580,10 @@ Until the file is back, decoding does not start.</source>
         <source>Doppler (Hz)</source>
         <translation>Доплер (Гц)</translation>
     </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Показувати бажані станції також у вікні «Частота прийому» (лише відображення)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
