@@ -61,7 +61,7 @@ program jt9
   type(wav_pass_plan) :: pass_plan
   integer :: ipass, prefix_samples
   ! IC8TEM-Claude T1 (4/12): quanti campioni di wav_samples azzerare per file (vedi sotto).
-  integer :: wav_zero_samples
+  integer :: wav_zero_samples, wav_size
   integer*2 id2a(180000)
   integer(c_short), allocatable :: wav_samples(:)
   integer(C_INT) iret
@@ -479,7 +479,6 @@ program jt9
   ntol=cli_tolerance(mode,ntol,have_ntol)
   nexp_decode=cli_exp_decode(mode,nexp_decode,nexp_decode_set)
 
-  allocate(wav_samples(NMAX))
   nflatten=0
   ! -a is checked as wsprd checks it, before timer.out opens there, so an
   ! unusable one gets wsprd's message and status 1, as wsprd gives.
@@ -540,6 +539,14 @@ program jt9
      if(mode.eq.8 .or. mode.eq.5) then
         wav_zero_samples=min(NMAX,max(read_plan%sample_count,180000))
      endif
+     ! IC8TEM-Claude (28/12, voce 809, dal punto 9 della 566): FT8 a un thread e FT4 (la fase tardiva) prendono solo questa
+     ! memoria, non 43 MB. Con l'FT8 a piu' thread resta tutta. Un file dopo piu' lungo la fa riprendere.
+     wav_size=wav_zero_samples
+     if(multift8) wav_size=NMAX
+     if(allocated(wav_samples)) then
+        if(size(wav_samples).lt.wav_size) deallocate(wav_samples)
+     endif
+     if(.not.allocated(wav_samples)) allocate(wav_samples(wav_size))
      wav_samples(1:wav_zero_samples)=0   ! Fixed-window decoders and gates need silence beyond this file.
      do iblk=1,read_plan%block_count
         k0=(iblk-1)*kstep
@@ -641,7 +648,7 @@ program jt9
 contains
 
   subroutine stop_wav_error()
-    deallocate(wav_samples)
+    if (allocated(wav_samples)) deallocate(wav_samples)
     stop 2
   end subroutine stop_wav_error
 
