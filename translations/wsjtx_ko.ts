@@ -22516,6 +22516,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>클릭: 켜기, 다시 클릭: 끄기. 오른쪽 클릭: SuperFox 켜기 또는 끄기.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>새 미국 주</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>%1만</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24138,6 +24146,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>LoTW에서 확인되지 않은 DXCC</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>새 미국 주 %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>새 그리드 %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>밴드의 새 미국 주: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>내 목록에 있음: %1</translation>
     </message>
 </context>
 <context>
@@ -30352,6 +30376,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>신호가 강해지는 국에는 작은 가산점, 약해지는 국에는 감점(SNR 추세)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>미국 주</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>그리드</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>교신한 적 없음</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>이것만 (비우면 전체)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>인식할 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>주는 로그와 같이 로케이터에서 구합니다. 그리드가 여러 주에 걸쳐 있으면 이 이유로는 호출하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>쉼표로 구분하세요. 여기에 입력하면 이 주 또는 그리드의 국만 호출합니다. 우선순위 대기열과 나를 호출하는 국은 그대로입니다.</translation>
     </message>
 </context>
 <context>

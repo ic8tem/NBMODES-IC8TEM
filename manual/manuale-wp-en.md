@@ -205,6 +205,9 @@ With the **Remove an entry from the Wanted list when its QSO is logged** box (*o
 | **Priority queue** | on | Ctrl+double click on a line puts it in the queue (▶ n at the end of the line); the queue comes before everything. Click the callsign in the ⚙ window to remove it |
 | **New DXCC** | on | calls new DXCCs |
 | **New grid / new band** | on | calls new grids on the band and callsigns new on the band |
+| **US state: never worked / new on the band** (from 1.17.0) | off | calls stations in a US state you have never worked, or not yet on this band |
+| **Grid: never worked / new on the band** (from 1.17.0) | off | the same for grids (JN63) |
+| **only these** (states and grids, from 1.17.0) | empty | the Hunt calls only stations in the states or grids written here |
 | **Farthest first** | off | orders by distance instead of signal; on its own it also calls stations that are not new |
 | **Same score: first the path most open now** | on | only a tie-break (UTC time, band, distance, day/night at both ends) |
 | **Answer who calls me** | on | whoever answers your CQ comes right after the queue, without the continent and novelty filters |
@@ -222,6 +225,19 @@ With the **Remove an entry from the Wanted list when its QSO is logged** box (*o
 | **Listen without TX every … QSOs for … cycles** | 10 QSOs, 2 cycles | listening-only pauses |
 | **Quick RR73 (double click on Tx2)** | on | with the Hunt on, a double click on Tx2 sends the RR73 at once (exchange without report) |
 | **Stop if the operator touches nothing for** | on, 10 min | the Hunt turns off and the TX stops |
+
+### Hunting US states, grids or one callsign (from 1.17.0)
+
+Asked for by Davide, IZ8ESX. The state and grid boxes are off by default; **New grid / new band** works as before.
+
+- **Every new state**: tick **US state › never worked**. To work them again on every band, also tick **new on the band**.
+- **Only certain states or grids**: write them in **only these**, separated by commas (`WY, ND` or `JN63, KM71`), and press Enter. From then on the Hunt calls only stations in those states or grids, new DXCCs included. With a box of the same row ticked it calls for that reason only while the state or grid is new; with the boxes off it calls everyone who is there and whom you have not worked on the band yet. To hunt everything again, empty the fields.
+- **If you want only new states or grids**, untick **New grid / new band**: it is on by default and calls every callsign that is new on the band.
+- **One callsign**: with the Hunt on, **Ctrl+double click** on its line puts it in the **priority queue**, which comes before everything and ignores the lists. The Hunt calls it when it calls CQ and removes it from the queue once the QSO is logged. To be told about a callsign not heard yet, use **Wanted**.
+
+The state comes from the locator, as in the log, and only counts for US stations; Alaska (AK) and Hawaii (HI) are states like the others. If the grid lies in more than one state (EM28 is half Kansas, half Missouri) the state is not certain and the Hunt does not call for that reason. Eleven codes have no grid entirely of their own and so cannot be hunted as a state: CT, DC, DE, IN, MA, MD, MS, NH, NJ, VT, WV. For those write the grids (for example `FM29, FN20` for New Jersey). «New» means the same as the new state and new grid colors in Band Activity, including the «per mode» choice of the notifications.
+
+Order: queue, who calls me, new DXCC, new state or grid, list, everything else. Minimum SNR, continents, filters, limits and «never twice on the band» apply as always.
 
 Fixed rules of the Hunt: never the same station twice on the band (except «answer everyone» for who calls you); it never turns back on a TX stopped by Halt, watchdog or an error; if you are calling a station of your own choice it does not step in; it skips directed CQs not for you. Every choice is in the verbose log (`CACCIA` lines). Hunt and Multi Answer are never on together, and FT8 Activity turns the Hunt off.
 

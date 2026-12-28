@@ -56,6 +56,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione | 782 |
 | IK4ICZ | — | cambio del modo accanto alla banda nella vista JTDX; Ricercati in grassetto e copiati in Frequenza RX | 793, 794 |
 | DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato | 803 |
+| IZ8ESX | Davide | Caccia W&P+ su stati USA e quadrati nuovi, con l'elenco di quelli cercati | 804 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

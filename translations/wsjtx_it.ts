@@ -24350,6 +24350,14 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Clic: acceso; un altro clic: spento. Tasto destro: accende o spegne SuperFox.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nuovo stato USA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>solo in %1</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -26150,6 +26158,22 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC non confermato su LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nuovo stato USA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nuovo quadrato %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nuovo stato USA sulla banda: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>nel mio elenco: %1</translation>
     </message>
 </context>
 <context>
@@ -32945,6 +32969,34 @@ Il file rovinato è conservato come:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Piccolo bonus a chi sta salendo, malus a chi sta calando (andamento dell&apos;SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Stato USA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Quadrato</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>mai lavorato</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>solo questi (vuoto = tutti)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Non riconosciuto: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Lo stato viene dal locatore, come nel log. Se il quadrato cade in più stati, la stazione non viene chiamata per questo motivo.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Separali con una virgola. Se qui c&apos;è scritto qualcosa, si chiamano solo le stazioni di questi stati o quadrati; la coda di priorità e chi mi chiama non cambiano.</translation>
     </message>
 </context>
 <context>

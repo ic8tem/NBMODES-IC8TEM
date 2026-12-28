@@ -4340,7 +4340,7 @@ Funziona solo in **FT8 e FT4**. È utile per cacciare DXCC, quadrati o bande nuo
 
 ## Accenderla, passo per passo
 
-1. Premi **⚙** accanto al pulsante **Caccia W&P+** (o *☰ › Automatismi › Opzioni Caccia W&P+…*) e scegli i criteri. Di serie chiama **DXCC nuovi** e **quadrati o bande nuove**, con SNR minimo −18 dB.
+1. Premi **⚙** accanto al pulsante **Caccia W&P+** (o *☰ › Automatismi › Opzioni Caccia W&P+…*) e scegli i criteri. Di serie chiama **DXCC nuovi** e **quadrati o bande nuove**, con SNR minimo −18 dB. Dalla 1.17.0 (chiesto da Davide, IZ8ESX) puoi scegliere anche gli **stati USA** e i **quadrati**, mai lavorati o nuovi sulla banda, e scrivere un elenco (`WY, ND` o `JN63, KM71`) per cacciare solo quelli; i dettagli sono nel manuale W&P.
 2. Accendi la **Caccia W&P+**: pulsante nella vista normale accanto a **W&P** (pallino verde = accesa), *☰ › Automatismi › Caccia W&P+* in tutte le viste, casella **Ricercati** nella vista JTDX. Se era accesa la Multi Answer, si spegne.
 3. Una riga di stato dice il bersaglio, il criterio, i QSO della sessione, l'Auto CQ e l'ascolto.
 4. Per mettere una stazione davanti a tutte: **Ctrl+doppio clic** sulla sua riga (coda di priorità, «▶ n» a fine riga). Nella finestra ⚙ un clic sul nominativo lo toglie.
@@ -7699,7 +7699,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
 

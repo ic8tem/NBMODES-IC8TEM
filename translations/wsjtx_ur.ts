@@ -22519,6 +22519,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>کلک: آن؛ دوبارہ کلک: آف۔ دایاں کلک: SuperFox آن یا آف۔</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>نئی امریکی ریاست</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>صرف %1 میں</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24141,6 +24149,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC، LoTW پر غیر تصدیق شدہ</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>نئی امریکی ریاست %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>نیا گرڈ %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>بینڈ پر نئی امریکی ریاست: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>میری فہرست میں: %1</translation>
     </message>
 </context>
 <context>
@@ -30355,6 +30379,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>مضبوط ہوتے کو چھوٹا بونس، کمزور ہوتے کو منفی (SNR رجحان)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>امریکی ریاست</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>گرڈ</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>کبھی کام نہیں ہوا</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>صرف یہ (خالی = سب)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>پہچانا نہیں گیا: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>ریاست لوکیٹر سے لی جاتی ہے، جیسے لاگ میں۔ اگر گرڈ ایک سے زیادہ ریاستوں میں ہو تو اس وجہ سے اسٹیشن کو نہیں بلایا جاتا۔</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>انہیں کوما سے الگ کریں۔ یہاں کچھ لکھا ہو تو صرف ان ریاستوں یا گرڈز کے اسٹیشن بلائے جاتے ہیں؛ ترجیحی قطار اور مجھے بلانے والے نہیں بدلتے۔</translation>
     </message>
 </context>
 <context>

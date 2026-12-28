@@ -22519,6 +22519,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>क्लिक: चालू; फिर क्लिक: बंद। राइट-क्लिक: SuperFox चालू या बंद।</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>नया अमेरिकी राज्य</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>केवल %1 में</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24141,6 +24149,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC की LoTW पर पुष्टि नहीं</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>नया अमेरिकी राज्य %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>नया ग्रिड %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>बैंड पर नया अमेरिकी राज्य: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>मेरी सूची में: %1</translation>
     </message>
 </context>
 <context>
@@ -30355,6 +30379,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>जो तेज़ होता जा रहा है उसे छोटा बोनस, कमज़ोर होते को दंड (SNR रुझान)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>अमेरिकी राज्य</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>ग्रिड</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>कभी काम नहीं किया</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>केवल ये (खाली = सभी)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>पहचाना नहीं गया: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>राज्य लोकेटर से लिया जाता है, जैसे लॉग में। यदि ग्रिड एक से अधिक राज्यों में है, तो इस कारण से स्टेशन को नहीं बुलाया जाता।</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>इन्हें अल्पविराम से अलग करें। यहाँ कुछ लिखा हो तो केवल इन राज्यों या ग्रिडों के स्टेशन बुलाए जाते हैं; प्राथमिकता कतार और मुझे बुलाने वाले नहीं बदलते।</translation>
     </message>
 </context>
 <context>

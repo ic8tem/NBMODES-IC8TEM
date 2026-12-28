@@ -22522,6 +22522,14 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Clic: pornit; încă un clic: oprit. Clic dreapta: pornește sau oprește SuperFox.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>stat SUA nou</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>doar în %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24144,6 +24152,22 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC neconfirmat pe LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>stat SUA nou %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>grilă nouă %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>stat SUA nou pe bandă: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>în lista mea: %1</translation>
     </message>
 </context>
 <context>
@@ -30358,6 +30382,34 @@ Fișierul deteriorat este păstrat ca:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Mic bonus celui care se întărește, malus celui care slăbește (tendința SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Stat SUA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grilă</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>niciodată lucrat</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>doar acestea (gol = toate)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nerecunoscut: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Statul rezultă din locator, ca în log. Dacă grila se află în mai multe state, stația nu este chemată din acest motiv.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Separați-le prin virgule. Dacă este scris ceva aici, sunt chemate doar stațiile din aceste state sau grile; coada prioritară și cine mă strigă nu se schimbă.</translation>
     </message>
 </context>
 <context>

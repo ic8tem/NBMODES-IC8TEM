@@ -23684,6 +23684,14 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>クリック：オン、もう一度クリック：オフ。右クリック：SuperFox のオン／オフ。</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>新しい米国の州</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>%1 のみ</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25318,6 +25326,22 @@ NBMODESを再インストールしてください: パッケージをダウン�
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>CPUで描画 (macOSでは自動)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>新しい米国の州 %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>新グリッド %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>バンドで新しい米国の州: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>自分のリスト: %1</translation>
     </message>
 </context>
 <context>
@@ -31851,6 +31875,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>強くなっている局に小さなボーナス、弱くなっている局にペナルティ(SNR の傾向)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>米国の州</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>グリッド</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>未交信</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>これらのみ(空欄 = すべて)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>認識できません: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>州はログと同じくロケーターから求めます。グリッドが複数の州にまたがる場合、この理由では呼び出しません。</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>カンマで区切ります。ここに入力があると、これらの州またはグリッドの局だけを呼び出します。優先キューと自局を呼んでいる局の扱いは変わりません。</translation>
     </message>
 </context>
 <context>

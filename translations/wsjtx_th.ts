@@ -22516,6 +22516,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>คลิก: เปิด คลิกอีกครั้ง: ปิด คลิกขวา: เปิดหรือปิด SuperFox</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>รัฐใหม่ของสหรัฐฯ</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>เฉพาะใน %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24138,6 +24146,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC ยังไม่ยืนยันบน LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>รัฐใหม่ของสหรัฐฯ %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>กริดใหม่ %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>รัฐใหม่ของสหรัฐฯ บนย่าน: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>อยู่ในรายการของฉัน: %1</translation>
     </message>
 </context>
 <context>
@@ -30352,6 +30376,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>โบนัสเล็กน้อยให้ผู้ที่แรงขึ้น หักผู้ที่จางลง (แนวโน้ม SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>รัฐของสหรัฐฯ</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>กริด</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>ไม่เคยติดต่อ</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>เฉพาะรายการนี้ (ว่าง = ทั้งหมด)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>ไม่รู้จัก: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>รัฐได้มาจากโลเคเตอร์เหมือนในล็อก หากกริดอยู่ในหลายรัฐ จะไม่เรียกสถานีด้วยเหตุผลนี้</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>คั่นด้วยเครื่องหมายจุลภาค หากเขียนไว้ที่นี่ จะเรียกเฉพาะสถานีในรัฐหรือกริดเหล่านี้ คิวลำดับความสำคัญและผู้ที่เรียกฉันไม่เปลี่ยนแปลง</translation>
     </message>
 </context>
 <context>

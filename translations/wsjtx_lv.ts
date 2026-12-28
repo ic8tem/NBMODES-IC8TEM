@@ -22523,6 +22523,14 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Klikšķis: ieslēgts; vēlreiz: izslēgts. Labais klikšķis: ieslēgt vai izslēgt SuperFox.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>jauns ASV štats</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>tikai %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24142,6 +24150,22 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>zīmē CPU (Auto operētājsistēmā macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>jauns ASV štats %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>jauns lokators %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>jauns ASV štats diapazonā: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>manā sarakstā: %1</translation>
     </message>
 </context>
 <context>
@@ -30403,6 +30427,34 @@ Bojātais fails ir saglabāts kā:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Neliels bonuss tiem, kas kļūst stiprāki, sods tiem, kas vājinās (SNR tendence)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>ASV štats</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Lokators</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nekad nav strādāts</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>tikai šie (tukšs = visi)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nav atpazīts: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Štatu nosaka pēc lokatora, tāpat kā žurnālā. Ja kvadrāts atrodas vairākos štatos, šī iemesla dēļ staciju nesauc.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Atdaliet ar komatiem. Ja šeit kaut kas ierakstīts, sauc tikai stacijas šajos štatos vai kvadrātos; prioritātes rinda un tie, kas mani sauc, nemainās.</translation>
     </message>
 </context>
 <context>

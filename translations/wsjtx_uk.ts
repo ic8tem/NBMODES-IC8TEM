@@ -22596,6 +22596,14 @@ Until the file is back, decoding does not start.</source>
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Клацання: увімкнути; ще раз: вимкнути. Права кнопка: увімкнути або вимкнути SuperFox.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>новий штат США</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>лише в %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24217,6 +24225,22 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>малює CPU (Авто в macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>новий штат США %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>новий квадрат %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>новий штат США на діапазоні: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>у моєму списку: %1</translation>
     </message>
 </context>
 <context>
@@ -30585,6 +30609,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Невеликий бонус тим, хто посилюється, штраф тим, хто слабшає (тенденція SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Штат США</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Квадрат</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>жодного разу не спрацьовано</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>лише ці (порожньо = усі)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Не розпізнано: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Штат визначається за локатором, як у журналі. Якщо квадрат лежить у кількох штатах, станцію з цієї причини не викликають.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Розділяйте комами. Якщо тут щось записано, викликаються лише станції з цих штатів або квадратів; черга пріоритету й ті, хто мене кличе, не змінюються.</translation>
     </message>
 </context>
 <context>

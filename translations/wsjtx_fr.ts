@@ -22641,6 +22641,14 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Clic : activer ; nouveau clic : désactiver. Clic droit : activer ou désactiver SuperFox.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nouvel État US</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>seulement dans %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24265,6 +24273,22 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>dessiné par le CPU (Auto sur macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nouvel État US %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nouveau carré %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nouvel État US sur la bande : %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>dans ma liste : %1</translation>
     </message>
 </context>
 <context>
@@ -30701,6 +30725,34 @@ Le fichier endommagé est conservé sous le nom :
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Petit bonus à qui se renforce, malus à qui faiblit (tendance du SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>État US</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Carré</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>jamais contacté</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>seulement ceux-ci (vide = tous)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Non reconnu : %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>L&apos;État vient du locator, comme dans le log. Si le carré se trouve dans plusieurs États, la station n&apos;est pas appelée pour cette raison.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Séparez-les par des virgules. Si quelque chose est écrit ici, seules les stations de ces États ou carrés sont appelées ; la file prioritaire et ceux qui m&apos;appellent ne changent pas.</translation>
     </message>
 </context>
 <context>

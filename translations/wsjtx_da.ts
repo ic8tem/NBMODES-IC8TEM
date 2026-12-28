@@ -23811,6 +23811,14 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Klik: til; klik igen: fra. Højreklik: SuperFox til eller fra.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>ny amerikansk stat</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>kun i %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25441,6 +25449,22 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>tegnet af CPU&apos;en (Auto på macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>ny amerikansk stat %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nyt felt %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>ny amerikansk stat på båndet: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>på min liste: %1</translation>
     </message>
 </context>
 <context>
@@ -31982,6 +32006,34 @@ Den beskadigede fil er gemt som:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Lille bonus til den, der bliver stærkere, minus til den, der falmer (SNR-tendens)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Amerikansk stat</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grid</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>aldrig kørt</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>kun disse (tom = alle)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Ikke genkendt: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Staten findes ud fra lokatoren, som i loggen. Ligger feltet i mere end én stat, kaldes stationen ikke af den grund.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Adskil dem med komma. Står der noget her, kaldes kun stationer i disse stater eller felter; prioritetskøen og dem, der kalder mig, ændres ikke.</translation>
     </message>
 </context>
 <context>

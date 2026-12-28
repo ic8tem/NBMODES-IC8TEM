@@ -22863,6 +22863,14 @@ Until the file is back, decoding does not start.</source>
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Щелчок: включить; ещё щелчок: выключить. Правая кнопка: включить или выключить SuperFox.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>новый штат США</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>только в %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24485,6 +24493,22 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>рисует CPU (Авто в macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>новый штат США %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>новый квадрат %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>новый штат США на диапазоне: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>в моём списке: %1</translation>
     </message>
 </context>
 <context>
@@ -30891,6 +30915,34 @@ The damaged file is kept as:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Небольшой бонус тем, кто усиливается, штраф тем, кто замирает (тренд SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Штат США</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Квадрат</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>ни разу не сработан</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>только эти (пусто = все)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Не распознано: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Штат определяется по локатору, как в журнале. Если квадрат лежит в нескольких штатах, станция по этой причине не вызывается.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Разделяйте запятыми. Если здесь что-то записано, вызываются только станции из этих штатов или квадратов; приоритетная очередь и те, кто зовёт меня, не меняются.</translation>
     </message>
 </context>
 <context>

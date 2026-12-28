@@ -23179,6 +23179,14 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Kliknięcie: włącz; ponowne kliknięcie: wyłącz. Prawy przycisk: włącz lub wyłącz SuperFox.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nowy stan USA</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>tylko w %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24801,6 +24809,22 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>rysuje CPU (Auto w macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nowy stan USA %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nowy kwadrat %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nowy stan USA na paśmie: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>na mojej liście: %1</translation>
     </message>
 </context>
 <context>
@@ -31252,6 +31276,34 @@ Uszkodzony plik zachowano jako:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Mały bonus dla tych, którzy się wzmacniają, kara dla tych, którzy zanikają (trend SNR)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Stan USA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Kwadrat</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nigdy nie zrobiony</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>tylko te (puste = wszystkie)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nie rozpoznano: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Stan wynika z lokatora, tak jak w logu. Jeśli kwadrat leży w kilku stanach, stacja nie jest z tego powodu wołana.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Rozdziel je przecinkami. Jeśli coś tu wpisano, wołane są tylko stacje z tych stanów lub kwadratów; kolejka priorytetowa i ci, którzy mnie wołają, się nie zmieniają.</translation>
     </message>
 </context>
 <context>

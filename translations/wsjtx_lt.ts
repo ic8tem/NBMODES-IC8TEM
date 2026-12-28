@@ -22522,6 +22522,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Spustelėjimas: įjungta; dar kartą: išjungta. Dešinysis klavišas: įjungti arba išjungti SuperFox.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>nauja JAV valstija</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>tik %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24144,6 +24152,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC nepatvirtinta LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nauja JAV valstija %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>naujas kvadratas %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nauja JAV valstija diapazone: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>mano sąraše: %1</translation>
     </message>
 </context>
 <context>
@@ -30358,6 +30382,34 @@ Sugadintas failas saugomas kaip:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Nedidelis priedas stiprėjantiems, nuobauda silpstantiems (SNR tendencija)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>JAV valstija</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Kvadratas</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>niekada nedirbta</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>tik šie (tuščia = visi)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Neatpažinta: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Valstija nustatoma pagal lokatorių, kaip ir žurnale. Jei kvadratas yra keliose valstijose, dėl šios priežasties stotis nekviečiama.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Atskirkite kableliais. Jei čia kas nors įrašyta, kviečiamos tik šių valstijų ar kvadratų stotys; prioritetinė eilė ir mane šaukiantys nesikeičia.</translation>
     </message>
 </context>
 <context>

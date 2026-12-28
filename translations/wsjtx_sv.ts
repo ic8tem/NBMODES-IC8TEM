@@ -22634,6 +22634,14 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Klick: på; klick igen: av. Högerklick: SuperFox på eller av.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>ny amerikansk delstat</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>bara i %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24259,6 +24267,22 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>ritas av CPU (Auto på macOS)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>ny amerikansk delstat %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>ny ruta %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>ny amerikansk delstat på bandet: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>på min lista: %1</translation>
     </message>
 </context>
 <context>
@@ -30665,6 +30689,34 @@ Den skadade filen har sparats som:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Liten bonus till den som blir starkare, avdrag för den som försvagas (SNR-trend)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Amerikansk delstat</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Ruta</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>aldrig körd</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>bara dessa (tomt = alla)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Känns inte igen: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Delstaten fås från lokatorn, som i loggen. Ligger rutan i mer än en delstat anropas stationen inte av det skälet.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Skilj dem åt med kommatecken. Om något står här anropas bara stationer i dessa delstater eller rutor; prioritetskön och de som anropar mig ändras inte.</translation>
     </message>
 </context>
 <context>

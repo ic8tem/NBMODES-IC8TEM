@@ -22519,6 +22519,14 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
         <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
         <translation>Klikk: på; klikk igjen: av. Høyreklikk: SuperFox på eller av.</translation>
     </message>
+    <message>
+        <source>new US state</source>
+        <translation>ny amerikansk delstat</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>bare i %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24141,6 +24149,22 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC ikke bekreftet på LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>ny amerikansk delstat %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>ny rute %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>ny amerikansk delstat på båndet: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>på listen min: %1</translation>
     </message>
 </context>
 <context>
@@ -30355,6 +30379,34 @@ Den skadde filen er beholdt som:
     <message>
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Liten bonus til den som blir sterkere, trekk til den som fader ut (SNR-trend)</translation>
+    </message>
+    <message>
+        <source>US state</source>
+        <translation>Amerikansk delstat</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Rute</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>aldri kjørt</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>bare disse (tomt = alle)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Ikke gjenkjent: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Delstaten finnes fra lokatoren, som i loggen. Ligger ruten i mer enn én delstat, kalles ikke stasjonen av den grunn.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Skill dem med komma. Står det noe her, kalles bare stasjoner i disse delstatene eller rutene; prioritetskøen og de som kaller meg endres ikke.</translation>
     </message>
 </context>
 <context>

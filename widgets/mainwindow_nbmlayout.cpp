@@ -72,6 +72,7 @@
 #include "NbmJtdx.hpp"
 #include "NbmMshv.hpp"
 #include "NbmHunt.hpp"
+#include "logbook/NbmAdifState.hpp"   // voce 804: nbm::sureUsState
 #include "NbmUpdater.hpp"
 #include "NbmCloseOrder.hpp"   // voce 585
 #include "NbmSafeResult.hpp"   // voce 625
@@ -23006,6 +23007,24 @@ void MainWindow::nbmHuntComplete ()
           c.snr = d.snr ();
           c.newDxcc = facts.worked && !facts.worked->entity;
           c.newGridBand = facts.workedOnBand && !facts.workedOnBand->grid && !facts.grid.isEmpty ();
+          // IC8TEM-Claude (28/12, voce 804, IZ8ESX): stato e quadrato dai colori gia' calcolati da classifyDecode per questa
+          // riga (stesso log, stesso «per modo» delle notifiche); lo stato solo se sicuro, come nel campo STATE del log
+          {
+            using Highlight = DecodeHighlightingModel::Highlight;
+            auto const has = [&facts] (Highlight h) {
+                return std::find (facts.highlights.begin (), facts.highlights.end (), h) != facts.highlights.end ();
+              };
+            c.grid = facts.grid.left (4).toUpper ();
+            if (!c.grid.isEmpty ())
+              {
+                c.newGrid = has (Highlight::Grid);
+                c.newGridOnBand = has (Highlight::GridBand);
+                if (facts.entity && m_logBook.countries ())
+                  c.state = nbm::sureUsState (facts.entity->dxcc.primary_prefix, m_logBook.countries ()->findState (facts.grid));
+                c.newState = !c.state.isEmpty () && has (Highlight::State);
+                c.newStateBand = !c.state.isEmpty () && has (Highlight::StateBand);
+              }
+          }
           c.newCallBand = facts.workedOnBand && !facts.workedOnBand->call;
           c.workedCallBand = facts.workedOnBand && facts.workedOnBand->call;
           c.lotw = std::find (facts.highlights.begin (), facts.highlights.end (), DecodeHighlightingModel::Highlight::LotW) != facts.highlights.end ();
@@ -23114,8 +23133,18 @@ void MainWindow::nbmHuntUpdate ()
     }
   QStringList crit;
   if (m_nbmHunt.newDxcc) crit << tr ("new DXCC");
+  // voce 804: stati e quadrati, e l'elenco che restringe la Caccia
+  if (m_nbmHunt.newState || m_nbmHunt.newStateBand) crit << tr ("new US state");
+  if (m_nbmHunt.newGrid || m_nbmHunt.newGridOnBand) crit << tr ("new grid");
   if (m_nbmHunt.newGridBand) crit << tr ("new grid/band");
   if (m_nbmHunt.farthest) crit << tr ("farthest");
+  if (!(m_nbmHunt.onlyStates + m_nbmHunt.onlyGrids).isEmpty ())
+    {
+      // al massimo 6 voci: la riga di stato non deve allargarsi con un elenco lungo
+      QStringList only = m_nbmHunt.onlyStates + m_nbmHunt.onlyGrids;
+      if (only.size () > 6) only = only.mid (0, 6) << QStringLiteral ("…");
+      crit << tr ("only in %1").arg (only.join (' '));
+    }
   if (m_nbmHunt.answerAllCallers) crit.prepend (tr ("everyone who calls me"));   // voce 133
   else if (m_nbmHunt.answerCallers) crit.prepend (tr ("who calls me"));
   parts << tr ("next criterion: %1 on %2").arg (crit.isEmpty () ? tr ("priority queue only") : crit.join (", "), m_currentBandPeriod);
