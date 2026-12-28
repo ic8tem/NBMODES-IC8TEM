@@ -5,6 +5,7 @@
 #ifndef DECODERPOM_H
 #define DECODERPOM_H
 
+#include <cstdint>
 #include <atomic>//IC8TEM-Claude (20/12, voce 551): prima di complex.h (che ridefinisce complex)
 #include <mutex>
 #include <complex.h>
@@ -97,6 +98,8 @@ public:
 	void bpdecode174_91var(double *llr,bool *apmask,bool *message77,bool *cw,int &nharderror);
     void decode174_91(double *llr,int maxosd,int norder,bool *apmask,bool *message91,bool *cw,int &nharderror,double &dmin);//ntype,//int Keff,
     void osd174_91_1(double *llr,/*int Keff=91*/bool *apmask,int ndeep,bool *message91,bool *cw,int &nhardmin,double &dmin,bool var=false);
+    // IC8TEM-Claude (28/12, voce 809): il codice di prima, un byte per bit (profondita' 3 e oltre, e confronto nella prova)
+    void osd174_91_slow(double *llr,bool *apmask,int ndeep,bool *message91,bool *cw,int &nhardmin,double &dmin,bool var=false);
     //void decode174_91_ft2(double *llr,int maxosd,int norder,bool *apmask,bool *message91,bool *cw,int &nharderror,double &dmin);
     //void decode174_91_ft2a(double *llr,int maxosd,int norder,bool *apmask,bool *message91,bool *cw,int &nharderror,double &dmin);
     //void bpdecode174_91(double *llr,bool *apmask,int maxiterations,bool *decoded77,bool *cw,int &nharderror);
@@ -125,6 +128,10 @@ private:
     bool first_osd174_91;
     //N=174, K=91, M=N-K=83
     char gen_osd174_91_[180][97];//integer*1 gen(K,N)   out from array +3
+    // voce 809: la stessa matrice a bit (91 righe in due parole) e la ricerca veloce
+    bool first_gen_packed;
+    uint64_t gen_packed[174][2];
+    void osd174_91_fast(double *llr,bool *apmask,int ndeep,bool *message91,bool *cw,int &nhardmin,double &dmin,bool var);
     bool first_enc174_91_nocrc;
     char gen_osd174_91_nocrc[100][95];//gen(M,K)   [100][95];//91 83
     void encode174_91_nocrc(bool *message910,bool *codeword);

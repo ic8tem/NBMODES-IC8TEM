@@ -2465,6 +2465,13 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_mshv_threads COMMAND test_nbm_mshv_threads)
 set_tests_properties (test_nbm_mshv_threads PROPERTIES TIMEOUT 1200)
+# IC8TEM-Claude (28/12, voce 809): LDPC di MSHV a bit impacchettati, stesse uscite del codice di prima fino all'ultimo bit
+add_executable (test_nbm_mshv_ldpc test_nbm_mshv_ldpc.cpp)
+target_include_directories (test_nbm_mshv_ldpc PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)
+target_link_libraries (test_nbm_mshv_ldpc mshvms Qt5::Test)
+set_target_properties (test_nbm_mshv_ldpc PROPERTIES CXX_EXTENSIONS ON)
+add_test (NAME test_nbm_mshv_ldpc COMMAND test_nbm_mshv_ldpc)
+set_tests_properties (test_nbm_mshv_ldpc PROPERTIES TIMEOUT 300)
 # IC8TEM-Claude (20/12, voce 551): four2a (FFTW del Fortran) da piu' thread. four2a si compila qui senza OpenMP, come nel
 # programma sul Mac, qualunque sia la variante della libreria; i lucchetti sono quelli del Mac (lib/ft8var/ft8_tsan.c)
 file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
