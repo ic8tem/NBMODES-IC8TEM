@@ -3349,8 +3349,16 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <translation>JT65 apstājas pēc šāda dekodējumu skaita vienā periodā (kā MSHV «Max decoded signals»): lēnos datoros dekoderis pabeidz laikā. Visi = bez ierobežojuma</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Izmantot arī citas programmas ADIF (tikai lasīšanai)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Izmantot arī citas programmas ADIF</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Pievienot tur arī manus jaunos QSO</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Katrs jauns ar NBMODES veikts QSO tiek pievienots arī tā faila beigās (WSJT-X, JTDX vai MSHV žurnāls). Tas, kas tur jau ir, nekad netiek mainīts, un vispirms tiek saglabāta faila kopija. Otra programma šos QSO parāda pēc restartēšanas.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22356,6 +22364,22 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <translation>%1 nevar nolasīt. NBMODES turpina ar savu žurnālu un mēģina vēlreiz pats.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nebeidzas ar pilnu QSO: tur nekas netiek rakstīts.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Neizdevās izveidot %1 kopiju: tur nekas netiek rakstīts.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Failā %1 pašlaik nevar rakstīt.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Jūsu jaunie QSO ir drošībā NBMODES žurnālā: tam failam tos pievienos vēlāk.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 nesatur nolasāmu žurnālu. NBMODES turpina ar savu.</translation>
     </message>
@@ -39437,8 +39461,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Dekodē visu EME segmentu uzreiz: izvēlieties SDR un joslu, tad MAP65 vai QMAP atveras jau iestatīts.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Izmanto citas programmas žurnālu «jau nostrādāts» noteikšanai: fails tiek tikai lasīts, nekas netiek kopēts.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Izmanto citas programmas žurnālu «jau nostrādāts» noteikšanai.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -40716,6 +40740,10 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Izmantot: fails tiek tikai lasīts, nekad netiek mainīts. Jaunie QSO nonāk tikai NBMODES žurnālā, un šī faila QSO nekad netiek sūtīti uz Club Log, eQSL, LoTW vai citiem pakalpojumiem.
 Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikātiem.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Jūsu jaunie QSO tiek pievienoti arī šī faila beigās.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

@@ -3373,8 +3373,16 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <translation>JT65 hættir eftir þennan fjölda afkóðana á einu tímabili (eins og „Max decoded signals“ í MSHV): á hægum tölvum lýkur afkóðarinn í tæka tíð. Allt = engin takmörk</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Nota líka ADIF annars forrits (aðeins lesið)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Nota líka ADIF annars forrits</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Bæta nýju QSO-unum mínum þar við líka</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Hverju nýju QSO-i sem gert er með NBMODES er líka bætt aftast í þá skrá (loggur WSJT-X, JTDX eða MSHV). Því sem er þar fyrir er aldrei breytt og fyrst er afrit af skránni geymt. Hitt forritið sýnir þessi QSO þegar þú endurræsir það.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22055,6 +22063,22 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
         <translation>Ekki er hægt að lesa %1. NBMODES heldur áfram með eigið logg og reynir aftur sjálft.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 endar ekki á heilu QSO-i: ekkert er skrifað þar.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Ekki tókst að gera afrit af %1: ekkert er skrifað þar.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Ekki er hægt að skrifa í %1 núna.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Nýju QSO-in þín eru örugg í loggi NBMODES: þeim verður bætt við þá skrá síðar.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 inniheldur ekki læsilegt logg. NBMODES heldur áfram með sitt eigið.</translation>
     </message>
@@ -36407,8 +36431,8 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <translation>Sýnir eða felur Multi Answer spjaldið. Multi Answer helst á eða af óbreytt.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Notar logg annars forrits fyrir áður unnið: skráin er aðeins lesin, ekkert afritað.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Notar logg annars forrits fyrir áður unnið.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41243,6 +41267,10 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Nota hana: skráin er aðeins lesin, aldrei breytt. Ný QSO fara aðeins í NBMODES loggið, og QSO þessarar skrár eru aldrei send til Club Log, eQSL, LoTW eða annarra þjónusta.
 Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekninga.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Nýju QSO-unum þínum er líka bætt aftast í þessa skrá.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

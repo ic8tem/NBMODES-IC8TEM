@@ -3339,8 +3339,16 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <translation>JT65 bir periyotta bu kadar çözümden sonra durur (MSHV&apos;deki «Max decoded signals» gibi): yavaş bilgisayarlarda çözücü zamanında biter. Tümü = sınır yok</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Başka bir programın ADIF&apos;ini de kullan (salt okunur)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Başka bir programın ADIF&apos;ini de kullan</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Yeni QSO&apos;larımı oraya da ekle</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>NBMODES ile yapılan her yeni QSO o dosyanın sonuna da eklenir (WSJT-X, JTDX veya MSHV logu). Orada olanlar hiçbir zaman değiştirilmez ve önce dosyanın bir kopyası saklanır. Diğer program bu QSO&apos;ları yeniden başlattığınızda gösterir.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22475,6 +22483,22 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <translation>%1 okunamıyor. NBMODES kendi loguyla devam eder ve kendisi yeniden dener.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 tam bir QSO ile bitmiyor: oraya hiçbir şey yazılmaz.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>%1 dosyasının kopyası yapılamadı: oraya hiçbir şey yazılmaz.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>%1 dosyasına şu anda yazılamıyor.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Yeni QSO&apos;larınız NBMODES logunda güvende: o dosyaya daha sonra eklenecek.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 okunabilir bir log içermiyor. NBMODES kendi loguyla devam eder.</translation>
     </message>
@@ -39710,8 +39734,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Tüm EME dilimini bir kerede çözer: SDR ve bandı seçin, MAP65 veya QMAP ayarlı olarak açılır.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Daha önce çalışılanlar için başka bir programın logunu kullanır: dosya yalnızca okunur, hiçbir şey kopyalanmaz.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Daha önce çalışılanlar için başka bir programın logunu kullanır.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -40989,6 +41013,10 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Kullan: dosya yalnızca okunur, asla değiştirilmez. Yeni QSO&apos;lar sadece NBMODES loguna gider, bu dosyadaki QSO&apos;lar Club Log, eQSL, LoTW veya başka hizmetlere asla gönderilmez.
 İçe aktar: QSO&apos;ları bir kez, yinelenmeden NBMODES loguna kopyalanır.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Yeni QSO&apos;larınız bu dosyanın sonuna da eklenir.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

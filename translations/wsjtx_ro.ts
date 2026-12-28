@@ -3374,8 +3374,16 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <translation>JT65 se oprește după atâtea decodări într-o perioadă (ca «Max decoded signals» din MSHV): pe calculatoare lente decodorul termină la timp. Toate = fără limită</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Folosește și ADIF-ul altui program (doar citire)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Folosește și ADIF-ul altui program</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Adaugă și acolo QSO-urile mele noi</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Fiecare QSO nou făcut cu NBMODES este adăugat și la sfârșitul acelui fișier (jurnalul WSJT-X, JTDX sau MSHV). Ce există deja acolo nu se schimbă niciodată, iar înainte se păstrează o copie a fișierului. Celălalt program arată aceste QSO-uri când îl repornești.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22058,6 +22066,22 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
         <translation>%1 nu poate fi citit. NBMODES continuă cu propriul jurnal și reîncearcă singur.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nu se termină cu un QSO complet: nu se scrie nimic acolo.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Copia fișierului %1 nu a putut fi făcută: nu se scrie nimic acolo.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Acum nu se poate scrie în %1.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>QSO-urile tale noi sunt în siguranță în jurnalul NBMODES: vor fi adăugate în acel fișier mai târziu.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 nu conține un jurnal lizibil. NBMODES continuă cu al său.</translation>
     </message>
@@ -36413,8 +36437,8 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <translation>Arată sau ascunde cardul Multi Answer. Multi Answer rămâne pornit sau oprit cum este.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Folosește jurnalul altui program pentru lucrat-înainte: fișierul este doar citit, nu se copiază nimic.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Folosește jurnalul altui program pentru lucrat-înainte.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41250,6 +41274,10 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Folosește: fișierul este doar citit, niciodată modificat. QSO-urile noi merg doar în jurnalul NBMODES, iar QSO-urile din acest fișier nu se trimit niciodată la Club Log, eQSL, LoTW sau alte servicii.
 Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplicate.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>QSO-urile tale noi sunt adăugate și la sfârșitul acestui fișier.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

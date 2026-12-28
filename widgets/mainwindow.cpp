@@ -5680,6 +5680,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     // IC8TEM-Claude (18/12, voce 495): porte UDP e N1MM aggiornate nel file comune, per le copie che partono dopo
     if (m_nbmUdpPortsLock) nbmUdpPortsRegister ();
     nbmUdpLogApply ();   // voce 789: la porta dell'uscita ADIF puo' essere cambiata
+    nbmOtherAdifStart ();   // voce 805: QSO in coda per il file appena scelto
 
     inSettings = false;
     LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));
@@ -7158,6 +7159,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
       nbmActivityExportExtract ();
       nbmLogHeldQsosNow ();   // revisione: chi ha confermato mentre la finestra era aperta
     }
+  nbmOtherAdifClose ();   // voce 805: chi chiude NBMODES per aprire JTDX ci trova anche gli ultimi QSO
   // IC8TEM-Claude (22/12, voce 623): acceptQSO accende «blocked» e lo spegne con un timer da 50 ms di questa finestra, che
   // muore prima. In un cambio di configurazione il processo e' lo stesso: nella finestra nuova Tune e accordatore non
   // partivano piu' (e un Tune della taratura ALC non si fermava col suo pulsante)
@@ -15137,6 +15139,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
 
   // Log to eqsl.cc
   if (m_config.send_to_eqsl()) Eqsl->upload(m_config.eqsl_username(),m_config.eqsl_passwd(),m_config.eqsl_nickname(),call,mode,QSO_date_on,rpt_sent,m_config.bands ()->find (dial_freq),comments);
+  // voce 805: dopo il log di NBMODES. Non i QSO della Multi Answer col log diviso, come gli altri log; e solo da qui: i QSO
+  // importati, scritti a mano nella finestra Log o ricevuti via UDP non passano di qua
+  nbmOtherAdifQso (ADIF, my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call);
   }   // voce 553: fine dei log esterni
 
   if (request && request->context->defersClear ()

@@ -2632,6 +2632,14 @@ private:
   void nbmUdpLogOwn (QByteArray const& adif);
   void nbmUdpLogUpload (nbm::udplog::Qso const& q);   // QRZ, Club Log, Cloudlog, eQSL
   void nbmAdifOut (QByteArray const& adif);
+  // voce 805 (IZ8ESX, widgets/mainwindow_v805.cpp): i miei QSO nuovi anche in fondo all'ADIF dell'altro programma
+  struct NbmOtherAdif;
+  std::shared_ptr<NbmOtherAdif> m_nbmOtherAdif;   // vuoto finche' non serve
+  QString nbmOtherAdifQueue () const;
+  void nbmOtherAdifQso (QByteArray const& adif, QString const& myCall);
+  void nbmOtherAdifFlush (QString const& target);
+  void nbmOtherAdifStart ();
+  void nbmOtherAdifClose ();
   // voce 770 (DK5EW, widgets/mainwindow_v770.cpp): dopo il QSO si torna al CQ, a scelta (spento di serie)
   QAction * nbmCqAfterQsoAction ();
   void nbmQsoDoneCqSent ();

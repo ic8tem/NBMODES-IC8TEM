@@ -23,6 +23,7 @@
 #include "Configuration.cpp"
 #include "logbook/WorkedBefore.hpp"
 #include "logbook/AdifQso.hpp"
+#include "logbook/NbmOtherAdifAppend.hpp"
 #include "logbook/logbook.h"
 #include "widgets/itoneAndicw.h"
 
@@ -130,6 +131,8 @@ private Q_SLOTS:
   void nbm_other_adif_logged_while_loading_counts_once ();
   void nbm_other_adif_can_be_replaced_while_parsing ();
   void nbm_other_adif_from_configuration ();
+  void nbm_other_adif_appended_qso_counts_once ();
+  void nbm_other_adif_append_choice ();
   void nbm_other_adif_bench ();
 
 private:
@@ -2319,6 +2322,74 @@ void TestWorkedBeforeAdif::nbm_other_adif_from_configuration ()
   Configuration again {&network_, QDir {settings_dir_.path ()}, &settings, nullptr};
   QVERIFY (again.nbm_other_adif ().on);
   QCOMPARE (again.nbm_other_adif ().path, a);
+  settings.clear ();
+}
+
+// IC8TEM-Claude (28/12, voce 805, IZ8ESX): il QSO che NBMODES scrive nel log dell'altro programma conta una volta sola, prima e
+// dopo un riavvio
+void TestWorkedBeforeAdif::nbm_other_adif_appended_qso_counts_once ()
+{
+  auto const own = QDir {data_directory ()}.filePath ("nbmodes_log.adi"), other = settings_dir_.filePath ("station.adi");
+  auto const old = "altro\n<eoh>\n" + other_record ("K1ABC");
+  QVERIFY (put (other, old));
+  QByteArray const qso {"<call:5>K9NEW <gridsquare:4>FN42 <mode:3>FT8 <qso_date:8>20261228 <time_on:6>101510 <band:3>20m"};
+  auto const queue = settings_dir_.filePath ("altro.coda");
+  {
+    WorkedBefore w {supplemental_configuration_.get ()};
+    QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+    QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+    w.set_source_poll_interval (50);
+    QVERIFY (w.add ("K9NEW", "FN42", "20m", "FT8", qso));
+    QVERIFY (nbm::otheradif::enqueue (queue, {other, qso}));
+    auto const r = nbm::otheradif::flush ({queue, other, own, settings_dir_.filePath ("copie"), QDate {2026, 12, 28}});
+    QVERIFY2 (nbm::otheradif::Outcome::Written == r.outcome, qPrintable (r.error));
+    QCOMPARE (r.written, 1);
+    QVERIFY (put (other, other_record ("W5END"), QIODevice::Append));
+    QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("W5END", {}, {}), 5000);
+    QCOMPARE (qsos (w, "K9NEW"), 1);
+  }
+  QFile f {other};
+  QVERIFY (f.open (QIODevice::ReadOnly));
+  QVERIFY (f.readAll ().startsWith (old));
+  WorkedBefore again {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&again, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  QCOMPARE (qsos (again, "K9NEW"), 1);
+  QCOMPARE (qsos (again, "K1ABC"), 1);
+}
+
+// voce 805: la casella delle Impostazioni, spenta di serie, vale per quel nominativo e quel file e si ricorda
+void TestWorkedBeforeAdif::nbm_other_adif_append_choice ()
+{
+  QSettings settings {settings_dir_.filePath ("other-append.ini"), QSettings::IniFormat};
+  settings.clear ();
+  settings.setValue ("Configuration/MyCall", "K1ABC");
+  auto const a = settings_dir_.filePath ("station.adi"), b = settings_dir_.filePath ("altro.adi");
+  {
+    QWidget parent;
+    Configuration c {&network_, QDir {settings_dir_.path ()}, &settings, nullptr, &parent};
+    auto * const box = parent.findChild<QCheckBox *> ("nbm_other_adif_append_check_box");
+    QVERIFY (box);
+    QVERIFY (!box->isChecked () && !box->isEnabled ());          // senza file non si puo' accendere
+    c.nbm_set_other_adif (true, a);
+    QVERIFY (!box->isChecked () && box->isEnabled ());
+    QVERIFY (c.nbm_other_adif_append ("K1ABC").isEmpty ());      // leggere non vuol dire scrivere
+    box->click ();
+    QVERIFY (c.nbm_other_adif_append ("K1ABC").isEmpty ());      // vale con OK
+    QVERIFY (set_wae_enabled (c, parent, false));
+    QCOMPARE (c.nbm_other_adif_append ("K1ABC"), a);
+    QCOMPARE (c.nbm_other_adif_append ("K1ABC/P"), a);
+    QVERIFY (c.nbm_other_adif_append ("W1XYZ").isEmpty ());      // un altro nominativo non ci scrive
+  }
+  {
+    Configuration c {&network_, QDir {settings_dir_.path ()}, &settings, nullptr};
+    QCOMPARE (c.nbm_other_adif_append ("K1ABC"), a);
+    c.nbm_set_other_adif (true, b);
+    QVERIFY (c.nbm_other_adif_append ("K1ABC").isEmpty ());      // un altro file: si richiede
+    c.nbm_set_other_adif (false, a);
+    c.nbm_set_other_adif (true, a);
+    QVERIFY (c.nbm_other_adif_append ("K1ABC").isEmpty ());      // spento e riacceso: non riparte da solo
+  }
   settings.clear ();
 }
 

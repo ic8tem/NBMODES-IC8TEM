@@ -3386,8 +3386,16 @@ Nunca durante una transmisión, tras un error CAT o un cierre inesperado, ni mie
         <translation>JT65 se detiene tras este número de decodificaciones en un periodo (como «Max decoded signals» de MSHV): en ordenadores lentos el decodificador termina a tiempo. Todas = sin límite</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Usar también el ADIF de otro programa (solo lectura)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Usar también el ADIF de otro programa</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Añadir también allí mis QSO nuevos</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Cada QSO nuevo hecho con NBMODES se añade también al final de ese archivo (log de WSJT-X, JTDX o MSHV). Lo que ya hay no se cambia nunca, y antes se guarda una copia del archivo. El otro programa muestra estos QSO cuando lo reinicias.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -23652,6 +23660,22 @@ Hasta que el archivo vuelva, la decodificación no arranca.</translation>
         <translation>%1 no se puede leer. NBMODES continúa con su propio log y vuelve a intentarlo por sí solo.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 no termina con un QSO completo: no se escribe nada en él.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>No se pudo hacer la copia de %1: no se escribe nada en él.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Ahora no se puede escribir en %1.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Tus QSO nuevos están a salvo en el log de NBMODES: se añadirán a ese archivo más tarde.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 no contiene un log legible. NBMODES continúa con el suyo.</translation>
     </message>
@@ -41067,8 +41091,8 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
         <translation>Decodifica de una vez todo el segmento de rebote lunar: elija el SDR y la banda, y MAP65 o QMAP se abre ya configurado.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Usa el log de otro programa para lo ya trabajado: el archivo solo se lee, no se copia nada.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Usa el log de otro programa para lo ya trabajado.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -42346,6 +42370,10 @@ El cambio se guarda cuando pulsas OK en los Ajustes; Cancelar deja todo como est
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Usarlo: el archivo solo se lee, nunca se modifica. Los QSO nuevos van únicamente al log de NBMODES, y los de este archivo nunca se envían a Club Log, eQSL, LoTW u otros servicios.
 Importarlo: sus QSO se copian una sola vez en el log de NBMODES, sin duplicados.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Tus QSO nuevos también se añaden al final de este archivo.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

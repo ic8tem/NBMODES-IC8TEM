@@ -3374,8 +3374,16 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <translation>JT65 sa zastaví po tomto počte dekódovaní v jednej perióde (ako MSHV „Max decoded signals“): na pomalých počítačoch dekodér skončí včas. Všetko = bez limitu</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Používať aj ADIF iného programu (len na čítanie)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Používať aj ADIF iného programu</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Pridávať tam aj moje nové QSO</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Každé nové QSO urobené v NBMODES sa pridá aj na koniec toho súboru (log WSJT-X, JTDX alebo MSHV). To, čo tam už je, sa nikdy nemení a najprv sa uloží kópia súboru. Druhý program tieto QSO ukáže po reštarte.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22058,6 +22066,22 @@ Značka, SNR v dB, vzdialenosť alebo krajina, pred koľkými minútami. ⧉ otv
         <translation>%1 sa nedá čítať. NBMODES pokračuje s vlastným logom a sám to skúša znova.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nekončí úplným QSO: nič sa tam nezapisuje.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Kópiu %1 sa nepodarilo vytvoriť: nič sa tam nezapisuje.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Do %1 sa teraz nedá zapisovať.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Vaše nové QSO sú v bezpečí v logu NBMODES: do toho súboru sa pridajú neskôr.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 neobsahuje čitateľný log. NBMODES pokračuje s vlastným.</translation>
     </message>
@@ -36413,8 +36437,8 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <translation>Zobrazí alebo skryje kartu Multi Answer. Multi Answer zostane zapnutý alebo vypnutý, ako je.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Použije log iného programu na „už spojené“: súbor sa len číta, nič sa nekopíruje.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Použije log iného programu na „už spojené“.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41175,6 +41199,10 @@ Môj sufix = %O   Jeho sufix = %H   Oddeľovacia číslica + môj sufix = %SO   
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Použiť: súbor sa len číta, nikdy nemení. Nové QSO idú len do logu NBMODES a QSO z tohto súboru sa nikdy neposielajú do Club Log, eQSL, LoTW ani iných služieb.
 Importovať: jeho QSO sa raz skopírujú do logu NBMODES bez duplicít.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Vaše nové QSO sa pridávajú aj na koniec tohto súboru.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

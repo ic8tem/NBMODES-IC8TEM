@@ -3378,8 +3378,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65は1周期にこの数だけデコードしたら停止します (MSHVの「Max decoded signals」と同様): 遅いコンピューターでもデコーダーが間に合います。すべて = 制限なし</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>他のプログラムのADIFも使う (読み取り専用)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>他のプログラムのADIFも使う</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>自分の新しいQSOをそこにも追加する</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>NBMODESで行った新しいQSOを、そのファイル (WSJT-X、JTDX、MSHVのログ) の末尾にも追加します。すでにある内容は決して変更せず、先にファイルのコピーを保存します。他のプログラムでは、再起動するとこれらのQSOが表示されます。</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -23517,6 +23525,22 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <translation>%1 を読めません。NBMODESは自分のログで続け、自動で再試行します。</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 の末尾が完全なQSOではありません: このファイルには何も書き込みません。</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>%1 のコピーを作成できませんでした: このファイルには何も書き込みません。</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>%1 には今は書き込めません。</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>新しいQSOはNBMODESのログに保存済みです: 後でそのファイルに追加されます。</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 に読めるログがありません。NBMODESは自分のログで続けます。</translation>
     </message>
@@ -40876,8 +40900,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>EMEのセグメント全体を一度にデコードします: SDRとバンドを選ぶと、MAP65かQMAPが設定済みで開きます。</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>交信済みの判定に他のプログラムのログを使います: ファイルは読むだけで、何もコピーしません。</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>交信済みの判定に他のプログラムのログを使います。</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -42155,6 +42179,10 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>使う: ファイルは読むだけで変更しません。新しいQSOはNBMODESのログにのみ入り、このファイルのQSOはClub Log、eQSL、LoTWなどのサービスに送りません。
 インポート: QSOを重複なしで一度だけNBMODESのログにコピーします。</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>新しいQSOはこのファイルの末尾にも追加されます。</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

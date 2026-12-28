@@ -3372,8 +3372,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65는 한 주기에서 이 수만큼 디코딩하면 멈춥니다(MSHV의 «Max decoded signals»처럼): 느린 컴퓨터에서 디코더가 시간 안에 끝납니다. 전체 = 제한 없음</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>다른 프로그램의 ADIF도 사용(읽기 전용)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>다른 프로그램의 ADIF도 사용</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>내 새 QSO를 그 파일에도 추가</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>NBMODES로 한 새 QSO를 그 파일(WSJT-X, JTDX 또는 MSHV 로그)의 끝에도 추가합니다. 이미 있는 내용은 절대 바꾸지 않으며, 먼저 파일의 사본을 보관합니다. 다른 프로그램은 다시 시작하면 이 QSO를 표시합니다.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22052,6 +22060,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>%1을(를) 읽을 수 없습니다. NBMODES는 자체 로그로 계속하며 스스로 다시 시도합니다.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 파일이 완전한 QSO로 끝나지 않습니다: 거기에는 아무것도 쓰지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>%1 파일의 사본을 만들 수 없습니다: 거기에는 아무것도 쓰지 않습니다.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>지금은 %1 파일에 쓸 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>새 QSO는 NBMODES 로그에 안전하게 있습니다: 나중에 그 파일에 추가됩니다.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1에 읽을 수 있는 로그가 없습니다. NBMODES는 자체 로그로 계속합니다.</translation>
     </message>
@@ -36401,8 +36425,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Multi Answer 카드를 표시하거나 숨깁니다. Multi Answer는 켜짐/꺼짐이 그대로입니다.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>다른 프로그램의 로그를 기교신 확인에 사용합니다: 파일은 읽기만 하며 복사하지 않습니다.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>다른 프로그램의 로그를 기교신 확인에 사용합니다.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41161,6 +41185,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>사용: 파일은 읽기만 하며 절대 바꾸지 않습니다. 새 QSO는 NBMODES 로그에만 들어가며, 이 파일의 QSO는 Club Log, eQSL, LoTW 등 서비스로 절대 보내지 않습니다.
 가져오기: QSO를 중복 없이 NBMODES 로그에 한 번 복사합니다.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>새 QSO가 이 파일의 끝에도 추가됩니다.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

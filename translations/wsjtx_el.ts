@@ -3373,8 +3373,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>Το JT65 σταματά μετά από τόσες αποκωδικοποιήσεις σε μια περίοδο (όπως το «Max decoded signals» του MSHV): σε αργούς υπολογιστές ο αποκωδικοποιητής τελειώνει εγκαίρως. Όλες = χωρίς όριο</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Χρήση και του ADIF άλλου προγράμματος (μόνο ανάγνωση)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Χρήση και του ADIF άλλου προγράμματος</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Προσθήκη και εκεί των νέων μου QSO</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Κάθε νέο QSO με το NBMODES προστίθεται και στο τέλος εκείνου του αρχείου (log του WSJT-X, του JTDX ή του MSHV). Ό,τι υπάρχει ήδη δεν αλλάζει ποτέ, και πρώτα κρατιέται αντίγραφο του αρχείου. Το άλλο πρόγραμμα δείχνει αυτά τα QSO όταν το επανεκκινήσετε.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22055,6 +22063,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>Το %1 δεν μπορεί να διαβαστεί. Το NBMODES συνεχίζει με το δικό του log και ξαναδοκιμάζει μόνο του.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>Το %1 δεν τελειώνει με πλήρες QSO: δεν γράφεται τίποτα εκεί.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Δεν ήταν δυνατό να γίνει αντίγραφο του %1: δεν γράφεται τίποτα εκεί.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Δεν είναι δυνατή τώρα η εγγραφή στο %1.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Τα νέα σας QSO είναι ασφαλή στο log του NBMODES: θα προστεθούν σε εκείνο το αρχείο αργότερα.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>Το %1 δεν περιέχει αναγνώσιμο log. Το NBMODES συνεχίζει με το δικό του.</translation>
     </message>
@@ -36407,8 +36431,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Εμφανίζει ή κρύβει την κάρτα Multi Answer. Το Multi Answer μένει ενεργό ή ανενεργό όπως είναι.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Χρησιμοποιεί το log άλλου προγράμματος για το «ήδη δουλεμένο»: το αρχείο μόνο διαβάζεται, δεν αντιγράφεται τίποτα.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Χρησιμοποιεί το log άλλου προγράμματος για το «ήδη δουλεμένο».</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41243,6 +41267,10 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Χρήση του: το αρχείο μόνο διαβάζεται, δεν αλλάζει ποτέ. Τα νέα QSO πηγαίνουν μόνο στο log του NBMODES, και τα QSO αυτού του αρχείου δεν στέλνονται ποτέ σε Club Log, eQSL, LoTW ή άλλες υπηρεσίες.
 Εισαγωγή του: τα QSO του αντιγράφονται μία φορά στο log του NBMODES, χωρίς διπλότυπα.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Τα νέα σας QSO προστίθενται και στο τέλος αυτού του αρχείου.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

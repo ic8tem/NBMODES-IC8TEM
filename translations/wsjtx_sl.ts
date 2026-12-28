@@ -3367,8 +3367,16 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <translation>JT65 se ustavi po toliko dekodiranih v enem obdobju (kot »Max decoded signals« v MSHV): na počasnih računalnikih dekodirnik konča pravočasno. Vse = brez omejitve</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Uporabi tudi ADIF drugega programa (samo branje)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Uporabi tudi ADIF drugega programa</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Dodaj tja tudi moje nove QSO-je</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Vsak nov QSO, narejen z NBMODES, se doda tudi na konec te datoteke (dnevnik WSJT-X, JTDX ali MSHV). Kar je že tam, se nikoli ne spremeni, prej pa se shrani kopija datoteke. Drugi program te QSO-je pokaže, ko ga znova zaženete.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -21909,6 +21917,22 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <translation>%1 ni mogoče prebrati. NBMODES nadaljuje s svojim dnevnikom in sam poskusi znova.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 se ne konča s popolnim QSO-jem: tja se ne zapiše nič.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Kopije datoteke %1 ni bilo mogoče narediti: tja se ne zapiše nič.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>V %1 zdaj ni mogoče pisati.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Vaši novi QSO-ji so varni v dnevniku NBMODES: v to datoteko bodo dodani pozneje.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 ne vsebuje berljivega dnevnika. NBMODES nadaljuje s svojim.</translation>
     </message>
@@ -39669,8 +39693,8 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>Pokaže ali skrije kartico Multi Answer. Multi Answer ostane vklopljen ali izklopljen, kot je.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Za že delane uporabi dnevnik drugega programa: datoteka se samo bere, nič se ne kopira.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Za že delane uporabi dnevnik drugega programa.</translation>
     </message>
     <message>
         <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
@@ -40881,6 +40905,10 @@ Sprememba se shrani, ko v Nastavitvah pritisnete OK; Prekliči pusti vse, kot je
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>Uporabi: datoteka se samo bere, nikoli ne spremeni. Nove zveze gredo samo v dnevnik NBMODES, zveze iz te datoteke pa se nikoli ne pošljejo v Club Log, eQSL, LoTW ali druge storitve.
 Uvozi: zveze se enkrat prekopirajo v dnevnik NBMODES, brez dvojnikov.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Vaši novi QSO-ji se dodajo tudi na konec te datoteke.</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>

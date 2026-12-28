@@ -3373,8 +3373,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65 एक अवधि में इतने डिकोड के बाद रुकता है (MSHV के «Max decoded signals» की तरह): धीमे कंप्यूटर पर डिकोडर समय पर खत्म होता है। सभी = कोई सीमा नहीं</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>किसी अन्य प्रोग्राम का ADIF भी उपयोग करें (केवल पढ़ें)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>किसी अन्य प्रोग्राम का ADIF भी उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>मेरे नए QSO वहाँ भी जोड़ें</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>NBMODES से किया गया हर नया QSO उस फ़ाइल (WSJT-X, JTDX या MSHV का लॉग) के अंत में भी जोड़ा जाता है। जो वहाँ पहले से है वह कभी नहीं बदला जाता, और पहले फ़ाइल की एक प्रति रखी जाती है। दूसरा प्रोग्राम पुनः आरंभ करने पर ये QSO दिखाता है।</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -22055,6 +22063,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <translation>%1 पढ़ा नहीं जा सकता। NBMODES अपने लॉग के साथ चलता है और अपने आप फिर कोशिश करता है।</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 पूरे QSO पर समाप्त नहीं होती: वहाँ कुछ नहीं लिखा जाता।</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>%1 की प्रति नहीं बन सकी: वहाँ कुछ नहीं लिखा जाता।</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>%1 में अभी नहीं लिखा जा सकता।</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>आपके नए QSO NBMODES के लॉग में सुरक्षित हैं: वे बाद में उस फ़ाइल में जोड़े जाएँगे।</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 में पढ़ने योग्य लॉग नहीं। NBMODES अपने लॉग के साथ चलता है।</translation>
     </message>
@@ -36407,8 +36431,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Multi Answer कार्ड दिखाता या छिपाता है। Multi Answer चालू या बंद वैसा ही रहता है।</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>worked before के लिए दूसरे प्रोग्राम का लॉग उपयोग करता है: फ़ाइल केवल पढ़ी जाती है, कुछ कॉपी नहीं होता।</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>worked before के लिए दूसरे प्रोग्राम का लॉग उपयोग करता है।</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -41243,6 +41267,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
 Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
         <translation>उपयोग करें: फ़ाइल केवल पढ़ी जाती है, कभी बदली नहीं जाती। नए QSO केवल NBMODES लॉग में जाते हैं, और इस फ़ाइल के QSO Club Log, eQSL, LoTW या अन्य सेवाओं को कभी नहीं भेजे जाते।
 आयात करें: इसके QSO एक बार NBMODES लॉग में कॉपी होते हैं, बिना दोहराव के।</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>आपके नए QSO इस फ़ाइल के अंत में भी जोड़े जाते हैं।</translation>
     </message>
     <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
