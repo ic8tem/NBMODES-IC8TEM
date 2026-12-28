@@ -1531,7 +1531,7 @@ takes its place in the list (or the last one) becomes active.
 | Tx messages | they are rebuilt with the new callsign and locator: with the DX Call field empty the Tx6 CQ is rebuilt, with a DX call the standard Tx1-Tx6 messages are rebuilt |
 | Decodes in Band activity and RX Frequency | they stay where they are |
 | Spots for PSK Reporter already queued | they go out first, still with the old callsign |
-| DX cluster | if connected, it logs in again with the new callsign, and spots go out with that one (from 1.16.1) |
+| DX cluster | if connected, it logs in again with the new callsign, and spots go out with that one (from 1.17.0) |
 | Multi Answer | queue and slots are **cleared**: stations calling the old callsign get no answer from the new callsign |
 | Protection against duplicates in the log (automatic logging and Multi Answer) | it is kept **per callsign**: a second QSO with the same station made with the new callsign is logged normally |
 | Only the locator changes, not the callsign | the locator is updated; Multi Answer and duplicate protection are not touched |
@@ -2218,7 +2218,7 @@ and, from 1.10.0, also in the large frequency of the strip in the compact and MS
   understood as kHz. If the number cannot be understood the frequency does not change; the message «Frequency not
   understood: …» appears in the status bar, which is visible only in the JTDX view.
 
-**With Doppler tracking on (EME)**, from 1.16.1, the number you type is the **sked**: type the agreed frequency, for example `144.125`, and NBMODES adds the Doppler. Before, you had to type the frequency already corrected.
+**With Doppler tracking on (EME)**, from 1.17.0, the number you type is the **sked**: type the agreed frequency, for example `144.125`, and NBMODES adds the Doppler. Before, you had to type the frequency already corrected.
 
 **Example.** You are on 144.174 MHz in MSK144 in the MSHV view and the other station asks you to QSY to 144.360. Click
 beside the digits, type `144.360`, OK. To go back down by 10 kHz, just turn the wheel over the tens-of-kHz digit.
@@ -2685,7 +2685,7 @@ NBMODES options:
 
 **Extra UDP destinations** (box below **Application connections (WSJT-X UDP)**). Up to 3 more programs that receive the same UDP messages as the main server (for example JTAlert, GridTracker and a log together), without multicast. Type a numeric address (or `localhost`), a colon and the port, separated by commas: `127.0.0.1:2238, 192.168.1.20:2237`. Below the box you read which ones will be used and which are discarded. They work only if the main UDP server is set. The idea comes from Decodium 4.0 Core Shannon.
 
-**Logging the QSOs of other programs** (same box, from 1.16.1, off by default). If you also make QSOs with another program, it can send them to NBMODES over UDP:
+**Logging the QSOs of other programs** (same box, from 1.17.0, off by default). If you also make QSOs with another program, it can send them to NBMODES over UDP:
 
 - switch on **Log the QSOs that other programs send here, port** and leave **2334**; in the other program enter address 127.0.0.1 and the same port. Plain ADIF or the WSJT-X «logged ADIF» message will do;
 - the received QSOs go into the NBMODES log and count as worked before. A QSO already in the log (same callsign, band and mode within 10 minutes) is not written twice;
@@ -4371,7 +4371,7 @@ The other periods and submodes gain too, and so does a normal QSO: a single stat
 
 **What it costs.** At the end of the period decoding can last longer, but the windows have a time limit. If you may have to transmit next (**Enable Tx** on, or Multi Answer, the call lock or the W&R and W&P waits, which turn it on by themselves) they stop in time: 1-3 seconds, depending on the period. When only listening they have more time (4-12 seconds). On a slow PC the last ones are skipped: the windows never delay your answer. In the detailed log every period has its line (in Italian): «Q65 finestre strette: provate N, saltate M per il tempo, T ms» = windows tried, skipped because time was over, milliseconds. RAM does not grow. With many weak signals the work is shorter than before (in the tests at −27 dB from 11 to 4 seconds of CPU per period), with strong signals or a single station it lasts 1-3 seconds more.
 
-**If the PC cannot keep up** (from 1.16.1): if in 3 of the last 5 periods decoding ends after the next period has started, a notice tells you, once only. NBMODES reduces nothing: you decide whether to turn the choice off.
+**If the PC cannot keep up** (from 1.17.0): if in 3 of the last 5 periods decoding ends after the next period has started, a notice tells you, once only. NBMODES reduces nothing: you decide whether to turn the choice off.
 
 **How wide they are.** Half width of the windows in Hz, by period and submode:
 
@@ -4561,10 +4561,10 @@ If the last message of the chosen station contains a sked request (for example �
 
 ### Connecting
 
-1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **SSID** (from 1.16.1, see below), **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers.
+1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **SSID** (from 1.17.0, see below), **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers.
 2. Open **Accessories › Chat & Cluster ▸ DX cluster…** (separate window).
 
-**Which callsign is used** (from 1.16.1). You always log in to the cluster with the callsign of the **profile in use**: the settings window only shows it. If you load another light profile (name, callsign and locator), or change callsign in the Settings, NBMODES closes the connection and after about 3 seconds logs in again with the new callsign: spots go out in the name of the operator who loaded the profile. If the cluster was off, it stays off.
+**Which callsign is used** (from 1.17.0). You always log in to the cluster with the callsign of the **profile in use**: the settings window only shows it. If you load another light profile (name, callsign and locator), or change callsign in the Settings, NBMODES closes the connection and after about 3 seconds logs in again with the new callsign: spots go out in the name of the operator who loaded the profile. If the cluster was off, it stays off.
 
 - A spot still waiting for the connection goes out after the new login, with the new callsign.
 - **SSID**: the number after the callsign, for example 2 for IC8TEM-2. Needed only if another program uses the same callsign on the same cluster. It applies to all light profiles; the one you had already typed is kept.
