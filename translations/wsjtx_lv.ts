@@ -22164,6 +22164,14 @@ Stacijas, kas sauc jūs, pašreizējais DX, medību rinda, meklēto automātisk�
         <translation>%1; dzeltenie pasvītrojumi tikai no PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (kas jūs dzird, no PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>nav savienojuma, NBMODES pats mēģina vēlreiz; pa to laiku dzeltenie pasvītrojumi nāk tikai no PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Pēc diviem neveiksmīgiem mēģinājumiem pirmajā serverī izmanto rezerves serveri. Pirmo mēģina vēlreiz ik pēc 15 minūtēm, nekad raidīšanas laikā.</translation>
     </message>

@@ -19900,6 +19900,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1; קווים תחתונים צהובים רק מ-PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (מי קולט אותך, מ-PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>לא מחובר, NBMODES מנסה שוב מעצמו; בינתיים הקווים התחתונים הצהובים מגיעים רק מ-PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>אחרי שני ניסיונות כושלים בשרת הראשון נעשה שימוש בשרת הגיבוי. השרת הראשון מנוסה שוב כל 15 דקות, לעולם לא בזמן שידור.</translation>
     </message>

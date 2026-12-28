@@ -22282,6 +22282,14 @@ Les stations qui vous appellent, le DX en cours, la file de Chasse, l&apos;appel
         <translation>%1 ; soulignements jaunes seulement de PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (qui vous reçoit, d’après PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>non connecté, NBMODES réessaie tout seul ; en attendant, les soulignements jaunes viennent seulement de PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Après deux tentatives ratées sur le premier serveur, celui de secours est utilisé. Le premier est réessayé toutes les 15 minutes, jamais pendant l&apos;émission.</translation>
     </message>

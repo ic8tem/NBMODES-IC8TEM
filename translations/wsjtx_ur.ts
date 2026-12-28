@@ -19900,6 +19900,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1؛ پیلی لکیریں صرف PSK Reporter سے</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (آپ کو کون سن رہا ہے، PSK Reporter سے)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>منسلک نہیں، NBMODES خود دوبارہ کوشش کرتا ہے؛ تب تک پیلی لکیریں صرف PSK Reporter سے آتی ہیں</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>پہلے سرور پر دو ناکام کوششوں کے بعد متبادل استعمال ہوتا ہے۔ پہلا ہر 15 منٹ میں دوبارہ آزمایا جاتا ہے، ٹرانسمٹ کے دوران کبھی نہیں۔</translation>
     </message>

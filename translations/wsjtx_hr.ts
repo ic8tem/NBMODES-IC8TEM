@@ -22292,6 +22292,14 @@ Stanice koje zovu vas, trenutačni DX, red čekanja Lova, automatsko pozivanje T
         <translation>%1; žute podcrte samo iz PSK Reportera</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (tko vas čuje, iz PSK Reportera)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>nije povezano, NBMODES sam pokušava ponovno; dotad žute podcrte dolaze samo iz PSK Reportera</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Nakon dva neuspjela pokušaja na prvom poslužitelju koristi se rezervni. Prvi se ponovno pokušava svakih 15 minuta, nikada tijekom odašiljanja.</translation>
     </message>

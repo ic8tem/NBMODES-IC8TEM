@@ -19900,6 +19900,14 @@ Stations die jou roepen, de huidige DX, de jachtwachtrij, de automatische oproep
         <translation>%1; gele onderstrepingen alleen van PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (wie u hoort, van PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>niet verbonden, NBMODES probeert het vanzelf opnieuw; intussen komen de gele onderstrepingen alleen van PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Na twee mislukte pogingen op de eerste server wordt de reserveserver gebruikt. De eerste server wordt elke 15 minuten opnieuw geprobeerd, nooit tijdens zenden.</translation>
     </message>

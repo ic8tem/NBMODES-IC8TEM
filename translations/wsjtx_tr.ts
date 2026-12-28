@@ -22283,6 +22283,14 @@ Sizi çağıran istasyonlar, geçerli DX, av kuyruğu, Wanted&apos;ın otomatik 
         <translation>%1; sarı alt çizgiler yalnızca PSK Reporter&apos;dan</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (sizi kim duyuyor, PSK Reporter&apos;dan)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>bağlı değil, NBMODES kendiliğinden yeniden dener; bu arada sarı alt çizgiler yalnızca PSK Reporter&apos;dan gelir</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>İlk sunucuda iki başarısız denemeden sonra yedek kullanılır. İlk sunucu 15 dakikada bir yeniden denenir, gönderim sırasında asla.</translation>
     </message>

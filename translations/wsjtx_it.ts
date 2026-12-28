@@ -18851,6 +18851,14 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <translation>%1; sottolineature gialle solo da PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (chi ti riceve, da PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>non collegato, NBMODES riprova da solo; intanto le sottolineature gialle arrivano solo da PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Dopo due tentativi falliti sul primo server si usa quello di riserva. Il primo si riprova ogni 15 minuti, mai in trasmissione.</translation>
     </message>

@@ -19902,6 +19902,14 @@ Stanice, ktoré volajú vás, aktuálny DX, front lovu, automatické volanie Hľ
         <translation>%1; žlté podčiarknutia len z PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (kto vás prijíma, z PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>nepripojené, NBMODES to skúša znova sám; žlté podčiarknutia zatiaľ prichádzajú len z PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Po dvoch neúspešných pokusoch na prvom serveri sa použije záložný. Prvý server sa skúša znova každých 15 minút, nikdy počas vysielania.</translation>
     </message>

@@ -23325,6 +23325,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1; 黄色の下線はPSK Reporterのみ</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X（あなたを受信した局、PSK Reporterから）</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>未接続です。NBMODESが自動で再試行します。その間、黄色の下線はPSK Reporterからのみ届きます</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>最初のサーバーで2回失敗すると予備を使います。最初のサーバーは15分ごとに再試行しますが、送信中は行いません。</translation>
     </message>

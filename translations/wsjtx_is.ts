@@ -19900,6 +19900,14 @@ Stöðvar sem kalla á þig, núverandi DX, veiðiröðin, sjálfvirka kallið �
         <translation>%1; gular undirstrikanir aðeins frá PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (hver heyrir í þér, frá PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>ekki tengt, NBMODES reynir sjálfkrafa aftur; á meðan koma gulu undirstrikanirnar aðeins frá PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Eftir tvær misheppnaðar tilraunir á fyrsta þjóninum er sá til vara notaður. Fyrsti þjónninn er reyndur aftur á 15 mínútna fresti, aldrei meðan sent er.</translation>
     </message>

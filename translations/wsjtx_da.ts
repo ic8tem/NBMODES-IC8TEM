@@ -23452,6 +23452,14 @@ Stationer, der kalder dig, den aktuelle DX, jagtkøen, det automatiske kald af d
         <translation>%1; gule understregninger kun fra PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (hvem der hører dig, fra PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>ikke forbundet, NBMODES prøver igen af sig selv; imens kommer de gule understregninger kun fra PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Efter to mislykkede forsøg på den første server bruges reserveserveren. Den første prøves igen hvert 15. minut, aldrig under sending.</translation>
     </message>

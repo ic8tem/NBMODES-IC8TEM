@@ -19902,6 +19902,14 @@ Jus šaukiančios stotys, dabartinis DX, medžioklės eilė, automatinis Wanted 
         <translation>%1; geltoni pabraukimai tik iš PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (kas jus girdi, iš PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>neprisijungta, NBMODES pats bando dar kartą; tuo tarpu geltoni pabraukimai ateina tik iš PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Po dviejų nesėkmingų bandymų pirmame serveryje naudojamas atsarginis. Pirmasis bandomas vėl kas 15 minučių, niekada siunčiant.</translation>
     </message>

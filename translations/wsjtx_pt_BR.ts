@@ -22291,6 +22291,14 @@ Estações chamando você, o DX atual, a fila da Caça, a chamada automática do
         <translation>%1; sublinhados amarelos só do PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (quem recebe você, do PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>não conectado, o NBMODES tenta de novo sozinho; enquanto isso os sublinhados amarelos chegam só do PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Depois de duas tentativas sem sucesso no primeiro servidor usa-se o reserva. O primeiro é tentado de novo a cada 15 minutos, nunca durante a transmissão.</translation>
     </message>

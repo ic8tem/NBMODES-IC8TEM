@@ -224,6 +224,7 @@
 #include "NbmCluster.hpp"
 #include "NbmClusterCall.hpp"
 #include "NbmClusterRetry.hpp"
+#include "NbmSideService.hpp"   // IC8TEM-Claude (28/12, voce 807)
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
 #include "NbmMshvEngine.hpp"
@@ -7761,9 +7762,12 @@ void MainWindow::nbmRefreshMockup ()
       if (!m_nbmNetIssues.isEmpty ()) text += nbmThemeLinks (QStringLiteral (" &nbsp;<a href=\"reconnect\">%1</a>").arg (tr ("Reconnect").toHtmlEscaped ()),   // voce 715
                                m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
       if (mk.statusNet->text () != text) mk.statusNet->setText (text);
-      mk.statusNet->setToolTip (tr ("PSK Reporter %1 · LoTW %2")
+      QString netTip = tr ("PSK Reporter %1 · LoTW %2")
                                 .arg (m_config.spot_to_psk_reporter_setting () ? tr ("on") : tr ("off"))
-                                .arg (lotw ? tr ("updated (%1 users)").arg (lotw) : tr ("not loaded")));
+                                .arg (lotw ? tr ("updated (%1 users)").arg (lotw) : tr ("not loaded"));
+      if (m_nbmNetIssues.contains (QStringLiteral ("DM4X")))   // voce 807: che cos'e' DM4X
+        netTip += QLatin1Char ('\n') + tr ("DM4X (who hears you, from PSK Reporter)");
+      mk.statusNet->setToolTip (netTip);
     }
   if (mk.statusDoppler)
     {
@@ -18318,11 +18322,34 @@ void MainWindow::nbmDm4xApply (bool on)
 void MainWindow::nbmSetupCluster ()
 {
   m_nbmDm4x = new nbm::ClusterClient {this};
-  connect (m_nbmDm4x, &nbm::ClusterClient::problem, this, [this] (QString const& e) {
-      nbmNetProblem (QStringLiteral ("DM4X"), tr ("%1; yellow underlines only from PSK Reporter").arg (e));   // voce 506
+  // IC8TEM-Claude (28/12, voce 807, IK0LYL: «Cos'è la rete DMAX»): DM4X serve solo a sapere prima chi mi riceve e si
+  // ricollega da solo (1, 2, 4, 8, 15 minuti). Subito la riga Rete; l'avviso breve solo se fallisce anche il primo
+  // tentativo, come informazione. Rosso solo se un altro programma usa lo stesso nominativo (NbmSideService.hpp)
+  struct Dm4xNotice {nbm::SideService service; QString shown;};
+  auto const dm4x = std::make_shared<Dm4xNotice> ();
+  connect (m_nbmDm4x, &nbm::ClusterClient::problem, this, [this, dm4x] (QString const& e) {
+      if (m_nbmDm4x->isConnected ()) return;   // blocco annunciato: la fine del collegamento arriva subito dopo, si conta li'
+      bool const clash = m_nbmDm4x->nameClash ();
+      auto const notice = dm4x->service.failed (clash, nbm::power::uptimeMs ());
+      QString const text = clash ? tr ("%1; yellow underlines only from PSK Reporter").arg (e)   // voce 506
+        : tr ("not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter");
+      if (clash || dm4x->service.firstFailure ()) LOG_INFO ("Rete: DM4X: " << e.toStdString () << " (riga Rete del riquadro Stato, si riprova da soli)");
+      m_nbmNetIssues[QStringLiteral ("DM4X")] = NbmNetIssue {text, QDateTime::currentDateTimeUtc (), false};
+      if (notice != nbm::SideService::Notice::None)
+        {
+          dm4x->shown = tr ("Network: %1: %2").arg (tr ("DM4X (who hears you, from PSK Reporter)"), text);
+          if (notice == nbm::SideService::Notice::Problem) showStatusRefusal (dm4x->shown);
+          else statusBar ()->showMessage (dm4x->shown, 10000);   // frase lunga: 10 s
+        }
+      nbmRefreshMockup ();
     });
   m_nbmDm4x->setBusy ([this] {return m_transmitting || m_tune;});   // voce 506: nessun tentativo durante la TX
-  connect (m_nbmDm4x, &nbm::ClusterClient::healthy, this, [this] {nbmNetOk (QStringLiteral ("DM4X"));});
+  connect (m_nbmDm4x, &nbm::ClusterClient::healthy, this, [this, dm4x] {
+      dm4x->service.healthy ();
+      if (!dm4x->shown.isEmpty () && statusBar ()->currentMessage () == dm4x->shown) statusBar ()->clearMessage ();
+      dm4x->shown.clear ();
+      nbmNetOk (QStringLiteral ("DM4X"));
+    });
   connect (m_nbmDm4x, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
       static QRegularExpression const ssid {R"((-#|-[0-9]{1,2}|[-/_]SDR)$)"};
       auto base = [] (QString c) {c = c.toUpper ().trimmed (); c.remove (ssid); return c;};

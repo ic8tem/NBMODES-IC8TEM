@@ -22483,6 +22483,14 @@ Az Önt hívó állomások, az aktuális DX, a vadászati sor, a keresettek auto
         <translation>%1; sárga aláhúzás csak a PSK Reporterből</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (ki hallja Önt, a PSK Reporterből)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>nincs kapcsolat, az NBMODES magától újra próbálja; addig a sárga aláhúzások csak a PSK Reporterből jönnek</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Az első kiszolgáló két sikertelen próbálkozása után a tartalékot használja. Az elsőt 15 percenként újra próbálja, adás közben soha.</translation>
     </message>

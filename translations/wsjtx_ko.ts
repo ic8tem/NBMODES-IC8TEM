@@ -19898,6 +19898,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1; 노란 밑줄은 PSK Reporter에서만</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (내 신호를 수신한 국, PSK Reporter 제공)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>연결되지 않음, NBMODES가 스스로 다시 시도합니다. 그동안 노란 밑줄은 PSK Reporter에서만 옵니다</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>첫 번째 서버에 두 번 실패하면 백업 서버를 사용합니다. 첫 번째 서버는 15분마다 다시 시도하며 송신 중에는 절대 하지 않습니다.</translation>
     </message>
