@@ -264,6 +264,8 @@ private:
 
     //bool first_subsft8;
     double complex cw_subsft8[190400];//180000+300  15*12000
+    bool first_cw_subsft8;      // IC8TEM-Claude (28/12, voce 809): cw_subsft8 ancora da portare in frequenza
+    void nbmInitCwSubs();
     double endcorrectionft8[2200]; //(NFILT/2+1)  NFILT=4000; 4000/2+1=2001
     double BestIdtft8(double *dd,double f0,double dt,double idt,double complex *cref,
                       double complex *cfilt,double complex *cw_subs,double *endcorr,
