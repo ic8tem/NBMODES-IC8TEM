@@ -5568,6 +5568,29 @@ send nothing at all, clear the **Send the I/Q** box.
    set in the NBMODES window.
 4. NBMODES keeps the settings of the DLL and gives them back the next time it opens.
 
+### SDR connected to the IF output of the radio
+
+If your SDR is not on the antenna but on the IF output of the radio (as a panadapter), say so once: from 1.18.0 there is the choice **The
+receiver is connected to**, in the NBMODES window and in the one MAP65 and QMAP show when they start.
+
+1. Choose **IF output of the radio** and write the **IF** in MHz: it is in the manual of the radio.
+2. If a station that goes up in frequency is seen going down, tick **Inverted spectrum**.
+
+NBMODES remembers the answer for that DLL or that receiver. The SDR stays on the IF, and MAP65 and QMAP follow the radio when you turn the
+knob or change band: there is nothing to stop or confirm. If you move it a lot in the middle of a period, what was received before is
+discarded, because its frequency would be wrong.
+
+Under the choice a line says what NBMODES has read: where the receiver is, whether it covers the IF and whether the radio answers. Where the
+cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know. Also:
+
+- **CAT** must be connected. If the radio does not answer the last frequency is used, and the line says so: in that case the frequencies,
+  and the spots MAP65 sends to PSK Reporter, may be wrong;
+- if you open MAP65 or QMAP **without NBMODES** you write the frequency of the radio, and must change it when you tune;
+- you receive only what passes the filters of the radio, often less than 90 kHz;
+- while MAP65 or QMAP is open, NBMODES does not receive from the same SDR: it uses the audio of the radio.
+
+It has not been tried with a real radio yet: if you use it, write to us how it went.
+
 ### IC-7610
 
 1. Install the Icom USB I/Q package and the right FTD3XX.dll, as explained in **SDR sources**. HDSDR must be closed.

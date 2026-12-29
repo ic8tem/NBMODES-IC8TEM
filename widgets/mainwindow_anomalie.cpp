@@ -293,7 +293,7 @@ void MainWindow::nbmReopenAfterResume ()
   // TCI ha l'audio dentro il collegamento appena riaperto; l'SDR non si riapre. Voce 593: col doppio ascolto la scheda si',
   // perche' un I/Q che arriva resta aperto (voce 565)
   bool const sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
-    && (nbmSdrMainRx () || m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());   // voce 659: dove l'SDR non arriva riceve la radio
+    && (nbmSdrHears () || m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());   // voce 659: dove l'SDR non arriva riceve la radio
   bool const rxCard = nbmRxFromCard ();
   bool rxFound = false;
   if (rxCard)
@@ -347,7 +347,7 @@ QString MainWindow::nbmCardName (QAudio::Mode mode) const
 bool MainWindow::nbmRxFromCard () const
 {
   return !m_tci_audio && !nbmCardName (QAudio::AudioInput).isEmpty ()
-    && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && nbmSdrMainRx ());   // voce 659: compreso «SameFreq»
+    && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && nbmSdrHears ());   // voce 659: compreso «SameFreq»
 }
 
 namespace

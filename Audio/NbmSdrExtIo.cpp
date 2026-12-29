@@ -369,6 +369,8 @@ namespace nbm
       // Voce 806: se il centro e' la frequenza della radio (IC-7610) no, come col motore nativo: la sposta solo il CAT, e il centro
       // nuovo lo dice la DLL
       void holdCenter () override {radioCenter_ = true;}
+      bool centerIsRadio () const override {return radioCenter_;}   // voce 821
+      bool centerRead () const override {return centerRead_;}
 
       bool setCenterHz (double hz) override
       {
@@ -496,7 +498,7 @@ namespace nbm
               hello.name[sizeof hello.name - 1] = hello.model[sizeof hello.model - 1] = 0;
               rateSeen_ = hello.rate > 0 ? hello.rate : rate_.load ();
               holdSamples ();
-              post ([this, hello] {started (hello);});
+              post ([this, hello, read = head.value != 0] {centerRead_ = read; started (hello);});
             }
             break;
           case NbmExtIoMsgError:
@@ -507,7 +509,7 @@ namespace nbm
             newRate (number (head, data));
             break;
           case NbmExtIoMsgCenter:
-            post ([this, seq = head.value, hz = number (head, data)] {centerAnswer (seq, hz);});
+            post ([this, seq = head.value, read = head.detail != 0, hz = number (head, data)] {centerRead_ = read; centerAnswer (seq, hz);});
             break;
           case NbmExtIoMsgRun:
             flush ();
@@ -830,6 +832,7 @@ namespace nbm
       QElapsedTimer sinceOpened_;
       double askedHz_ {0}, told_ {0};
       bool answered_ {true}, answering_ {false};
+      bool centerRead_ {false};        // voce 821: detto dalla DLL (GetHWLO)
       bool radioCenter_ {false};       // voce 806: il centro e' la frequenza della radio
       int chain_ {0};
       quint32 seq_ {0};

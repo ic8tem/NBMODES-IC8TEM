@@ -41834,4 +41834,90 @@ Importovat: jeho QSO se jednou zkopírují do logu NBMODES, bez duplicit.</trans
         <translation>Stránka neodpovídá. Další pokus v %1 UTC.</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Převrácené spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Anténa nebo transvertor</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Výstup MF rádia</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Mezifrekvence tohoto výstupu z návodu k rádiu: například 8.215 nebo 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>U některých rádií je spektrum MF zrcadlové: zaškrtněte, pokud stanice, která jde ve frekvenci nahoru, je vidět jít dolů</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Přijímač je připojen k</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Zapište MF rádia.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Přijímač zůstává na MF a frekvence sleduje rádio. Kam vede kabel a zda je spektrum převrácené, nelze zjistit: ověřte to se stanicí, jejíž frekvenci znáte.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Tento přijímač ladí samotné rádio, není tedy na jeho MF: zvolte anténu.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Přijímač je na %1 a nedosáhne na MF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Rádio neodpovídá (CAT): použije se poslední známá frekvence, která může být chybná.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Frekvence rádia je zapsaná ručně: při ladění ji změňte. S CAT v NBMODES sleduje rádio sama.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Přijímač nesděluje svou frekvenci: nelze ji ověřit.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Ověřeno: přijímač je na %1 a pokrývá MF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Příjem NBMODES z SDR je zatím vypnutý.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Vaše vysílání není vidět, proto se neztlumí.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Přijímá se jen to, co projde filtry rádia.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Rádio odpovídá a je sledováno.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frekvence rádia</translation>
+    </message>
+</context>
 </TS>

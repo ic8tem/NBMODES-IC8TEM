@@ -4,6 +4,7 @@
 // 96 kHz e li spedisce in rete nel formato di Linrad; QMAP li riceve, li decodifica e deve dare il messaggio giusto alla
 // frequenza giusta, transverter compreso.
 #include "tests/unit/common/NbmIqChain.hpp"
+#include "Network/LinradCentre.hpp"
 #include "map65/half_symbol_scheduler.h"
 #include "qmap/commons.h"
 
@@ -143,6 +144,13 @@ private Q_SLOTS:
     tci96.stopFrom = 1.0;
     tci96.stopTo = 27.0;
     QTest::newRow ("tci96k") << tci96;
+    // voce 821, SDR sulla IF: la radio si sposta di 30 kHz a periodo iniziato
+    iqchain::Case moved;
+    moved.rate = 192000;
+    moved.outRf = 144.125e6;
+    moved.noise = 3e-4;
+    moved.moveAt = 30.5;
+    QTest::newRow ("movedIf") << moved;
   }
 
   void receives ()
@@ -158,6 +166,11 @@ private Q_SLOTS:
 
     iqchain::FakeReceiver receiver {c};
     for (auto const& s : sent) receiver.add (iqchain::q65 (s.text, s.period, s.submode, s.rf - c.lo, s.snr, s.delay));
+
+    // voce 821: sentita nei primi 30 s, quando il centro era 30 kHz piu' giu': col centro di adesso la frequenza sarebbe falsa
+    char const * const gone = "CQ DL9OLD JO40";
+    if (c.moveAt > 0) receiver.add (iqchain::q65 (gone, 30, 1, outRf - 9000.0 + 1500.0 - c.lo, -12, 2.5));
+    LinradCentre centre;
 
     iqchain::Chain chain {receiver, c, 1};
     QVERIFY (chain.open ());
@@ -182,6 +195,8 @@ private Q_SLOTS:
         recvpkt_ (&nsam, &silence.iblk, &silence.nrx, &k, silence.d8, silence.d8, &gain);
       if (k + iz <= qmap_runtime::activeNsmax ())
         {
+          if (ms < c.moveAt * 1000) b.cfreq -= 0.030;
+          std::fill (datcom_.d4 + 2 * centre.silenceFrom (b.cfreq, k), datcom_.d4 + 2 * k, 0.f);
           recvpkt_ (&nsam, &b.iblk, &b.nrx, &k, b.d8, b.d8, &gain);
           datcom_.fcenter = b.cfreq;
         }
@@ -206,7 +221,7 @@ private Q_SLOTS:
     int const mhz = int (outRf / 1e6);
     for (auto const& s : sent)
       {
-        if (s.period == 60 && c.stopTo - c.stopFrom > 5) continue;          // meta' del minuto non c'e'
+        if (s.period == 60 && (c.moveAt > 0 || c.stopTo - c.stopFrom > 5)) continue;          // meta' del minuto non c'e'
         bool found {false};
         for (auto const& r : rows)
           {
@@ -220,6 +235,7 @@ private Q_SLOTS:
           }
         QVERIFY2 (found, s.text);
       }
+    for (auto const& r : rows) QVERIFY2 (r.message != QLatin1String (gone), qPrintable (QString::number (r.frx)));
     QVERIFY (rows.size () <= 3);                                             // niente decodifiche inventate
   }
 };

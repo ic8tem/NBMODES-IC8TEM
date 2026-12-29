@@ -10,6 +10,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QRegularExpression>
+#include <QSettings>
 #include <QString>
 #include <QStandardPaths>
 #include <QStringList>
@@ -72,6 +73,14 @@ namespace nbm
       auto const dir = QStandardPaths::writableLocation (QStandardPaths::GenericDataLocation) + QStringLiteral ("/NBMODES-IC8TEM/extio");
       auto const hash = QCryptographicHash::hash (path.toUtf8 (), QCryptographicHash::Sha1).toHex ().left (8);
       return dir + '/' + QFileInfo {path}.completeBaseName () + '-' + QString::fromLatin1 (hash) + QStringLiteral (".json");
+    }
+
+    // IC8TEM-Claude (29/12, voce 821): NBMODES ha gia' visto questa DLL muovere la radio (paracadute, voce 810): anche aperta da MAP65
+    // o QMAP non va mandata sulla IF
+    inline bool movesTheRadio (QString const& dll)
+    {
+      QSettings const s {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation) + QStringLiteral ("/NBMODES-IC8TEM.ini"), QSettings::IniFormat};
+      return s.value ("NBM/Sdr/HoldCenterDlls").toStringList ().contains (QFileInfo {dll}.completeBaseName (), Qt::CaseInsensitive);
     }
 
     // solo il nome, senza la spiegazione fra parentesi (larghe in cinese e in giapponese)

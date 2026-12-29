@@ -41895,4 +41895,90 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>เว็บไซต์ไม่ตอบ ลองใหม่เวลา %1 UTC</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>สเปกตรัมกลับด้าน</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>สายอากาศหรือทรานส์เวอร์เตอร์</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>ช่องออก IF ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>ความถี่ปานกลางของช่องออกนั้น จากคู่มือวิทยุ เช่น 8.215 หรือ 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>วิทยุบางรุ่นมีสเปกตรัม IF กลับด้านเหมือนกระจก: ทำเครื่องหมายถ้าสถานีที่ความถี่สูงขึ้นกลับเห็นว่าต่ำลง</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>เครื่องรับต่ออยู่กับ</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>เขียนค่า IF ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>เครื่องรับอยู่ที่ IF และความถี่ตามวิทยุ สายต่อไปที่ใดและสเปกตรัมกลับด้านหรือไม่นั้นอ่านไม่ได้: ตรวจสอบกับสถานีที่คุณรู้ความถี่</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>เครื่องรับนี้จูนตัววิทยุเอง จึงไม่ได้อยู่ที่ IF ของวิทยุ: เลือกสายอากาศ</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>เครื่องรับอยู่ที่ %1 และไปไม่ถึง IF %2</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>วิทยุไม่ตอบ (CAT): ใช้ความถี่ล่าสุดที่รู้ ซึ่งอาจผิด</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>ความถี่ของวิทยุคือค่าที่เขียนด้วยมือ: เปลี่ยนเมื่อคุณจูน ด้วย CAT ของ NBMODES จะตามเอง</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>เครื่องรับไม่บอกความถี่ของตัวเอง: ตรวจสอบไม่ได้</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>ตรวจแล้ว: เครื่องรับอยู่ที่ %1 และครอบคลุม IF</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>ระหว่างนี้การรับของ NBMODES จาก SDR ปิดอยู่</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>มองไม่เห็นการส่งของคุณ จึงไม่ถูกปิดเสียง</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>รับได้เฉพาะสิ่งที่ผ่านฟิลเตอร์ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>วิทยุตอบและกำลังถูกติดตาม</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>ความถี่ของวิทยุ</translation>
+    </message>
+</context>
 </TS>

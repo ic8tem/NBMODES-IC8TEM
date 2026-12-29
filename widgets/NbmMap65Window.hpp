@@ -26,6 +26,7 @@ class QTimer;
 namespace nbm
 {
   class IqControlsRow;
+  class IfTapRow;
   class Map65Window final : public QDialog
   {
     Q_OBJECT
@@ -67,6 +68,7 @@ namespace nbm
     Q_SLOT void setIqOutStatus (int state, QString const& receiver, double rateHz, double centerRfHz, double outRfHz,
                                 double noiseDb, int packets);
     Q_SLOT void setSdrError (QString const& message);
+    Q_SLOT void setIfTap (QList<int> items);           // voce 821: SdrAudioInput::iqOutTap
     Q_SLOT void setControls (nbm::IqControls list);   // voce 813: SdrAudioInput::controls
     Q_SLOT void setSdrWarning (QString const& message);
 
@@ -113,6 +115,9 @@ namespace nbm
     QLabel * needs_;
     QCheckBox * two_;              // voce 813: due antenne, due canali
     IqControlsRow * controls_;
+    IfTapRow * tap_;               // voce 821: il ricevitore e' sull'uscita IF della radio
+    QLabel * tapInfo_;
+    QList<int> tapItems_;
     QComboBox * band_;
     QDoubleSpinBox * center_;
     QDoubleSpinBox * lo_;

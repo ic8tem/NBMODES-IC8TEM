@@ -42197,4 +42197,90 @@ NBMODES se sada zatvara: ponovno ga otvorite i naći ćete ih. Trenutačne posta
         <translation>Stranica ne odgovara. Sljedeći pokušaj u %1 UTC.</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Obrnuti spektar</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antena ili transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>MF izlaz radija</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Međufrekvencija tog izlaza iz priručnika radija: na primjer 8.215 ili 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Kod nekih radija MF spektar je zrcalan: označite ako se postaja koja raste po frekvenciji vidi kako pada</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Prijamnik je spojen na</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Upišite MF radija.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Prijamnik ostaje na MF, a frekvencija prati radio. Kamo ide kabel i je li spektar obrnut, ne može se očitati: provjerite s postajom čiju frekvenciju znate.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Ovaj prijamnik ugađa sam radio, dakle nije na njegovoj MF: odaberite antenu.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Prijamnik je na %1 i ne doseže MF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Radio ne odgovara (CAT): koristi se posljednja poznata frekvencija, koja može biti pogrešna.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Frekvencija radija je ona upisana ručno: promijenite je kad ugađate. S CAT-om NBMODES-a prati sama.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Prijamnik ne javlja svoju frekvenciju: ne može se provjeriti.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Provjereno: prijamnik je na %1 i pokriva MF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>U međuvremenu je prijam NBMODES-a iz SDR-a isključen.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Vaša odašiljanja nisu vidljiva, pa se ne utišavaju.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Prima se samo ono što prođe kroz filtre radija.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Radio odgovara i prati se.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frekvencija radija</translation>
+    </message>
+</context>
 </TS>

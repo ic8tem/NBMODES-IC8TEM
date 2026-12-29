@@ -42075,4 +42075,90 @@ NBMODES зараз закриється: відкрийте програму з�
         <translation>Сайт не відповідає. Наступна спроба о %1 UTC.</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>ПЧ</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Інвертований спектр</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Антена або трансвертер</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Вихід ПЧ трансивера</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Проміжна частота цього виходу з посібника трансивера: наприклад, 8.215 або 73.095 МГц</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>У деяких трансиверах спектр ПЧ дзеркальний: позначте, якщо станцію, що йде вгору за частотою, видно як таку, що йде вниз</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Приймач під&apos;єднано до</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Вкажіть ПЧ трансивера.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Приймач залишається на ПЧ, а частота йде за трансивером. Куди йде кабель і чи інвертовано спектр, прочитати не можна: перевірте за станцією з відомою частотою.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Цей приймач перелаштовує сам трансивер, отже, він не на його ПЧ: виберіть антену.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Приймач на %1 і не дістає до ПЧ, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Трансивер не відповідає (CAT): використовується остання відома частота, вона може бути хибною.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Частоту трансивера введено вручну: змінюйте її під час перелаштування. З CAT програми NBMODES вона йде сама.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Приймач не повідомляє свою частоту: перевірити не можна.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Перевірено: приймач на %1 і охоплює ПЧ.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Приймання NBMODES із SDR на цей час вимкнено.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Ваших передач не видно, тому вони не заглушуються.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Приймається лише те, що проходить крізь фільтри трансивера.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Трансивер відповідає, частота йде за ним.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Частота трансивера</translation>
+    </message>
+</context>
 </TS>

@@ -2413,6 +2413,12 @@ private:
   double m_nbmSdrDial {0};
   double m_nbmSdrShift {0};            // voce 565: radio meno frequenza mostrata (transverter, Doppler), per l'I/Q dell'IC-7610
   Frequency m_nbmIqOutHz {0};          // voce 565: centro dell'I/Q che NBMODES sta mandando a QMAP su questo PC, 0 = nessuna uscita
+  double m_nbmSdrStation {0};          // voce 821: la parte di m_nbmSdrShift che e' il transverter delle Impostazioni
+  bool m_nbmIqOutSilent {false};       // voce 821: SDR sulla IF e la radio non risponde
+  bool m_nbmIfTookSdr {false};         // voce 821: «Ricevi dall'SDR» spento finche' l'SDR e' sulla IF
+  Frequency m_nbmIqOutWasHz {0};       // voce 821: ultimo centro conosciuto, e da quanto sono cambiati i MHz
+  QElapsedTimer m_nbmIqOutMoved;
+  QList<int> m_nbmIqOutTap;            // voce 821: SdrAudioInput::iqOutTap
   double m_nbmIqOutLo {0};             // il suo oscillatore (voce 633)
   QString m_nbmSdrBackend, m_nbmSdrDevice;   // voce 565: ricevitore in uso (NBM/Sdr/*, o quello della finestra MAP65 e QMAP mentre manda l'I/Q)
   QPointer<nbm::Map65Window> m_nbmMap65;   // voce 565: finestra MAP65 e QMAP, creata al primo uso
@@ -2994,6 +3000,7 @@ private:
   bool nbmSplitMissing () const;                      // coppia attiva e split spento, dove serve
   bool nbmSdrMainRx (qint64 rxDial) const;   // la ricezione principale viene dall'SDR (acceso, e arriva a questo dial)
   bool nbmSdrMainRx () const;
+  bool nbmSdrHears () const {return nbmSdrMainRx () && !m_nbmIfTookSdr;}   // voce 821: e in questo momento la riceve davvero
   double nbmSdrLoHz (qint64 rxDial) const;
   // IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4»)
   double m_nbmSdrMainLo {0.0};               // oscillatore davanti all'SDR nell'ultima configurazione

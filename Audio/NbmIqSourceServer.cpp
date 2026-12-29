@@ -108,6 +108,7 @@ namespace nbm
     c["enabled"] = false;                      // solo l'uscita I/Q: niente audio, niente ricezione di NBMODES
     c["iqOut"] = true;
     if (c["backend"].toString () == QLatin1String ("extio")) c["extioSettings"] = iqsources::extioSettingsFile (c["device"].toString ());
+    if (c["iqOutIfHz"].toDouble () > 0 && iqsources::movesTheRadio (c["device"].toString ())) c["extioHoldCenter"] = true;   // voce 821
     c["iqOutHost"] = QStringLiteral ("127.0.0.1");
     c["iqOutPort"] = int (iqlink::QmapPort);
     c["iqOutPort2"] = int (iqlink::Map65Port);
@@ -120,6 +121,14 @@ namespace nbm
             status_ = {{"what", "status"}, {"state", state}, {"receiver", receiver}, {"rate", rate}, {"center", center},
                        {"out", out}, {"noise", std::isfinite (noise) ? noise : 0.0}, {"packets", packets}};
             if (state == SdrAudioInput::IqOutSending) error_ = {};
+            if (!tap_.isEmpty ()) status_["tap"] = tap_;
+            tell (status_);
+          });
+        connect (s, &SdrAudioInput::iqOutTap, this, [this] (QList<int> items) {   // voce 821: esce subito dopo lo stato
+            tap_ = {};
+            for (int i : items) tap_ << i;
+            if (status_.isEmpty ()) return;
+            status_["tap"] = tap_;
             tell (status_);
           });
         connect (s, &SdrAudioInput::sdrError, this, [this] (QString text) {

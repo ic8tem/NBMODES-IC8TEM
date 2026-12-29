@@ -19295,6 +19295,9 @@ void MainWindow::readWidebandDecodes()
   int nsnr=0;
   int const max_qmap_decodes = sizeof qmapcom.result / sizeof qmapcom.result[0];
   int const qmap_decodes = qBound(0, qmapcom.ndecodes, max_qmap_decodes);
+  // IC8TEM-Claude (29/12, voce 821): con l'SDR sulla IF i MHz cambiano con la radio, e QMAP scrive solo i kHz. Per un minuto non si
+  // sa se una riga e' della banda di prima o di quella nuova: si mostra, ma niente spot. Uno in meno non fa danno, uno sbagliato si'
+  bool const bandUnsure = !m_nbmIqOutTap.isEmpty () && m_nbmIqOutMoved.isValid () && m_nbmIqOutMoved.elapsed () < 60000;
   while(m_fetched < qmap_decodes) {
     // Recover and parse each decoded line.
     auto const& row=qmapcom.result[m_fetched];
@@ -19324,7 +19327,7 @@ void MainWindow::readWidebandDecodes()
       m_EMECall[dxcall].ready2call=(bCQ);
       Frequency frequency = qmapBaseHz () + int(fsked*1000.0);
       bool bFromDisk=qmapcom.nQDecoderDone==2;
-      if(!bFromDisk && m_config.spot_to_psk_reporter () && nbmRigDialTrue ()   // voce 579
+      if(!bFromDisk && !bandUnsure && m_config.spot_to_psk_reporter () && nbmRigDialTrue ()   // voce 579
           && (m_EMECall[dxcall].grid4.contains(MainWindow::grid_regexp)  or bCQ)) {
         qDebug() << "To PSKreporter:" << dxcall << m_EMECall[dxcall].grid4 << frequency << m_mode << nsnr;
         if (!m_psk_Reporter.addRemoteStation (dxcall, m_EMECall[dxcall].grid4, frequency, m_mode, nsnr, qSpotTime)) {

@@ -26,6 +26,7 @@
 #include <thread>
 #include <vector>
 #include "NbmQo100.hpp"
+#include "Audio/NbmIfTap.hpp"
 
 class QTimer;
 class SoundInput;
@@ -48,6 +49,9 @@ namespace nbm
     // IC8TEM-Claude (13/12, voce 381, IC8TEM: «come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): il
     // centro e' quello vero del flusso? Il TCI lo sa solo quando il server manda il dds; prima e' quello della finestra
     virtual bool centerKnown () const {return true;}
+    // voce 821: il centro l'ha detto il ricevitore (GetHWLO delle DLL ExtIO), non e' solo quello che gli si e' chiesto
+    virtual bool centerRead () const {return true;}
+    virtual bool centerIsRadio () const {return false;}                   // voce 821: il centro e' la frequenza della radio
     virtual bool setCenterHz (double) {return false;}                     // se il motore puo' risintonizzare
     // voce 810: il centro muove la radio, da adesso non si chiede piu' (DLL ExtIO)
     virtual void holdCenter () {}
@@ -121,7 +125,13 @@ namespace nbm
     // IC-7610: openMs (30000)
     // voce 813: dualPol (bool, due canali per le due polarizzazioni, solo uscita I/Q), controls (mappa id -> opzione da rimettere),
     // extioSettings (file dove tenere le regolazioni della DLL; vuoto = non si tengono)
+    // IC8TEM-Claude (29/12, voce 821, IC8TEM: «dove usi una EXTIO che si collega ad un SDR che viene dichiarato come sintonizzato
+    // sulla IF della radio»): iqOutIfHz (0 = l'SDR e' sull'antenna), iqOutIfInverted. Il ricevitore resta sulla IF e l'uscita segue
+    // la radio (setDial, setRadioShift); senza una radio, cioe' da nbmodes --iq-source, vale iqOutCenterHz scritto a mano
     Q_SLOT void setConfig (QVariantMap config);
+    // l'SDR sulla IF serve solo l'uscita I/Q: ricezione principale, secondo canale e banda larga lo sposterebbero sulla banda.
+    // Li spegne in una configurazione, che poi e' quella di setConfig; vero = c'era qualcosa da spegnere
+    static bool onlyTheIf (QVariantMap& config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void holdCenter ();                         // voce 810: il centro muove la radio, non chiederlo piu'
     // voce 813: regolazioni del ricevitore aperto; elenco vuoto = non ne ha, o e' chiuso
@@ -132,7 +142,8 @@ namespace nbm
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
     // voce 565: frequenza vera della radio meno quella mostrata (transverter delle Impostazioni e correzione Doppler).
     // L'I/Q dell'IC-7610 e' centrato sulla frequenza vera: senza questo MAP65 e QMAP mostravano tutto spostato
-    Q_SLOT void setRadioShift (double hz);
+    // stationHz (voce 821): la parte che e' il transverter delle Impostazioni
+    Q_SLOT void setRadioShift (double hz, double stationHz = 0);
     Q_SLOT void startSecondOnly ();                    // popup 7 con audio TCI: solo il secondo canale dall'SDR                 // frequenza della radio (RF)
     bool sdrActive () const {return sdrMain_;}
 
@@ -183,6 +194,8 @@ namespace nbm
     enum IqOutState {IqOutOff, IqOutSending, IqOutNoSamples, IqOutRateTooLow, IqOutOutOfBand, IqOutBadAddress};
     Q_SIGNAL void iqOutStatus (int state, QString receiver, double rateHz, double centerRfHz, double outRfHz,
                                double noiseDb, int packets) const;
+    // voce 821: con lo stato, che cosa si sa dell'SDR sulla IF (nbm::iftap::Item); vuoto = non e' sulla IF
+    Q_SIGNAL void iqOutTap (QList<int> items) const;
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -201,6 +214,11 @@ namespace nbm
     void sendIqOut (std::vector<std::complex<float>> const& iq, std::vector<std::complex<float>> const& iqB, bool mute);
     bool iqOutFits () const;                            // voce 565: i 96 kHz stanno nella banda dell'SDR
     void tuneForIqOut (double ifMain, double if2);      // sposta l'SDR per l'uscita I/Q, se puo' (da applyDial)
+    // voce 821, SDR sulla IF
+    iftap::Tap wantedTap () const;                      // quello scelto, se questo ricevitore lo permette
+    double tapRadioHz () const;                         // frequenza vera al centro della IF; 0 = non si sa
+    bool iqOutRuns () const;                            // l'uscita va: in banda, o col silenzio mentre la radio corre (con chanMutex_)
+    QList<int> tapItems () const;
     void setIqDests ();                                 // indirizzo e porte di MAP65 e QMAP
     int iqOutState () const;
     void reportIqOut (int state);
@@ -340,6 +358,11 @@ namespace nbm
     QString iqDestKey_;
     double iqOutTuned_ {0};                            // centro chiesto all'SDR per la sola uscita I/Q
     double radioShift_ {0};                            // radio meno frequenza mostrata (setRadioShift)
+    double radioStation_ {0};
+    iftap::Tap tap_;                                   // voce 821, in uso adesso (con chanMutex_, lo legge il thread secondario)
+    double tapErrHz_ {0};                              // quanto la correzione in ppm sposta la IF (con chanMutex_)
+    iftap::Follower follower_;
+    QList<int> tapSent_;
     qint64 iqPackets_ {0}, iqStatusMs_ {0};            // pacchetti spediti dall'ultimo iqOutStatus, e quando
     int iqOutSent_ {0};                                // ultimo stato mandato
     // IC8TEM-Claude (9/12, QO-100)

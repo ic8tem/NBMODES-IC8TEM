@@ -84,7 +84,7 @@ namespace nbm
 
     bool rateOk () const {return fsIn_ >= OutRate;}
     // la banda utile attorno all'uscita sta dentro quella dell'SDR
-    bool inBand () const {return rateOk () && std::abs (out_ - center_) + HalfBand <= 0.5 * fsIn_;}
+    bool inBand (double slackHz = 0) const {return rateOk () && std::abs (out_ - center_) + HalfBand <= 0.5 * fsIn_ + slackHz;}
     void setCenter (double streamCenterHz)
     {
       if (streamCenterHz == center_) return;

@@ -42277,4 +42277,90 @@ NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded s�
         <translation>Sait ei vasta. Järgmine katse kell %1 UTC.</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>VS</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Peegeldatud spekter</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenn või transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Raadio VS-väljund</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Selle väljundi vahesagedus raadio kasutusjuhendist: näiteks 8.215 või 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Mõnel raadiol on VS-spekter peegelpildis: märgi, kui sageduselt tõusev jaam paistab langevat</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Vastuvõtja on ühendatud</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Kirjuta raadio VS.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Vastuvõtja jääb VS-ile ja sagedus järgib raadiot. Kuhu kaabel läheb ja kas spekter on peegeldatud, ei saa lugeda: kontrolli jaamaga, mille sagedust tead.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>See vastuvõtja häälestab raadiot ennast, seega ei ole ta selle VS-il: vali antenn.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Vastuvõtja on sagedusel %1 ega ulatu VS-ini, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Raadio ei vasta (CAT): kasutatakse viimast teadaolevat sagedust, mis võib olla vale.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Raadio sagedus on käsitsi kirjutatud: muuda seda häälestades. NBMODES-i CAT-iga järgib see ise.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Vastuvõtja ei ütle oma sagedust: seda ei saa kontrollida.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Kontrollitud: vastuvõtja on sagedusel %1 ja katab VS-i.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Senikaua on NBMODES-i vastuvõtt SDR-ist väljas.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Sinu saateid ei ole näha, seega neid ei vaigistata.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Vastu võetakse ainult see, mis läbib raadio filtrid.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Raadio vastab ja seda järgitakse.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Raadio sagedus</translation>
+    </message>
+</context>
 </TS>

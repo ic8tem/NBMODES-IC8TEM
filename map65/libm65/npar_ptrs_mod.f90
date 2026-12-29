@@ -136,6 +136,10 @@ module npar_ptrs_mod
   integer(c_int64_t), save :: snap_valid_seq(2) = 0
   logical, save :: snap_busy(2) = .false.
   integer(c_int64_t), save :: snap_refused_seq(2) = 0   ! fill refused and already counted
+  ! IC8TEM-Claude (29/12, voce 821): centre of the samples in slot i, MHz, noted before they are copied: with an SDR on the IF
+  ! the centre follows the radio, and may already be another one when the pass is requested. 0 = use the requested one
+  real(c_double), save :: snap_fcenter(2) = 0
+  real(c_double), save :: next_fcenter(2) = 0  ! noted for the fill about to start
   integer(c_int), save :: snap_latest_idx = 0   ! most recently completed fill
   integer(c_int), save :: active_snap_idx = 0   ! slot read by the active pass
 
@@ -912,10 +916,21 @@ end subroutine
           snap_busy(active_snap_idx) = .true.
         endif
       endif
+      if (active_snap_idx > 0) then
+        if (snap_fcenter(active_snap_idx) /= 0) active%fcenter = snap_fcenter(active_snap_idx)
+      endif
       deallocate(request)
     endif
     call unlock_decode_requests()
   end function
+
+  subroutine set_snap_fcenter(idx, mhz) bind(C, name="set_snap_fcenter")
+    integer(c_int), value :: idx
+    real(c_double), value :: mhz
+    call lock_decode_requests()
+    next_fcenter(idx) = mhz
+    call unlock_decode_requests()
+  end subroutine
 
   subroutine initialize_decode_parameters()
     call lock_decode_requests()
@@ -932,6 +947,7 @@ end subroutine
     snap_seq(idx) = snap_seq(idx) + 1
     snap_valid_seq(idx) = 0
     ok = .not. snap_busy(idx)
+    if (ok) snap_fcenter(idx) = next_fcenter(idx)
     if (.not. ok) then
       snap_refused_seq(idx) = snap_seq(idx)
       lag_event_count = lag_event_count + 1

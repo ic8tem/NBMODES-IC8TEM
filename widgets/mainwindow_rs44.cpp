@@ -501,7 +501,7 @@ void MainWindow::nbmRs44OpenDialog ()
           if (nbmRs44On ()) lines << tr ("Doppler applied: RX %1 Hz, TX %2 Hz").arg (m_nbmSatDopRx).arg (m_nbmSatDopTx);
           if (st.grid.size () < 6) lines << tr ("Your locator has only 4 characters: with 6 the Doppler is more accurate");
         }
-      if (nbmRs44On () && !m_config.is_dummy_rig () && !nbmSdrMainRx () && !m_config.rig_sets_tx_mode ())
+      if (nbmRs44On () && !m_config.is_dummy_rig () && !nbmSdrHears () && !m_config.rig_sets_tx_mode ())
         lines << tr ("The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”");
       state->setText (lines.join (QLatin1Char ('\n')));
       if (st.epochMs != shown->epoch || now - shown->ms > 60000 || now < shown->ms)

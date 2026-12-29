@@ -6260,6 +6260,29 @@ dopo. Per non mandare più niente togli la spunta a **Manda l'I/Q**.
    regolano anche dalla finestra di NBMODES.
 4. NBMODES conserva le regolazioni della DLL e gliele rimette alla prossima apertura.
 
+### SDR collegato all'uscita IF della radio
+
+Se il tuo SDR non è sull'antenna ma sull'uscita IF della radio (come panadapter), dillo una volta sola: dalla 1.18.0 c'è la scelta **Il
+ricevitore è collegato a**, nella finestra di NBMODES e in quella che MAP65 e QMAP mostrano all'avvio.
+
+1. Scegli **Uscita IF della radio** e scrivi la **IF** in MHz: la trovi nel manuale della radio.
+2. Se una stazione che sale di frequenza la vedi scendere, metti la spunta a **Spettro invertito**.
+
+NBMODES ricorda la risposta per quella DLL o quel ricevitore. L'SDR resta fermo sulla IF e MAP65 e QMAP seguono la radio quando giri la
+manopola o cambi banda: non devi fermare né confermare niente. Se la sposti di molto a metà periodo, quello ricevuto prima si scarta,
+perché avrebbe la frequenza sbagliata.
+
+Sotto la scelta una riga dice che cosa NBMODES ha letto: dove sta il ricevitore, se copre la IF e se la radio risponde. Dove va il cavo e
+se lo spettro è invertito non si può leggere: controlla con una stazione di cui conosci la frequenza. Inoltre:
+
+- serve il **CAT** collegato. Se la radio non risponde si continua con l'ultima frequenza, e la riga lo dice: in quel caso le frequenze,
+  e gli spot che MAP65 manda a PSK Reporter, possono essere sbagliati;
+- aprendo MAP65 o QMAP **senza NBMODES** la frequenza della radio la scrivi tu, e va cambiata quando ti sposti;
+- ricevi solo quello che passa dai filtri della radio, spesso meno di 90 kHz;
+- finché MAP65 o QMAP è aperto, NBMODES non riceve dallo stesso SDR: usa l'audio della radio.
+
+Non è ancora stato provato con una radio vera: chi lo usa ci scriva com'è andata.
+
 ### IC-7610
 
 1. Installa il pacchetto USB I/Q di Icom e la FTD3XX.dll giusta, come spiegato in **Sorgenti SDR**. HDSDR deve essere chiuso.

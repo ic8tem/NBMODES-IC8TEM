@@ -1257,6 +1257,13 @@ void MainWindow::readSettings()
 }
 
 //-------------------------------------------------------------- dataSink()
+// IC8TEM-Claude (29/12, voce 821): il centro dei campioni che si stanno per fotografare, letto prima di copiarli: con l'SDR sulla
+// IF segue la radio e, quando il decoder parte, puo' gia' essere un altro
+static void noteSnapshotCentre (int slot, bool diskData)
+{
+  set_snap_fcenter (slot, NbmIqLaunch::current ().active () && !diskData ? get_fcenter () : 0.);
+}
+
 void MainWindow::dataSink(int k)
 {
   static float* s = nullptr;
@@ -1398,6 +1405,7 @@ void MainWindow::dataSink(int k)
     setNewdat(1);
     setNagain(0);
     setNhsym(280);
+    noteSnapshotCentre(1, m_diskData);
     snapshot_buffers(1, k, 280);                        //Freeze this pass's data now
     QDateTime t = QDateTime::currentDateTimeUtc();
     m_dateTime=t.toString("yyyy-MMM-dd hh:mm");
@@ -1411,6 +1419,7 @@ void MainWindow::dataSink(int k)
     setNewdat(1);
     setNagain(0);
     setNhsym(302);
+    noteSnapshotCentre(2, m_diskData);
     snapshot_buffers(2, k, 302);                        //Freeze this pass's data now
     QDateTime t = QDateTime::currentDateTimeUtc();
     m_dateTime=t.toString("yyyy-MMM-dd hh:mm");

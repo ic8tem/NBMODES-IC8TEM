@@ -42917,4 +42917,90 @@ NBMODES 現在會關閉:重新開啟後即可看到這些設定。目前的設�
         <translation>網站沒有回應。下次嘗試時間 %1 UTC。</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>中頻</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>頻譜反轉</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>天線或變頻器</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>電台的中頻輸出</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>該輸出的中頻，見電台說明書：例如 8.215 或 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>有些電台的中頻頻譜是鏡像的：如果頻率上升的電台看起來在下降，請勾選</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>接收機連接到</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>請填寫電台的中頻。</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>接收機停在中頻上，頻率跟隨電台。電纜接在哪裡、頻譜是否反轉無法讀取：請用已知頻率的電台核對。</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>這台接收機調諧的是電台本身，因此不在其中頻上：請選擇天線。</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>接收機在 %1，涵蓋不到中頻 %2。</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>電台沒有回應（CAT）：使用最後已知的頻率，可能有誤。</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>電台頻率是手動填寫的：調諧時請修改。使用 NBMODES 的 CAT 時會自動跟隨。</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>接收機不回報自己的頻率：無法核對。</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>已核對：接收機在 %1，涵蓋中頻。</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>在此期間 NBMODES 從 SDR 的接收已關閉。</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>無法得知您的發射，因此不會靜音。</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>只能收到通過電台濾波器的訊號。</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>電台有回應，正在跟隨。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>電台頻率</translation>
+    </message>
+</context>
 </TS>

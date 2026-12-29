@@ -47,7 +47,7 @@ namespace nbm
     }
 
     // il ricevitore gia' aperto dall'altro programma: si parte da quello, mai uno diverso preso da vecchie impostazioni
-    void adopt (IqChoice& c, QVariantMap const& running)
+    void adopt (IqChoice& c, QVariantMap const& running, QSettings const& s)
     {
       if (running.value ("backend").toString ().isEmpty ()) return;
       c.kind = IqChoice::Sdr;
@@ -56,8 +56,16 @@ namespace nbm
       c.device = running["device"].toString ();
       if (c.backend == QLatin1String ("spyserver")) c.device.remove (iqreceivers::rateToken ());
       c.centerMHz = running["iqOutCenterHz"].toDouble () / 1e6;
-      c.loMHz = running["iqOutLoHz"].toDouble () / 1e6;
       c.dllWindow = running["extioShowGui"].toBool ();
+      double const ifHz = running["iqOutIfHz"].toDouble ();                 // voce 821
+      c.tap = IfTapChoice::load (s, key (""), c.backend, c.device);
+      c.tap.on = ifHz > 0;
+      if (!c.tap.on) c.loMHz = running["iqOutLoHz"].toDouble () / 1e6;   // con la IF non c'e': resta quello salvato
+      else
+        {
+          c.tap.ifMHz = ifHz / 1e6;
+          c.tap.inverted = running["iqOutIfInverted"].toBool ();
+        }
     }
   }
 
@@ -71,6 +79,7 @@ namespace nbm
     c.centerMHz = s.value (key ("CenterMHz"), map65 ? 144.125 : 1296.090).toDouble ();
     c.loMHz = s.value (key ("LoMHz"), 0.0).toDouble ();
     c.dllWindow = s.value (key ("DllWindow"), false).toBool ();
+    c.tap = IfTapChoice::load (s, key (""), c.backend, c.device);
     c.ask = s.value (key ("AskAtStart"), true).toBool ();
     if (s.value (key ("Kind")).toString () == QLatin1String ("sdr")) c.kind = Sdr;
     else if (map65 && !s.value ("Common/NetworkInput", true).toBool ()) c.kind = Card;
@@ -113,8 +122,9 @@ namespace nbm
         s.setValue (key ("Device/") + backend, device);
         s.setValue (key ("Rate"), rate);
         s.setValue (key ("CenterMHz"), centerMHz);
-        s.setValue (key ("LoMHz"), loMHz);
+        if (!tap.on) s.setValue (key ("LoMHz"), loMHz);
         s.setValue (key ("DllWindow"), dllWindow);
+        tap.save (s, key (""), backend, device);
       }
     else if (map65)                            // le voci di sempre, quelle della finestra Setup
       saveCommon (s);
@@ -122,11 +132,19 @@ namespace nbm
 
   QVariantMap IqChoice::sdrConfig (QSettings const& s) const
   {
-    return {{"backend", backend}, {"device", iqreceivers::deviceFor (backend, device, rate)}, {"rate", rate},
+    QVariantMap c {{"backend", backend}, {"device", iqreceivers::deviceFor (backend, device, rate)}, {"rate", rate},
             {"centerHz", double (qRound64 ((centerMHz - loMHz) * 1e6))}, {"loOffsetHz", loMHz * 1e6},
             {"iqOutCenterHz", centerMHz * 1e6}, {"iqOutLoHz", loMHz * 1e6},
             {"dualPol", two () && iqreceivers::find (backend).two},
             {"extioSetRate", true}, {"extioShowGui", dllWindow}, {"controls", s.value (key ("Controls/") + backend).toMap ()}};
+    if (tap.ifHz () > 0)                       // voce 821: centerMHz e' la frequenza della radio, il ricevitore sta sulla IF
+      {
+        c["centerHz"] = tap.ifHz ();
+        c["loOffsetHz"] = c["iqOutLoHz"] = 0.0;
+        c["iqOutIfHz"] = tap.ifHz ();
+        c["iqOutIfInverted"] = tap.inverted;
+      }
+    return c;
   }
 
   // ---------------------------------------------------------------- IqSourceClient
@@ -344,6 +362,11 @@ namespace nbm
     h->addWidget (rate_);
     needs_ = wrapped ("nbmNeeds", 2);
     v->addWidget (needs_);
+    // IC8TEM-Claude (29/12, voce 821): una volta sola per ogni DLL e per ogni ricevitore
+    tap_ = new IfTapRow {[this] {if (!loading_) refresh ();}};
+    v->addWidget (tap_);
+    tapInfo_ = wrapped ("nbmTapInfo", 2);
+    v->addWidget (tapInfo_);
     h = row (v);
     band_ = combo ("nbmBand");
     for (auto const& b : iqreceivers::bands ()) band_->addItem (QString {b.name}, QString {b.key});
@@ -359,9 +382,11 @@ namespace nbm
     for (auto * s : {center_, lo_}) s->setSuffix (QStringLiteral (" MHz"));
     if_ = new QLabel;
     h->addWidget (band_);
-    h->addWidget (new QLabel {tr ("Centre")});
+    centerLabel_ = new QLabel;
+    h->addWidget (centerLabel_);
     h->addWidget (center_);
-    h->addWidget (new QLabel {tr ("Transverter oscillator (0 = none)")});
+    loLabel_ = new QLabel {tr ("Transverter oscillator (0 = none)")};
+    h->addWidget (loLabel_);
     h->addWidget (lo_);
     h->addWidget (if_);
     h->addStretch (1);
@@ -423,6 +448,7 @@ namespace nbm
           fillDevice ();
           IqChoice c;
           c.kind = kind ();
+          c.loMHz = lo_->value ();
           c.loadPolarization (*settings_, program_, !fixed_.isEmpty ());
           // lo stesso che usa gia' l'altro programma: si parte da come sta, se no Start glielo sposterebbe
           if (c.kind == IqChoice::Sdr && client_)
@@ -430,7 +456,7 @@ namespace nbm
               auto const running = client_->running (live_ ? 0 : 100);
               if (running.value ("backend").toString () == backend_)
                 {
-                  adopt (c, running);
+                  adopt (c, running, *settings_);
                   fillReceiver (c);
                 }
             }
@@ -453,10 +479,17 @@ namespace nbm
     for (auto * s : {center_, lo_})
       connect (s, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this] {if (!loading_) refresh ();});
     connect (antennas_, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] {if (!loading_) refresh ();});
-    connect (device_, &QLineEdit::textChanged, this, [this] {if (!loading_) refresh ();});
+    connect (device_, &QLineEdit::textChanged, this, [this] {
+        if (loading_) return;
+        tap_->setReceiver (*settings_, key (""), backend_, device_->text (), true);
+        refresh ();
+      });
     connect (browse_, &QPushButton::clicked, this, [this] {
         auto const f = QFileDialog::getOpenFileName (this, source_->currentText (), device_->text (), tr ("DLL (*.dll *.so *.dylib)"));
-        if (!f.isEmpty ()) device_->setText (QDir::toNativeSeparators (f));
+        if (f.isEmpty ()) return;
+        device_->setText (QDir::toNativeSeparators (f));
+        tap_->setReceiver (*settings_, key (""), backend_, device_->text (), false);   // voce 821: un'altra DLL, un'altra risposta
+        refresh ();
       });
     if (client_) connect (client_, &IqSourceClient::changed, this, [this] {
         refresh ();
@@ -465,7 +498,7 @@ namespace nbm
     connect (this, &QDialog::accepted, this, [this] {
         if (receiverBox_->isHidden () || band_->currentIndex () < 0) return;
         settings_->setValue (bandKey ("CenterMHz"), center_->value ());
-        settings_->setValue (bandKey ("LoMHz"), lo_->value ());
+        if (!tap_->choice ().on) settings_->setValue (bandKey ("LoMHz"), lo_->value ());
       });
     fill (IqChoice::load (*settings_, program_, !fixed_.isEmpty ()));
     refreshControls ();
@@ -479,7 +512,7 @@ namespace nbm
   void IqSourceDialog::fill (IqChoice const& saved)
   {
     auto c = saved;
-    if (client_ && fixed_.isEmpty () && c.kind == IqChoice::Sdr) adopt (c, client_->running (live_ ? 0 : 300));
+    if (client_ && fixed_.isEmpty () && c.kind == IqChoice::Sdr) adopt (c, client_->running (live_ ? 0 : 300), *settings_);
     QScopedValueRollback<bool> const guard {loading_, true};
     int const at = source_->findData (c.kind == IqChoice::Sdr ? c.backend : QString {c.kind == IqChoice::Card ? cardKey : networkKey});
     source_->setCurrentIndex (qMax (0, at));
@@ -498,6 +531,8 @@ namespace nbm
         device_->setText (c.device.trimmed ());
         if (rate_->findData (c.rate) < 0 && rate_->isEnabled ()) rate_->addItem (rateText (c.rate), c.rate);
         if (rate_->isEnabled ()) rate_->setCurrentIndex (rate_->findData (c.rate));
+        tap_->setReceiver (*settings_, key (""), backend_, device_->text (), false);
+        tap_->set (c.tap);
       }
     int const band = iqreceivers::bandOf (c.centerMHz);
     band_->setCurrentIndex (band);
@@ -520,6 +555,7 @@ namespace nbm
     for (int v : r.rates) rate_->addItem (rateText (v), v);
     rate_->setCurrentIndex (rate_->findData (iqreceivers::bestRate (r.rates)));
     rate_->setEnabled (r.rates.size () > 1);
+    tap_->setReceiver (*settings_, key (""), backend_, device_->text (), false);
   }
 
   void IqSourceDialog::fillAntennas (int wanted)
@@ -563,6 +599,7 @@ namespace nbm
         c.centerMHz = center_->value ();
         c.loMHz = lo_->value ();
         c.dllWindow = dllWindow_->isChecked ();
+        c.tap = tap_->choice ();
       }
     c.antennas = antennas_->currentData ().toInt ();
     c.swapped = first_->currentIndex () == 1;
@@ -585,7 +622,11 @@ namespace nbm
         device_->setPlaceholderText (QCoreApplication::translate ("nbm::Map65Window", r.hint));
         browse_->setVisible (file);
         dllWindow_->setVisible (backend_ == QLatin1String ("extio"));
-        double const ifHz = double (qRound64 ((center_->value () - lo_->value ()) * 1e6));
+        auto const tap = tap_->choice ();
+        tapInfo_->setVisible (tap.on);
+        centerLabel_->setText (tap.on ? tr ("Frequency of the radio") : tr ("Centre"));
+        for (auto * w : {static_cast<QWidget *> (loLabel_), static_cast<QWidget *> (lo_), static_cast<QWidget *> (if_)}) w->setVisible (!tap.on);
+        double const ifHz = tap.on ? tap.ifHz () : double (qRound64 ((center_->value () - lo_->value ()) * 1e6));
         ok = ifHz > 0;
         if_->setText (ok ? tr ("receiver on %1").arg (mhz (ifHz)) : tr ("too high for this band"));
         if (backend_ == QLatin1String ("ic7610"))
@@ -626,9 +667,15 @@ namespace nbm
     hint_->setText (hint);
 
     QString s = error_;
+    tapInfo_->setText (IfTapRow::before (tap_->choice ()));
     if (client_ && sdr)
       {
         auto const st = client_->status ();
+        // voce 821: aperto, quello che si e' letto davvero
+        QList<int> items;
+        for (auto const& i : st["tap"].toArray ()) items << i.toInt ();
+        double const onIf = items.isEmpty () ? 0 : client_->running (0).value ("iqOutIfHz").toDouble ();
+        if (onIf > 0 && onIf == tap_->choice ().ifHz ()) tapInfo_->setText (IfTapRow::line (items, onIf, st["center"].toDouble ()));
         if (!client_->error ().isEmpty ()) s = client_->error ();
         else if (!st.isEmpty ())
           switch (st["state"].toInt ())
@@ -710,7 +757,7 @@ namespace nbm
     bool const fixed = !fixed_.isEmpty ();
     now_ = IqChoice::load (settings_, program_, fixed);
     if (fixed) now_.kind = IqChoice::Network;
-    else if (now_.kind == IqChoice::Sdr) adopt (now_, client_.running (300));
+    else if (now_.kind == IqChoice::Sdr) adopt (now_, client_.running (300), settings_);
     if (now_.ask && !NbmIqLaunch::current ().quiet)
       {
         IqSourceDialog d {&settings_, program_, programDir_, fixed_, fixedChannels_, &client_, false};

@@ -160,6 +160,68 @@ private Q_SLOTS:
     QCOMPARE (part<QComboBox> (again, "nbmRate")->currentData ().toInt (), 384000);
   }
 
+  // IC8TEM-Claude (29/12, voce 821, IC8TEM: «questo lo accerti nel popup iniziale»): una risposta per ogni DLL, chiesta una volta
+  void if_output_is_remembered_for_every_dll ()
+  {
+    QSettings s {ini (), QSettings::IniFormat};
+    {
+      IqSourceDialog d {&s, IqProgram::Map65, {}, {}, 1, nullptr, false};
+      auto * source = part<QComboBox> (d, "nbmSource");
+      if (source->findData ("extio") < 0) source->addItem ("ExtIO", "extio");      // Linux e Mac
+      pick (source, "ic7610");
+      QVERIFY (part<QComboBox> (d, "nbmTapWhere")->parentWidget ()->isHidden ());
+      pick (source, "extio");
+      QVERIFY (!part<QComboBox> (d, "nbmTapWhere")->parentWidget ()->isHidden ());
+      part<QLineEdit> (d, "nbmDevice")->setText ("C:\\sdr\\ExtIO_Uno.dll");
+      QVERIFY (!d.choice ().sdrConfig (s).contains ("iqOutIfHz"));                  // chi non usa la IF ha tutto come prima
+      part<QDoubleSpinBox> (d, "nbmLo")->setValue (116);
+      part<QComboBox> (d, "nbmTapWhere")->setCurrentIndex (1);
+      QVERIFY (!part<QPushButton> (d, "nbmStart")->isEnabled ());                   // manca la IF
+      // coi tasti, senza Invio: Start si accende subito
+      auto * edit = part<QDoubleSpinBox> (d, "nbmTapIf")->findChild<QLineEdit *> ();
+      edit->selectAll ();
+      QTest::keyClicks (edit, QString {"68"} + part<QDoubleSpinBox> (d, "nbmTapIf")->locale ().decimalPoint () + "33");
+      part<QCheckBox> (d, "nbmTapInverted")->setChecked (true);
+      QVERIFY (part<QPushButton> (d, "nbmStart")->isEnabled ());
+      QVERIFY (part<QDoubleSpinBox> (d, "nbmLo")->isHidden ());
+      d.show ();
+      // senza schermo il carattere e' largo il triplo: si misura in caratteri (130 sono meno di 1000 pixel su un PC vero)
+      QVERIFY2 (d.sizeHint ().width () <= 130 * d.fontMetrics ().averageCharWidth () && d.heightForWidth (d.sizeHint ().width ()) <= 700,
+                qPrintable (QString {"%1 x %2"}.arg (d.sizeHint ().width ()).arg (d.heightForWidth (d.sizeHint ().width ()))));
+      d.accept ();
+      d.choice ().save (s, IqProgram::Map65, false);
+    }
+    auto const c = IqChoice::load (s, IqProgram::Map65).sdrConfig (s);
+    QCOMPARE (c["iqOutIfHz"].toDouble (), 68330000.0);
+    QCOMPARE (c["iqOutIfInverted"].toBool (), true);
+    QCOMPARE (c["centerHz"].toDouble (), 68330000.0);
+    QCOMPARE (c["iqOutCenterHz"].toDouble (), 144125000.0);
+    s.setValue ("NbmSource/LoMHz", 116.0);
+    {
+      // la IF non cancella l'oscillatore del transverter salvato
+      IqSourceDialog again {&s, IqProgram::Map65, {}, {}, 1, nullptr, false};
+      part<QDoubleSpinBox> (again, "nbmLo")->setValue (0);
+      again.accept ();
+      again.choice ().save (s, IqProgram::Map65, false);
+      if (again.choice ().tap.on) QCOMPARE (s.value ("NbmSource/LoMHz").toDouble (), 116.0);
+    }
+
+    IqSourceDialog d {&s, IqProgram::Map65, {}, {}, 1, nullptr, false};
+    auto * where = part<QComboBox> (d, "nbmTapWhere");
+    if (part<QComboBox> (d, "nbmSource")->findData ("extio") < 0) return;
+    QCOMPARE (where->currentIndex (), 1);
+    QCOMPARE (part<QDoubleSpinBox> (d, "nbmTapIf")->value (), 68.33);
+    pick (part<QComboBox> (d, "nbmSource"), "rtlsdr");
+    QCOMPARE (where->currentIndex (), 0);
+    pick (part<QComboBox> (d, "nbmSource"), "extio");
+    QCOMPARE (where->currentIndex (), 1);
+    part<QLineEdit> (d, "nbmDevice")->setText ("D:/altro/EXTIO_UNO.dll");           // la stessa DLL, spostata
+    QCOMPARE (where->currentIndex (), 1);
+    part<QLineEdit> (d, "nbmDevice")->setText ("C:/sdr/ExtIO_IC7610.dll");          // la radio stessa: niente IF
+    QVERIFY (where->parentWidget ()->isHidden ());
+    QVERIFY (!d.choice ().tap.on);
+  }
+
   // aperto da NBMODES: la fonte si vede e non si cambia, i valori di Linrad nel .ini restano
   void from_nbmodes ()
   {

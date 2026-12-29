@@ -151,6 +151,32 @@ NBMODES anche l'oscillatore della finestra (voce 636): con quello dell'altro ric
 NBMODES trasmette, a MAP65 e QMAP arriva silenzio al posto del proprio segnale, anche col transverter scritto solo nella finestra
 (voce 635).
 
+## L'SDR sull'uscita IF della radio (voce 821)
+
+IC8TEM, 29/12: «dove usi una EXTIO che si collega ad un SDR che viene dichiarato come sintonizzato sulla IF della radio, questo lo
+accerti nel popup iniziale», e «lo stesso si muoverà con la sintonia della radio: non creiamo imbarazzi, ma seguiamo senza fare
+intoppi».
+
+Si sceglie con «Il ricevitore è collegato a»: antenna o transverter, oppure uscita IF della radio, con la IF in MHz e lo spettro
+invertito. La risposta vale per quella DLL o quel ricevitore e non si chiede più (`NbmSource/IfTap/*` e `NBM/Map65/IfTap/*`).
+
+- **L'SDR sta fermo sulla IF** e non va mai sulla banda. La frequenza al centro è quella della radio, dal CAT, col transverter e la
+  correzione Doppler. Conti in `Audio/NbmIfTap.hpp`.
+- **La radio si sposta di poco** (2-5 kHz, secondo il campionamento): il centro resta e lo scarto si recupera da solo. **Di più**: centro
+  nuovo subito, al massimo quattro volte al secondo. MAP65 e QMAP mettono a silenzio quello che avevano già ricevuto in quel periodo, che
+  era di un'altra frequenza (`Network/LinradCentre.hpp`). Con Linrad non cambia niente.
+- **Che cosa si accerta**: dove sta davvero il ricevitore, se lo dice (`GetHWLO` delle DLL), se la IF ci sta dentro, se la radio risponde.
+  **Che cosa no**: dove va il cavo e se lo spettro è invertito. La finestra lo scrive.
+- **La radio non risponde**: si continua con l'ultima frequenza e si scrive nella finestra. Qui, al contrario dell'IC-7610, l'invio non si
+  ferma: MAP65 può mandare a PSK Reporter spot sbagliati finché il CAT non torna.
+- **Senza NBMODES** la frequenza della radio si scrive a mano nel popup, e la trasmissione non si vede.
+- Ricezione principale, secondo canale e banda larga dallo stesso SDR si spengono finché MAP65 o QMAP è aperto: lo sposterebbero.
+- **Limite**: la frequenza arriva dal CAT, fino a circa un secondo dopo. L'I/Q di quel momento ha ancora la frequenza di prima.
+
+Da provare con una radio e un SDR veri: stazione nota al suo posto, verso dello spettro, manopola girata a metà periodo.
+
+## L'IC-7610 e il CAT
+
 Dove sta l'IC-7610 NBMODES lo sa solo dal CAT. Finché la radio non risponde NBMODES non manda niente a MAP65 e QMAP e la finestra lo
 dice in rosso: MAP65 segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (è la regola della
 voce 579). Il ricevitore resta aperto e l'invio riparte da solo quando la radio risponde. Con la radio «None» vale la frequenza

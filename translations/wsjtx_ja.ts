@@ -43333,4 +43333,90 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
         <translation>サイトが応答しません。次の試行は %1 UTC です。</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>スペクトル反転</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>アンテナまたはトランスバーター</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>無線機の IF 出力</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>その出力の中間周波数。無線機の取扱説明書にあります。例: 8.215 または 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>無線機によっては IF スペクトルが鏡像になります。周波数が上がる局が下がって見える場合はチェックしてください</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>受信機の接続先</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>無線機の IF を入力してください。</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>受信機は IF にとどまり、周波数は無線機に追従します。ケーブルの接続先とスペクトル反転の有無は読み取れません。周波数の分かっている局で確認してください。</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>この受信機は無線機自体を同調させるため、その IF にはありません。アンテナを選んでください。</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>受信機は %1 にあり、IF %2 に届きません。</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>無線機が応答しません (CAT)。最後に分かった周波数を使用しますが、間違っている可能性があります。</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>無線機の周波数は手入力の値です。同調を変えたら書き換えてください。NBMODES の CAT なら自動で追従します。</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>受信機が周波数を知らせないため、確認できません。</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>確認済み: 受信機は %1 にあり、IF をカバーしています。</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>その間、NBMODES の SDR からの受信はオフです。</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>あなたの送信は検出できないため、ミュートされません。</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>無線機のフィルターを通るものだけが受信されます。</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>無線機は応答し、追従しています。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>無線機の周波数</translation>
+    </message>
+</context>
 </TS>

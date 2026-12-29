@@ -41902,4 +41902,90 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
         <translation>Vefurinn svarar ekki. Næsta tilraun kl. %1 UTC.</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MT</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Speglað róf</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Loftnet eða transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>MT-útgangur stöðvarinnar</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Millitíðni þess útgangs, úr handbók stöðvarinnar: til dæmis 8.215 eða 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Í sumum stöðvum er MT-rófið speglað: hakaðu við ef stöð sem hækkar í tíðni sést lækka</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Viðtækið er tengt við</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Skrifaðu MT stöðvarinnar.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Viðtækið er áfram á MT og tíðnin fylgir stöðinni. Hvert snúran liggur, og hvort rófið er speglað, er ekki hægt að lesa: athugaðu með stöð sem þú veist tíðnina á.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Þetta viðtæki stillir stöðina sjálfa og er því ekki á MT hennar: veldu loftnetið.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Viðtækið er á %1 og nær ekki MT, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Stöðin svarar ekki (CAT): síðasta þekkta tíðni er notuð og getur verið röng.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Tíðni stöðvarinnar er sú sem var handskrifuð: breyttu henni þegar þú stillir. Með CAT í NBMODES fylgir hún sjálf.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Viðtækið gefur ekki upp tíðni sína: ekki er hægt að athuga hana.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Athugað: viðtækið er á %1 og nær yfir MT.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Á meðan er móttaka NBMODES frá SDR slökkt.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Sendingar þínar sjást ekki og eru því ekki þaggaðar.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Aðeins það sem kemst í gegnum síur stöðvarinnar er móttekið.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Stöðin svarar og er fylgt.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Tíðni stöðvarinnar</translation>
+    </message>
+</context>
 </TS>

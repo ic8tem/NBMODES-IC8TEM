@@ -2133,6 +2133,13 @@ target_link_libraries (test_nbm_iq_out Qt5::Test)
 add_test (NAME test_nbm_iq_out COMMAND test_nbm_iq_out)
 set_tests_properties (test_nbm_iq_out PROPERTIES TIMEOUT 60)
 
+# IC8TEM-Claude (29/12, voce 821): SDR sulla IF della radio per MAP65 e QMAP (Audio/NbmIfTap.hpp, solo intestazioni)
+add_executable (test_nbm_if_tap test_nbm_if_tap.cpp)
+target_include_directories (test_nbm_if_tap PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_if_tap Qt5::Test)
+add_test (NAME test_nbm_if_tap COMMAND test_nbm_if_tap)
+set_tests_properties (test_nbm_if_tap PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (12/12, voce 393): riga «DX de», doppioni e ALL_WIDE delle uscite per gli altri programmi (solo intestazioni)
 add_executable (test_nbm_spot_format test_nbm_spot_format.cpp)
 target_include_directories (test_nbm_spot_format PRIVATE ${CMAKE_SOURCE_DIR})

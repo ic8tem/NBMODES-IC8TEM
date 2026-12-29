@@ -41909,4 +41909,90 @@ Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikarto
         <translation>Svetainė neatsako. Kitas bandymas %1 UTC.</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>TD</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Apverstas spektras</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antena arba transverteris</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Radijo TD išėjimas</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>To išėjimo tarpinis dažnis iš radijo vadovo: pavyzdžiui, 8.215 arba 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Kai kurių radijų TD spektras yra veidrodinis: pažymėkite, jei stotis, kurios dažnis kyla, matoma leidžiantis</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Imtuvas prijungtas prie</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Įrašykite radijo TD.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Imtuvas lieka ties TD, o dažnis seka radiją. Kur eina kabelis ir ar spektras apverstas, nuskaityti negalima: patikrinkite su stotimi, kurios dažnį žinote.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Šis imtuvas derina patį radiją, todėl jis nėra ties jo TD: pasirinkite anteną.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Imtuvas yra ties %1 ir nepasiekia TD, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Radijas neatsako (CAT): naudojamas paskutinis žinomas dažnis, kuris gali būti klaidingas.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Radijo dažnis yra įrašytas ranka: pakeiskite jį derindami. Su NBMODES CAT jis seka pats.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Imtuvas nepraneša savo dažnio: patikrinti negalima.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Patikrinta: imtuvas yra ties %1 ir apima TD.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Tuo metu NBMODES priėmimas iš SDR išjungtas.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Jūsų perdavimų nematyti, todėl jie nenutildomi.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Priimama tik tai, kas praeina pro radijo filtrus.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Radijas atsako ir yra sekamas.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Radijo dažnis</translation>
+    </message>
+</context>
 </TS>
