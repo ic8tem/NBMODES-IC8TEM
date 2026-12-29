@@ -39980,6 +39980,10 @@ Angka pemisah + sufiks saya = %SO   Angka pemisah + sufiks dia = %SH</translatio
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (otomatis)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Buka MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

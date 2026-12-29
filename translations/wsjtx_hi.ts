@@ -39986,6 +39986,10 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (स्वचालित)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP खोलें</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

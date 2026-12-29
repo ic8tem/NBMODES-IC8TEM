@@ -39986,6 +39986,10 @@ Skilletegn (tall) + mitt suffiks = %SO   Skilletegn (tall) + hans suffiks = %SH<
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatisk)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Åpne MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

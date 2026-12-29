@@ -39980,6 +39980,10 @@ QRG สุ่ม = %QRG   เลขลำดับ = %N
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (อัตโนมัติ)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>เปิด MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

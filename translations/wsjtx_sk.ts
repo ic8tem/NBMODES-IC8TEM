@@ -39917,6 +39917,10 @@ Oddeľovacia číslica + môj sufix = %SO   Oddeľovacia číslica + jeho sufix 
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automaticky)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Otvoriť MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

@@ -42030,6 +42030,10 @@ Importar: os QSOs são copiados uma vez para o log do NBMODES, sem duplicatas.</
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automático)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Abrir MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

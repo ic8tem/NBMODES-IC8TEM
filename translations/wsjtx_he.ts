@@ -39911,6 +39911,10 @@ QRG אקראי = %QRG   מספר סידורי = %N
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (אוטומטי)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>פתח את MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

@@ -39992,6 +39992,10 @@ Cifră de separare + sufixul meu = %SO   cifră de separare + sufixul lui = %SH<
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automat)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Deschide MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

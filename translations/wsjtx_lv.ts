@@ -41704,6 +41704,10 @@ Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikāti
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automātiski)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Atvērt MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

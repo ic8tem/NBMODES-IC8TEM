@@ -112,6 +112,7 @@ namespace nbm
     c["iqOutHost"] = QStringLiteral ("127.0.0.1");
     c["iqOutPort"] = int (iqlink::QmapPort);
     c["iqOutPort2"] = int (iqlink::Map65Port);
+    c["iqOutPort3"] = int (iqlink::MskmapPort);
     if (!sdr_)
       {
         sdr_.reset (new SdrAudioInput);

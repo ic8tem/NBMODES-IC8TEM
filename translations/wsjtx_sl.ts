@@ -34734,6 +34734,10 @@ Costantino IC8TEM</translation>
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (samodejno)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Odpri MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

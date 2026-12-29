@@ -39986,6 +39986,10 @@ Aðskilnaðartala + mitt viðskeyti = %SO   Aðskilnaðartala + hans viðskeyti 
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (sjálfvirkt)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Opna MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

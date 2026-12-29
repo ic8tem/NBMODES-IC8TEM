@@ -42552,6 +42552,10 @@ Zaimportuj go: jego QSO są raz kopiowane do logu NBMODES, bez duplikatów.</tra
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatycznie)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Otwórz MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

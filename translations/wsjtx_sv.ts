@@ -41962,6 +41962,10 @@ Importera den: dess QSO:n kopieras en gång till NBMODES logg, utan dubbletter.<
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatiskt)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Öppna MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

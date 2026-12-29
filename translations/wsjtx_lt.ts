@@ -39992,6 +39992,10 @@ Skiriamasis skaitmuo + mano priesaga = %SO   Skiriamasis skaitmuo + jo priesaga 
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatiškai)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Atverti MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

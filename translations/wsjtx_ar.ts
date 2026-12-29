@@ -39935,6 +39935,10 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (تلقائي)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>فتح MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

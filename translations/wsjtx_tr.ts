@@ -41977,6 +41977,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (otomatik)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP&apos;i aç</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

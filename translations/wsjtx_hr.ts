@@ -42007,6 +42007,10 @@ Uvezi ga: njegovi QSO-i kopiraju se jednom u dnevnik NBMODES-a, bez duplikata.</
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatski)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Otvori MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

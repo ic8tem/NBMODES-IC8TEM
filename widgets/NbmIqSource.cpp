@@ -33,6 +33,10 @@ namespace nbm
     using iqneeds::mhz;
     using iqreceivers::rateText;
 
+    char const * nameOf (IqProgram p) {return p == IqProgram::Map65 ? "MAP65" : p == IqProgram::Qmap ? "QMAP" : "MSKMAP";}
+    char const * fileOf (IqProgram p) {return p == IqProgram::Map65 ? "map65" : p == IqProgram::Qmap ? "qmap" : "mskmap";}
+    double centreFor (IqProgram p, iqreceivers::Band const& b) {return p == IqProgram::Mskmap ? iqreceivers::msk144Centre (b) : b.center;}
+
     // chiavi della tendina che non sono ricevitori
     char const * const networkKey = "network";
     char const * const cardKey = "card";
@@ -76,7 +80,7 @@ namespace nbm
     c.backend = s.value (key ("Backend"), c.backend).toString ();
     c.device = s.value (key ("Device/") + c.backend).toString ();
     c.rate = s.value (key ("Rate"), c.rate).toInt ();
-    c.centerMHz = s.value (key ("CenterMHz"), map65 ? 144.125 : 1296.090).toDouble ();
+    c.centerMHz = s.value (key ("CenterMHz"), map65 ? 144.125 : program == IqProgram::Mskmap ? 144.350 : 1296.090).toDouble ();
     c.loMHz = s.value (key ("LoMHz"), 0.0).toDouble ();
     c.dllWindow = s.value (key ("DllWindow"), false).toBool ();
     c.tap = IfTapChoice::load (s, key (""), c.backend, c.device);
@@ -91,7 +95,7 @@ namespace nbm
   {
     antennas = 0;
     swapped = s.value (polKey ("Swapped", kind, fixed), false).toBool ();
-    if (program == IqProgram::Qmap) antennas = qBound (0, s.value (polKey ("Receive", kind, fixed), 0).toInt (), int (Minus45));
+    if (program != IqProgram::Map65) antennas = qBound (0, s.value (polKey ("Receive", kind, fixed), 0).toInt (), int (Minus45));
     // aperto da NBMODES con due antenne: chi le ha accese la' le vuole anche qui
     else if (fixed || kind == Sdr) antennas = qBound (0, s.value (polKey ("Antennas", kind, fixed), fixed ? 1 : 0).toInt (), int (Cross));
     else if (s.value ("Common/Xpol", false).toBool ()) antennas = s.value ("Common/XpolX", false).toBool () ? Cross : Plus;
@@ -295,7 +299,7 @@ namespace nbm
   {
     bool const map65 = program_ == IqProgram::Map65;
     setObjectName (QStringLiteral ("nbmIqSourceDialog"));
-    setWindowTitle ((map65 ? QStringLiteral ("MAP65 - ") : QStringLiteral ("QMAP - ")) + tr ("Source and polarization"));
+    setWindowTitle (QLatin1String {nameOf (program_)} + QStringLiteral (" - ") + tr ("Source and polarization"));
     setWindowFlag (Qt::WindowContextHelpButtonHint, false);
     auto * all = new QVBoxLayout {this};
     auto const row = [] (QVBoxLayout * v) {
@@ -471,7 +475,7 @@ namespace nbm
         {
           QScopedValueRollback<bool> const guard {loading_, true};
           center_->setRange (b.from, b.to);
-          center_->setValue (settings_->value (bandKey ("CenterMHz"), b.center).toDouble ());
+          center_->setValue (settings_->value (bandKey ("CenterMHz"), centreFor (program_, b)).toDouble ());
           lo_->setValue (settings_->value (bandKey ("LoMHz"), 0.0).toDouble ());
         }
         refresh ();
@@ -751,7 +755,7 @@ namespace nbm
 
   void IqSource::start ()
   {
-    starting_.reset (new QLockFile {iqprograms::startingFile (program_ == IqProgram::Qmap)});
+    starting_.reset (new QLockFile {iqprograms::startingFile (fileOf (program_))});
     starting_->setStaleLockTime (0);
     starting_->tryLock (200);
     bool const fixed = !fixed_.isEmpty ();
@@ -789,7 +793,7 @@ namespace nbm
         launch.crossed = c.antennas == IqChoice::Cross;
         if (!fixed && c.kind == IqChoice::Sdr)
           {
-            launch.port = map65 ? iqlink::Map65Port : iqlink::QmapPort;
+            launch.port = map65 ? iqlink::Map65Port : program_ == IqProgram::Mskmap ? iqlink::MskmapPort : iqlink::QmapPort;
             launch.source = iqreceivers::labelOf (c.backend);
             launch.own = true;
           }

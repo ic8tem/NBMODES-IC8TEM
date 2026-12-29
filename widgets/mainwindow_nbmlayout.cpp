@@ -21626,6 +21626,7 @@ void MainWindow::nbmShowMap65Window ()
       env.programDir = QCoreApplication::applicationDirPath ();
       env.testMode = QStandardPaths::isTestModeEnabled ();
       env.q65Mode = [this] {return m_mode == "Q65";};
+      env.qsyServer = nbmQsyServerName ();   // voce 820
       env.radioKnown = [this] {return nbmRigDialTrue ();};
       env.radioByHand = [this] {return m_config.is_dummy_rig ();};
       env.transmitting = [this] {return !nbmIqOutMayChange ();};

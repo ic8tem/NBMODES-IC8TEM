@@ -42453,6 +42453,10 @@ Importieren: Ihre QSOs werden einmalig ohne Duplikate ins NBMODES-Log kopiert.</
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatisch)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP öffnen</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

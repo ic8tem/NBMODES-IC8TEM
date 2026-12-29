@@ -42012,6 +42012,10 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automaatne)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Ava MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

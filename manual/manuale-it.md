@@ -6390,6 +6390,28 @@ Non è ancora stato provato con una radio vera: chi lo usa ci scriva com'è anda
 Il centro è quello della radio (DDS) e NBMODES non lo sposta. A 192 kS/s il DDS può stare fino a 50 kHz dal centro, a 384
 kS/s fino a 146 kHz. A 96 kS/s deve stare sul centro.
 
+### MSKMAP: l'MSK144 su tutta la banda
+
+**MSKMAP** è un programma a parte, come MAP65 e QMAP, ma per l'**MSK144**. Decodifica insieme tutte le stazioni in circa 88 kHz, anche
+quelle fuori dalla frequenza di chiamata o da quella dove sta la radio. Serve un SDR: con l'audio della radio si sente una frequenza sola.
+
+1. In questa stessa finestra scegli ricevitore e banda e premi **Apri MSKMAP**. Se MAP65 e QMAP sono chiusi il ricevitore va da solo
+   dove si usa l'MSK144: centro 144,350 in 2 m e 50,270 in 6 m. Puoi cambiarlo, e si ricorda a parte.
+2. In alto scorre la banda, coi nominativi sulla loro frequenza. Sotto ci sono i ping, a sinistra, e le stazioni, a destra.
+3. **Doppio clic** su una stazione, su un ping o sulla banda: NBMODES va su quella frequenza in MSK144. **Non trasmette mai da solo**, e
+   se stai trasmettendo, hai *Abilita TX* acceso o una chiamata automatica pronta (per esempio W&P) non si sposta: MSKMAP lo scrive in rosso.
+4. **Decode from … to** restringe il tratto da decodificare: su un PC lento consuma meno. **All** lo riporta tutto. **Only CQ** mostra
+   solo i CQ.
+
+**Radio MHz** è la frequenza da mettere sulla radio, sul kHz intero. **DF** dice di quanti Hz il segnale è lontano dai 1500 Hz audio: è il
+Doppler, più l'errore delle due radio. Per esempio, un segnale col centro a 144,3487 è radio su 144,347 con DF +200. Il doppio clic va sul
+kHz intero e non insegue il Doppler. MSKMAP cerca fino a 500 Hz per lato, come *F Tol* al massimo: se in NBMODES
+l'hai stretta, un segnale con DF più grande lì non si decodifica.
+
+I ping finiscono anche in un file, *File › Open the log folder*. Mentre NBMODES
+trasmette MSKMAP non riceve. Si può aprire anche da solo, a NBMODES chiuso, scegliendo il ricevitore nella finestra d'avvio; con Linrad
+ascolta la porta 50006. La finestra è in inglese.
+
 ### Quello che torna a NBMODES
 
 - **QMAP**: con NBMODES nel modo **Q65** le stazioni compaiono in *Accessori › Finestre › Stazioni Attive*; un clic porta la

@@ -26,6 +26,8 @@ namespace nbm
     // lo tiene lui (widgets/NbmIqSource.cpp) finche' non apre la finestra principale
     QString startingFile (bool qmap);
     bool starting (bool qmap);
+    QString startingFile (char const * program);   // voce 820: per nome, "mskmap"
+    bool starting (char const * program);
 
     // avvia un programma che resta aperto anche dopo NBMODES, senza lasciargli le porte seriali e i file aperti di NBMODES
     bool launch (QString const& program, QStringList const& args);

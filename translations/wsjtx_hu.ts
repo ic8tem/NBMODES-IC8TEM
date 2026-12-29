@@ -42144,6 +42144,10 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatikus)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP megnyitása</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

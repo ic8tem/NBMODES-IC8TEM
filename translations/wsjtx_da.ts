@@ -43278,6 +43278,10 @@ Importér den: dens QSO&apos;er kopieres én gang til NBMODES-loggen uden dublet
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatisk)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Åbn MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

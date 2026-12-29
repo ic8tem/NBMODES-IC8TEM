@@ -166,12 +166,13 @@ private Q_SLOTS:
     FakeTciServer server {quint32 (rate), 20300.0};
     server.dds0 = 144125700.0;
     QVERIFY (server.listen ());
-    Program qmap, map65;
-    QVERIFY (qmap.open () && map65.open ());
+    Program qmap, map65, mskmap;                // la terza porta: MSKMAP, voce 820
+    QVERIFY (qmap.open () && map65.open () && mskmap.open ());
     Status status;
     nbm::SdrAudioInput sdr;
     watch (sdr, status);
     auto c = output (qmap, map65);
+    c["iqOutPort3"] = mskmap.socket.localPort ();
     c["backend"] = "tci";
     c["tciControl"] = server.address ();
     c["tciControlRx"] = 0;
@@ -182,10 +183,10 @@ private Q_SLOTS:
     QElapsedTimer clock;
     sdr.setConfig (c);
     sdr.startSecondOnly ();
-    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000), 20000);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000) && mskmap.heard (96000), 20000);
     clock.start ();
     qint64 const from = qmap.samples;
-    for (auto * p : {&qmap, &map65})
+    for (auto * p : {&qmap, &map65, &mskmap})
       {
         QCOMPARE (p->centerMHz, 144.125);
         QVERIFY2 (std::abs (p->toneRf () - 144146000.0) < 2, qPrintable (QString::number (p->toneRf (), 'f', 1)));

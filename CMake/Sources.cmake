@@ -428,6 +428,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v818.cpp   # voce 818: contatore dei QSO e dei quadrati
   widgets/mainwindow_v810.cpp   # voce 810: paracadute, la radio che si sposta da sola
   widgets/mainwindow_v817.cpp   # voce 817: avviso con l'Hound sulla frequenza di chiamata FT8
+  widgets/mainwindow_v820.cpp   # voce 820: MSKMAP chiede una frequenza
   widgets/mainwindow_v805.cpp   # voce 805: i miei QSO nuovi anche nel log dell'altro programma
   widgets/mainwindow_v796.cpp   # voci 796-798: token di Club Log, LoTW automatico, copia completa
   widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)

@@ -39986,6 +39986,10 @@ Locator 4 χαρακτήρων = %G4   Locator 6 χαρακτήρων = %G6
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (αυτόματα)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Άνοιγμα MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

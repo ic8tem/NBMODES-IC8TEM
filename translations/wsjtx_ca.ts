@@ -42428,6 +42428,10 @@ Importa&apos;l: els seus QSO es copien un sol cop al log de NBMODES, sense dupli
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automàtic)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Obre MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

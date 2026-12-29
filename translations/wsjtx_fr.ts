@@ -41998,6 +41998,10 @@ L&apos;importer : ses QSO sont copiés une fois dans le journal de NBMODES, sans
         <source>IC-7610 (automatic)</source>
         <translation>IC-7610 (automatique)</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Ouvrir MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

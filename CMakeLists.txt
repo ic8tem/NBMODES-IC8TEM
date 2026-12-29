@@ -1349,6 +1349,8 @@ if (TARGET map65)
   wsjt_enable_qt_automoc (map65)
 endif ()
 
+add_subdirectory (mskmap)   # IC8TEM-Claude (29/12, voce 820)
+
 if (NOT WSJT_SKIP_QMAP)
   add_subdirectory (qmap)
 endif ()
@@ -1501,6 +1503,17 @@ if (WSJT_ENABLE_TESTS)
     TIMEOUT 120)
   if (WIN32)
     set_property (TEST test_wsjtx_radio_guard APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
+  # IC8TEM-Claude (29/12, voce 820): la richiesta di MSKMAP nel programma vero con la radio finta: frequenza e modo si', TX mai
+  add_test (NAME test_wsjtx_mskmap_qsy
+    COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-MSKQSY)
+  set_tests_properties (test_wsjtx_mskmap_qsy PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_QSY_CHECK=${CMAKE_BINARY_DIR}/mskmap-qsy.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_mskmap_qsy"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 120)
+  if (WIN32)
+    set_property (TEST test_wsjtx_mskmap_qsy APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
   # IC8TEM-Claude (29/12, voce 817): avviso con l'Hound sulla frequenza di chiamata, nel programma vero con la radio finta
   add_test (NAME test_wsjtx_hound_freq

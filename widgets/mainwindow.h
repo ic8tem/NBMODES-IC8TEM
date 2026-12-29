@@ -191,6 +191,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
 namespace nbm {namespace livecq {class Sender; class Reader;}}   // voci 811 e 824
+class QLocalServer;
 namespace nbm {class LotwAuto; class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
@@ -2706,6 +2707,12 @@ private:
   QString nbmRadioGuardZip ();
   void nbmRadioGuardMail (QString const& what);
   void nbmRadioGuardCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_radio_guard)
+  // voce 820 (widgets/mainwindow_v820.cpp): MSKMAP chiede di andare su una frequenza in MSK144
+  QLocalServer * m_nbmQsyServer {nullptr};
+  void nbmQsyServerSetup ();
+  QString nbmQsyServerName () const;
+  QString nbmQsyFromMskmap (qint64 hz);          // vuoto = fatto, se no perche' no
+  void nbmQsyCheck (QString const& file);        // prova senza schermo (ctest test_wsjtx_mskmap_qsy)
   // voce 817 (widgets/mainwindow_v817.cpp): avviso con l'Hound sulla frequenza di chiamata FT8
   nbm::houndfreq::Watch m_nbmHoundFreq;
   QVector<qint64> m_nbmFt8Calling;
