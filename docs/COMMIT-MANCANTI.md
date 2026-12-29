@@ -8,6 +8,7 @@
 - **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
 ## Per la 1.18.0
 
+- **[FATTA il 29/12, da provare in aria] 831**, Multi Answer a più slot: 73 (Tx5) a chi ha già mandato RR73 (IW0QOX, Andrea). HTML e PDF dei manuali da rifare. **Da decidere (IC8TEM)**: con più slot l'onda ha il picco di uno slot solo, ma la potenza media cala (−3 dB con 2 slot, −4,8 con 3) e batte 60 volte al secondo fra zero e il massimo; IW0QOX vede ballare il ROS e il suo lineare va in protezione. Vol TX non viene toccato dalla Multi Answer.
 - **[FATTA il 29/12] 826**, capitolo e scheda PDF «IC-7610 usata come SDR» (IK0XBX, Francesco), italiano e inglese. Resta: tradurre il capitolo nelle altre 19 lingue e rifare HTML e PDF; prova con la radio di NBMODES a 32 bit e di Windows 7.
 - **[FATTA il 29/12, da guardare a video anche a 1024x768] 817**, avviso con Hound o SuperHound sulla frequenza di chiamata FT8 (IC8TEM: «nella 1.18 inserisci un popup per avviso hound o superhound sulla freq di chiamata»). Prove: test_nbm_hound_freq, test_wsjtx_hound_freq. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 ## Per la 1.18.0

@@ -58,6 +58,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato | 803 |
 | IZ8ESX | Davide | Caccia W&P+ su stati USA e quadrati nuovi, con l'elenco di quelli cercati | 804 |
 | IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR | 826 |
+| IW0QOX | Andrea | 73 al posto dell'RR73 in chiusura nella Multi Answer a più slot; ROS con più slot | 831 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
