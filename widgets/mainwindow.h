@@ -66,6 +66,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 #include "NbmSensAuto.hpp"   // voce 746
 #include "NbmRadioGuard.hpp"   // voce 810
+#include "NbmHoundFreq.hpp"   // voce 817
 #include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
 #include "widgets/NbmFt8Light.hpp"   // voce 742
 
@@ -188,6 +189,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
+namespace nbm {namespace livecq {class Sender;}}   // voce 811
 namespace nbm {class LotwAuto; class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
@@ -445,6 +447,12 @@ public:
   void nbmNoticesSetup ();
   void nbmNoticesAddFoot ();                                 // la riga di stato della compatta nasce al primo uso
   void nbmShowNotices ();
+  // voce 818: contatore dei QSO e dei quadrati (mainwindow_v818.cpp)
+  void nbmQsoCountSetup ();
+  void nbmQsoCountAddFoot ();
+  void nbmQsoCountShow ();
+  void nbmQsoCountWindow ();
+  bool nbmQsoCountCheck (QString * where) const;   // prova test_wsjtx_comandi_viste
   // JTTY text submission is asynchronous. The returned request id is completed
   // by accepted/rejected signals; accepted means queued for backend transmit,
   // not finished on RF. Graceful external OFF commands should stop submitting
@@ -1648,6 +1656,7 @@ private:
   nbm::listen::Hub * m_nbmListen {nullptr};        // voce 410
   QPointer<QObject> m_nbmNotices;                  // voce 581: nbm::notices::Board
   QPointer<QDialog> m_nbmNoticesWindow;
+  QPointer<QObject> m_nbmQsoCount;                 // voce 818: nbm::qsocount::Counter
   QString m_nbmDepthMode;                           // voce 567: modo e profondita' dell'ultima decodifica, gia' ridotta
   int m_nbmDepthSent {0};                           //           da «Adatta il decoder»: il pulsante AP dice il vero
   QPointer<nbm::listen::Panel> m_nbmListenPanel;
@@ -2243,6 +2252,7 @@ private:
   std::shared_ptr<std::atomic_bool> m_nbmImportStop;
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
+  nbm::livecq::Sender * m_nbmLiveCq {nullptr};   // voce 811: creato alla prima decodifica da mandare
   nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta
   QSlider * m_nbmRxAtten {nullptr};           // AGC-60: attenuazione RX software per banda
   QPointer<QLabel> m_nbmRxAttenValue;         // valore dB dello slider AGC-60, sotto l'etichetta (O4, 9/12)
@@ -2662,6 +2672,17 @@ private:
   QString nbmRadioGuardZip ();
   void nbmRadioGuardMail (QString const& what);
   void nbmRadioGuardCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_radio_guard)
+  // voce 817 (widgets/mainwindow_v817.cpp): avviso con l'Hound sulla frequenza di chiamata FT8
+  nbm::houndfreq::Watch m_nbmHoundFreq;
+  QVector<qint64> m_nbmFt8Calling;
+  QPointer<QMessageBox> m_nbmHoundFreqBox;
+  QAction * m_nbmHoundFreqAct {nullptr};
+  void nbmHoundFreqSetup ();
+  void nbmHoundFreqFoxHere ();
+  void nbmHoundFreqTick ();
+  void nbmHoundFreqOpen ();
+  void nbmHoundFreqRefresh (bool onAir);
+  void nbmHoundFreqCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_hound_freq)
   // voce 805 (IZ8ESX, widgets/mainwindow_v805.cpp): i miei QSO nuovi anche in fondo all'ADIF dell'altro programma
   struct NbmOtherAdif;
   std::shared_ptr<NbmOtherAdif> m_nbmOtherAdif;   // vuoto finche' non serve
@@ -3733,6 +3754,7 @@ private:
   void rigFailure (QString const& reason);
   void pskSetLocal (QString const& rx_band);
   void pskPost(DecodedText const& decodedtext);
+  void nbmLiveCqPost (DecodedText const&, DecodeOperatingContext const&);   // voce 811
   void pskPost(DecodedText const& decodedtext,
                DecodeOperatingContext const& context);
   void displayDialFrequency ();

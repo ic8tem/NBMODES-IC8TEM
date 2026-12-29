@@ -1,6 +1,7 @@
 #include "soundin.h"
 #include "qmap_runtime_config.h"
 #include "Network/LinradPacket.hpp"
+#include "Network/LinradPolarization.hpp"
 #include "Network/NbmIqLaunch.hpp"
 #include "Network/LinradSequence.hpp"
 #include "map65/half_symbol_scheduler.h"
@@ -217,6 +218,10 @@ void SoundInThread::inputUDP()
       int const lost = sequence.missing (b.iblk);
       if (lost < 0) continue;                      // pacchetto ripetuto o in ritardo
       if (LinradSequence::early (ms % (1000 * m_TRperiod), qmap_runtime::activeRateHz(), k)) continue;
+
+      // IC8TEM-Claude (29/12, voce 813, IC8TEM: «l'assegnazione della polarizzazione»): due canali (Linrad, o un ricevitore a
+      // due ingressi) prima si scartavano; adesso QMAP riceve quello scelto nel popup, o la somma dei due
+      b.nrx = qint8 (LinradPolarization::toOne (b.d8, b.nrx, iz, LinradPolarization::current().receive));
 
       // Keep period tracking active while unsupported audio is discarded.
       if (b.nrx != 1 && b.nrx != -1) {

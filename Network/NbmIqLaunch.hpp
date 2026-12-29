@@ -3,6 +3,9 @@
 // qmap»): opzioni di avvio di MAP65 e QMAP, per aprirli da NBMODES gia' impostati.
 //   --nbmodes-iq=PORTA  l'I/Q lo manda NBMODES a questa porta UDP: rete, 96 kHz, nessuno scarto di frequenza o di livello
 //                       (NBMODES manda gia' la frequenza vera: un Fadd rimasto da Linrad la sposterebbe)
+//   --nbmodes-source=NOME, --nbmodes-channels=1|2   (voce 813) il ricevitore che NBMODES sta usando e quante polarizzazioni
+//                       manda: per il popup d'avvio (widgets/NbmIqSource.hpp)
+//   --no-popup          (voce 813) senza il popup d'avvio, per le prove: vale l'ultima scelta
 //   --test-mode         file nelle cartelle di prova di Qt, come nbmodes.exe: le prove non toccano i dati veri
 // Valgono solo per quell'avvio: nel .ini restano i valori dell'operatore (NbmIqOperatorSettings). Gli altri argomenti si
 // ignorano, come prima.
@@ -19,20 +22,34 @@ struct NbmIqLaunch
 {
   int port {0};                 // 0 = avvio normale
   bool testMode {false};
+  // IC8TEM-Claude (29/12, voce 813, IC8TEM: «sia in map65, sia in qmap deve partire un popup con la fonte scelta»): l'I/Q lo
+  // manda NBMODES, o un ricevitore scelto nel popup (own). In tutti e due i casi arriva qui, a 96 kHz, nel formato di Linrad
+  QString source;
+  int channels {1};
+  bool quiet {false};
+  bool own {false};
+  bool twoAntennas {false};     // MAP65: decodifica con le due polarizzazioni (Xpol), scelto nel popup
+  bool crossed {false};         // MAP65: antenne a 45 gradi (XpolX)
 
   bool active () const {return port > 0;}
 
   // per il titolo della finestra
-  QString title () const {return QString {"I/Q from NBMODES-IC8TEM, port %1"}.arg (port);}
+  QString title () const
+  {
+    return own ? QString {"I/Q from %1"}.arg (source) : QString {"I/Q from NBMODES-IC8TEM, port %1"}.arg (port);
+  }
 
   static NbmIqLaunch parse (int argc, char const * const * argv)
   {
     NbmIqLaunch launch;
-    QString const iq {"--nbmodes-iq="};
+    QString const iq {"--nbmodes-iq="}, source {"--nbmodes-source="};
     for (int i = 1; i < argc; ++i)
       {
         QString const argument {QString::fromLocal8Bit (argv[i])};
         if (argument == "--test-mode") launch.testMode = true;
+        else if (argument == "--no-popup") launch.quiet = true;
+        else if (argument.startsWith (source)) launch.source = argument.mid (source.size ()).left (80);
+        else if (argument == "--nbmodes-channels=2") launch.channels = 2;
         else if (argument.startsWith (iq))
           {
             bool ok {false};

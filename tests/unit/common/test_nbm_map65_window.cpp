@@ -174,7 +174,7 @@ private Q_SLOTS:
     QCOMPARE (r->currentData ().toString (), QString {"sdrplay"});
 
     struct {char const * key; int rate; bool choice, device, file, dll;} const rows[] {
-      {"sdrplay", 192000, true, false, false, false}, {"extio", 192000, true, true, true, true},
+      {"sdrplay", 192000, true, true, false, false}, {"extio", 192000, true, true, true, true},
       {"ic7610", 1920000, false, true, true, false}, {"tci", 192000, true, true, false, false},
       {"rtl_tcp", 240000, true, true, false, false}, {"spyserver", 192000, true, true, false, false},
       {"soundiq", 192000, true, true, false, false}};
@@ -189,6 +189,29 @@ private Q_SLOTS:
         QCOMPARE (b.button ("Browse…")->isVisible (), x.file);
         QCOMPARE (b.get<QCheckBox> ("nbmMap65DllWindow")->isVisible (), x.dll);
       }
+  }
+
+  // voce 813: due antenne solo coi ricevitori a due ingressi, e lo si dice a MAP65; regolazioni salvate col testo
+  void twoAntennasAndControls ()
+  {
+    Bench b;
+    b.open ();
+    auto * two = b.get<QCheckBox> ("nbmMap65Two");
+    QVERIFY (two->isVisible ());
+    two->setChecked (true);
+    b.button ("Open MAP65")->click ();
+    QVERIFY (b.launched.value (0).endsWith ("--nbmodes-channels=2"));
+    QVERIFY (b.config ("dualPol").toBool ());
+    QSignalSpy asked {b.w.get (), &nbm::Map65Window::controlAsked};
+    b.w->setControls ({{"gain", "Gain", {"10 dB", "20 dB"}, 0}});
+    auto * gain = b.get<QComboBox> ("nbmControl_gain");
+    QCOMPARE (gain->currentIndex (), 0);
+    Q_EMIT gain->activated (1);
+    QCOMPARE (asked.count (), 1);
+    QCOMPARE (b.config ("controls").toMap ()["gain"].toString (), QString {"20 dB"});
+    b.choose ("nbmMap65Receiver", "tci");
+    QVERIFY (!two->isVisible ());
+    QTRY_VERIFY (!b.config ("dualPol").toBool ());
   }
 
   void aSavedReceiverStays ()
@@ -327,7 +350,7 @@ private Q_SLOTS:
     b.open ();
     auto const port = [&b] (char const * name) {return QString::number (b.sdr (name).toInt ());};
     b.button ("Open MAP65")->click ();
-    QCOMPARE (b.launched, (QStringList {"map65" + exe + " --nbmodes-iq=" + port ("IqOutPort2") + " --test-mode"}));
+    QCOMPARE (b.launched, (QStringList {"map65" + exe + " --nbmodes-iq=" + port ("IqOutPort2") + " --nbmodes-source=SDRplay RSP --test-mode"}));
     QVERIFY (b.get<QCheckBox> ("nbmMap65Send")->isChecked ());
     QVERIFY (b.sdr ("IqOut").toBool ());
     QCOMPARE (b.config ("backend").toString (), QString {"sdrplay"});
@@ -341,7 +364,7 @@ private Q_SLOTS:
     b.open ();
     b.launched.clear ();
     b.button ("Open QMAP")->click ();
-    QCOMPARE (b.launched, (QStringList {"qmap" + exe + " --nbmodes-iq=" + port ("IqOutPort")}));
+    QCOMPARE (b.launched, (QStringList {"qmap" + exe + " --nbmodes-iq=" + port ("IqOutPort") + " --nbmodes-source=SDRplay RSP"}));
 
     b.launchOk = false;
     b.open ();
@@ -440,8 +463,8 @@ private Q_SLOTS:
     b.open ();
     b.button ("Open MAP65")->click ();
     b.button ("Open QMAP")->click ();
-    QCOMPARE (b.launched, (QStringList {QStringLiteral ("map65%1 --nbmodes-iq=%2").arg (exe).arg (b.config ("iqOutPort2").toInt ()),
-                                        QStringLiteral ("qmap%1 --nbmodes-iq=%2").arg (exe).arg (port)}));
+    QCOMPARE (b.launched, (QStringList {QStringLiteral ("map65%1 --nbmodes-iq=%2 --nbmodes-source=SDRplay RSP").arg (exe).arg (b.config ("iqOutPort2").toInt ()),
+                                        QStringLiteral ("qmap%1 --nbmodes-iq=%2 --nbmodes-source=SDRplay RSP").arg (exe).arg (port)}));
   }
 
   // il ricevitore si apre solo se MAP65 o QMAP e' aperto su questo PC
@@ -824,6 +847,10 @@ private Q_SLOTS:
     writeFile (io, dll (mine));
     QVERIFY (is (need ("extio", io), Level::Ok, "opens it directly"));
     QVERIFY (is (need ("extio", '"' + io + '"'), Level::Ok, "opens it directly"));   // «Copia come percorso»
+    // voce 813: col programma ponte della stessa larghezza la DLL gira a parte
+    QString const own = QString {"/extio%1/nbm-extio%1.exe"}.arg (app64 ? 64 : 32);
+    writeFile (p.appDir + own);
+    QVERIFY (is (need ("extio", io), Level::Ok, app64 ? "nbm-extio64.exe" : "nbm-extio32.exe"));
     writeFile (io, dll (other));
     if (app64)
       {

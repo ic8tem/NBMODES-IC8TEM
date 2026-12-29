@@ -108,6 +108,7 @@ void MainWindow::nbmV526Apply (QStringList const& keys)
     {"nbmActTci", "NBM/TciServer", false},
     {"nbmActRigctld", "NBM/RigctldServer", false},
     {"nbmActHoundAuto", "NBM/HoundAuto", true},
+    {"nbmActHoundFreqWarn", "NBM/HoundFreqWarn", true},   // voce 817
     {"nbmActSuperFoxProbe", "NBM/SuperFoxProbe", nbm::cpuCount () >= 4},
     {"nbmActMenuTips", "NBM/MenuTips", true},
     {"nbmActCountryPrefix", "NBM/PrefixBesideCountry", false},

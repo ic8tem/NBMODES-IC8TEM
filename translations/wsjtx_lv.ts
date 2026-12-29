@@ -3400,6 +3400,16 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO paraksta TQSL, un tie tiek sūtīti kopā, ne biežāk kā reizi 30 minūtēs. Ja neizdodas, parādās brīdinājums, un QSO paliek rindā</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Brīdināt, ja Hound ir FT8 izsaukuma frekvencē</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound vai SuperHound ieslēgts, un radio ir parastajā FT8 izsaukuma frekvencē (piemēram, 14.074 MHz): ziņojums to pasaka vienu reizi. Pats tas neko nemaina.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22813,6 +22823,83 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Nav e-pasta programmas: nosūtiet pakotni uz ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Brīdināt, ja Hound ir FT8 izsaukuma frekvencē</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound vai SuperHound ieslēgts, un radio ir parastajā FT8 izsaukuma frekvencē (piemēram, 14.074 MHz): ziņojums to pasaka vienu reizi. Pats tas neko nemaina.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 FT8 izsaukuma frekvencē</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 ir ieslēgts, un radio ir %2 MHz, parastajā FT8 izsaukuma frekvencē.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedīcijas Fox/Hound režīmā parasti strādā citās frekvencēs: pārbaudiet to, ko tās paziņojušas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Iet uz %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Izslēgt %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Vairs nebrīdināt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Atkal ieslēdzams izvēlnē DXpedīcija (Fox/Hound) vai Iestatījumos</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO un kvadrātu skaitītājs…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 kvadrāts</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · kvadrāti: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Visi režīmi: %1 QSO, kvadrāti: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Kopš %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Viss žurnāls</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kvadrātus skaita pēc pirmajām 4 zīmēm: JO32cg un JO32 ir viens un tas pats kvadrāts.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klikšķis: sākuma datums, ieslēgts vai izslēgts</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29405,6 +29492,14 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <source>Log the dial frequency (without audio)</source>
         <translation>Reģistrēt noskaņojuma frekvenci (bez audio)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sūta stacijas, ko dekodējat Q65 (visi diapazoni) un JT65 (no 50 MHz), uz livecq.n6nu.org, N6NU publisko lapu ar EME aktivitāti tiešraidē.&lt;/p&gt;&lt;p&gt;Ar katru dekodējumu tiek nosūtīts jūsu izsaukuma signāls un lokators, uztvertais izsaukuma signāls un lokators, izsauktā stacija, frekvence, režīms, laiks, dB un DT. Vietnē tos var redzēt ikviens.&lt;/p&gt;&lt;p&gt;No ierakstiem netiek sūtīts nekas, tāpat arī, kamēr radio nav paziņojis savu frekvenci. Sūtīšana gaida dekodēšanas un raidīšanas beigas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Sūtīt Q65 un JT65 dekodējumus uz LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -39798,6 +39893,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Nākamajā palaišanā atjauno iestatījumus, žurnālu un sarakstus no pilnas kopijas.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Cik QSO un dažādu kvadrātu izmantotajā režīmā kopš jūsu izvēlētā datuma.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41695,6 +41794,37 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
     <message>
         <source>the settings cannot be written</source>
         <translation>iestatījumus nevar ierakstīt</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Viss žurnāls</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kvadrātus skaita pēc pirmajām 4 zīmēm: JO32cg un JO32 ir viens un tas pats kvadrāts.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Rādīt skaitītāju</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Kopš (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO un kvadrātu skaitītājs</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>No šī brīža</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Sāk skaitīt no šīs minūtes, piemēram, sacensību sākumā</translation>
     </message>
 </context>
 </TS>

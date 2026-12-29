@@ -3427,6 +3427,16 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO podpíše TQSL a odošlú sa naraz, najviac raz za 30 minút. Pri neúspechu sa zobrazí varovanie a QSO zostanú v poradí</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Varovať, keď je Hound na volacej frekvencii FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound alebo SuperHound je zapnutý a rádio je na bežnej volacej frekvencii FT8 (napríklad 14.074 MHz): správa to raz oznámi. Sama nič nemení.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22812,6 +22822,83 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Žiadny e-mailový program: pošlite balík na ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Varovať, keď je Hound na volacej frekvencii FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound alebo SuperHound je zapnutý a rádio je na bežnej volacej frekvencii FT8 (napríklad 14.074 MHz): správa to raz oznámi. Sama nič nemení.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 na volacej frekvencii FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 je zapnutý a rádio je na %2 MHz, bežnej volacej frekvencii FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedície v režime Fox/Hound zvyčajne pracujú na iných frekvenciách: overte tú, ktorú oznámili.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Prejsť na %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Vypnúť %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Už nevarovať</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Znova sa zapína v ponuke DXpedícia (Fox/Hound) alebo v Nastaveniach</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Počítadlo QSO a štvorcov…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 štvorec</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · štvorce: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Všetky módy: %1 QSO, štvorce: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Od %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Celý denník</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Štvorce sa počítajú podľa prvých 4 znakov: JO32cg a JO32 sú ten istý štvorec.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Kliknutie: počiatočný dátum, zapnúť alebo vypnúť</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29330,6 +29417,14 @@ Pravým kliknutím získate možnosti vloženia a zmazania.</translation>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Frázy voľného textu (ako dnes, menu riadkov TX)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odosiela stanice, ktoré dekódujete v Q65 (všetky pásma) a JT65 (od 50 MHz vyššie), na livecq.n6nu.org, verejnú stránku N6NU so živou aktivitou EME.&lt;/p&gt;&lt;p&gt;S každým dekódovaním sa odošle vaša značka a lokátor, prijatá značka a lokátor, volaná stanica, frekvencia, mód, čas, dB a DT. Na stránke ich vidí každý.&lt;/p&gt;&lt;p&gt;Z nahrávok sa nič neodosiela, ani kým rádio neoznámi svoju frekvenciu. Odosielanie čaká na koniec dekódovania a vysielania.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Odosielať dekódovania Q65 a JT65 na LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -36762,6 +36857,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Obnoví nastavenia, denník a zoznamy z úplnej kópie pri ďalšom spustení.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Koľko QSO a rôznych štvorcov v používanom móde od dátumu, ktorý zvolíte.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41635,6 +41734,37 @@ Importovať: jeho QSO sa raz skopírujú do logu NBMODES bez duplicít.</transla
     <message>
         <source>the settings cannot be written</source>
         <translation>nastavenia nemožno zapísať</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Celý denník</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Štvorce sa počítajú podľa prvých 4 znakov: JO32cg a JO32 sú ten istý štvorec.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Zobraziť počítadlo</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Počítadlo QSO a štvorcov</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Odteraz</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Začne počítať od tejto minúty, napríklad na začiatku preteku</translation>
     </message>
 </context>
 </TS>

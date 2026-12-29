@@ -3396,6 +3396,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO подписывает TQSL, и они отправляются вместе, не чаще раза в 30 минут. При неудаче появляется предупреждение, а QSO остаются в очереди</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Предупреждать, если Hound на вызывной частоте FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound или SuperHound включён, а радио на обычной вызывной частоте FT8 (например, 14.074 MHz): сообщение говорит об этом один раз. Само оно ничего не меняет.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23153,6 +23163,83 @@ Until the file is back, decoding does not start.</source>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Нет почтовой программы: отправьте пакет на ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Предупреждать, если Hound на вызывной частоте FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound или SuperHound включён, а радио на обычной вызывной частоте FT8 (например, 14.074 MHz): сообщение говорит об этом один раз. Само оно ничего не меняет.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 на вызывной частоте FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 включён, а радио на %2 MHz, обычной вызывной частоте FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DX-экспедиции в режиме Fox/Hound обычно работают на других частотах: проверьте ту, которую они объявили.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Перейти на %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Выключить %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Больше не предупреждать</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Снова включается в меню DX-экспедиция (Fox/Hound) или в Настройках</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Счётчик QSO и квадратов…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 квадрат</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · квадратов: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Все виды: %1 QSO, квадратов: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>С %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Весь журнал</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Квадраты считаются по первым 4 знакам: JO32cg и JO32 — один и тот же квадрат.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Щелчок: дата начала, вкл. или выкл.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29881,6 +29968,14 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <source>Log the dial frequency (without audio)</source>
         <translation>Записывать частоту настройки (без звуковой)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отправляет станции, декодированные в Q65 (все диапазоны) и JT65 (от 50 МГц и выше), на livecq.n6nu.org — открытую страницу N6NU с текущей активностью EME.&lt;/p&gt;&lt;p&gt;С каждым декодированием отправляются ваш позывной и локатор, принятые позывной и локатор, вызываемая станция, частота, вид связи, время, dB и DT. На сайте их видят все.&lt;/p&gt;&lt;p&gt;Из записей ничего не отправляется, как и до тех пор, пока трансивер не сообщил свою частоту. Отправка ждёт окончания декодирования и передачи.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Отправлять декодирования Q65 и JT65 в LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -40285,6 +40380,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Восстанавливает настройки, журнал и списки из полной копии при следующем запуске.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Сколько QSO и разных квадратов в текущем виде связи, начиная с выбранной вами даты.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42182,6 +42281,37 @@ NBMODES сейчас закроется: откройте программу с�
     <message>
         <source>the settings cannot be written</source>
         <translation>не удаётся записать настройки</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Весь журнал</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Квадраты считаются по первым 4 знакам: JO32cg и JO32 — один и тот же квадрат.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Показывать счётчик</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>С (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Счётчик QSO и квадратов</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>С этого момента</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Начинает считать с этой минуты, например в начале соревнований</translation>
     </message>
 </context>
 </TS>

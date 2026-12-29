@@ -2,14 +2,27 @@
 LIBRARY extio_finta32.dll
 EXPORTS
 CloseHW=CloseHW@0
+ExtIoGetAGCs=ExtIoGetAGCs@8
+ExtIoGetActualAGCidx=ExtIoGetActualAGCidx@0
+ExtIoGetActualMgcIdx=ExtIoGetActualMgcIdx@0
 ExtIoGetActualSrateIdx=ExtIoGetActualSrateIdx@0
+ExtIoGetMGCs=ExtIoGetMGCs@8
+ExtIoGetSetting=ExtIoGetSetting@12
 ExtIoGetSrates=ExtIoGetSrates@8
+ExtIoSDRInfo=ExtIoSDRInfo@12
+ExtIoSetAGC=ExtIoSetAGC@4
+ExtIoSetMGC=ExtIoSetMGC@4
+ExtIoSetSetting=ExtIoSetSetting@8
 ExtIoSetSrate=ExtIoSetSrate@4
+ExtIoShowMGC=ExtIoShowMGC@4
+GetActualAttIdx=GetActualAttIdx@0
+GetAttenuators=GetAttenuators@8
 GetHWLO64=GetHWLO64@0
 GetHWSR=GetHWSR@0
 HideGUI=HideGUI@0
 InitHW=InitHW@12
 OpenHW=OpenHW@0
+SetAttenuator=SetAttenuator@4
 SetCallback=SetCallback@4
 SetHWLO=SetHWLO@4
 SetHWLO64=SetHWLO64@8

@@ -3425,6 +3425,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>TQSL ลงนาม QSO แล้วส่งพร้อมกัน ไม่เกินหนึ่งครั้งทุก 30 นาที หากไม่สำเร็จจะมีคำเตือน และ QSO จะยังอยู่ในคิว</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>เตือนเมื่อ Hound อยู่ที่ความถี่เรียก FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>เปิด Hound หรือ SuperHound โดยวิทยุอยู่ที่ความถี่เรียก FT8 ปกติ (เช่น 14.074 MHz): ข้อความจะแจ้งหนึ่งครั้ง และไม่เปลี่ยนอะไรเอง</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22806,6 +22816,83 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>ไม่มีโปรแกรมอีเมล: ส่งแพ็กเกจไปที่ ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>เตือนเมื่อ Hound อยู่ที่ความถี่เรียก FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>เปิด Hound หรือ SuperHound โดยวิทยุอยู่ที่ความถี่เรียก FT8 ปกติ (เช่น 14.074 MHz): ข้อความจะแจ้งหนึ่งครั้ง และไม่เปลี่ยนอะไรเอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 อยู่ที่ความถี่เรียก FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>เปิด %1 อยู่ และวิทยุอยู่ที่ %2 MHz ซึ่งเป็นความถี่เรียก FT8 ปกติ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedition ในโหมด Fox/Hound มักทำงานที่ความถี่อื่น: ตรวจสอบความถี่ที่ประกาศไว้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>ไปที่ %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>ปิด %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>ไม่ต้องเตือนอีก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>เปิดใหม่ได้ในเมนู DXpedition (Fox/Hound) หรือในการตั้งค่า</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>ตัวนับ QSO และกริด…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 กริด</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 กริด</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>ทุกโหมด: %1 QSO, %2 กริด</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>ตั้งแต่ %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>บันทึกทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>นับกริดจาก 4 ตัวอักษรแรก: JO32cg และ JO32 คือกริดเดียวกัน</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>คลิก: วันที่เริ่มต้น เปิดหรือปิด</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29324,6 +29411,14 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>ประโยคข้อความอิสระ (เหมือนปัจจุบัน เมนูของบรรทัด Tx)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ส่งสถานีที่คุณถอดรหัสได้ใน Q65 (ทุกย่านความถี่) และ JT65 (ตั้งแต่ 50 MHz ขึ้นไป) ไปยัง livecq.n6nu.org ซึ่งเป็นหน้าสาธารณะของ N6NU ที่แสดงกิจกรรม EME สด&lt;/p&gt;&lt;p&gt;แต่ละผลถอดรหัสจะส่งสัญญาณเรียกขานและโลเคเตอร์ของคุณ สัญญาณเรียกขานและโลเคเตอร์ที่รับได้ สถานีที่ถูกเรียก ความถี่ โหมด เวลา dB และ DT ทุกคนดูได้บนเว็บไซต์&lt;/p&gt;&lt;p&gt;ไม่ส่งข้อมูลจากไฟล์บันทึกเสียง และไม่ส่งจนกว่าวิทยุจะแจ้งความถี่ การส่งข้อมูลจะรอให้การถอดรหัสและการส่งสัญญาณเสร็จสิ้นก่อน&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>ส่งผลถอดรหัส Q65 และ JT65 ไปยัง LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -36750,6 +36845,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>นำการตั้งค่า ล็อก และรายการจากสำเนาครบถ้วนกลับมาเมื่อเริ่มครั้งถัดไป</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>จำนวน QSO และกริดที่ไม่ซ้ำกันในโหมดที่ใช้อยู่ ตั้งแต่วันที่ที่คุณเลือก</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41696,6 +41795,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>เขียนการตั้งค่าไม่ได้</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>บันทึกทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>นับกริดจาก 4 ตัวอักษรแรก: JO32cg และ JO32 คือกริดเดียวกัน</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>แสดงตัวนับ</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>ตั้งแต่ (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>ตัวนับ QSO และกริด</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>ตั้งแต่ตอนนี้</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>เริ่มนับตั้งแต่นาทีนี้ เช่น ตอนเริ่มการแข่งขัน</translation>
     </message>
 </context>
 </TS>

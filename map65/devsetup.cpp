@@ -396,10 +396,11 @@ for (id = 0; id < numDevices; id++) {
     for (QWidget* w : std::initializer_list<QWidget*> {
            ui.networkRadioButton, ui.soundCardRadioButton, ui.comboBoxSndIn, ui.sbPort,
            ui.rb95238, ui.rb96000, ui.rb128000, ui.rb192000, ui.rb256000, ui.faddEntry, ui.fCalSpinBox,
-           ui.cbIQswap, ui.sb_dB, ui.cbXpol, ui.rbAntenna, ui.rbAntennaX, ui.dPhiSpinBox}) {
+           ui.cbIQswap, ui.sb_dB, ui.cbXpol, ui.rbAntenna, ui.rbAntennaX}) {
       w->setEnabled(false);
-      w->setToolTip("Set by NBMODES-IC8TEM for this run");
+      w->setToolTip("Set in File > Source and polarization");
     }
+    ui.dPhiSpinBox->setEnabled(mw->m_xpol);      // voce 813: con due antenne la fase resta dell'operatore
   }
 }
 
