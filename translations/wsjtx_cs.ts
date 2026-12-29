@@ -15930,116 +15930,16 @@ Zdroj byl otevřen jen pro čtení.</translation>
         <translation>Příkaz (např. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: nastavení</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, např. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Přidat server…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Přidat server</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Uloženo pouze v systémové klíčence, nikdy v souboru nastavení.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Nebyla nalezena systémová klíčenka: heslo se použije jen pro tuto relaci a nezapíše se do souboru nastavení.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>v systémové klíčence</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>pouze pro tuto relaci (neuloženo)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>značka používaného profilu</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Číslo za značkou, např. 2 pro %1. Potřebné jen tehdy, když jiný program používá na tomto clusteru stejnou značku.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Heslo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Příkazy při spuštění</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatické znovupřipojení</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>záložní server, pokud první neodpovídá</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Povolit spoty na DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Přidá "Spot do DXSummit…" do kontextové nabídky dekódování. Spot se odešle na dxsummit.fi až po vašem potvrzení.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Vyzkoušet spojení</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>testuje se…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 odpovídá</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20128,10 +20028,6 @@ Ti, kdo volají vás, aktuální DX, fronta lovu, automatické volání Hledaný
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>nepřipojeno, NBMODES to zkouší znovu sám; žlutá podtržení zatím přicházejí jen z PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Po dvou neúspěšných pokusech na prvním serveru se použije záložní. První se zkouší znovu každých 15 minut, nikdy během vysílání.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41287,6 +41183,125 @@ Můj sufix = %O   Jeho sufix = %H   Oddělovací číslice + můj sufix = %SO   
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: nastavení</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, např. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Přidat server…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Přidat server</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>značka používaného profilu</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Uloženo pouze v systémové klíčence, nikdy v souboru nastavení.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Nebyla nalezena systémová klíčenka: heslo se použije jen pro tuto relaci a nezapíše se do souboru nastavení.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>v systémové klíčence</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>pouze pro tuto relaci (neuloženo)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Heslo</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Příkazy při spuštění</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatické znovupřipojení</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>záložní server, pokud první neodpovídá</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Po dvou neúspěšných pokusech na prvním serveru se použije záložní. První se zkouší znovu každých 15 minut, nikdy během vysílání.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automaticky spotovat každé zalogované QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Po zapsání QSO do logu se udělaná stanice ohlásí na DX clusteru s vaší značkou: vidí to všichni. Jen když je cluster připojen, a jen jednou pro stejnou stanici a pásmo.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Povolit spoty na DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Přidá "Spot do DXSummit…" do kontextové nabídky dekódování. Spot se odešle na dxsummit.fi až po vašem potvrzení.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Vyzkoušet spojení</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložit</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nenastaveno</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Číslo za značkou, např. 2 pro %1. Potřebné jen tehdy, když jiný program používá na tomto clusteru stejnou značku.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>testuje se…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 odpovídá</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41339,6 +41354,18 @@ Můj sufix = %O   Jeho sufix = %H   Oddělovací číslice + můj sufix = %SO   
     <message>
         <source>Connect</source>
         <translation>Připojit</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Nastavení</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Písmo…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Písmo textu clusteru</translation>
     </message>
 </context>
 <context>

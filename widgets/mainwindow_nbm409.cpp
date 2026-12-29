@@ -45,6 +45,9 @@ void MainWindow::nbmTelnetWindow ()
           m_nbmCluster->connectToCluster ();
         }
     });
+  // voce 839: le impostazioni del cluster stanno in questa finestra; il nominativo e' quello del profilo in uso (voce 792)
+  w->setMyCall ([this] {return m_config.my_callsign ();});
+  connect (w, &nbm::TelnetWindow::settingsSaved, this, &MainWindow::nbmApplyClusterSettings);
   // doppio clic su una riga «DX de»: QSY e nominativo, mai la TX (scelta del bozzetto approvato il 14/12)
   // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): con la TX armata Abilita TX si spegne (nbmSpotQsy);
   // con un messaggio in aria anche nominativo e messaggi aspettano la fine del periodo (prima cambiavano in aria)
@@ -82,6 +85,19 @@ void MainWindow::nbmTelnetWindow ()
       if (qEnvironmentVariableIsSet ("NBM_TELNET_GRAB"))
         QTimer::singleShot (9000, w, [w] {w->grab ().save (qEnvironmentVariable ("NBM_TELNET_GRAB"));});
     }
+}
+
+// IC8TEM-Claude (29/12, voce 839, IC8FAX: «unisci la finestra di impostazioni del cluster a quella del telnet visibile»): la
+// voce di menu «Impostazioni DX cluster…» e i pulsanti di prima aprono la finestra Telnet col riquadro delle impostazioni
+void MainWindow::nbmClusterSettings ()
+{
+  nbmTelnetWindow ();
+  auto * w = nbm::TelnetWindow::find (this);
+  if (!w) return;
+  w->showSettings (true);
+  // voce 105: foto di prova, come NBM_FILTER_GRAB
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLUSTER_GRAB"))
+    QTimer::singleShot (1500, w, [w] {w->grab ().save (qEnvironmentVariable ("NBM_CLUSTER_GRAB")); w->close ();});
 }
 
 void MainWindow::nbmAirDataWindow ()

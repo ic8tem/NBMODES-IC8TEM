@@ -14341,33 +14341,6 @@ A forrás csak olvasásra lett megnyitva.</translation>
         <translation>Parancs (pl. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: beállítások</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, pl. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Szerver hozzáadása…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Szerver hozzáadása</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
@@ -14382,83 +14355,10 @@ A forrás csak olvasásra lett megnyitva.</translation>
         <translation>Hívójel</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Csak a rendszer kulcstartójában tárolódik, soha nem a beállításfájlban.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Nem található rendszerkulcstartó: a jelszó csak erre a munkamenetre érvényes, és nem kerül a beállításfájlba.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>a rendszer kulcstartójában</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>csak erre a munkamenetre (nincs mentve)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>a használt profil hívójele</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>A hívójel utáni szám, pl. 2 ehhez: %1. Csak akkor kell, ha egy másik program ugyanezt a hívójelet használja ezen a clusteren.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Jelszó</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Indítási parancsok</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatikus újracsatlakozás</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>tartalék szerver, ha az első nem válaszol</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit spotolás engedélyezése</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>A dekódolások jobb gombos menüjébe felveszi a &quot;Spot a DXSummitre…&quot; pontot. A spot csak az Ön megerősítése után megy el a dxsummit.fi-re.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Kapcsolat tesztelése</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>tesztelés…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 válaszol</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -22709,10 +22609,6 @@ Az Önt hívó állomások, az aktuális DX, a vadászati sor, a keresettek auto
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>nincs kapcsolat, az NBMODES magától újra próbálja; addig a sárga aláhúzások csak a PSK Reporterből jönnek</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Az első kiszolgáló két sikertelen próbálkozása után a tartalékot használja. Az elsőt 15 percenként újra próbálja, adás közben soha.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -38198,6 +38094,125 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: beállítások</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, pl. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Szerver hozzáadása…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Szerver hozzáadása</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Szerver</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>a használt profil hívójele</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Csak a rendszer kulcstartójában tárolódik, soha nem a beállításfájlban.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Nem található rendszerkulcstartó: a jelszó csak erre a munkamenetre érvényes, és nem kerül a beállításfájlba.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>a rendszer kulcstartójában</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>csak erre a munkamenetre (nincs mentve)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Jelszó</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Indítási parancsok</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatikus újracsatlakozás</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>tartalék szerver, ha az első nem válaszol</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Az első kiszolgáló két sikertelen próbálkozása után a tartalékot használja. Az elsőt 15 percenként újra próbálja, adás közben soha.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>minden naplózott QSO automatikus spotolása</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Amikor egy QSO a naplóba kerül, a ledolgozott állomás az Ön hívójelével megjelenik a DX clusteren: mindenki látja. Csak csatlakozott cluster mellett, és ugyanarra az állomásra és sávra csak egyszer.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit spotolás engedélyezése</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>A dekódolások jobb gombos menüjébe felveszi a &quot;Spot a DXSummitre…&quot; pontot. A spot csak az Ön megerősítése után megy el a dxsummit.fi-re.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Kapcsolat tesztelése</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nincs beállítva</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>A hívójel utáni szám, pl. 2 ehhez: %1. Csak akkor kell, ha egy másik program ugyanezt a hívójelet használja ezen a clusteren.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>tesztelés…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 válaszol</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -38250,6 +38265,18 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Connect</source>
         <translation>Kapcsolódás</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Beállítások</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Betűtípus…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>A cluster szövegének betűtípusa</translation>
     </message>
 </context>
 <context>

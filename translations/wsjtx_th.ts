@@ -15928,116 +15928,16 @@ QSO ที่อ่าน: %2
         <translation>คำสั่ง (เช่น sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: การตั้งค่า</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>โฮสต์:พอร์ต เช่น dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>เพิ่มเซิร์ฟเวอร์…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>เพิ่มเซิร์ฟเวอร์</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>โฮสต์:พอร์ต</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>เซิร์ฟเวอร์</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>บันทึกเฉพาะใน keychain ของระบบ ไม่ใส่ในไฟล์ตั้งค่า</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>ไม่พบ keychain ของระบบ: รหัสผ่านใช้เฉพาะเซสชันนี้และไม่ถูกเขียนลงในไฟล์การตั้งค่า</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>ใน keychain ของระบบ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>เฉพาะเซสชันนี้ (ไม่บันทึก)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>สัญญาณเรียกขานของโปรไฟล์ที่ใช้อยู่</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>ตัวเลขหลังสัญญาณเรียกขาน เช่น 2 สำหรับ %1 จำเป็นเฉพาะเมื่อมีโปรแกรมอื่นใช้สัญญาณเรียกขานเดียวกันบนคลัสเตอร์นี้</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>รหัสผ่าน</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>คำสั่งเริ่มต้น</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>เชื่อมต่อใหม่อัตโนมัติ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>เซิร์ฟเวอร์สำรองถ้าตัวแรกไม่ตอบ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>เปิดใช้การสปอต DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>เพิ่ม "สปอตไปยัง DXSummit…" ลงในเมนูคลิกขวาของการถอดรหัส สปอตจะถูกส่งไปยัง dxsummit.fi หลังจากที่คุณยืนยันแล้วเท่านั้น</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>ทดสอบการเชื่อมต่อ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>กำลังทดสอบ…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ ตอบ %1 ครั้ง</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20124,10 +20024,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>ไม่ได้เชื่อมต่อ NBMODES จะลองใหม่เอง ระหว่างนี้ขีดเส้นใต้สีเหลืองมาจาก PSK Reporter เท่านั้น</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>หลังเซิร์ฟเวอร์แรกล้มเหลวสองครั้งจะใช้ตัวสำรอง ลองตัวแรกอีกทุก 15 นาที ไม่เคยขณะส่ง</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41348,6 +41244,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: การตั้งค่า</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>โฮสต์:พอร์ต เช่น dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>เพิ่มเซิร์ฟเวอร์…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>เพิ่มเซิร์ฟเวอร์</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>โฮสต์:พอร์ต</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>เซิร์ฟเวอร์</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>สัญญาณเรียกขานของโปรไฟล์ที่ใช้อยู่</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>คอลล์ไซน์</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>บันทึกเฉพาะใน keychain ของระบบ ไม่ใส่ในไฟล์ตั้งค่า</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>ไม่พบ keychain ของระบบ: รหัสผ่านใช้เฉพาะเซสชันนี้และไม่ถูกเขียนลงในไฟล์การตั้งค่า</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>ใน keychain ของระบบ</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>เฉพาะเซสชันนี้ (ไม่บันทึก)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>รหัสผ่าน</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>คำสั่งเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>เชื่อมต่อใหม่อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>เซิร์ฟเวอร์สำรองถ้าตัวแรกไม่ตอบ</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>หลังเซิร์ฟเวอร์แรกล้มเหลวสองครั้งจะใช้ตัวสำรอง ลองตัวแรกอีกทุก 15 นาที ไม่เคยขณะส่ง</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>ส่งสปอตอัตโนมัติสำหรับทุก QSO ที่บันทึก</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>เมื่อบันทึก QSO ลงล็อก สถานีที่ติดต่อจะถูกสปอตบน DX cluster ด้วยสัญญาณเรียกขานของคุณ ทุกคนมองเห็นได้ ส่งเฉพาะเมื่อเชื่อมต่อ cluster อยู่ และครั้งเดียวเท่านั้นสำหรับสถานีและแบนด์เดียวกัน</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>เปิดใช้การสปอต DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>เพิ่ม "สปอตไปยัง DXSummit…" ลงในเมนูคลิกขวาของการถอดรหัส สปอตจะถูกส่งไปยัง dxsummit.fi หลังจากที่คุณยืนยันแล้วเท่านั้น</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>ทดสอบการเชื่อมต่อ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ยกเลิก</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>บันทึก</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ยังไม่ได้ตั้ง</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>ตัวเลขหลังสัญญาณเรียกขาน เช่น 2 สำหรับ %1 จำเป็นเฉพาะเมื่อมีโปรแกรมอื่นใช้สัญญาณเรียกขานเดียวกันบนคลัสเตอร์นี้</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>กำลังทดสอบ…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ ตอบ %1 ครั้ง</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41400,6 +41415,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>การตั้งค่า</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>แบบอักษร…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>แบบอักษรของข้อความ cluster</translation>
     </message>
 </context>
 <context>

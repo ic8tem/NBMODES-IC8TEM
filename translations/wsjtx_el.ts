@@ -15929,116 +15929,16 @@ QSO που διαβάστηκαν: %2
         <translation>Εντολή (π.χ. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: ρυθμίσεις</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:θύρα, π.χ. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Προσθήκη server…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Προσθήκη server</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:θύρα</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Αποθηκεύεται μόνο στην αλυσίδα κλειδιών του συστήματος, ποτέ στο αρχείο ρυθμίσεων.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Δεν βρέθηκε αλυσίδα κλειδιών συστήματος: ο κωδικός πρόσβασης ισχύει μόνο για αυτή τη συνεδρία και δεν γράφεται στο αρχείο ρυθμίσεων.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>στην αλυσίδα κλειδιών του συστήματος</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>μόνο για αυτή τη συνεδρία (δεν αποθηκεύεται)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>σήμα κλήσης του προφίλ σε χρήση</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Αριθμός μετά το σήμα κλήσης, π.χ. 2 για %1. Χρειάζεται μόνο αν άλλο πρόγραμμα χρησιμοποιεί το ίδιο σήμα κλήσης σε αυτό το cluster.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Κωδικός</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Εντολές εκκίνησης</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>αυτόματη επανασύνδεση</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>εφεδρικός server αν ο πρώτος δεν απαντά</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Ενεργοποίηση spotting DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Προσθέτει το "Spot to DXSummit…" στο μενού δεξιού κλικ των αποκωδικοποιήσεων. Ένα spot στέλνεται στο dxsummit.fi μόνο αφού το επιβεβαιώσετε.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Δοκιμή σύνδεσης</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>δοκιμή…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 απαντά</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20126,10 +20026,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>χωρίς σύνδεση, το NBMODES ξαναδοκιμάζει μόνο του· στο μεταξύ οι κίτρινες υπογραμμίσεις έρχονται μόνο από το PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Μετά από δύο αποτυχημένες προσπάθειες στον πρώτο διακομιστή χρησιμοποιείται ο εφεδρικός. Ο πρώτος δοκιμάζεται ξανά κάθε 15 λεπτά, ποτέ κατά την εκπομπή.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41355,6 +41251,125 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:θύρα, π.χ. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Προσθήκη server…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Προσθήκη server</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:θύρα</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>σήμα κλήσης του προφίλ σε χρήση</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Σήμα κλήσης</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Αποθηκεύεται μόνο στην αλυσίδα κλειδιών του συστήματος, ποτέ στο αρχείο ρυθμίσεων.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Δεν βρέθηκε αλυσίδα κλειδιών συστήματος: ο κωδικός πρόσβασης ισχύει μόνο για αυτή τη συνεδρία και δεν γράφεται στο αρχείο ρυθμίσεων.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>στην αλυσίδα κλειδιών του συστήματος</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>μόνο για αυτή τη συνεδρία (δεν αποθηκεύεται)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Κωδικός</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Εντολές εκκίνησης</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>αυτόματη επανασύνδεση</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>εφεδρικός server αν ο πρώτος δεν απαντά</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Μετά από δύο αποτυχημένες προσπάθειες στον πρώτο διακομιστή χρησιμοποιείται ο εφεδρικός. Ο πρώτος δοκιμάζεται ξανά κάθε 15 λεπτά, ποτέ κατά την εκπομπή.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>αυτόματο spot για κάθε QSO που καταγράφεται</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Όταν ένα QSO καταγράφεται, ο σταθμός που εργαστήκατε ανακοινώνεται στο DX cluster με το διακριτικό σας: το βλέπουν όλοι. Μόνο όταν το cluster είναι συνδεδεμένο, και μία μόνο φορά για τον ίδιο σταθμό και μπάντα.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Ενεργοποίηση spotting DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Προσθέτει το "Spot to DXSummit…" στο μενού δεξιού κλικ των αποκωδικοποιήσεων. Ένα spot στέλνεται στο dxsummit.fi μόνο αφού το επιβεβαιώσετε.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Δοκιμή σύνδεσης</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Αποθήκευση</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>δεν έχει οριστεί</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Αριθμός μετά το σήμα κλήσης, π.χ. 2 για %1. Χρειάζεται μόνο αν άλλο πρόγραμμα χρησιμοποιεί το ίδιο σήμα κλήσης σε αυτό το cluster.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>δοκιμή…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 απαντά</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41407,6 +41422,18 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
     <message>
         <source>Connect</source>
         <translation>Σύνδεση</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Γραμματοσειρά…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Γραμματοσειρά του κειμένου του cluster</translation>
     </message>
 </context>
 <context>

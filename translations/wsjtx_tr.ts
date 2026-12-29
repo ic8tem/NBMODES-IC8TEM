@@ -15311,16 +15311,6 @@ Antenninizi kontrol edin</translation>
         <translation>✓ açık · ☐ kapalı · ▮ CPU yükü: en hafif üstte, en ağır altta</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Sunucu ekle</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Sunucu ekle…</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11877"/>
         <source>Bands</source>
         <translation>Bantlar</translation>
@@ -15386,12 +15376,6 @@ Antenninizi kontrol edin</translation>
         <translation>DX cluster ayarları…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: ayarlar</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
         <source>DX cluster…</source>
         <translation>DX cluster…</translation>
@@ -15447,45 +15431,14 @@ Antenninizi kontrol edin</translation>
         <translation>DX cluster&apos;a spot…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Başlangıç komutları</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Bağlantıyı test et</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12233"/>
         <source>add the signal (%1 dB)</source>
         <translation>sinyali ekle (%1 dB)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>otomatik yeniden bağlanma</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>ilki cevap vermezse yedek sunucu</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
         <source>disconnected</source>
         <translation>bağlantı kesildi</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, örn. dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
@@ -15500,34 +15453,6 @@ Antenninizi kontrol edin</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11900"/>
         <source>only new grids/DXCC</source>
         <translation>yalnızca yeni gridler/DXCC</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>test ediliyor…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>yalnızca bu oturum (kaydedilmez)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>kullanılan profilin çağrı işareti</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Çağrı işaretinden sonraki sayı, örn. %1 için 2. Yalnızca başka bir program bu cluster&apos;da aynı çağrı işaretini kullanıyorsa gerekir.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 cevap veriyor</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12394"/>
@@ -15701,21 +15626,6 @@ Antenninizi kontrol edin</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12369"/>
         <source>valid locator: importable</source>
         <translation>geçerli lokatör: içe aktarılabilir</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Yalnızca sistem anahtar zincirinde saklanır, asla ayarlar dosyasında değil.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Sistem anahtar zinciri bulunamadı: parola yalnızca bu oturum için kullanılır ve ayarlar dosyasına yazılmaz.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>sistem anahtar zincirinde</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9515"/>
@@ -16083,16 +15993,6 @@ Antenninizi kontrol edin</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
         <source>Spot to DXSummit…</source>
         <translation>DXSummit&apos;e spot…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit spotlamayı etkinleştir</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Kod çözümlerin sağ tıklama menüsüne &quot;DXSummit&apos;e spot…&quot; ekler. Spot, dxsummit.fi&apos;ye yalnızca siz onayladıktan sonra gönderilir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -22509,10 +22409,6 @@ Sizi çağıran istasyonlar, geçerli DX, av kuyruğu, Wanted&apos;ın otomatik 
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>bağlı değil, NBMODES kendiliğinden yeniden dener; bu arada sarı alt çizgiler yalnızca PSK Reporter&apos;dan gelir</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>İlk sunucuda iki başarısız denemeden sonra yedek kullanılır. İlk sunucu 15 dakikada bir yeniden denenir, gönderim sırasında asla.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -38031,6 +37927,125 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: ayarlar</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, örn. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Sunucu ekle…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Sunucu ekle</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Sunucu</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>kullanılan profilin çağrı işareti</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Çağrı işareti</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Yalnızca sistem anahtar zincirinde saklanır, asla ayarlar dosyasında değil.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Sistem anahtar zinciri bulunamadı: parola yalnızca bu oturum için kullanılır ve ayarlar dosyasına yazılmaz.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>sistem anahtar zincirinde</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>yalnızca bu oturum (kaydedilmez)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Parola</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Başlangıç komutları</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>otomatik yeniden bağlanma</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>ilki cevap vermezse yedek sunucu</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>İlk sunucuda iki başarısız denemeden sonra yedek kullanılır. İlk sunucu 15 dakikada bir yeniden denenir, gönderim sırasında asla.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>kaydedilen her QSO için otomatik spot gönder</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Bir QSO kaydedildiğinde, çalışılan istasyon çağrı işaretinizle DX cluster&apos;da duyurulur: herkes görür. Yalnızca cluster bağlıyken ve aynı istasyon ve bant için yalnızca bir kez.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit spotlamayı etkinleştir</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Kod çözümlerin sağ tıklama menüsüne &quot;DXSummit&apos;e spot…&quot; ekler. Spot, dxsummit.fi&apos;ye yalnızca siz onayladıktan sonra gönderilir.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Bağlantıyı test et</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kaydet</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ayarlanmadı</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Çağrı işaretinden sonraki sayı, örn. %1 için 2. Yalnızca başka bir program bu cluster&apos;da aynı çağrı işaretini kullanıyorsa gerekir.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>test ediliyor…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 cevap veriyor</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -38083,6 +38098,18 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Connect</source>
         <translation>Bağlan</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ayarlar</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Yazı tipi…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Cluster metninin yazı tipi</translation>
     </message>
 </context>
 <context>

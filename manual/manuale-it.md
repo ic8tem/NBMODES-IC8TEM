@@ -5210,7 +5210,7 @@ mette nel 2° periodo e accende lo sked del display MS.
 1. **Accessori › Chat & Cluster ▸ Impostazioni DX cluster…**: **Server** (computer:porta, con **Aggiungi server…**),
    **SSID** (dalla 1.17.0, vedi sotto), **Password** (solo nel portachiavi di sistema), **Comandi all'avvio**, **riconnessione automatica**,
    **server di riserva se il primo non risponde**, **Abilita gli spot su DXSummit**. **Prova collegamento** dice se il
-   server risponde.
+   server risponde. Dalla 1.18.0 queste impostazioni sono un riquadro della finestra **Telnet cluster**.
 2. Apri **Accessori › Chat & Cluster ▸ DX cluster…** (finestra separata).
 
 **Con quale nominativo** (dalla 1.17.0). Nel cluster entri sempre col nominativo del **profilo in uso**: nella finestra delle
@@ -5263,6 +5263,10 @@ riparte da capo.
 **☰ › Accessori › Chat & Cluster › Telnet cluster…** (o il pulsante **Telnet / comandi…**) mostra il testo del server
 così come arriva, sulla stessa connessione della tabella: utile per dare comandi come `sh/dx 20` e leggerne la risposta.
 
+- **Impostazioni** (dalla 1.18.0) apre accanto al testo le impostazioni del cluster; **Salva** e **Annulla** le richiudono. Non
+  c'è più una finestra a parte: ci portano anche il menu e il pulsante **Impostazioni** della tabella.
+- **Carattere…** (dalla 1.18.0): di serie Courier New, a larghezza fissa, così le colonne sono allineate. Si può cambiare e resta
+  ricordato.
 - Casella **Comando:** con la storia dei comandi dati, pulsante **Invia**.
 - **Ferma scorrimento**, **Copia**, **Pulisci**, **Connetti**/**Scollega**; restano le ultime 1000 righe.
 - Doppio clic su una riga «DX de»: QSY e nominativo, mai la trasmissione. Fra FT8 e FT4 cambia anche il modo.
@@ -5274,6 +5278,16 @@ così come arriva, sulla stessa connessione della tabella: utile per dare comand
 Tasto destro su una decodifica: **Spot al DX cluster…** (e **Spot su DXSummit…** se l'hai abilitato). Si apre sempre una
 finestra di conferma con frequenza, nominativo e commento modificabili (per DXSummit anche l'anteprima del testo) e la
 casella **«aggiungi il segnale (… dB)»**; parte solo con **Invia spot**. Funziona anche con le righe FSK441 e JT6M.
+
+**Spot automatico** (dalla 1.18.0, spento di serie). Nelle impostazioni del cluster accendi **spot automatico di ogni QSO messo
+a log**: quando un QSO va a log, la stazione collegata viene segnalata col tuo nominativo, con frequenza, locatore, modo e
+segnale. **Lo vedono tutti**, e non c'è conferma.
+
+- Parte solo se il cluster è già collegato: se non lo è, lo spot si perde e non resta in attesa.
+- La stessa stazione sulla stessa banda va una volta sola finché il programma resta aperto, contando anche gli spot fatti a mano.
+- Non parte per i QSO via satellite e QO-100, per quelli finiti da più di 10 minuti, se la radio non risponde o ha già cambiato
+  frequenza, con le decodifiche da un file WAV e per i QSO importati o aggiunti a mano nella finestra Log.
+- Con la **Multi Answer** parte uno spot per ogni stazione registrata (nessuno col log diviso): con molte chiamate tienilo spento.
 
 > **PC vecchi**: la tabella si ridisegna al massimo ogni 1,5 s anche se arrivano molti spot. Tieni accese solo le bande
 > che ti servono.

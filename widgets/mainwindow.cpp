@@ -5,6 +5,7 @@
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
 #include "NbmMskMobile.hpp"   // voce 828
+#include "NbmAutoSpot.hpp"   // IC8TEM-Claude (29/12, voce 838): spot automatico del QSO messo a log
 #include "NbmRigServer.hpp"   // IC8TEM-Claude (16/12, voce 413): radio condivisa con altri programmi
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
@@ -15162,7 +15163,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
 
   // voce 553: col log diviso della MA niente UDP, N1MM, QRZ/Club Log, Cloudlog ed eQSL (fino alla fine dei log esterni)
   if (nbmSplit)
-    LOG_INFO ("LOG QSO " << call.toStdString () << ": log diviso della Multi Answer, niente UDP, N1MM, QRZ, Club Log, Cloudlog, eQSL");
+    LOG_INFO ("LOG QSO " << call.toStdString () << ": log diviso della Multi Answer, niente UDP, N1MM, QRZ, Club Log, Cloudlog, eQSL, spot automatico");
   if (!nbmSplit) {
   m_messageClient->qso_logged (QSO_date_off, call, grid, dial_freq, mode, rpt_sent, rpt_received
                                , tx_power, comments, name, QSO_date_on, operator_call, my_call, my_grid
@@ -15196,6 +15197,20 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   // voce 805: dopo il log di NBMODES. Non i QSO della Multi Answer col log diviso, come gli altri log; e solo da qui: i QSO
   // importati, scritti a mano nella finestra Log o ricevuti via UDP non passano di qua
   nbmOtherAdifQso (ADIF, my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call);
+  // voce 838: dopo i log, lo spot sul DX cluster se l'operatore l'ha acceso
+  {
+    nbm::autospot::Qso q;
+    q.logged = nbmAdif != 2;
+    q.satellite = !satellite.isEmpty () || propmode == QLatin1String ("SAT");
+    q.qsoDialKHz = request ? request->data.nbmDialRx / 1000.0 : 0.;
+    q.call = call.trimmed ().toUpper ();
+    q.grid = grid;
+    q.mode = mode;
+    q.report = rpt_sent;
+    q.myCall = my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call;
+    q.end = QSO_date_off;
+    nbmAutoSpot (q);
+  }
   }   // voce 553: fine dei log esterni
 
   if (request && request->context->defersClear ()

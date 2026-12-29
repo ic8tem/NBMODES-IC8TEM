@@ -15928,116 +15928,16 @@ NBMODES 로그로 가져옴: %3
         <translation>명령 (예: sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX 클러스터: 설정</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, 예: dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>서버 추가…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>서버 추가</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>서버</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>시스템 키체인에만 저장되며 설정 파일에는 절대 저장되지 않습니다.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>시스템 키체인을 찾을 수 없습니다: 암호는 이 세션에서만 사용되며 설정 파일에는 기록되지 않습니다.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>시스템 키체인에</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>이 세션에서만 (저장되지 않음)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>사용 중인 프로필의 콜사인</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>콜사인 뒤의 번호, 예: %1의 경우 2. 다른 프로그램이 이 클러스터에서 같은 콜사인을 사용할 때만 필요합니다.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>비밀번호</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>시작 명령</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>자동 재연결</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>첫 서버가 응답하지 않을 때의 백업 서버</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit 스팟 사용</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>디코딩의 마우스 오른쪽 클릭 메뉴에 "DXSummit에 스팟 전송…"을 추가합니다. 스팟은 확인한 후에만 dxsummit.fi로 전송됩니다.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>연결 테스트</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>테스트 중…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ 응답 %1개</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20124,10 +20024,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>연결되지 않음, NBMODES가 스스로 다시 시도합니다. 그동안 노란 밑줄은 PSK Reporter에서만 옵니다</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>첫 번째 서버에 두 번 실패하면 백업 서버를 사용합니다. 첫 번째 서버는 15분마다 다시 시도하며 송신 중에는 절대 하지 않습니다.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41273,6 +41169,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX 클러스터: 설정</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, 예: dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>서버 추가…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>서버 추가</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>서버</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>사용 중인 프로필의 콜사인</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>콜사인</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>시스템 키체인에만 저장되며 설정 파일에는 절대 저장되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>시스템 키체인을 찾을 수 없습니다: 암호는 이 세션에서만 사용되며 설정 파일에는 기록되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>시스템 키체인에</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>이 세션에서만 (저장되지 않음)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>비밀번호</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>시작 명령</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>자동 재연결</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>첫 서버가 응답하지 않을 때의 백업 서버</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>첫 번째 서버에 두 번 실패하면 백업 서버를 사용합니다. 첫 번째 서버는 15분마다 다시 시도하며 송신 중에는 절대 하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>로그에 기록된 QSO를 자동으로 스폿</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>QSO가 로그에 기록되면 교신한 무선국이 내 호출부호로 DX 클러스터에 스폿되며 모두가 볼 수 있습니다. 클러스터가 연결된 동안에만, 같은 무선국과 밴드는 한 번만 보냅니다.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit 스팟 사용</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>디코딩의 마우스 오른쪽 클릭 메뉴에 "DXSummit에 스팟 전송…"을 추가합니다. 스팟은 확인한 후에만 dxsummit.fi로 전송됩니다.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>연결 테스트</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>저장</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>설정 안 됨</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>콜사인 뒤의 번호, 예: %1의 경우 2. 다른 프로그램이 이 클러스터에서 같은 콜사인을 사용할 때만 필요합니다.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>테스트 중…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ 응답 %1개</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41325,6 +41340,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>연결</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>글꼴…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>클러스터 텍스트 글꼴</translation>
     </message>
 </context>
 <context>

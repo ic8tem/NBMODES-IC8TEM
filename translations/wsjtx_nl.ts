@@ -15929,116 +15929,16 @@ De bron is alleen-lezen geopend.</translation>
         <translation>Commando (bijv. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX-cluster: instellingen</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:poort, bijv. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Server toevoegen…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Server toevoegen</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:poort</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Alleen opgeslagen in de systeemsleutelhanger, nooit in het instellingenbestand.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Geen systeemsleutelhanger gevonden: het wachtwoord wordt alleen voor deze sessie gebruikt en niet in het instellingenbestand geschreven.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>in de systeemsleutelhanger</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>alleen deze sessie (niet opgeslagen)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>roepnaam van het gebruikte profiel</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Nummer na de roepnaam, bijv. 2 voor %1. Alleen nodig als een ander programma dezelfde roepnaam op dit cluster gebruikt.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Wachtwoord</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Opstartcommando&apos;s</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatisch opnieuw verbinden</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>reserveserver als de eerste niet antwoordt</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit-spotting inschakelen</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Voegt "Spot naar DXSummit…" toe aan het rechtsklikmenu van de decodes. Een spot wordt pas naar dxsummit.fi gestuurd nadat je het bevestigt.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Verbinding testen</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>testen…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 antwoorden</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20126,10 +20026,6 @@ Stations die jou roepen, de huidige DX, de jachtwachtrij, de automatische oproep
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>niet verbonden, NBMODES probeert het vanzelf opnieuw; intussen komen de gele onderstrepingen alleen van PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Na twee mislukte pogingen op de eerste server wordt de reserveserver gebruikt. De eerste server wordt elke 15 minuten opnieuw geprobeerd, nooit tijdens zenden.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41280,6 +41176,125 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX-cluster: instellingen</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:poort, bijv. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Server toevoegen…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Server toevoegen</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:poort</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>roepnaam van het gebruikte profiel</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Roepnaam</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Alleen opgeslagen in de systeemsleutelhanger, nooit in het instellingenbestand.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Geen systeemsleutelhanger gevonden: het wachtwoord wordt alleen voor deze sessie gebruikt en niet in het instellingenbestand geschreven.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>in de systeemsleutelhanger</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>alleen deze sessie (niet opgeslagen)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Wachtwoord</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Opstartcommando&apos;s</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatisch opnieuw verbinden</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>reserveserver als de eerste niet antwoordt</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Na twee mislukte pogingen op de eerste server wordt de reserveserver gebruikt. De eerste server wordt elke 15 minuten opnieuw geprobeerd, nooit tijdens zenden.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>elk gelogd QSO automatisch spotten</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Als een QSO wordt gelogd, wordt het gewerkte station met uw roepnaam op het DX-cluster gespot: iedereen ziet het. Alleen als het cluster verbonden is, en slechts één keer voor hetzelfde station en dezelfde band.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit-spotting inschakelen</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Voegt "Spot naar DXSummit…" toe aan het rechtsklikmenu van de decodes. Een spot wordt pas naar dxsummit.fi gestuurd nadat je het bevestigt.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Verbinding testen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Opslaan</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>niet ingesteld</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Nummer na de roepnaam, bijv. 2 voor %1. Alleen nodig als een ander programma dezelfde roepnaam op dit cluster gebruikt.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>testen…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 antwoorden</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41332,6 +41347,18 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
     <message>
         <source>Connect</source>
         <translation>Verbinden</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Instellingen</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Lettertype…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Lettertype van de clustertekst</translation>
     </message>
 </context>
 <context>
