@@ -22897,6 +22897,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Kunci API QRZ Logbook…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31650,6 +31654,14 @@ PTT melalui CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>ini token «Test mode», tidak ada yang dicatat: buat token biasa</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ menolak kunci (%1). Yang diperlukan adalah kunci API di qrz.com pada My Logbook, Settings, bukan kata sandi. QRZ hanya menerima QSO dengan langganan XML berbayar</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Jika token atau kunci hilang, buat token baru di clublog.org dan masukkan di «Token Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -36952,6 +36964,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Siapa yang terdengar di Q65 dan JT65 pada band Anda, dari situs LiveCQ N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Masukkan atau ganti kunci log Anda di QRZ.com.</translation>
     </message>
 </context>
 <context>

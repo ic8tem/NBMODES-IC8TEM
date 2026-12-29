@@ -5825,6 +5825,7 @@ programs.
 
 - **Upload each QSO to QRZ Logbook**;
 - **Upload each QSO to Club Log**;
+- **QRZ Logbook API key…** (item 835, from 1.18): to enter or change the key whenever you like;
 - **Club Log token…** (item 796, from 1.17);
 - **Send the QSOs to LoTW by itself (TQSL)** (item 797, from 1.17);
 - **Club Log DXCC status and Telegram alerts…** (see further on).
@@ -5838,7 +5839,16 @@ programs.
    keychain they are valid only for the session.
 4. From then on every logged QSO is sent by itself. The status bar shows the result («Log upload Club Log: ok»).
 
+### The QRZ.com key
+
+- The API key **is not your QRZ password**. On qrz.com open *My Logbook*, choose the logbook of your callsign, then *Settings*: the
+  key is there. Each logbook has its own.
+- To receive QSOs from a program QRZ asks for the paid **XML subscription** (or higher). Without it, even a correct key is refused.
+- From 1.18 any spaces copied along with the key are removed. With earlier versions copy it with no spaces before or after.
+
 ### Club Log with the token
+
+Club Log shows the token **only once**, when you create it. If you lost it there is no need to find it: create a new one.
 
 Instead of e-mail, password and API key you can use a **token** (item 796). On clublog.org open *Settings › API* and create it
 (it starts with `cl_`), then paste it in **Club Log token…**. It is kept in the system keychain. To remove it open the item

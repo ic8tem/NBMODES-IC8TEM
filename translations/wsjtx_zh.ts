@@ -23971,6 +23971,10 @@ Until the file is back, decoding does not start.</source>
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API 密钥…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33008,6 +33012,14 @@ PTT 通过 CAT。</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>这是一个“Test mode”令牌，不会记录任何内容：请创建普通令牌</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ 拒绝了密钥 (%1)。需要的是 qrz.com 上 My Logbook、Settings 中的 API 密钥，而不是密码。QRZ 仅在有付费 XML 订阅时接受 QSO</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>如果令牌或密钥丢失，请在 clublog.org 创建新令牌并填入 «Club Log 令牌…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -41298,6 +41310,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>来自 N6NU 的 LiveCQ 网站：您的波段上 Q65 和 JT65 中被听到的电台。</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>输入或更改您在 QRZ.com 上日志的密钥。</translation>
     </message>
 </context>
 <context>

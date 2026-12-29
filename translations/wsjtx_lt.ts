@@ -22903,6 +22903,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API raktas…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31656,6 +31660,14 @@ PTT veikia per CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>tai «Test mode» prieigos raktas, niekas neįrašoma: sukurkite įprastą</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ atmetė raktą (%1). Reikia API rakto, esančio qrz.com skiltyje My Logbook, Settings, o ne slaptažodžio. QRZ priima QSO tik su mokama XML prenumerata</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Jei praradote prieigos raktą ar API raktą, sukurkite naują clublog.org ir įrašykite jį į «Club Log prieigos raktas…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -36964,6 +36976,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Kas girdimas Q65 ir JT65 jūsų ruože, iš N6NU svetainės LiveCQ.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Įrašyti arba pakeisti savo QRZ.com žurnalo raktą.</translation>
     </message>
 </context>
 <context>

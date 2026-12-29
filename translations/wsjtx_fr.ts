@@ -23022,6 +23022,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Clé API QRZ Logbook…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31999,6 +32003,14 @@ Le PTT passe par le CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>c’est un jeton «Test mode», rien n’est enregistré : créez-en un normal</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ a refusé la clé (%1). Il faut la clé API indiquée sur qrz.com dans My Logbook, Settings, pas le mot de passe. QRZ n&apos;accepte les QSO qu&apos;avec l&apos;abonnement XML payant</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Si vous avez perdu le jeton ou la clé, créez un nouveau jeton sur clublog.org et saisissez-le dans «Jeton Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -40294,6 +40306,10 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Qui est entendu en Q65 et JT65 sur votre bande, d’après le site LiveCQ de N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Saisir ou changer la clé de votre log sur QRZ.com.</translation>
     </message>
 </context>
 <context>

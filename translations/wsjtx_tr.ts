@@ -23023,6 +23023,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API anahtarı…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31982,6 +31986,14 @@ PTT, CAT üzerinden yapılır.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>bu bir «Test mode» belirteci, hiçbir şey kaydedilmez: normal bir tane oluşturun</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ anahtarı reddetti (%1). Parola değil, qrz.com üzerinde My Logbook, Settings altındaki API anahtarı gerekir. QRZ, QSO&apos;ları yalnızca ücretli XML aboneliğiyle kabul eder</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Belirteci veya anahtarı kaybettiyseniz clublog.org üzerinde yeni bir belirteç oluşturup «Club Log belirteci…» içine yazın</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -40273,6 +40285,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>N6NU’nun LiveCQ sitesinden, bandınızda Q65 ve JT65’te kimin duyulduğu.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com&apos;daki günlüğünüzün anahtarını yazın veya değiştirin.</translation>
     </message>
 </context>
 <context>

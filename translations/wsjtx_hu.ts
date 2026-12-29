@@ -23223,6 +23223,10 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API kulcs…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32150,6 +32154,14 @@ A PTT a CAT-on keresztül megy.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>ez egy «Test mode» token, semmit sem rögzít: hozzon létre egy rendeset</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>A QRZ elutasította a kulcsot (%1). A qrz.com My Logbook, Settings oldalán lévő API-kulcs kell, nem a jelszó. A QRZ csak fizetős XML-előfizetéssel fogad QSO-kat</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ha elveszett a token vagy a kulcs, hozz létre új tokent a clublog.org oldalon, és írd be itt: «Club Log token…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -40440,6 +40452,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Kit hallanak Q65-ben és JT65-ben az Ön sávján, az N6NU LiveCQ oldaláról.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>A QRZ.com-on lévő naplód kulcsának megadása vagy cseréje.</translation>
     </message>
 </context>
 <context>

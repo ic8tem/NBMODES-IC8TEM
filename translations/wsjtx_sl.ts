@@ -22324,6 +22324,10 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Ključ API QRZ Logbook…</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -31324,6 +31328,14 @@ PTT gre prek CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>to je žeton «Test mode», nič se ne beleži: ustvarite navadnega</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ je zavrnil ključ (%1). Potreben je ključ API z qrz.com, My Logbook, Settings, ne geslo. QRZ sprejema QSO samo s plačljivo naročnino XML</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Če ste žeton ali ključ izgubili, na clublog.org ustvarite nov žeton in ga vpišite v «Žeton za Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -40248,6 +40260,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Koga se sliši v Q65 in JT65 na vašem pasu, s strani LiveCQ postaje N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Vpišite ali spremenite ključ svojega dnevnika na QRZ.com.</translation>
     </message>
 </context>
 <context>

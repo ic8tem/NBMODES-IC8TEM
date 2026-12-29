@@ -24192,6 +24192,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API-nøgle…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33280,6 +33284,14 @@ PTT går via CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>dette er et «Test mode»-token, intet bliver logget: opret et almindeligt</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ afviste nøglen (%1). Brug API-nøglen på qrz.com under My Logbook, Settings, ikke adgangskoden. QRZ tager kun imod QSO&apos;er med det betalte XML-abonnement</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Hvis du har mistet tokenet eller nøglen, så opret et nyt token på clublog.org og skriv det i «Club Log-token…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -41574,6 +41586,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Hvem der høres i Q65 og JT65 på dit bånd, fra N6NU&apos;s LiveCQ-side.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Skriv eller skift nøglen til din log på QRZ.com.</translation>
     </message>
 </context>
 <context>

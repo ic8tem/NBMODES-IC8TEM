@@ -230,8 +230,10 @@ void MainWindow::nbmSetupNewFeatures ()
       });
     auto askKey = [this] (QString const& service, QString const& account, QString const& prompt) {
         bool ok = false;
-        auto const v = QInputDialog::getText (this, tr ("Credentials (system keychain)"), prompt,
-                                              QLineEdit::Password, QString {}, &ok);
+        auto const typed = QInputDialog::getText (this, tr ("Credentials (system keychain)"), prompt,
+                                                  QLineEdit::Password, QString {}, &ok);
+        // voce 835: le chiavi senza gli spazi copiati dalla pagina web, la password com'e' scritta
+        auto const v = account == QLatin1String ("password") ? typed : nbm::uploadpolicy::cleanKey (typed);
         if (ok && !v.isEmpty ())
           {
             if (nbm::keychain::available ()) nbm::keychain::store (service, account, v);
@@ -254,6 +256,16 @@ void MainWindow::nbmSetupNewFeatures ()
         m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, on);
       });
     sub->addAction (qrz);
+    // IC8TEM-Claude (29/12, voce 835, IU8MHG): la chiave si cambia quando si vuole. Prima si richiedeva solo dopo un rifiuto nella
+    // stessa seduta: dopo un riavvio, spegnere e riaccendere la voce teneva quella sbagliata
+    auto * qrzKey = new QAction {tr ("QRZ Logbook API key…"), this};
+    qrzKey->setObjectName (QStringLiteral ("nbmActQrzKey"));
+    connect (qrzKey, &QAction::triggered, this, [this, askKey] {
+        if (QStandardPaths::isTestModeEnabled ()) return;   // mai il portachiavi vero nelle prove
+        askKey (nbm::LogUpload::service (nbm::LogUpload::Service::Qrz), "api-key", tr ("QRZ Logbook API key:"));
+        if (m_nbmLogUpload->enabled (nbm::LogUpload::Service::Qrz)) m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, true);
+      });
+    sub->addAction (qrzKey);
     auto * club = new QAction {tr ("Upload each QSO to Club Log"), this};
     club->setObjectName (QStringLiteral ("nbmActUploadClubLog"));
     club->setCheckable (true);

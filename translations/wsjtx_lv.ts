@@ -22904,6 +22904,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API atslēga…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31701,6 +31705,14 @@ PTT notiek caur CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>šī ir «Test mode» pilnvara, nekas netiek reģistrēts: izveidojiet parastu</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ noraidīja atslēgu (%1). Vajadzīga API atslēga, kas ir qrz.com sadaļā My Logbook, Settings, nevis parole. QRZ pieņem QSO tikai ar maksas XML abonementu</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ja esi pazaudējis marķieri vai atslēgu, izveido jaunu marķieri clublog.org un ievadi to sadaļā «Club Log pilnvara…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -40000,6 +40012,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Kas dzirdams Q65 un JT65 jūsu joslā, no N6NU vietnes LiveCQ.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Ievadīt vai mainīt sava QRZ.com žurnāla atslēgu.</translation>
     </message>
 </context>
 <context>

@@ -22900,6 +22900,10 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API-sleutel…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31653,6 +31657,14 @@ De PTT gaat via CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>dit is een «Test mode»-token, er wordt niets gelogd: maak een gewoon token</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ heeft de sleutel geweigerd (%1). Nodig is de API-sleutel op qrz.com onder My Logbook, Settings, niet het wachtwoord. QRZ neemt alleen QSO&apos;s aan met het betaalde XML-abonnement</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Als je het token of de sleutel kwijt bent, maak dan een nieuw token op clublog.org en vul het in bij «Club Log-token…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -36958,6 +36970,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Wie er in Q65 en JT65 op uw band wordt gehoord, van de LiveCQ-site van N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>De sleutel van je log op QRZ.com invullen of wijzigen.</translation>
     </message>
 </context>
 <context>

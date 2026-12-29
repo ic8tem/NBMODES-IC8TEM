@@ -24577,6 +24577,10 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Chiave API di QRZ Logbook…</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -34089,6 +34093,14 @@ Il PTT passa dal CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>è un token «Test mode», non registra niente: creane uno normale</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ ha rifiutato la chiave (%1). Serve la chiave API che trovi su qrz.com in My Logbook, Settings, non la password. QRZ accetta i QSO solo con l&apos;abbonamento XML a pagamento</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Se hai perso il token o la chiave, crea un token nuovo su clublog.org e mettilo in «Token di Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -43359,6 +43371,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Chi si sta sentendo in Q65 e JT65 sulla tua banda, dal sito LiveCQ di N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Scrivi o cambia la chiave del tuo log su QRZ.com.</translation>
     </message>
 </context>
 <context>

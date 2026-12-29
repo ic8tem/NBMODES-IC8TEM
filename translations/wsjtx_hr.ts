@@ -23032,6 +23032,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>API ključ za QRZ Logbook…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32004,6 +32008,14 @@ PTT ide preko CAT-a.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>ovo je «Test mode» token, ništa se ne bilježi: izradite običan</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ je odbio ključ (%1). Potreban je API ključ s qrz.com, My Logbook, Settings, a ne lozinka. QRZ prima QSO samo uz plaćenu XML pretplatu</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ako ste izgubili token ili ključ, izradite novi token na clublog.org i upišite ga u «Token za Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -40303,6 +40315,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Tko se čuje u Q65 i JT65 na tvom opsegu, sa stranice LiveCQ od N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Upišite ili promijenite ključ svojeg dnevnika na QRZ.com.</translation>
     </message>
 </context>
 <context>

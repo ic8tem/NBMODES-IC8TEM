@@ -16912,6 +16912,10 @@ Split operation is off: transmission refused</source>
         <source>LiveCQ (N6NU)…</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24006,6 +24010,14 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

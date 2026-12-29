@@ -6519,6 +6519,7 @@ A ogni QSO registrato NBMODES lo manda da solo a **QRZ Logbook** e/o a **Club Lo
 **File › Log › Caricamento del log (QRZ, Club Log)**:
 
 - **Carica ogni QSO su QRZ Logbook**;
+- **Chiave API di QRZ Logbook…** (voce 835, dalla 1.18): per scrivere o cambiare la chiave quando vuoi;
 - **Carica ogni QSO su Club Log**;
 - **Token di Club Log…** (voce 796, dalla 1.17);
 - **Manda i QSO a LoTW da solo (TQSL)** (voce 797, dalla 1.17);
@@ -6534,7 +6535,18 @@ A ogni QSO registrato NBMODES lo manda da solo a **QRZ Logbook** e/o a **Club Lo
 4. Da quel momento ogni QSO registrato parte da solo. La barra di stato dice l'esito («Caricamento del log su Club Log:
    ok»).
 
+### La chiave di QRZ.com
+
+- La chiave API **non è la password** di QRZ. Su qrz.com apri *My Logbook*, scegli il log del tuo nominativo, poi *Settings*:
+  la chiave è lì. Ogni log ha la sua.
+- Per l'invio dei QSO da un programma QRZ chiede l'**abbonamento XML** a pagamento (o superiore). Senza, rifiuta anche una chiave
+  giusta.
+- Dalla 1.18 gli spazi copiati insieme alla chiave si tolgono da soli. Con le versioni di prima copiala senza spazi davanti e
+  in fondo.
+
 ### Club Log con il token
+
+Club Log mostra il token **una volta sola**, quando lo crei. Se lo hai perso non serve ritrovarlo: creane uno nuovo.
 
 Al posto di e-mail, password e chiave API puoi usare un **token** (voce 796). Su clublog.org apri *Settings › API* e crealo
 (comincia per `cl_`), poi incollalo in **Token di Club Log…**. Sta nel portachiavi del sistema. Per toglierlo riapri la voce,

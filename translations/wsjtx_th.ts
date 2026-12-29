@@ -22897,6 +22897,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>คีย์ API ของ QRZ Logbook…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31650,6 +31654,14 @@ PTT ผ่าน CAT</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>นี่คือโทเค็น «Test mode» จะไม่บันทึกอะไร: สร้างโทเค็นแบบปกติ</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ ปฏิเสธคีย์ (%1) ต้องใช้คีย์ API จาก qrz.com ที่ My Logbook, Settings ไม่ใช่รหัสผ่าน QRZ รับ QSO เฉพาะเมื่อมีการสมัครสมาชิก XML แบบชำระเงิน</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>หากโทเค็นหรือคีย์หาย ให้สร้างโทเค็นใหม่ที่ clublog.org แล้วใส่ใน «โทเค็น Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -36952,6 +36964,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>ใครถูกได้ยินใน Q65 และ JT65 บนย่านของคุณ จากเว็บไซต์ LiveCQ ของ N6NU</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>ใส่หรือเปลี่ยนคีย์ของล็อกของคุณบน QRZ.com</translation>
     </message>
 </context>
 <context>

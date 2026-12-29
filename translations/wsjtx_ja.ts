@@ -24065,6 +24065,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook の API キー…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33149,6 +33153,14 @@ PTT は CAT 経由です。</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>これは「Test mode」トークンで、何も記録されません: 通常のトークンを作成してください</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ がキーを拒否しました (%1)。パスワードではなく、qrz.com の My Logbook、Settings にある API キーが必要です。QRZ は有料の XML 契約がある場合だけ QSO を受け付けます</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>トークンやキーを失くした場合は、clublog.org で新しいトークンを作成し、«Club Log トークン…» に入力してください</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -41439,6 +41451,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>N6NU の LiveCQ サイトから、使用中のバンドで Q65 と JT65 で聞こえている局。</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com のログのキーを入力または変更します。</translation>
     </message>
 </context>
 <context>

@@ -22897,6 +22897,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API 키…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31650,6 +31654,14 @@ PTT는 CAT를 통해 처리됩니다.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>「Test mode」 토큰이라 아무것도 기록되지 않습니다: 일반 토큰을 만드세요</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ가 키를 거부했습니다 (%1). 비밀번호가 아니라 qrz.com의 My Logbook, Settings에 있는 API 키가 필요합니다. QRZ는 유료 XML 구독이 있어야만 QSO를 받습니다</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>토큰이나 키를 잃어버렸다면 clublog.org에서 새 토큰을 만들어 «Club Log 토큰…»에 입력하세요</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -36952,6 +36964,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>N6NU의 LiveCQ 사이트에서 본, 내 밴드에서 Q65와 JT65로 들리는 국.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com 로그의 키를 입력하거나 변경합니다.</translation>
     </message>
 </context>
 <context>

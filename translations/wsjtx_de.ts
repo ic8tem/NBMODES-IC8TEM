@@ -23464,6 +23464,10 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ-Logbook-API-Schlüssel…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32455,6 +32459,14 @@ PTT erfolgt über CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>dies ist ein «Test mode»-Token, es wird nichts eingetragen: Erstellen Sie ein normales</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ hat den Schlüssel abgelehnt (%1). Nötig ist der API-Schlüssel von qrz.com unter My Logbook, Settings, nicht das Passwort. QRZ nimmt QSOs nur mit bezahltem XML-Abonnement an</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Wenn du das Token oder den Schlüssel verloren hast, erstelle auf clublog.org ein neues Token und trage es unter «Club-Log-Token…» ein</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -40749,6 +40761,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Wer gerade in Q65 und JT65 auf Ihrem Band gehört wird, von der LiveCQ-Seite von N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Den Schlüssel deines Logs auf QRZ.com eingeben oder ändern.</translation>
     </message>
 </context>
 <context>

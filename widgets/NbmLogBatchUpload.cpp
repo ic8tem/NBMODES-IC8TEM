@@ -19,7 +19,6 @@
 #include <QStandardPaths>
 #include <QTemporaryFile>
 #include <QUrl>
-#include <QUrlQuery>
 #include <memory>
 #include <tuple>
 #include "Logger.hpp"
@@ -198,7 +197,7 @@ namespace nbm
 
   void LogBatchUpload::qrz (QStringList const& records, QWidget * dialog)
   {
-    auto const key = secret (LogUpload::service (LogUpload::Service::Qrz), "api-key", tr ("QRZ Logbook API key:"), true, dialog);
+    auto const key = uploadpolicy::cleanKey (secret (LogUpload::service (LogUpload::Service::Qrz), "api-key", tr ("QRZ Logbook API key:"), true, dialog));
     if (key.isEmpty ()) {Q_EMIT finished (name (Target::Qrz), false, tr ("API key missing")); return;}
     // un INSERT per QSO, uno dopo l'altro; alla fine il conto
     auto state = std::make_shared<std::tuple<int, int, int>> (0, 0, int (records.size ()));   // ok, doppioni/errori, totale
@@ -206,14 +205,10 @@ namespace nbm
       {
         r = r.trimmed ();
         if (!r.endsWith (QStringLiteral ("<EOR>"), Qt::CaseInsensitive)) r += QStringLiteral (" <EOR>");
-        QUrlQuery q;
-        q.addQueryItem ("KEY", key);
-        q.addQueryItem ("ACTION", "INSERT");
-        q.addQueryItem ("ADIF", r);
         QNetworkRequest req {QUrl {"https://logbook.qrz.com/api"}};
         req.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
         req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
-        auto * reply = nam_->post (req, q.query (QUrl::FullyEncoded).toUtf8 ());
+        auto * reply = nam_->post (req, uploadpolicy::formBody ({{"KEY", key}, {"ACTION", "INSERT"}, {"ADIF", r}}));   // voce 835
         connect (reply, &QNetworkReply::finished, this, [this, reply, state] {
             reply->deleteLater ();
             auto const body = QString::fromUtf8 (reply->readAll ());
@@ -248,12 +243,10 @@ namespace nbm
           r.replace (QStringLiteral ("<EOR>"), field ("APP_EQSL_QTH_NICKNAME", nick) + QStringLiteral ("<EOR>"), Qt::CaseInsensitive);
         recs << r;
       }
-    QUrlQuery q;
-    q.addQueryItem ("ADIFData", adif (recs, field ("EQSL_USER", user) + field ("EQSL_PSWD", pass)));
     QNetworkRequest req {QUrl {"https://www.eqsl.cc/qslcard/ImportADIF.cfm"}};
     req.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
-    auto * reply = nam_->post (req, q.query (QUrl::FullyEncoded).toUtf8 ());
+    auto * reply = nam_->post (req, uploadpolicy::formBody ({{"ADIFData", adif (recs, field ("EQSL_USER", user) + field ("EQSL_PSWD", pass))}}));
     connect (reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater ();
         int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();

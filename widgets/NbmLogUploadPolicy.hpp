@@ -19,6 +19,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QString>
+#include <QList>
+#include <QPair>
+#include <QUrl>
 #include <QtGlobal>
 #include <algorithm>
 
@@ -119,13 +122,44 @@ namespace nbm
       return Outcome::Stop;
     }
 
+    // IC8TEM-Claude (29/12, voce 835, IU8MHG: «su QRZ l'ho copiata, gliel'ho messa e mi dice che no»): una chiave copiata dalla
+    // pagina web si porta dietro spazi e caratteri invisibili, che nella casella coperta non si vedono, e il servizio la rifiuta
+    inline QString cleanKey (QString const& key)
+    {
+      QString out;
+      for (auto const c : key) if (c.unicode () > 32 && c.unicode () < 127) out += c;
+      return out;
+    }
+
+    // Corpo del modulo. Con QUrlQuery il «+» partiva com'e', e per chi lo riceve vuol dire spazio: password con un «+» sempre
+    // sbagliata, e nell'ADIF il rapporto +05 arrivava « 05»
+    inline QByteArray formBody (QList<QPair<QString, QString>> const& fields)
+    {
+      QByteArray out;
+      for (auto const& f : fields)
+        {
+          if (!out.isEmpty ()) out += '&';
+          out += QUrl::toPercentEncoding (f.first) + '=' + QUrl::toPercentEncoding (f.second);
+        }
+      return out;
+    }
+
+    // «RESULT=FAIL&REASON=...»: il motivo da solo, se c'e'
+    inline QString qrzReason (QString const& body)
+    {
+      int const at = body.indexOf (QStringLiteral ("REASON="));
+      return at < 0 ? body : QUrl::fromPercentEncoding (body.mid (at + 7).section ('&', 0, 0).toUtf8 ()).trimmed ();
+    }
+
     // QRZ Logbook (risponde 200 con RESULT=...): AUTH = chiave rifiutata
     inline Outcome qrzOutcome (int http, QString const& body)
     {
       // chiave sbagliata: QRZ risponde RESULT=AUTH oppure RESULT=FAIL&REASON=invalid api key
       if (http == 403 || body.contains (QStringLiteral ("RESULT=AUTH"))
           || body.contains (QStringLiteral ("api key"), Qt::CaseInsensitive)
-          || body.contains (QStringLiteral ("invalid key"), Qt::CaseInsensitive))
+          || body.contains (QStringLiteral ("invalid key"), Qt::CaseInsensitive)
+          // voce 835: senza l'abbonamento XML QRZ non accetta QSO. Non e' colpa del QSO: ci si ferma, non lo si toglie dalla coda
+          || (!body.contains (QStringLiteral ("RESULT=OK")) && body.contains (QStringLiteral ("subscri"), Qt::CaseInsensitive)))
         return Outcome::CredentialsRefused;
       if (body.contains (QStringLiteral ("RESULT=OK")) || body.contains (QStringLiteral ("RESULT=REPLACE"))
           || body.contains (QStringLiteral ("duplicate"), Qt::CaseInsensitive))

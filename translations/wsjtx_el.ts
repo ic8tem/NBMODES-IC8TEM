@@ -22900,6 +22900,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Κλειδί API QRZ Logbook…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31653,6 +31657,14 @@ The PTT goes through CAT.</source>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>αυτό είναι token «Test mode», δεν καταγράφεται τίποτα: δημιουργήστε ένα κανονικό</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>Το QRZ απέρριψε το κλειδί (%1). Χρειάζεται το κλειδί API από το qrz.com, My Logbook, Settings, όχι ο κωδικός πρόσβασης. Το QRZ δέχεται QSO μόνο με τη συνδρομή XML επί πληρωμή</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Αν χάσατε το token ή το κλειδί, δημιουργήστε νέο token στο clublog.org και γράψτε το στο «Token του Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -36958,6 +36970,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Ποιοι ακούγονται σε Q65 και JT65 στην μπάντα σας, από τον ιστότοπο LiveCQ του N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Γράψτε ή αλλάξτε το κλειδί του log σας στο QRZ.com.</translation>
     </message>
 </context>
 <context>

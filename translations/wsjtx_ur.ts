@@ -22900,6 +22900,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API کلید…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31653,6 +31657,14 @@ PTT بذریعہ CAT جاتا ہے۔</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>یہ «Test mode» ٹوکن ہے، کچھ درج نہیں ہوتا: ایک عام ٹوکن بنائیں</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ نے کلید مسترد کر دی (%1)۔ پاس ورڈ نہیں، qrz.com پر My Logbook, Settings میں موجود API کلید درکار ہے۔ QRZ صرف ادا شدہ XML رکنیت کے ساتھ QSO قبول کرتا ہے</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>اگر ٹوکن یا کلید گم ہو گئی ہے تو clublog.org پر نیا ٹوکن بنائیں اور اسے «Club Log ٹوکن…» میں لکھیں</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -36958,6 +36970,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>آپ کے بینڈ پر Q65 اور JT65 میں کون سنا جا رہا ہے، N6NU کی LiveCQ سائٹ سے۔</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com پر اپنے لاگ کی کلید لکھیں یا بدلیں۔</translation>
     </message>
 </context>
 <context>

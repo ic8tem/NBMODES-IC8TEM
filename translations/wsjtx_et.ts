@@ -23029,6 +23029,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbooki API-võti…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -32013,6 +32017,14 @@ PTT käib CAT kaudu.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>see on «Test mode» token, midagi ei logita: loo tavaline</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ lükkas võtme tagasi (%1). Vaja on API-võtit, mis on qrz.com lehel My Logbook, Settings, mitte parooli. QRZ võtab QSO-sid vastu ainult tasulise XML-tellimusega</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Kui token või võti on kadunud, loo clublog.org lehel uus token ja sisesta see kohta «Club Logi token…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -40308,6 +40320,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Keda sinu lainealal Q65-s ja JT65-s kuuldakse, N6NU LiveCQ saidilt.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Sisesta või muuda oma QRZ.com logi võtit.</translation>
     </message>
 </context>
 <context>

@@ -69,6 +69,7 @@ namespace nbm
         {"nbmActOtherAdif", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses the log of another program for worked before."), nullptr, false, false},
         {"nbmMenuLogUpload", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sends each QSO to the online logs by itself. Needs the Internet."), nullptr, false, false},
         {"nbmActUploadQrz", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook."), nullptr, false, false},
+        {"nbmActQrzKey", QT_TRANSLATE_NOOP ("NbmMenuTips", "Enter or change the key of your logbook on QRZ.com."), nullptr, false, false},   // voce 835
         {"nbmActUploadClubLog", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to Club Log. Needs your Club Log login."), nullptr, false, false},
         {"nbmActClubLogToken", QT_TRANSLATE_NOOP ("NbmMenuTips", "The token you create in Club Log: it replaces e-mail, password and API key."), nullptr, false, false},   // voce 796
         {"nbmActUploadLotw", QT_TRANSLATE_NOOP ("NbmMenuTips", "TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails."), nullptr, false, false},   // voce 797

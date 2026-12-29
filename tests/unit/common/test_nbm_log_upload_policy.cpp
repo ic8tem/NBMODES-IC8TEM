@@ -50,6 +50,13 @@ private Q_SLOTS:
     QCOMPARE (qrzOutcome (403, QString {}), Outcome::CredentialsRefused);
     // chiave sbagliata anche come FAIL (revisione): stop, non un QSO rifiutato dopo l'altro
     QCOMPARE (qrzOutcome (200, QStringLiteral ("RESULT=FAIL&REASON=invalid api key")), Outcome::CredentialsRefused);
+    // voce 835
+    QCOMPARE (qrzOutcome (200, QStringLiteral ("RESULT=FAIL&REASON=XML Subscription required")), Outcome::CredentialsRefused);
+    QCOMPARE (qrzReason (QStringLiteral ("STATUS=FAIL&REASON=invalid api key N0AAA&EXTENDED=")), QStringLiteral ("invalid api key N0AAA"));
+    QCOMPARE (qrzReason (QStringLiteral ("Forbidden")), QStringLiteral ("Forbidden"));
+    QCOMPARE (cleanKey (QString {" 12AB-34CD"} + QChar {0x200b} + QChar {0xa0} + QStringLiteral ("-56EF \r\n")), QStringLiteral ("12AB-34CD-56EF"));
+    QCOMPARE (formBody ({{"password", "a+b%41&c d"}, {"adif", "<RST_SENT:3>+05"}}),
+              QByteArray {"password=a%2Bb%2541%26c%20d&adif=%3CRST_SENT%3A3%3E%2B05"});
   }
 
   // revisione: tanti rifiuti di fila = impostazione sbagliata (nominativo): stop invece di svuotare la coda

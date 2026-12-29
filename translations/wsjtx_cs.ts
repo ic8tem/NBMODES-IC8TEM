@@ -22903,6 +22903,10 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>LiveCQ (N6NU)…</source>
         <translation>LiveCQ (N6NU)…</translation>
     </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Klíč API QRZ Logbook…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -31656,6 +31660,14 @@ PTT jde přes CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>toto je token „Test mode“, nic nezaznamená: vytvořte běžný</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ odmítl klíč (%1). Je potřeba API klíč z qrz.com, My Logbook, Settings, ne heslo. QRZ přijímá QSO jen s placeným předplatným XML</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Pokud jste token nebo klíč ztratili, vytvořte na clublog.org nový token a zadejte ho v «Token Club Logu…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -36964,6 +36976,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
         <translation>Kdo je slyšet v Q65 a JT65 na vašem pásmu, ze stránky LiveCQ od N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Zadat nebo změnit klíč svého logu na QRZ.com.</translation>
     </message>
 </context>
 <context>
