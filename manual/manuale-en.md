@@ -5592,6 +5592,9 @@ centre, at 384 kS/s up to 146 kHz. At 96 kS/s it must be on the centre.
 - **QMAP**: with NBMODES in **Q65**, the stations appear in *Accessories › Windows › Active Stations*; a click takes the
   radio to the station, even if you typed the transverter only here. The spots to PSK Reporter have the frequency of the I/Q, even if the radio is on another band. Q65 is
   off by default: enable it in *Settings › General › Modes not yet tested on the air*.
+- **QMAP, narrow signals (from 1.18).** When a Q65-60C, D, E or Q65-30C, D signal is not decoded, QMAP tries it again by itself
+  looking for a narrow, almost steady tone. In simulation about 980 signals are decoded instead of 768, with none lost. It has not
+  been tested on the air yet. There is nothing to switch on.
 - **MAP65** sends nothing back to NBMODES: read its lines in its own windows.
 
 ### Level

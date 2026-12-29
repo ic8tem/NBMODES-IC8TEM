@@ -6284,6 +6284,9 @@ kS/s fino a 146 kHz. A 96 kS/s deve stare sul centro.
 - **QMAP**: con NBMODES nel modo **Q65** le stazioni compaiono in *Accessori › Finestre › Stazioni Attive*; un clic porta la
   radio sulla stazione, anche se il transverter l'hai scritto solo qui. Gli spot a PSK Reporter hanno la frequenza dell'I/Q, anche se la radio è su un'altra banda. Il Q65 è
   spento di serie: si accende in *Impostazioni › Generale › Modi non ancora collaudati in aria*.
+- **QMAP, segnali stretti (dalla 1.18).** Quando un segnale Q65-60C, D, E o Q65-30C, D non si legge, QMAP lo riprova da solo
+  cercando un tono stretto, quasi fermo. In simulazione si leggono circa 980 segnali invece di 768, senza perderne nessuno. In aria
+  non è ancora stato provato. Non c'è niente da accendere.
 - **MAP65** non rimanda niente a NBMODES: le sue righe si leggono nelle sue finestre.
 
 ### Livello

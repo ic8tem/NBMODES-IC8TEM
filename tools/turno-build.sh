@@ -96,6 +96,9 @@ tocca_a_me () {
 avvisato=""
 while :; do
   : > "$T"
+  # IC8TEM-Claude (29/12): PAUSA-BUILD ferma le partenze nuove mentre di notte si misura (voce 795); oltre 9 ore non conta piu'
+  M=$(stat -c %Y "$B/PAUSA-BUILD" 2>/dev/null)
+  if [ -n "$M" ] && [ $(( $(date +%s) - M )) -lt 32400 ]; then sleep 60; continue; fi
   # spazio libero sul disco della cartella comune, in MB (df -BG arrotonda per eccesso: 7,1 GB diventano 8)
   free=$(df -BM --output=avail "$B" 2>/dev/null | tail -n 1 | tr -dc '0-9')
   if [ -n "$free" ] && [ "$free" -lt $(( MIN_GB * 1024 )) ]; then
