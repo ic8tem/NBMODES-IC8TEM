@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Per la 1.18.0
+
+- **[SCRITTA il 29/12, mai provata su GitHub] 816**, distribuzioni come la tabella di YAEC (IC8TEM: «per la 1.18 voglio queste distribuzioni»). Resta: 1) il sì di IC8TEM al ramo di prova `prova-distribuzioni` e le correzioni che ne escono; 2) nelle note della 1.18 le sezioni di `docs/bozze/note-1180-pacchetti.md`; 3) secondo gruppo (ARMv7, i686, Alpine) e repository APT per ARM64, da decidere. Studio: `docs/STUDIO-DISTRIBUZIONI-816.md`.
+
 ## Per la 1.17.0
 
 - **[FATTA il 29/12, da provare su un PC vero da 4 GB e sul Mac] 809**, ottimizzazione prima della 1.17.0 (IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»). ctest completo: un solo rosso, quello noto (`test_wsjtx_space_linux_1600x900`). Resta: copiare `docs/bozze/ottimizzazioni-1.17.0.html` e `.en.html` nel sito alla pubblicazione; la FFTW con NEON (`docs/STUDIO-MAC-809.md`) è fuori dalla 1.17.0 finché manca il confronto sul Mac.
