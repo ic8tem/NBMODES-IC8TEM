@@ -4,7 +4,7 @@
 <p>La regola è una: <strong>non perdere decodifiche per risparmiare</strong>. Dove qualche riga si perde, è scritto nella tabella.</p>
 <h2>CPU: fare i conti una volta sola</h2>
 <p>Il display del meteor scatter rifaceva a ogni passo conti già fatti e ridisegnava tutto il pannello. Ora calcola le colonne una volta e disegna solo la striscia nuova. In JT6M non gira più in sottofondo il decoder MSK144, che lì non serviva.</p>
-<p>Nella 1.13.0 ho tolto dal motore MSHV conti ripetuti e copie inutili: su 40 registrazioni FT8 trova le stesse 916 righe con il 31% di CPU in meno. Il motore Decodium, in Automatico, si spegne quando trova meno del 3% delle righe.</p>
+<p>Nella 1.13.0 ho tolto dal motore MSHV conti ripetuti e copie inutili: su 40 registrazioni FT8 trova le stesse 916 righe con il 31% di CPU in meno.</p>
 <p>Nella 1.17.0 il motore MSHV si prepara senza fermare la finestra: prima, alla prima decodifica tardiva, restava bloccata per 0,4 secondi. Anche la correzione degli errori di FT8 e FT4 fa meno conti, con le stesse righe.</p>
 <table>
 <tr><th>Versione</th><th>Cosa</th><th>Prima → dopo</th></tr>
@@ -16,7 +16,7 @@
 <tr><td>1.12.0</td><td>File per il decoder, riscritti solo se cambiano</td><td>−88% del tempo</td></tr>
 <tr><td>1.12.0</td><td>Timer del decoder</td><td>−93% a chiamata</td></tr>
 <tr><td>1.13.0</td><td>Motore MSHV in FT8, stesse righe trovate</td><td>55,0 → 38,2 s (−31%)</td></tr>
-<tr><td>1.13.0</td><td>Decodium spento da solo se non contribuisce</td><td>−95% del suo tempo, 0,2% di righe perse</td></tr>
+<tr><td>1.13.0</td><td>Decodium spento da solo se non contribuisce (tolto nella 1.14.0)</td><td>−95% del suo tempo, 0,2% di righe perse</td></tr>
 <tr><td>1.13.0</td><td>Riga nuova con Attività di banda piena</td><td>8,8 → 0,9 ms</td></tr>
 <tr><td>1.13.0</td><td>Avvio del programma</td><td>20,4 → 15,6 s di CPU</td></tr>
 <tr><td>1.14.0</td><td>Decoder FT8 con 2 thread, stesse righe trovate</td><td>4,78 → 1,88 s (−61%)</td></tr>
@@ -62,7 +62,7 @@
 <li><strong>Memoria impegnata</strong> è quella che il sistema riserva al programma. Dove è scritto «impegnata», la RAM davvero in uso è rimasta quasi uguale.</li>
 <li><strong>PC di prova.</strong> Le misure sono fatte su un Intel i7-7700, spesso limitato a 2 core e carico di altri lavori: conta il rapporto fra prima e dopo, non il numero in sé. Su un vero PC con Windows 7 e 4 GB non sono ancora state fatte.</li>
 <li><strong>Un costo in più.</strong> Dalla 1.11.0 si decodifica fino a 4000 Hz, con circa l'11% di CPU in più in FT8. Se il PC non ce la fa, NBMODES torna da solo a 3000 Hz.</li>
-<li><strong>Decodium</strong> è solo nei pacchetti per Windows.</li>
+<li><strong>Decodium</strong>: dalla 1.14.0 non è più usato in FT8 e FT4.</li>
 </ul>
 <h2>Prova sul tuo PC</h2>
 <p>Se usi NBMODES su un PC vecchio, la tua misura vale più delle mie. Guarda <strong>Aiuto › Risorse (RAM e CPU)</strong> e scrivimi a <a href="mailto:ic8tem@gmail.com">ic8tem@gmail.com</a> che processore, quanta RAM e che sistema hai.</p>

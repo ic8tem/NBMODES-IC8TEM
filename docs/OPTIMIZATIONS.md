@@ -16,7 +16,7 @@ NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. The
 | 1.12.0 | Decoder files, rewritten only when they change | −88% of the time |
 | 1.12.0 | Decoder timer | −93% per call |
 | 1.13.0 | MSHV engine in FT8, same lines found | 55.0 → 38.2 s (−31%) |
-| 1.13.0 | Decodium turned off by itself when it adds nothing | −95% of its time, 0.2% of lines lost |
+| 1.13.0 | Decodium turned off by itself when it adds nothing (removed in 1.14.0) | −95% of its time, 0.2% of lines lost |
 | 1.13.0 | New line with a full Band Activity panel | 8.8 → 0.9 ms |
 | 1.13.0 | Program start-up | 20.4 → 15.6 s of CPU |
 | 1.14.0 | FT8 decoder with 2 threads, same lines found | 4.78 → 1.88 s (−61%) |
@@ -60,4 +60,4 @@ NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2 cores. The
 - **Committed memory** is what the system reserves for the program. Where the table says "committed", the RAM actually in use stayed almost the same.
 - **Test PC.** Measured on an Intel i7-7700, often limited to 2 cores and busy with other work: the ratio between before and after matters, not the number itself. They have not yet been repeated on a real Windows 7 PC with 4 GB.
 - **One extra cost.** Since 1.11.0 decoding goes up to 4000 Hz, with about 11% more CPU in FT8. If the PC cannot keep up, NBMODES goes back to 3000 Hz by itself.
-- **Decodium** is only in the Windows packages.
+- **Decodium**: no longer used in FT8 and FT4 since 1.14.0.
