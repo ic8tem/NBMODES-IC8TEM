@@ -47,7 +47,7 @@ Il repository è pubblico: i minuti sono gratis. Il limite è di 20 lavori insie
 | Linux | 12-21 min | 18-19 min le due architetture insieme, più 1 min di prove |
 | Arch | 12-20 min | x86_64 14 min, ARM64 29 min, insieme |
 
-In tutto circa 8 ore di macchina per versione, contro circa 6 e mezza. La release aspetta comunque Windows 64 bit, quindi l'attesa non cambia. I pacchetti Linux nuovi pesano circa 590 MB in tutto.
+In tutto circa 7 ore di macchina per versione, contro circa 6 (somma dei lavori, col Mac ai tempi del 25/12). La release aspetta comunque Windows 64 bit, quindi l'attesa non cambia. I pacchetti Linux nuovi pesano circa 590 MB in tutto.
 
 ## Da sapere
 
