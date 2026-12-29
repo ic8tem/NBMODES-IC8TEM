@@ -643,10 +643,9 @@ QSOs of the session, Auto CQ and listening.</li>
 </ul>
 <div class="float">
 <img src="wp-img/caccia-opzioni.png" width="420"
-alt="The Hunt W&amp;P+ options (⚙). In the picture «When I call CQ, answer everyone» is on for the test: by default it is off (Italian interface)." />
-<div class="figcaption">The Hunt W&amp;P+ options (⚙). In the picture
-«When I call CQ, answer everyone» is on for the test: by default it is
-off (Italian interface).</div>
+alt="The Hunt W&amp;P+ options (⚙), Italian interface." />
+<div class="figcaption">The Hunt W&amp;P+ options (⚙), Italian
+interface.</div>
 </div>
 <table>
 <colgroup>
@@ -685,6 +684,25 @@ the line); the queue comes before everything. Click the callsign in the
 <td><strong>New grid / new band</strong></td>
 <td>on</td>
 <td>calls new grids on the band and callsigns new on the band</td>
+</tr>
+<tr>
+<td><strong>US state: never worked / new on the band</strong> (from
+1.17.0)</td>
+<td>off</td>
+<td>calls stations in a US state you have never worked, or not yet on
+this band</td>
+</tr>
+<tr>
+<td><strong>Grid: never worked / new on the band</strong> (from
+1.17.0)</td>
+<td>off</td>
+<td>the same for grids (JN63)</td>
+</tr>
+<tr>
+<td><strong>only these</strong> (states and grids, from 1.17.0)</td>
+<td>empty</td>
+<td>the Hunt calls only stations in the states or grids written
+here</td>
 </tr>
 <tr>
 <td><strong>Farthest first</strong></td>
@@ -786,6 +804,45 @@ itself</strong></td>
 </tr>
 </tbody>
 </table>
+<h3 id="hunting-us-states-grids-or-one-callsign-from-1.17.0"><a name="hunting-us-states-grids-or-one-callsign-from-1.17.0"></a><span
+class="header-section-number">6.3.1</span> Hunting US states, grids or
+one callsign (from 1.17.0)</h3>
+<p>Asked for by Davide, IZ8ESX. The state and grid boxes are off by
+default; <strong>New grid / new band</strong> works as before.</p>
+<ul>
+<li><strong>Every new state</strong>: tick <strong>US state › never
+worked</strong>. To work them again on every band, also tick <strong>new
+on the band</strong>.</li>
+<li><strong>Only certain states or grids</strong>: write them in
+<strong>only these</strong>, separated by commas (<code>WY, ND</code> or
+<code>JN63, KM71</code>), and press Enter. From then on the Hunt calls
+only stations in those states or grids, new DXCCs included. With a box
+of the same row ticked it calls for that reason only while the state or
+grid is new; with the boxes off it calls everyone who is there and whom
+you have not worked on the band yet. To hunt everything again, empty the
+fields.</li>
+<li><strong>If you want only new states or grids</strong>, untick
+<strong>New grid / new band</strong>: it is on by default and calls
+every callsign that is new on the band.</li>
+<li><strong>One callsign</strong>: with the Hunt on, <strong>Ctrl+double
+click</strong> on its line puts it in the <strong>priority
+queue</strong>, which comes before everything and ignores the lists. The
+Hunt calls it when it calls CQ and removes it from the queue once the
+QSO is logged. To be told about a callsign not heard yet, use
+<strong>Wanted</strong>.</li>
+</ul>
+<p>The state comes from the locator, as in the log, and only counts for
+US stations; Alaska (AK) and Hawaii (HI) are states like the others. If
+the grid lies in more than one state (EM28 is half Kansas, half
+Missouri) the state is not certain and the Hunt does not call for that
+reason. Eleven codes have no grid entirely of their own and so cannot be
+hunted as a state: CT, DC, DE, IN, MA, MD, MS, NH, NJ, VT, WV. For those
+write the grids (for example <code>FM29, FN20</code> for New Jersey).
+«New» means the same as the new state and new grid colors in Band
+Activity, including the «per mode» choice of the notifications.</p>
+<p>Order: queue, who calls me, new DXCC, new state or grid, list,
+everything else. Minimum SNR, continents, filters, limits and «never
+twice on the band» apply as always.</p>
 <p>Fixed rules of the Hunt: never the same station twice on the band
 (except «answer everyone» for who calls you); it never turns back on a
 TX stopped by Halt, watchdog or an error; if you are calling a station

@@ -6200,6 +6200,28 @@ If the logging program must read the frequency while NBMODES controls the radio,
 
 With a splitter, **«CAT: missing replies»** may appear while transmitting: the radio does not answer the power and SWR readings, and the text says how many replies meant for another program arrived on the same port. Frequency and PTT keep working, but the solution is the rigctld server. If the warning does not mention another program, check the CAT cable and the radio's CAT settings.
 
+### The radio moves by itself (since 1.17.0)
+
+NBMODES checks that the radio stays on the frequency it asked for. If the radio moves although neither you nor NBMODES asked for it, the window **«The radio moved by itself»** appears, with the frequency before and after. The tuning knob is yours: turning it does not trigger the warning.
+
+**When it triggers:**
+
+- the SDR driver took the radio to the SDR frequency: once is enough;
+- the radio runs away three times, with the same jump, right after a command from NBMODES;
+- the radio bounces several times between two bands within a few seconds.
+
+**What NBMODES does:** it stops the transmission, the Hunt and the other automatic functions. If the SDR driver is to blame, it stops moving the SDR (also at the next starts, with that driver) and, when it can, brings the radio back to the right frequency. Then it saves the support package and writes where it is.
+
+**The buttons:**
+
+- **Report…** opens an e-mail to IC8TEM, already written: attach the package and send it yourself. NBMODES sends nothing on its own.
+- **Back to … MHz** takes the radio back to where it was.
+- **Do not stop me again** switches this check off until NBMODES is closed. Use it if another program of yours moves the radio. It is not there when the SDR driver is to blame.
+
+**What to check:** if another program controls the radio, close it or connect it to the rigctld server. If the SDR driver moves it, switch off **Dual listening SDR + radio**.
+
+> If the driver has already moved the radio before NBMODES reads its frequency for the first time, the warning comes only at the next move.
+
 ### Band not accepted by the radio
 
 If you choose a band that the radio does not have (for example 144 MHz on an HF-only rig) the small window **«Band not accepted by the radio»** appears; it does not block the rest. It says which frequency was refused and offers: **Back to … MHz** (the last accepted frequency), **Retry … MHz**, **Radio settings** and **Close**. You can also change band straight away: radio control starts again by itself with the new frequency. If you use a transverter, put the offset in **Settings › Frequencies** (see «Settings»).

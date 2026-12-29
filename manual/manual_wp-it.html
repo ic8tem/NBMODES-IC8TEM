@@ -666,10 +666,8 @@ QSO della sessione, l’Auto CQ e l’ascolto.</li>
 </ul>
 <div class="float">
 <img src="wp-img/caccia-opzioni.png" width="420"
-alt="Le opzioni della Caccia W&amp;P+ (⚙). Nella foto «Quando chiamo CQ, rispondi a tutti» è accesa per la prova: di serie è spenta." />
-<div class="figcaption">Le opzioni della Caccia W&amp;P+ (⚙). Nella foto
-«Quando chiamo CQ, rispondi a tutti» è accesa per la prova: di serie è
-spenta.</div>
+alt="Le opzioni della Caccia W&amp;P+ (⚙)." />
+<div class="figcaption">Le opzioni della Caccia W&amp;P+ (⚙).</div>
 </div>
 <table>
 <colgroup>
@@ -710,6 +708,25 @@ toglierlo</td>
 <td>acceso</td>
 <td>chiama i quadrati nuovi sulla banda e i nominativi nuovi sulla
 banda</td>
+</tr>
+<tr>
+<td><strong>Stato USA: mai lavorato / nuovo sulla banda</strong> (dalla
+1.17.0)</td>
+<td>spenti</td>
+<td>chiama le stazioni di uno stato USA che non hai mai lavorato, o non
+ancora su questa banda</td>
+</tr>
+<tr>
+<td><strong>Quadrato: mai lavorato / nuovo sulla banda</strong> (dalla
+1.17.0)</td>
+<td>spenti</td>
+<td>lo stesso per i quadrati (JN63)</td>
+</tr>
+<tr>
+<td><strong>solo questi</strong> (stati e quadrati, dalla 1.17.0)</td>
+<td>vuoti</td>
+<td>la Caccia chiama solo chi sta negli stati o nei quadrati scritti
+qui</td>
 </tr>
 <tr>
 <td><strong>Prima il più lontano</strong></td>
@@ -808,6 +825,48 @@ calando</strong></td>
 </tr>
 </tbody>
 </table>
+<h3
+id="cacciare-stati-usa-quadrati-o-un-nominativo-preciso-dalla-1.17.0"><a name="cacciare-stati-usa-quadrati-o-un-nominativo-preciso-dalla-1.17.0"></a><span
+class="header-section-number">6.3.1</span> Cacciare stati USA, quadrati
+o un nominativo preciso (dalla 1.17.0)</h3>
+<p>Chiesto da Davide, IZ8ESX. Le caselle degli stati e dei quadrati sono
+spente di serie; <strong>Nuovo quadrato / nuova banda</strong> funziona
+come prima.</p>
+<ul>
+<li><strong>Tutti gli stati nuovi</strong>: spunta <strong>Stato USA ›
+mai lavorato</strong>. Per rifarli su ogni banda spunta anche
+<strong>nuovo sulla banda</strong>.</li>
+<li><strong>Solo certi stati o quadrati</strong>: scrivili in
+<strong>solo questi</strong>, separati da virgole (<code>WY, ND</code>
+oppure <code>JN63, KM71</code>), e premi Invio. Da quel momento la
+Caccia chiama solo stazioni di quegli stati o quadrati, anche per i DXCC
+nuovi. Con una casella della stessa riga accesa chiama per quel motivo
+solo finché lo stato o il quadrato è nuovo; con le caselle spente chiama
+tutti quelli che stanno lì e che non hai già lavorato sulla banda. Per
+tornare a cacciare tutto svuota i campi.</li>
+<li><strong>Se vuoi solo stati o quadrati nuovi</strong>, togli la
+spunta a <strong>Nuovo quadrato / nuova banda</strong>: di serie è
+accesa e chiama ogni nominativo nuovo sulla banda.</li>
+<li><strong>Un nominativo preciso</strong>: a Caccia accesa,
+<strong>Ctrl+doppio clic</strong> sulla sua riga lo mette nella
+<strong>coda di priorità</strong>, che passa davanti a tutto e non
+guarda gli elenchi. La Caccia lo chiama quando fa CQ e, a QSO
+registrato, lo toglie dalla coda. Per farti segnalare un nominativo che
+non si è ancora sentito usa i <strong>Ricercati</strong>.</li>
+</ul>
+<p>Lo stato si ricava dal locatore, come nel log, e vale solo per le
+stazioni USA; Alaska (AK) e Hawaii (HI) sono stati come gli altri. Se il
+quadrato cade in più stati (EM28 è a metà fra Kansas e Missouri) lo
+stato non è sicuro e la Caccia non chiama per quel motivo. Undici sigle
+non hanno nessun quadrato tutto loro e quindi non si possono cacciare
+come stato: CT, DC, DE, IN, MA, MD, MS, NH, NJ, VT, WV. Per quelle
+scrivi i quadrati (per esempio <code>FM29, FN20</code> per il New
+Jersey). «Nuovo» vuol dire la stessa cosa dei colori dello stato nuovo e
+del quadrato nuovo in Attività di banda, compresa la scelta «per modo»
+delle notifiche.</p>
+<p>Ordine: coda, chi mi chiama, DXCC nuovo, stato o quadrato nuovo,
+elenco, tutto il resto. SNR minimo, continenti, filtri, limiti e «mai
+due volte sulla banda» valgono come sempre.</p>
 <p>Regole fisse della Caccia: mai due volte la stessa stazione sulla
 banda (salvo «rispondi a tutti» per chi ti chiama); non riaccende mai
 una TX fermata da Halt, watchdog o errore; se stai chiamando tu una

@@ -197,7 +197,7 @@ La **Caccia W&P+** (idee dei fork di WSJT-Z, riscritte) è il W&P «sempre acces
 - Le opzioni: pulsante **⚙** accanto, oppure **☰ › Automatismi › Opzioni Caccia W&P+…**.
 - Mentre è accesa, una riga di stato dice il bersaglio, il criterio, i QSO della sessione, l'Auto CQ e l'ascolto.
 
-![Le opzioni della Caccia W&P+ (⚙). Nella foto «Quando chiamo CQ, rispondi a tutti» è accesa per la prova: di serie è spenta.](wp-img/caccia-opzioni.png){width=420}
+![Le opzioni della Caccia W&P+ (⚙).](wp-img/caccia-opzioni.png){width=420}
 
 | Opzione | Di serie | Che cosa fa |
 |---|---|---|

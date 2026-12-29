@@ -197,7 +197,7 @@ With the **Remove an entry from the Wanted list when its QSO is logged** box (*o
 - Options: the **⚙** button next to it, or **☰ › Automation › Hunt W&P+ options…**.
 - While it is on, a status line shows the target, the criterion, the QSOs of the session, Auto CQ and listening.
 
-![The Hunt W&P+ options (⚙). In the picture «When I call CQ, answer everyone» is on for the test: by default it is off (Italian interface).](wp-img/caccia-opzioni.png){width=420}
+![The Hunt W&P+ options (⚙), Italian interface.](wp-img/caccia-opzioni.png){width=420}
 
 | Option | Default | What it does |
 |---|---|---|

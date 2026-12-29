@@ -6935,6 +6935,28 @@ Se il programma di log deve leggere la frequenza mentre NBMODES comanda la radio
 
 Con un ripartitore, in trasmissione può comparire **«CAT: risposte mancanti»**: la radio non risponde alle letture di potenza e ROS, e il testo dice quante risposte destinate a un altro programma sono arrivate sulla stessa porta. Frequenza e PTT continuano a funzionare, ma la soluzione è il server rigctld. Se l'avviso non parla di un altro programma, controlla il cavo CAT e le impostazioni CAT della radio.
 
+### La radio si sposta da sola (dalla 1.17.0)
+
+NBMODES controlla che la radio stia sulla frequenza che le ha chiesto. Se la radio si sposta senza che né tu né NBMODES lo abbiate chiesto, compare la finestra **«La radio si è spostata da sola»**, con la frequenza di prima e quella di dopo. La manopola resta tua: girarla non fa scattare l'avviso.
+
+**Quando scatta:**
+
+- il driver dell'SDR ha portato la radio sulla frequenza dell'SDR: basta una volta;
+- la radio scappa per tre volte, con lo stesso salto, subito dopo un comando di NBMODES;
+- la radio rimbalza più volte da una banda all'altra in pochi secondi.
+
+**Cosa fa NBMODES:** ferma la trasmissione, la Caccia e gli altri automatismi. Se la colpa è del driver dell'SDR, smette di spostare l'SDR (anche ai prossimi avvii, con quel driver) e, quando può, riporta la radio sulla frequenza giusta. Poi salva il pacchetto per l'assistenza e scrive dove si trova.
+
+**I pulsanti:**
+
+- **Segnala…** apre un'e-mail già scritta per IC8TEM: allega il pacchetto e spediscila tu. NBMODES non manda niente da solo.
+- **Torna a … MHz** riporta la radio dov'era.
+- **Non fermarmi più** spegne questo controllo fino alla chiusura di NBMODES. Usalo se è un altro tuo programma a spostare la radio. Non c'è quando la colpa è del driver dell'SDR.
+
+**Cosa controllare:** se un altro programma comanda la radio, chiudilo o collegalo al server rigctld. Se la sposta il driver dell'SDR, spegni il **Doppio ascolto SDR + radio**.
+
+> Se il driver ha già spostato la radio prima che NBMODES ne legga la frequenza la prima volta, l'avviso arriva solo allo spostamento dopo.
+
 ### Banda non accettata dalla radio
 
 Se scegli una banda che la radio non ha (per esempio i 144 MHz su un apparato solo HF) compare la finestrella **«Banda non accettata dalla radio»**, che non blocca il resto. Dice quale frequenza è stata rifiutata e offre: **Torna a … MHz** (l'ultima frequenza accettata), **Riprova … MHz**, **Impostazioni radio** e **Chiudi**. Puoi anche cambiare subito banda: il controllo della radio riparte da solo con la nuova frequenza. Se usi un transverter, metti l'offset in **Impostazioni › Frequenze** (vedi «Impostazioni»).
