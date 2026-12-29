@@ -341,6 +341,7 @@ jobs:
           # voce 706: MAP65 e QMAP accanto a nbmodes.exe, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
           # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
           [ -f "$payload/bin/map65.exe" ] || { echo "::error::manca map65.exe nel pacchetto"; exit 1; }
+          [ -f "$payload/bin/extio32/nbm-extio32.exe" ] || { echo "::error::manca nbm-extio32.exe nel pacchetto"; exit 1; }
           [ -f "$payload/bin/qmap.exe" ] || echo "::warning::pacchetto senza QMAP"
           python3 "$GITHUB_WORKSPACE/.github/scripts/make-nbm-update-pkg.py" "$payload" \
             "../out/NBMODES-IC8TEM-$NBM_VERSION-windows-x86-update.nbmpkg2"

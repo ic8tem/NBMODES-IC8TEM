@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Dopo la 1.17.0
+
+- **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
+
 ## Per la 1.17.0
 
 - **[FATTA il 29/12, da provare su un PC vero da 4 GB e sul Mac] 809**, ottimizzazione prima della 1.17.0 (IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»). ctest completo: un solo rosso, quello noto (`test_wsjtx_space_linux_1600x900`). Resta: copiare `docs/bozze/ottimizzazioni-1.17.0.html` e `.en.html` nel sito alla pubblicazione; la FFTW con NEON (`docs/STUDIO-MAC-809.md`) è fuori dalla 1.17.0 finché manca il confronto sul Mac.

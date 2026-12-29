@@ -153,6 +153,13 @@ namespace nbm
   std::unique_ptr<IqBackend> makeRtlTcpBackend ();      // IC8TEM-Claude (5/12, S4)
   std::unique_ptr<IqBackend> makeSpyServerBackend ();   // IC8TEM-Claude (16/12, voce 44b S7)
   std::unique_ptr<IqBackend> makeKiwiIqBackend ();      // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR I/Q)
+  // voce 813
+  std::unique_ptr<IqBackend> makeRtlSdrBackend ();
+  std::unique_ptr<IqBackend> makeAirspyBackend ();
+  std::unique_ptr<IqBackend> makeAirspyHfBackend ();
+  std::unique_ptr<IqBackend> makeHackRfBackend ();
+  std::unique_ptr<IqBackend> makeSoapyBackend ();
+  std::unique_ptr<IqBackend> makeHpsdrBackend ();
   std::unique_ptr<IqBackend> makeKiwiAudioBackend ();   // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR audio USB)
 
   QStringList iqBackendNames () {return iqsources::names ();}   // voce 705: lo stesso elenco della linguetta QO-100
@@ -169,6 +176,12 @@ namespace nbm
     if (name == "soundiq") return makeSoundIqBackend ();
     if (name == "sdrangel") return makeSdrAngelBackend ();
     if (name == "rtl_tcp") return makeRtlTcpBackend ();
+    if (name == "rtlsdr") return makeRtlSdrBackend ();
+    if (name == "airspy") return makeAirspyBackend ();
+    if (name == "airspyhf") return makeAirspyHfBackend ();
+    if (name == "hackrf") return makeHackRfBackend ();
+    if (name == "soapy") return makeSoapyBackend ();
+    if (name == "hpsdr") return makeHpsdrBackend ();
     if (name == "spyserver") return makeSpyServerBackend ();
     if (name == "kiwisdr") return makeKiwiIqBackend ();
     if (name == "kiwisdr-audio") return makeKiwiAudioBackend ();
@@ -226,6 +239,7 @@ namespace nbm
     // TCI costa qualche secondo di ascolto) o se ha finito i tentativi (riaprire la finestra = riprovare).
     auto const engine = [] (QVariantMap const& c) {
         return QStringList {c.value ("backend").toString (), c.value ("device").toString (), c.value ("rate").toString (),
+                            c.value ("dualPol").toBool () ? "2" : "",   // voce 813: uno o due canali si decide aprendo
                             c.value ("tciControl").toString (), c.value ("tciControlRx").toString ()}.join ('|');
       };
     bool const engineChanged = engine (config) != engine (config_);
@@ -338,6 +352,8 @@ namespace nbm
   {
     if (backend_) backend_->setControl (id, option);
   }
+
+  void SdrAudioInput::tellControls () {Q_EMIT controls (controls_);}
 
   void SdrAudioInput::applyDial ()
   {
@@ -723,7 +739,10 @@ namespace nbm
     // stato del flusso -> finestra a banda larga. Il motore TCI chiama dal thread di questa sorgente.
     backend_->onRateChanged = [this] (double) {rebuildForRate ();};
     backend_->onCenterAsked = [this] (double hz) {Q_EMIT centerAsked (hz);};   // voce 810
-    backend_->onControls = [this] (IqControls const& list) {Q_EMIT controls (list);};   // voce 813
+    backend_->onControls = [this] (IqControls const& list) {   // voce 813
+        controls_ = list;
+        tellControls ();
+      };
     health_ = 0;                                   // voce 381: stato della correzione per la riga SDR
     healthDetail_ = -1;
     centerLogged_ = false;
@@ -1137,7 +1156,8 @@ namespace nbm
         backend_->close ();
         backend_.reset ();
         LOG_INFO ("SDR: chiuso");
-        Q_EMIT controls ({});          // voce 813
+        controls_.clear ();            // voce 813
+        tellControls ();
         Q_EMIT streamHealth (0, -1);   // voce 13: la finestra non resta con l'avviso del flusso di prima
       }
     stopSide ();                       // voce 380, punto 3: dopo il motore (niente piu' blocchi), senza lucchetti presi

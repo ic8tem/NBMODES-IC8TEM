@@ -56,6 +56,7 @@
 #include "ExceptionCatchingApplication.hpp"
 #include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "Logger.hpp"
+#include "Audio/NbmIqSourceServer.hpp"   // voce 813
 #include "PerformanceTrace.hpp"
 #include "prerelease_expiry.h"
 #include "revision_utils.hpp"
@@ -774,6 +775,10 @@ int main(int argc, char *argv[])
   // (decine di MB) si carica nel programma solo se il waterfall usa davvero la GPU
   for (int i = 1; i < argc; ++i)
     if (0 == std::strcmp (argv[i], "--nbm-gpu-probe")) return nbm::runGpuProbe (argc, argv);
+  // IC8TEM-Claude (29/12, voce 813, IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»): il ricevitore di MAP65 e
+  // QMAP aperti da soli, in un processo senza finestra e senza radio (Audio/NbmIqSourceLink.hpp)
+  for (int i = 1; i < argc; ++i)
+    if (0 == std::strcmp (argv[i], "--iq-source")) return nbm::iqSourceMain (argc, argv);
 
   PerformanceTrace::begin_run ("startup", "initial");
   PerformanceTrace::Phase process_bootstrap {"process.bootstrap"};

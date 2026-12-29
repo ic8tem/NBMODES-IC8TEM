@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <atomic>
 #include <complex>
+#include <cmath>
 #include <condition_variable>
 #include <memory>
 #include <mutex>
@@ -132,6 +133,7 @@ namespace nbm
       std::condition_variable wake;
       bool close {false};
       std::optional<Centre> centre;    // da chiedere: vale l'ultimo
+      quint64 tuned {0};               // l'ultimo centro provato; solo nel thread del ricevitore
       std::vector<std::pair<QString, int>> settings;   // voce 813: regolazioni da fare, in fila
       std::mutex feed;                 // owner e ready. Prima dei lucchetti della sorgente, mai dopo; e mai con mutex
       WorkerBackend * owner {nullptr};
@@ -172,8 +174,10 @@ namespace nbm
           }
         tune ();                       // il centro chiesto mentre si apriva
         LOG_INFO ("SDR: " << engine->name () << " aperto in " << t.elapsed () << " ms");
-        tell ([rate = engine->sampleRate (), n = engine->channels ()] (WorkerBackend& b) {
+        tell ([rate = engine->sampleRate (), n = engine->channels (), real = engine->centerHz (), seen = tuned] (WorkerBackend& b) {
             b.channels_ = n;
+            // voce 813: un modulo di SoapySDR puo' aprirsi un po' piu' in la' del centro chiesto. I conti si fanno col centro vero
+            if (b.tunes_ && b.asked_ == seen && real > 0 && std::abs (real - b.center_) >= 1.0) b.center_ = real;
             b.opened (rate, {});
           });
         while (next ()) tune ();
@@ -200,6 +204,7 @@ namespace nbm
           set.swap (settings);
         }
         for (auto const& s : set) engine->setControl (s.first, s.second);
+        if (to) tuned = to->asked;
         if (to && !engine->setCenterHz (to->hz))
           tell ([to = *to, real = engine->centerHz ()] (WorkerBackend& b) {b.refused (to, real);});
       }

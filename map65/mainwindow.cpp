@@ -993,6 +993,7 @@ void MainWindow::writeSettings()
   settings.setValue("Timeout",m_timeout);
   settings.setValue("ApplyIQcal",m_applyIQcal);
   settings.setValue("dPhi",m_dPhi);
+  if (NbmIqLaunch::current().active()) settings.setValue("dPhiNbmSdr",m_dPhi);   // voce 813: la fase dei cavi di Linrad resta in dPhi
   settings.setValue("Fcal",m_fCal);
   settings.setValue("Fadd",m_fAdd);
   settings.setValue("NetworkInput", m_network);
@@ -1138,7 +1139,8 @@ void MainWindow::readSettings()
   // voce 565: per questo avvio l'ingresso lo decide NBMODES; i valori dell'operatore li rimette writeSettings
   if (NbmIqLaunch::current().active()) {
     m_operatorInput.remember(settings, {"NetworkInput", "UDPport", "FSam96000", "Fadd", "Fcal", "Scale_dB",
-                                        "IQswap", "ApplyIQcal", "Xpol", "XpolX"});
+                                        "IQswap", "ApplyIQcal", "Xpol", "XpolX", "dPhi"});
+    m_dPhi = settings.value("dPhiNbmSdr",0).toInt();
     m_network = true;
     m_udpPort = NbmIqLaunch::current().port;
     m_fs96000 = 1;
@@ -1148,8 +1150,9 @@ void MainWindow::readSettings()
     m_dB = 0;
     m_IQswap = false;
     m_applyIQcal = 0;
-    m_xpol = m_xpolx = false;
-    ui->actionFind_Delta_Phi->setEnabled(false);
+    m_xpol = NbmIqLaunch::current().twoAntennas;            // voce 813: scelto nel popup d'avvio
+    m_xpolx = m_xpol && NbmIqLaunch::current().crossed;
+    ui->actionFind_Delta_Phi->setEnabled(m_xpol);
     ui->actionApply_IQ_Calibration->setChecked(false);
     ui->actionApply_IQ_Calibration->setEnabled(false);
     ui->actionAdjust_IQ_Calibration->setEnabled(false);
@@ -2888,7 +2891,7 @@ void MainWindow::guiUpdate()
         if(m_nrx==1) t="S1";
         if(m_nrx==2) t="S2";
       }
-      if((abs(m_nrx)==1 and m_xpol) or (abs(m_nrx)==2 and !m_xpol))
+      if((abs(m_nrx)==1 and m_xpol) or (abs(m_nrx)==2 and !m_xpol and !NbmIqLaunch::current().active()))   // voce 813: due canali anche per QMAP
         lab1->setStyleSheet("QLabel{background-color: #ff1493}");
       if(khsym==m_hsym0) {
         t="Nil";

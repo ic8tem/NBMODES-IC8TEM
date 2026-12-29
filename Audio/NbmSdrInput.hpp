@@ -7,6 +7,7 @@
 #ifndef NBM_SDR_INPUT_HPP
 #define NBM_SDR_INPUT_HPP
 
+#include "Audio/NbmIqControl.hpp"
 #include "Audio/AudioInputSource.hpp"
 #include <QHostAddress>
 #include <QList>
@@ -33,19 +34,6 @@ class QUdpSocket;
 
 namespace nbm
 {
-  // IC8TEM-Claude (29/12, voce 813, IC8TEM: «Sì, preparale» e «voglio implementare quanti più sdr in map65 e qmap»): una
-  // regolazione del ricevitore che la finestra mostra come tendina (attenuatore, guadagno, AGC, antenna). Il motore le elenca
-  // con onControls appena le sa e ogni volta che cambiano; la finestra ne chiede una con setControl
-  struct IqControl
-  {
-    QString id;                  // chiave fissa, per salvarla: "att", "gain", "agc", "ant"...
-    QString label;               // gia' tradotto
-    QStringList options;         // come si leggono, per esempio "-10 dB"
-    int current {-1};            // indice in options; -1 = non si sa
-    bool operator == (IqControl const& o) const {return id == o.id && label == o.label && options == o.options && current == o.current;}
-  };
-  using IqControls = QVector<IqControl>;
-
   // un motore I/Q: chiama onSamples (anche da un altro thread) con blocchi complessi, ampiezza piena 1.0
   class IqBackend
   {
@@ -139,6 +127,7 @@ namespace nbm
     // voce 813: regolazioni del ricevitore aperto; elenco vuoto = non ne ha, o e' chiuso
     Q_SLOT void setControl (QString id, int option);
     Q_SIGNAL void controls (nbm::IqControls list) const;
+    Q_SLOT void tellControls ();                       // ripete l'ultimo elenco, per una finestra nata dopo
     Q_SIGNAL void centerAsked (double hz) const;       // voce 810: centro mandato alla DLL ExtIO
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
     // voce 565: frequenza vera della radio meno quella mostrata (transverter delle Impostazioni e correzione Doppler).
@@ -334,6 +323,7 @@ namespace nbm
     // voce 813: secondo canale (altra polarizzazione). Nasce, si sposta e lavora sempre insieme al primo: filtri e oscillatori
     // restano in passo, e fra i due canali la fase e' quella delle antenne
     std::unique_ptr<IqOut> iqOutB_;
+    IqControls controls_;
     std::vector<std::complex<float>> pendingIqB_;      // lungo quanto pendingIq_ quando c'e' iqOutB_
     QString iqOutKey_;                                 // FI|frequenza di campionamento con cui e' fatto iqOut_
     double iqOutRf_ {0};
@@ -363,7 +353,5 @@ namespace nbm
     bool qoWasOn_ {false};
   };
 }
-
-Q_DECLARE_METATYPE (nbm::IqControls)
 
 #endif

@@ -4884,6 +4884,9 @@ In the **Source** drop-down list you find:
 | **SpyServer (Airspy, HF+, RTL-SDR via network, receive only…)** (1.11.0) | address and options, for example `192.168.1.20:5555 rate=48000 gain=10` | empty = 127.0.0.1:5555; the sample rate is set by `rate=` (48000 by default), not by the drop-down; `gain=` applies only if the server allows control |
 | **KiwiSDR I/Q (HF receiver via network…)** (1.11.0) | address and options, for example `kiwi.example.org:8073 pwd=secret ritardo=0.8` | 0-30 MHz; follows the radio's frequency; DT is corrected with the KiwiSDR's GPS time |
 | **KiwiSDR audio (USB demodulated by the receiver…)** (1.11.0) | as above, for example `kiwi.example.org:8073 ritardo=1 comp=0` | the lightest on the network; the second channel only on the radio's frequency, no wideband |
+| **RTL-SDR, Airspy R2 and Mini, Airspy HF+, HackRF on USB** | the serial number | empty = the first one found; needs the library of the receiver, 64-bit or 32-bit like NBMODES |
+| **SoapySDR (Lime, Pluto, USRP, bladeRF…)** | for example `driver=lime` | empty = the first one found; needs SoapySDR with the module of the receiver |
+| **HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya)** | the IP address | empty = automatic search; NBMODES only receives |
 
 NBMODES controls the SDRs in this list directly. **All other SDRs are controlled through SDRangel**, which is a separate
 program and is not included. The SDRplay API and the ExtIO DLLs are not included either: you install them from the makers'
@@ -4902,7 +4905,7 @@ listening these sources always count as a **remote receiver** (see «Dual listen
 IC8TEM how it goes.
 
 **32-bit and 64-bit ExtIO DLLs (1.13.0).** Almost all the ExtIO DLLs made for HDSDR are 32-bit. The 64-bit NBMODES opens them with
-a small program of its own, `extio32\nbm-extio32.exe`, which starts and closes by itself; it loads the 64-bit ones directly. You
+a small program of its own, `extio32\nbm-extio32.exe`, which starts and closes by itself; it opens the 64-bit ones with `nbm-extio64.exe`. You
 do not have to choose anything: type the DLL in **File or DLL** and NBMODES looks at its type. The 32-bit NBMODES opens only 32-bit
 DLLs. Leave the DLL in its folder: it often needs the files next to it. If the DLL hangs or crashes, NBMODES stays open and says so
 in the status bar; if it does not answer, after 30 seconds. It has not yet been tested with a real DLL: tell IC8TEM how it goes.
@@ -5325,12 +5328,54 @@ channels, or go from FT8+FT4 to a single mode.
 
 **MAP65** and **QMAP** are the two WSJT-X programs for wideband EME: they decode all the stations in 90 kHz at once. MAP65
 reads JT65 and Q65, QMAP reads Q65. NBMODES receives the I/Q from your SDR and passes it to them, without Linrad. The
-receiver can be an **SDRplay**, one with an **ExtIO DLL**, an **IC-7610** ([USB 2]) or a **TCI** radio; rtl_tcp, SpyServer
-and a stereo sound card of at least 96 kS/s work too. The idea comes from **JTSkimmer** by VE3NEA, the network format is
+receivers are in the table below. **Linrad** keeps working as before. The idea comes from **JTSkimmer** by VE3NEA, the network format is
 the one of **Linrad** (SM5BSZ).
 
 MAP65 and QMAP are in all the NBMODES installers: 64-bit and 32-bit Windows, Linux and Mac. On 32-bit Windows, Linux and Mac
 QMAP is new in this version: if you use it, let us know how it went.
+
+### Which receivers
+
+| Receiver | What it needs | Two antennas |
+|---|---|---|
+| **SDRplay** (all the RSPs) | SDRplay API 3.x | yes, with the RSPduo |
+| **RTL-SDR** on USB | rtlsdr library and WinUSB driver (Zadig) | no |
+| **Airspy R2, Mini, HF+** | airspy or airspyhf library | no |
+| **HackRF** (receive only) | hackrf library | no |
+| **SoapySDR**: Lime, Pluto, USRP, bladeRF and others | SoapySDR with the module of the receiver | yes, if it has two inputs |
+| **Hermes-Lite 2, ANAN, Red Pitaya** (HPSDR protocol 1) | only the network | yes, with the models that have two inputs |
+| **ExtIO DLL** (Windows only) | the DLL of the maker, 32-bit or 64-bit | no |
+| **IC-7610** ([USB 2]) | Icom USB I/Q package | no |
+| **TCI** (SunSDR), **rtl_tcp**, **SpyServer** | only the network | no |
+| **Sound card** of at least 96 kS/s | nothing | yes, with 4 inputs |
+| **Linrad** or another program | the network, as before | yes |
+
+The libraries are installed with the software of the receiver: NBMODES does not include or download them. They must be 64-bit with the
+64-bit NBMODES, 32-bit with the 32-bit one. The new receivers have been tested only with simulated ones: if you use them, let us know how
+it went.
+
+### Source and polarization at the start
+
+When they open, MAP65 and QMAP show a small window with two choices.
+
+- **Source**: Linrad (the default), the sound card (MAP65 only) or one of the receivers of the table. If you opened the program from
+  NBMODES the source is already written and cannot be changed.
+- **Polarization**. In MAP65: one antenna, two antennas horizontal and vertical (+), two at 45° and 135° (×), and which one is on the first
+  channel. In QMAP, when two channels arrive: the first, the second, or their sum or difference, that is 45° and 135°. For sum and
+  difference the two cables must have the same length.
+
+If you press **Start** and touch nothing, everything stays as last time; the first time it is Linrad, with the usual ports. To stop showing
+it clear **Show at every start**: it opens again from *File › Source and polarization…*, where you also see the state and the gains of the
+receiver. After changing the source or the number of antennas, close and open the program again.
+
+This way MAP65 and QMAP work with your SDR also when NBMODES is closed. Both can use the receiver chosen there at the same time. Not the
+IC-7610: only NBMODES knows its frequency, so open it from here.
+
+### Two antennas
+
+If the receiver has two inputs, the NBMODES window shows **Two antennas, one for each polarization**. MAP65 decodes both together and finds
+the polarization of every station by itself; QMAP uses the one chosen at the start. If in MAP65 the two cables are different, *Tools › Find
+Delta Phi* finds the phase.
 
 ### Where it is
 
@@ -5369,7 +5414,9 @@ send nothing at all, clear the **Send the I/Q** box.
    its folder: it often needs the files next to it.
 2. **Both 32-bit and 64-bit DLLs** work. Almost all are 32-bit: the 64-bit NBMODES opens them with a small program of its
    own, `nbm-extio32.exe`, and you do not have to do anything.
-3. **DLL window** opens the window of the DLL, where you set the gain and the antenna.
+3. **DLL window** opens the window of the DLL, where you set the gain and the antenna. If the DLL allows it, attenuator and AGC can also be
+   set in the NBMODES window.
+4. NBMODES keeps the settings of the DLL and gives them back the next time it opens.
 
 ### IC-7610
 

@@ -221,6 +221,14 @@ set (wsjtx_CXXSRCS
   Audio/NbmKiwiAudio.cpp
   Audio/NbmSdrKiwiAudio.cpp
   Audio/NbmIcomLanAudio.cpp
+  # voce 813: ricevitori nuovi, e il processo che li tiene aperti per MAP65 e QMAP
+  Audio/NbmIqSourceServer.cpp
+  Audio/NbmSdrRtlSdr.cpp
+  Audio/NbmSdrAirspy.cpp
+  Audio/NbmSdrAirspyHf.cpp
+  Audio/NbmSdrHackRf.cpp
+  Audio/NbmSdrSoapy.cpp
+  Audio/NbmSdrHpsdr.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
   widgets/TxDriveSlider.cpp

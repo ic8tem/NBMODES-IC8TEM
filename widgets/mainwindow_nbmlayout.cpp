@@ -21075,6 +21075,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // voce 810: DLL che il paracadute ha visto muovere la radio
   c["extioHoldCenter"] = m_nbmSdrBackend == QLatin1String ("extio")
     && m_settings->value ("NBM/Sdr/HoldCenterDlls").toStringList ().contains (QFileInfo {m_nbmSdrDevice}.completeBaseName (), Qt::CaseInsensitive);
+  c["extioSettings"] = m_nbmSdrBackend == QLatin1String ("extio") ? nbm::iqsources::extioSettingsFile (m_nbmSdrDevice) : QString {};   // voce 813
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
   c["angelApi"] = m_settings->value ("NBM/Sdr/AngelApi", "127.0.0.1:8091").toString ();   // popup 9: SDRangel
   c["angelUdp"] = m_settings->value ("NBM/Sdr/AngelUdp", 9998).toInt ();
@@ -21506,6 +21507,13 @@ void MainWindow::nbmShowMap65Window ()
         };
       m_nbmMap65 = new nbm::Map65Window {m_settings, env, this};
       m_nbmMap65->restoreGeometry (m_settings->value ("NBM/Map65/Geometry").toByteArray ());
+      // voce 813: guadagno, AGC e antenna del ricevitore aperto
+      if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+        {
+          connect (sdr, &nbm::SdrAudioInput::controls, m_nbmMap65.data (), &nbm::Map65Window::setControls, Qt::QueuedConnection);
+          connect (m_nbmMap65.data (), &nbm::Map65Window::controlAsked, sdr, &nbm::SdrAudioInput::setControl, Qt::QueuedConnection);
+          QMetaObject::invokeMethod (sdr, "tellControls", Qt::QueuedConnection);   // aperto prima di questa finestra
+        }
       connect (m_nbmMap65.data (), &nbm::Map65Window::applyConfig, this, [this] (bool reopen) {
           m_nbmIqApply = qMax (m_nbmIqApply, reopen ? 2 : 1);
           nbmIqOutApply ();

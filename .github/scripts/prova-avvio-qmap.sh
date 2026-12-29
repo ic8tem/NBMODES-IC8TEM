@@ -25,8 +25,8 @@ vivo () { kill -0 "$1" 2>/dev/null; }
 if in_ascolto; then echo "::error::la porta UDP $PORTA e' gia' occupata: la prova non direbbe niente"; exit 1; fi
 
 registro=$(mktemp)
-echo "apro: $* --test-mode --nbmodes-iq=$PORTA"
-"$@" --test-mode --nbmodes-iq="$PORTA" > "$registro" 2>&1 &
+echo "apro: $* --test-mode --no-popup --nbmodes-iq=$PORTA"
+"$@" --test-mode --no-popup --nbmodes-iq="$PORTA" > "$registro" 2>&1 &
 pid=$!
 guaio="dopo $LIMITE secondi non ascolta ancora sulla porta UDP $PORTA"
 i=0

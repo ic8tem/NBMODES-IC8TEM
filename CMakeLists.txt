@@ -1322,6 +1322,15 @@ if (WSJT_ENABLE_TESTS AND (APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Linux"))
 endif ()
 
 find_package (Portaudio REQUIRED)
+# IC8TEM-Claude (29/12, voce 813, IC8TEM: «sia in map65, sia in qmap deve partire un popup»): fonte e polarizzazione, una volta
+# sola per i due programmi. MAP65 e' in C++14: qui serve il 17, percio' una libreria
+add_library (nbm_iq_source STATIC widgets/NbmIqSource.cpp widgets/NbmIqSource.hpp widgets/NbmIqPrograms.cpp)
+wsjt_enable_qt_automoc (nbm_iq_source)
+target_include_directories (nbm_iq_source PUBLIC ${CMAKE_SOURCE_DIR})
+target_link_libraries (nbm_iq_source Qt5::Widgets Qt5::Network)
+if (WIN32)
+  target_link_libraries (nbm_iq_source iphlpapi ws2_32)
+endif ()
 add_subdirectory (map65)
 if (TARGET map65)
   wsjt_enable_qt_automoc (map65)

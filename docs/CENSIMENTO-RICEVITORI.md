@@ -34,19 +34,19 @@ su apparecchio o documentazione.
 | Icom IC-R8600 | fino a 5,12 MS/s | 10 kHz–3 GHz | N (D3XX come IC-7610) | DA VERIFICARE | stesso tipo di porta "SuperSpeed-FIFO Bridge"; comandi CI-V da confermare |
 | Icom IC-7760 | I/Q in uscita | HF/50 | N | DA VERIFICARE | interfaccia da documentare (USB o LAN) |
 | Expert Electronics SunSDR2 PRO/DX, ColibriNANO, ColibriDDC (ExpertSDR) | fino a 384 kS/s via TCI | HF/50/144 (secondo modello) | T (TCI I/Q) | FATTO rc4b (provato con server finto) | più ricevitori via TCI: in futuro più canali |
-| RTL-SDR V3/V4 (anche HF diretto sulla V4) | ~2,4 MS/s, 8 bit | 0,5–1766 MHz | L (librtlsdr) o S | DA FARE dopo 4/12 | economico, utile come secondo ascolto VHF; 8 bit = dinamica limitata |
-| rtl_tcp (RTL-SDR in rete) | come sopra | come sopra | R | DA FARE | anche remoto |
-| Airspy HF+ / Discovery | 768 kS/s (660 kHz utili), 18 bit | 0,5 kHz–31 MHz, 60–260 MHz | L (libairspyhf) o S | DA FARE | ottimo per T2 in HF e per i 144 diretti |
-| Airspy R2 / Mini | 10/6 MS/s | 24–1800 MHz | L o S | DA FARE | |
+| RTL-SDR V3/V4 (anche HF diretto sulla V4) | ~2,4 MS/s, 8 bit | 0,5–1766 MHz | L (librtlsdr) o S | FATTO voce 813 (29/12), da provare | economico, utile come secondo ascolto VHF; 8 bit = dinamica limitata |
+| rtl_tcp (RTL-SDR in rete) | come sopra | come sopra | R | FATTO (S4), da provare | anche remoto |
+| Airspy HF+ / Discovery | 768 kS/s (660 kHz utili), 18 bit | 0,5 kHz–31 MHz, 60–260 MHz | L (libairspyhf) o S | FATTO voce 813 (29/12), da provare | ottimo per T2 in HF e per i 144 diretti |
+| Airspy R2 / Mini | 10/6 MS/s | 24–1800 MHz | L o S | FATTO voce 813 (29/12), da provare | |
 | RX888 / RF103 (sddc) | fino a 64 MS/s, 16 bit | 0–32 MHz diretto | L (libsddc) o P | DA FARE | ideale per T2: tutta la HF in un colpo; CPU alta |
 | ELAD FDM-S1 / S2 / S3, FDM-DUO(r) | fino a ~6 MHz | HF (+VHF S2/S3) | P (ExtIO 32 bit) | ponte FATTO (voce 565), da provare con l'apparecchio | esiste libreria nativa? da controllare |
 | Perseus (Microtelecom) | 2 MHz | 10 kHz–40 MHz | P | ponte FATTO (voce 565), da provare con l'apparecchio | |
 | WiNRADiO G31/G33/G65DDC | fino a 2 MHz | HF | P o API WiNRADiO | DA VERIFICARE | |
 | Afedri SDR-Net | fino a 2,5 MS/s | HF/VHF | R (protocollo SDR-IQ in rete) | DA FARE | |
 | RFspace SDR-IQ / SDR-14 / NetSDR | fino a 2 MS/s | HF | R / L | DA VERIFICARE | |
-| Hermes-Lite 2, ANAN/Apache, Red Pitaya (openHPSDR) | più ricevitori, fino a 384 kS/s ciascuno | HF/50 | R (openHPSDR 1 e 2) | DA FARE (S6) | più DDC = più canali secondari senza costo USB |
+| Hermes-Lite 2, ANAN/Apache, Red Pitaya (openHPSDR) | più ricevitori, fino a 384 kS/s ciascuno | HF/50 | R (openHPSDR 1 e 2) | FATTO voce 813 (29/12), da provare | più DDC = più canali secondari senza costo USB |
 | KiwiSDR (anche remoti) | 12 kHz per canale (I/Q o audio) | 0–30 MHz | R (websocket) | DA FARE (S7) | ascolto spedizioni da ricevitori lontani |
-| HackRF One | fino a 20 MS/s, 8 bit | 1 MHz–6 GHz | S o L | DA FARE | 8 bit |
+| HackRF One | fino a 20 MS/s, 8 bit | 1 MHz–6 GHz | S o L | FATTO voce 813 (29/12), da provare | 8 bit |
 | LimeSDR, PlutoSDR (ADALM-PLUTO), USRP | fino a decine di MS/s | ampie | S / L (LimeSuite, libiio, UHD) | DA FARE | |
 | FUNcube Dongle Pro+ | 192 kS/s (scheda audio USB) | 150 kHz–1,9 GHz | N (I/Q da scheda audio stereo) | FATTO nbm-base (frequenza della FCD da impostare a mano) | è una scheda audio stereo: motore "I/Q da scheda audio" |
 | Softrock, FiFi-SDR, SDR con uscita I/Q su scheda audio | 48–192 kS/s | a seconda del kit | N (I/Q da scheda audio stereo) | FATTO nbm-base | stesso motore della riga sopra |
