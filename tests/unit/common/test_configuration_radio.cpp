@@ -1067,6 +1067,34 @@ private slots:
     QVERIFY (!s.wrongThread);
   }
 
+  // IC8TEM-Claude (29/12, voce 836, IK0NHT): un altro programma mette la radio in LSB. La richiesta di frequenza del cambio
+  // di modo viene rifiutata finche' il clic non riprende il modo; poi passa. Se l'operatore torna in CW, niente comandi
+  void modeClickTakesTheRadioBackFromLsb ()
+  {
+    dialog ().data_mode_ = Configuration::data_mode_data;
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    QVERIFY (s.server.listen ());
+    QVERIFY (openFrequencySession ());
+    QVERIFY (configuration_->prepare_radio_mode ());
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_ready () && s.appliedMode == "digu"; }, 4000));
+    s.selectMode ("lsb");
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 4000));
+    QCOMPARE (configuration_->radio_mode_observed (), Transceiver::LSB);
+    QVERIFY (!s.frequency.requestNominal (7074000, s.dispatch));
+    QCOMPARE (s.appliedMode, QString {"lsb"});
+    QVERIFY (configuration_->prepare_radio_mode ());
+    QVERIFY (s.frequency.requestNominal (7074000, s.dispatch));   // subito dopo, come nel clic: senza aspettare la conferma del modo
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_ready () && s.appliedMode == "digu"; }, 4000));
+    QVERIFY (s.server.wait_for ([&] { return s.appliedRx == 7074000; }, 4000));
+    s.selectMode ("cw");
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 4000));
+    auto const writes = s.modeWrites ();
+    QVERIFY (!s.server.wait_for ([&] { return s.modeWrites () != writes; }, 2000));
+    QCOMPARE (s.appliedMode, QString {"cw"});
+    QVERIFY (s.failures.isEmpty ());
+  }
+
   // IC8TEM-Claude (22/12, voce 515, IW2DNI): guasto mentre NBMODES metteva la radio in DIGU, radio rimasta in LSB: alla
   // riapertura il modo si richiede da solo (con transceiver_offline, chiusura voluta, resta quello trovato: prova sopra)
   void modeIsAskedAgainAfterAFailureDuringPreparation ()
