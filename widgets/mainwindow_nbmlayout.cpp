@@ -226,6 +226,7 @@
 #include "NbmCluster.hpp"
 #include "NbmClusterCall.hpp"
 #include "NbmClusterRetry.hpp"
+#include "NbmAddressLabel.hpp"   // voce 839
 #include "NbmSideService.hpp"   // IC8TEM-Claude (28/12, voce 807)
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
@@ -18449,16 +18450,6 @@ void MainWindow::nbmFilterDialog ()
 }
 
 // ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)
-namespace
-{
-  // IC8TEM-Claude (22/12, voce 506): riserva pronta di serie finche' l'operatore non salva la sua scelta
-  nbm::clusterretry::Backup nbmClusterBackup (QSettings * s)
-  {
-    return nbm::clusterretry::backupFor (s->value ("NBM/Cluster/Backup").toString (), s->value ("NBM/Cluster/UseBackup", false).toBool (),
-                                         s->value ("NBM/Cluster/BackupChosen", false).toBool (), nbm::clusterretry::defaultBackup ());
-  }
-}
-
 // IC8TEM-Claude (25/12, voce 792, IC8FAX): si chiama anche quando cambia il nominativo (profilo leggero o Impostazioni). Il
 // nominativo lo decide solo NbmClusterCall.hpp; il client, se e' collegato, rifa' l'accesso da solo
 void MainWindow::nbmApplyClusterSettings ()
@@ -18466,7 +18457,7 @@ void MainWindow::nbmApplyClusterSettings ()
   if (!m_nbmCluster) return;
   nbm::ClusterSettings cs;
   cs.server = m_settings->value ("NBM/Cluster/Server").toString ();
-  auto const backup = nbmClusterBackup (m_settings);
+  auto const backup = nbm::clusterretry::savedBackup (*m_settings);   // voce 506
   cs.backup = backup.server;
   cs.callsign = nbm::clustercall::login (m_config.my_callsign (), nbm::clustercall::loadSsid (*m_settings));
   cs.password = m_nbmCluster->keptPassword (cs.callsign);
@@ -18997,186 +18988,6 @@ void MainWindow::nbmClusterRefresh ()
   table->setUpdatesEnabled (true);
   table->resizeColumnsToContents ();
   table->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
-}
-
-// IC8TEM-Claude (9/12, voce 105): riga sotto un campo «computer:porta» di DX cluster e KST. Si controlla
-// quando l'operatore ha finito; non apre finestre e non impedisce di salvare.
-static QLabel * nbmAddressLabel (QDialog * dialog, QLineEdit * edit, nbm::address::Field field)
-{
-  auto * label = new QLabel {dialog};
-  label->setObjectName ("nbmAddressError");
-  label->setWordWrap (true);
-  label->hide ();
-  auto show = [edit, label, field] {
-    auto const text = nbm::address::message (nbm::address::check (edit->text (), field).problem);
-    label->setText (QStringLiteral ("⚠ ") + text);
-    label->setVisible (!text.isEmpty ());
-    edit->setAccessibleDescription (text);
-  };
-  QObject::connect (edit, &QLineEdit::editingFinished, label, show);
-  QObject::connect (edit, &QLineEdit::textChanged, label, [edit, label, show] {
-      if (edit->hasFocus ()) label->hide ();
-      else show ();   // scritto dal programma (elenco, «Aggiungi server…»)
-    });
-  show ();
-  return label;
-}
-
-void MainWindow::nbmClusterSettings ()
-{
-  QDialog dlg {this};
-  dlg.setWindowTitle (tr ("DX cluster: settings"));
-  auto * v = new QVBoxLayout {&dlg};
-  auto * title = new QLabel {QString {"📡 "} + tr ("DX cluster: settings"), &dlg};
-  title->setObjectName ("nbmCardTitle");
-  v->addWidget (title);
-  auto * g = new QGridLayout;
-  auto * server = new QComboBox {&dlg};
-  server->setEditable (true);
-  auto servers = m_settings->value ("NBM/Cluster/Servers").toStringList ();
-  auto const current = m_settings->value ("NBM/Cluster/Server").toString ();
-  if (!current.isEmpty () && !servers.contains (current)) servers.prepend (current);
-  server->addItems (servers);
-  server->setCurrentText (current);
-  server->lineEdit ()->setPlaceholderText (tr ("host:port, e.g. dxspider.example:7300"));
-  auto * add = new QPushButton {tr ("Add server…"), &dlg};
-  connect (add, &QPushButton::clicked, &dlg, [&dlg, server] {
-      bool ok {false};
-      auto const s = QInputDialog::getText (&dlg, tr ("Add server"), tr ("host:port"), QLineEdit::Normal, {}, &ok).trimmed ();
-      if (ok && !s.isEmpty ()) {server->addItem (s); server->setCurrentText (s);}
-    });
-  g->addWidget (new QLabel {tr ("Server"), &dlg}, 0, 0);
-  auto * srow = new QHBoxLayout;
-  srow->addWidget (server, 1);
-  srow->addWidget (add);
-  auto * scolumn = new QVBoxLayout;   // voce 105
-  scolumn->addLayout (srow);
-  auto * serverError = nbmAddressLabel (&dlg, server->lineEdit (), nbm::address::Field::Cluster);
-  scolumn->addWidget (serverError);
-  connect (server, QOverload<int>::of (&QComboBox::activated), serverError, [server] (int) {
-      Q_EMIT server->lineEdit ()->editingFinished ();
-    });
-  g->addLayout (scolumn, 0, 1);
-  // IC8TEM-Claude (25/12, voce 792, IC8FAX): il nominativo e' quello del profilo in uso e qui si legge soltanto; si scrive l'SSID
-  auto const myCall = nbm::clustercall::login (m_config.my_callsign (), {});
-  auto * crow = new QHBoxLayout;
-  crow->addWidget (new QLabel {(myCall.isEmpty () ? tr ("not set") : myCall) + QStringLiteral (" -"), &dlg});
-  auto * ssid = new QLineEdit {nbm::clustercall::loadSsid (*m_settings), &dlg};
-  ssid->setObjectName (QStringLiteral ("nbmClusterSsid"));
-  ssid->setPlaceholderText (QStringLiteral ("SSID"));
-  ssid->setValidator (new QRegularExpressionValidator {QRegularExpression {QStringLiteral ("[1-9][0-9]?")}, ssid});
-  ssid->setMaximumWidth (60);
-  ssid->setToolTip (tr ("Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.")
-                    .arg (nbm::clustercall::login (myCall.isEmpty () ? QStringLiteral ("IC8TEM") : myCall, QStringLiteral ("2"))));
-  crow->addWidget (ssid);
-  auto * cnote = new QLabel {tr ("callsign of the profile in use"), &dlg};
-  cnote->setObjectName ("nbmMuted");
-  crow->addWidget (cnote, 1);
-  g->addWidget (new QLabel {tr ("Callsign"), &dlg}, 1, 0);
-  g->addLayout (crow, 1, 1);
-  auto * pass = new QLineEdit {m_nbmCluster->settings ().password, &dlg};
-  pass->setEchoMode (QLineEdit::Password);
-  bool const keychain = nbm::keychain::available ();
-  pass->setToolTip (keychain ? tr ("Saved only in the system keychain, never in the settings file.")
-                             : tr ("No system keychain found: the password is used for this session only "
-                                   "and is not written in the settings file."));
-  auto * prow = new QHBoxLayout;
-  prow->addWidget (pass, 1);
-  auto * pnote = new QLabel {keychain ? tr ("in the system keychain") : tr ("this session only (not saved)"), &dlg};
-  pnote->setObjectName ("nbmMuted");
-  prow->addWidget (pnote);
-  g->addWidget (new QLabel {tr ("Password"), &dlg}, 2, 0);
-  g->addLayout (prow, 2, 1);
-  auto * startup = new QPlainTextEdit {m_settings->value ("NBM/Cluster/Startup").toString (), &dlg};
-  startup->setPlaceholderText ("set/ft8\nsh/dx 30");
-  startup->setMaximumHeight (70);
-  g->addWidget (new QLabel {tr ("Startup commands"), &dlg}, 3, 0, Qt::AlignTop);
-  g->addWidget (startup, 3, 1);
-  v->addLayout (g);
-  auto * reconnect = new QCheckBox {tr ("automatic reconnection"), &dlg};
-  reconnect->setChecked (m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ());
-  v->addWidget (reconnect);
-  auto * brow = new QHBoxLayout;
-  auto * useBackup = new QCheckBox {tr ("backup server if the first does not answer"), &dlg};
-  useBackup->setToolTip (tr ("After two failed attempts on the first server the backup one is used. "
-                             "The first server is tried again every 15 minutes, never while transmitting."));
-  auto const savedBackup = nbmClusterBackup (m_settings);   // voce 506: riserva di serie
-  useBackup->setChecked (savedBackup.on);
-  auto * backup = new QLineEdit {savedBackup.server, &dlg};
-  backup->setPlaceholderText (tr ("host:port"));
-  brow->addWidget (useBackup);
-  brow->addWidget (backup, 1);
-  v->addLayout (brow);
-  v->addWidget (nbmAddressLabel (&dlg, backup, nbm::address::Field::Cluster));   // voce 105
-  // IC8TEM-Claude (4/12, JTDX-2): abilita la voce "Spot to DXSummit…" sulle decodifiche (spenta di base, come in JTDX)
-  auto * dxSummit = new QCheckBox {tr ("Enable DXSummit spotting"), &dlg};
-  dxSummit->setChecked (m_settings->value ("NBM/DxSummit/Enabled", false).toBool ());
-  dxSummit->setToolTip (tr ("Adds \"Spot to DXSummit…\" to the right-click menu of the decodes. "
-                            "A spot is sent to dxsummit.fi only after you confirm it."));
-  v->addWidget (dxSummit);
-  auto * result = new QLabel {&dlg};
-  result->setObjectName ("nbmMuted");
-  v->addWidget (result);
-  auto * buttons = new QHBoxLayout;
-  auto * test = new QPushButton {tr ("Test connection"), &dlg};
-  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
-  auto * save = new QPushButton {tr ("Save"), &dlg};
-  save->setDefault (true);
-  buttons->addWidget (test);
-  buttons->addStretch (1);
-  buttons->addWidget (cancel);
-  buttons->addWidget (save);
-  v->addLayout (buttons);
-  connect (test, &QPushButton::clicked, &dlg, [server, result] {
-      QString host;
-      quint16 port {0};
-      nbm::address::splitHostPort (server->currentText (), 7300, &host, &port);
-      QTcpSocket probe;
-      result->setText (tr ("testing…"));
-      result->repaint ();
-      probe.connectToHost (host, port);
-      bool const ok = probe.waitForConnected (5000);
-      result->setText (ok ? tr ("✓ %1 answers").arg (server->currentText ()) : tr ("✗ %1: %2").arg (server->currentText (), probe.errorString ()));
-      LOG_INFO ("DX cluster, prova collegamento " << server->currentText () << ": " << (ok ? "OK" : probe.errorString ()));
-      probe.abort ();
-    });
-  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
-  connect (save, &QPushButton::clicked, &dlg, &QDialog::accept);
-  if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
-  // voce 105: foto di prova, come NBM_FILTER_GRAB
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLUSTER_GRAB"))
-    QTimer::singleShot (1500, &dlg, [&dlg] {dlg.grab ().save (qEnvironmentVariable ("NBM_CLUSTER_GRAB")); dlg.reject ();});
-  if (dlg.exec () != QDialog::Accepted) return;
-  QStringList list;
-  for (int i = 0; i < server->count (); ++i) list << server->itemText (i);
-  if (!list.contains (server->currentText ().trimmed ())) list.prepend (server->currentText ().trimmed ());
-  m_settings->setValue ("NBM/Cluster/Servers", list);
-  m_settings->setValue ("NBM/Cluster/Server", server->currentText ().trimmed ());
-  m_settings->setValue (nbm::clustercall::kSsid, nbm::clustercall::cleanSsid (ssid->text ()));
-  if (startup->toPlainText () != m_settings->value ("NBM/Cluster/Startup").toString ())   // voce 792: di chi li ha scritti
-    m_settings->setValue (nbm::clustercall::kStartupCall, myCall);
-  m_settings->setValue ("NBM/Cluster/Startup", startup->toPlainText ());
-  m_settings->setValue ("NBM/Cluster/AutoReconnect", reconnect->isChecked ());
-  m_settings->setValue ("NBM/Cluster/UseBackup", useBackup->isChecked ());
-  m_settings->setValue ("NBM/Cluster/Backup", backup->text ().trimmed ());
-  m_settings->setValue ("NBM/Cluster/BackupChosen", true);   // voce 506: da qui vale la scelta dell'operatore, anche vuota
-  m_settings->setValue ("NBM/DxSummit/Enabled", dxSummit->isChecked ());   // IC8TEM-Claude (4/12, JTDX-2)
-  auto const account = nbm::clustercall::login (m_config.my_callsign (), ssid->text ());
-  m_nbmCluster->keepPassword (account, pass->text ());
-  if (keychain)
-    {
-      bool stored {false};
-      // IC8TEM-Claude (22/12, voce 650): solo se l'operatore l'ha cancellata. In un profilo nuovo il campo si apre vuoto anche se la
-      // password di questo nominativo c'e': l'OK toglieva quella degli altri profili
-      if (pass->text ().isEmpty ()) {if (pass->isModified ()) nbm::keychain::remove ("NBMODES-IC8TEM/DX cluster", account);}
-      else stored = nbm::keychain::store ("NBMODES-IC8TEM/DX cluster", account, pass->text ());
-      // voce 792: non si spegne quando il nominativo di adesso non ha password: quella di un altro profilo non si leggeva piu'
-      if (stored) m_settings->setValue ("NBM/Cluster/PasswordInKeychain", true);
-      LOG_INFO ("DX cluster: password " << (pass->text ().isEmpty () ? "tolta dal" : (stored ? "salvata nel" : "NON salvata nel"))
-                << " portachiavi del sistema");
-    }
-  nbmApplyClusterSettings ();
-  LOG_INFO ("DX cluster: impostazioni salvate, server " << server->currentText ());
 }
 
 namespace {QString nbmFsk441Text (QString line);}   // IC8TEM-Claude (11/12, voce 178): definita piu' sotto, accanto a nbmFsk441Decode
@@ -24139,7 +23950,7 @@ void MainWindow::nbmKstSettings ()
   pass->setEchoMode (QLineEdit::Password);
   pass->setPlaceholderText (nbm::keychain::available () ? tr ("saved in the system keychain") : tr ("for this session only"));
   form->addRow (tr ("Server"), server);
-  form->addRow (nbmAddressLabel (&d, server, nbm::address::Field::Kst));   // voce 105
+  form->addRow (nbm::addressLabel (&d, server, nbm::address::Field::Kst));   // voce 105
   form->addRow (tr ("Chat group"), group);
   form->addRow (tr ("Users command"), users);
   form->addRow (tr ("Name"), name);

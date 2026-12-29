@@ -2273,6 +2273,7 @@ set_tests_properties (test_nbm_hot_spot PROPERTIES TIMEOUT 30)
 add_executable (test_nbm_telnet_airdata test_nbm_telnet_airdata.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmTelnetWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmClusterSettingsPanel.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmAirData.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmAirDataWindow.cpp

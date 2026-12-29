@@ -15929,116 +15929,16 @@ NBMODES लॉग में आयात किए गए: %3
         <translation>कमांड (जैसे sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX क्लस्टर: सेटिंग्स</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, जैसे dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>सर्वर जोड़ें…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>सर्वर जोड़ें</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>सर्वर</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>केवल सिस्टम कीचेन में सहेजा गया, सेटिंग्स फ़ाइल में कभी नहीं।</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>कोई सिस्टम कीचेन नहीं मिला: पासवर्ड केवल इस सत्र के लिए उपयोग होता है और सेटिंग्स फ़ाइल में नहीं लिखा जाता।</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>सिस्टम कीचेन में</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>केवल इस सत्र के लिए (सहेजा नहीं)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>उपयोग में प्रोफ़ाइल का कॉलसाइन</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>कॉलसाइन के बाद की संख्या, जैसे %1 के लिए 2। केवल तब ज़रूरी है जब कोई दूसरा प्रोग्राम इस क्लस्टर पर यही कॉलसाइन उपयोग करता हो।</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>पासवर्ड</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>स्टार्टअप कमांड</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>स्वचालित पुनः कनेक्शन</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>पहला उत्तर न दे तो बैकअप सर्वर</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit स्पॉटिंग सक्षम करें</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>डिकोड के राइट-क्लिक मेनू में "DXSummit पर स्पॉट करें…" जोड़ता है। स्पॉट dxsummit.fi पर तभी भेजा जाता है जब आप उसकी पुष्टि करें।</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>कनेक्शन परखें</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>परीक्षण…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 उत्तर</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20126,10 +20026,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>कनेक्ट नहीं है, NBMODES अपने आप फिर कोशिश करता है; तब तक पीला रेखांकन केवल PSK Reporter से आता है</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>पहले सर्वर पर दो विफल प्रयासों के बाद बैकअप उपयोग होता है। पहला सर्वर हर 15 मिनट पर फिर आज़माया जाता है, प्रसारण के दौरान कभी नहीं।</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41355,6 +41251,117 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX क्लस्टर: सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, जैसे dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>सर्वर जोड़ें…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>सर्वर जोड़ें</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>सर्वर</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>उपयोग में प्रोफ़ाइल का कॉलसाइन</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>कॉलसाइन</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>केवल सिस्टम कीचेन में सहेजा गया, सेटिंग्स फ़ाइल में कभी नहीं।</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>कोई सिस्टम कीचेन नहीं मिला: पासवर्ड केवल इस सत्र के लिए उपयोग होता है और सेटिंग्स फ़ाइल में नहीं लिखा जाता।</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>सिस्टम कीचेन में</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>केवल इस सत्र के लिए (सहेजा नहीं)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>पासवर्ड</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>स्टार्टअप कमांड</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>स्वचालित पुनः कनेक्शन</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>पहला उत्तर न दे तो बैकअप सर्वर</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>पहले सर्वर पर दो विफल प्रयासों के बाद बैकअप उपयोग होता है। पहला सर्वर हर 15 मिनट पर फिर आज़माया जाता है, प्रसारण के दौरान कभी नहीं।</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit स्पॉटिंग सक्षम करें</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>डिकोड के राइट-क्लिक मेनू में "DXSummit पर स्पॉट करें…" जोड़ता है। स्पॉट dxsummit.fi पर तभी भेजा जाता है जब आप उसकी पुष्टि करें।</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>कनेक्शन परखें</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सहेजें</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>सेट नहीं</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>कॉलसाइन के बाद की संख्या, जैसे %1 के लिए 2। केवल तब ज़रूरी है जब कोई दूसरा प्रोग्राम इस क्लस्टर पर यही कॉलसाइन उपयोग करता हो।</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>परीक्षण…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 उत्तर</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41407,6 +41414,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>कनेक्ट करें</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>फ़ॉन्ट…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>क्लस्टर के पाठ का फ़ॉन्ट</translation>
     </message>
 </context>
 <context>

@@ -313,6 +313,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmAirDataWindow.cpp
   widgets/NbmTelnet.cpp
   widgets/NbmTelnetWindow.cpp
+  widgets/NbmClusterSettingsPanel.cpp   # voce 839: impostazioni del cluster nella finestra Telnet
   widgets/NbmIniCopiesDialog.cpp   # IC8TEM-Claude (23/12, voce 739): impostazioni dei giorni scorsi
   widgets/mainwindow_nbm409.cpp
   widgets/NbmLiveCqWindow.cpp      # voce 824: finestra LiveCQ di N6NU

@@ -5203,7 +5203,7 @@ mette nel 2° periodo e accende lo sked del display MS.
 1. **Accessori › Chat & Cluster ▸ Impostazioni DX cluster…**: **Server** (computer:porta, con **Aggiungi server…**),
    **SSID** (dalla 1.17.0, vedi sotto), **Password** (solo nel portachiavi di sistema), **Comandi all'avvio**, **riconnessione automatica**,
    **server di riserva se il primo non risponde**, **Abilita gli spot su DXSummit**. **Prova collegamento** dice se il
-   server risponde.
+   server risponde. Dalla 1.18.0 queste impostazioni sono un riquadro della finestra **Telnet cluster**.
 2. Apri **Accessori › Chat & Cluster ▸ DX cluster…** (finestra separata).
 
 **Con quale nominativo** (dalla 1.17.0). Nel cluster entri sempre col nominativo del **profilo in uso**: nella finestra delle
@@ -5256,6 +5256,10 @@ riparte da capo.
 **☰ › Accessori › Chat & Cluster › Telnet cluster…** (o il pulsante **Telnet / comandi…**) mostra il testo del server
 così come arriva, sulla stessa connessione della tabella: utile per dare comandi come `sh/dx 20` e leggerne la risposta.
 
+- **Impostazioni** (dalla 1.18.0) apre accanto al testo le impostazioni del cluster; **Salva** e **Annulla** le richiudono. Non
+  c'è più una finestra a parte: ci portano anche il menu e il pulsante **Impostazioni** della tabella.
+- **Carattere…** (dalla 1.18.0): di serie Courier New, a larghezza fissa, così le colonne sono allineate. Si può cambiare e resta
+  ricordato.
 - Casella **Comando:** con la storia dei comandi dati, pulsante **Invia**.
 - **Ferma scorrimento**, **Copia**, **Pulisci**, **Connetti**/**Scollega**; restano le ultime 1000 righe.
 - Doppio clic su una riga «DX de»: QSY e nominativo, mai la trasmissione. Fra FT8 e FT4 cambia anche il modo.

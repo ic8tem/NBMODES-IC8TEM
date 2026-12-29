@@ -2316,7 +2316,7 @@ private:
   void nbmLiveCqWindow ();     // voce 824: mainwindow_v824.cpp
   void nbmTelnetWindow ();     // IC8TEM-Claude (16/12, voce 409): mainwindow_nbm409.cpp
   void nbmAirDataWindow ();    // voce 409: scambio dati con adsb.fi, VHF e Superiori, OpenSky
-  void nbmClusterSettings ();
+  void nbmClusterSettings ();   // voce 839: le impostazioni stanno nella finestra Telnet (mainwindow_nbm409.cpp)
   // #8 chat KST (ON4KST)
   nbm::KstChat * m_nbmKst {nullptr};
   QPointer<nbm::KstDialog> m_nbmKstWin;

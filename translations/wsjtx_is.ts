@@ -15929,116 +15929,16 @@ Uppruninn var opnaður aðeins til lestrar.</translation>
         <translation>Skipun (t.d. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: stillingar</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>hýsill:gátt, t.d. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Bæta við þjóni…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Bæta við þjóni</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>hýsill:gátt</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Þjónn</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Vistað aðeins í lyklakippu kerfisins, aldrei í stillingaskránni.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Engin lyklakippa kerfisins fannst: lykilorðið er aðeins notað í þessari lotu og er ekki skrifað í stillingaskrána.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>í lyklakippu kerfisins</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>aðeins þessi lota (ekki vistað)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>kallmerki sniðsins sem er í notkun</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Tala á eftir kallmerkinu, t.d. 2 fyrir %1. Þarf aðeins ef annað forrit notar sama kallmerki á þessum klasa.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Lykilorð</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Ræsiskipanir</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>sjálfvirk endurtenging</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>varaþjónn ef sá fyrsti svarar ekki</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Virkja DXSummit spot</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Bætir "Spot á DXSummit…" við hægrismellivalmynd afkóðananna. Spot er aðeins sent á dxsummit.fi eftir að þú staðfestir það.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Prófa tengingu</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>prófa…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 svarar</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20126,10 +20026,6 @@ Stöðvar sem kalla á þig, núverandi DX, veiðiröðin, sjálfvirka kallið �
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>ekki tengt, NBMODES reynir sjálfkrafa aftur; á meðan koma gulu undirstrikanirnar aðeins frá PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Eftir tvær misheppnaðar tilraunir á fyrsta þjóninum er sá til vara notaður. Fyrsti þjónninn er reyndur aftur á 15 mínútna fresti, aldrei meðan sent er.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41355,6 +41251,117 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: stillingar</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>hýsill:gátt, t.d. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Bæta við þjóni…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Bæta við þjóni</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>hýsill:gátt</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Þjónn</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>kallmerki sniðsins sem er í notkun</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kallmerki</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Vistað aðeins í lyklakippu kerfisins, aldrei í stillingaskránni.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Engin lyklakippa kerfisins fannst: lykilorðið er aðeins notað í þessari lotu og er ekki skrifað í stillingaskrána.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>í lyklakippu kerfisins</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>aðeins þessi lota (ekki vistað)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Lykilorð</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Ræsiskipanir</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>sjálfvirk endurtenging</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>varaþjónn ef sá fyrsti svarar ekki</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Eftir tvær misheppnaðar tilraunir á fyrsta þjóninum er sá til vara notaður. Fyrsti þjónninn er reyndur aftur á 15 mínútna fresti, aldrei meðan sent er.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Virkja DXSummit spot</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Bætir "Spot á DXSummit…" við hægrismellivalmynd afkóðananna. Spot er aðeins sent á dxsummit.fi eftir að þú staðfestir það.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Prófa tengingu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hætta við</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Vista</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ekki stillt</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Tala á eftir kallmerkinu, t.d. 2 fyrir %1. Þarf aðeins ef annað forrit notar sama kallmerki á þessum klasa.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>prófa…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 svarar</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41407,6 +41414,18 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
     <message>
         <source>Connect</source>
         <translation>Tengja</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Stillingar</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Letur…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Letur klasatextans</translation>
     </message>
 </context>
 <context>

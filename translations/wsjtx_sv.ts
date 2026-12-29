@@ -15302,16 +15302,6 @@ Kontrollera antennen</translation>
         <translation>✓ på · ☐ av · ▮ CPU-belastning: lättast överst, tyngst nederst</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Lägg till server</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Lägg till server…</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11877"/>
         <source>Bands</source>
         <translation>Band</translation>
@@ -15377,12 +15367,6 @@ Kontrollera antennen</translation>
         <translation>Inställningar för DX cluster…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: inställningar</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
         <source>DX cluster…</source>
         <translation>DX cluster…</translation>
@@ -15438,45 +15422,14 @@ Kontrollera antennen</translation>
         <translation>Spot till DX cluster…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Startkommandon</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Testa anslutning</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12233"/>
         <source>add the signal (%1 dB)</source>
         <translation>lägg till signalen (%1 dB)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatisk återanslutning</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>reservserver om den första inte svarar</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
         <source>disconnected</source>
         <translation>frånkopplad</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>värd:port</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>värd:port, t.ex. dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
@@ -15491,34 +15444,6 @@ Kontrollera antennen</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11900"/>
         <source>only new grids/DXCC</source>
         <translation>endast nya rutor/DXCC</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>testar…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>endast denna session (sparas inte)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>anropssignal för profilen som används</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Siffra efter anropssignalen, t.ex. 2 för %1. Behövs bara om ett annat program använder samma anropssignal på det här klustret.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 svarar</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12394"/>
@@ -15692,21 +15617,6 @@ Kontrollera antennen</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12369"/>
         <source>valid locator: importable</source>
         <translation>giltig lokator: kan importeras</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Sparas endast i systemets nyckelring, aldrig i inställningsfilen.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Ingen nyckelring i systemet hittades: lösenordet används endast under denna session och skrivs inte i inställningsfilen.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>i systemets nyckelring</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9515"/>
@@ -16074,16 +15984,6 @@ Kontrollera antennen</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
         <source>Spot to DXSummit…</source>
         <translation>Spot till DXSummit…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Aktivera spotting till DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Lägger till &quot;Spot till DXSummit…&quot; i högerklicksmenyn för avkodningar. En spot skickas till dxsummit.fi först efter att du bekräftat den.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -22501,10 +22401,6 @@ Stationer som anropar dig, aktuell DX, jaktkön, det automatiska anropet av öns
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>inte ansluten, NBMODES försöker igen av sig självt; under tiden kommer de gula understrykningarna endast från PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Efter två misslyckade försök mot den första servern används reservservern. Den första provas igen var 15:e minut, aldrig under sändning.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -38016,6 +37912,117 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: inställningar</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>värd:port, t.ex. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Lägg till server…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Lägg till server</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>värd:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>anropssignal för profilen som används</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Anropssignal</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Sparas endast i systemets nyckelring, aldrig i inställningsfilen.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Ingen nyckelring i systemet hittades: lösenordet används endast under denna session och skrivs inte i inställningsfilen.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>i systemets nyckelring</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>endast denna session (sparas inte)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Lösenord</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Startkommandon</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatisk återanslutning</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>reservserver om den första inte svarar</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Efter två misslyckade försök mot den första servern används reservservern. Den första provas igen var 15:e minut, aldrig under sändning.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Aktivera spotting till DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Lägger till &quot;Spot till DXSummit…&quot; i högerklicksmenyn för avkodningar. En spot skickas till dxsummit.fi först efter att du bekräftat den.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Testa anslutning</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>inte inställd</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Siffra efter anropssignalen, t.ex. 2 för %1. Behövs bara om ett annat program använder samma anropssignal på det här klustret.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>testar…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 svarar</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -38068,6 +38075,18 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Connect</source>
         <translation>Anslut</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Inställningar</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Teckensnitt…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Teckensnitt för klustertexten</translation>
     </message>
 </context>
 <context>

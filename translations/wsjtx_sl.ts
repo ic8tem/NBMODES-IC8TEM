@@ -16515,16 +16515,6 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <translation>✓ vklopljeno · ☐ izklopljeno · ▮ obremenitev CPE: najlažji zgoraj, najtežji spodaj</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Dodaj strežnik</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Dodaj strežnik…</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11877"/>
         <source>Bands</source>
         <translation>Pasovi</translation>
@@ -16588,12 +16578,6 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11801"/>
         <source>DX cluster settings…</source>
         <translation>Nastavitve DX clustra…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: nastavitve</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
@@ -16661,16 +16645,6 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <translation>Spot v DXSummit…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Omogoči spote v DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>V meni desnega klika dekodiranih vrstic doda »Spot v DXSummit…«. Spot se na dxsummit.fi pošlje šele, ko ga potrdite.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12297"/>
         <source>DXSummit: spot sent</source>
         <translation>DXSummit: spot poslan</translation>
@@ -16697,29 +16671,9 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <translation>Nastavite svoj klicni znak v Nastavitve › Splošno</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Zagonski ukazi</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Preizkusi povezavo</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12233"/>
         <source>add the signal (%1 dB)</source>
         <translation>dodaj signal (%1 dB)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>samodejna vnovična povezava</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>nadomestni strežnik, če prvi ne odgovori</translation>
     </message>
     <message>
         <source>%1; yellow underlines only from PSK Reporter</source>
@@ -16734,24 +16688,9 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <translation>ni povezano, NBMODES sam poskuša znova; medtem rumena podčrtanja prihajajo samo iz PSK Reporter</translation>
     </message>
     <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Po dveh neuspelih poskusih na prvem strežniku se uporabi nadomestni. Prvi strežnik se znova preizkusi vsakih 15 minut, nikoli med oddajo.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
         <source>disconnected</source>
         <translation>povezava prekinjena</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>gostitelj:vrata</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>gostitelj:vrata, npr. dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
@@ -16766,34 +16705,6 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11900"/>
         <source>only new grids/DXCC</source>
         <translation>samo novi lokatorji/DXCC</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>preizkušanje…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>samo ta seja (ni shranjeno)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>klicni znak profila v uporabi</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Številka za klicnim znakom, npr. 2 za %1. Potrebna je samo, če drug program na tem clustru uporablja isti klicni znak.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 odgovarja</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12394"/>
@@ -16982,21 +16893,6 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12369"/>
         <source>valid locator: importable</source>
         <translation>veljaven lokator: mogoče uvoziti</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Shranjeno samo v sistemski shrambi ključev, nikoli v datoteki nastavitev.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Sistemska shramba ključev ni najdena: geslo velja samo za to sejo in se ne zapiše v datoteko nastavitev.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>v sistemski shrambi ključev</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9515"/>
@@ -37652,6 +37548,117 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: nastavitve</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>gostitelj:vrata, npr. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Dodaj strežnik…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Dodaj strežnik</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>gostitelj:vrata</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Strežnik</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>klicni znak profila v uporabi</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Klicni znak</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Shranjeno samo v sistemski shrambi ključev, nikoli v datoteki nastavitev.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Sistemska shramba ključev ni najdena: geslo velja samo za to sejo in se ne zapiše v datoteko nastavitev.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>v sistemski shrambi ključev</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>samo ta seja (ni shranjeno)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Geslo</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Zagonski ukazi</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>samodejna vnovična povezava</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>nadomestni strežnik, če prvi ne odgovori</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Po dveh neuspelih poskusih na prvem strežniku se uporabi nadomestni. Prvi strežnik se znova preizkusi vsakih 15 minut, nikoli med oddajo.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Omogoči spote v DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>V meni desnega klika dekodiranih vrstic doda »Spot v DXSummit…«. Spot se na dxsummit.fi pošlje šele, ko ga potrdite.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Preizkusi povezavo</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Shranjevanje</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ni nastavljeno</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Številka za klicnim znakom, npr. 2 za %1. Potrebna je samo, če drug program na tem clustru uporablja isti klicni znak.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>preizkušanje…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 odgovarja</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -37704,6 +37711,18 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     <message>
         <source>Connect</source>
         <translation>Poveži</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Nastavitve</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Pisava…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Pisava besedila clustra</translation>
     </message>
 </context>
 <context>

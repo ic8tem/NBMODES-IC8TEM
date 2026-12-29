@@ -14519,33 +14519,6 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
         <translation>Ordre (p. ex. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: configuració</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, p. ex. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Afegeix un servidor…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Afegeix un servidor</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
@@ -14560,83 +14533,10 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
         <translation>Indicatiu</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Desada només al clauer del sistema, mai al fitxer de configuració.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>No s&apos;ha trobat cap clauer del sistema: la contrasenya només s&apos;utilitza en aquesta sessió i no s&apos;escriu al fitxer de configuració.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>al clauer del sistema</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>només en aquesta sessió (no desada)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>indicatiu del perfil en ús</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Número després de l&apos;indicatiu, p. ex. 2 per a %1. Només cal si un altre programa fa servir el mateix indicatiu en aquest clúster.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Contrasenya</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Ordres en iniciar</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>reconnexió automàtica</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>servidor de reserva si el primer no respon</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Activa els spots a DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Afegeix &quot;Spot a DXSummit…&quot; al menú del botó dret de les descodificacions. Un spot només s&apos;envia a dxsummit.fi després que el confirmis.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Prova la connexió</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>provant…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 respon</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -22892,10 +22792,6 @@ Les estacions que us criden, el DX actual, la cua de Caça, la crida automàtica
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>no connectat, NBMODES ho torna a provar sol; mentrestant els subratllats grocs arriben només de PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Després de dos intents fallits amb el primer servidor es fa servir el de reserva. El primer es torna a provar cada 15 minuts, mai mentre es transmet.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -38482,6 +38378,117 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: configuració</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, p. ex. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Afegeix un servidor…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Afegeix un servidor</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>indicatiu del perfil en ús</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Desada només al clauer del sistema, mai al fitxer de configuració.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>No s&apos;ha trobat cap clauer del sistema: la contrasenya només s&apos;utilitza en aquesta sessió i no s&apos;escriu al fitxer de configuració.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>al clauer del sistema</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>només en aquesta sessió (no desada)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Contrasenya</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Ordres en iniciar</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>reconnexió automàtica</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>servidor de reserva si el primer no respon</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Després de dos intents fallits amb el primer servidor es fa servir el de reserva. El primer es torna a provar cada 15 minuts, mai mentre es transmet.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Activa els spots a DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Afegeix &quot;Spot a DXSummit…&quot; al menú del botó dret de les descodificacions. Un spot només s&apos;envia a dxsummit.fi després que el confirmis.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Prova la connexió</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>no configurat</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Número després de l&apos;indicatiu, p. ex. 2 per a %1. Només cal si un altre programa fa servir el mateix indicatiu en aquest clúster.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>provant…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 respon</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -38534,6 +38541,18 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Connect</source>
         <translation>Connecta</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Configuració</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Tipus de lletra…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Tipus de lletra del text del cluster</translation>
     </message>
 </context>
 <context>

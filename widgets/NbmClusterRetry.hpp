@@ -7,6 +7,7 @@
 #define NBM_CLUSTER_RETRY_HPP
 
 #include <QRegularExpression>
+#include <QSettings>
 #include <QString>
 
 #include <algorithm>
@@ -109,6 +110,13 @@ namespace nbm
       if (chosen || savedOn || !own.isEmpty ())
         return {own, savedOn && !own.isEmpty (), !own.isEmpty () && own.compare (factory, Qt::CaseInsensitive) == 0};
       return {factory, !factory.isEmpty (), true};
+    }
+
+    // quella delle impostazioni salvate (MainWindow e riquadro delle impostazioni del cluster)
+    inline Backup savedBackup (QSettings const& s)
+    {
+      return backupFor (s.value ("NBM/Cluster/Backup").toString (), s.value ("NBM/Cluster/UseBackup", false).toBool (),
+                        s.value ("NBM/Cluster/BackupChosen", false).toBool (), defaultBackup ());
     }
 
     // riga Rete: rosso solo per cluster principale, PSK Reporter, UDP, TCI e rigctld; gli altri servizi arancione

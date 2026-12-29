@@ -15930,116 +15930,16 @@ praleista (be šaukinio ar datos): %4
         <translation>Komanda (pvz. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX klasteris: nustatymai</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>serveris:prievadas, pvz. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Pridėti serverį…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Pridėti serverį</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>serveris:prievadas</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Serveris</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Įrašyta tik sistemos raktų saugykloje, niekada nustatymų faile.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Sistemos raktinė nerasta: slaptažodis naudojamas tik šiai sesijai ir neįrašomas į nustatymų failą.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>sistemos raktų saugykloje</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>tik ši sesija (neįrašoma)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>naudojamo profilio šaukinys</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Skaičius po šaukinio, pvz., 2 šaukiniui %1. Reikia tik tada, jei kita programa šiame klasteryje naudoja tą patį šaukinį.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Slaptažodis</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Paleidimo komandos</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatinis prisijungimas iš naujo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>atsarginis serveris, jei pirmasis neatsako</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Įjungti DXSummit spotinimą</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Prideda „Spot į DXSummit…“ į dekodavimų dešiniojo spustelėjimo meniu. Spotas į dxsummit.fi siunčiamas tik jums patvirtinus.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Tikrinti ryšį</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>tikrinama…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 atsakymų</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20128,10 +20028,6 @@ Jus šaukiančios stotys, dabartinis DX, medžioklės eilė, automatinis Wanted 
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>neprisijungta, NBMODES pats bando dar kartą; tuo tarpu geltoni pabraukimai ateina tik iš PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Po dviejų nesėkmingų bandymų pirmame serveryje naudojamas atsarginis. Pirmasis bandomas vėl kas 15 minučių, niekada siunčiant.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41362,6 +41258,117 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX klasteris: nustatymai</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>serveris:prievadas, pvz. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Pridėti serverį…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Pridėti serverį</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>serveris:prievadas</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Serveris</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>naudojamo profilio šaukinys</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Šaukinys</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Įrašyta tik sistemos raktų saugykloje, niekada nustatymų faile.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Sistemos raktinė nerasta: slaptažodis naudojamas tik šiai sesijai ir neįrašomas į nustatymų failą.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>sistemos raktų saugykloje</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>tik ši sesija (neįrašoma)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Slaptažodis</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Paleidimo komandos</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatinis prisijungimas iš naujo</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>atsarginis serveris, jei pirmasis neatsako</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Po dviejų nesėkmingų bandymų pirmame serveryje naudojamas atsarginis. Pirmasis bandomas vėl kas 15 minučių, niekada siunčiant.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Įjungti DXSummit spotinimą</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Prideda „Spot į DXSummit…“ į dekodavimų dešiniojo spustelėjimo meniu. Spotas į dxsummit.fi siunčiamas tik jums patvirtinus.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Tikrinti ryšį</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Saugoti</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nenustatyta</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Skaičius po šaukinio, pvz., 2 šaukiniui %1. Reikia tik tada, jei kita programa šiame klasteryje naudoja tą patį šaukinį.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>tikrinama…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 atsakymų</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41414,6 +41421,18 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
     <message>
         <source>Connect</source>
         <translation>Prisijungti</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Nustatymai</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Šriftas…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Klasterio teksto šriftas</translation>
     </message>
 </context>
 <context>

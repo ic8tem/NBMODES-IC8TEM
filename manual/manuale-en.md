@@ -4623,7 +4623,7 @@ If the last message of the chosen station contains a sked request (for example �
 
 ### Connecting
 
-1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **SSID** (from 1.17.0, see below), **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers.
+1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **SSID** (from 1.17.0, see below), **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers. Since 1.18.0 these settings are a panel of the **Telnet cluster** window.
 2. Open **Accessories › Chat & Cluster ▸ DX cluster…** (separate window).
 
 **Which callsign is used** (from 1.17.0). You always log in to the cluster with the callsign of the **profile in use**: the settings window only shows it. If you load another light profile (name, callsign and locator), or change callsign in the Settings, NBMODES closes the connection and after about 3 seconds logs in again with the new callsign: spots go out in the name of the operator who loaded the profile. If the cluster was off, it stays off.
@@ -4654,6 +4654,10 @@ If the last message of the chosen station contains a sked request (for example �
 just as it arrives, on the same connection as the table: useful to give commands such as `sh/dx 20` and read their
 answer.
 
+- **Settings** (since 1.18.0) opens the cluster settings next to the text; **Save** and **Cancel** close them. There is no longer a
+  separate window: the menu and the **Settings** button of the table lead here too.
+- **Font…** (since 1.18.0): Courier New by default, fixed width, so the columns are aligned. You can change it and it is
+  remembered.
 - **Command:** box with the history of the commands given, **Send** button.
 - **Stop scrolling**, **Copy**, **Clear**, **Connect**/**Disconnect**; the last 1000 lines are kept.
 - Double click on a «DX de» line: QSY and callsign, never transmission.
