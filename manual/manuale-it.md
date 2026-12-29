@@ -6483,6 +6483,8 @@ registro di **MSHV** (LZ2HV), adattata.
 - La tabella: Data, Inizio, Fine, Nominativo, Locatore, Inv., Ric., Modo, Banda, Freq kHz, Prop, Distanza, Commento.
   Clic su un titolo per ordinare; **doppio clic** su una riga per modificarla.
 - In basso: **Modifica QSO**, **Aggiungi QSO a mano**, **Elimina selezionati**, **Ordine predefinito**, **Chiudi**.
+- Dalla 1.18.0 la tabella è in ordine di **data e ora insieme**, col QSO più recente in alto. Un clic su **Data**, **Inizio** o
+  **Fine** ordina per data e ora e non mescola i giorni. Cambia solo la vista: il file ADIF resta com'è.
 
 Il **☰ Menu** contiene: **Crea log nuovo (con copia del vecchio)**, **Crea copia del log**, **Aggiungi ADIF al log
 (senza doppioni)…**, **Aggiungi da QLog / Log4OM / CQRLOG / KLog…**, le esportazioni (**Esporta selezionati in ADIF…**,

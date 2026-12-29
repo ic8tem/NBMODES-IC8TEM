@@ -3,6 +3,7 @@
 #include "NbmLogWindow.hpp"
 #include "NbmMenuTips.hpp"
 #include "NbmLogBook.hpp"
+#include "NbmLogOrder.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmImport.hpp"
 #include "NbmResources.hpp"   // voce 522: nbm::MemoryStep
@@ -56,6 +57,22 @@ namespace
     {QT_TRANSLATE_NOOP ("nbm::LogWindow", "Comment"), "COMMENT"}};
   int const kNCols = int (sizeof kCols / sizeof kCols[0]);
   int const kRecordRole = Qt::UserRole + 1;
+
+  // voce 837: celle di Data, Inizio e Fine. Si confrontano data e ora insieme, a parita' l'ordine del file; mai il testo
+  class WhenItem final : public QTableWidgetItem
+  {
+  public:
+    WhenItem (QString const& text, qint64 when, int record) : QTableWidgetItem {text}, when_ {when}, record_ {record} {}
+    bool operator< (QTableWidgetItem const& other) const override
+    {
+      auto const * o = dynamic_cast<WhenItem const *> (&other);
+      if (!o) return QTableWidgetItem::operator< (other);
+      return when_ != o->when_ ? when_ < o->when_ : record_ < o->record_;
+    }
+  private:
+    qint64 when_;
+    int record_;
+  };
 
   QString niceDate (QString const& d) {return d.size () == 8 ? d.left (4) + '-' + d.mid (4, 2) + '-' + d.mid (6, 2) : d;}
   QString niceTime (QString const& t) {return t.size () >= 4 ? t.left (2) + ':' + t.mid (2, 2) + (t.size () >= 6 ? ':' + t.mid (4, 2) : QString {}) : t;}
@@ -314,7 +331,14 @@ namespace nbm
                 if (my.valid && g.valid) t = QStringLiteral ("%1 km").arg (qRound (nbm::aircraft::distanceKm (my, g)));
               }
             else t = field (r, name);
-            auto * it = new QTableWidgetItem {t};
+            QTableWidgetItem * it;
+            if (c < 3)   // voce 837: Data e Inizio valgono l'inizio del QSO, Fine la fine
+              {
+                auto const date = field (r, QStringLiteral ("QSO_DATE")), on = field (r, QStringLiteral ("TIME_ON"));
+                it = new WhenItem {t, c < 2 ? nbm::logorder::when (date, on)
+                                            : nbm::logorder::end (date, on, field (r, QStringLiteral ("QSO_DATE_OFF")), field (r, name)), i};
+              }
+            else it = new QTableWidgetItem {t};
             if (c == 0) it->setData (kRecordRole, i);
             table_->setItem (row, c, it);
           }
