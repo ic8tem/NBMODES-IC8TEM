@@ -5773,6 +5773,8 @@ The log is an **ADIF** file, as in WSJT-X. «Worked before» is read directly fr
 - The table: Date, Start, End, Callsign, Locator, Sent, Rcvd, Mode, Band, Freq kHz, Prop, Distance, Comment. Click on a
   heading to sort; **double click** on a row to edit it.
 - At the bottom: **Edit QSO**, **Add QSO manually**, **Delete selected**, **Default sort**, **Close**.
+- Since 1.18.0 the table is sorted by **date and time together**, with the latest QSO at the top. A click on **Date**, **Start** or
+  **End** sorts by date and time and does not mix the days. Only the view changes: the ADIF file stays as it is.
 
 The **☰ Menu** contains: **Create new log (with a copy of the old one)**, **Create a copy of the log**, **Add ADIF to the
 log (without duplicates)…**, **Add from QLog / Log4OM / CQRLOG / KLog…**, the exports (**Export selected in ADIF…**,
