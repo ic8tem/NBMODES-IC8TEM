@@ -4114,6 +4114,13 @@ Then adjust **Vol RX** (or the radio volume) until the noise sits on the **0 dB 
 
 With two decoders every line in Band Activity carries a mark next to the LoTW dot: **(W)** = found by WSJT-X, **(M)** = by MSHV, **(WM)** = by both (one line only, not two). MSHV dB values are converted to the WSJT-X scale, so the numbers can be compared.
 
+**Moving phase** (since 1.18.0): within a ping the phase of the signal can drift while the frame arrives, for example when the
+frequency shifts, and then the WSJT-X decoder cannot read it. When it has found nothing in a stretch, NBMODES tries the same
+frames again, letting the phase move slowly. It is always on and only adds: the lines you had before stay the same, and the
+extra ones carry the same **(W)** mark and appear a second and a half later, only if no other decoder has read that ping. It helps with pings close to the threshold; nothing changes on strong ones. In real
+time it does not run with the **Fast** depth or with **MSHV only**, and it stops by itself if the PC cannot keep up: in these
+cases it remains in the reading of the ping, automatic or by click.
+
 > **Old PCs**: if the decodes arrive late, try **MSHV only** or **WSJT-X only**: one decoder alone does less work.
 
 ### Receiving in one period only

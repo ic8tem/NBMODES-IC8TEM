@@ -2529,7 +2529,8 @@ private:
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
   nbm::fsk441rx::PeriodPolicy m_nbmFskTr;   // IC8TEM-Claude (10/12, voce 110): periodo T/R FSK441 (15/30 s)
-  void nbmFastDecodeLine (QString message, char source = 0);   // source 'W'/'M' = doppia passata MSK144
+  void nbmMobileLine (QString const& line, bool picked);   // voce 828: riga della fase mobile di MSK144, si mostra dopo un'attesa
+  void nbmFastDecodeLine (QString message, char source = 0, bool mobile = false);   // source 'W'/'M' = doppia passata MSK144
   bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
   // IC8TEM-Claude (6/12, voce 9c): decoder MSK144 scelti (NBM/Msk144Decoders: auto, both, wsjtx, mshv) e misura
   bool m_nbmMsk144MshvOnly {false};  // solo MSHV: il decoder in tempo reale di WSJT-X non gira
@@ -2567,7 +2568,7 @@ private:
   void nbmSetEmeView (bool on, bool byOperator);
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
-  struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src;};
+  struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src; bool mobile {false};};
   QList<NbmDualPing> m_nbmDualBuf;
   QString m_nbmDualUtc;
   QList<NbmDualPing> m_nbmDualShown;   // IC8TEM-Claude (7/12): righe (W) gia' mostrate, per il segno (WM)

@@ -8633,6 +8633,7 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
             {
               auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
               LOG_INFO ("Display MS, decodifica " << (live ? "automatica del ping appena finito: " : "dal clic: ") << l.trimmed ());
+              if (lines.at (i * 80 + 79) == 'm') {self->nbmMobileLine (l, !live); continue;}   // voce 828: riga della fase mobile
               self->m_nbmPing->addDecodeLine (l, !live);
               // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi col metodo wsjt-x li voglio vedere subito», «verificare pure sul
               // periodo precedente se ci siano delle decodifiche da assegnarti»): ogni decodifica del display (automatica del

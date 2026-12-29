@@ -2,6 +2,7 @@
 #include "widgets/NbmAddressedToMe.hpp"
 #include "NbmMenuTips.hpp"
 #include "NbmPingDisplay.hpp"
+#include "NbmMskMobile.hpp"   // voce 828
 #include "lib/nbm_pingfeatures.hpp"
 #include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
 #include "NbmNetLearn.hpp"
@@ -1178,7 +1179,7 @@ namespace nbm
         if (picks >= 4) break;
         p.autoZones << PingPeriod::Auto {c.seg.t0, c.seg.t1, c.cls, c.prob, c.z, false};
         bool decoded = false;
-        for (auto const& d : p.decodes) decoded = decoded || (d.t > c.seg.t0 - 0.5 && d.t < c.seg.t1 + 0.5);
+        for (auto const& d : p.decodes) decoded = decoded || (!d.mobile && d.t > c.seg.t0 - 0.5 && d.t < c.seg.t1 + 0.5);   // mobile: voce 828
         if (decoded) continue;
         p.autoZones.last ().picked = true;
         ++picks;
@@ -1201,11 +1202,11 @@ namespace nbm
   void PingDisplay::addDecode (PingDecode d)
   {
     auto & per = (current_.utc == d.utc || previous_.utc != d.utc) ? current_ : previous_;
-    for (auto const& e : per.decodes)
-      if (e.message == d.message && std::fabs (e.t - d.t) < 0.3) return;
-    d.number = per.decodes.size () + 1;
+    int const at = mskmobile::place (per.decodes, d);   // voce 828: prende il posto di una riga della fase mobile
+    if (at == -2) return;
+    d.number = at >= 0 ? per.decodes[at].number : per.decodes.size () + 1;
     if (!d.durationMs) d.durationMs = pingDurationMs (per, d.t);
-    per.decodes << d;
+    if (at >= 0) per.decodes[at] = d; else per.decodes << d;
     refreshList ();
     zoom_->update ();
     full_->update ();
@@ -1432,7 +1433,7 @@ namespace nbm
       {
         if (g.t1 > now - 0.3) continue;   // ping ancora in corso
         bool decoded = false;
-        for (auto const& d : p.decodes) decoded = decoded || (d.t > g.t0 - 0.5 && d.t < g.t1 + 0.5);
+        for (auto const& d : p.decodes) decoded = decoded || (!d.mobile && d.t > g.t0 - 0.5 && d.t < g.t1 + 0.5);   // mobile: voce 828
         if (decoded) continue;
         LiveTry * lt = nullptr;
         for (auto & l : liveTried_) if (std::fabs (l.t0 - g.t0) < 0.3) lt = &l;
@@ -1832,7 +1833,7 @@ namespace nbm
     return (b - a + 1) * 10;
   }
 
-  void PingDisplay::addDecodeLine (QString const& line, bool picked, bool realTime)
+  void PingDisplay::addDecodeLine (QString const& line, bool picked, bool realTime, bool mobile)
   {
     // (i6,i4,f5.1,i5,a4,a37): utc, dB, t, DF, simbolo, messaggio
     QString const l = QString {line}.remove (QChar {0}).replace ('\n', ' ');
@@ -1844,14 +1845,15 @@ namespace nbm
     d.df = l.mid (15, 5).trimmed ().toInt ();
     d.message = l.mid (24).trimmed ();
     d.picked = picked;
-    d.realTime = realTime;
+    d.realTime = realTime && !mobile;   // voce 828: per la regola della voce 473 contano solo le righe del decoder di oggi
+    d.mobile = mobile;
     if (d.message.isEmpty ()) return;
     auto & per = (current_.utc == d.utc || previous_.utc != d.utc) ? current_ : previous_;
-    for (auto const& e : per.decodes)
-      if (e.message == d.message && std::fabs (e.t - d.t) < 0.3) return;
-    d.number = per.decodes.size () + 1;
+    int const at = mskmobile::place (per.decodes, d);   // voce 828: una riga di oggi prende il posto di quella mobile
+    if (at == -2) return;
+    d.number = at >= 0 ? per.decodes[at].number : per.decodes.size () + 1;
     d.durationMs = pingDurationMs (per, d.t);
-    per.decodes << d;
+    if (at >= 0) per.decodes[at] = d; else per.decodes << d;
     refreshList ();
     zoom_->update ();
     full_->update ();
@@ -1976,6 +1978,9 @@ namespace nbm
     // righe della doppia passata e dei clic sono gia' arrivate)
     if (!p.autoZones.isEmpty ())
       {
+        // la rete impara da quello che legge il decoder di oggi: le righe della fase mobile non contano (voce 828)
+        times.clear ();
+        for (auto const& d : p.decodes) if (!d.mobile) times << d.t;
         QList<nbm::N1Zone> zones;
         for (auto& z : p.autoZones)
           {

@@ -1,5 +1,5 @@
 subroutine msk144spd(cbig,n,ntol,nsuccess,msgreceived,fc,fret,tret,navg,ct,   &
-  softbits)
+  softbits,frames)
 
 ! MSK144 short-ping-decoder
 
@@ -7,9 +7,11 @@ subroutine msk144spd(cbig,n,ntol,nsuccess,msgreceived,fc,fret,tret,navg,ct,   &
   use msk_spectrum, only: msk_clip_spectrum_window,msk_peak_offset
   use timer_module, only: timer
   use nbm_mskavg, only: nbm_msk_single   ! NBMODES voce 9e
+  use nbm_mskmobile, only: nbm_msk_frames,nbm_msk_keep   ! NBMODES voce 828
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
 
   parameter (NSPM=864, MAXSTEPS=100, NFFT=NSPM, MAXCAND=5, NPATTERNS=6)
+  type(nbm_msk_frames) frames             ! NBMODES voce 828: trame provate, per la fase mobile
   character*37 msgreceived
   complex cbig(n)
   complex cdat(3*NSPM)                    !Analytic signal
@@ -187,6 +189,7 @@ subroutine msk144spd(cbig,n,ntol,nsuccess,msgreceived,fc,fret,tret,navg,ct,   &
            nsyncsuccess,xmax,c)
 
       if( nsyncsuccess .eq. 0 ) cycle
+      call nbm_msk_keep(frames,c,npkloc,xmax,fest,real((nstart(icand)+NSPM/2)/fs))   ! voce 828
 
       do ipk=1,npeaks
         do is=1,3

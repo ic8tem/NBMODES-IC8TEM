@@ -722,6 +722,7 @@ set (wsjt_FSRCS
   lib/ft8/h1.f90
   lib/hash.f90
   lib/hint65.f90
+  lib/nbm_mskmobile.f90
   lib/hspec.f90
   lib/nbm_mskavg.f90
   lib/nbm_mskpick.f90
