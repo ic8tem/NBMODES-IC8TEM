@@ -1,0 +1,70 @@
+<h1>NBMODES più leggero: meno CPU, GPU e RAM</h1>
+<p><em>29 dicembre 2026</em></p>
+<p>NBMODES-IC8TEM deve girare bene anche su un PC con Windows 7, 4 GB di RAM e un processore a 2 core. Per questo a ogni versione cerco lavoro inutile da togliere, misurando prima e dopo. Qui racconto che cosa è cambiato dalla 1.9.0 alla 1.17.0.</p>
+<p>La regola è una: <strong>non perdere decodifiche per risparmiare</strong>. Dove qualche riga si perde, è scritto nella tabella.</p>
+<h2>CPU: fare i conti una volta sola</h2>
+<p>Il display del meteor scatter rifaceva a ogni passo conti già fatti e ridisegnava tutto il pannello. Ora calcola le colonne una volta e disegna solo la striscia nuova. In JT6M non gira più in sottofondo il decoder MSK144, che lì non serviva.</p>
+<p>Nella 1.13.0 ho tolto dal motore MSHV conti ripetuti e copie inutili: su 40 registrazioni FT8 trova le stesse 916 righe con il 31% di CPU in meno. Il motore Decodium, in Automatico, si spegne quando trova meno del 3% delle righe.</p>
+<p>Nella 1.17.0 il motore MSHV si prepara senza fermare la finestra: prima, alla prima decodifica tardiva, restava bloccata per 0,4 secondi. Anche la correzione degli errori di FT8 e FT4 fa meno conti, con le stesse righe.</p>
+<table>
+<tr><th>Versione</th><th>Cosa</th><th>Prima → dopo</th></tr>
+<tr><td>1.9.0</td><td>MSK144 a riposo col display MS</td><td>20,8 → 7,9% di un core</td></tr>
+<tr><td>1.9.0</td><td>JT6M con audio vero</td><td>111 → 9,7% di un core</td></tr>
+<tr><td>1.10.0</td><td>Finestra a riposo</td><td>1,9 → 1,65% di un core</td></tr>
+<tr><td>1.10.0</td><td>Finestra in FT8 con audio</td><td>8,3 → 8,0% di un core</td></tr>
+<tr><td>1.11.0</td><td>Avvio con un CALL3.TXT da 1,3 milioni di righe</td><td>18,4 → 5,2 s di CPU</td></tr>
+<tr><td>1.12.0</td><td>File per il decoder, riscritti solo se cambiano</td><td>−88% del tempo</td></tr>
+<tr><td>1.12.0</td><td>Timer del decoder</td><td>−93% a chiamata</td></tr>
+<tr><td>1.13.0</td><td>Motore MSHV in FT8, stesse righe trovate</td><td>55,0 → 38,2 s (−31%)</td></tr>
+<tr><td>1.13.0</td><td>Decodium spento da solo se non contribuisce</td><td>−95% del suo tempo, 0,2% di righe perse</td></tr>
+<tr><td>1.13.0</td><td>Riga nuova con Attività di banda piena</td><td>8,8 → 0,9 ms</td></tr>
+<tr><td>1.13.0</td><td>Avvio del programma</td><td>20,4 → 15,6 s di CPU</td></tr>
+<tr><td>1.14.0</td><td>Decoder FT8 con 2 thread, stesse righe trovate</td><td>4,78 → 1,88 s (−61%)</td></tr>
+<tr><td>1.17.0</td><td>Preparazione del motore MSHV, con la finestra ferma</td><td>405 → 9 ms</td></tr>
+<tr><td>1.17.0</td><td>Motore MSHV in FT8, stesse righe trovate</td><td>−3,7% di CPU</td></tr>
+<tr><td>1.17.0</td><td>Decoder FT8 a un thread, stesse righe trovate</td><td>−1,4% di CPU</td></tr>
+</table>
+<h2>GPU: usarla solo quando aiuta</h2>
+<p>La scheda video serve per la cascata, non per decodificare. Sui PC con poca memoria costa più di quanto renda, quindi lì la cascata la disegna il processore. Anche questo disegno è diventato più leggero: quando muovi il mouse si rifanno solo le linee che cambiano.</p>
+<p>Dalla 1.17.0, quando la cascata la disegna il processore, ogni riga nuova costa la metà: non si prepara più un'immagine nuova a ogni riga e si ridisegnano solo i segni che ci sono.</p>
+<table>
+<tr><th>Versione</th><th>Cosa</th><th>Prima → dopo</th></tr>
+<tr><td>1.9.0</td><td>Sotto i 6 GB di RAM la cascata passa al processore</td><td>la scheda video non serve più</td></tr>
+<tr><td>1.11.0</td><td>Scheda video riconosciuta all'avvio</td><td>0,7-0,9 s → 12-14 ms</td></tr>
+<tr><td>1.11.0</td><td>Driver della scheda video che perde memoria (caso studio)</td><td>la cascata passa da sola al processore</td></tr>
+<tr><td>1.12.0</td><td>Mouse sulla cascata disegnata dal processore</td><td>circa 1,5 → 0,04 ms (−97%)</td></tr>
+<tr><td>1.13.0</td><td>Ridisegno intero della cascata</td><td>440-960 → 63 ms</td></tr>
+<tr><td>1.17.0</td><td>Riga nuova della cascata disegnata dal processore</td><td>1,00 → 0,48 ms (−52%)</td></tr>
+</table>
+<p><strong>Caso studio.</strong> PC Windows con processore a 4 core, 8 GB di RAM e grafica integrata Intel UHD Graphics, in FT8. Con la cascata disegnata dalla scheda video il driver perdeva circa 35 MB di memoria a periodo, fino a 5,8 GB impegnati. Lo stesso disegno, su un PC con Intel HD 630, resta stabile. Dalla 1.11.0 NBMODES misura quanto in fretta cresce la memoria: se cresce troppo passa la cascata al processore e, in Automatico, se lo ricorda per 7 giorni.</p>
+<h2>RAM: chiederla solo quando serve</h2>
+<p>Il programma preparava all'avvio lo spazio per mezz'ora di audio, anche in FT8 dove un periodo dura 15 secondi. Ora su Windows quello spazio è solo prenotato e si occupa a pezzi, quando arriva davvero l'audio.</p>
+<p>I nominativi della fase tardiva sono in una forma compatta. Le informazioni su una stazione leggono un piccolo indice del log, invece di tenere in memoria il log intero.</p>
+<p>Nella 1.17.0 il decoder della fase tardiva riserva solo la memoria del periodo che deve leggere, e il motore MSHV crea le copie dell'audio solo quando usa più thread.</p>
+<table>
+<tr><th>Versione</th><th>Cosa</th><th>Prima → dopo</th></tr>
+<tr><td>1.9.0</td><td>MSK144 e JT6M</td><td>circa −63 MB</td></tr>
+<tr><td>1.10.0</td><td>Nominativi della fase tardiva</td><td>circa −120 MB</td></tr>
+<tr><td>1.10.0</td><td>Informazioni sul nominativo con 50.000 QSO</td><td>26 → meno di 1 MB</td></tr>
+<tr><td>1.11.0</td><td>Finestra in FT8 (impegnata)</td><td>336 → 257 MB</td></tr>
+<tr><td>1.11.0</td><td>Righe nei pannelli sui PC da 4 GB</td><td>5000 → 2000 righe</td></tr>
+<tr><td>1.13.0</td><td>Decoder in attesa (impegnata)</td><td>139 → 47 MB</td></tr>
+<tr><td>1.13.0</td><td>Decoder mentre lavora in FT8 (impegnata)</td><td>257 → 163 MB</td></tr>
+<tr><td>1.13.0</td><td>Finestra dopo la prima TX (impegnata)</td><td>221,7 → 170,4 MB</td></tr>
+<tr><td>1.13.0</td><td>Aggiornamento di CALL3.TXT, picco</td><td>611 → 187 MB</td></tr>
+<tr><td>1.17.0</td><td>Decoder della fase tardiva in FT8 (impegnata)</td><td>101 → 60 MB</td></tr>
+<tr><td>1.17.0</td><td>Motore MSHV in FT8 (impegnata)</td><td>166 → 158 MB</td></tr>
+</table>
+<h2>Come leggere i numeri</h2>
+<ul>
+<li><strong>Nella 1.17.0 conta il pezzo, non il totale.</strong> Il programma intero, su 20 periodi FT8 da file, va come prima: 33 s di decodifica e 139 MB impegnati dalla finestra, con le stesse 479 righe. I guadagni della tabella riguardano la cascata e la fase tardiva, misurate da sole.</li>
+<li><strong>Le righe non si sommano.</strong> Ognuna è una prova a sé, in condizioni diverse.</li>
+<li><strong>Memoria impegnata</strong> è quella che il sistema riserva al programma. Dove è scritto «impegnata», la RAM davvero in uso è rimasta quasi uguale.</li>
+<li><strong>PC di prova.</strong> Le misure sono fatte su un Intel i7-7700, spesso limitato a 2 core e carico di altri lavori: conta il rapporto fra prima e dopo, non il numero in sé. Su un vero PC con Windows 7 e 4 GB non sono ancora state fatte.</li>
+<li><strong>Un costo in più.</strong> Dalla 1.11.0 si decodifica fino a 4000 Hz, con circa l'11% di CPU in più in FT8. Se il PC non ce la fa, NBMODES torna da solo a 3000 Hz.</li>
+<li><strong>Decodium</strong> è solo nei pacchetti per Windows.</li>
+</ul>
+<h2>Prova sul tuo PC</h2>
+<p>Se usi NBMODES su un PC vecchio, la tua misura vale più delle mie. Guarda <strong>Aiuto › Risorse (RAM e CPU)</strong> e scrivimi a <a href="mailto:ic8tem@gmail.com">ic8tem@gmail.com</a> che processore, quanta RAM e che sistema hai.</p>
+<p>La tabella completa è anche su <a href="https://github.com/ic8tem/NBMODES-IC8TEM/blob/collaudo/docs/OTTIMIZZAZIONI.md">GitHub</a>. NBMODES-IC8TEM è una versione modificata di WSJT-X 3.3, non è il WSJT-X ufficiale.</p>
+<p>73 de IC8TEM</p>
