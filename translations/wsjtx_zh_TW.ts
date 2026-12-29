@@ -3391,6 +3391,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO 由 TQSL 簽章後一起傳送，最多每 30 分鐘一次。失敗時會出現警告，QSO 保留在佇列中</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound 位於 FT8 呼叫頻率時提醒</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound 或 SuperHound 已開啟而電台位於一般 FT8 呼叫頻率（例如 14.074 MHz）時，以一則訊息提醒一次。它本身不會變更任何設定。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23570,6 +23580,83 @@ Until the file is back, decoding does not start.</source>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>沒有郵件程式：請將支援套件寄到 ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound 位於 FT8 呼叫頻率時提醒</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound 或 SuperHound 已開啟而電台位於一般 FT8 呼叫頻率（例如 14.074 MHz）時，以一則訊息提醒一次。它本身不會變更任何設定。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 位於 FT8 呼叫頻率</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 已開啟，電台位於 %2 MHz，即一般 FT8 呼叫頻率。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound 模式的 DXpedition 通常在其他頻率工作：請核對他們公布的頻率。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>移到 %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>關閉 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>不再提醒</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>可在 DXpedition(Fox/Hound) 選單或設定中重新開啟</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO 與網格計數器…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 個網格</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 個網格</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>所有模式：%1 QSO，%2 個網格</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>自 %1 UTC 起</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>整個日誌</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>網格依前 4 個字元計數：JO32cg 與 JO32 是同一個網格。</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>按一下：起始日期、開啟或關閉</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30425,6 +30512,14 @@ Right click for insert and delete options.</source>
     <message>
         <source>Log the dial frequency (without audio)</source>
         <translation>記錄刻度頻率（不含音訊）</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;將您在 Q65(所有波段)和 JT65(50 MHz 及以上)中解碼的電台傳送到 livecq.n6nu.org,這是 N6NU 顯示即時 EME 活動的公開頁面。&lt;/p&gt;&lt;p&gt;每筆解碼會傳送您的呼號和網格、收到的呼號和網格、被呼叫的電台、頻率、模式、時間、dB 和 DT。任何人都可以在該網站上看到。&lt;/p&gt;&lt;p&gt;錄音檔的解碼不會傳送,電台尚未提供頻率時也不會傳送。上傳會等到解碼和發射結束。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>將 Q65 和 JT65 解碼傳送到 LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -40821,6 +40916,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>下次啟動時從完整副本還原設定、日誌和清單。</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>從您選擇的日期起，目前模式的 QSO 數與不同網格數。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42718,6 +42817,37 @@ NBMODES 現在會關閉:重新開啟後即可看到這些設定。目前的設�
     <message>
         <source>the settings cannot be written</source>
         <translation>無法寫入設定</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>整個日誌</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>網格依前 4 個字元計數：JO32cg 與 JO32 是同一個網格。</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>顯示計數器</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>起始 (UTC)：</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO 與網格計數器</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>從現在起</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>從這一分鐘開始計數，例如在競賽開始時</translation>
     </message>
 </context>
 </TS>

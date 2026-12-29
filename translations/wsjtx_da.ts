@@ -3426,6 +3426,16 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO&apos;erne signeres af TQSL og sendes samlet, højst én gang hver 30. minut. Der vises en advarsel, hvis det mislykkes, og QSO&apos;erne bliver i køen</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Advar, hvis Hound er på FT8-kaldefrekvensen</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound eller SuperHound er slået til med radioen på den normale FT8-kaldefrekvens (for eksempel 14.074 MHz): en besked siger det, én gang. Den ændrer intet af sig selv.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24101,6 +24111,83 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Intet e-mailprogram: send pakken til ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Advar, hvis Hound er på FT8-kaldefrekvensen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound eller SuperHound er slået til med radioen på den normale FT8-kaldefrekvens (for eksempel 14.074 MHz): en besked siger det, én gang. Den ændrer intet af sig selv.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 på FT8-kaldefrekvensen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 er slået til, og radioen er på %2 MHz, den normale FT8-kaldefrekvens.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpeditioner i Fox/Hound-tilstand arbejder normalt på andre frekvenser: tjek den, de har annonceret.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Gå til %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Slå %1 fra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Advar ikke igen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Slås til igen i menuen DXpedition (Fox/Hound) eller i Indstillinger</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Tæller for QSO’er og felter…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 felt</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 felter</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Alle modes: %1 QSO, %2 felter</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Siden %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Hele loggen</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Felter tælles efter de første 4 tegn: JO32cg og JO32 er det samme felt.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klik: startdato, til eller fra</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30960,6 +31047,14 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <source>Log the dial frequency (without audio)</source>
         <translation>Log dialfrekvensen (uden lyd)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sender de stationer, du dekoder i Q65 (alle bånd) og JT65 (fra 50 MHz og op), til livecq.n6nu.org, N6NU’s offentlige side med live EME-aktivitet.&lt;/p&gt;&lt;p&gt;Med hver dekodning sendes dit kaldesignal og din lokator, det modtagne kaldesignal og den modtagne lokator, den kaldte station, frekvens, mode, tid, dB og DT. Alle kan se dem på siden.&lt;/p&gt;&lt;p&gt;Intet sendes fra optagelser, eller så længe radioen ikke har oplyst sin frekvens. Afsendelsen venter, til dekodning og udsendelse er slut.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Send Q65- og JT65-dekodninger til LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -41372,6 +41467,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Gendanner indstillinger, log og lister fra en fuld kopi ved næste start.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Hvor mange QSO’er og forskellige felter i den aktuelle mode, fra en dato du vælger.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43269,6 +43368,37 @@ NBMODES lukker nu: åbn det igen, så finder du dem. De nuværende indstillinger
     <message>
         <source>the settings cannot be written</source>
         <translation>indstillingerne kan ikke skrives</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Hele loggen</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Felter tælles efter de første 4 tegn: JO32cg og JO32 er det samme felt.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Vis tælleren</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Siden (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Tæller for QSO’er og felter</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Fra nu</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Begynder at tælle fra dette minut, for eksempel ved starten af en contest</translation>
     </message>
 </context>
 </TS>

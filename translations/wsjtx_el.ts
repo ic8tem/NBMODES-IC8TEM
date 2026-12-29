@@ -3426,6 +3426,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>Τα QSO υπογράφονται από το TQSL και στέλνονται μαζί, το πολύ μία φορά κάθε 30 λεπτά. Αν αποτύχει, εμφανίζεται προειδοποίηση και τα QSO μένουν στην ουρά</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Προειδοποίηση αν το Hound είναι στη συχνότητα κλήσης FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound ή SuperHound ενεργό με το ραδιόφωνο στην κανονική συχνότητα κλήσης FT8 (για παράδειγμα 14.074 MHz): ένα μήνυμα το λέει, μία φορά. Από μόνο του δεν αλλάζει τίποτα.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22809,6 +22819,83 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Δεν υπάρχει πρόγραμμα e-mail: στείλτε το πακέτο στο ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Προειδοποίηση αν το Hound είναι στη συχνότητα κλήσης FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound ή SuperHound ενεργό με το ραδιόφωνο στην κανονική συχνότητα κλήσης FT8 (για παράδειγμα 14.074 MHz): ένα μήνυμα το λέει, μία φορά. Από μόνο του δεν αλλάζει τίποτα.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 στη συχνότητα κλήσης FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>Το %1 είναι ενεργό και το ραδιόφωνο είναι στα %2 MHz, την κανονική συχνότητα κλήσης FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Οι DXpedition σε λειτουργία Fox/Hound δουλεύουν συνήθως σε άλλες συχνότητες: ελέγξτε αυτήν που ανακοίνωσαν.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Μετάβαση στα %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Απενεργοποίηση %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Να μην προειδοποιήσει ξανά</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Ενεργοποιείται ξανά από το μενού DXpedition (Fox/Hound) ή από τις Ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Μετρητής QSO και τετραγώνων…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 τετράγωνο</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 τετράγωνα</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Όλοι οι τρόποι: %1 QSO, %2 τετράγωνα</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Από %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Όλο το ημερολόγιο</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Τα τετράγωνα μετρώνται από τους 4 πρώτους χαρακτήρες: JO32cg και JO32 είναι το ίδιο τετράγωνο.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Κλικ: ημερομηνία έναρξης, ενεργό ή ανενεργό</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29327,6 +29414,14 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Φράσεις ελεύθερου κειμένου (όπως σήμερα, μενού των γραμμών Tx)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Στέλνει τους σταθμούς που αποκωδικοποιείτε σε Q65 (όλες οι μπάντες) και JT65 (από 50 MHz και πάνω) στο livecq.n6nu.org, τη δημόσια σελίδα του N6NU με τη ζωντανή δραστηριότητα EME.&lt;/p&gt;&lt;p&gt;Με κάθε αποκωδικοποίηση στέλνονται το διακριτικό και ο εντοπιστής σας, το διακριτικό και ο εντοπιστής που λάβατε, ο σταθμός που καλούσε, η συχνότητα, ο τρόπος λειτουργίας, η ώρα, τα dB και το DT. Στη σελίδα τα βλέπει ο καθένας.&lt;/p&gt;&lt;p&gt;Δεν στέλνεται τίποτα από ηχογραφήσεις, ούτε όσο ο πομποδέκτης δεν έχει δώσει τη συχνότητά του. Οι αποστολές περιμένουν το τέλος της αποκωδικοποίησης και της εκπομπής.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Αποστολή αποκωδικοποιήσεων Q65 και JT65 στο LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -36756,6 +36851,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Επαναφέρει ρυθμίσεις, log και λίστες από πλήρες αντίγραφο στην επόμενη εκκίνηση.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Πόσα QSO και διαφορετικά τετράγωνα στον τρόπο που χρησιμοποιείται, από ημερομηνία που επιλέγετε.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41703,6 +41802,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>οι ρυθμίσεις δεν μπορούν να γραφτούν</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Όλο το ημερολόγιο</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Τα τετράγωνα μετρώνται από τους 4 πρώτους χαρακτήρες: JO32cg και JO32 είναι το ίδιο τετράγωνο.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Εμφάνιση του μετρητή</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Από (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Μετρητής QSO και τετραγώνων</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Από τώρα</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Αρχίζει να μετρά από αυτό το λεπτό, για παράδειγμα στην αρχή ενός διαγωνισμού</translation>
     </message>
 </context>
 </TS>

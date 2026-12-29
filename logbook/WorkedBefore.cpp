@@ -303,10 +303,12 @@ namespace nbm
     for (auto const c : text) if (c.isDigit ()) digits += c;
     if (digits.size () < 8) return {};
     digits = digits.left (14).leftJustified (14, QLatin1Char ('0'));
-    auto t = QDateTime::fromString (digits, QStringLiteral ("yyyyMMddHHmmss"));
-    if (!t.isValid ()) return {};
-    t.setTimeSpec (Qt::UTC);
-    return t;
+    // voce 818: data e ora a parte. QDateTime::fromString legge in ora locale, e l'ora che salta con l'ora legale (in Italia le
+    // 02:30 del 29/3/2026) non era valida
+    auto const day = QDate::fromString (digits.left (8), QStringLiteral ("yyyyMMdd"));
+    auto const time = QTime::fromString (digits.mid (8), QStringLiteral ("HHmmss"));
+    if (!day.isValid () || !time.isValid ()) return {};
+    return {day, time, Qt::UTC};
   }
   QDateTime logResetFrom (QString const& filterFrom, bool fictOn, QString const& fictWhen)
   {
@@ -735,6 +737,24 @@ namespace
     return date.isValid () ? date : QDateTime::currentDateTimeUtc ().date ();
   }
 
+  // 1/12 (JTDX «Use current callsign»): QSO fatti con un altro nominativo, se il filtro del log e' acceso
+  bool made_with_another_call (adif_record const& record)
+  {
+    auto const mine = nbm::workedFilterCall ();
+    if (mine.isEmpty ()) return false;
+    auto station = record.fields.value ("STATION_CALLSIGN").trimmed ().toUpper ();
+    if (station.isEmpty ()) station = record.fields.value ("OPERATOR").trimmed ().toUpper ();
+    return !station.isEmpty () && station != mine;
+  }
+
+  // voce 818: il QSO per il contatore
+  nbm::qsocount::Contact count_contact (adif_record const& record)
+  {
+    auto const& f = record.fields;
+    return {f.value ("CALL"), f.value ("BAND"), f.value ("MODE"), f.value ("SUBMODE"), f.value ("QSO_DATE"), f.value ("TIME_ON"),
+            f.value ("GRIDSQUARE")};
+  }
+
   // IC8TEM-Claude (22/12, voce 560, IW1DQS: «usare il precedente adif di un altro programma»): lo stesso QSO scritto nel log
   // di NBMODES e in quello dell'altro programma conta una volta sola nei conteggi della finestra «Locatori e DXCC». Un
   // numero di 64 bit per QSO (nominativo, banda, modo, data e ora al minuto, come nbm::qsoKey): 100.000 QSO = 0,8 MB.
@@ -833,7 +853,8 @@ namespace
   source_result loader (QString const& path, AD1CCty const * prefixes,
                         PerformanceTrace::RunId run, std::atomic_bool const& stop,
                         QByteArray const * data = nullptr, bool pending_append = false,
-                        qso_keys * keys = nullptr, bool count_repeats = true, bool foreign = false)
+                        qso_keys * keys = nullptr, bool count_repeats = true, bool foreign = false,
+                        nbm::qsocount::Log * counter = nullptr)   // voce 818: solo per i file di NBMODES
   {
     check_load_cancelled (stop, "file");
     PerformanceTrace::Phase parse {run, "logbook.parse"};
@@ -1012,18 +1033,14 @@ namespace
                             auto const time = nbm::adiftime::time (t);
                             return QDateTime {date, time.isValid () ? time : QTime {0, 0}, Qt::UTC} < cutoff;
                           } ();
+                        bool const another_call = !call.trimmed ().isEmpty () && made_with_another_call (record);
+                        // voce 818: il contatore ha la sua data, l'azzeramento del «gia' lavorato» non lo tocca
+                        if (counter && !call.trimmed ().isEmpty () && !another_call) counter->push (count_contact (record));
                         if (!call.trimmed ().isEmpty () && before_cutoff)
                           {
                             outcome = QCoreApplication::translate ("WorkedBefore", "Contact before the log reset time (FT8 Activity)");
                           }
-                        else if (!call.trimmed ().isEmpty () && [&record] {
-                            // 1/12 (JTDX «Use current callsign»): QSO fatti con un altro nominativo non contano
-                            auto const mine = nbm::workedFilterCall ();
-                            if (mine.isEmpty ()) return false;
-                            auto station = record.fields.value ("STATION_CALLSIGN").trimmed ().toUpper ();
-                            if (station.isEmpty ()) station = record.fields.value ("OPERATOR").trimmed ().toUpper ();
-                            return !station.isEmpty () && station != mine;
-                          } ())
+                        else if (another_call)
                           {
                             outcome = QCoreApplication::translate ("WorkedBefore", "Contact made with another callsign (log filter)");
                           }
@@ -1153,6 +1170,8 @@ namespace
   {
     worked_before_database_type worked;
     QHash<QString, file_signature> signatures; // baseline for the change check
+    nbm::qsocount::Log counter;     // voce 818
+    bool primary_not_opened {false};   // voce 818: log bloccato da un altro programma, niente «0 QSO»
     QStringList errors;
     QStringList folder_summaries;
     int directory_failures {0};
@@ -1304,6 +1323,7 @@ namespace
         auto configured = WorkedBefore::normalize_history_files (supplemental, primary);
         result.sources = configured;   // voce 560
         result.filter = worked_filter_text ();
+        auto const ma_folder = QDir::cleanPath (nbm::malog::folder (primary)) + '/';   // voce 818
         check_load_cancelled (stop, "sources_normalized");
         configured.prepend (primary);
         QStringList discovered;
@@ -1341,8 +1361,10 @@ namespace
                 continue;
               }
             bool const foreign = path != primary;
-            auto source = loader (path, prefixes, run, stop, nullptr, false, result.keys.get (), !foreign, foreign);
+            auto source = loader (path, prefixes, run, stop, nullptr, false, result.keys.get (), !foreign, foreign,
+                                  !foreign || QDir::cleanPath (path).startsWith (ma_folder, Qt::CaseInsensitive) ? &result.counter : nullptr);
             if (result.keys) result.keys->settle ();
+            if (!foreign && source.not_opened) result.primary_not_opened = true;
             if (foreign && result.sources.contains (path))
               {
                 if (source.stopped)   // non aperto, o lettura interrotta a meta' (chiavetta staccata, rete caduta)
@@ -1607,7 +1629,8 @@ public:
                                        folders = configuration_->supplemental_history_folders (),
                                        ma = nbm::malog::folder (path_), prefixes = &prefixes_,
                                        run = loader_run_, stop = &stop_requested_,
-                                       kept = std::move (kept), filter = loaded_filter_] () mutable {
+                                       kept = std::move (kept), filter = loaded_filter_,
+                                       count_start = counter_.start ()] () mutable {
         // IC8TEM-Claude (22/12, voce 551, seconda revisione): un'eccezione qui (std::bad_alloc: log grande e memoria
         // presa da altri programmi) usciva da result () nello slot della finestra e chiudeva NBMODES. Ora la lettura
         // risulta caduta: handle_loader_finished tiene i QSO di prima e riprova piu' tardi
@@ -1626,6 +1649,7 @@ public:
             // IC8TEM-Claude T1 (4/12): il load_result viene spostato (non copiato) in un
             // oggetto condiviso; il futuro conserva solo il puntatore (vedi load_handle)
             result = std::make_shared<load_result> (load_sources (primary, files, folders, prefixes, run, *stop));
+            result->counter.settle (count_start);   // voce 818: ordine e conti qui, non nel filo della finestra
             keep_unavailable (*result, kept, filter, *stop);
             for (auto const& file : result->failed_paths)   // voce 560: si riprova da solo
               {
@@ -1673,7 +1697,9 @@ public:
   // NBMODES: stati gia' lavorati (dal locatore, tabella di JTDX), ricostruiti quando il log cambia
   mutable QHash<QString, QSet<QString>> state_cache_;
   mutable std::size_t state_cache_size_ {std::size_t (-1)};
-  struct added_entry {quint64 key; worked_entry entry;};
+  nbm::qsocount::Log counter_;   // voce 818
+  bool counter_ready_ {false};
+  struct added_entry {quint64 key; worked_entry entry; nbm::qsocount::Contact contact;};
   std::vector<added_entry> added_during_load_;   // voce 560: con la chiave, per non contarli di nuovo dai file
   QString load_status_;
   QString load_errors_;
@@ -1759,8 +1785,9 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
               QElapsedTimer t1_timer;   // IC8TEM-Claude (4/12, T1 misura)
               t1_timer.start ();
               if (m_->keys_) m_->keys_->begin ();
+              nbm::qsocount::Log counter;   // voce 818
               auto parsed = loader (result.path, &m_->prefixes_, m_->loader_run_, m_->stop_requested_, &result.appended, true,
-                                    m_->keys_.get (), false, foreign);
+                                    m_->keys_.get (), false, foreign, foreign ? nullptr : &counter);
               if (parsed.unfinished_tails)
                 {
                   if (m_->keys_) m_->keys_->rollback ();
@@ -1787,6 +1814,8 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
                   insert_worked (m_->worked_, entry);
                 }
               *known = result.current;
+              m_->counter_.merge (counter);
+              if (counter.size ()) Q_EMIT qso_count_changed ();
               // IC8TEM-Claude (4/12, T1 misura): via veloce, senza rileggere tutto il log
               LOG_INFO ("T1 LOG: via incrementale, " << parsed.imported_records << " QSO da " << result.appended.size ()
                         << " byte aggiunti in coda " << (foreign ? "a un file aggiuntivo" : "al log") << " in " << t1_timer.elapsed () << " ms, totale " << m_->worked_.size () << " voci");
@@ -1880,7 +1909,15 @@ void WorkedBefore::handle_loader_finished ()
           worked_before_database_type {}.swap (m_->worked_);
           m_->keys_.reset ();   // voce 560: chiavi e file erano dei QSO appena tolti
           m_->loaded_sources_.clear ();
-          for (auto const& added : m_->added_during_load_) insert_worked (m_->worked_, added.entry);
+          auto const count_start = m_->counter_.start ();
+          m_->counter_ = {};   // voce 818
+          m_->counter_ready_ = false;   // conti a meta': meglio niente, fino al nuovo tentativo
+          m_->counter_.setStart (count_start);
+          for (auto const& added : m_->added_during_load_)
+            {
+              insert_worked (m_->worked_, added.entry);
+              if (!added.contact.mode.isNull ()) m_->counter_.add (added.contact);
+            }
           m_->worked_path_ = m_->path_;
           result.errors.append (tr ("Not enough memory to read the log: new attempt in %1 min.").arg (retry_minutes));
         }
@@ -1893,7 +1930,12 @@ void WorkedBefore::handle_loader_finished ()
           auto entry = added.entry;   // copia: la lista serve ancora se si ricarica subito
           if (result.keys) result.keys->take (added.key, entry, false);   // voce 560: gia' contato se il caricamento l'ha letto
           insert_worked (result.worked, entry);
+          if (!added.contact.mode.isNull ()) result.counter.add (added.contact);   // voce 818: una volta sola anche se la lettura l'ha visto
         }
+      if (result.counter.start () != m_->counter_.start ()) result.counter.setStart (m_->counter_.start ());   // cambiata intanto
+      std::swap (m_->counter_, result.counter);
+      result.counter = {};
+      m_->counter_ready_ = !result.primary_not_opened;
       m_->watched_ = result.signatures;
       m_->unsettled_.clear ();
       m_->stalled_ = {};
@@ -1972,6 +2014,8 @@ void WorkedBefore::handle_loader_finished ()
       for (auto const& path : result.failed_paths) m_->reported_.insert (path, HistoryFileUnreadable);
       for (auto const& path : result.no_qsos) m_->reported_.insert (path, HistoryFileWithoutQsos);
     }
+  Q_EMIT qso_count_changed ();   // voce 818
+  if (!guard || m_->stopping ()) return;
   Q_EMIT finished_loading (n, cty_ver, error);
   for (auto const& notice : notices)
     if (guard && !m_->stopping ()) Q_EMIT history_file_unavailable (notice.first, notice.second);
@@ -2198,16 +2242,39 @@ bool WorkedBefore::add (QString const& call
                           , entity, adif_record_date (ADIF_record)};
       bool const loading = m_->load_state_.active ();
       quint64 key {0};
+      std::atomic_bool const no_stop {false};
+      auto const record = inspect_adif_record (QString::fromUtf8 (ADIF_record), no_stop);
       if (m_->keys_ || loading)   // voce 560: con un file aggiuntivo, che puo' avere gia' lo stesso QSO
-        {
-          std::atomic_bool const no_stop {false};
-          key = qso_keys::key (inspect_adif_record (QString::fromUtf8 (ADIF_record), no_stop));
-        }
-      if (loading) m_->added_during_load_.push_back ({key, entry});
+        key = qso_keys::key (record);
+      // voce 818: letto dal record, come fara' la prossima lettura del log. Senza nominativo o di un altro nominativo: niente
+      nbm::qsocount::Contact contact;
+      if (!record.fields.value ("CALL").trimmed ().isEmpty () && !made_with_another_call (record)) contact = count_contact (record);
+      if (loading) m_->added_during_load_.push_back ({key, entry, contact});
       if (m_->keys_) m_->keys_->take (key, entry, false);
       insert_worked (m_->worked_, entry);
+      if (!contact.mode.isNull ())
+        {
+          m_->counter_.add (contact);   // falso anche quando aggiunge solo il quadrato: il segnale parte sempre
+          Q_EMIT qso_count_changed ();
+        }
     }
   return true;
+}
+
+// IC8TEM-Claude (29/12, voce 818)
+nbm::qsocount::Count WorkedBefore::qso_count (QString const& mode) const
+{
+  return mode.isEmpty () ? m_->counter_.total () : m_->counter_.count (mode);
+}
+
+bool WorkedBefore::qso_count_ready () const
+{
+  return m_->counter_ready_;
+}
+
+void WorkedBefore::set_qso_count_start (quint32 seconds)
+{
+  if (m_->counter_.start () != seconds) m_->counter_.setStart (seconds);
 }
 
 bool WorkedBefore::country_worked (QString const& country, QString const& mode, QString const& band,

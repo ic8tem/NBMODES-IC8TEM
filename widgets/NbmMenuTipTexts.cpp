@@ -58,6 +58,7 @@ namespace nbm
         {"nbmActSdrSource", QT_TRANSLATE_NOOP ("NbmMenuTips", "Receive from an SDR (also over the network) instead of the sound card."), nullptr, false, false},
         {"nbmMenuLog", QT_TRANSLATE_NOOP ("NbmMenuTips", "Everything about the log: window, copies, import, upload, Cabrillo."), nullptr, false, false},
         {"nbmActLogWindow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Window with the QSOs in the log: search, correct, send."), nullptr, false, false},
+        {"nbmActQsoCount", QT_TRANSLATE_NOOP ("NbmMenuTips", "How many QSOs and different grids in the mode in use, from a date you choose."), nullptr, false, false},
         {"nbmActDupeWarn", QT_TRANSLATE_NOOP ("NbmMenuTips", "A warning when you call a station already worked on this band and mode."), nullptr, false, false},
         {"nbmActLogDailyCopy", QT_TRANSLATE_NOOP ("NbmMenuTips", "Once a day keeps a copy of the log, for the last 14 days."), nullptr, false, false},
         {"nbmActLogCopies", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder with the daily copies of the log."), nullptr, false, false},

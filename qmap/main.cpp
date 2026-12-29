@@ -16,6 +16,7 @@
 #include "qmap_runtime_config.h"
 #include "runtime_paths.h"
 #include "Network/NbmIqLaunch.hpp"
+#include "widgets/NbmIqSource.hpp"
 #include "lib/nbm_qt_thread_stack.hpp"
 
 extern "C" {
@@ -68,6 +69,12 @@ int main(int argc, char *argv[])
   _gfortran_set_convert(0);
   ftninit_();
 
+  // IC8TEM-Claude (29/12, voce 813, IC8TEM: «sia in map65, sia in qmap deve partire un popup con la fonte scelta e
+  // l'assegnazione della polarizzazione»): prima di leggere il campionamento e le impostazioni, che dipendono dalla scelta
+  nbm::IqSource iqSource {qmapSettingsFile (QApplication::applicationDirPath (), dataDir), nbm::IqProgram::Qmap,
+                          QApplication::applicationDirPath (), NbmIqLaunch::current ().testMode};
+  iqSource.start ();
+
   // The IQ sample rate is fixed for the whole run: it sizes the FFTs and buffers.
   // It comes from the settings file, and a change made in Setup takes effect at the next start.
   {
@@ -82,6 +89,7 @@ int main(int argc, char *argv[])
   a.setAttribute (Qt::AA_DontUseNativeMenuBar);
   MainWindow w;
   w.show ();
+  iqSource.attach (&w);
   QObject::connect (&a, &QApplication::lastWindowClosed, &a, &QApplication::quit);
   auto result = a.exec ();
 

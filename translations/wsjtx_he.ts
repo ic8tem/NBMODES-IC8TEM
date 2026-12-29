@@ -3426,6 +3426,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>ה-QSO נחתמים על ידי TQSL ונשלחים יחד, לכל היותר פעם ב-30 דקות. אם השליחה נכשלת מופיעה אזהרה וה-QSO נשארים בתור</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>להזהיר אם Hound על תדר הקריאה של FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound או SuperHound פעיל והרדיו על תדר הקריאה הרגיל של FT8 (למשל 14.074 MHz): הודעה אומרת זאת פעם אחת. היא לא משנה דבר מעצמה.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22809,6 +22819,83 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>אין תוכנת דוא״ל: שלח את החבילה אל ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>להזהיר אם Hound על תדר הקריאה של FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound או SuperHound פעיל והרדיו על תדר הקריאה הרגיל של FT8 (למשל 14.074 MHz): הודעה אומרת זאת פעם אחת. היא לא משנה דבר מעצמה.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>‎%1 על תדר הקריאה של FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>‎%1 פעיל והרדיו על ‎%2 MHz, תדר הקריאה הרגיל של FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>משלחות DXpedition במצב Fox/Hound עובדות בדרך כלל בתדרים אחרים: בדקו את התדר שהן פרסמו.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>מעבר ל-‎%1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>כיבוי ‎%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>לא להזהיר שוב</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>אפשר להפעיל שוב בתפריט DXpedition ‏(Fox/Hound) או בהגדרות</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>מונה קשרים ומשבצות…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · משבצת 1</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · משבצות: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>כל האופנים: %1 QSO, משבצות: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>מאז %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>כל היומן</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>המשבצות נספרות לפי 4 התווים הראשונים: JO32cg ו-JO32 הן אותה משבצת.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>לחיצה: תאריך התחלה, פעיל או כבוי</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29327,6 +29414,14 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>ביטויי טקסט חופשי (כמו היום, תפריט של שורות ה-Tx)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שולח את התחנות שפענחת ב-Q65 (כל התחומים) וב-JT65 (מ-50 MHz ומעלה) אל livecq.n6nu.org, הדף הציבורי של N6NU עם פעילות EME בזמן אמת.&lt;/p&gt;&lt;p&gt;עם כל פענוח נשלחים אות הקריאה והלוקייטור שלך, אות הקריאה והלוקייטור שנקלטו, התחנה שנקראה, התדר, אופן השידור, השעה, dB ו-DT. כל אחד יכול לראות אותם באתר.&lt;/p&gt;&lt;p&gt;שום דבר לא נשלח מהקלטות, או כל עוד הרדיו לא מסר את התדר שלו. השליחה ממתינה לסיום הפענוח והשידור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>שלח פענוחי Q65 ו-JT65 אל LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -36756,6 +36851,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>משחזר הגדרות, יומן ורשימות מהעתק מלא, בהפעלה הבאה.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>כמה קשרים ומשבצות שונות באופן שבשימוש, מתאריך שתבחר.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41628,6 +41727,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>לא ניתן לכתוב את ההגדרות</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>כל היומן</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>המשבצות נספרות לפי 4 התווים הראשונים: JO32cg ו-JO32 הן אותה משבצת.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>הצג את המונה</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>מאז (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>מונה קשרים ומשבצות</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>מעכשיו</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>מתחיל לספור מהדקה הזאת, למשל בתחילת תחרות</translation>
     </message>
 </context>
 </TS>
