@@ -1,0 +1,122 @@
+---
+title: "IC-7610 used as an SDR, step by step"
+subtitle: "NBMODES-IC8TEM"
+lang: en
+toc-title: "Contents"
+---
+
+<!-- File ricavato da manuale-en.md con scheda-ic7610.js: non modificarlo a mano -->
+
+Suggested by Francesco, IK0XBX.
+
+
+The IC-7610 sends the PC a whole piece of band, about 830 kHz below and above the frequency of the **Main** band: it is called
+**I/Q** and comes out of the **[USB 2]** port. NBMODES uses it only to **receive**. Transmission always stays on the radio.
+
+# What it is for, and when it is not needed
+
+- **It is useful** for HF wide listening (many FT8 and FT4 channels together) and for the second channel.
+- **It is not needed** for normal FT8 on one frequency: the audio of [USB 1] is enough. The same radio with the same antenna
+  hears the same stations: in a tester's log, on 40 and 80 metres, the lines read only from the I/Q were 1 % at most.
+- On **old PCs** (2 cores, 4 GB) use few channels: dual listening roughly doubles the work of the CPU.
+
+# The two cables
+
+| Port of the radio | What goes through it | What the PC needs |
+|---|---|---|
+| **[USB 1]** | commands (CAT), PTT and audio | Icom's CP210x driver |
+| **[USB 2]** | only the I/Q | Icom's USB I/Q package, a USB 3 port, a short USB 3 cable, no hub |
+
+You need both: [USB 2] does not transmit and does not replace the CAT. Instead of [USB 1] you can also use the network
+(**Icom LAN**).
+
+# 32 or 64 bit: what to choose
+
+There are two things to look at, and they must not be confused:
+
+- the **driver** follows **Windows**: `setup64.exe` on 64-bit Windows, `setup32.exe` on 32-bit Windows;
+- Icom's **DLL**, `ExtIO_IC7610.dll`, is **32-bit** even on 64-bit Windows. **That is fine**: 64-bit NBMODES opens it by itself
+  with its own program `nbm-extio32.exe`. You do not have to look for a 64-bit DLL.
+
+| Your Windows | NBMODES to install | Icom's USB I/Q package |
+|---|---|---|
+| **64-bit** (the usual case) | `…-windows-x64-setup.exe` | `setup64.exe` |
+| 64-bit, but you want 32-bit NBMODES | `…-windows-x86-setup.exe` | `setup64.exe` |
+| **32-bit** | `…-windows-x86-setup.exe` | `setup32.exe` |
+
+In all three cases choose **ExtIO DLL (32 or 64 bit)** in **Source** and put `ExtIO_IC7610.dll` in **File or DLL**.
+
+To find out whether Windows is 64-bit: *Windows Settings › System › About*, **System type** line; in Windows 7 right-click
+*Computer › Properties*.
+
+> **What has been tested.** The first row works with a real IC-7610 (Windows 11, 64-bit NBMODES, 32-bit DLL): complete I/Q for
+> hours. The other two have been tested only with a fake DLL, and Icom's package has not been tested on Windows 7: write to
+> IC8TEM how it went.
+
+# Before you start
+
+1. Use **NBMODES 1.17.0 or later**. Versions before 1.13.0 do not open the 32-bit DLL; from 1.13.0 to 1.16.0, when changing band, NBMODES could move
+   the radio by 30 kHz.
+2. The radio must have **firmware 1.20 or later**.
+3. CAT and audio from [USB 1] must already work: in *Settings › Radio* choose the IC-7610 and its COM port. If the COM port does
+   not appear, the driver is in the `drivers\icom-cp210x` folder of NBMODES: `Win10` for Windows 10 and 11, `Win7_81_10` for Windows 7
+   and 8.1; the file ends in `x64` for 64-bit Windows, in `x86` for 32-bit Windows. With the audio of [USB 1], on the radio
+   *SET › Connectors › MOD Input › DATA1 MOD* must be on **USB**.
+
+# Installing Icom's package (once only)
+
+1. Switch the radio off and **unplug the [USB 2] cable**: it is connected only afterwards.
+2. Open the `drivers\icom-ic7610-usb-iq` folder inside the NBMODES folder and run `setup64.exe` or `setup32.exe`, according to
+   **Windows** (with 64-bit NBMODES you find only `setup64.exe`: it is the right one). The same package is on Icom's website: «USB I/Q Package for HDSDR».
+3. Connect [USB 2] to a USB 3 port of the PC and switch the radio on.
+4. In *Device Manager*, under the USB controllers, **IC-7610 I/Q OUT Port** must appear.
+5. Find the file `ExtIO_IC7610.dll`. It is usually in `C:\Program Files (x86)\HDSDR` (`C:\Program Files\HDSDR` on 32-bit
+   Windows). If it is not there, install HDSDR and run Icom's package again: the DLL is made for that program. **Do not move it
+   and do not copy it**: it needs the files next to it.
+
+# Connecting it in NBMODES
+
+1. **Close HDSDR** and every other program that uses the I/Q: only one program at a time can use [USB 2].
+2. On the radio select the **Main** band.
+3. In NBMODES open *File › SDR receive source…*.
+4. In **Source** choose **ExtIO DLL (32 or 64 bit)**.
+5. Next to **File or DLL** press **Browse…** and choose `ExtIO_IC7610.dll`.
+6. Leave **Center frequency (IF)** and **Sample rate (S/s)** as they are: with the IC-7610 the radio decides them. **Transverter offset (RF − IF)**:
+   0 on HF and 50 MHz.
+7. Choose the use:
+   - **wide listening**: leave «Receive from the SDR instead of the sound card» **unticked**, press **OK** and open
+     *Tools › HF wide listening (SDR)…*. Keep **Monitor** on and the window
+     open. The frequencies must be within about 830 kHz of the radio's: beyond that, signals may be missing without a warning;
+   - **receiving from the I/Q**: tick it and press **OK**. When «Dual listening available» asks, choose **One source only**
+     (advised on old PCs) or **Enable dual listening** to hear radio and I/Q together
+     (FT8, FT4 and MSK144).
+
+# Checking that it works
+
+- While receiving, after a few seconds, the **SDR** line of the **Status** box has a **green** dot and says «receiving 1920 kS/s».
+- Turn the knob: the centre must follow the radio.
+- If the kS/s are far fewer than 1920, check the cable and the USB 3 port.
+- For those who want the detail: with wide listening or dual listening the `NBMODES-verbose.log` file writes the samples received
+  every 10 minutes; they must be about 115 million in 60 seconds.
+
+# If something is wrong
+
+| What you see | What to do |
+|---|---|
+| «this ExtIO DLL is 32-bit and NBMODES is 64-bit» | NBMODES is older than 1.13.0: update it |
+| «the 32-bit bridge for ExtIO DLLs is missing» or did not start | check whether the antivirus blocked `nbm-extio32.exe`; install NBMODES again |
+| «the ExtIO DLL does not answer» | close HDSDR, check that the radio is on and the cable connected |
+| «Found FTD3XX.dll (32-bit)…» | in **Source** you chose «IC-7610 direct»: choose **ExtIO DLL** |
+| «InitHW: device not found» or «OpenHW: opening failed» | radio on? cable in [USB 2] and in a USB 3 port? HDSDR closed? |
+| «ExtIO DLL not loaded» | the DLL was moved, or a file next to it is missing: run Icom's package again |
+| **IC-7610 I/Q OUT Port** does not appear | unplug the cable, run the right package for Windows again, plug it in |
+| it receives but the frequency is wrong | **Main** band selected on the radio, transverter offset at 0, CAT connected |
+| the radio moves by itself | update to 1.17.0 or later: it stops the transmission, warns you and, if the SDR moves the radio, puts it back |
+
+# The other way: «IC-7610 direct»
+
+In **Source** there is also **IC-7610 direct, [USB 2] I/Q port**, which does not use Icom's DLL but FTDI's `FTD3XX.dll`. This one
+must have **the same bits as NBMODES**: with 64-bit NBMODES the 32-bit one installed by Icom is not enough and you have to get it
+from the FTDI website. It is the only way on **Linux** and **macOS**. So far it has been tested only with a fake radio. The
+details are in the NBMODES manual, **SDR and wideband listening** chapter, **SDR sources** section; for **MAP65 and QMAP** see
+**MAP65 and QMAP from the SDR**.

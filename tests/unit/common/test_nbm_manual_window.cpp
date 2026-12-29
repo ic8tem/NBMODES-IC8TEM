@@ -158,7 +158,7 @@ private slots:
   {
     Guide g;
     QVERIFY (g.ready ());
-    for (auto const& doc : {QString {"manual_it.html"}, QString {"manual_wp-it.html"}})
+    for (auto const& doc : {QString {"manual_it.html"}, QString {"manual_wp-it.html"}, QString {"manual_ic7610-it.html"}})
       {
         g.text->setSource (QUrl {"qrc:/manual/" + doc});
         QFile f {":/manual/" + doc};
@@ -309,6 +309,18 @@ private slots:
     QVERIFY (g.tree->topLevelItemCount () > 0);
     g.text->backward ();
     QVERIFY (g.text->source ().toString ().endsWith ("manual_it.html"));
+  }
+
+  // voce 826: la scheda dell'IC-7610 ha la sua pillola
+  void theIc7610Sheet ()
+  {
+    Guide g;
+    QVERIFY (g.ready ());
+    auto * sheet = g.button ("IC-7610 SDR");
+    QVERIFY (sheet && sheet->isVisible ());
+    sheet->click ();
+    QVERIFY (g.text->source ().toString ().endsWith ("manual_ic7610-it.html"));
+    QVERIFY (g.tree->topLevelItemCount () > 5);
   }
 
   void smallScreen ()

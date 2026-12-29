@@ -746,26 +746,30 @@ class="toc-section-number">26</span> SDR and wideband listening</a>
 <ul>
 <li><a href="#sdr-sources" id="toc-sdr-sources"><span
 class="toc-section-number">26.1</span> SDR sources</a></li>
+<li><a href="#ic-7610-used-as-an-sdr-step-by-step"
+id="toc-ic-7610-used-as-an-sdr-step-by-step"><span
+class="toc-section-number">26.2</span> IC-7610 used as an SDR, step by
+step</a></li>
 <li><a href="#frequency-correction-ppm"
 id="toc-frequency-correction-ppm"><span
-class="toc-section-number">26.2</span> Frequency correction
+class="toc-section-number">26.3</span> Frequency correction
 (ppm)</a></li>
 <li><a href="#pausing-the-sdr-channels-while-transmitting"
 id="toc-pausing-the-sdr-channels-while-transmitting"><span
-class="toc-section-number">26.3</span> Pausing the SDR channels while
+class="toc-section-number">26.4</span> Pausing the SDR channels while
 transmitting</a></li>
 <li><a href="#nb-smart-noise-blanker-on-the-iq"
 id="toc-nb-smart-noise-blanker-on-the-iq"><span
-class="toc-section-number">26.4</span> NB-smart (noise blanker on the
+class="toc-section-number">26.5</span> NB-smart (noise blanker on the
 I/Q)</a></li>
 <li><a href="#dual-listening" id="toc-dual-listening"><span
-class="toc-section-number">26.5</span> Dual listening</a></li>
+class="toc-section-number">26.6</span> Dual listening</a></li>
 <li><a href="#hf-wideband-listening"
 id="toc-hf-wideband-listening"><span
-class="toc-section-number">26.6</span> HF wideband listening</a></li>
+class="toc-section-number">26.7</span> HF wideband listening</a></li>
 <li><a href="#map65-and-qmap-from-the-sdr"
 id="toc-map65-and-qmap-from-the-sdr"><span
-class="toc-section-number">26.7</span> MAP65 and QMAP from the
+class="toc-section-number">26.8</span> MAP65 and QMAP from the
 SDR</a></li>
 </ul></li>
 <li><a href="#log-and-network-services"
@@ -12647,7 +12651,9 @@ the DLL in <strong>File or DLL</strong> and NBMODES looks at its type.
 The 32-bit NBMODES opens only 32-bit DLLs. Leave the DLL in its folder:
 it often needs the files next to it. If the DLL hangs or crashes,
 NBMODES stays open and says so in the status bar; if it does not answer,
-after 30 seconds. It has not yet been tested with a real DLL: tell
+after 30 seconds. It works with Icom’s 32-bit DLL and a real IC-7610
+(see <a href="#ic-7610-used-as-an-sdr-step-by-step">IC-7610 used as an
+SDR, step by step</a>); it has not yet been tested with other DLLs: tell
 IC8TEM how it goes.</p>
 <p><strong>IC-7610 direct: the FTD3XX.dll must have the same bits as
 NBMODES (1.12.0).</strong> Icom’s USB I/Q package is made for HDSDR,
@@ -12697,7 +12703,10 @@ the cable, NBMODES warns you and tries again by itself every 5 seconds.
 If the message says that Windows does not see the radio, check cable and
 port; if it says that the driver is missing, install Icom’s package as
 above. Once a minute the verbose log has how much of the I/Q arrived: it
-must be close to 100 %. <em>Not yet tested with a real radio.</em></p>
+must be close to 100 %. <em>This source has not yet been tested with a
+real radio; the way already tested, with Icom’s ExtIO DLL, is in <a
+href="#ic-7610-used-as-an-sdr-step-by-step">IC-7610 used as an SDR, step
+by step</a>.</em></p>
 <p><strong>What is in the installer (1.12.0).</strong> Next to
 <code>nbmodes.exe</code> there is FTDI’s <strong>FTD3XXWU.dll</strong>
 (D3XX 1.4.0.6 for the Windows <strong>WinUSB</strong> driver) with the
@@ -12829,23 +12838,290 @@ sound card is not involved.»</li>
 <strong>«No receive audio»</strong> box appears, saying which source is
 missing (for example «the SDR»).</li>
 </ul>
+<h2 id="ic-7610-used-as-an-sdr-step-by-step"><a name="ic-7610-used-as-an-sdr-step-by-step"></a><span
+class="header-section-number">26.2</span> IC-7610 used as an SDR, step
+by step</h2>
+<p>Suggested by Francesco, IK0XBX. It is also available as a separate
+sheet to print: <strong><a href="manual_ic7610-en.html">IC-7610 as an
+SDR</a></strong> (<strong>Open PDF</strong> button).</p>
+<p>The IC-7610 sends the PC a whole piece of band, about 830 kHz below
+and above the frequency of the <strong>Main</strong> band: it is called
+<strong>I/Q</strong> and comes out of the <strong>[USB 2]</strong> port.
+NBMODES uses it only to <strong>receive</strong>. Transmission always
+stays on the radio.</p>
+<h3 id="what-it-is-for-and-when-it-is-not-needed"><a name="what-it-is-for-and-when-it-is-not-needed"></a><span
+class="header-section-number">26.2.1</span> What it is for, and when it
+is not needed</h3>
+<ul>
+<li><strong>It is useful</strong> for HF wide listening (many FT8 and
+FT4 channels together) and for the second channel.</li>
+<li><strong>It is not needed</strong> for normal FT8 on one frequency:
+the audio of [USB 1] is enough. The same radio with the same antenna
+hears the same stations: in a tester’s log, on 40 and 80 metres, the
+lines read only from the I/Q were 1 % at most.</li>
+<li>On <strong>old PCs</strong> (2 cores, 4 GB) use few channels: dual
+listening roughly doubles the work of the CPU.</li>
+</ul>
+<h3 id="the-two-cables"><a name="the-two-cables"></a><span
+class="header-section-number">26.2.2</span> The two cables</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Port of the radio</th>
+<th>What goes through it</th>
+<th>What the PC needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[USB 1]</strong></td>
+<td>commands (CAT), PTT and audio</td>
+<td>Icom’s CP210x driver</td>
+</tr>
+<tr>
+<td><strong>[USB 2]</strong></td>
+<td>only the I/Q</td>
+<td>Icom’s USB I/Q package, a USB 3 port, a short USB 3 cable, no
+hub</td>
+</tr>
+</tbody>
+</table>
+<p>You need both: [USB 2] does not transmit and does not replace the
+CAT. Instead of [USB 1] you can also use the network (<strong>Icom
+LAN</strong>).</p>
+<h3 id="or-64-bit-what-to-choose"><a name="or-64-bit-what-to-choose"></a><span
+class="header-section-number">26.2.3</span> 32 or 64 bit: what to
+choose</h3>
+<p>There are two things to look at, and they must not be confused:</p>
+<ul>
+<li>the <strong>driver</strong> follows <strong>Windows</strong>:
+<code>setup64.exe</code> on 64-bit Windows, <code>setup32.exe</code> on
+32-bit Windows;</li>
+<li>Icom’s <strong>DLL</strong>, <code>ExtIO_IC7610.dll</code>, is
+<strong>32-bit</strong> even on 64-bit Windows. <strong>That is
+fine</strong>: 64-bit NBMODES opens it by itself with its own program
+<code>nbm-extio32.exe</code>. You do not have to look for a 64-bit
+DLL.</li>
+</ul>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Your Windows</th>
+<th>NBMODES to install</th>
+<th>Icom’s USB I/Q package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>64-bit</strong> (the usual case)</td>
+<td><code>…-windows-x64-setup.exe</code></td>
+<td><code>setup64.exe</code></td>
+</tr>
+<tr>
+<td>64-bit, but you want 32-bit NBMODES</td>
+<td><code>…-windows-x86-setup.exe</code></td>
+<td><code>setup64.exe</code></td>
+</tr>
+<tr>
+<td><strong>32-bit</strong></td>
+<td><code>…-windows-x86-setup.exe</code></td>
+<td><code>setup32.exe</code></td>
+</tr>
+</tbody>
+</table>
+<p>In all three cases choose <strong>ExtIO DLL (32 or 64 bit)</strong>
+in <strong>Source</strong> and put <code>ExtIO_IC7610.dll</code> in
+<strong>File or DLL</strong>.</p>
+<p>To find out whether Windows is 64-bit: <em>Windows Settings › System
+› About</em>, <strong>System type</strong> line; in Windows 7
+right-click <em>Computer › Properties</em>.</p>
+<blockquote>
+<p><strong>What has been tested.</strong> The first row works with a
+real IC-7610 (Windows 11, 64-bit NBMODES, 32-bit DLL): complete I/Q for
+hours. The other two have been tested only with a fake DLL, and Icom’s
+package has not been tested on Windows 7: write to IC8TEM how it
+went.</p>
+</blockquote>
+<h3 id="before-you-start-2"><a name="before-you-start-2"></a><span
+class="header-section-number">26.2.4</span> Before you start</h3>
+<ol style="list-style-type: decimal">
+<li>Use <strong>NBMODES 1.17.0 or later</strong>. Versions before 1.13.0
+do not open the 32-bit DLL; from 1.13.0 to 1.16.0, when changing band,
+NBMODES could move the radio by 30 kHz.</li>
+<li>The radio must have <strong>firmware 1.20 or later</strong>.</li>
+<li>CAT and audio from [USB 1] must already work: in <em>Settings ›
+Radio</em> choose the IC-7610 and its COM port. If the COM port does not
+appear, the driver is in the <code>drivers\icom-cp210x</code> folder of
+NBMODES: <code>Win10</code> for Windows 10 and 11,
+<code>Win7_81_10</code> for Windows 7 and 8.1; the file ends in
+<code>x64</code> for 64-bit Windows, in <code>x86</code> for 32-bit
+Windows. With the audio of [USB 1], on the radio <em>SET › Connectors ›
+MOD Input › DATA1 MOD</em> must be on <strong>USB</strong>.</li>
+</ol>
+<h3 id="installing-icoms-package-once-only"><a name="installing-icoms-package-once-only"></a><span
+class="header-section-number">26.2.5</span> Installing Icom’s package
+(once only)</h3>
+<ol style="list-style-type: decimal">
+<li>Switch the radio off and <strong>unplug the [USB 2] cable</strong>:
+it is connected only afterwards.</li>
+<li>Open the <code>drivers\icom-ic7610-usb-iq</code> folder inside the
+NBMODES folder and run <code>setup64.exe</code> or
+<code>setup32.exe</code>, according to <strong>Windows</strong> (with
+64-bit NBMODES you find only <code>setup64.exe</code>: it is the right
+one). The same package is on Icom’s website: «USB I/Q Package for
+HDSDR».</li>
+<li>Connect [USB 2] to a USB 3 port of the PC and switch the radio
+on.</li>
+<li>In <em>Device Manager</em>, under the USB controllers,
+<strong>IC-7610 I/Q OUT Port</strong> must appear.</li>
+<li>Find the file <code>ExtIO_IC7610.dll</code>. It is usually in
+<code>C:\Program Files (x86)\HDSDR</code>
+(<code>C:\Program Files\HDSDR</code> on 32-bit Windows). If it is not
+there, install HDSDR and run Icom’s package again: the DLL is made for
+that program. <strong>Do not move it and do not copy it</strong>: it
+needs the files next to it.</li>
+</ol>
+<h3 id="connecting-it-in-nbmodes"><a name="connecting-it-in-nbmodes"></a><span
+class="header-section-number">26.2.6</span> Connecting it in
+NBMODES</h3>
+<ol style="list-style-type: decimal">
+<li><strong>Close HDSDR</strong> and every other program that uses the
+I/Q: only one program at a time can use [USB 2].</li>
+<li>On the radio select the <strong>Main</strong> band.</li>
+<li>In NBMODES open <em>File › SDR receive source…</em>.</li>
+<li>In <strong>Source</strong> choose <strong>ExtIO DLL (32 or 64
+bit)</strong>.</li>
+<li>Next to <strong>File or DLL</strong> press <strong>Browse…</strong>
+and choose <code>ExtIO_IC7610.dll</code>.</li>
+<li>Leave <strong>Center frequency (IF)</strong> and <strong>Sample rate
+(S/s)</strong> as they are: with the IC-7610 the radio decides them.
+<strong>Transverter offset (RF − IF)</strong>: 0 on HF and 50 MHz.</li>
+<li>Choose the use:
+<ul>
+<li><strong>wide listening</strong>: leave «Receive from the SDR instead
+of the sound card» <strong>unticked</strong>, press <strong>OK</strong>
+and open <em>Tools › HF wide listening (SDR)…</em>. Keep
+<strong>Monitor</strong> on and the window open. The frequencies must be
+within about 830 kHz of the radio’s: beyond that, signals may be missing
+without a warning;</li>
+<li><strong>receiving from the I/Q</strong>: tick it and press
+<strong>OK</strong>. When «Dual listening available» asks, choose
+<strong>One source only</strong> (advised on old PCs) or <strong>Enable
+dual listening</strong> to hear radio and I/Q together (FT8, FT4 and
+MSK144).</li>
+</ul></li>
+</ol>
+<h3 id="checking-that-it-works"><a name="checking-that-it-works"></a><span
+class="header-section-number">26.2.7</span> Checking that it works</h3>
+<ul>
+<li>While receiving, after a few seconds, the <strong>SDR</strong> line
+of the <strong>Status</strong> box has a <strong>green</strong> dot and
+says «receiving 1920 kS/s».</li>
+<li>Turn the knob: the centre must follow the radio.</li>
+<li>If the kS/s are far fewer than 1920, check the cable and the USB 3
+port.</li>
+<li>For those who want the detail: with wide listening or dual listening
+the <code>NBMODES-verbose.log</code> file writes the samples received
+every 10 minutes; they must be about 115 million in 60 seconds.</li>
+</ul>
+<h3 id="if-something-is-wrong"><a name="if-something-is-wrong"></a><span
+class="header-section-number">26.2.8</span> If something is wrong</h3>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«this ExtIO DLL is 32-bit and NBMODES is 64-bit»</td>
+<td>NBMODES is older than 1.13.0: update it</td>
+</tr>
+<tr>
+<td>«the 32-bit bridge for ExtIO DLLs is missing» or did not start</td>
+<td>check whether the antivirus blocked <code>nbm-extio32.exe</code>;
+install NBMODES again</td>
+</tr>
+<tr>
+<td>«the ExtIO DLL does not answer»</td>
+<td>close HDSDR, check that the radio is on and the cable connected</td>
+</tr>
+<tr>
+<td>«Found FTD3XX.dll (32-bit)…»</td>
+<td>in <strong>Source</strong> you chose «IC-7610 direct»: choose
+<strong>ExtIO DLL</strong></td>
+</tr>
+<tr>
+<td>«InitHW: device not found» or «OpenHW: opening failed»</td>
+<td>radio on? cable in [USB 2] and in a USB 3 port? HDSDR closed?</td>
+</tr>
+<tr>
+<td>«ExtIO DLL not loaded»</td>
+<td>the DLL was moved, or a file next to it is missing: run Icom’s
+package again</td>
+</tr>
+<tr>
+<td><strong>IC-7610 I/Q OUT Port</strong> does not appear</td>
+<td>unplug the cable, run the right package for Windows again, plug it
+in</td>
+</tr>
+<tr>
+<td>it receives but the frequency is wrong</td>
+<td><strong>Main</strong> band selected on the radio, transverter offset
+at 0, CAT connected</td>
+</tr>
+<tr>
+<td>the radio moves by itself</td>
+<td>update to 1.17.0 or later: it stops the transmission, warns you and,
+if the SDR moves the radio, puts it back</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-other-way-ic-7610-direct"><a name="the-other-way-ic-7610-direct"></a><span
+class="header-section-number">26.2.9</span> The other way: «IC-7610
+direct»</h3>
+<p>In <strong>Source</strong> there is also <strong>IC-7610 direct, [USB
+2] I/Q port</strong>, which does not use Icom’s DLL but FTDI’s
+<code>FTD3XX.dll</code>. This one must have <strong>the same bits as
+NBMODES</strong>: with 64-bit NBMODES the 32-bit one installed by Icom
+is not enough and you have to get it from the FTDI website. It is the
+only way on <strong>Linux</strong> and <strong>macOS</strong>. So far it
+has been tested only with a fake radio. The details are in the NBMODES
+manual, <strong>SDR and wideband listening</strong> chapter, <strong>SDR
+sources</strong> section; for <strong>MAP65 and QMAP</strong> see
+<strong>MAP65 and QMAP from the SDR</strong>.</p>
 <h2 id="frequency-correction-ppm"><a name="frequency-correction-ppm"></a><span
-class="header-section-number">26.2</span> Frequency correction
+class="header-section-number">26.3</span> Frequency correction
 (ppm)</h2>
 <h3 id="what-it-is-for-10"><a name="what-it-is-for-10"></a><span
-class="header-section-number">26.2.1</span> What it is for</h3>
+class="header-section-number">26.3.1</span> What it is for</h3>
 <p>The crystal of many SDRs is off by a few parts per million (ppm). On
 144 MHz a few ppm are enough to move the signals by hundreds of Hz.
 <strong>Frequency correction</strong> puts the error right. The idea
 comes from <strong>JTSkimmer</strong> by VE3NEA (GPLv3), rewritten
 without copying its code.</p>
-<h3 id="where-it-is-4"><a name="where-it-is-4"></a><span class="header-section-number">26.2.2</span>
+<h3 id="where-it-is-4"><a name="where-it-is-4"></a><span class="header-section-number">26.3.2</span>
 Where it is</h3>
 <p>«SDR receive source» window, <strong>Frequency correction</strong>
 row: a box in ppm (from −500 to +500) and the
 <strong>Calibrate…</strong> button.</p>
 <h3 id="steps-calibrating-with-a-known-signal"><a name="steps-calibrating-with-a-known-signal"></a><span
-class="header-section-number">26.2.3</span> Steps: calibrating with a
+class="header-section-number">26.3.3</span> Steps: calibrating with a
 known signal</h3>
 <ol style="list-style-type: decimal">
 <li>Tune to a signal whose true frequency you know: a beacon, a carrier,
@@ -12865,7 +13141,7 @@ value. Press <strong>OK</strong> in the source window too.</li>
 radio; the SDR shows it at 1620 Hz. Type 1620 in «Audio frequency shown»
 and 1500 in «True audio frequency»: NBMODES computes the ppm.</p>
 <h3 id="when-it-is-not-used"><a name="when-it-is-not-used"></a><span
-class="header-section-number">26.2.4</span> When it is not used</h3>
+class="header-section-number">26.3.4</span> When it is not used</h3>
 <ul>
 <li>With <strong>QO-100</strong>: the beacon corrects it.</li>
 <li>With <strong>IC-7610</strong> and <strong>TCI</strong>: you
@@ -12877,28 +13153,28 @@ calibrate the radio.</li>
 <strong>Calibrate…</strong> button answers «With this source the
 correction is not used».</p>
 <h3 id="common-mistakes-11"><a name="common-mistakes-11"></a><span
-class="header-section-number">26.2.5</span> Common mistakes</h3>
+class="header-section-number">26.3.5</span> Common mistakes</h3>
 <p>If the result is above 50 ppm, NBMODES asks whether you have
 <strong>swapped «shown» and «true»</strong>. Usually you have: answer no
 and try again.</p>
 <h2 id="pausing-the-sdr-channels-while-transmitting"><a name="pausing-the-sdr-channels-while-transmitting"></a><span
-class="header-section-number">26.3</span> Pausing the SDR channels while
+class="header-section-number">26.4</span> Pausing the SDR channels while
 transmitting</h2>
 <h3 id="what-it-is-for-11"><a name="what-it-is-for-11"></a><span
-class="header-section-number">26.3.1</span> What it is for</h3>
+class="header-section-number">26.4.1</span> What it is for</h3>
 <p>If the SDR and the radio use the same antenna (or two antennas close
 together), during your TX the SDR hears only your own, very strong
 signal. Decoding those periods costs CPU and produces false lines. With
 the pause those periods are skipped. The idea comes from
 <strong>JTSkimmer</strong> by VE3NEA; there the pause is off by default
 and stops everything, here it is on and stops only the radio’s band.</p>
-<h3 id="where-it-is-5"><a name="where-it-is-5"></a><span class="header-section-number">26.3.2</span>
+<h3 id="where-it-is-5"><a name="where-it-is-5"></a><span class="header-section-number">26.4.2</span>
 Where it is</h3>
 <p>«SDR receive source» window, <strong>Pause the SDR channels on the
 radio band while transmitting</strong> box. It is <strong>on by
 default</strong>.</p>
 <h3 id="how-it-works-4"><a name="how-it-works-4"></a><span
-class="header-section-number">26.3.3</span> How it works</h3>
+class="header-section-number">26.4.3</span> How it works</h3>
 <ul>
 <li>During your TX, and for half a second after it, the SDR channels
 <strong>on the radio’s band</strong> receive silence.</li>
@@ -12913,17 +13189,17 @@ are on the radio’s band. Those on other bands go on.</li>
 listening covers 14.074, 14.090 and 21.074. During your TX the two 20 m
 channels stop; the 15 m one goes on decoding.</p>
 <h2 id="nb-smart-noise-blanker-on-the-iq"><a name="nb-smart-noise-blanker-on-the-iq"></a><span
-class="header-section-number">26.4</span> NB-smart (noise blanker on the
+class="header-section-number">26.5</span> NB-smart (noise blanker on the
 I/Q)</h2>
 <h3 id="what-it-is-for-12"><a name="what-it-is-for-12"></a><span
-class="header-section-number">26.4.1</span> What it is for</h3>
+class="header-section-number">26.5.1</span> What it is for</h3>
 <p>It removes <strong>impulse noise</strong> (engine ignition, static
 crashes, electric fences) before the audio is derived. It works in the
 manner of the <strong>Linrad</strong> blanker (SM5BSZ): on the wideband
 I/Q stream a pulse lasts only a few samples and is far above the noise;
 after the narrow filter it would already be «smeared» over the
 signal.</p>
-<h3 id="where-it-is-6"><a name="where-it-is-6"></a><span class="header-section-number">26.4.2</span>
+<h3 id="where-it-is-6"><a name="where-it-is-6"></a><span class="header-section-number">26.5.2</span>
 Where it is</h3>
 <p>«SDR receive source» window, <strong>Noise blanker</strong> row: the
 <strong>NB-smart: remove short impulse noise from the I/Q (Linrad
@@ -12933,7 +13209,7 @@ dB. It is <strong>off by default</strong>; the default threshold is
 could only be changed in the settings file) is an idea taken from
 <strong>JTSkimmer</strong> by VE3NEA.</p>
 <h3 id="how-it-works-5"><a name="how-it-works-5"></a><span
-class="header-section-number">26.4.3</span> How it works</h3>
+class="header-section-number">26.5.3</span> How it works</h3>
 <ul>
 <li>The program estimates the <strong>floor</strong> (noise plus the
 signals present in the SDR bandwidth).</li>
@@ -12946,7 +13222,7 @@ a ramp between the good sample before and the one after, so no new
 more than 1 ms and is <strong>left untouched</strong>. Without pulses
 the audio stays identical.</li>
 </ul>
-<h3 id="steps-1"><a name="steps-1"></a><span class="header-section-number">26.4.4</span>
+<h3 id="steps-1"><a name="steps-1"></a><span class="header-section-number">26.5.4</span>
 Steps</h3>
 <ol style="list-style-type: decimal">
 <li>Tick <strong>NB-smart</strong> and leave the threshold at 14
@@ -12962,13 +13238,13 @@ fewer.</li>
 the peaks of strong signals. Go lower only if you need to.</p>
 </blockquote>
 <p>The detailed log shows the pulses removed, every minute.</p>
-<h2 id="dual-listening"><a name="dual-listening"></a><span class="header-section-number">26.5</span>
+<h2 id="dual-listening"><a name="dual-listening"></a><span class="header-section-number">26.6</span>
 Dual listening</h2>
 <p>From the same SDR NBMODES can listen to <strong>two things
 together</strong>. There is still only one transmission, from the radio.
 Dual listening comes in two forms.</p>
 <h3 id="same-frequency-sdr-radio"><a name="same-frequency-sdr-radio"></a><span
-class="header-section-number">26.5.1</span> Same frequency: SDR +
+class="header-section-number">26.6.1</span> Same frequency: SDR +
 radio</h3>
 <p><strong>What it is for.</strong> Radio and SDR listen to the
 <strong>same frequency</strong> with two different antennas or two
@@ -13050,7 +13326,7 @@ double</strong>. On a PC with 2 cores and 4 GB try it first in FT8 and
 look at <em>Help › Resources (RAM and CPU)…</em>.</p>
 </blockquote>
 <h3 id="two-frequencies-second-channel"><a name="two-frequencies-second-channel"></a><span
-class="header-section-number">26.5.2</span> Two frequencies: second
+class="header-section-number">26.6.2</span> Two frequencies: second
 channel</h3>
 <p><strong>What it is for.</strong> In meteor scatter you listen to two
 frequencies together, for example <strong>MSK144 on 144.360</strong>
@@ -13069,16 +13345,16 @@ channel can only be changed in the source window. If you close the
 display, reopen it with <strong>View › MS display, second
 channel</strong>.</p>
 <h2 id="hf-wideband-listening"><a name="hf-wideband-listening"></a><span
-class="header-section-number">26.6</span> HF wideband listening</h2>
+class="header-section-number">26.7</span> HF wideband listening</h2>
 <h3 id="what-it-is-for-13"><a name="what-it-is-for-13"></a><span
-class="header-section-number">26.6.1</span> What it is for</h3>
+class="header-section-number">26.7.1</span> What it is for</h3>
 <p>It decodes <strong>many channels together</strong> on one or more HF
 bands, to find where DXpeditions are working, even away from the usual
 frequencies. The ideas of this version (colors, alerts, outputs for
 other programs) come from <strong>JTSkimmer</strong> by VE3NEA,
 rewritten from scratch. The channel decoder is the one from
 <strong>MSHV</strong> (LZ2HV).</p>
-<h3 id="where-it-is-7"><a name="where-it-is-7"></a><span class="header-section-number">26.6.2</span>
+<h3 id="where-it-is-7"><a name="where-it-is-7"></a><span class="header-section-number">26.7.2</span>
 Where it is</h3>
 <p><strong>Tools › HF wide listening (SDR)…</strong> opens the
 <strong>«HF wide listening (FT8/FT4 from the SDR)»</strong> window. If
@@ -13088,7 +13364,7 @@ File › SDR receive source.»</p>
 source…</em>. It also works with a TCI radio: in that case the I/Q uses
 the same server and the same receiver as the control, if the «File or
 DLL» field is empty.</p>
-<h3 id="steps-2"><a name="steps-2"></a><span class="header-section-number">26.6.3</span>
+<h3 id="steps-2"><a name="steps-2"></a><span class="header-section-number">26.7.3</span>
 Steps</h3>
 <ol style="list-style-type: decimal">
 <li>In the <strong>Frequencies (MHz)</strong> field type the frequencies
@@ -13116,7 +13392,7 @@ flagged by a red box with «⚠». If you type something in the field that
 is neither a frequency nor a mode, the status line says «not understood:
 …».</p>
 <h3 id="what-you-see-2"><a name="what-you-see-2"></a><span
-class="header-section-number">26.6.4</span> What you see</h3>
+class="header-section-number">26.7.4</span> What you see</h3>
 <ul>
 <li><strong>All decodes</strong> tab: columns UTC, MHz, dB, Audio Hz,
 Message, DXCC, Mode. CQs are in bold. Colors: <strong>red</strong> = a
@@ -13167,7 +13443,7 @@ channels that are almost certainly empty.</p>
 After two periods, «K1ABC 20m FT8 14.0905» appears in <strong>DX
 heard</strong> with «DXCC» on a purple background: it is a new country.
 Double click, and the radio is already on the right frequency.</p>
-<h3 id="alerts"><a name="alerts"></a><span class="header-section-number">26.6.5</span>
+<h3 id="alerts"><a name="alerts"></a><span class="header-section-number">26.7.5</span>
 Alerts</h3>
 <p>The <strong>Alerts</strong> box (on by default) keeps watch on these
 channels too:</p>
@@ -13181,7 +13457,7 @@ every 10 minutes per station and band.</li>
 </ul>
 <p>Alerts never transmit. If the DXCC rules are off and the Wanted list
 is empty, there is nothing to alert about.</p>
-<h3 id="psk-reporter"><a name="psk-reporter"></a><span class="header-section-number">26.6.6</span>
+<h3 id="psk-reporter"><a name="psk-reporter"></a><span class="header-section-number">26.7.6</span>
 PSK Reporter</h3>
 <p><strong>Report these decodes to PSK Reporter</strong> (off by
 default) sends the decodes that have a locator or a CQ, on their real
@@ -13194,7 +13470,7 @@ exact (see «Frequency correction»): spots are public and would be
 wrong.</p>
 </blockquote>
 <h3 id="send-to-other-programs"><a name="send-to-other-programs"></a><span
-class="header-section-number">26.6.7</span> Send to other programs</h3>
+class="header-section-number">26.7.7</span> Send to other programs</h3>
 <p>The <strong>Send to other programs:</strong> row has three outputs,
 all <strong>off by default</strong>:</p>
 <table>
@@ -13257,7 +13533,7 @@ the UDP box does nothing until the server is filled in.</li>
 on only if you need it.</li>
 </ul>
 <h3 id="how-many-channels"><a name="how-many-channels"></a><span
-class="header-section-number">26.6.8</span> How many channels?</h3>
+class="header-section-number">26.7.8</span> How many channels?</h3>
 <table>
 <thead>
 <tr>
@@ -13288,10 +13564,10 @@ keep up, the status line says «… N periods skipped: too many channels
 for this PC». Remove a few channels, or go from FT8+FT4 to a single
 mode.</p>
 <h2 id="map65-and-qmap-from-the-sdr"><a name="map65-and-qmap-from-the-sdr"></a><span
-class="header-section-number">26.7</span> MAP65 and QMAP from the
+class="header-section-number">26.8</span> MAP65 and QMAP from the
 SDR</h2>
 <h3 id="what-it-is-for-14"><a name="what-it-is-for-14"></a><span
-class="header-section-number">26.7.1</span> What it is for</h3>
+class="header-section-number">26.8.1</span> What it is for</h3>
 <p><strong>MAP65</strong> and <strong>QMAP</strong> are the two WSJT-X
 programs for wideband EME: they decode all the stations in 90 kHz at
 once. MAP65 reads JT65 and Q65, QMAP reads Q65. NBMODES receives the I/Q
@@ -13303,7 +13579,7 @@ is the one of <strong>Linrad</strong> (SM5BSZ).</p>
 Windows, Linux and Mac. On 32-bit Windows, Linux and Mac QMAP is new in
 this version: if you use it, let us know how it went.</p>
 <h3 id="which-receivers"><a name="which-receivers"></a><span
-class="header-section-number">26.7.2</span> Which receivers</h3>
+class="header-section-number">26.8.2</span> Which receivers</h3>
 <table>
 <colgroup>
 <col width="33%" />
@@ -13384,7 +13660,7 @@ NBMODES does not include or download them. They must be 64-bit with the
 tested only with simulated ones: if you use them, let us know how it
 went.</p>
 <h3 id="source-and-polarization-at-the-start"><a name="source-and-polarization-at-the-start"></a><span
-class="header-section-number">26.7.3</span> Source and polarization at
+class="header-section-number">26.8.3</span> Source and polarization at
 the start</h3>
 <p>When they open, MAP65 and QMAP show a small window with two
 choices.</p>
@@ -13407,14 +13683,14 @@ the number of antennas, close and open the program again.</p>
 <p>This way MAP65 and QMAP work with your SDR also when NBMODES is
 closed. Both can use the receiver chosen there at the same time. Not the
 IC-7610: only NBMODES knows its frequency, so open it from here.</p>
-<h3 id="two-antennas"><a name="two-antennas"></a><span class="header-section-number">26.7.4</span>
+<h3 id="two-antennas"><a name="two-antennas"></a><span class="header-section-number">26.8.4</span>
 Two antennas</h3>
 <p>If the receiver has two inputs, the NBMODES window shows <strong>Two
 antennas, one for each polarization</strong>. MAP65 decodes both
 together and finds the polarization of every station by itself; QMAP
 uses the one chosen at the start. If in MAP65 the two cables are
 different, <em>Tools › Find Delta Phi</em> finds the phase.</p>
-<h3 id="where-it-is-8"><a name="where-it-is-8"></a><span class="header-section-number">26.7.5</span>
+<h3 id="where-it-is-8"><a name="where-it-is-8"></a><span class="header-section-number">26.8.5</span>
 Where it is</h3>
 <p><strong>Tools › MAP65 / QMAP from the SDR…</strong> It also opens
 from the <strong>MAP65 / QMAP…</strong> button of <em>File › SDR receive
@@ -13424,7 +13700,7 @@ buttons that open the programs already set.</p>
 of NBMODES stays as it is. But NBMODES opens one receiver at a time: if
 you already receive from an SDR, the one chosen here is used as long as
 MAP65 or QMAP is open.</p>
-<h3 id="steps-3"><a name="steps-3"></a><span class="header-section-number">26.7.6</span>
+<h3 id="steps-3"><a name="steps-3"></a><span class="header-section-number">26.8.6</span>
 Steps</h3>
 <ol style="list-style-type: decimal">
 <li>In <strong>Receiver</strong> choose yours. The line below says if
@@ -13451,7 +13727,7 @@ leave their offset at 0. The receiver stays on as long as one of the two
 programs is open, also with this window closed or with <em>Monitor</em>
 off, and turns itself off about 10 seconds later. To send nothing at
 all, clear the <strong>Send the I/Q</strong> box.</p>
-<h3 id="sdrplay"><a name="sdrplay"></a><span class="header-section-number">26.7.7</span>
+<h3 id="sdrplay"><a name="sdrplay"></a><span class="header-section-number">26.8.7</span>
 SDRplay</h3>
 <ol style="list-style-type: decimal">
 <li>Install the <strong>SDRplay API 3.x</strong> from the sdrplay.com
@@ -13463,7 +13739,7 @@ LNA and gain reduction in <em>File › SDR receive source…</em>: they take
 effect as soon as you press OK.</li>
 </ol>
 <h3 id="receivers-with-an-extio-dll-windows-only"><a name="receivers-with-an-extio-dll-windows-only"></a><span
-class="header-section-number">26.7.8</span> Receivers with an ExtIO DLL
+class="header-section-number">26.8.8</span> Receivers with an ExtIO DLL
 (Windows only)</h3>
 <ol style="list-style-type: decimal">
 <li>Choose <strong>ExtIO DLL</strong> and with <strong>Browse…</strong>
@@ -13479,7 +13755,7 @@ can also be set in the NBMODES window.</li>
 <li>NBMODES keeps the settings of the DLL and gives them back the next
 time it opens.</li>
 </ol>
-<h3 id="ic-7610"><a name="ic-7610"></a><span class="header-section-number">26.7.9</span>
+<h3 id="ic-7610"><a name="ic-7610"></a><span class="header-section-number">26.8.9</span>
 IC-7610</h3>
 <ol style="list-style-type: decimal">
 <li>Install the Icom USB I/Q package and the right FTD3XX.dll, as
@@ -13504,13 +13780,13 @@ and so would the spots MAP65 sends to PSK Reporter by itself. Without
 CAT (radio <strong>None</strong>) the frequency written in NBMODES
 counts: the radio must be there.</li>
 </ol>
-<h3 id="tci-radio"><a name="tci-radio"></a><span class="header-section-number">26.7.10</span>
+<h3 id="tci-radio"><a name="tci-radio"></a><span class="header-section-number">26.8.10</span>
 TCI radio</h3>
 <p>The centre is the one of the radio (DDS) and NBMODES does not move
 it. At 192 kS/s the DDS can be up to 50 kHz away from the centre, at 384
 kS/s up to 146 kHz. At 96 kS/s it must be on the centre.</p>
 <h3 id="what-comes-back-to-nbmodes"><a name="what-comes-back-to-nbmodes"></a><span
-class="header-section-number">26.7.11</span> What comes back to
+class="header-section-number">26.8.11</span> What comes back to
 NBMODES</h3>
 <ul>
 <li><strong>QMAP</strong>: with NBMODES in <strong>Q65</strong>, the
@@ -13522,13 +13798,13 @@ if the radio is on another band. Q65 is off by default: enable it in
 <li><strong>MAP65</strong> sends nothing back to NBMODES: read its lines
 in its own windows.</li>
 </ul>
-<h3 id="level"><a name="level"></a><span class="header-section-number">26.7.12</span>
+<h3 id="level"><a name="level"></a><span class="header-section-number">26.8.12</span>
 Level</h3>
 <p>NBMODES keeps the noise always at the same level, the one MAP65 and
 QMAP work best with. To measure the noise of Sun and Moon tick
 <strong>Fixed level</strong>: the gain stays as it is and the meters of
 the two programs follow the real noise.</p>
-<h3 id="another-pc"><a name="another-pc"></a><span class="header-section-number">26.7.13</span>
+<h3 id="another-pc"><a name="another-pc"></a><span class="header-section-number">26.8.13</span>
 Another PC</h3>
 <p>In <strong>Computer</strong> choose <strong>Another one, IP
 address:</strong> and type the address (for example 192.168.1.20, not
@@ -13545,7 +13821,7 @@ MAP65 and QMAP are the heavy ones: MAP65 takes about 1.3 GB of RAM, QMAP
 only two cores open <strong>one at a time</strong>.</p>
 </blockquote>
 <h3 id="common-mistakes-12"><a name="common-mistakes-12"></a><span
-class="header-section-number">26.7.14</span> Common mistakes</h3>
+class="header-section-number">26.8.14</span> Common mistakes</h3>
 <ul>
 <li><strong>«Out of band»</strong>: the receiver is far from the chosen
 band. With the IC-7610 and TCI tune the radio; with the others it means
@@ -17140,7 +17416,7 @@ Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW;
 Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG;
 Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA;
 Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino,
-IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX.</p>
+IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX.</p>
 <p><strong>Ideas for QO-100</strong>: PA1HD (RX frequency in the log
 computed with the RX audio, TX frequency in the Log QSO window, QSO and
 grid counter by mode; ideas rewritten for NBMODES).</p>

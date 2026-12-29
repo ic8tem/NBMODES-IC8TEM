@@ -3,6 +3,7 @@
 <qresource prefix="/manual">
   <file alias="manual_it.html">../../../manual/manual_it.html</file>
   <file alias="manual_wp-it.html">../../../manual/manual_wp-it.html</file>
+  <file alias="manual_ic7610-it.html">../../../manual/manual_ic7610-it.html</file>
   <file alias="wp-img/caccia-opzioni.png">../../../manual/wp-img/caccia-opzioni.png</file>
   <file alias="wp-img/wp-armato-compatta.png">../../../manual/wp-img/wp-armato-compatta.png</file>
   <file alias="wp-img/wp-menu.png">../../../manual/wp-img/wp-menu.png</file>

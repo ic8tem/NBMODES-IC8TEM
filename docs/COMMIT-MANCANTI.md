@@ -7,6 +7,7 @@
 - **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
 ## Per la 1.18.0
 
+- **[FATTA il 29/12] 826**, capitolo e scheda PDF «IC-7610 usata come SDR» (IK0XBX, Francesco), italiano e inglese. Resta: tradurre il capitolo nelle altre 19 lingue e rifare HTML e PDF; prova con la radio di NBMODES a 32 bit e di Windows 7.
 - **[FATTA il 29/12, da guardare a video anche a 1024x768] 817**, avviso con Hound o SuperHound sulla frequenza di chiamata FT8 (IC8TEM: «nella 1.18 inserisci un popup per avviso hound o superhound sulla freq di chiamata»). Prove: test_nbm_hound_freq, test_wsjtx_hound_freq. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 ## Per la 1.18.0
 
