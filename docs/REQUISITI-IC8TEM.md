@@ -4,6 +4,7 @@ Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni vo
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
 Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 5/12/2026, dopo la 1.3.20-local (609417ae1)** (1.3.0: build collaudo run 47169155004).
 
+- **Pubblicazione della 1.17.0 (29/12)**: IC8TEM: «se la sessione con voce 805 ha consegnato, possiamo procedere a compilazione e pubblicazione 1.17». La 805 era consegnata e unita. Voci 789-794 e 796-810.
 - **Pubblicazione della 1.16.0 (25/12)**: IC8TEM: «poi riprova tutto, compila e pubblica in autonomia. fammi giungere tramite claude in cloud una notifica solo per gravi problemi, altrimenti fai girare tutto, compila e pubblica, includendo aggiornamento del sito web e facebook». Voci 778-780 e 782-788.
 - **La prossima versione è la 1.17.0, non la 1.16.1 (28/12)**: IC8TEM: «prossima è 1.17». Le voci pronte (789-792) e quelle nuove (793-794, IK4ICZ) escono con la 1.17.0; si aspettano altri commit («attendi altri commit») e prima di pubblicare glielo si chiede.
 - **1.16.1, quando esce (25/12)**: IC8TEM: «Dopo i riscontri». Si aspettano i commenti dei tester sulla 1.16.0, si corregge tutto insieme e prima di pubblicare glielo si chiede.
