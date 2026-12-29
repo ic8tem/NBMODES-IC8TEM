@@ -8,6 +8,9 @@
 ## Per la 1.18.0
 
 - **[FATTA il 29/12, da guardare a video anche a 1024x768] 817**, avviso con Hound o SuperHound sulla frequenza di chiamata FT8 (IC8TEM: «nella 1.18 inserisci un popup per avviso hound o superhound sulla freq di chiamata»). Prove: test_nbm_hound_freq, test_wsjtx_hound_freq. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
+## Per la 1.18.0
+
+- **[FATTA il 29/12, da guardare a video in tutte le viste a 1024x768] 818**, contatore dei QSO e dei quadrati per modo, da una data scelta (IC8TEM: «Sì, mettilo»; idea di PA1HD). Prove: test_nbm_qso_count, test_worked_before_adif, test_nbm_log_reset_sim, test_wsjtx_comandi_viste (la scritta non copre niente in nessuna vista a 1024x768; in MSHV quasi sempre non ha posto). Misure con 100.000 QSO inventati: circa 90 ms in più sui 6 s della lettura del log, fuori dal filo della finestra; 2,3 MB di memoria; cambio di data 0,5 ms; un QSO nuovo meno di 0,03 ms. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 
 ## Per la 1.17.0
 

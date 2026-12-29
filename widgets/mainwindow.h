@@ -447,6 +447,12 @@ public:
   void nbmNoticesSetup ();
   void nbmNoticesAddFoot ();                                 // la riga di stato della compatta nasce al primo uso
   void nbmShowNotices ();
+  // voce 818: contatore dei QSO e dei quadrati (mainwindow_v818.cpp)
+  void nbmQsoCountSetup ();
+  void nbmQsoCountAddFoot ();
+  void nbmQsoCountShow ();
+  void nbmQsoCountWindow ();
+  bool nbmQsoCountCheck (QString * where) const;   // prova test_wsjtx_comandi_viste
   // JTTY text submission is asynchronous. The returned request id is completed
   // by accepted/rejected signals; accepted means queued for backend transmit,
   // not finished on RF. Graceful external OFF commands should stop submitting
@@ -1650,6 +1656,7 @@ private:
   nbm::listen::Hub * m_nbmListen {nullptr};        // voce 410
   QPointer<QObject> m_nbmNotices;                  // voce 581: nbm::notices::Board
   QPointer<QDialog> m_nbmNoticesWindow;
+  QPointer<QObject> m_nbmQsoCount;                 // voce 818: nbm::qsocount::Counter
   QString m_nbmDepthMode;                           // voce 567: modo e profondita' dell'ultima decodifica, gia' ridotta
   int m_nbmDepthSent {0};                           //           da «Adatta il decoder»: il pulsante AP dice il vero
   QPointer<nbm::listen::Panel> m_nbmListenPanel;

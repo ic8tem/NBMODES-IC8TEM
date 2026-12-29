@@ -8358,6 +8358,7 @@ void MainWindow::nbmEnsurePingDisplay ()
           nbmSyncMsPills ();
           nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi di MSHV
           nbmListenRefresh ();     // voce 410: cosa ha effetto nel modo
+          nbmQsoCountShow ();      // voce 818
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
           nbmFsk441TrModeChanged (mode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
           nbmFsk441MsWindow ();   // IC8TEM-Claude (11/12, voce 178, proposta 15): finestra DF di FSK441 nel waterfall

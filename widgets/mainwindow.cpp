@@ -6729,6 +6729,7 @@ void MainWindow::createStatusBar()                           //createStatusBar
   statusBar ()->addPermanentWidget (&watchdog_label);
   update_watchdog_label ();
   nbmCallArmSetup ();   // voce 90: tasto destro su Abilita TX, scritta «In attesa di ...»
+  QTimer::singleShot (0, this, [this] {nbmQsoCountSetup ();});   // voce 818: quando ci sono tutte le barre e i menu
 
   statusBar ()->setAccessibleName (tr ("Application status"));
   statusBar ()->setAccessibleDescription (tr ("Current WSJT-X status messages and operating indicators."));
@@ -6966,6 +6967,7 @@ void MainWindow::setup_status_bar (bool vhf)
   }
   band_hopping_label.setVisible (m_mode == "WSPR");
   updateRigMeters (m_rigState);
+  nbmQsoCountShow ();   // voce 818
 }
 
 

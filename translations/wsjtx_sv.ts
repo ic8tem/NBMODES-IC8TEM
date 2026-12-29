@@ -22979,6 +22979,38 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Slås på igen i menyn DXpedition (Fox/Hound) eller i Inställningar</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Räknare för QSO och rutor…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 ruta</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 rutor</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Alla trafiksätt: %1 QSO, %2 rutor</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Sedan %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Hela loggen</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Rutor räknas efter de första 4 tecknen: JO32cg och JO32 är samma ruta.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klick: startdatum, på eller av</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40119,6 +40151,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Lägger tillbaka inställningar, logg och listor från en fullständig kopia vid nästa start.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Hur många QSO och olika rutor i trafiksättet som används, från ett datum du väljer.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42091,6 +42127,37 @@ NBMODES stängs nu: öppna det igen så hittar du dem. De nuvarande inställning
     <message>
         <source>the settings cannot be written</source>
         <translation>inställningarna kan inte skrivas</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Hela loggen</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Rutor räknas efter de första 4 tecknen: JO32cg och JO32 är samma ruta.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Visa räknaren</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Sedan (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Räknare för QSO och rutor</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Från nu</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Börjar räkna från den här minuten, till exempel när en contest börjar</translation>
     </message>
 </context>
 </TS>

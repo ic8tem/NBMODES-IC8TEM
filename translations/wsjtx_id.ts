@@ -22861,6 +22861,38 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Aktifkan lagi di menu DXpedition (Fox/Hound) atau di Pengaturan</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Penghitung QSO dan grid…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 grid</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 grid</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Semua mode: %1 QSO, %2 grid</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Sejak %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Seluruh log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Grid dihitung dari 4 karakter pertama: JO32cg dan JO32 adalah grid yang sama.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klik: tanggal mulai, aktif atau nonaktif</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36813,6 +36845,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Memulihkan pengaturan, log, dan daftar dari salinan lengkap pada start berikutnya.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Berapa QSO dan grid berbeda dalam mode yang dipakai, sejak tanggal yang Anda pilih.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41759,6 +41795,37 @@ Impor: QSO-nya disalin sekali ke log NBMODES, tanpa duplikat.</translation>
     <message>
         <source>the settings cannot be written</source>
         <translation>pengaturan tidak dapat ditulis</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Seluruh log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Grid dihitung dari 4 karakter pertama: JO32cg dan JO32 adalah grid yang sama.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Tampilkan penghitung</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Sejak (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Penghitung QSO dan grid</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Mulai sekarang</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Mulai menghitung dari menit ini, misalnya pada awal kontes</translation>
     </message>
 </context>
 </TS>

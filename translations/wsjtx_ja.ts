@@ -24029,6 +24029,38 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>DXペディション(Fox/Hound) メニューまたは設定で再びオンにできます</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO・グリッドカウンター…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 グリッド</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 グリッド</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>全モード: %1 QSO、%2 グリッド</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC から</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>ログ全体</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>グリッドは最初の4文字で数えます。JO32cg と JO32 は同じグリッドです。</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>クリック: 開始日時、オン/オフ</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41300,6 +41332,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>次回起動時に完全コピーから設定、ログ、リストを戻します。</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>使用中のモードでの QSO 数と異なるグリッド数（選んだ日時から）。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43197,6 +43233,37 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
     <message>
         <source>the settings cannot be written</source>
         <translation>設定を書き込めません</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>ログ全体</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>グリッドは最初の4文字で数えます。JO32cg と JO32 は同じグリッドです。</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>カウンターを表示</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>開始 (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO・グリッドカウンター</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>今から</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>この分から数え始めます。コンテストの開始時などに</translation>
     </message>
 </context>
 </TS>

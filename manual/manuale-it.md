@@ -6217,6 +6217,28 @@ modo**.
 > **Protezione.** Se in un'esportazione scegli per sbaglio il nome del file del log, NBMODES rifiuta: «Questo è il file del
 > log: scegli un altro nome.»
 
+### Quanti QSO e quanti quadrati nel modo in uso
+
+Dalla 1.18.0 una scritta piccola dice quanti QSO e quanti quadrati diversi hai fatto nel modo in uso, per esempio
+**«FT8: 36 QSO · 21 quadrati»** (idea di PA1HD). Cambia da sola col modo, e si aggiorna quando registri, correggi, importi o
+elimini un QSO.
+
+- **Dove sta.** In uno spazio già vuoto: la riga in basso nella vista compatta, la barra di stato nella vista JTDX, la legenda
+  dei colori o la barra dei menu nella vista normale, la fascia in alto nelle viste MSHV e 1024. Non copre pulsanti e non
+  allarga la finestra. Se il posto è poco diventa **«36 · 21»**, e se non basta sparisce. A 1024x768 la compatta la mostra
+  intera, la normale e la 1024 di solito corta, la JTDX intera ma non sempre, la MSHV quasi mai. I numeri si leggono sempre
+  nella finestra del contatore.
+- **Col mouse sopra** vedi il totale di tutti i modi e la data di partenza. **Un clic** apre la finestra delle scelte.
+- **File › Log › Contatore dei QSO e dei quadrati…** apre la stessa finestra: acceso o spento (di serie è acceso), **Tutto il
+  log** oppure **Dal (UTC)** con data e ora. **Da adesso** fa partire il conto da questo minuto, per esempio all'inizio di un
+  contest. Le scelte restano al prossimo avvio.
+- **I quadrati** si contano dai primi 4 caratteri del locatore: JO32cg e JO32 sono lo stesso quadrato. Un QSO senza locatore
+  conta come QSO e non come quadrato.
+
+Conta solo il log di NBMODES (compreso quello della Multi Answer, se lo tieni a parte), non il log di un altro programma usato
+per il «già lavorato». L'azzeramento fittizio del log non lo cambia: ha la sua data. I QSO senza data si contano solo con
+**Tutto il log**. In WSPR, FST4W, Echo e FreqCal la scritta non c'è.
+
 ### Copie e controlli del log
 
 Nel menu **File › Log** ci sono anche alcune voci prese da MSHV:
@@ -7859,6 +7881,6 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX.
 
-**Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
+**Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO, contatore dei QSO e dei quadrati per modo; idee riscritte per NBMODES).
 
 E a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.

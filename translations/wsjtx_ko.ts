@@ -22861,6 +22861,38 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>DXpedition(Fox/Hound) 메뉴나 설정에서 다시 켤 수 있습니다</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO 및 그리드 카운터…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 그리드</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 그리드</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>모든 모드: %1 QSO, %2 그리드</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC부터</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>전체 로그</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>그리드는 처음 4자로 셉니다. JO32cg와 JO32는 같은 그리드입니다.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>클릭: 시작 날짜, 켜기 또는 끄기</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36813,6 +36845,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>다음 시작 때 전체 사본에서 설정, 로그, 목록을 되돌립니다.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>선택한 날짜부터 사용 중인 모드의 QSO 수와 서로 다른 그리드 수.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41684,6 +41720,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>설정을 쓸 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>전체 로그</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>그리드는 처음 4자로 셉니다. JO32cg와 JO32는 같은 그리드입니다.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>카운터 표시</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>시작 (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO 및 그리드 카운터</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>지금부터</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>이 분부터 세기 시작합니다. 예: 콘테스트 시작 시</translation>
     </message>
 </context>
 </TS>

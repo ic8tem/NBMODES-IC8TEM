@@ -22868,6 +22868,38 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Atkal ieslēdzams izvēlnē DXpedīcija (Fox/Hound) vai Iestatījumos</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO un kvadrātu skaitītājs…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 kvadrāts</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · kvadrāti: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Visi režīmi: %1 QSO, kvadrāti: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Kopš %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Viss žurnāls</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kvadrātus skaita pēc pirmajām 4 zīmēm: JO32cg un JO32 ir viens un tas pats kvadrāts.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klikšķis: sākuma datums, ieslēgts vai izslēgts</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39861,6 +39893,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Nākamajā palaišanā atjauno iestatījumus, žurnālu un sarakstus no pilnas kopijas.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Cik QSO un dažādu kvadrātu izmantotajā režīmā kopš jūsu izvēlētā datuma.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41758,6 +41794,37 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
     <message>
         <source>the settings cannot be written</source>
         <translation>iestatījumus nevar ierakstīt</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Viss žurnāls</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kvadrātus skaita pēc pirmajām 4 zīmēm: JO32cg un JO32 ir viens un tas pats kvadrāts.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Rādīt skaitītāju</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Kopš (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO un kvadrātu skaitītājs</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>No šī brīža</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Sāk skaitīt no šīs minūtes, piemēram, sacensību sākumā</translation>
     </message>
 </context>
 </TS>

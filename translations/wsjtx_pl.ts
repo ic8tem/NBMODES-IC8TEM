@@ -23524,6 +23524,38 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Ponowne włączenie w menu DXpedycja (Fox/Hound) lub w Ustawieniach</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Licznik QSO i kwadratów…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 kwadrat</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · kwadraty: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Wszystkie emisje: %1 QSO, kwadraty: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Od %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Cały log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kwadraty liczy się według pierwszych 4 znaków: JO32cg i JO32 to ten sam kwadrat.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Kliknięcie: data początkowa, włączony lub wyłączony</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40709,6 +40741,10 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Przywraca ustawienia, log i listy z pełnej kopii przy następnym uruchomieniu.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Ile QSO i różnych kwadratów w używanej emisji od wybranej daty.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42606,6 +42642,37 @@ NBMODES zostanie teraz zamknięty: otwórz go ponownie, a je znajdziesz. Obecne 
     <message>
         <source>the settings cannot be written</source>
         <translation>nie można zapisać ustawień</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Cały log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kwadraty liczy się według pierwszych 4 znaków: JO32cg i JO32 to ten sam kwadrat.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Pokaż licznik</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Licznik QSO i kwadratów</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Od teraz</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Zaczyna liczyć od tej minuty, na przykład na początku zawodów</translation>
     </message>
 </context>
 </TS>

@@ -23208,6 +23208,38 @@ Until the file is back, decoding does not start.</source>
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Снова включается в меню DX-экспедиция (Fox/Hound) или в Настройках</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Счётчик QSO и квадратов…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 квадрат</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · квадратов: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Все виды: %1 QSO, квадратов: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>С %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Весь журнал</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Квадраты считаются по первым 4 знакам: JO32cg и JO32 — один и тот же квадрат.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Щелчок: дата начала, вкл. или выкл.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40348,6 +40380,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Восстанавливает настройки, журнал и списки из полной копии при следующем запуске.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Сколько QSO и разных квадратов в текущем виде связи, начиная с выбранной вами даты.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42245,6 +42281,37 @@ NBMODES сейчас закроется: откройте программу с�
     <message>
         <source>the settings cannot be written</source>
         <translation>не удаётся записать настройки</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Весь журнал</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Квадраты считаются по первым 4 знакам: JO32cg и JO32 — один и тот же квадрат.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Показывать счётчик</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>С (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Счётчик QSO и квадратов</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>С этого момента</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Начинает считать с этой минуты, например в начале соревнований</translation>
     </message>
 </context>
 </TS>

@@ -23428,6 +23428,38 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Wieder einschalten im Menü DXpedition (Fox/Hound) oder in den Einstellungen</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO- und Feldzähler…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 Feld</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 Felder</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Alle Modi: %1 QSO, %2 Felder</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Seit %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Ganzes Log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Felder zählen nach den ersten 4 Zeichen: JO32cg und JO32 sind dasselbe Feld.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klick: Startdatum, ein oder aus</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40610,6 +40642,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Spielt Einstellungen, Log und Listen aus einer vollständigen Kopie beim nächsten Start zurück.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Wie viele QSOs und verschiedene Felder in der aktuellen Betriebsart, ab einem gewählten Datum.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42507,6 +42543,37 @@ NBMODES wird jetzt beendet: Öffnen Sie es wieder, dann sind sie da. Die aktuell
     <message>
         <source>the settings cannot be written</source>
         <translation>die Einstellungen können nicht geschrieben werden</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Ganzes Log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Felder zählen nach den ersten 4 Zeichen: JO32cg und JO32 sind dasselbe Feld.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Zähler anzeigen</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Seit (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO- und Feldzähler</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Ab jetzt</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Zählt ab dieser Minute, zum Beispiel zu Beginn eines Contests</translation>
     </message>
 </context>
 </TS>

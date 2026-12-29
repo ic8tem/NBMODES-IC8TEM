@@ -22864,6 +22864,38 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Slås på igjen i menyen DXpedisjon (Fox/Hound) eller i Innstillinger</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Teller for QSO-er og ruter…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 rute</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 ruter</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Alle moduser: %1 QSO, %2 ruter</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Siden %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Hele loggen</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Ruter telles etter de første 4 tegnene: JO32cg og JO32 er samme rute.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klikk: startdato, på eller av</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36819,6 +36851,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Legger tilbake innstillinger, logg og lister fra en full kopi ved neste oppstart.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Hvor mange QSO-er og ulike ruter i modusen som er i bruk, fra en dato du velger.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41766,6 +41802,37 @@ Importer den: QSO-ene kopieres én gang inn i NBMODES-loggen, uten duplikater.</
     <message>
         <source>the settings cannot be written</source>
         <translation>innstillingene kan ikke skrives</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Hele loggen</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Ruter telles etter de første 4 tegnene: JO32cg og JO32 er samme rute.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Vis telleren</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Siden (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Teller for QSO-er og ruter</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Fra nå</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Begynner å telle fra dette minuttet, for eksempel ved starten av en contest</translation>
     </message>
 </context>
 </TS>

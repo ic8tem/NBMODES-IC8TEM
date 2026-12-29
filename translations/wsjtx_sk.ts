@@ -22867,6 +22867,38 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Znova sa zapína v ponuke DXpedícia (Fox/Hound) alebo v Nastaveniach</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Počítadlo QSO a štvorcov…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 štvorec</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · štvorce: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Všetky módy: %1 QSO, štvorce: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Od %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Celý denník</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Štvorce sa počítajú podľa prvých 4 znakov: JO32cg a JO32 sú ten istý štvorec.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Kliknutie: počiatočný dátum, zapnúť alebo vypnúť</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36825,6 +36857,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Obnoví nastavenia, denník a zoznamy z úplnej kópie pri ďalšom spustení.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Koľko QSO a rôznych štvorcov v používanom móde od dátumu, ktorý zvolíte.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41698,6 +41734,37 @@ Importovať: jeho QSO sa raz skopírujú do logu NBMODES bez duplicít.</transla
     <message>
         <source>the settings cannot be written</source>
         <translation>nastavenia nemožno zapísať</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Celý denník</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Štvorce sa počítajú podľa prvých 4 znakov: JO32cg a JO32 sú ten istý štvorec.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Zobraziť počítadlo</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Počítadlo QSO a štvorcov</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Odteraz</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Začne počítať od tejto minúty, napríklad na začiatku preteku</translation>
     </message>
 </context>
 </TS>

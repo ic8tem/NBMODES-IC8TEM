@@ -22864,6 +22864,38 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>DXpedition (Fox/Hound) مینو یا ترتیبات سے دوبارہ آن کریں</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO اور گرڈ کاؤنٹر…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 گرڈ</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · گرڈز: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>تمام موڈ: %1 QSO، گرڈز: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC سے</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>پورا لاگ</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>گرڈز پہلے 4 حروف سے گنے جاتے ہیں: JO32cg اور JO32 ایک ہی گرڈ ہیں۔</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>کلک: آغاز کی تاریخ، آن یا آف</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36819,6 +36851,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>اگلی شروعات پر مکمل کاپی سے ترتیبات، لاگ اور فہرستیں واپس رکھتا ہے۔</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>استعمال ہونے والے موڈ میں کتنے QSO اور مختلف گرڈز، آپ کی منتخب کردہ تاریخ سے۔</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41766,6 +41802,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>ترتیبات نہیں لکھی جا سکتیں</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>پورا لاگ</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>گرڈز پہلے 4 حروف سے گنے جاتے ہیں: JO32cg اور JO32 ایک ہی گرڈ ہیں۔</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>کاؤنٹر دکھائیں</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>سے (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO اور گرڈ کاؤنٹر</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>ابھی سے</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>اسی منٹ سے گننا شروع کرتا ہے، مثلاً مقابلے کے آغاز پر</translation>
     </message>
 </context>
 </TS>

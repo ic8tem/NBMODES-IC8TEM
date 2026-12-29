@@ -766,6 +766,16 @@ set_tests_properties (test_nbm_notices PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
 
+# IC8TEM-Claude (29/12, voce 818): contatore dei QSO e dei quadrati, conti e scritta nello spazio vuoto
+add_executable (test_nbm_qso_count test_nbm_qso_count.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmQsoCounter.cpp)
+set_target_properties (test_nbm_qso_count PROPERTIES AUTOMOC ON)
+target_include_directories (test_nbm_qso_count PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qso_count Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_qso_count COMMAND test_nbm_qso_count)
+set_tests_properties (test_nbm_qso_count PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (16/12, voce 410): blocco di ascolto uguale in tutte le viste
 add_executable (test_nbm_listen test_nbm_listen.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmListenBlock.cpp)
 set_target_properties (test_nbm_listen PROPERTIES AUTOMOC ON)

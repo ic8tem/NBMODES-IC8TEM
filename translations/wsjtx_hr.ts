@@ -22996,6 +22996,38 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Ponovno se uključuje u izborniku DXpedicija (Fox/Hound) ili u Postavkama</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Brojač QSO-a i polja…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 polje</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · polja: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Svi modovi: %1 QSO, polja: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Od %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Cijeli dnevnik</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Polja se broje prema prva 4 znaka: JO32cg i JO32 isto su polje.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klik: početni datum, uključeno ili isključeno</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40164,6 +40196,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Vraća postavke, dnevnik i popise iz potpune kopije pri sljedećem pokretanju.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Koliko QSO-a i različitih polja u modu koji se koristi, od datuma koji odaberete.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42061,6 +42097,37 @@ NBMODES se sada zatvara: ponovno ga otvorite i naći ćete ih. Trenutačne posta
     <message>
         <source>the settings cannot be written</source>
         <translation>postavke se ne mogu zapisati</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Cijeli dnevnik</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Polja se broje prema prva 4 znaka: JO32cg i JO32 isto su polje.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Prikaži brojač</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Brojač QSO-a i polja</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Od sada</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Počinje brojati od ove minute, na primjer na početku natjecanja</translation>
     </message>
 </context>
 </TS>

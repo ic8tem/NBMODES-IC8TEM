@@ -22989,6 +22989,38 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Volta a ligar-se no menu DXpedição (Fox/Hound) ou nas Definições</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Contador de QSO e quadrículas…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 quadrícula</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 quadrículas</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Todos os modos: %1 QSO, %2 quadrículas</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Desde %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Todo o registo</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>As quadrículas contam-se pelos 4 primeiros caracteres: JO32cg e JO32 são a mesma quadrícula.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Clique: data de início, ligado ou desligado</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40196,6 +40228,10 @@ O meu sufixo = %O   Sufixo dele = %H   Número separador + o meu sufixo = %SO   
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Repõe as definições, o log e as listas de uma cópia completa, no próximo arranque.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Quantos QSO e quadrículas diferentes no modo em uso, desde uma data à sua escolha.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42093,6 +42129,37 @@ O NBMODES fecha agora: abra-o de novo e irá encontrá-las. As definições atua
     <message>
         <source>the settings cannot be written</source>
         <translation>não é possível escrever as definições</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Todo o registo</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>As quadrículas contam-se pelos 4 primeiros caracteres: JO32cg e JO32 são a mesma quadrícula.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Mostrar o contador</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Desde (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Contador de QSO e quadrículas</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>A partir de agora</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Começa a contar a partir deste minuto, por exemplo no início de um concurso</translation>
     </message>
 </context>
 </TS>

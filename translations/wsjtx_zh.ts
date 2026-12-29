@@ -23935,6 +23935,38 @@ Until the file is back, decoding does not start.</source>
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>可在 DXpedition (Fox/Hound) 菜单或设置中重新开启</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO 和网格计数器…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 个网格</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 个网格</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>所有模式：%1 QSO，%2 个网格</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>自 %1 UTC 起</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>整个日志</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>网格按前 4 个字符计数：JO32cg 和 JO32 是同一个网格。</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>单击：起始日期、开启或关闭</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41159,6 +41191,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>下次启动时从完整副本恢复设置、日志和列表。</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>从您选择的日期起，当前模式下的 QSO 数和不同网格数。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43056,6 +43092,37 @@ NBMODES 现在将关闭：重新打开后即可看到这些设置。当前设置
     <message>
         <source>the settings cannot be written</source>
         <translation>无法写入设置</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>整个日志</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>网格按前 4 个字符计数：JO32cg 和 JO32 是同一个网格。</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>显示计数器</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>起始 (UTC)：</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO 和网格计数器</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>从现在起</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>从这一分钟开始计数，例如在竞赛开始时</translation>
     </message>
 </context>
 </TS>

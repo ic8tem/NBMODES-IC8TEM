@@ -22864,6 +22864,38 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
         <translation>Kveikt aftur í valmyndinni DXpedition (Fox/Hound) eða í Stillingum</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Teljari fyrir QSO og reiti…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 reitur</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · reitir: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Allir hættir: %1 QSO, reitir: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Frá %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Öll dagbókin</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Reitir eru taldir eftir fyrstu 4 stöfunum: JO32cg og JO32 eru sami reiturinn.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Smellur: upphafsdagur, kveikt eða slökkt</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36819,6 +36851,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Setur stillingar, logg og lista úr fullu afriti til baka við næstu ræsingu.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Hversu mörg QSO og ólíkir reitir í þeim hætti sem er í notkun, frá degi sem þú velur.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41766,6 +41802,37 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
     <message>
         <source>the settings cannot be written</source>
         <translation>ekki er hægt að skrifa stillingarnar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Öll dagbókin</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Reitir eru taldir eftir fyrstu 4 stöfunum: JO32cg og JO32 eru sami reiturinn.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Sýna teljarann</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Frá (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Teljari fyrir QSO og reiti</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Frá og með núna</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Byrjar að telja frá þessari mínútu, til dæmis við upphaf keppni</translation>
     </message>
 </context>
 </TS>

@@ -699,6 +699,9 @@ void MainWindow::nbmV741Check (QString const& file)
           QCoreApplication::exit (st->errors ? 1 : 0);
           return;
         }
+      QString counter;   // voce 818: a vista assestata il contatore sta in un posto solo e non copre niente
+      bool const clear = nbmQsoCountCheck (&counter);
+      check (QStringLiteral ("Contatore QSO, passo %1 (%2x%3): %4").arg (i).arg (width ()).arg (height ()).arg (counter), clear);
       steps->at (i) ();
       QTimer::singleShot (3000, this, [run, i] {(*run) (i + 1);});
     };
