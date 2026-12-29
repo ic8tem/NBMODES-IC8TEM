@@ -2594,6 +2594,17 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         !  print*,'nbadcrc line 2404 nbadcrc,i3,n3',nbadcrc,i3,n3
            call chkfalse8var(msg37,i3,n3,nbadcrc,iaptype,lcall1hash)
         !  print*,'nbadcrc line 2406',nbadcrc
+! IC8TEM-Claude (29/12, voce 814): chkfalse8var scarta anche righe buone, perche' i nominativi non sono in ALLCALL7.TXT
+! (SP6PST a +0,5 dB, G1PET senza errori). Quelle standard da -20,5 dB in su tornano con nbadcrc=2: decodevar le scrive in
+! fondo al periodo. Un CQ letto con l'AP solo con pochi errori: i CQ inventati («CQ HU3GCP/R AL40») vengono da li'.
+           if(nbadcrc.eq.1 .and. i3.eq.1 .and. xsnr.ge.-20.5 .and.                &
+                (iaptype.eq.0 .or. (iaptype.eq.1 .and. nharderrors.le.26))) then
+              msg37=decoded_payload_message
+              if(scan(msg37,'/<').le.0 .and. index(' '//msg37,' Q').le.0) then
+                 nbadcrc=2
+                 return
+              endif
+           endif
         endif
         if(nbadcrc.eq.1) then
            msg37=''
