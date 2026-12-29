@@ -6054,6 +6054,36 @@ non hai mai scelto un SDR, un avviso dice: «Prima scegli l'SDR: File › Sorgen
 La finestra usa l'SDR scelto in *File › Sorgente SDR in ricezione…*. Funziona anche con una radio TCI: in quel caso l'I/Q
 usa lo stesso server e lo stesso ricevitore del controllo, se il campo «File o DLL» è vuoto.
 
+### Le linguette: HF e 50 MHz, VHF con transverter, MAP65 e QMAP
+
+*Dalla 1.18.0 (voce 829, chiesta da IK0NHT).* In alto ci sono tre linguette. **Ascolta solo quella aperta**, e solo finché
+la finestra è aperta (ridotta a icona continua; chiusa si ferma). Ogni linguetta ha i suoi canali e i suoi modi.
+
+| Linguetta | A che cosa serve | Transverter |
+|---|---|---|
+| **HF e 50 MHz** | FT8, FT4 e FT2 fino a 60 MHz | mai: quello scritto altrove qui non conta (un upconverter sì, cioè un offset sotto zero nella sorgente SDR) |
+| **VHF e oltre, con transverter** | gli stessi modi da 70 MHz in su, con le frequenze vere (144,174); anche i 50 MHz, se hanno un transverter (offset 22 MHz, da 50 a 28) | il suo: **Offset del transverter (RF − FI)**, per esempio 116 MHz da 144 a 28 MHz; 0 = l'SDR arriva da solo a quelle frequenze |
+| **MAP65 / QMAP** | dice se ricevono e da quale ricevitore, e apre la loro finestra | si scrive nella loro finestra |
+
+Le frequenze che avevi prima si dividono da sole fra le prime due linguette. Se in una linguetta scrivi una frequenza
+dell'altra, non entra e la riga di stato lo dice: «per l'altra linguetta: 144.174».
+
+Il ricevitore è uno solo. Quando un altro uso lo occupa, la linguetta **non riceve niente** e un riquadro rosso dice il
+motivo e che cosa fare. NBMODES non sposta niente di nascosto.
+
+| Il riquadro dice | Che cosa fare |
+|---|---|
+| Il ricevitore è occupato da MAP65 o QMAP | chiudili: hanno sempre la precedenza. Se usano lo stesso ricevitore e lo stesso offset si ascolta insieme, ma il centro resta il loro |
+| Il ricevitore è dietro un convertitore | in *File › Sorgente SDR in ricezione…* c'è un offset: se ora l'SDR è sull'antenna HF, mettilo a 0 (e spegni QO-100) |
+| La radio è dietro un transverter | con la DLL ExtIO dell'IC-7610 scrivi qui il suo offset e premi **Applica** |
+| Lo stesso ricevitore serve alla ricezione con un altro offset | scrivi lo stesso offset in tutti e due i posti, oppure togli la spunta a *Ricevi dall'SDR* |
+| L'I/Q segue la radio, che è su … | con l'**IC-7610** il centro è sempre la banda Main e NBMODES non sposta la radio: portala tu sulla banda della linguetta |
+
+**IC-7610 con transverter:** scrivi il transverter in *Impostazioni › Frequenze*. Così la radio su 28,174 si legge 144,174,
+e NBMODES sa che non è più in HF.
+
+A PSK Reporter vanno solo le righe della linguetta HF, da 1,8 a 30 MHz: in VHF la casella è grigia.
+
 ### Passi
 
 1. Nel campo **Frequenze (MHz)** scrivi le frequenze separate da virgole. Dopo una frequenza puoi scrivere i suoi modi:

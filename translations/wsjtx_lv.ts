@@ -35098,6 +35098,77 @@ no Costantino IC8TEM</translation>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Pievieno sarakstam izvēlēto FT2 frekvenci ar režīmu FT2; pēc tam nospiediet Lietot</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 vai QMAP izmanto uztvērēju un patur tā centru: aizveriet tos vai noņemiet šos kanālus no saraksta.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Centrs seko uztveršanai: noskaņojiet to tuvu tiem vai noņemiet tos no saraksta.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Uztvērēju aizņem MAP65 vai QMAP: šeit nekas netiek uztverts. Lai klausītos šeit, aizveriet tos.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Uztvērējs ir aiz konvertora (transvertera nobīde %1 MHz): HF frekvences būtu nepareizas, tāpēc šeit nekas netiek uztverts. Ar HF antenu iestatiet nobīdi 0 sadaļā Fails › SDR uztveršanas avots un izslēdziet QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>To pašu uztvērēju izmanto uztveršanai ar transvertera nobīdi %1 MHz, šeit tā ir %2 MHz: šeit nekas netiek uztverts. Padariet tās vienādas vai pārtrauciet uztveršanu no SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q seko radio, kas ir uz %1 MHz: šeit nekas netiek uztverts. Noskaņojiet radio uz šīs cilnes joslu; transverteru ieraksta sadaļā Iestatījumi › Frekvences.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>otrai cilnei: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radio ir aiz transvertera: ierakstiet šeit tā nobīdi un spiediet Lietot.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Uztvērējs ir piešķirts MAP65 vai QMAP, bet tos nekas nesasniedz: iemeslu rāda to logs.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF un 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF un augstāk, ar transverteru</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Klausās tikai atvērtā cilne. Katra saglabā savus kanālus un režīmus</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Tikai šai cilnei, piemēram, 116 MHz no 144 uz 28 MHz. 0 = bez transvertera. Pēc tam spiediet Lietot</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 vai QMAP uztver no %1, centrs %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 un QMAP neuztver no NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transvertera nobīde (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP no SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

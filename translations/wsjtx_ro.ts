@@ -35056,6 +35056,77 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Cu IC-7610 centrul este banda Main a radioului și rata de eșantionare e fixă: acordează radioul în apropiere sau scoate-le din listă.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 sau QMAP folosește receptorul și îi păstrează centrul: închide-le sau scoate aceste canale din listă.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Centrul urmează recepția: acord-o lângă ele sau scoate-le din listă.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Receptorul este ocupat de MAP65 sau QMAP: aici nu se recepționează nimic. Pentru a asculta aici, închide-le.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Receptorul este în spatele unui convertor (decalaj transverter %1 MHz): frecvențele HF ar fi greșite, deci aici nu se recepționează nimic. Pe antena HF, pune decalajul la 0 în Fișier › Sursă de recepție SDR și oprește QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Același receptor este folosit pentru recepție cu un decalaj de transverter de %1 MHz, aici este %2 MHz: aici nu se recepționează nimic. Fă-le egale sau oprește recepția de la SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q urmează radioul, care este pe %1 MHz: aici nu se recepționează nimic. Acordează radioul pe banda acestei file; transverterul se introduce în Setări › Frecvențe.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>pentru cealaltă filă: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radioul este în spatele unui transverter: introdu aici decalajul lui, apoi apasă Aplică.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Receptorul este atribuit pentru MAP65 sau QMAP, dar nu ajunge nimic la ele: fereastra lor spune de ce.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF și 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF și mai sus, cu transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Ascultă doar fila deschisă. Fiecare își păstrează canalele și modurile</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Doar pentru această filă, de exemplu 116 MHz de la 144 la 28 MHz. 0 = fără transverter. Apoi apasă Aplică</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 sau QMAP recepționează de la %1, centru %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 și QMAP nu recepționează de la NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Decalaj transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP din SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

@@ -35056,6 +35056,77 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>S IC-7610 je středem pásmo Main rádia a vzorkovací rychlost je pevná: nalaďte rádio blízko nich, nebo je odstraňte ze seznamu.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 nebo QMAP používá přijímač a drží jeho střed: zavřete je, nebo odeberte tyto kanály ze seznamu.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Střed sleduje příjem: nalaďte jej do jejich blízkosti, nebo je odeberte ze seznamu.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Přijímač je obsazen programem MAP65 nebo QMAP: zde se nic nepřijímá. Chcete-li poslouchat zde, zavřete je.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Přijímač je za konvertorem (offset transvertoru %1 MHz): kmitočty KV by byly chybné, proto se zde nic nepřijímá. Na anténě KV nastavte offset na 0 v Soubor › Zdroj příjmu SDR a vypněte QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Stejný přijímač slouží k příjmu s offsetem transvertoru %1 MHz, zde je %2 MHz: zde se nic nepřijímá. Nastavte je stejně, nebo ukončete příjem z SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q sleduje rádio, které je na %1 MHz: zde se nic nepřijímá. Nalaďte rádio na pásmo této karty; transvertor se zadává v Nastavení › Frekvence.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>pro druhou kartu: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Rádio je za transvertorem: zadejte zde jeho offset a stiskněte Použít.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Přijímač je přidělen programu MAP65 nebo QMAP, ale nic k nim nedochází: důvod uvádí jejich okno.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>KV a 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VKV a výše, s transvertorem</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Poslouchá jen otevřená karta. Každá má své vlastní kanály a módy</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Jen pro tuto kartu, například 116 MHz ze 144 na 28 MHz. 0 = bez transvertoru. Pak stiskněte Použít</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 nebo QMAP přijímá z %1, střed %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 a QMAP nepřijímají z NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Offset transverteru (RF − MF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP z SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

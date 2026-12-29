@@ -35280,6 +35280,77 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Додає вибрану частоту FT2 до списку з режимом FT2; потім натисніть «Застосувати»</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 або QMAP використовує приймач і тримає його центр: закрийте їх або приберіть ці канали зі списку.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Центр іде за прийомом: налаштуйте його поруч із ними або приберіть їх зі списку.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Приймач зайнятий MAP65 або QMAP: тут нічого не приймається. Щоб слухати тут, закрийте їх.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Приймач стоїть за конвертером (зсув трансвертера %1 МГц): частоти КХ були б хибними, тому тут нічого не приймається. На КХ-антені встановіть зсув 0 у меню Файл › Джерело прийому SDR і вимкніть QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Той самий приймач використовується для прийому зі зсувом трансвертера %1 МГц, тут %2 МГц: тут нічого не приймається. Зробіть їх рівними або припиніть прийом із SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q іде за радіостанцією, яка на %1 МГц: тут нічого не приймається. Налаштуйте радіостанцію на діапазон цієї вкладки; трансвертер вказується в Налаштування › Частоти.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>для іншої вкладки: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Радіостанція стоїть за трансвертером: введіть тут його зсув і натисніть «Застосувати».</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Приймач призначено MAP65 або QMAP, але до них нічого не доходить: причину вказано в їхньому вікні.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>КХ і 50 МГц</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>УКХ і вище, з трансвертером</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Слухає лише відкрита вкладка. Кожна зберігає свої канали та режими</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Лише для цієї вкладки, наприклад 116 МГц зі 144 на 28 МГц. 0 = без трансвертера. Потім натисніть «Застосувати»</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 або QMAP приймає з %1, центр %2 МГц.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 і QMAP не приймають з NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Зсув трансвертера (RF − ПЧ)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP з SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

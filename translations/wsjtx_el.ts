@@ -35050,6 +35050,77 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Με το IC-7610 το κέντρο είναι η μπάντα Main του ραδιοφώνου και ο ρυθμός δειγματοληψίας είναι σταθερός: συντονίστε το ραδιόφωνο κοντά τους, ή αφαιρέστε τα από τη λίστα.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>Το MAP65 ή το QMAP χρησιμοποιεί τον δέκτη και κρατά το κέντρο του: κλείστε τα ή αφαιρέστε αυτά τα κανάλια από τη λίστα.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Το κέντρο ακολουθεί τη λήψη: συντονίστε την κοντά τους ή αφαιρέστε τα από τη λίστα.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Ο δέκτης είναι απασχολημένος με το MAP65 ή το QMAP: εδώ δεν λαμβάνεται τίποτα. Για να ακούσετε εδώ, κλείστε τα.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Ο δέκτης είναι πίσω από μετατροπέα (offset transverter %1 MHz): οι συχνότητες HF θα ήταν λάθος, γι&apos; αυτό εδώ δεν λαμβάνεται τίποτα. Στην κεραία HF, βάλτε το offset στο 0 στο Αρχείο › Πηγή λήψης SDR και κλείστε το QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Ο ίδιος δέκτης χρησιμοποιείται για λήψη με offset transverter %1 MHz, εδώ είναι %2 MHz: εδώ δεν λαμβάνεται τίποτα. Κάντε τα ίσα ή σταματήστε τη λήψη από το SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>Το I/Q ακολουθεί τον πομποδέκτη, που είναι στους %1 MHz: εδώ δεν λαμβάνεται τίποτα. Συντονίστε τον στην μπάντα αυτής της καρτέλας· το transverter δηλώνεται στο Ρυθμίσεις › Συχνότητες.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>για την άλλη καρτέλα: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Ο πομποδέκτης είναι πίσω από transverter: γράψτε εδώ το offset του και πατήστε Εφαρμογή.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Ο δέκτης έχει δοθεί στο MAP65 ή στο QMAP, αλλά δεν τους φτάνει τίποτα: το παράθυρό τους λέει γιατί.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF και 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF και πάνω, με transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Ακούει μόνο η ανοιχτή καρτέλα. Κάθε μία κρατά τα δικά της κανάλια και modes</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Μόνο για αυτή την καρτέλα, για παράδειγμα 116 MHz από 144 σε 28 MHz. 0 = χωρίς transverter. Μετά πατήστε Εφαρμογή</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>Το MAP65 ή το QMAP λαμβάνει από %1, κέντρο %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>Το MAP65 και το QMAP δεν λαμβάνουν από το NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Offset transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP από το SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

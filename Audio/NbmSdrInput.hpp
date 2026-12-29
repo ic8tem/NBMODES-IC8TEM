@@ -112,6 +112,8 @@ namespace nbm
 
     // config: enabled (bool), backend (QString), device (file o DLL), centerHz, rate,
     // loOffsetHz (RF - FI del transverter), gainDb,
+    // voce 829: wideDials (canali a banda larga, RF) con il loro oscillatore wideLoHz; senza, loOffsetHz; wideGen (int):
+    // numero dell'elenco, torna con wideBand, che esce ogni volta che cambia
     // nbSmart (bool, voce 50: noise blanker «smart» sull'I/Q, spento di serie), nbSmartDb (soglia, 14 dB);
     // senza la chiave nbSmart vale la variabile d'ambiente NBM_SDR_NBSMART (1 = acceso, oppure la soglia in dB);
     // voce 392: ppm (correzione del quarzo dell'SDR), txPause (bool, di serie acceso: niente banda larga ne' secondo
@@ -132,6 +134,7 @@ namespace nbm
     // l'SDR sulla IF serve solo l'uscita I/Q: ricezione principale, secondo canale e banda larga lo sposterebbero sulla banda.
     // Li spegne in una configurazione, che poi e' quella di setConfig; vero = c'era qualcosa da spegnere
     static bool onlyTheIf (QVariantMap& config);
+    static bool iqOutOnTheIf (QVariantMap const& c);   // il ricevitore sta fermo sulla IF per MAP65 o QMAP (voci 821 e 829)
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void holdCenter ();                         // voce 810: il centro muove la radio, non chiederlo piu'
     // voce 813: regolazioni del ricevitore aperto; elenco vuoto = non ne ha, o e' chiuso
@@ -162,7 +165,7 @@ namespace nbm
     Q_SIGNAL void wideChannel (int index, QVector<short> samples12k, qint64 utcMs) const;
     // IC8TEM-Claude (10/12, voce 115): canali a banda larga che l'SDR non riceve (indici) e banda ricevuta in RF;
     // si manda quando cambia, cosi' la finestra lo dice invece di saltarli in silenzio
-    Q_SIGNAL void wideBand (QList<int> outOfBand, double loRfHz, double hiRfHz) const;
+    Q_SIGNAL void wideBand (QList<int> outOfBand, double loRfHz, double hiRfHz, int gen) const;
     // IC8TEM-Claude (9/12, QO-100): config qo100 (bool), qo100Track (aggancio continuo al beacon), qo100BeaconHz,
     // qo100SearchHz, qo100DriftHz (correzione di partenza), qo100Spectrum (vista larga aperta: manda lo spettro).
     // Ogni ~250 ms: spettro dell'I/Q (dB, bin 0 = freq0Rf in RF con il LO senza correzione) e misura del beacon.
@@ -223,6 +226,9 @@ namespace nbm
     int iqOutState () const;
     void reportIqOut (int state);
     double ifOf (double rfHz) const;                   // FI del canale per una frequenza RF, con LO e ppm
+    double wideLo () const;                            // voce 829: i canali a banda larga hanno il loro oscillatore
+    double wideIfOf (double rfHz) const;
+    double wideCenterHz () const;                      // centro vero del ricevitore (FI) per i canali a banda larga
     double iqLo () const;                              // voce 565: lo stesso per l'uscita I/Q, che ha il suo oscillatore
     double iqIfOf (double rfHz) const;
     double iqCenterHz () const;                        // centro vero del ricevitore (FI) per l'uscita I/Q
@@ -334,6 +340,8 @@ namespace nbm
     qint64 txEndMs_ {0};                               // fine dell'ultima TX
     bool txMuted_ {false};                             // pausa in corso (solo per il registro)
     double widePpm_ {0};                               // ppm con cui sono stati fatti i canali larghi
+    int wideGen_ {0};
+    double wideLoSet_ {0};                             // voce 829: e l'oscillatore (config wideLoHz)
     double ppmLogged_ {0};
     // IC8TEM-Claude (12/12, voce 394, F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65 (Linrad UDP)
     std::unique_ptr<IqOut> iqOut_;                     // voce 380: si cambia con chanMutex_ e mutex_ presi

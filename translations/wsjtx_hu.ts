@@ -35541,6 +35541,77 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>A kiválasztott FT2 frekvenciát FT2 üzemmóddal a listához adja; utána nyomja meg az Alkalmaz gombot</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>A MAP65 vagy a QMAP használja a vevőt és tartja a közepét: zárja be őket, vagy vegye ki ezeket a csatornákat a listából.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>A közép a vételt követi: hangolja a közelükbe, vagy vegye ki őket a listából.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>A vevőt a MAP65 vagy a QMAP foglalja: itt nincs vétel. Ha itt szeretne figyelni, zárja be őket.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>A vevő konverter mögött van (transzverter-eltolás %1 MHz): az RH-frekvenciák hibásak lennének, ezért itt nincs vétel. RH-antennán állítsa az eltolást 0-ra itt: Fájl › SDR vételi forrás, és kapcsolja ki a QO-100-at.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Ugyanez a vevő %1 MHz transzverter-eltolással szolgál a vételre, itt %2 MHz van: itt nincs vétel. Tegye őket egyenlővé, vagy állítsa le a vételt az SDR-ről.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>Az I/Q a rádiót követi, amely %1 MHz-en áll: itt nincs vétel. Hangolja a rádiót ennek a lapnak a sávjára; a transzvertert itt adja meg: Beállítások › Frekvenciák.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>a másik laphoz: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>A rádió transzverter mögött van: írja be itt az eltolását, majd nyomja meg az Alkalmaz gombot.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>A vevő a MAP65-höz vagy a QMAP-hoz van rendelve, de semmi nem ér el hozzájuk: az okot az ablakuk mutatja.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>RH és 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF és feljebb, transzverterrel</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Csak a megnyitott lap figyel. Mindegyik megőrzi a saját csatornáit és üzemmódjait</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Csak ehhez a laphoz, például 116 MHz 144-ről 28 MHz-re. 0 = nincs transzverter. Utána nyomja meg az Alkalmaz gombot</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>A MAP65 vagy a QMAP innen vesz: %1, közép %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>A MAP65 és a QMAP nem vesz az NBMODES-ból.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transzverter-eltolás (RF − KF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP az SDR-ről…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

@@ -6467,10 +6467,13 @@ bool MainWindow::eventFilter (QObject * object, QEvent * event)
     }
   // IC8TEM-Claude (11/12, voce 13): finestra a banda larga chiusa con l'audio di ricezione dal TCI: senza canali
   // larghi (ne' secondo canale) l'I/Q si chiude, prima restava aperto e canalizzato per niente (CPU dei PC vecchi).
-  // Solo con l'audio TCI: con la scheda audio la nuova configurazione riavvierebbe anche la ricezione principale.
-  if (event->type () == QEvent::Hide && !event->spontaneous () && m_tci_audio && object->property ("nbmWideWatch").toBool ())
+  // IC8TEM-Claude (29/12, voce 829): non piu' solo con l'audio TCI. Con la scheda audio chiudere la finestra lasciava i canali
+  // accesi, e il centro del ricevitore preso anche per MAP65 e QMAP; dalla voce 565 la ricezione principale non si riavvia
+  if (event->type () == QEvent::Hide && !event->spontaneous () && object->property ("nbmWideWatch").toBool ())
     QTimer::singleShot (0, this, [this, w = QPointer<QWidget> {qobject_cast<QWidget *> (object)}] {
-        if (w && !w->isVisible ()) nbmApplySdrConfig (false);
+        if (!w || w->isVisible ()) return;
+        m_nbmWideApply = true;
+        nbmWideTick ();
       });
   // IC8TEM-Claude (7/12, come JTDX): un clic sul riquadro «TX 00/30» / «TX 15/45» cambia Tx pari/1o
   if (event->type () == QEvent::MouseButtonRelease && object->property ("nbmTxToggle").toBool ()

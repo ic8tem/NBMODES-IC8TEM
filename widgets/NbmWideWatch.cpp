@@ -2,6 +2,7 @@
 #include "widgets/NbmAddressedToMe.hpp"
 #include "NbmMenuTips.hpp"
 #include "widgets/NbmWideWatch.hpp"
+#include "widgets/NbmWideTabs.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmWideModes.hpp"
 #include "widgets/NbmNetLearn.hpp"
@@ -52,12 +53,15 @@ namespace nbm
     {
       // IC8TEM-Claude (11/12, voce 11): i pesi della N6 stanno in Reti-apprese.txt (nbm::n6Neuron, letti dalla finestra
       // principale all'avvio, vecchi pesi di QSettings compresi)
-      // IC8TEM-Claude (5/12, T3 multimodo): il modo della finestra si ritrova all'avvio (prima ripartiva sempre in FT8)
-      auto const m = wide::parseModes (nbm::appSettings ()->value ("NBM/Wide/DefaultMode").toString ());
-      if (!m.isEmpty ()) mode_ = m.join ('+');   // forma normale: "FT8+FT4"
+      // IC8TEM-Claude (5/12, T3 multimodo): il modo si ritrova all'avvio (prima ripartiva sempre in FT8); voce 829: loadUse
     }
     auto * v = new QVBoxLayout {this};
-    auto * row = new QHBoxLayout;
+    uses_ = new WideTabs {this};
+    v->addWidget (uses_);
+    connect (uses_, &WideTabs::openMap65, this, &WideWatch::openMap65);
+    freqRow_ = new QWidget {this};
+    auto * row = new QHBoxLayout {freqRow_};
+    row->setContentsMargins (0, 0, 0, 0);
     row->addWidget (new QLabel {tr ("Frequencies (MHz)"), this});
     edit_ = new QLineEdit {this};
     edit_->setToolTip (tr ("Comma separated dial frequencies in MHz; all must fall inside the SDR band. "
@@ -73,7 +77,7 @@ namespace nbm
     row->addWidget (modeBox_);
     auto * apply = new QPushButton {tr ("Apply"), this};
     row->addWidget (apply);
-    v->addLayout (row);
+    v->addWidget (freqRow_);
     bandWarn_ = new QLabel {this};
     bandWarn_->setObjectName ("nbmErrorBanner");
     bandWarn_->setWordWrap (true);
@@ -85,7 +89,12 @@ namespace nbm
     v->addWidget (streamWarn_);
     // T2 (30/11): un intero segmento di banda a passi di 2,8 kHz (l'audio 200-3000 Hz di ogni canale
     // copre il passo), per scoprire le spedizioni fuori dalle frequenze standard
-    auto * segRow = new QHBoxLayout;
+    segRow_ = new QWidget {this};
+    auto * segAll = new QHBoxLayout {segRow_};
+    segAll->setContentsMargins (0, 0, 0, 0);
+    segPart_ = new QWidget {segRow_};          // voce 829: i segmenti sono tutti in HF
+    auto * segRow = new QHBoxLayout {segPart_};
+    segRow->setContentsMargins (0, 0, 0, 0);
     segRow->addWidget (new QLabel {tr ("Whole segment"), this});
     auto * segBox = new QComboBox {this};
     struct Seg {char const * name; double lo, hi;};
@@ -101,29 +110,24 @@ namespace nbm
     // IC8TEM-Claude (20/12, IC8TEM: «cerca le frequenze di ft2, unisci con 144,177 e 432,177 e 1296,177»): le frequenze
     // di chiamata FT2 pronte (wide::ft2Frequencies), aggiunte al campo con il modo FT2
     segRow->addSpacing (12);
-    segRow->addWidget (new QLabel {QStringLiteral ("FT2"), this});
-    auto * ft2Box = new QComboBox {this};
-    for (auto const& q : wide::ft2Frequencies ())
-      {
-        ft2Box->addItem (QStringLiteral ("%1  %2").arg (QString::fromLatin1 (q.band), wide::formatMHz (q.mhz * 1e6)));
-        ft2Box->setItemData (ft2Box->count () - 1, tr ("Source: %1").arg (QString::fromLatin1 (q.source)), Qt::ToolTipRole);
-      }
-    ft2Box->setCurrentIndex (std::max (0, ft2Box->findText (QStringLiteral ("20 m  14.084"))));
-    ft2Box->setToolTip (tr ("FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults "
+    segAll->addWidget (segPart_);
+    segAll->addWidget (new QLabel {QStringLiteral ("FT2"), this});
+    ft2Box_ = new QComboBox {this};            // voce 829: la riempie loadUse, con le bande della linguetta
+    ft2Box_->setToolTip (tr ("FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults "
                             "of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062"));
-    segRow->addWidget (ft2Box);
+    segAll->addWidget (ft2Box_);
     auto * ft2Add = new QPushButton {tr ("Add"), this};
     ft2Add->setToolTip (tr ("Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply"));
-    segRow->addWidget (ft2Add);
-    connect (ft2Add, &QPushButton::clicked, this, [this, ft2Box] {
+    segAll->addWidget (ft2Add);
+    connect (ft2Add, &QPushButton::clicked, this, [this] {
         auto const& all = wide::ft2Frequencies ();
-        int const i = ft2Box->currentIndex ();
+        int const i = ft2Box_->currentIndex () < 0 ? -1 : ft2Box_->currentData ().toInt ();
         if (i < 0 || i >= all.size ()) return;
         edit_->setText (wide::addChannel (edit_->text (), all[i].mhz, QStringLiteral ("FT2")));
         LOG_INFO ("Ascolto a banda larga: aggiunta la frequenza FT2 " << all[i].band << " " << all[i].mhz << " MHz");
       });
-    segRow->addStretch (1);
-    v->addLayout (segRow);
+    segAll->addStretch (1);
+    v->addWidget (segRow_);
     connect (fill, &QPushButton::clicked, this, [this, segBox] {
         auto const& g = segs[qBound (0, segBox->currentIndex (), int (sizeof segs / sizeof segs[0]) - 1)];
         QStringList t;
@@ -257,10 +261,23 @@ namespace nbm
         QList<QStringList> m;
         QStringList ignored;
         wide::parseDials (edit_->text (), d, m, &ignored);
+        // voce 829: un canale di un'altra linguetta avrebbe l'oscillatore sbagliato. Non si sposta da solo: lo si dice
+        QStringList const foreign = wide::takeForeign (use (), d, m, uses_->loHz ());
         mode_ = modeBox_->currentText ();
-        nbm::appSettings ()->setValue ("NBM/Wide/DefaultMode", mode_);
-        saveModes (d, m);
+        if (loHz_ != uses_->loHz ())
+          {
+            stale_ = true;
+            ++gen_;
+          }
+        loHz_ = uses_->loHz ();
+        wide::save (*nbm::appSettings (), use (), {d, modesToSave (d, m), mode_, loHz_});
+        drafts_.remove (int (use ()));
         setChannels (d, m);
+        if (!foreign.isEmpty ())
+          {
+            status_->setText (status_->text () + QStringLiteral (" · ") + tr ("for the other tab: %1").arg (foreign.join (QStringLiteral (", "))));
+            LOG_INFO ("Ascolto a banda larga: canali dell'altra linguetta, non messi qui: " << foreign.join (QStringLiteral (", ")).toStdString ());
+          }
         // IC8TEM-Claude (8/12, voce 22): quello che non e' una frequenza ne' un modo si dice, nel riquadro e nel registro
         if (!ignored.isEmpty ())
           {
@@ -269,6 +286,74 @@ namespace nbm
           }
         Q_EMIT dialsChanged (dials_, mode_);
       });
+    uses_->setUse (wide::useFromKey (nbm::appSettings ()->value ("NBM/Wide/Tab").toString ()));
+    loadUse ();
+    connect (uses_, &WideTabs::useChanged, this, &WideWatch::useChosen);
+  }
+
+  wide::Use WideWatch::use () const {return uses_->use ();}
+
+  // IC8TEM-Claude (29/12, voce 829): ogni linguetta ritrova i suoi canali, i suoi modi e il suo transverter. Gli elenchi delle
+  // decodifiche restano: ogni riga ha la frequenza con cui e' stata ricevuta
+  void WideWatch::loadUse ()
+  {
+    auto const u = shown_ = use ();
+    bool const on = wide::listens (u);
+    freqRow_->setVisible (on);
+    segRow_->setVisible (on);
+    segPart_->setVisible (u == wide::Use::Hf);
+    psk_->setEnabled (u == wide::Use::Hf);   // a PSK Reporter vanno solo le righe da 1,8 a 30 MHz
+    if (!on)
+      {
+        setChannels ({}, {});
+        status_->clear ();
+        return;
+      }
+    auto const c = wide::load (*nbm::appSettings (), u);
+    auto const m = wide::parseModes (c.mode);
+    mode_ = m.isEmpty () ? QStringLiteral ("FT8") : m.join ('+');   // forma normale: "FT8+FT4"
+    if (modeBox_->findText (mode_) < 0) modeBox_->addItem (mode_);
+    loHz_ = c.loHz;
+    if (u == wide::Use::Vhf) uses_->setLoHz (loHz_);
+    ft2Box_->clear ();
+    auto const& all = wide::ft2Frequencies ();
+    for (int i = 0; i < all.size (); ++i)
+      {
+        if (wide::useOf (all[i].mhz * 1e6, loHz_) != u) continue;
+        ft2Box_->addItem (QStringLiteral ("%1  %2").arg (QString::fromLatin1 (all[i].band), wide::formatMHz (all[i].mhz * 1e6)), i);
+        ft2Box_->setItemData (ft2Box_->count () - 1, tr ("Source: %1").arg (QString::fromLatin1 (all[i].source)), Qt::ToolTipRole);
+      }
+    ft2Box_->setCurrentIndex (std::max (0, ft2Box_->findText (u == wide::Use::Hf ? QStringLiteral ("20 m  14.084") : QStringLiteral ("2 m  144.177"))));
+    setDialsHz (c.dialsHz);
+    if (drafts_.contains (int (u)))
+      {
+        auto const w = drafts_.take (int (u));
+        edit_->setText (w.text);
+        modeBox_->setCurrentText (w.mode);
+        if (u == wide::Use::Vhf) uses_->setLoHz (w.loHz);
+      }
+  }
+
+  void WideWatch::useChosen ()
+  {
+    if (use () == shown_) return;
+    if (wide::listens (shown_) && (edit_->text () != wide::formatDials (dials_, explicit_) || modeBox_->currentText () != mode_
+                                   || (shown_ == wide::Use::Vhf && uses_->typedLoHz () != loHz_)))
+      drafts_[int (shown_)] = {edit_->text (), modeBox_->currentText (), uses_->typedLoHz ()};
+    nbm::appSettings ()->setValue ("NBM/Wide/Tab", wide::useKey (use ()));
+    loadUse ();
+    LOG_INFO ("Ascolto a banda larga: linguetta " << wide::useKey (use ()).toStdString () << ", " << dials_.size () << " canali, oscillatore "
+              << qint64 (loHz_) << " Hz");
+    Q_EMIT dialsChanged (dials_, mode_);
+  }
+
+  void WideWatch::setClash (QString const& text)
+  {
+    uses_->setClash (text);
+    if (text.isEmpty ()) return;
+    bandWarn_->clear ();
+    bandWarn_->hide ();
+    setStreamHealth (0, -1);
   }
 
   WideWatch::~WideWatch () = default;
@@ -435,19 +520,19 @@ namespace nbm
     while (heard_->rowCount () > 300) heard_->removeRow (heard_->rowCount () - 1);
   }
 
-  // i modi scritti a mano si ricordano per frequenza (la finestra principale salva solo le frequenze)
-  void WideWatch::saveModes (QList<double> const& d, QList<QStringList> const& explicitModes) const
+  // i modi scritti a mano si ricordano per frequenza
+  QStringList WideWatch::modesToSave (QList<double> const& d, QList<QStringList> const& explicitModes) const
   {
     QStringList out;
     for (int i = 0; i < d.size () && i < explicitModes.size (); ++i)
       if (!explicitModes[i].isEmpty ()) out << QString::number (d[i] / 1e6, 'f', 4) + '=' + explicitModes[i].join ('+');
-    nbm::appSettings ()->setValue ("NBM/Wide/ChannelModes", out);
+    return out;
   }
 
   void WideWatch::setDialsHz (QList<double> const& d)
   {
     // IC8TEM-Claude (5/12, T3 multimodo): i modi delle frequenze vengono da quelli salvati all'ultimo Applica
-    QStringList const saved = nbm::appSettings ()->value ("NBM/Wide/ChannelModes").toStringList ();
+    QStringList const saved = wide::load (*nbm::appSettings (), use ()).modes;
     QList<QStringList> m;
     for (double hz : d)
       {
@@ -486,13 +571,18 @@ namespace nbm
     status_->setText (tr ("%1 channels, %2").arg (d.size ()).arg (modesText ()));
     if (!sameDials)   // voce 115: gli indici sono cambiati, l'SDR ridice quali canali non riceve
       {
+        ++gen_;
+        stale_ = true;   // voce 829: fino ad allora l'audio in arrivo e' ancora quello dei canali di prima
         bandWarn_->clear ();
         bandWarn_->hide ();
       }
   }
 
-  void WideWatch::setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, int centre)
+  void WideWatch::setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, int centre, int gen)
   {
+    // voce 829: la conferma di un elenco gia' cambiato, o di prima che il ricevitore passasse ad altri, non vale
+    if (gen >= 0 && (gen != gen_ || !uses_->clash ().isEmpty ())) return;
+    stale_ = false;
     QList<int> out;
     for (int i : outOfBand) if (i >= 0 && i < dials_.size ()) out << i;
     QString const t = wide::outOfBandWarning (dials_, out, loRfHz, hiRfHz, centre);   // voce 380: col TCI il DDS
@@ -538,7 +628,7 @@ namespace nbm
 
   void WideWatch::addSamples (int index, QVector<short> const& x, qint64 utcMs)
   {
-    if (index < 0 || index >= dials_.size ()) return;
+    if (stale_ || index < 0 || index >= dials_.size ()) return;
     // IC8TEM-Claude (5/12, T3 multimodo): lo stesso audio va in ogni corsia del canale, ognuna con il suo periodo
     for (auto& l : lanes_)
       {

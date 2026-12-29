@@ -35401,6 +35401,77 @@ autor Costantino IC8TEM</translation>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Dodaje na popis odabranu FT2 frekvenciju, s FT2 načinom; zatim pritisnite Primijeni</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 ili QMAP koristi prijamnik i drži njegovo središte: zatvorite ih ili uklonite ove kanale s popisa.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Središte prati prijam: ugodite ga blizu njih ili ih uklonite s popisa.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Prijamnik je zauzet programom MAP65 ili QMAP: ovdje se ništa ne prima. Za slušanje ovdje, zatvorite ih.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Prijamnik je iza konvertera (pomak transvertera %1 MHz): HF frekvencije bile bi pogrešne pa se ovdje ništa ne prima. Na HF anteni postavite pomak na 0 u Datoteka › SDR izvor za prijam i isključite QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Isti prijamnik koristi se za prijam s pomakom transvertera %1 MHz, ovdje je %2 MHz: ovdje se ništa ne prima. Izjednačite ih ili prekinite prijam sa SDR-a.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q prati radio, koji je na %1 MHz: ovdje se ništa ne prima. Ugodite radio na opseg ove kartice; transverter se upisuje u Postavke › Frekvencije.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>za drugu karticu: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radio je iza transvertera: ovdje upišite njegov pomak i pritisnite Primijeni.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Prijamnik je dodijeljen programu MAP65 ili QMAP, ali do njih ništa ne stiže: razlog piše u njihovu prozoru.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF i 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF i više, s transverterom</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Sluša samo otvorena kartica. Svaka čuva svoje kanale i modove</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Samo za ovu karticu, na primjer 116 MHz sa 144 na 28 MHz. 0 = bez transvertera. Zatim pritisnite Primijeni</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 ili QMAP prima s %1, središte %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 i QMAP ne primaju iz NBMODES-a.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Pomak transvertera (RF − MF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP iz SDR-a…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

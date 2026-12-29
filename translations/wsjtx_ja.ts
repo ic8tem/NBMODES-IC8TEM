@@ -36540,6 +36540,77 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>選んだFT2周波数をFT2モードで一覧に追加します。その後「適用」を押してください</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 または QMAP が受信機を使用中で、中心周波数を保持しています。それらを閉じるか、これらのチャンネルをリストから削除してください。</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>中心は受信に追従します。その近くに同調するか、リストから削除してください。</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>受信機は MAP65 または QMAP が使用中です。ここでは何も受信しません。ここで受信するには、それらを閉じてください。</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>受信機はコンバーターの後段にあります (トランスバーターのオフセット %1 MHz)。HF の周波数が誤りになるため、ここでは何も受信しません。HF アンテナの場合は ファイル › SDR 受信ソース でオフセットを 0 にし、QO-100 をオフにしてください。</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>同じ受信機がトランスバーターのオフセット %1 MHz で受信に使われていますが、ここでは %2 MHz です。ここでは何も受信しません。同じ値にするか、SDR からの受信を止めてください。</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q は無線機に追従し、無線機は %1 MHz にあります。ここでは何も受信しません。無線機をこのタブのバンドに合わせてください。トランスバーターは 設定 › 周波数 で設定します。</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>別のタブ用: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>無線機はトランスバーターの後段にあります。ここにオフセットを入力し、「適用」を押してください。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>受信機は MAP65 または QMAP に割り当てられていますが、何も届いていません。理由はそのウィンドウに表示されます。</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF と 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF 以上、トランスバーター使用</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>開いているタブだけが受信します。チャンネルとモードはタブごとに保存されます</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>このタブ専用です。例: 144 から 28 MHz なら 116 MHz。0 = トランスバーターなし。その後「適用」を押してください</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 または QMAP が %1 から受信中、中心 %2 MHz。</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 と QMAP は NBMODES から受信していません。</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>トランスバーターのオフセット (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDRからMAP65 / QMAP…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

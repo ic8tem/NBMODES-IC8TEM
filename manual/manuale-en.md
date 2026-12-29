@@ -5367,6 +5367,36 @@ chosen an SDR, a warning says: «Choose the SDR first: File › SDR receive sour
 The window uses the SDR chosen in *File › SDR receive source…*. It also works with a TCI radio: in that case the I/Q uses
 the same server and the same receiver as the control, if the «File or DLL» field is empty.
 
+### The tabs: HF and 50 MHz, VHF with transverter, MAP65 and QMAP
+
+*Since 1.18.0 (item 829, requested by IK0NHT).* There are three tabs at the top. **Only the open tab listens**, and only
+while the window is open (minimized it goes on; closed it stops). Each tab has its own channels and modes.
+
+| Tab | What it is for | Transverter |
+|---|---|---|
+| **HF and 50 MHz** | FT8, FT4 and FT2 up to 60 MHz | never: one entered elsewhere does not count here (an upconverter does, that is a negative offset in the SDR source) |
+| **VHF and up, with transverter** | the same modes from 70 MHz up, with the true frequencies (144.174); 50 MHz too, if it has a transverter (offset 22 MHz, from 50 to 28) | its own: **Transverter offset (RF − IF)**, for example 116 MHz from 144 to 28 MHz; 0 = the SDR reaches those frequencies by itself |
+| **MAP65 / QMAP** | tells whether they are receiving and from which receiver, and opens their window | it is entered in their window |
+
+The frequencies you already had are split between the first two tabs by themselves. If you type in one tab a frequency
+that belongs to the other, it is not added and the status line says so: «for the other tab: 144.174».
+
+There is only one receiver. When something else is using it, the tab **receives nothing** and a red box tells you why and
+what to do. NBMODES never moves anything behind your back.
+
+| The box says | What to do |
+|---|---|
+| The receiver is busy with MAP65 or QMAP | close them: they always come first. If they use the same receiver and the same offset both work together, but the centre stays theirs |
+| The receiver is behind a converter | there is an offset in *File › SDR receive source…*: if the SDR is now on the HF antenna, set it to 0 (and turn off QO-100) |
+| The radio is behind a transverter | with the ExtIO DLL of the IC-7610 enter its offset here and press **Apply** |
+| The same receiver is used for reception with another offset | enter the same offset in both places, or untick *Receive from the SDR* |
+| The I/Q follows the radio, which is on … | with the **IC-7610** the centre is always the Main band and NBMODES does not move the radio: tune it yourself to the band of the tab |
+
+**IC-7610 with a transverter:** enter the transverter in *Settings › Frequencies*. The radio on 28.174 then reads 144.174,
+and NBMODES knows it is no longer on HF.
+
+Only the lines of the HF tab, from 1.8 to 30 MHz, go to PSK Reporter: in VHF the box is greyed out.
+
 ### Steps
 
 1. In the **Frequencies (MHz)** field type the frequencies separated by commas. After a frequency you can type its modes:

@@ -5763,9 +5763,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             if (m_nbmWide) m_nbmWide->addSamples (i, x, nbm::clockfix::fromPc (ms));
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (10/12, voce 115): i canali che l'SDR non riceve si dicono nella finestra (prima: saltati in silenzio)
-        connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi) {
+        connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi, int gen) {
             // IC8TEM-Claude (13/12, voce 380, punto 6): col TCI il centro e' il DDS della radio, il consiglio lo dice
-            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi, nbm::wide::centreBy (m_nbmSdrBackend));   // voce 557: anche l'IC-7610
+            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi, nbmWideCentre (), gen);   // voci 557 e 829: anche l'IC-7610, diretta o con la ExtIO
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q e correzioni automatiche nella finestra a banda larga
         connect (sdr, &nbm::SdrAudioInput::streamHealth, this, [this] (int code, int detail) {
@@ -5792,6 +5792,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (sdr, &nbm::SdrAudioInput::iqOutStatus, this,
                  [this] (int state, QString receiver, double rate, double center, double out, double noise, int packets) {
             bool const sending = state == nbm::SdrAudioInput::IqOutSending || state == nbm::SdrAudioInput::IqOutNoSamples;
+            m_nbmWideIqSending = state == nbm::SdrAudioInput::IqOutSending;   // voce 829
             m_nbmIqOutHz = sending && m_nbmIqOutHere ? Frequency (out) : Frequency (0);
             // voce 821: con l'SDR sulla IF la banda cambia con la radio, vedi readWidebandDecodes
             if (m_nbmIqOutHz > 0)
@@ -5842,6 +5843,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // Voce 392, revisione della sera punto 9: l'avviso parte subito dove m_transmitting cambia; qui resta come
         // rete di sicurezza (un confronto fra interi)
         nbmSdrTxNotify ();
+        nbmWideTick ();                       // voce 829
         nbmSyncMsPills ();                    // D5: pillole dei modi MS allineate al modo e al display MS
         if (m_nbmGridWin && m_nbmGridWin->isVisible ())
           {
@@ -21088,6 +21090,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
                                                     : "l'I/Q dell'IC-7610 non aspetta piu' la radio"));
     }
   m_nbmSdrBackend = c["backend"].toString ();
+  if (m_nbmSdrDevice != c["device"].toString ()) m_nbmSdrStat.label.clear ();   // voce 829: quel nome era della DLL di prima
   m_nbmSdrDevice = c["device"].toString ();
   // voce 810: DLL che il paracadute ha visto muovere la radio
   c["extioHoldCenter"] = m_nbmSdrBackend == QLatin1String ("extio")
@@ -21101,12 +21104,6 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["ch2Enabled"] = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
   c["ch2DialHz"] = m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ();
   c["ch2FollowDial"] = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
-  if (m_nbmWide && m_nbmWide->isVisible ())
-    {
-      QVariantList wd;
-      for (double hz : m_nbmWide->dialsHz ()) wd << hz;
-      c["wideDials"] = wd;
-    }
   if (c["ch2FollowDial"].toBool ()) {c["enabled"] = false; c["ch2Enabled"] = true;}   // popup 7: radio + SDR
   // IC8TEM-Claude (11/12, voce 13, IC8TEM: «Banda larga + TCI sullo stesso canale»): con la radio in TCI l'I/Q usa
   // lo stesso server e lo stesso ricevitore del controllo (TCI-client2 = RX2, oppure il #N dell'indirizzo), se il
@@ -21139,6 +21136,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
     if (took != m_nbmIfTookSdr) restart = true;
     m_nbmIfTookSdr = took;
   }
+  nbmWideSdrConfig (c);    // voce 829: dopo tutti gli altri usi del ricevitore, vede se puo' ascoltare anche la banda larga
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   // IC8TEM-Claude (13/12, voce 381, revisione): con una configurazione che non usa piu' l'SDR l'errore di apertura di
   // prima non vale (la riga rossa restava fino al riavvio). Con l'SDR ancora in uso resta finche' si apre davvero
@@ -21979,11 +21977,9 @@ void MainWindow::nbmWideWatch ()
 {
   if (!m_nbmWide)
     {
+      nbmWideMigrate ();   // voce 829: canali e impostazioni di ogni linguetta
       m_nbmWide = new nbm::WideWatch {this};
-      QList<double> d;
-      for (auto const& v : m_settings->value ("NBM/Wide/DialsMHz").toList ()) d << v.toDouble () * 1e6;
-      if (d.isEmpty ()) for (double mhz : nbm::WideWatch::defaultDialsMHz ()) d << mhz * 1e6;
-      m_nbmWide->setDialsHz (d);
+      nbmWideConnect ();
       // IC8TEM-Claude (11/12, voce 13): alla chiusura della finestra, con l'audio dal TCI, il flusso I/Q si chiude
       // (MainWindow::eventFilter)
       m_nbmWide->setProperty ("nbmWideWatch", true);
@@ -22077,14 +22073,6 @@ void MainWindow::nbmWideWatch ()
           LOG_INFO ("Ascolto a banda larga: segnalazione a PSK Reporter " << (on ? "attivata" : "spenta")
                     << (on && !m_config.spot_to_psk_reporter_setting () ? " (ma PSK Reporter e' spento nelle Impostazioni)" : ""));
         });
-      connect (m_nbmWide.data (), &nbm::WideWatch::dialsChanged, this, [this] (QList<double> d, QString mode) {
-          QVariantList mhz;
-          for (double hz : d) mhz << hz / 1e6;
-          m_settings->setValue ("NBM/Wide/DialsMHz", mhz);
-          m_settings->setValue ("NBM/Wide/Mode", mode);
-          LOG_INFO ("Ascolto a banda larga: " << d.size () << " frequenze in " << mode);
-          nbmApplySdrConfig (true);
-        });
       // T2: spot al cluster o a DXSummit solo a mano, sempre con la stessa finestra di conferma delle decodifiche
       // IC8TEM-Claude (4/12, T2): frequenza vera del segnale (dial + audio) e il modo della finestra (prima sempre FT8);
       // se il cluster non e' collegato la finestra lo dice e lo spot parte dopo il login
@@ -22134,7 +22122,7 @@ void MainWindow::nbmWideWatch ()
   m_nbmWide->raise ();
   if (!m_settings->value ("NBM/Sdr/Backend").isValid ())
     nbmShowError (tr ("HF wide listening"), tr ("Choose the SDR first: File › SDR receive source."));
-  nbmApplySdrConfig (true);
+  nbmWideStart ();   // voce 829: senza riavviare la scheda audio, e mai durante la TX
   // IC8TEM-Claude (10/12, voce 115): prova a vista del riquadro rosso senza SDR vero, solo con NBM_TEST_GUI.
   // NBM_WIDE_BAND_DEMO = testo del campo Frequenze (letto come fa «Applica», senza salvare ne' toccare l'SDR);
   // SDR finto a 192 kS/s centrato su 14,05 MHz, stesso criterio del canalizzatore; foto della finestra in NBM_WIDE_GRAB

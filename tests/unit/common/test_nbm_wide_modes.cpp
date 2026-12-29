@@ -304,6 +304,14 @@ private Q_SLOTS:
     QVERIFY2 (w5.contains ("Main band") && !w5.contains ("Move the SDR centre") && !w5.contains ("raise"), qPrintable (w5));
     QCOMPARE (centreBy ("tci"), int (CentreByTci));
     QCOMPARE (centreBy ("extio"), int (CentreByProgram));
+    // voce 829 (IK0NHT): la DLL ExtIO dell'IC-7610 ha lo stesso centro e lo stesso campionamento della radio diretta
+    QCOMPARE (centreBy ("extio", "C:/HDSDR/ExtIO_IC7610.dll"), int (CentreByIc7610));
+    QCOMPARE (centreBy ("extio", "C:/HDSDR/ExtIO_RTL2832U.dll"), int (CentreByProgram));
+    QCOMPARE (centreBy ("sdrplay", {}, true, true), int (CentreByMap65));
+    QCOMPARE (centreBy ("sdrplay", {}, false, true), int (CentreByReception));
+    QString const w6 = outOfBandWarning (d, {4}, 13.954e6, 14.146e6, CentreByMap65), w7 = outOfBandWarning (d, {4}, 13.954e6, 14.146e6, CentreByReception);
+    QVERIFY2 (w6.contains ("MAP65") && !w6.contains ("Move the SDR centre"), qPrintable (w6));
+    QVERIFY2 (w7.contains ("reception") && !w7.contains ("Move the SDR centre"), qPrintable (w7));
     QString const w4 = outOfBandWarning (d, {4}, 13.882e6, 14.266e6, true);
     QVERIFY2 (w4.contains ("DDS") && !w4.contains ("raise"), qPrintable (w4));
     QVERIFY (w3.contains ("raise the TCI I/Q sample rate"));

@@ -805,6 +805,73 @@ private Q_SLOTS:
     sdr.stop ();
   }
 
+  // IC8TEM-Claude (29/12, voce 829, IK0NHT: «non deve poter confondere [...] ascolto utile a qmap o map65»): il centro e' di MAP65 e
+  // QMAP. Aprendo la banda larga non si sposta; se c'era prima lei, glielo lascia. In tutti e due i casi si sa quali canali restano fuori
+  void wideLeavesTheCentreToMap65 ()
+  {
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    QList<int> out {-1};
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    connect (&sdr, &nbm::SdrAudioInput::wideBand, [&] (QList<int> o) {out = o;});
+    auto c = extio (qmap, map65, FINTA32_DLL, 240000);
+    sdr.setConfig (c);
+    sdr.startSecondOnly ();
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutSending), 20000);
+    double const center = status.center;
+    c["wideDials"] = QVariantList {7300000.0, 7072500.0};
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (out, QList<int> {0}, 5000);
+    status.center = 0;
+    QTRY_VERIFY_WITH_TIMEOUT (status.center > 0, 5000);
+    QCOMPARE (status.center, center);
+
+    // la banda larga da sola, lontano; poi si apre QMAP
+    c["iqOut"] = false;
+    c["wideDials"] = QVariantList {7300000.0};
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (out, QList<int> {}, 5000);
+    c["iqOut"] = true;
+    qmap.clear ();
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (out, QList<int> {0}, 5000);
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutSending), 10000);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (48000), 10000);
+    QVERIFY2 (std::abs (qmap.toneRf () - ToneRf) < 2, qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+    sdr.stop ();
+  }
+
+  // Ricezione dall'SDR: aprire, cambiare e chiudere la banda larga non riapre il ricevitore (bucava il periodo in corso)
+  void wideDoesNotReopenTheReception ()
+  {
+    Program qmap, map65;
+    Detector detector;
+    qint64 up = 0, wide = 0;
+    nbm::SdrAudioInput sdr;
+    connect (&sdr, &nbm::SdrAudioInput::sdrStats, [&] (QString, double, double, bool, qint64, int, int, qint64 ms) {up = ms;});
+    connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x) {wide += x.size ();});
+    auto c = extio (qmap, map65, FINTA32_DLL, 192000);
+    c["enabled"] = true;
+    c["iqOut"] = false;
+    sdr.setConfig (c);
+    sdr.setDial (7072000.0);
+    sdr.start (QAudioDeviceInfo {}, 1024, &detector, 4);
+    QTRY_VERIFY_WITH_TIMEOUT (detector.samples > 24000 && up > 0, 15000);
+    for (auto const& dials : {QVariantList {7072500.0}, QVariantList {7072500.0, 7070000.0}, QVariantList {}})
+      {
+        qint64 const before = up;
+        wide = 0;
+        c["wideDials"] = dials;
+        sdr.setConfig (c);
+        if (!dials.isEmpty ()) QTRY_VERIFY_WITH_TIMEOUT (wide > 6000, 5000);
+        QTRY_VERIFY_WITH_TIMEOUT (up != before, 5000);
+        QVERIFY2 (up > before, "il ricevitore si e' riaperto");
+      }
+    sdr.stop ();
+  }
+
   // La DLL non risponde e la ricezione viene dalla scheda audio: il thread della sorgente, che e' anche quello dell'audio di
   // trasmissione, non si ferma mai; l'errore esce una volta sola e la scheda che riparte non riprova da se'. Riprova chi lo
   // chiede dalla finestra, e chi cambia uso non aspetta

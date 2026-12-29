@@ -38235,6 +38235,77 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Con l&apos;IC-7610 il centro è la banda Main della radio e il campionamento è fisso: sintonizza la radio lì vicino, oppure togli i canali dall&apos;elenco.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 o QMAP sta usando il ricevitore e ne tiene il centro: chiudili, oppure togli questi canali dall&apos;elenco.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Il centro segue la ricezione: sintonizzala vicino a loro, oppure toglili dall&apos;elenco.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Il ricevitore è occupato da MAP65 o QMAP: qui non si riceve niente. Per ascoltare qui, chiudili.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Il ricevitore è dietro un convertitore (offset del transverter %1 MHz): le frequenze HF sarebbero sbagliate, quindi qui non si riceve niente. Se è sull&apos;antenna HF, metti l&apos;offset a 0 in File › Sorgente SDR in ricezione e spegni QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Lo stesso ricevitore serve alla ricezione con un offset del transverter di %1 MHz, qui è %2 MHz: qui non si riceve niente. Rendili uguali, oppure smetti di ricevere dall&apos;SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>L&apos;I/Q segue la radio, che è su %1 MHz: qui non si riceve niente. Sintonizza la radio sulla banda di questa linguetta; il transverter si scrive in Impostazioni › Frequenze.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>per l&apos;altra linguetta: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>La radio è dietro un transverter: scrivi qui il suo offset, poi premi Applica.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Il ricevitore è assegnato a MAP65 o QMAP, ma non arriva niente: la loro finestra dice perché.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF e 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF e oltre, con transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Ascolta solo la linguetta aperta. Ognuna tiene i suoi canali e i suoi modi</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Solo per questa linguetta, per esempio 116 MHz da 144 a 28 MHz. 0 = nessun transverter. Poi premi Applica</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 o QMAP sta ricevendo da %1, centro %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 e QMAP non stanno ricevendo da NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Offset del transverter (RF − FI)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP dall&apos;SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

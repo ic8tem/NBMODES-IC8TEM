@@ -35044,6 +35044,77 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>IC-7610에서는 중심이 무전기의 Main 밴드이며 샘플 속도가 고정입니다: 무전기를 그 근처에 맞추거나 목록에서 제거하십시오.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 또는 QMAP이 수신기를 사용 중이며 중심을 유지합니다: 해당 프로그램을 닫거나 이 채널을 목록에서 제거하십시오.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>중심은 수신을 따라갑니다: 채널 가까이로 동조하거나 목록에서 제거하십시오.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>수신기를 MAP65 또는 QMAP이 사용 중입니다: 여기서는 아무것도 수신되지 않습니다. 여기서 들으려면 해당 프로그램을 닫으십시오.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>수신기가 컨버터 뒤에 있습니다(트랜스버터 오프셋 %1 MHz): HF 주파수가 틀리게 되므로 여기서는 아무것도 수신되지 않습니다. HF 안테나라면 File › SDR receive source에서 오프셋을 0으로 하고 QO-100을 끄십시오.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>같은 수신기가 트랜스버터 오프셋 %1 MHz로 수신에 사용되고 있으나 여기는 %2 MHz입니다: 여기서는 아무것도 수신되지 않습니다. 같게 맞추거나 SDR 수신을 중지하십시오.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q는 무전기를 따라가며, 무전기는 %1 MHz에 있습니다: 여기서는 아무것도 수신되지 않습니다. 무전기를 이 탭의 밴드로 맞추십시오. 트랜스버터는 설정 › 주파수에서 입력합니다.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>다른 탭용: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>무전기가 트랜스버터 뒤에 있습니다: 여기에 오프셋을 입력한 다음 적용을 누르십시오.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>수신기가 MAP65 또는 QMAP에 할당되었지만 아무것도 도달하지 않습니다: 이유는 해당 창에 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF 및 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF 이상, 트랜스버터 사용</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>열린 탭만 수신합니다. 탭마다 고유한 채널과 모드를 유지합니다</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>이 탭에만 적용됩니다. 예: 144에서 28 MHz로는 116 MHz. 0 = 트랜스버터 없음. 그런 다음 적용을 누르십시오</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 또는 QMAP이 %1에서 수신 중, 중심 %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65와 QMAP이 NBMODES에서 수신하고 있지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>트랜스버터 오프셋 (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDR에서 MAP65 / QMAP…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
