@@ -37,10 +37,10 @@ enum
   NbmExtIoCmdControl = 6,    // value: NbmExtIoAtt, …Mgc, …Agc; dati: double, l'indice scelto
   // dal ponte a NBMODES
   NbmExtIoMsgStep = 16,      // value: NbmExtIoStep…, la funzione della DLL che sta per partire (se si pianta si sa dove)
-  NbmExtIoMsgHello = 17,     // NbmExtIoHello: la DLL e' partita, da qui arrivano i dati
+  NbmExtIoMsgHello = 17,     // NbmExtIoHello: la DLL e' partita, da qui arrivano i dati; value: 1 = il centro l'ha detto la DLL (voce 821)
   NbmExtIoMsgData = 18,      // campioni come li da' la DLL (format); value: coppie I/Q perse prima di questo blocco
   NbmExtIoMsgRate = 19,      // dati: double, il campionamento nuovo; i blocchi che seguono sono gia' a quello
-  NbmExtIoMsgCenter = 20,    // dati: double, il centro vero; value: ultimo comando Center eseguito
+  NbmExtIoMsgCenter = 20,    // dati: double, il centro vero; value: ultimo comando Center eseguito; detail: 1 = l'ha detto la DLL (voce 821)
   NbmExtIoMsgRun = 21,       // value: 0 la DLL ha fermato il flusso, 1 e' ripartito
   NbmExtIoMsgError = 22,     // value: NbmExtIoErr…; detail: codice di Windows o valore restituito dalla DLL
   NbmExtIoMsgSetting = 23,   // value: indice; dati: una regolazione della DLL, senza lo zero. Valgono solo con Settings

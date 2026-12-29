@@ -191,6 +191,47 @@ private Q_SLOTS:
       }
   }
 
+  // IC8TEM-Claude (29/12, voce 821): l'SDR sull'uscita IF della radio. Una risposta per ogni DLL; radio muta = una riga, mai un blocco
+  void ifOutputOfTheRadio ()
+  {
+    Bench b;
+    b.open ();
+    auto * where = b.get<QComboBox> ("nbmTapWhere");
+    b.choose ("nbmMap65Receiver", "ic7610");
+    QVERIFY (!where->isVisible ());
+    b.choose ("nbmMap65Receiver", "extio");
+    QVERIFY (where->isVisible ());
+    b.get<QLineEdit> ("nbmMap65Device")->setText ("C:/sdr/ExtIO_Uno.dll");
+    b.button ("Open MAP65")->click ();
+    QVERIFY (!b.config ("iqOutIfHz").isValid ());                  // senza la IF tutto come prima
+    where->setCurrentIndex (1);
+    QVERIFY (!b.button ("Open QMAP")->isEnabled ());               // manca il numero
+    QVERIFY (b.shows ("Write the IF of the radio."));
+    b.get<QDoubleSpinBox> ("nbmTapIf")->setValue (73.095);
+    b.get<QCheckBox> ("nbmTapInverted")->setChecked (true);
+    QTRY_COMPARE (b.config ("iqOutIfHz").toDouble (), 73095000.0);
+    QCOMPARE (b.config ("iqOutIfInverted").toBool (), true);
+    QCOMPARE (b.config ("iqOutCenterHz").toDouble (), 144125000.0);
+    QVERIFY (b.button ("Open QMAP")->isEnabled () && !b.get<QDoubleSpinBox> ("nbmMap65Center")->isEnabled ());
+    b.radio = false;
+    QCOMPARE (b.config ("iqOutRadioSilent").toBool (), true);
+    QCOMPARE (b.config ("iqOutWait").toBool (), false);
+    using Item = nbm::iftap::Item;
+    b.w->setIqOutStatus (nbm::SdrAudioInput::IqOutSending, "ExtIO", 192000, 73.046e6, 432.065e6, -72, 552);
+    b.w->setIfTap ({int (Item::RadioSilent), int (Item::CentreOk), int (Item::Narrow)});
+    QVERIFY (b.shows ("The radio does not answer (CAT)") && b.shows ("Checked: the receiver is on 73.046 MHz"));
+    // senza schermo il carattere e' largo il triplo: si misura in caratteri (130 sono meno di 1000 pixel su un PC vero)
+    QVERIFY2 (b.w->sizeHint ().width () <= 130 * b.w->fontMetrics ().averageCharWidth () && b.w->minimumHeight () <= 700,
+              qPrintable (QString {"%1 x %2"}.arg (b.w->sizeHint ().width ()).arg (b.w->minimumHeight ())));
+    b.choose ("nbmMap65Receiver", "rtl_tcp");
+    QCOMPARE (where->currentIndex (), 0);
+    QTRY_VERIFY (!b.config ("iqOutIfHz").isValid ());
+    b.choose ("nbmMap65Receiver", "extio");
+    QCOMPARE (where->currentIndex (), 1);
+    QCOMPARE (b.get<QDoubleSpinBox> ("nbmTapIf")->value (), 73.095);
+    QTRY_COMPARE (b.config ("iqOutIfHz").toDouble (), 73095000.0);
+  }
+
   // voce 813: due antenne solo coi ricevitori a due ingressi, e lo si dice a MAP65; regolazioni salvate col testo
   void twoAntennasAndControls ()
   {

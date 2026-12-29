@@ -5793,7 +5793,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                  [this] (int state, QString receiver, double rate, double center, double out, double noise, int packets) {
             bool const sending = state == nbm::SdrAudioInput::IqOutSending || state == nbm::SdrAudioInput::IqOutNoSamples;
             m_nbmIqOutHz = sending && m_nbmIqOutHere ? Frequency (out) : Frequency (0);
+            // voce 821: con l'SDR sulla IF la banda cambia con la radio, vedi readWidebandDecodes
+            if (m_nbmIqOutHz > 0)
+              {
+                if (m_nbmIqOutWasHz > 0 && m_nbmIqOutWasHz / 1000000 != m_nbmIqOutHz / 1000000) m_nbmIqOutMoved.start ();
+                m_nbmIqOutWasHz = m_nbmIqOutHz;
+              }
             if (m_nbmMap65) m_nbmMap65->setIqOutStatus (state, receiver, rate, center, out, noise, packets);
+          }, Qt::QueuedConnection);
+        connect (sdr, &nbm::SdrAudioInput::iqOutTap, this, [this] (QList<int> items) {   // voce 821
+            m_nbmIqOutTap = items;
+            if (m_nbmMap65) m_nbmMap65->setIfTap (items);
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (16/12, voce 44b S7): avvisi del motore (KiwiSDR pieno, password sbagliata, tempo scaduto,
         // ritardo alto) nella barra di stato in rosso, senza popup (i server pubblici rifiutano spesso)
@@ -5879,14 +5889,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // voce 565: dove sta davvero la radio rispetto alla frequenza mostrata (l'I/Q dell'IC-7610 e' centrato li'): transverter
         // delle Impostazioni e correzione Doppler che la radio ha davvero. Quella voluta no: a Monitor spento torna a 0 e la radio
         // resta dov'era, e MAP65 e QMAP mostravano tutto fuori posto
+        double const station = m_config.stations () ? double (m_config.stations ()->offset (m_operatingFrequency.rx ())) : 0.0;
         double const shift = double (qint64 (m_operatingFrequency.correctedRx ()) - qint64 (m_operatingFrequency.rx ()))
           - double (nbmRs44On () ? m_nbmSatDopRx : 0)   // voce 660: gia' nel dial mandato all'SDR
-          + (m_config.stations () ? double (m_config.stations ()->offset (m_operatingFrequency.rx ())) : 0.0);
-        if (shift != m_nbmSdrShift)
+          + station;
+        if (shift != m_nbmSdrShift || station != m_nbmSdrStation)
           {
             m_nbmSdrShift = shift;
+            m_nbmSdrStation = station;
             if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
-              QMetaObject::invokeMethod (sdr, "setRadioShift", Qt::QueuedConnection, Q_ARG (double, shift));
+              QMetaObject::invokeMethod (sdr, "setRadioShift", Qt::QueuedConnection, Q_ARG (double, shift), Q_ARG (double, station));
           }
       });
     t->start ();
@@ -7948,7 +7960,7 @@ void MainWindow::nbmRefreshMockup ()
     // decide da quella che gira davvero. Con l'audio TCI la sorgente SDR non parte, e col doppio ascolto (SameFreq)
     // la ricezione principale resta la radio: prima l'avviso dava la colpa all'«SDR» anche li', e il riavvio
     // automatico della scheda audio restava spento col doppio ascolto.
-    bool const sdr = sdrIn && nbmSdrMainRx ();   // voce 659: anche «l'SDR arriva su questa banda»; TCI e SameFreq li guarda lei
+    bool const sdr = sdrIn && nbmSdrHears ();   // voce 659: anche «l'SDR arriva su questa banda»; TCI e SameFreq li guarda lei
     // IC8TEM-Claude (9/12, voce 31): la scheda audio (non TCI ne' SDR) si riavvia da sola, subito e poi ogni 5 s.
     // Voce 593: anche col doppio ascolto, e anche quella che mancava all'avvio (nbmRxFromCard)
     bool const soundcard = nbmRxFromCard ();
@@ -21112,6 +21124,17 @@ void MainWindow::nbmApplySdrConfig (bool restart)
       c["tciMaxReconnects"] = 3;
     }
   nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
+  // IC8TEM-Claude (29/12, voce 821): con l'SDR sulla IF della radio la ricezione torna alla scheda audio finche' MAP65 o QMAP e'
+  // aperto, e poi di nuovo all'SDR: in tutti e due i casi la sorgente audio va riaperta qui
+  c["iqOutByHand"] = m_config.is_dummy_rig ();
+  m_nbmIqOutSilent = c["iqOutRadioSilent"].toBool ();
+  {
+    bool const wanted = c["enabled"].toBool ();
+    nbm::SdrAudioInput::onlyTheIf (c);
+    bool const took = wanted && !c["enabled"].toBool ();
+    if (took != m_nbmIfTookSdr) restart = true;
+    m_nbmIfTookSdr = took;
+  }
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   // IC8TEM-Claude (13/12, voce 381, revisione): con una configurazione che non usa piu' l'SDR l'errore di apertura di
   // prima non vale (la riga rossa restava fino al riavvio). Con l'SDR ancora in uso resta finche' si apre davvero
@@ -21467,7 +21490,7 @@ void MainWindow::nbmIqOutWatch ()
       apply = (before < IqQuietEnough) != (m_nbmIqQuiet < IqQuietEnough);
     }
   auto const c = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough, nbmRigDialTrue ());
-  if (apply || c["iqOutWait"].toBool () != m_nbmIqOutWait) nbmApplySdrConfig (false);
+  if (apply || c["iqOutWait"].toBool () != m_nbmIqOutWait || c["iqOutRadioSilent"].toBool () != m_nbmIqOutSilent) nbmApplySdrConfig (false);
 }
 
 // Voce 634: il ricevitore non si apre e non si chiude mai durante la trasmissione, come nbmReconnectTick. Dalla voce 707 lo fa in
@@ -21508,6 +21531,7 @@ void MainWindow::nbmShowMap65Window ()
         };
       m_nbmMap65 = new nbm::Map65Window {m_settings, env, this};
       m_nbmMap65->restoreGeometry (m_settings->value ("NBM/Map65/Geometry").toByteArray ());
+      m_nbmMap65->setIfTap (m_nbmIqOutTap);   // voce 821
       // voce 813: guadagno, AGC e antenna del ricevitore aperto
       if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
         {

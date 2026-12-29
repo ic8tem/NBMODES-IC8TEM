@@ -4,8 +4,10 @@
 #include "Network/LinradPolarization.hpp"
 #include "Network/NbmIqLaunch.hpp"
 #include "Network/LinradSequence.hpp"
+#include "Network/LinradCentre.hpp"
 #include "map65/half_symbol_scheduler.h"
 #include <math.h>
+#include <algorithm>
 
 #ifdef Q_OS_WIN32
 #include <windows.h>
@@ -184,6 +186,7 @@ void SoundInThread::inputUDP()
   // IC8TEM-Claude (22/12, voce 565): silenzio al posto dei pacchetti persi; gli spettri si fanno uno alla volta, anche
   // quando la finestra e' occupata, come gia' in MAP65 (prima uno saltato spostava l'ora di partenza del decoder)
   LinradSequence sequence;
+  LinradCentre centre;                  // voce 821
   Map65HalfSymbolScheduler spectrumScheduler;
 
   // Main loop for input of UDP packets over the network:
@@ -210,6 +213,7 @@ void SoundInThread::inputUDP()
 // Reset buffer pointer and symbol number at start of minute
       if(ntr < ntr0 or !m_monitoring or m_TRperiod!=m_TRperiod0) {
         k=0;
+        centre.restart ();
         spectrumScheduler.reset ();
         m_TRperiod0=m_TRperiod;
       }
@@ -247,6 +251,12 @@ void SoundInThread::inputUDP()
 
         // If buffer will not overflow, move data into datcom_
         if ((k+iz) <= qmap_runtime::activeNsmax()) {
+          // IC8TEM-Claude (29/12, voce 821): con l'SDR sulla IF il centro segue la radio anche a meta' periodo. Quello gia'
+          // ricevuto, che era di un'altra frequenza, diventa silenzio: prima questo, poi il centro nuovo
+          if (NbmIqLaunch::current().active()) {
+            int const from = centre.silenceFrom (b.cfreq, k);
+            std::fill (datcom_.d8 + from, datcom_.d8 + k, 0.);
+          }
           int nsam=-1;
           recvpkt_(&nsam, &b.iblk, &b.nrx, &k, b.d8, b.d8, &m_dB);
           datcom_.fcenter=b.cfreq + m_fAdd;

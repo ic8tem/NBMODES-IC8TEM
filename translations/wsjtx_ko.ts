@@ -41753,4 +41753,90 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>이 분부터 세기 시작합니다. 예: 콘테스트 시작 시</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>반전된 스펙트럼</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>안테나 또는 트랜스버터</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>무전기의 IF 출력</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>그 출력의 중간 주파수로, 무전기 설명서에 있습니다. 예: 8.215 또는 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>일부 무전기는 IF 스펙트럼이 거울상입니다. 주파수가 올라가는 국이 내려가는 것으로 보이면 선택하세요</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>수신기 연결 위치</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>무전기의 IF를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>수신기는 IF에 머물고 주파수는 무전기를 따라갑니다. 케이블이 어디에 연결되었는지와 스펙트럼 반전 여부는 읽을 수 없습니다. 주파수를 아는 국으로 확인하세요.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>이 수신기는 무전기 자체를 동조하므로 그 IF에 있지 않습니다. 안테나를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>수신기가 %1에 있어 IF %2에 닿지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>무전기가 응답하지 않습니다 (CAT). 마지막으로 알려진 주파수를 사용하며 틀릴 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>무전기 주파수는 손으로 입력한 값입니다. 동조를 바꾸면 고치세요. NBMODES의 CAT를 쓰면 스스로 따라갑니다.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>수신기가 자기 주파수를 알려 주지 않아 확인할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>확인됨: 수신기가 %1에 있고 IF를 포함합니다.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>그동안 SDR을 통한 NBMODES 수신은 꺼집니다.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>송신을 감지할 수 없으므로 음소거되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>무전기 필터를 통과한 것만 수신됩니다.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>무전기가 응답하며 따라가고 있습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>무전기 주파수</translation>
+    </message>
+</context>
 </TS>

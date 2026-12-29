@@ -41760,4 +41760,90 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>מתחיל לספור מהדקה הזאת, למשל בתחילת תחרות</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>ספקטרום הפוך</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>אנטנה או טרנסוורטר</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>יציאת IF של המכשיר</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>תדר הביניים של יציאה זו, לפי מדריך המכשיר: לדוגמה 8.215 או 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>במכשירים מסוימים ספקטרום ה-IF הוא תמונת ראי: סמנו אם תחנה שעולה בתדר נראית יורדת</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>המקלט מחובר אל</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>כתבו את ה-IF של המכשיר.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>המקלט נשאר על ה-IF והתדר עוקב אחרי המכשיר. לאן מחובר הכבל, והאם הספקטרום הפוך, אי אפשר לקרוא: בדקו עם תחנה שתדרה ידוע לכם.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>מקלט זה מכוון את המכשיר עצמו, ולכן אינו על ה-IF שלו: בחרו באנטנה.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>המקלט על %1 ואינו מגיע אל ה-IF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>המכשיר אינו עונה (CAT): נעשה שימוש בתדר הידוע האחרון, והוא עלול להיות שגוי.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>תדר המכשיר הוא זה שנכתב ידנית: שנו אותו בעת כוונון. עם ה-CAT של NBMODES הוא עוקב מעצמו.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>המקלט אינו מוסר את תדרו: אי אפשר לבדוק.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>נבדק: המקלט על %1 ומכסה את ה-IF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>בינתיים הקליטה של NBMODES מה-SDR כבויה.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>השידורים שלכם אינם נראים, ולכן אינם מושתקים.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>נקלט רק מה שעובר דרך מסנני המכשיר.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>המכשיר עונה והתדר עוקב אחריו.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>תדר המכשיר</translation>
+    </message>
+</context>
 </TS>

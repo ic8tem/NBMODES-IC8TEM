@@ -381,7 +381,7 @@ if (WSJT_ENABLE_TESTS)
   target_include_directories (test_nbm_iq_map65 PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/map65
     ${CMAKE_CURRENT_BINARY_DIR})
   target_link_libraries (test_nbm_iq_map65 PRIVATE m65impl Qt5::Test Qt5::Network Qt5::Multimedia)
-  foreach (receiver IN ITEMS ic7610 sdrplay2M extio192k tci384k tci96k)
+  foreach (receiver IN ITEMS ic7610 sdrplay2M extio192k tci384k tci96k movedIf)
     add_test (NAME test_nbm_iq_map65_${receiver} COMMAND test_nbm_iq_map65 receives:${receiver})
     set_tests_properties (test_nbm_iq_map65_${receiver} PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1" TIMEOUT 300)
   endforeach ()

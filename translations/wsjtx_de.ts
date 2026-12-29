@@ -42576,4 +42576,90 @@ NBMODES wird jetzt beendet: Öffnen Sie es wieder, dann sind sie da. Die aktuell
         <translation>Zählt ab dieser Minute, zum Beispiel zu Beginn eines Contests</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>ZF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Spektrum invertiert</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenne oder Transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>ZF-Ausgang des Funkgeräts</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Die Zwischenfrequenz dieses Ausgangs laut Handbuch des Funkgeräts: zum Beispiel 8.215 oder 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Bei manchen Funkgeräten ist das ZF-Spektrum gespiegelt: ankreuzen, wenn eine Station, die in der Frequenz steigt, nach unten wandert</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Der Empfänger ist angeschlossen an</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Geben Sie die ZF des Funkgeräts ein.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Der Empfänger bleibt auf der ZF, und die Frequenz folgt dem Funkgerät. Wohin das Kabel führt und ob das Spektrum invertiert ist, lässt sich nicht auslesen: Prüfen Sie es mit einer Station bekannter Frequenz.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Dieser Empfänger stimmt das Funkgerät selbst ab, er liegt also nicht auf dessen ZF: Wählen Sie die Antenne.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Der Empfänger steht auf %1 und erreicht die ZF %2 nicht.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Das Funkgerät antwortet nicht (CAT): Die letzte bekannte Frequenz wird verwendet und kann falsch sein.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Die Frequenz des Funkgeräts ist die von Hand eingegebene: Ändern Sie sie beim Abstimmen. Mit dem CAT von NBMODES folgt sie von selbst.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Der Empfänger teilt seine Frequenz nicht mit: Sie lässt sich nicht prüfen.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Geprüft: Der Empfänger steht auf %1 und deckt die ZF ab.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Solange ist der Empfang von NBMODES über den SDR aus.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Ihre Aussendungen sind nicht erkennbar und werden daher nicht stummgeschaltet.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Empfangen wird nur, was die Filter des Funkgeräts durchlassen.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Das Funkgerät antwortet, und die Frequenz folgt ihm.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frequenz des Funkgeräts</translation>
+    </message>
+</context>
 </TS>

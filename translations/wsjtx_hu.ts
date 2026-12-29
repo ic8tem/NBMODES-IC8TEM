@@ -42267,4 +42267,90 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
         <translation>Ettől a perctől kezd számolni, például egy verseny kezdetén</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>KF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Tükrözött spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenna vagy transzverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>A rádió KF kimenete</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Annak a kimenetnek a középfrekvenciája a rádió kézikönyvéből: például 8.215 vagy 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Egyes rádiókban a KF spektrum tükrözött: jelölje be, ha egy felfelé mozgó állomás lefelé látszik menni</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>A vevő ide van kötve:</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Írja be a rádió KF-jét.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>A vevő a KF-en marad, a frekvencia pedig követi a rádiót. Azt, hogy hova megy a kábel, és hogy tükrözött-e a spektrum, nem lehet kiolvasni: ellenőrizze egy ismert frekvenciájú állomással.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Ez a vevő magát a rádiót hangolja, tehát nem annak KF-jén van: válassza az antennát.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>A vevő itt van: %1, és nem éri el a KF-et: %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>A rádió nem válaszol (CAT): az utolsó ismert frekvencia érvényes, amely hibás lehet.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>A rádió frekvenciája a kézzel beírt érték: hangoláskor módosítsa. Az NBMODES CAT-jével magától követi.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>A vevő nem közli a frekvenciáját: nem ellenőrizhető.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Ellenőrizve: a vevő itt van: %1, és lefedi a KF-et.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Közben az NBMODES vétele az SDR-ről ki van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Az Ön adásai nem láthatók, ezért nincsenek elnémítva.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Csak az vehető, ami átjut a rádió szűrőin.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>A rádió válaszol, és a program követi.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>A rádió frekvenciája</translation>
+    </message>
+</context>
 </TS>

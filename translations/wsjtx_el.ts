@@ -41835,4 +41835,90 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>Αρχίζει να μετρά από αυτό το λεπτό, για παράδειγμα στην αρχή ενός διαγωνισμού</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Ανεστραμμένο φάσμα</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Κεραία ή transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Έξοδος IF του πομποδέκτη</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Η ενδιάμεση συχνότητα αυτής της εξόδου, από το εγχειρίδιο του πομποδέκτη: για παράδειγμα 8.215 ή 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Σε ορισμένους πομποδέκτες το φάσμα IF είναι κατοπτρικό: επιλέξτε το αν ένας σταθμός που ανεβαίνει σε συχνότητα φαίνεται να κατεβαίνει</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Ο δέκτης είναι συνδεδεμένος σε</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Γράψτε την IF του πομποδέκτη.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Ο δέκτης μένει στην IF και η συχνότητα ακολουθεί τον πομποδέκτη. Πού πηγαίνει το καλώδιο και αν το φάσμα είναι ανεστραμμένο δεν μπορεί να διαβαστεί: ελέγξτε το με σταθμό γνωστής συχνότητας.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Αυτός ο δέκτης συντονίζει τον ίδιο τον πομποδέκτη, άρα δεν είναι στην IF του: επιλέξτε την κεραία.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Ο δέκτης είναι στους %1 και δεν φτάνει στην IF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Ο πομποδέκτης δεν απαντά (CAT): χρησιμοποιείται η τελευταία γνωστή συχνότητα, που μπορεί να είναι λάθος.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Η συχνότητα του πομποδέκτη είναι αυτή που γράφτηκε με το χέρι: αλλάξτε την όταν συντονίζετε. Με το CAT του NBMODES ακολουθεί μόνη της.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Ο δέκτης δεν λέει τη συχνότητά του: δεν μπορεί να ελεγχθεί.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Ελέγχθηκε: ο δέκτης είναι στους %1 και καλύπτει την IF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Στο μεταξύ η λήψη του NBMODES από το SDR είναι κλειστή.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Οι εκπομπές σας δεν φαίνονται, άρα δεν σιγάζονται.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Λαμβάνεται μόνο ό,τι περνά από τα φίλτρα του πομποδέκτη.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Ο πομποδέκτης απαντά και ακολουθείται.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Συχνότητα του πομποδέκτη</translation>
+    </message>
+</context>
 </TS>

@@ -42100,4 +42100,90 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
         <translation>Bu dakikadan itibaren saymaya başlar, örneğin bir yarışmanın başında</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Ters spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Anten veya transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Telsizin IF çıkışı</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Bu çıkışın ara frekansı, telsizin kılavuzundan: örneğin 8.215 veya 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Bazı telsizlerde IF spektrumu aynalıdır: frekansı yükselen bir istasyon alçalıyor görünüyorsa işaretleyin</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Alıcının bağlı olduğu yer</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Telsizin IF değerini yazın.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Alıcı IF üzerinde kalır, frekans telsizi izler. Kablonun nereye gittiği ve spektrumun ters olup olmadığı okunamaz: frekansını bildiğiniz bir istasyonla denetleyin.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Bu alıcı telsizin kendisini ayarlıyor, yani onun IF çıkışında değil: anteni seçin.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Alıcı %1 üzerinde ve IF değerine, %2, ulaşmıyor.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Telsiz yanıt vermiyor (CAT): bilinen son frekans kullanılıyor ve yanlış olabilir.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Telsizin frekansı elle yazılan değerdir: ayar yaptığınızda değiştirin. NBMODES CAT ile kendiliğinden izler.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Alıcı frekansını bildirmiyor: denetlenemez.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Denetlendi: alıcı %1 üzerinde ve IF değerini kapsıyor.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Bu sırada NBMODES&apos;in SDR&apos;den alımı kapalıdır.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Gönderimleriniz görülemiyor, bu yüzden susturulmuyor.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Yalnızca telsizin filtrelerinden geçen alınır.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Telsiz yanıt veriyor ve izleniyor.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Telsizin frekansı</translation>
+    </message>
+</context>
 </TS>

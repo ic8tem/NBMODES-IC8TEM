@@ -99,6 +99,7 @@ extern struct {                     //This is "common/datcom/..." in Fortran
   void set_savg_ptr(void* ptr, int dim1, int dim2);
   void set_snap_ptr(int idx, void* dd_ptr, void* ss_ptr, void* savg_ptr, int ndd, int nfft);
   void set_fcenter(double);
+  void set_snap_fcenter(int idx, double mhz);   // voce 821
   void set_map65RxLog(int);
   void set_nutc(int);
   void set_nkeep(int);

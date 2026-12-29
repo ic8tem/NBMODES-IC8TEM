@@ -41835,4 +41835,90 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>इसी मिनट से गिनना शुरू करता है, जैसे किसी प्रतियोगिता की शुरुआत में</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>उल्टा स्पेक्ट्रम</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>एंटीना या ट्रांसवर्टर</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>रेडियो का IF आउटपुट</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>उस आउटपुट की मध्यवर्ती आवृत्ति, रेडियो की पुस्तिका से: जैसे 8.215 या 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>कुछ रेडियो में IF स्पेक्ट्रम दर्पण की तरह उल्टा होता है: यदि आवृत्ति में ऊपर जाता स्टेशन नीचे जाता दिखे तो चिह्न लगाएँ</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>रिसीवर इससे जुड़ा है</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>रेडियो की IF लिखें।</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>रिसीवर IF पर रहता है और आवृत्ति रेडियो के साथ चलती है। केबल कहाँ जाती है और स्पेक्ट्रम उल्टा है या नहीं, यह पढ़ा नहीं जा सकता: ऐसे स्टेशन से जाँचें जिसकी आवृत्ति आप जानते हों।</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>यह रिसीवर स्वयं रेडियो को ट्यून करता है, इसलिए उसकी IF पर नहीं है: एंटीना चुनें।</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>रिसीवर %1 पर है और IF, %2, तक नहीं पहुँचता।</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>रेडियो उत्तर नहीं दे रहा (CAT): अंतिम ज्ञात आवृत्ति उपयोग में है और गलत हो सकती है।</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>रेडियो की आवृत्ति हाथ से लिखी हुई है: ट्यून करते समय इसे बदलें। NBMODES के CAT से यह अपने आप चलती है।</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>रिसीवर अपनी आवृत्ति नहीं बताता: जाँच संभव नहीं।</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>जाँचा गया: रिसीवर %1 पर है और IF को कवर करता है।</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>इस दौरान SDR से NBMODES का रिसेप्शन बंद है।</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>आपके प्रसारण दिखाई नहीं देते, इसलिए म्यूट नहीं होते।</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>केवल वही प्राप्त होता है जो रेडियो के फ़िल्टर से गुज़रता है।</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>रेडियो उत्तर देता है और उसका अनुसरण हो रहा है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>रेडियो की आवृत्ति</translation>
+    </message>
+</context>
 </TS>

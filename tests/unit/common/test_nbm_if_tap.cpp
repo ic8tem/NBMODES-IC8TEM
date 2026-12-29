@@ -174,6 +174,23 @@ private Q_SLOTS:
     QCOMPARE (f.follow (t, 432.150e6, sdr, 192000, 2100), 432.100e6);      // troppo presto
     QCOMPARE (f.follow (t, 432.200e6, sdr, 192000, 2250), 432.200e6);      // e poi subito l'ultima
     QCOMPARE (f.follow (t, 432.300e6, sdr, 192000, 100), 432.300e6);       // orologio del PC tornato indietro
+    // col quarzo storto di 10 ppm la radio, dovunque si fermi, non resta mai muta
+    {
+      Tap const u {73.095e6, false};
+      double const c = sdrCentre (u, 192000), err = 731;
+      IqOut iq {192000, c, u.ifHz};
+      for (double way : {1.0, -1.0})
+        {
+          Follower g;
+          long long ms = 0;
+          for (double radio = 144.100e6; radio < 144.130e6; radio += 137)
+            {
+              double const centre = g.follow (u, radio, c, 192000, ms += 500, err);
+              iq.setOut (sdrOf (u, radio, centre) + way * err);
+              QVERIFY (iq.inBand (Follower::KeepHz + err));
+            }
+        }
+    }
     // dovunque la radio si fermi, i 92 kHz attorno al centro dichiarato stanno in quello che l'SDR riceve
     for (double fs : {96000.0, 192000.0, 384000.0, 2.0e6})
       for (bool inverted : {false, true})

@@ -42551,4 +42551,90 @@ NBMODES es tanca ara: torneu-lo a obrir i la trobareu. La configuració actual e
         <translation>Comença a comptar des d’aquest minut, per exemple a l’inici d’un concurs</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>FI</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Espectre invertit</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antena o transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Sortida de FI de la ràdio</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>La freqüència intermèdia d&apos;aquesta sortida, segons el manual de la ràdio: per exemple 8.215 o 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>En algunes ràdios l&apos;espectre de FI està en mirall: marqueu-ho si una estació que puja de freqüència es veu baixar</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>El receptor està connectat a</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Escriviu la FI de la ràdio.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>El receptor es queda a la FI i la freqüència segueix la ràdio. On va el cable, i si l&apos;espectre està invertit, no es pot llegir: comproveu-ho amb una estació de la qual conegueu la freqüència.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Aquest receptor sintonitza la mateixa ràdio, per tant no és a la seva FI: trieu l&apos;antena.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>El receptor és a %1 i no arriba a la FI, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>La ràdio no respon (CAT): s&apos;utilitza l&apos;última freqüència coneguda, que pot ser errònia.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>La freqüència de la ràdio és l&apos;escrita a mà: canvieu-la quan sintonitzeu. Amb el CAT de NBMODES la segueix sola.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>El receptor no diu la seva freqüència: no es pot comprovar.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Comprovat: el receptor és a %1 i cobreix la FI.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Mentrestant, la recepció de NBMODES des de l&apos;SDR està apagada.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Les vostres transmissions no es poden veure, per tant no se silencien.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Només es rep el que passa pels filtres de la ràdio.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>La ràdio respon i se la segueix.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Freqüència de la ràdio</translation>
+    </message>
+</context>
 </TS>

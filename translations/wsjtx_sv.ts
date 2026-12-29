@@ -42160,4 +42160,90 @@ NBMODES stängs nu: öppna det igen så hittar du dem. De nuvarande inställning
         <translation>Börjar räkna från den här minuten, till exempel när en contest börjar</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Spegelvänt spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenn eller transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Radions MF-utgång</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Mellanfrekvensen på den utgången, enligt radions handbok: till exempel 8.215 eller 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>I vissa radioapparater är MF-spektrumet spegelvänt: kryssa i om en station som går upp i frekvens syns gå ner</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Mottagaren är ansluten till</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Skriv radions MF.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Mottagaren stannar på MF och frekvensen följer radion. Vart kabeln går, och om spektrumet är spegelvänt, går inte att läsa av: kontrollera med en station vars frekvens du känner till.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Den här mottagaren avstämmer själva radion och är alltså inte på dess MF: välj antennen.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Mottagaren är på %1 och når inte MF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Radion svarar inte (CAT): den senast kända frekvensen används och kan vara fel.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Radions frekvens är den som skrivits för hand: ändra den när du ställer om. Med CAT i NBMODES följer den med av sig själv.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Mottagaren talar inte om sin frekvens: den kan inte kontrolleras.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Kontrollerat: mottagaren är på %1 och täcker MF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Under tiden är NBMODES mottagning från SDR:n av.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Dina sändningar kan inte ses, så de tystas inte.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Bara det som passerar radions filter tas emot.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Radion svarar och följs.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Radions frekvens</translation>
+    </message>
+</context>
 </TS>

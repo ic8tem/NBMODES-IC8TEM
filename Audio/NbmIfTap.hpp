@@ -88,13 +88,15 @@ namespace nbm
     {
     public:
       static constexpr long long EveryMs = 250;
+      static constexpr double KeepHz = 500.0;   // il centro e' in kHz interi: con meno, cambierebbe di continuo
 
-      // da chiamare a ogni novita' e a ogni giro. radioHz 0 = non si sa piu': si resta all'ultima
-      double follow (Tap const& t, double radioHz, double sdrHz, double fs, long long nowMs)
+      // da chiamare a ogni novita' e a ogni giro. radioHz 0 = non si sa piu': si resta all'ultima. errHz: quanto la correzione in
+      // ppm sposta la IF. Lo scarto non esce mai dalla banda di piu' di KeepHz + errHz: IqOut::inBand lo deve permettere
+      double follow (Tap const& t, double radioHz, double sdrHz, double fs, long long nowMs, double errHz = 0)
       {
         if (!(radioHz > 0)) return centre_;
-        double const room = 0.5 * fs - IqOut::HalfBand - std::abs (sdrHz - t.ifHz);
-        if (centre_ > 0 && std::abs (radioHz - centre_) <= std::max (500.0, std::min (5000.0, room))) return centre_;
+        double const room = 0.5 * fs - IqOut::HalfBand - std::abs (sdrHz - t.ifHz) - std::abs (errHz);
+        if (centre_ > 0 && std::abs (radioHz - centre_) <= std::max (KeepHz, std::min (5000.0, room))) return centre_;
         if (centre_ > 0 && nowMs >= changedMs_ && nowMs - changedMs_ < EveryMs) return centre_;
         changedMs_ = nowMs;
         return centre_ = LinradStream::roundCenter (radioHz);
@@ -122,6 +124,7 @@ namespace nbm
       RadioByHand,                     // frequenza scritta a mano: se la radio si sposta NBMODES non lo sa
       CentreUnread,                    // la DLL non dice la sua frequenza: non si puo' verificare
       CentreElsewhere,                 // sta da un'altra parte, ma la IF ci sta tutta: i conti usano la sua frequenza vera
+      OthersOff,                       // ricezione principale, secondo canale e banda larga dall'SDR: lo sposterebbero, si spengono
       TxUnseen,                        // NBMODES non puo' sapere quando si trasmette: niente silenzio in TX
       Narrow,                          // si vede solo quello che passa dai filtri della radio
       CentreOk,                        // letto: sta dove NBMODES l'ha messo
@@ -140,6 +143,7 @@ namespace nbm
       bool byHand {false};             // radio «None», o MAP65 e QMAP aperti senza NBMODES
       bool radioAnswers {false};
       bool txKnown {false};
+      bool othersOff {false};
     };
 
     inline std::vector<Item> check (Facts const& f)
@@ -153,6 +157,7 @@ namespace nbm
                      : !reaches (f.tap, f.sdrHz, f.fs) ? Item::OutOfReach
                      : std::abs (f.sdrHz - sdrCentre (f.tap, f.fs)) < 10.0 ? Item::CentreOk : Item::CentreElsewhere);
       v.push_back (f.byHand ? Item::RadioByHand : f.radioAnswers ? Item::RadioOk : Item::RadioSilent);
+      if (f.othersOff) v.push_back (Item::OthersOff);
       if (!f.txKnown) v.push_back (Item::TxUnseen);
       v.push_back (Item::Narrow);
       std::sort (v.begin (), v.end ());

@@ -47,12 +47,16 @@ namespace
   // data than the decoder will ever read.
   void copyDatcomToDatcom2 ()
   {
+    // IC8TEM-Claude (29/12, voce 821): il centro di prima della copia: se la radio si sposta mentre si copia, i dati copiati
+    // sono quelli di prima
+    double const centre = datcom_.fcenter;
     memcpy (datcom2_.d4, datcom_.d4, sizeof (float) * 2 * size_t (qmap_runtime::activeNsmax ()));
     memcpy (datcom2_.ss, datcom_.ss, sizeof (float) * 400 * size_t (qmap_runtime::activeNfft ()));
     memcpy (datcom2_.savg, datcom_.savg, sizeof (float) * size_t (qmap_runtime::activeNfft ()));
     constexpr size_t tail = offsetof (decltype (datcom_), fcenter);
     memcpy (reinterpret_cast<char *> (&datcom2_) + tail,
             reinterpret_cast<char const *> (&datcom_) + tail, sizeof (datcom_) - tail);
+    if (NbmIqLaunch::current ().active ()) datcom2_.fcenter = centre;
   }
 }
 

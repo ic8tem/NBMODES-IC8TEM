@@ -329,16 +329,18 @@ static void nbmExtIoStop (NbmExtIoHost * h)
 static void nbmExtIoTune (NbmExtIoHost * h, double hz, uint32_t seq)
 {
   int refused = 1;                     // diverso da 0: fuori dai limiti della DLL, che resta dov'era
+  uint32_t read;                       // voce 821: 1 = lo dice la DLL, 0 = e' solo quello chiesto
   double real;
   if (h->setHWLOdbl) refused = h->setHWLOdbl (hz) != 0;
   else if (h->setHWLO64) refused = h->setHWLO64 ((int64_t) hz) != 0;
   else if (h->setHWLO) refused = h->setHWLO ((long) (int64_t) hz) != 0;
   real = nbmExtIoReadCenter (h);
-  if (real > 0) h->center = real;
+  read = real > 0;
+  if (read) h->center = real;
   else if (!refused) h->center = hz;
   h->seq = seq;
   real = h->center;
-  nbmExtIoSay (h, NbmExtIoMsgCenter, seq, 0, &real, sizeof real);
+  nbmExtIoSay (h, NbmExtIoMsgCenter, seq, read, &real, sizeof real);
 }
 
 static void nbmExtIoNewRate (NbmExtIoHost * h)
@@ -532,7 +534,7 @@ static void nbmExtIoHostWork (NbmExtIoHost * h)
           if (real > 0 && real != h->center)
             {
               h->center = real;
-              nbmExtIoSay (h, NbmExtIoMsgCenter, h->seq, 0, &real, sizeof real);
+              nbmExtIoSay (h, NbmExtIoMsgCenter, h->seq, 1, &real, sizeof real);
             }
         }
       if ((todo & NbmExtIoTodoShow) && h->showGUI) h->showGUI ();
@@ -677,7 +679,7 @@ static uint32_t nbmExtIoOpen (NbmExtIoHost * h, uint32_t * detail)
         hello.name[i] = i + 1 < sizeof hello.name ? h->name[i] : 0;
         hello.model[i] = i + 1 < sizeof hello.model ? h->model[i] : 0;
       }
-    nbmExtIoSay (h, NbmExtIoMsgHello, 0, 0, &hello, sizeof hello);
+    nbmExtIoSay (h, NbmExtIoMsgHello, real > 0, 0, &hello, sizeof hello);
   }
   h->live = 1;
   nbmExtIoReadControls (h);

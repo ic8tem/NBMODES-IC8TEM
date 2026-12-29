@@ -41828,4 +41828,90 @@ Impor: QSO-nya disalin sekali ke log NBMODES, tanpa duplikat.</translation>
         <translation>Mulai menghitung dari menit ini, misalnya pada awal kontes</translation>
     </message>
 </context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Spektrum terbalik</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antena atau transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Keluaran IF radio</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Frekuensi antara keluaran itu, dari buku panduan radio: misalnya 8.215 atau 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Pada beberapa radio spektrum IF tercermin: centang jika stasiun yang naik frekuensinya terlihat turun</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Penerima terhubung ke</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Tulis IF radio.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Penerima tetap di IF dan frekuensi mengikuti radio. Ke mana kabelnya, dan apakah spektrumnya terbalik, tidak dapat dibaca: periksa dengan stasiun yang frekuensinya Anda ketahui.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Penerima ini menala radio itu sendiri, jadi tidak berada di IF-nya: pilih antena.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Penerima berada di %1 dan tidak mencapai IF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Radio tidak menjawab (CAT): frekuensi terakhir yang diketahui dipakai dan mungkin salah.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Frekuensi radio adalah yang ditulis tangan: ubah saat Anda menala. Dengan CAT NBMODES frekuensi mengikuti sendiri.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Penerima tidak menyebutkan frekuensinya: tidak dapat diperiksa.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Diperiksa: penerima berada di %1 dan mencakup IF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Sementara itu penerimaan NBMODES dari SDR dimatikan.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Pancaran Anda tidak terlihat, jadi tidak dibisukan.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Hanya yang lolos dari filter radio yang diterima.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Radio menjawab dan diikuti.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frekuensi radio</translation>
+    </message>
+</context>
 </TS>

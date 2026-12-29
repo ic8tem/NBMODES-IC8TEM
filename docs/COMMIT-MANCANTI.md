@@ -7,6 +7,7 @@
 - **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
 ## Per la 1.18.0
 
+- **[FATTA il 29/12, da provare con radio e SDR veri] 821**, MAP65 e QMAP con l'SDR sull'uscita IF della radio (IC8TEM: «dove usi una EXTIO che si collega ad un SDR che viene dichiarato come sintonizzato sulla IF della radio, questo lo accerti nel popup iniziale»). L'SDR resta fermo e la frequenza segue la radio. Prove: test_nbm_if_tap, test_nbm_iq_out_sdr, test_nbm_iq_source, test_nbm_map65_window, test_map65_pass_snapshots, i «movedIf» di test_nbm_iq_map65 e test_nbm_iq_qmap. Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare). Da guardare a video: popup e finestra a 1024x768.
 - **[FATTA il 29/12, da guardare a video anche a 1024x768] 817**, avviso con Hound o SuperHound sulla frequenza di chiamata FT8 (IC8TEM: «nella 1.18 inserisci un popup per avviso hound o superhound sulla freq di chiamata»). Prove: test_nbm_hound_freq, test_wsjtx_hound_freq. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 ## Per la 1.18.0
 
