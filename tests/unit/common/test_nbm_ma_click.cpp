@@ -20,6 +20,7 @@ namespace
     int path {0};
     int trendAdj {0};
     bool clicked {false};
+    bool bye {false};      // voce 831
   };
 
   struct Slot
