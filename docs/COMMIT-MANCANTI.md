@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Per la 1.18.0
+
+- **[FATTA il 29/12, da guardare a video anche a 1024x768] 815**, tutti i comandi in tutte le viste, quelli di un modo solo in quel modo (IC8TEM: «serve aggiungerli ovunque», «chiaro che solo i comandi per q65 vanno visti nel modo q65, ma in tutte le viste»). Prova: test_wsjtx_comandi_ovunque. Nessuna scritta nuova da tradurre; resta un paragrafo nei manuali italiano e inglese.
+
 ## Per la 1.17.0
 
 - **[FATTA il 29/12, da provare su un PC vero da 4 GB e sul Mac] 809**, ottimizzazione prima della 1.17.0 (IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»). ctest completo: un solo rosso, quello noto (`test_wsjtx_space_linux_1600x900`). Resta: copiare `docs/bozze/ottimizzazioni-1.17.0.html` e `.en.html` nel sito alla pubblicazione; la FFTW con NEON (`docs/STUDIO-MAC-809.md`) è fuori dalla 1.17.0 finché manca il confronto sul Mac.

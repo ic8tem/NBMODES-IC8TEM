@@ -3506,6 +3506,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       };
     mk.volRow = volRow;
     mk.volW = volW;
+    big->addWidget (nbmV815Panel (qso, 0, "nbm815Strip"), 2);   // voce 815: lo spazio libero della riga, diviso coi volumi
     mk.volGap = new QSpacerItem {16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
     big->addItem (mk.volGap);
     big->addWidget (volW, 1);
@@ -10489,6 +10490,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         for (int ms : {100, 400}) QTimer::singleShot (ms, this, maTight);
       }
       nbmV741Jtdx (borrow, mk.compactMode);   // voce 741: i comandi che stavano solo nella vista normale o nel menu
+      nbmV815Jtdx (borrow);
       if (!mk.jtdxSyncTimer)
         {
           mk.jtdxSyncTimer = new QTimer {this};
@@ -11544,7 +11546,13 @@ void MainWindow::nbmApplyCompactSide (bool on)
               if (m_nbmMock && m_nbmMock->g19Hold && m_nbmMock->g19Hold->isChecked () != v) m_nbmMock->g19Hold->setChecked (v);
             });
           connect (ui->TxFreqSpinBox, qOverload<int> (&QSpinBox::valueChanged), mk.g19Hold.data (), holdText);
-          g->addWidget (mk.g19Hold, 1, 0, 1, 4);
+          {
+            auto * hr = new QHBoxLayout;   // voce 815: accanto, «Comandi» quando il riquadro ha lasciato il posto a una lista
+            hr->setSpacing (6);
+            hr->addWidget (mk.g19Hold, 1);
+            hr->addWidget (nbmV815CommandsButton (mk.g19Vit));
+            g->addLayout (hr, 1, 0, 1, 4);
+          }
         }
       mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.g19Side) + 1, mk.g19Vit, 0);
       mk.g19Vit->show ();
@@ -11823,7 +11831,8 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           // voce 562 (IK5AEQ): ora l'operatore lo apre da «Altro…» o dalla scritta «Attivi e non visibili qui»: F Tol, T/R,
           // Rapporto, Tx/Rx Hz e CQ selettivo non si potevano cambiare senza uscire dalla vista. Li' la scheda Multi Answer
           // non c'e' mai, quindi il riquadro si apre anche a Multi Answer accesa
-          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted () && !nbm1024On ())
+          // voce 815: dove la regola lo toglie, l'operatore lo riapre
+          bool const want = nbmV815Want (m.g19 && m.g19CmdInner, nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted () && !nbm1024On ()))
               && (!nbm1024On () || nbm1024CommandsOpen ());
           if (m.g19Cmd->isHidden () == want)
             {
@@ -11860,7 +11869,8 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
               // riquadro restava tagliato a destra. Senza le scritte «Segnale» e «Righe» ci sta; se no va a capo
               if (auto * lb = qobject_cast<nbm::listen::Block *> (m.listenG19.data ()))
                 lb->setTight (nbm1024On () && lb->parentWidget () == m.g19CmdInner && lb->captionedWidth () > m.g19Cmd->viewport ()->width ());
-              int const full = m.g19CmdInner->sizeHint ().height ();
+              int const whole = m.g19CmdInner->sizeHint ().height ();
+              int const full = whole - nbmV815Extra ();   // voce 815: a finestra bassa le righe in piu' si scorrono
               // voce 583: nella finestra bassa l'altezza la decide nbmCompactLowFit
               bool const lowH = m.lowCmdH >= 0 && !nbm1024On ();
               int const minH = lowH ? m.lowCmdH : nbmG19CommandsMin (full);
@@ -11870,7 +11880,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
               // IC8TEM-Claude (22/12, voce 562): il minimo dei pulsanti col foglio di stile e' quasi zero, quindi a corto di
               // posto il contenuto si schiacciava («Stop», «Ignora», «Caccia W&P+» a pochi pixel, anche dalla MSHV alla
               // compatta) invece di scorrere
-              if (m.g19CmdInner->minimumHeight () != full) m.g19CmdInner->setMinimumHeight (full);
+              if (m.g19CmdInner->minimumHeight () != whole) m.g19CmdInner->setMinimumHeight (whole);
               if (m.g19Cmd->maximumHeight () != maxH) m.g19Cmd->setMaximumHeight (maxH);
               if (m.g19Cmd->minimumHeight () != minH) m.g19Cmd->setMinimumHeight (minH);
             }
@@ -12049,6 +12059,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
       }
   }
   // F Tol, T/R e Sottomodo: solo nei modi che li usano (le caselle vere si mostrano e nascondono da se')
+  QGridLayout * pairs {nullptr};
   {
     auto * g = new QGridLayout;
     g->setHorizontalSpacing (4);
@@ -12063,8 +12074,13 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
     pair (m_submodeLabel, ui->sbSubmode, 1, 0);
     g->setColumnStretch (1, 1);
     g->setColumnStretch (3, 1);
+    pairs = g;
   }
   nbmV741Commands (in, take);   // voce 741: Sh, Ricerca e Aggiungi, ◀▶, Vol RX nella 1024
+  nbmV815Commands (in, pairs, take);   // voce 815: gli altri, quelli di un modo solo li'
+  // voce 815: la scritta «Max Drift» e' allineata alla scheda (130 px): qui allargava il riquadro oltre la colonna e i pulsanti a
+  // destra si tagliavano (Q65, vista 1024). Uscendo torna la misura presa in prestito
+  mk.g19CmdSyncs << [this] {if (m_maxDriftLabel && m_maxDriftLabel->minimumWidth () != 0) m_maxDriftLabel->setMinimumWidth (0);};
   v->addStretch (1);
 
   mk.g19Cmd->setWidget (in);
@@ -12210,7 +12226,8 @@ void MainWindow::nbmCompactLowFit ()
   bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
   bool const ftx = m_mode == "FT8" || m_mode == "FT4";
   bool const card = nbm::macardshow::compactCard (true, fox, pileup, ftx, nbmMaCardWanted ());
-  bool const commands = mk.g19Cmd && nbm::macardshow::compactCommands (true, mk.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted ());
+  bool const commands = mk.g19Cmd && mk.g19CmdInner
+    && (nbmV815Forced () || nbm::macardshow::compactCommands (true, mk.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted ()));
 
   low::In in;
   int const head = rh->height () - ui->decodedTextBrowser2->height ();
@@ -12254,7 +12271,7 @@ void MainWindow::nbmCompactLowFit ()
   int full = 0, minH = 0, areaH = 0;
   if (commands)
     {
-      full = mk.g19CmdInner->sizeHint ().height ();
+      full = mk.g19CmdInner->sizeHint ().height () - nbmV815Extra ();
       minH = nbmG19CommandsMin (full);
       areaH = std::min (full, mk.g19Cmd->sizeHint ().height ());
       // comode altre tre righe; mai piu' di quello che la colonna gli dava gia': dove tutto ci stava non cede niente

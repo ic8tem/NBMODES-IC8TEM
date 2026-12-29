@@ -2980,10 +2980,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
             m_config.select_frequencies_tab ();
             QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
           });
-        connect (bars, &nbm::TopBars::openSpotMap, this, [this] {
-            // mappa degli spot WSPR del mio nominativo (pagina pubblica di wspr.rocks)
-            QDesktopServices::openUrl (QUrl {QString {"https://wspr.rocks/livequery/?callsign=%1"}.arg (m_config.my_callsign ())});
-          });
+        connect (bars, &nbm::TopBars::openSpotMap, this, &MainWindow::nbmOpenSpotMap);   // voce 815: anche dalle altre viste
         ui->verticalLayout_6->insertWidget (0, bars);
         nbmBuildMockupLayout (bars);
         nbmUpdateTx1Tip ();   // IC8TEM-Claude (5/12, Tx1 dal clic destro, revisione): la disposizione ha riscritto il suggerimento di txb1
