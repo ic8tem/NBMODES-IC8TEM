@@ -316,7 +316,7 @@ namespace nbm
                      || w->sizePolicy ().horizontalPolicy () == QSizePolicy::Ignored ? 0
                    : w->minimumWidth () > 0 ? w->minimumWidth () : w->minimumSizeHint ().width ();
           if (auto * b = qobject_cast<QAbstractButton *> (w))
-            if (!b->text ().isEmpty () && minW > 0)
+            if (!b->text ().isEmpty () && minW > 0 && !b->property ("nbmShrink").toBool ())   // voce 819: si disegna piu' piccola, intera
               minW = std::max (minW, b->fontMetrics ().horizontalAdvance (QString {b->text ()}.replace (QStringLiteral ("&&"), QStringLiteral ("\x01"))
                                                                          .remove (QLatin1Char ('&')).replace (QLatin1Char ('\x01'), QLatin1Char ('&'))) + 8
                                      + (b->icon ().isNull () ? 0 : b->iconSize ().width () + 4));

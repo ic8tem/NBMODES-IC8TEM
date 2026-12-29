@@ -16,6 +16,7 @@
 #include <memory>
 
 #include "Logger.hpp"
+#include "widgets/NbmBandDrag.hpp"
 
 namespace
 {
@@ -37,6 +38,8 @@ void MainWindow::nbmSplitKeepSeed ()
   m_settings->setValue ("NBM/Layout/Arrangement", fullHeight () ? QStringLiteral ("band") : QStringLiteral ("classic"));
   if (fullHeight ()) m_settings->setValue ("NBM/Layout/BandUserShare", kShare);
   else m_settings->remove ("NBM/Layout/BandUserShare");
+  // voce 819: nella classica la larghezza salvata (px) diventa una quota, la prima volta
+  for (auto const * k : {nbm::banddrag::classicKey (false), nbm::banddrag::classicSeenKey (), nbm::banddrag::classicPxKey ()}) m_settings->remove (k);
   auto const start = qEnvironmentVariable ("NBM_V678_START").section (QLatin1Char ('-'), 0, 0);
   m_settings->setValue ("NBM/Layout/Mshv", start == QLatin1String ("mshv"));
   m_settings->setValue ("NBM/Layout/Compact", start == QLatin1String ("compact"));
@@ -60,8 +63,9 @@ void MainWindow::nbmSplitKeepCheck (QString const& file)
       return [this, check, when] {
           auto const s = ui->decodes_splitter->sizes ();
           int const tot = s.value (0) + s.value (1);
-          int const want = fullHeight () ? tot * kShare / 1000 : kBand;
-          check (when, !ui->decodes_splitter->property ("nbmMshv").toBool () && ui->decodes_splitter->property ("nbmRightCol").toBool () == fullHeight ()
+          int const share = fullHeight () ? kShare : m_settings->value (nbm::banddrag::classicKey (false), 0).toInt ();
+          int const want = tot * share / 1000;
+          check (when, share > 0 && !ui->decodes_splitter->property ("nbmMshv").toBool () && ui->decodes_splitter->property ("nbmRightCol").toBool () == fullHeight ()
                  && std::abs (s.value (0) - want) <= 6,
                  QStringLiteral ("Attivita' di banda %1 px su %2, salvata %3").arg (s.value (0)).arg (tot).arg (want));
         };

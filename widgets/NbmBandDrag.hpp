@@ -29,6 +29,13 @@ namespace nbm
     // quota massima che si registra (millesimi del divisore): la colonna destra non sparisce mai
     constexpr int kMaxShare = 900;
 
+    // voce 819: larghezza scelta col mouse nella disposizione classica, in millesimi (una per la vista normale, una per la MSHV)
+    inline char const * classicKey (bool mshv) {return mshv ? "NBM/Layout/MshvClassicBandShare" : "NBM/Layout/ClassicBandShare";}
+    // la larghezza salvata dalle versioni prima della 1.18 e' gia' stata guardata
+    inline char const * classicSeenKey () {return "NBM/Layout/ClassicBandSeen";}
+    // la larghezza trovata li', in pixel, finche' la vista classica normale non la converte in millesimi
+    inline char const * classicPxKey () {return "NBM/Layout/ClassicBandPx";}
+
     // la maniglia è contro il limite: la colonna destra (rightSize) è al suo minimo (rightMin)
     inline bool atLimit (int rightSize, int rightMin)
     {

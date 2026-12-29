@@ -134,6 +134,7 @@
 #include "nbm_build_info.h"   // V3: marca della build nel titolo (ufficiale/di prova/modificata + CI)
 #include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
 #include "widgets/NbmAutoSeqRepeat.hpp"   // IC8TEM-Claude (10/12, voce 101): ripetizioni senza risposta
+#include "widgets/NbmShrinkButton.hpp"   // IC8TEM-Claude (29/12, voce 819)
 #include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
 #include "widgets/NbmCqDirected.hpp"      // IC8TEM-Claude (19/12, voce 529): CQ selettivo, blocco SuperFox solo nel Fox
 #include "widgets/NbmRotator.hpp"
@@ -3885,6 +3886,11 @@ void MainWindow::updateMainWindowControlSizes()
     ui->sbFtol->setRange (savedMinimum, savedMaximum);
   }
   updateFrequencyToleranceRowAlignment ();
+
+  // IC8TEM-Claude (29/12, voce 819): i pulsanti che si stringono riprendono il loro minimo (qui sopra tornava la misura piena)
+  for (auto * button : findChildren<QPushButton *> ())
+    if (button->property ("nbmShrink").toBool ())
+      nbm::shrink::install (button, button == ui->autoButton ? ui->autoButton->normalText () : button->text ());
 }
 
 void MainWindow::updateFrequencyToleranceRowAlignment()

@@ -252,7 +252,15 @@ namespace nbm
           }
         else
           w.digitsSave = 0;
-        Plan const p = planFrom (last_.step, bar_->width (), w, 12, wide, narrow);
+        // IC8TEM-Claude (29/12, voce 819): il margine vale solo tornando indietro. Appena la larghezza cambia si conta sempre (per
+        // pochi giri, come se si arrivasse dall'ultimo scalino): se no «Locatori e DXCC» restava accorciato o intero secondo da dove si arrivava
+        if (bar_->width () != fitWidth_)
+          {
+            fitWidth_ = bar_->width ();
+            free_ = 4;
+          }
+        Plan const p = planFrom (free_ > 0 ? lastStep : last_.step, bar_->width (), w, 12, wide, narrow);
+        if (free_ > 0) --free_;
         widths_ = w;
         last_ = p;
         bool changed = false;
@@ -324,6 +332,7 @@ namespace nbm
       QList<QPointer<QWidget>> level_;
       QList<QPointer<QLabel>> digits_;
       int bigPt_, smallPt_;
+      int fitWidth_ {-1}, free_ {0};   // voce 819
       std::function<void (bool)> setSmall_;
       std::function<bool ()> allow_;
       std::function<void ()> changed_;

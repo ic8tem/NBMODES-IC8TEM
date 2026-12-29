@@ -31,14 +31,6 @@ private slots:
     QVERIFY (maCardWanted (true, false, false, false));   // schermo grande: come prima
   }
 
-  void rightWidth ()
-  {
-    using nbm::smallmore::rightWidth;
-    QCOMPARE (rightWidth (1320, 500, 390), 820);
-    QCOMPARE (rightWidth (850, 500, 390), 0);    // non ci sta: il minimo, come prima
-    QCOMPARE (rightWidth (1320, 0, 390), 0);
-  }
-
   void extraRows ()
   {
     using nbm::smallmore::extraRows;

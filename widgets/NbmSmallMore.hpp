@@ -24,13 +24,6 @@ namespace nbm
       return shown && (!smallMore || chosen || maOn);
     }
 
-    // idea C: larghezza di serie della colonna destra: quello che resta oltre una riga intera di Attivita' di banda. 0 = il
-    // minimo, come prima
-    inline int rightWidth (int total, int bandLine, int rightMin)
-    {
-      return bandLine > 0 && total - bandLine > rightMin ? total - bandLine : 0;
-    }
-
     // idea C: righe in piu' per Frequenza RX con l'altezza che avanza (al massimo il doppio delle 5 di sempre, piu' una)
     inline int extraRows (int spare, double rowPx)
     {

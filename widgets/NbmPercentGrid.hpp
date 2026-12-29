@@ -78,5 +78,15 @@ namespace nbm
       p.rest = extra;
       return p;
     }
+
+    // IC8TEM-Claude (29/12, voce 819): larghezza di Attivita' di banda quando l'operatore non l'ha scelta col mouse. Una quota
+    // del totale (share %), mai sotto low e mai oltre quello che lascia rightMin alla colonna accanto; se c'e' posto almeno
+    // good (la riga di decodifica intera). Dipende solo dalle misure, non da com'era prima
+    inline int bandWidth (int total, int share, int low, int good, int rightMin)
+    {
+      int const most = std::max (low, total - rightMin);
+      int const quota = plan (total, {{low, most, share, 0}, {std::max (0, total - most), 1 << 24, 100 - share, 1}}).size[0];
+      return std::max (quota, std::min (good, most));
+    }
   }
 }
