@@ -3188,7 +3188,9 @@ La scheda **Registro e LoTW** dice a NBMODES dove sono i tuoi QSO (per segnare i
 
 - L'elenco degli utenti si scarica dall'indirizzo scritto in **URL del file CSV degli utenti:** con **Scarica ora**. Per averlo sempre aggiornato accendi **Aggiorna CALL3.TXT e LoTW ogni giorno** (qui sotto, o in **File › Liste e database**).
 - **Utente LoTW se ha caricato negli ultimi:** [365 giorni]: un nominativo conta come utente LoTW se ha caricato il log su LoTW da meno di quei giorni.
-- **oppure dal** [data] (come in MSHV-IC8TEM): se la spunti, al posto dei giorni conta la data. Chi ha l'ultimo caricamento prima di quella data non conta come utente LoTW, e il campo dei giorni si spegne.
+- **oppure dal** [data] (come in MSHV-IC8TEM): se la spunti, al posto dei giorni conta la data. Chi ha l'ultimo caricamento prima di quella data non conta come utente LoTW, e il campo dei giorni si spegne. Qui una data futura lascia solo chi carica oggi, cioè quasi nessuno: per una data futura usa **fino al**.
+- **fino al** [data] (dalla versione dopo la 1.17.0, voce 827, DD0VF; spento di serie): conta come utente LoTW chi ha l'ultimo caricamento non dopo quella data, e il campo dei giorni si spegne. Con una **data futura**, per esempio 01/01/2030, conta ogni nominativo dell'elenco LoTW, anche se non carica da anni, e la scelta non scade fino a quel giorno. Insieme a **oppure dal**: solo chi ha l'ultimo caricamento fra le due date, comprese. Se anche **oppure dal** è nel futuro, conta solo **fino al**. Esempio: dal 01/12/2025 fino al 01/01/2030.
+- Il rimando **Opzioni LoTW…** porta qui da ogni vista: vedi «Filtri».
 - Il segno **● a fine riga** per gli utenti LoTW si accende o si spegne in **Vista › Aspetto › Già lavorato › Segno LoTW a fine riga** (acceso di serie).
 
 **TQSL e scarichi giornalieri** (riquadro sotto **Convalida dell'utente Logbook of the World**).
@@ -3760,6 +3762,7 @@ Con la banda piena Attività di banda scorre troppo in fretta. I filtri nascondo
 
 - In tutte le viste: pulsante **Bypass** nella testata di **Attività di banda** (dalla 1.11.0, sempre visibile, arancione quando è acceso). Bypass fa vedere tutto per un momento senza perdere le scelte dei filtri: accendendolo si spengono **Filtri** e **CQ/73**; accendendo uno dei due si spegne Bypass. Spegnendo Bypass, Filtri e CQ/73 **non** si riaccendono da soli. Se la testata è stretta, il pulsante «Cancella» accanto diventa «✕».
 - In tutte le viste: pulsante **Filtri** del blocco di ascolto (verde = accesi). Clic: accende o spegne. **Clic destro**: **Finestra Filtri…**, **Solo stazioni LoTW**, **Nascondi già lavorati**, **Lavorato = gruppo di bande (HF / VHF-up)**, **Solo nuovi DXCC o quadrati sulla banda**.
+- **Opzioni LoTW…** (dalla versione dopo la 1.17.0, voce 827) apre **Impostazioni › Registro e LoTW** sul riquadro degli utenti LoTW, dove si scelgono giorni, **oppure dal** e **fino al**. In tutte le viste: clic destro su **Filtri**, pannello **Altro…**, in fondo alla **Finestra Filtri** e in **☰ › Decodifica › Righe da mostrare**. Nel pannello **Altro…** e nella scheda **Opzioni ascolto** è il pulsante corto **LoTW…**.
 - Menu: **☰ › Decodifica › Righe da mostrare**.
 - **☰ › Decodifica › Righe da mostrare › Nascondi le TX interrotte** (dalla 1.11.0, come in JTDX): se cambi messaggio
   entro 2 secondi dall'inizio della trasmissione, la riga del messaggio lasciato a metà viene sostituita da quella
@@ -3804,7 +3807,7 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 
 ### Solo stazioni LoTW
 
-**Solo stazioni LoTW** (pannello Altro…) e la pillola **non su LoTW** (riga Nascondi della finestra Filtri) sono la stessa scelta, «Nascondi chi non usa LoTW». Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati in **Impostazioni › Registro e LoTW**. Chi chiama te resta sempre visibile.
+**Solo stazioni LoTW** (pannello Altro…) e la pillola **non su LoTW** (riga Nascondi della finestra Filtri) sono la stessa scelta, «Nascondi chi non usa LoTW». Nasconde i nominativi che non hanno caricato su LoTW entro i giorni o le date impostati in **Impostazioni › Registro e LoTW** (ci porta **Opzioni LoTW…**). Chi chiama te resta sempre visibile.
 
 ### Evidenzia nominativi, locatori e paesi (come JTDX)
 

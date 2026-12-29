@@ -3436,6 +3436,14 @@ Aldri under en sending, etter en CAT-feil eller et krasj, eller mens NBMODES del
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound eller SuperHound er på med radioen på den vanlige FT8-anropsfrekvensen (for eksempel 14.074 MHz): en melding sier det, én gang. Den endrer ingenting av seg selv.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>til og med</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Som LoTW-brukere teller kallesignaler der siste LoTW-opplasting ikke er etter denne datoen (feltet med dager ignoreres). Med en dato i framtiden, f.eks. 01/01/2030, teller hvert kallesignal på LoTW-listen, også med gamle opplastinger. Sammen med «eller siden»: bare opplastinger mellom de to datoene.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22896,6 +22904,10 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>Click: starting date, on or off</source>
         <translation>Klikk: startdato, på eller av</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-valg…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36854,6 +36866,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hvor mange QSO-er og ulike ruter i modusen som er i bruk, fra en dato du velger.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Åpner Innstillinger om hvem som teller som LoTW-bruker: dager, siden, til og med.</translation>
     </message>
 </context>
 <context>

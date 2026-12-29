@@ -3405,6 +3405,14 @@ Nunca durante uma transmissão, após um erro CAT ou uma falha, nem enquanto o N
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound ou SuperHound ligado com o rádio na frequência normal de chamada FT8 (por exemplo 14.074 MHz): uma mensagem avisa, uma só vez. Por si só não muda nada.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>até</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Contam como utilizadores LoTW os indicativos cujo último envio para o LoTW não é posterior a esta data (o campo dos dias é ignorado). Com uma data futura, p. ex. 01/01/2030, conta cada indicativo da lista LoTW, mesmo com envios antigos. Junto com «ou desde»: só os envios entre as duas datas.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23021,6 +23029,10 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Clique: data de início, ligado ou desligado</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opções LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40231,6 +40243,10 @@ O meu sufixo = %O   Sufixo dele = %H   Número separador + o meu sufixo = %SO   
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Quantos QSO e quadrículas diferentes no modo em uso, desde uma data à sua escolha.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Abre as Definições sobre quem conta como utilizador LoTW: dias, desde, até.</translation>
     </message>
 </context>
 <context>

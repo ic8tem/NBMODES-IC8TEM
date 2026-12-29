@@ -3402,6 +3402,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound või SuperHound on sees ja raadio on tavalisel FT8 kutsesagedusel (näiteks 14.074 MHz): teade ütleb seda üks kord. Iseenesest ei muuda see midagi.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>kuni</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW kasutajateks loetakse kutsungid, mille viimane üleslaadimine LoTW-sse ei ole hilisem kui see kuupäev (päevade välja ei arvestata). Tulevase kuupäevaga, nt 01/01/2030, läheb arvesse iga LoTW nimekirja kutsung, ka vanade üleslaadimistega. Koos valikuga «või alates»: ainult kahe kuupäeva vahelised üleslaadimised.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23025,6 +23033,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Klõps: alguskuupäev, sees või väljas</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW valikud…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40204,6 +40216,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Mitu QSO-d ja erinevat ruutu kasutatavas režiimis alates valitud kuupäevast.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Avab seaded selle kohta, kes loetakse LoTW kasutajaks: päevad, alates, kuni.</translation>
     </message>
 </context>
 <context>

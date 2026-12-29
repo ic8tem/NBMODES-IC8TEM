@@ -3437,6 +3437,14 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound alebo SuperHound je zapnutý a rádio je na bežnej volacej frekvencii FT8 (napríklad 14.074 MHz): správa to raz oznámi. Sama nič nemení.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>do</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Za používateľov LoTW sa považujú značky, ktorých posledné nahratie do LoTW nie je po tomto dátume (pole dní sa ignoruje). S budúcim dátumom, napr. 01/01/2030, sa počíta každá značka zo zoznamu LoTW, aj so starými nahratiami. Spolu s «alebo od»: len nahratia medzi oboma dátumami.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22899,6 +22907,10 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <source>Click: starting date, on or off</source>
         <translation>Kliknutie: počiatočný dátum, zapnúť alebo vypnúť</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Možnosti LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36860,6 +36872,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Koľko QSO a rôznych štvorcov v používanom móde od dátumu, ktorý zvolíte.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Otvorí Nastavenia, kto sa počíta ako používateľ LoTW: dni, od, do.</translation>
     </message>
 </context>
 <context>

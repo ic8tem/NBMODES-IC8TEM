@@ -3434,6 +3434,14 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound ali SuperHound je vklopljen, postaja pa je na običajni klicni frekvenci FT8 (na primer 14.074 MHz): sporočilo to pove enkrat. Samo ne spremeni ničesar.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>do</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Kot uporabniki LoTW štejejo klicni znaki, katerih zadnji prenos v LoTW ni po tem datumu (polje dni se ne upošteva). S prihodnjim datumom, npr. 01/01/2030, šteje vsak klicni znak s seznama LoTW, tudi s starimi prenosi. Skupaj z «ali od»: samo prenosi med obema datumoma.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22320,6 +22328,10 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>Click: starting date, on or off</source>
         <translation>Klik: začetni datum, vklop ali izklop</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Možnosti LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -40144,6 +40156,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Koliko zvez in različnih polj v uporabljenem načinu od datuma, ki ga izberete.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Odpre Nastavitve o tem, kdo šteje kot uporabnik LoTW: dnevi, od, do.</translation>
     </message>
 </context>
 <context>

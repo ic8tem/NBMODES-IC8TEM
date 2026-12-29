@@ -235,6 +235,7 @@ namespace nbm
         {"nbmActOnlyNew", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only countries or grids new on this band."), nullptr, false, false},
         {"nbmActHideB4", QT_TRANSLATE_NOOP ("NbmMenuTips", "Hides the stations already in the log."), nullptr, false, false},
         {"nbmActOnlyLotw", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only the stations that use LoTW."), nullptr, false, false},
+        {"nbmActLotwOptions", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the Settings on who counts as a LoTW user: days, since, until."), nullptr, false, false},   // voce 827
         {"nbmActWorkedByGroup", QT_TRANSLATE_NOOP ("NbmMenuTips", "A station worked on one band counts as worked on the whole group (HF or VHF and up)."), nullptr, false, false},
         {"actionHide_FT8_dupe_messages", QT_TRANSLATE_NOOP ("NbmMenuTips", "If the same message is decoded twice in a period, shows it only once."), nullptr, false, false},
         // IC8TEM-Claude (17/12, voce 465): due opzioni delle righe che vengono da JTDX

@@ -3406,6 +3406,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound или SuperHound включён, а радио на обычной вызывной частоте FT8 (например, 14.074 MHz): сообщение говорит об этом один раз. Само оно ничего не меняет.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>по</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Пользователями LoTW считаются позывные, у которых последняя загрузка в LoTW не позже этой даты (поле дней не учитывается). С будущей датой, например 01/01/2030, учитывается каждый позывной из списка LoTW, даже со старыми загрузками. Вместе с «или с»: только загрузки между двумя датами.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23240,6 +23248,10 @@ Until the file is back, decoding does not start.</source>
         <source>Click: starting date, on or off</source>
         <translation>Щелчок: дата начала, вкл. или выкл.</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Параметры LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40383,6 +40395,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Сколько QSO и разных квадратов в текущем виде связи, начиная с выбранной вами даты.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Открывает Настройки: кто считается пользователем LoTW (дни, с, по).</translation>
     </message>
 </context>
 <context>

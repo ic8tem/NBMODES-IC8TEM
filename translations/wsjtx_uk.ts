@@ -3376,6 +3376,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound або SuperHound увімкнено, а трансивер на звичайній викличній частоті FT8 (наприклад, 14.074 MHz): повідомлення каже про це один раз. Саме воно нічого не змінює.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>по</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Користувачами LoTW вважаються позивні, у яких останнє завантаження до LoTW не пізніше цієї дати (поле днів не враховується). З майбутньою датою, наприклад 01/01/2030, враховується кожен позивний зі списку LoTW, навіть зі старими завантаженнями. Разом із «або з»: лише завантаження між двома датами.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22973,6 +22981,10 @@ Until the file is back, decoding does not start.</source>
         <source>Click: starting date, on or off</source>
         <translation>Клацання: дата початку, увімк. або вимк.</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Параметри LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40077,6 +40089,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Скільки QSO і різних квадратів у поточному виді зв’язку від вибраної вами дати.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Відкриває Налаштування: хто вважається користувачем LoTW (дні, з, по).</translation>
     </message>
 </context>
 <context>

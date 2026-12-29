@@ -3440,6 +3440,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound أو SuperHound مفعّل والراديو على تردد نداء FT8 المعتاد (مثلاً 14.074 MHz): تظهر رسالة بذلك مرة واحدة. لا تغيّر شيئًا من تلقاء نفسها.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>حتى</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>يُحسب مستخدمًا لـ LoTW كل نداء لا يتجاوز آخر رفع له إلى LoTW هذا التاريخ (يُتجاهل حقل الأيام). مع تاريخ مستقبلي، مثل 01/01/2030، يُحسب كل نداء في قائمة LoTW حتى لو كان الرفع قديمًا. مع «أو منذ»: فقط عمليات الرفع بين التاريخين.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22908,6 +22916,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>نقرة: تاريخ البدء، تشغيل أو إيقاف</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>خيارات LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36878,6 +36890,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>عدد الاتصالات والمربعات المختلفة في النمط المستخدم، منذ تاريخ تختاره.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>يفتح الإعدادات الخاصة بمن يُحسب مستخدمًا لـ LoTW: الأيام، منذ، حتى.</translation>
     </message>
 </context>
 <context>

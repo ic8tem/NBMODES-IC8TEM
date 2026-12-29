@@ -3435,6 +3435,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>เปิด Hound หรือ SuperHound โดยวิทยุอยู่ที่ความถี่เรียก FT8 ปกติ (เช่น 14.074 MHz): ข้อความจะแจ้งหนึ่งครั้ง และไม่เปลี่ยนอะไรเอง</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>ถึง</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>นับเป็นผู้ใช้ LoTW เฉพาะสัญญาณเรียกขานที่อัปโหลดไป LoTW ครั้งล่าสุดไม่เกินวันที่นี้ (ไม่ใช้ช่องจำนวนวัน) ถ้าเป็นวันที่ในอนาคต เช่น 01/01/2030 จะนับทุกสัญญาณเรียกขานในรายการ LoTW แม้อัปโหลดไว้นานแล้ว เมื่อใช้ร่วมกับ «หรือตั้งแต่»: เฉพาะการอัปโหลดระหว่างสองวันที่</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22893,6 +22901,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>คลิก: วันที่เริ่มต้น เปิดหรือปิด</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>ตัวเลือก LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36848,6 +36860,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>จำนวน QSO และกริดที่ไม่ซ้ำกันในโหมดที่ใช้อยู่ ตั้งแต่วันที่ที่คุณเลือก</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>เปิดการตั้งค่าว่าใครนับเป็นผู้ใช้ LoTW: จำนวนวัน, ตั้งแต่, ถึง</translation>
     </message>
 </context>
 <context>

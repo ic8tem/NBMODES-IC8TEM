@@ -3436,6 +3436,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound ή SuperHound ενεργό με το ραδιόφωνο στην κανονική συχνότητα κλήσης FT8 (για παράδειγμα 14.074 MHz): ένα μήνυμα το λέει, μία φορά. Από μόνο του δεν αλλάζει τίποτα.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>έως</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Ως χρήστες LoTW μετρούν τα διακριτικά με τελευταία αποστολή στο LoTW όχι μετά από αυτή την ημερομηνία (το πεδίο ημερών αγνοείται). Με μελλοντική ημερομηνία, π.χ. 01/01/2030, μετρά κάθε διακριτικό της λίστας LoTW, ακόμη και με παλιές αποστολές. Μαζί με «ή από»: μόνο οι αποστολές ανάμεσα στις δύο ημερομηνίες.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22896,6 +22904,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>Κλικ: ημερομηνία έναρξης, ενεργό ή ανενεργό</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Επιλογές LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36854,6 +36866,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Πόσα QSO και διαφορετικά τετράγωνα στον τρόπο που χρησιμοποιείται, από ημερομηνία που επιλέγετε.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Ανοίγει τις Ρυθμίσεις για το ποιος μετρά ως χρήστης LoTW: ημέρες, από, έως.</translation>
     </message>
 </context>
 <context>

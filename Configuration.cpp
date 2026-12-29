@@ -1314,11 +1314,20 @@ private:
   QCheckBox * nbm_exp_jtty_ {nullptr};   // voce 544: JTTY sbloccato (MultiSettings/NbmModoSperimentaleJTTY)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
   QDateEdit * lotw_since_date_ {nullptr};
-  int nbm_lotw_days (int spinDays) const
+  // IC8TEM-Claude (29/12, voce 827, DD0VF): data limite in piu', anche futura; spenta di serie (Network/NbmLotwWindow.hpp)
+  QCheckBox * lotw_until_on_ {nullptr};
+  QDateEdit * lotw_until_date_ {nullptr};
+  nbm::LotwWindow nbm_lotw_window (int spinDays) const
   {
-    if (!settings_->value ("NBM/LotwSinceOn", false).toBool ()) return spinDays;
-    auto const d = settings_->value ("NBM/LotwSince").toDate ();
-    return d.isValid () ? qMax (0, int (d.daysTo (QDate::currentDate ()))) : spinDays;
+    return nbm::lotwWindow (spinDays, settings_->value ("NBM/LotwSinceOn", false).toBool (), settings_->value ("NBM/LotwSince").toDate (),
+                            settings_->value ("NBM/LotwUntilOn", false).toBool (), settings_->value ("NBM/LotwUntil").toDate (),
+                            QDate::currentDate ());
+  }
+  void nbm_lotw_enable ()   // i giorni contano solo senza date
+  {
+    lotw_since_date_->setEnabled (lotw_since_on_->isChecked ());
+    lotw_until_date_->setEnabled (lotw_until_on_->isChecked ());
+    ui_->LotW_days_since_upload_spin_box->setEnabled (!lotw_since_on_->isChecked () && !lotw_until_on_->isChecked ());
   }
   QLineEdit * log_filter_from_ {nullptr};
   QCheckBox * group_separate_ {nullptr};
@@ -4174,6 +4183,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     PerformanceTrace::Phase settings_read {"configuration.settings_read"};
     read_settings ();
   }
+  // IC8TEM-Claude (29/12, voce 827): a gruppo «Configuration» chiuso. Dentro read_settings () le chiavi NBM/Lotw... non si trovavano:
+  // dopo ogni riavvio «oppure dal» non valeva (tornavano i giorni) finche' non si premeva OK nelle Impostazioni
+  lotw_users_.set_window (nbm_lotw_window (LotW_days_since_upload_));
   nbm::applyComboTips (this);   // IC8TEM-Claude (17/12, voce 412): fumetto per le voci delle tendine
   nbm::NotifyPage::loadRules (settings_);   // per modo / bip della scheda Notifiche
   {
@@ -4834,10 +4846,21 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         lotw_since_date_->setDate (QDate::currentDate ().addYears (-1));
         lay->addWidget (lotw_since_on_);
         lay->addWidget (lotw_since_date_);
-        connect (lotw_since_on_, &QCheckBox::toggled, this, [this] (bool on) {
-            lotw_since_date_->setEnabled (on);
-            ui_->LotW_days_since_upload_spin_box->setEnabled (!on);
-          });
+        // voce 827
+        lotw_until_on_ = new QCheckBox {tr ("until")};
+        lotw_until_on_->setObjectName (QStringLiteral ("nbmLotwUntilOn"));
+        lotw_until_on_->setToolTip (tr ("Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). "
+                                        "With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. "
+                                        "Together with «or since»: only the uploads between the two dates."));
+        lotw_until_date_ = new QDateEdit;
+        lotw_until_date_->setObjectName (QStringLiteral ("nbmLotwUntilDate"));
+        lotw_until_date_->setToolTip (lotw_until_on_->toolTip ());
+        lotw_until_date_->setDisplayFormat ("dd/MM/yyyy");
+        lotw_until_date_->setCalendarPopup (true);
+        lotw_until_date_->setDate (QDate {QDate::currentDate ().year () + 4, 1, 1});
+        lay->addWidget (lotw_until_on_);
+        lay->addWidget (lotw_until_date_);
+        for (auto * b : {lotw_since_on_, lotw_until_on_}) connect (b, &QCheckBox::toggled, this, [this] {nbm_lotw_enable ();});
       }
     // 1/12: «Filtro del log» di JTDX, sotto i dati della stazione
     {
@@ -5486,8 +5509,10 @@ void Configuration::impl::initialize_models ()
       auto const d = settings_->value ("NBM/LotwSince").toDate ();
       if (d.isValid ()) lotw_since_date_->setDate (d);
       lotw_since_on_->setChecked (settings_->value ("NBM/LotwSinceOn", false).toBool ());
-      lotw_since_date_->setEnabled (lotw_since_on_->isChecked ());
-      ui_->LotW_days_since_upload_spin_box->setEnabled (!lotw_since_on_->isChecked ());
+      auto const until = settings_->value ("NBM/LotwUntil").toDate ();   // voce 827
+      if (until.isValid ()) lotw_until_date_->setDate (until);
+      lotw_until_on_->setChecked (settings_->value ("NBM/LotwUntilOn", false).toBool ());
+      nbm_lotw_enable ();
     }
   ui_->cbHighlightDXcall->setChecked(highlight_DXcall_);
   ui_->cbClearDXcall->setChecked(clear_DXcall_);
@@ -5909,7 +5934,6 @@ void Configuration::impl::read_settings ()
   alternate_erase_button_ = settings_->value("AlternateEraseButtonBehavior", true).toBool ();
   show_country_names_ = settings_->value("AlwaysShowCountryNames", false).toBool ();
   LotW_days_since_upload_ = settings_->value ("LotWDaysSinceLastUpload", 365).toInt ();
-  lotw_users_.set_age_constraint (nbm_lotw_days (LotW_days_since_upload_));
 
   log_as_RTTY_ = settings_->value ("toRTTY", false).toBool ();
   report_in_comments_ = settings_->value("dBtoComments", false).toBool ();
@@ -8255,8 +8279,10 @@ void Configuration::impl::accept ()
     {
       settings_->setValue ("NBM/LotwSinceOn", lotw_since_on_->isChecked ());
       settings_->setValue ("NBM/LotwSince", lotw_since_date_->date ());
+      settings_->setValue ("NBM/LotwUntilOn", lotw_until_on_->isChecked ());   // voce 827
+      settings_->setValue ("NBM/LotwUntil", lotw_until_date_->date ());
     }
-  lotw_users_.set_age_constraint (nbm_lotw_days (LotW_days_since_upload_));
+  lotw_users_.set_window (nbm_lotw_window (LotW_days_since_upload_));
 
   if (ui_->use_dynamic_grid->isChecked() && !use_dynamic_grid_ )
   {

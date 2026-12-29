@@ -3401,6 +3401,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound 或 SuperHound 已開啟而電台位於一般 FT8 呼叫頻率（例如 14.074 MHz）時，以一則訊息提醒一次。它本身不會變更任何設定。</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>至</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>最後一次上傳到 LoTW 不晚於此日期的呼號算作 LoTW 使用者（忽略天數欄位）。使用未來日期（例如 01/01/2030）時，LoTW 清單中的每個呼號都算，即使上傳很舊。與「或自」一起使用時：只算兩個日期之間的上傳。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23657,6 +23665,10 @@ Until the file is back, decoding does not start.</source>
         <source>Click: starting date, on or off</source>
         <translation>按一下：起始日期、開啟或關閉</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW 選項…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40919,6 +40931,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>從您選擇的日期起，目前模式的 QSO 數與不同網格數。</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>開啟設定：誰算作 LoTW 使用者（天數、起始日期、截止日期）。</translation>
     </message>
 </context>
 <context>

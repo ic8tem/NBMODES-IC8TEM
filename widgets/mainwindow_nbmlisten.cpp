@@ -15,6 +15,7 @@
 #include <QPushButton>
 #include <QSpinBox>
 #include <QTimer>
+#include <QToolButton>
 
 #include "Logger.hpp"
 #include "NbmApBenchmark.hpp"
@@ -201,6 +202,17 @@ void MainWindow::nbmListenSetup ()
     };
   mirrorAction ("nbmActHideB4", tr ("Hide worked before"), ui->actionHideB4);
   if (m_nbmHideNonLotw) mirrorAction ("nbmActOnlyLotw", tr ("Only LoTW stations"), m_nbmHideNonLotw);
+  // IC8TEM-Claude (29/12, voce 827, IC8TEM: «dove c'è la scheda filtri inseriamo anche il rimando opzioni [...] in tutte le
+  // gui»): un comando solo per menu, clic destro su Filtri, pannello «Altro…», finestra Filtri e scheda
+  auto * lotwOptions = new QAction {tr ("LoTW options…"), this};
+  lotwOptions->setObjectName (QStringLiteral ("nbmActLotwOptions"));
+  lotwOptions->setToolTip (QCoreApplication::translate ("NbmMenuTips", "Opens the Settings on who counts as a LoTW user: days, since, until."));
+  connect (lotwOptions, &QAction::triggered, this, [this] {nbmOpenLotwSettings ();});
+  if (auto * slot = findChild<QToolButton *> (QStringLiteral ("nbmCardLotwOptions")))   // testata della scheda «Opzioni ascolto»
+    {
+      slot->setToolTip (lotwOptions->toolTip ());
+      connect (slot, &QToolButton::clicked, lotwOptions, &QAction::trigger);
+    }
 
   // ---- lo stato di ogni opzione: casella o azione di sempre, col valore di serie (per «Altro (n)»)
   using namespace nbm::listen;
@@ -340,11 +352,27 @@ QWidget * MainWindow::nbmListenNewBlock (QWidget * parent, bool captions)
       QMenu menu {this};
       menu.setToolTipsVisible (true);
       nbm::named (menu.addAction (tr ("Filters window…"), this, [this] {nbmFilterDialog ();}), "nbmActFiltersWindow");
+      if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActLotwOptions"))) menu.addAction (a);   // voce 827
       menu.addSeparator ();
       nbmAddGeneralFilterActions (&menu);
       menu.exec (pos);
       nbmListenRefresh ();
     });
+  return b;
+}
+
+// voce 827: pulsante che preme la voce «Opzioni LoTW…», lo stesso nella finestra Filtri e nel pannello «Altro…»
+QPushButton * MainWindow::nbmLotwOptionsButton (QWidget * parent, char const * name)
+{
+  auto * act = findChild<QAction *> (QStringLiteral ("nbmActLotwOptions"));
+  auto * b = new QPushButton {tr ("LoTW options…"), parent};
+  b->setObjectName (QLatin1String {name});
+  b->setAutoDefault (false);
+  if (act)
+    {
+      b->setToolTip (act->toolTip ());
+      connect (b, &QPushButton::clicked, act, &QAction::trigger);
+    }
   return b;
 }
 
@@ -463,7 +491,12 @@ void MainWindow::nbmListenOpenPanel ()
       row (Group::Rows, Bypass, tr ("Bypass"), tr ("switches Filters off"), true);
       row (Group::Rows, CqOnly, tr ("CQ/73"), note (CqOnly), true);
       row (Group::Rows, HideWorked, tr ("Hide worked before"), tr ("on this band"), true);
-      if (m_nbmHideNonLotw) row (Group::Rows, LotwOnly, tr ("Only LoTW stations"), {}, true);
+      if (m_nbmHideNonLotw)
+        {
+          auto * lotw = nbmLotwOptionsButton (nullptr, "nbmListenLotwOptions");   // voce 827
+          lotw->setText (QStringLiteral ("LoTW…"));   // corta come nella scheda: per intero allargava il pannello di 10 px in italiano
+          row (Group::Rows, LotwOnly, tr ("Only LoTW stations"), {}, true).extra = lotw;
+        }
       row (Group::Rows, WorkedByGroup, tr ("Worked = whole band group (HF / VHF-up)"), {}, true);
       row (Group::Rows, HideDupes, tr ("Hide FT8 dupe messages"), note (HideDupes), true);
 

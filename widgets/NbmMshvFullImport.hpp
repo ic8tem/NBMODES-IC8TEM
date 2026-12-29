@@ -387,7 +387,7 @@ namespace nbm
       if (has ("lotw_min_date"))
         {
           auto const d = QDate::fromString (val ("lotw_min_date"), Qt::ISODate);
-          if (d.isValid ()) add ("lotw_min_date", Logging, {{"NBM/LotwSince", d}, {"NBM/LotwSinceOn", true}});
+          if (d.isValid ()) add ("lotw_min_date", Logging, {{"NBM/LotwSince", d}, {"NBM/LotwSinceOn", true}, {"NBM/LotwUntilOn", false}});
           else skip ("lotw_min_date", val ("lotw_min_date"));
         }
       if (has ("lotw_show_dot")) add ("lotw_show_dot", Logging, {{"NBM/LotwMark", on (val ("lotw_show_dot"))}});

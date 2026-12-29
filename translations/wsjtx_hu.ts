@@ -3378,6 +3378,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>A Hound vagy a SuperHound be van kapcsolva, és a rádió a szokásos FT8 hívófrekvencián áll (például 14.074 MHz): egy üzenet egyszer jelzi. Magától semmit sem változtat.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>eddig:</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW-felhasználónak számítanak azok a hívójelek, amelyek utolsó LoTW-feltöltése nem későbbi ennél a dátumnál (a napok mezője nem számít). Jövőbeli dátummal, pl. 01/01/2030, a LoTW-lista minden hívójele számít, régi feltöltéssel is. A(z) «vagy ettől:» beállítással együtt: csak a két dátum közötti feltöltések.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23219,6 +23227,10 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>Click: starting date, on or off</source>
         <translation>Kattintás: kezdő dátum, be vagy ki</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-beállítások…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40336,6 +40348,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hány QSO és különböző négyzet a használt üzemmódban, az Ön által választott dátumtól.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Megnyitja a Beállításokat: ki számít LoTW-felhasználónak (napok, ettől, eddig).</translation>
     </message>
 </context>
 <context>

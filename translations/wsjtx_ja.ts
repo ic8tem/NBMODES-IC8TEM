@@ -3439,6 +3439,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound または SuperHound がオンで、無線機が通常の FT8 呼び出し周波数(例: 14.074 MHz)にあるとき、一度だけメッセージで知らせます。自動では何も変更しません。</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>次の日付まで</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTWへの最終アップロードがこの日付以前のコールサインをLoTWユーザーとみなします（日数欄は無視されます）。未来の日付（例：01/01/2030）にすると、古いアップロードでもLoTWリストのすべてのコールサインが対象です。「または次の日付以降」と併用すると、2つの日付の間のアップロードだけが対象です。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24061,6 +24069,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Click: starting date, on or off</source>
         <translation>クリック: 開始日時、オン/オフ</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTWオプション…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41335,6 +41347,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>使用中のモードでの QSO 数と異なるグリッド数（選んだ日時から）。</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>LoTWユーザーとみなす条件（日数、開始日、終了日）の設定を開きます。</translation>
     </message>
 </context>
 <context>

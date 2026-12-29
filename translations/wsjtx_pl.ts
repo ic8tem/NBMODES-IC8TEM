@@ -3417,6 +3417,14 @@ Nigdy podczas nadawania, po błędzie CAT lub awarii, ani gdy NBMODES dzieli rad
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound lub SuperHound włączony, a radio na zwykłej częstotliwości wywoławczej FT8 (na przykład 14.074 MHz): komunikat mówi o tym jeden raz. Sam niczego nie zmienia.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>do</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Za użytkowników LoTW uznaje się znaki, których ostatnie przesłanie do LoTW nie jest późniejsze niż ta data (pole dni jest pomijane). Z datą w przyszłości, np. 01/01/2030, liczy się każdy znak z listy LoTW, nawet ze starymi przesłaniami. Razem z «lub od»: tylko przesłania między tymi datami.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23556,6 +23564,10 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Kliknięcie: data początkowa, włączony lub wyłączony</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opcje LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40744,6 +40756,10 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Ile QSO i różnych kwadratów w używanej emisji od wybranej daty.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Otwiera Ustawienia: kto liczy się jako użytkownik LoTW (dni, od, do).</translation>
     </message>
 </context>
 <context>

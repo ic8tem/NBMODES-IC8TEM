@@ -3403,6 +3403,14 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound o SuperHound activat amb la ràdio a la freqüència normal de crida FT8 (per exemple 14.074 MHz): un missatge ho diu, una sola vegada. Per si sol no canvia res.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>fins al</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Compten com a usuaris de LoTW els indicatius amb l&apos;última pujada a LoTW no posterior a aquesta data (el camp dels dies no compta). Amb una data futura, p. ex. 01/01/2030, compta cada indicatiu de la llista LoTW, encara que les pujades siguin antigues. Juntament amb «o des del»: només les pujades entre les dues dates.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23402,6 +23410,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Clic: data d’inici, activat o desactivat</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opcions LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40620,6 +40632,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Quants QSO i quantes quadrícules diferents en el mode en ús, des d’una data que tries.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Obre la Configuració sobre qui compta com a usuari de LoTW: dies, des del, fins al.</translation>
     </message>
 </context>
 <context>

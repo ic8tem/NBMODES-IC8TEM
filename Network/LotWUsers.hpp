@@ -4,6 +4,7 @@
 #include <boost/core/noncopyable.hpp>
 #include <QObject>
 #include "pimpl_h.hpp"
+#include "NbmLotwWindow.hpp"
 
 class QString;
 class QDate;
@@ -25,9 +26,10 @@ public:
 
   Q_SLOT void load (QString const& url, bool fetch = true, bool force_download = false);
   Q_SLOT void set_age_constraint (qint64 uploaded_since_days);
+  void set_window (nbm::LotwWindow const&);   // IC8TEM-Claude (29/12, voce 827): giorni oppure date
 
   // returns true if the specified call sign 'call' has uploaded their
-  // log to LotW in the last 'age_constraint_days' days
+  // log to LotW in the last 'age_constraint_days' days (or between the dates of set_window)
   bool user (QString const& call) const;
   bool busy () const;  // IC8TEM-Claude (22/12, voce 566): lettura o scaricamento in corso
   int size () const;   // NBMODES-IC8TEM: voci caricate (0 = elenco non ancora disponibile)

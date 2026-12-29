@@ -3436,6 +3436,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound یا SuperHound آن ہو اور ریڈیو معمول کی FT8 کالنگ فریکوئنسی پر ہو (مثلاً 14.074 MHz): ایک پیغام ایک بار بتاتا ہے۔ یہ خود کچھ نہیں بدلتا۔</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>تک</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>وہ کال سائن LoTW صارف شمار ہوتے ہیں جن کا آخری LoTW اپ لوڈ اس تاریخ کے بعد کا نہ ہو (دنوں کا خانہ نظر انداز ہوتا ہے)۔ مستقبل کی تاریخ، مثلاً 01/01/2030، کے ساتھ LoTW فہرست کا ہر کال سائن شمار ہوتا ہے، چاہے اپ لوڈ پرانے ہوں۔ «یا اس کے بعد سے» کے ساتھ: صرف دونوں تاریخوں کے درمیان کے اپ لوڈ۔</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22896,6 +22904,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>کلک: آغاز کی تاریخ، آن یا آف</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW کے اختیارات…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36854,6 +36866,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>استعمال ہونے والے موڈ میں کتنے QSO اور مختلف گرڈز، آپ کی منتخب کردہ تاریخ سے۔</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>ترتیبات کھولتا ہے کہ کون LoTW صارف شمار ہوتا ہے: دن، کب سے، کب تک۔</translation>
     </message>
 </context>
 <context>

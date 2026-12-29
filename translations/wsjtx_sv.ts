@@ -3396,6 +3396,14 @@ Aldrig under en sändning, efter ett CAT-fel eller en krasch, eller medan NBMODE
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound eller SuperHound är på med radion på den normala FT8-anropsfrekvensen (till exempel 14.074 MHz): ett meddelande säger det, en gång. Det ändrar inget av sig självt.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>till och med</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Som LoTW-användare räknas anropssignaler vars senaste LoTW-uppladdning inte är efter detta datum (fältet med dagar ignoreras). Med ett framtida datum, t.ex. 01/01/2030, räknas varje anropssignal i LoTW-listan, även med gamla uppladdningar. Tillsammans med «eller sedan»: bara uppladdningar mellan de två datumen.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23011,6 +23019,10 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Klick: startdatum, på eller av</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-alternativ…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40154,6 +40166,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hur många QSO och olika rutor i trafiksättet som används, från ett datum du väljer.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Öppnar Inställningar om vem som räknas som LoTW-användare: dagar, sedan, till och med.</translation>
     </message>
 </context>
 <context>

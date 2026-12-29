@@ -3591,6 +3591,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound o SuperHound acceso con la radio sulla normale frequenza di chiamata FT8 (per esempio 14.074 MHz): un messaggio lo dice, una volta sola. Da solo non cambia niente.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>fino al</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Contano come utenti LoTW i nominativi con l&apos;ultimo caricamento su LoTW non dopo questa data (il campo dei giorni non conta). Con una data futura, per esempio 01/01/2030, conta ogni nominativo dell&apos;elenco LoTW, anche con caricamenti vecchi. Insieme a «oppure dal»: solo i caricamenti fra le due date.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24573,6 +24581,10 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>Click: starting date, on or off</source>
         <translation>Clic: data di partenza, acceso o spento</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opzioni LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -43255,6 +43267,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Quanti QSO e quanti quadrati diversi nel modo in uso, da una data scelta da te.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Apre le Impostazioni su chi conta come utente LoTW: giorni, dal, fino al.</translation>
     </message>
 </context>
 <context>

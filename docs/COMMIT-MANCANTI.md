@@ -7,6 +7,7 @@
 - **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
 ## Per la 1.18.0
 
+- **[FATTA il 29/12, da guardare a video e da confermare con DD0VF] 827**, data limite «fino al», anche futura, per gli utenti LoTW, e rimando «Opzioni LoTW…» accanto ai Filtri in tutte le viste (IC8TEM: «dd0vf chiede di applicare una data futura entro la quale sondare se l'utente sia lotw o meno. lo aggiungiamo come ulteriore opzione. poi dove c'è la scheda filtri inseriamo anche il rimando opzioni. ciò vuol dire che inserisci in tutte le gui»). Spenta di serie. Prove: test_lotw_users, test_nbm_cfg_more, test_wsjtx_lotw_rimandi_it e _de. Tradotta in 36 lingue, paragrafi nei manuali italiano e inglese (HTML e PDF da rifare).
 - **[FATTA il 29/12, da guardare a video anche a 1024x768] 817**, avviso con Hound o SuperHound sulla frequenza di chiamata FT8 (IC8TEM: «nella 1.18 inserisci un popup per avviso hound o superhound sulla freq di chiamata»). Prove: test_nbm_hound_freq, test_wsjtx_hound_freq. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 ## Per la 1.18.0
 
