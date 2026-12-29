@@ -44,6 +44,7 @@ public:
   // accese le entita' WAE, altrimenti DXCC); chi mostra il paese accanto al «nuovo» deve usare la stessa
   AD1CCty::EntityView entity_view () const;
   WorkedBefore const& worked_before () const {return worked_before_;}
+  void set_qso_count_start (quint32 seconds) {worked_before_.set_qso_count_start (seconds);}   // voce 818
   // Call worked on band (any mode; any band if band is empty), counting only
   // QSOs made on one of days (UTC) when the set is not empty.
   bool call_worked_on_band (QString const& call, QString const& band, QSet<QDate> const& days) const

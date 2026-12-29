@@ -163,6 +163,11 @@ private Q_SLOTS:
     QCOMPARE (nbm::parseLogResetUtc ("2026120512"), utc (2026, 12, 5, 12));
     QCOMPARE (nbm::parseLogResetUtc ("2026120512304599"), utc (2026, 12, 5, 12, 30, 45));   // oltre 14 cifre: tagliate
     QCOMPARE (nbm::parseLogResetUtc ("20261205").timeSpec (), Qt::UTC);
+    for (int h = 0; h < 4; ++h)   // voce 818: le ore che in ora locale saltano (Italia, 29 marzo; USA, 8 marzo)
+      {
+        QCOMPARE (nbm::parseLogResetUtc (QStringLiteral ("202603290%1").arg (h * 100 + 30, 3, 10, QChar {'0'})), utc (2026, 3, 29, h, 30));
+        QCOMPARE (nbm::parseLogResetUtc (QStringLiteral ("202603080%1").arg (h * 100 + 30, 3, 10, QChar {'0'})), utc (2026, 3, 8, h, 30));
+      }
     QVERIFY (!nbm::parseLogResetUtc ({}).isValid ());
     QVERIFY (!nbm::parseLogResetUtc ("2026").isValid ());
     QVERIFY (!nbm::parseLogResetUtc ("20261305").isValid ());          // mese 13

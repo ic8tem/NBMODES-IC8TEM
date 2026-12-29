@@ -3429,6 +3429,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO は TQSL が署名し、まとめて送られます。多くても 30 分に 1 回です。失敗すると警告が出て、QSO は待ち行列に残ります</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound が FT8 の呼び出し周波数にあるとき警告する</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound または SuperHound がオンで、無線機が通常の FT8 呼び出し周波数(例: 14.074 MHz)にあるとき、一度だけメッセージで知らせます。自動では何も変更しません。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23974,6 +23984,83 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>メールソフトがありません: パッケージを ic8tem@gmail.com に送ってください</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound が FT8 の呼び出し周波数にあるとき警告する</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound または SuperHound がオンで、無線機が通常の FT8 呼び出し周波数(例: 14.074 MHz)にあるとき、一度だけメッセージで知らせます。自動では何も変更しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 が FT8 の呼び出し周波数にあります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 がオンで、無線機は通常の FT8 呼び出し周波数 %2 MHz にあります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound モードの DXペディションは通常ほかの周波数で運用します: 発表された周波数を確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>%1 MHz へ移動</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 をオフにする</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>今後は警告しない</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>DXペディション(Fox/Hound) メニューまたは設定で再びオンにできます</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO・グリッドカウンター…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 グリッド</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 グリッド</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>全モード: %1 QSO、%2 グリッド</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC から</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>ログ全体</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>グリッドは最初の4文字で数えます。JO32cg と JO32 は同じグリッドです。</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>クリック: 開始日時、オン/オフ</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -30789,6 +30876,14 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <source>Log the dial frequency (without audio)</source>
         <translation>ダイアル周波数を記録 (音声分を除く)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65(全バンド)とJT65(50 MHz以上)でデコードした局を、EMEの運用状況をライブで表示するN6NUの公開ページ livecq.n6nu.org へ送信します。&lt;/p&gt;&lt;p&gt;デコードごとに、自局のコールサインとロケーター、受信したコールサインとロケーター、呼ばれていた局、周波数、モード、時刻、dB、DTを送ります。サイトでは誰でも見ることができます。&lt;/p&gt;&lt;p&gt;録音からは何も送信しません。無線機が周波数を知らせるまでも送信しません。送信はデコードと電波の送信が終わるまで待ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65とJT65のデコードをLiveCQ (N6NU) へ送信</translation>
     </message>
 </context>
 <context>
@@ -41237,6 +41332,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>次回起動時に完全コピーから設定、ログ、リストを戻します。</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>使用中のモードでの QSO 数と異なるグリッド数（選んだ日時から）。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43134,6 +43233,37 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
     <message>
         <source>the settings cannot be written</source>
         <translation>設定を書き込めません</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>ログ全体</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>グリッドは最初の4文字で数えます。JO32cg と JO32 は同じグリッドです。</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>カウンターを表示</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>開始 (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO・グリッドカウンター</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>今から</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>この分から数え始めます。コンテストの開始時などに</translation>
     </message>
 </context>
 </TS>

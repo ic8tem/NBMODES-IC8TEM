@@ -1,6 +1,7 @@
 #include "soundin.h"
 #include "commons.h"
 #include "Network/LinradPacket.hpp"
+#include "Network/LinradPolarization.hpp"
 #include "Network/NbmIqLaunch.hpp"
 #include "Network/LinradSequence.hpp"
 #include <math.h>
@@ -73,6 +74,9 @@ extern "C" int a2dCallback(const void* inputBuffer, void* outputBuffer,
             j = i / 4;
             if ((j % 2) == 1) d4[i] = -d4[i];
         }
+
+        if (LinradPolarization::current().swapped)           // voce 813: anche dalla scheda audio a quattro canali
+            LinradPolarization::swap (d4, -2, int(framesToProcess));
 
         if (!udata->iqswap) {
             for (i = 0; i < int(framesToProcess); i++) {
@@ -422,6 +426,7 @@ void SoundInThread::inputUDP()
 
       if(m_monitoring) {
         m_nrx=b.nrx;
+        if (LinradPolarization::current().swapped) LinradPolarization::swap (b.d8, b.nrx, iz);   // voce 813
 
         for (int n = LinradSequence::fill (lost, ms % (1000 * m_TRperiod), iz, m_rate, k);
              n > 0 && (k + iz) <= 60 * m_rate; --n) {

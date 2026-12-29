@@ -1,7 +1,16 @@
 # NBMODES-IC8TEM – commit mancanti
 
-## Per la 1.18
+## Dopo la 1.17.0
 
+- **[FATTA il 29/12, da provare in aria] 811**, decodifiche Q65 e JT65 al sito LiveCQ di N6NU (IC8TEM: «deve poter scaricare le decodifiche sul sito livecq n6nu»). Casella spenta di serie. Prova: test_nbm_livecq (server finto, niente mandato al sito vero). Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare). Da vedere in aria: che il sito accetti e mostri il nome «NBMODES» nella colonna del programma.
+- **[DA FARE, numero dalla sessione generale] LiveCQ, seconda parte**: leggere in NBMODES le decodifiche degli altri dal sito (IC8TEM, 29/12: «Tutte e due»). La lettura non è documentata: prima chiedere a N6NU se va bene.
+- **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
+## Per la 1.18.0
+
+- **[FATTA il 29/12, da guardare a video anche a 1024x768] 817**, avviso con Hound o SuperHound sulla frequenza di chiamata FT8 (IC8TEM: «nella 1.18 inserisci un popup per avviso hound o superhound sulla freq di chiamata»). Prove: test_nbm_hound_freq, test_wsjtx_hound_freq. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
+## Per la 1.18.0
+
+- **[FATTA il 29/12, da guardare a video in tutte le viste a 1024x768] 818**, contatore dei QSO e dei quadrati per modo, da una data scelta (IC8TEM: «Sì, mettilo»; idea di PA1HD). Prove: test_nbm_qso_count, test_worked_before_adif, test_nbm_log_reset_sim, test_wsjtx_comandi_viste (la scritta non copre niente in nessuna vista a 1024x768; in MSHV quasi sempre non ha posto). Misure con 100.000 QSO inventati: circa 90 ms in più sui 6 s della lettura del log, fuori dal filo della finestra; 2,3 MB di memoria; cambio di data 0,5 ms; un QSO nuovo meno di 0,03 ms. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 - **[STUDIO FATTO il 29/12, decide IC8TEM] 822**, la metrica di Bessel in QMAP (IC8TEM: «valuta per l'inserimento in qmap della metrica di bessel»). Da sola non conviene: aggiunge righe solo in 60C-60E (e 30C-30D) con segnali quasi fermi, niente nelle prove come EME a 1296 MHz e 10 GHz. Rende di più provare anche le larghezze strette in C, D ed E: voce a parte, se IC8TEM la vuole. Nessun programma cambiato. Vedi `docs/STUDIO-822-BESSEL-QMAP.md`.
 
 ## Per la 1.17.0

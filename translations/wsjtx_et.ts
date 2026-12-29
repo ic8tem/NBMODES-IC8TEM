@@ -3392,6 +3392,16 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO-d allkirjastab TQSL ja need saadetakse koos, kõige rohkem kord 30 minuti jooksul. Ebaõnnestumisel ilmub hoiatus ja QSO-d jäävad järjekorda</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hoiata, kui Hound on FT8 kutsesagedusel</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound või SuperHound on sees ja raadio on tavalisel FT8 kutsesagedusel (näiteks 14.074 MHz): teade ütleb seda üks kord. Iseenesest ei muuda see midagi.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22938,6 +22948,83 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>E-posti programmi pole: saada pakett aadressile ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hoiata, kui Hound on FT8 kutsesagedusel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound või SuperHound on sees ja raadio on tavalisel FT8 kutsesagedusel (näiteks 14.074 MHz): teade ütleb seda üks kord. Iseenesest ei muuda see midagi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 FT8 kutsesagedusel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 on sees ja raadio on sagedusel %2 MHz, mis on tavaline FT8 kutsesagedus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound režiimis DXpeditsioonid töötavad tavaliselt teistel sagedustel: kontrolli nende teatatud sagedust.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Mine %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Lülita %1 välja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Ära enam hoiata</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Uuesti sisse menüüst DXpeditsioon (Fox/Hound) või Seadetest</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO-de ja ruutude loendur…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 ruut</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 ruutu</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Kõik režiimid: %1 QSO, %2 ruutu</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Alates %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Kogu logi</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Ruute loetakse esimese 4 märgi järgi: JO32cg ja JO32 on sama ruut.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klõps: alguskuupäev, sees või väljas</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29717,6 +29804,14 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
     <message>
         <source>Log the dial frequency (without audio)</source>
         <translation>Logi häälestussagedus (ilma helita)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Saadab jaamad, mida dekodeerid Q65-s (kõik lained) ja JT65-s (alates 50 MHz), aadressile livecq.n6nu.org, N6NU avalikule lehele, kus on näha reaalajas EME-tegevus.&lt;/p&gt;&lt;p&gt;Iga dekodeeringuga saadetakse sinu kutsung ja lokaator, vastu võetud kutsung ja lokaator, kutsutud jaam, sagedus, mood, kellaaeg, dB ja DT. Lehel näevad neid kõik.&lt;/p&gt;&lt;p&gt;Salvestistest ei saadeta midagi, samuti mitte siis, kui raadio ei ole oma sagedust andnud. Saatmine ootab dekodeerimise ja edastuse lõppu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Saada Q65 ja JT65 dekodeeringud LiveCQ-sse (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -40106,6 +40201,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Taastab järgmisel käivitusel seaded, logi ja loendid täielikust koopiast.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Mitu QSO-d ja erinevat ruutu kasutatavas režiimis alates valitud kuupäevast.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42078,6 +42177,37 @@ NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded s�
     <message>
         <source>the settings cannot be written</source>
         <translation>seadeid ei saa kirjutada</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Kogu logi</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Ruute loetakse esimese 4 märgi järgi: JO32cg ja JO32 on sama ruut.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Näita loendurit</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Alates (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO-de ja ruutude loendur</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Alates praegusest</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Hakkab lugema sellest minutist, näiteks võistluse alguses</translation>
     </message>
 </context>
 </TS>

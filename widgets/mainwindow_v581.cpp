@@ -18,6 +18,7 @@ void MainWindow::nbmNoticesAddFoot ()
   auto * foot = findChild<QWidget *> (QStringLiteral ("nbmCompactFoot"));
   if (board && foot)
     board->addPlace (foot, QStringLiteral ("nbmFootPeriod"), {QStringLiteral ("nbmProfFootBtn")}, true);
+  nbmQsoCountAddFoot ();   // voce 818
 }
 
 // una volta, a viste costruite. In ogni vista l'avviso copre una scritta che c'e' gia': compatta la riga di stato, normale la

@@ -111,6 +111,7 @@ void MainWindow::nbmHoundAutoSetup ()
 
   nbmSuperFoxSetup ();   // voce 117: la casella SuperFox va subito sotto l'Hound automatico
   nbmDxpedSetup ();      // IC8TEM-Claude (16/12, voce 402): sottomenu Fox/Hound, sopra l'Hound automatico
+  nbmHoundFreqSetup ();  // IC8TEM-Claude (29/12, voce 817): avviso con l'Hound sulla frequenza di chiamata
 
   if (houndDemoAllowed ())
     QTimer::singleShot (4000, this, [this] {nbmHoundAutoDemo ();});
@@ -197,6 +198,7 @@ void MainWindow::nbmHoundAutoApply (HoundAuto::Action action, qint64 period)
       // voce 117: Hound SuperFox per un SuperFox, Hound classico per un Fox classico
       nbmSuperFoxSetMode (m_nbmHoundAuto.foxIsSuperFox ());
       ui->houndButton->setChecked (true);
+      nbmHoundFreqFoxHere ();   // voce 817
       // Preserve: la radio resta dove si sente il Fox (niente salto alla frequenza di lavoro)
       configureHound (true, ModeEntry::RetunePolicy::Preserve);
       if (m_nbmHoundAuto.foxFrequency () > 0) ui->RxFreqSpinBox->setValue (m_nbmHoundAuto.foxFrequency ());

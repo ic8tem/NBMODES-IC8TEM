@@ -3581,6 +3581,16 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>I QSO li firma TQSL e partono insieme, al massimo una volta ogni 30 minuti. Se non riesce compare un avviso e i QSO restano in coda</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avvisa se l&apos;Hound è sulla frequenza di chiamata FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound o SuperHound acceso con la radio sulla normale frequenza di chiamata FT8 (per esempio 14.074 MHz): un messaggio lo dice, una volta sola. Da solo non cambia niente.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24462,6 +24472,107 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Nessun programma di posta: manda il pacchetto a ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR su USB (numero di serie in File o DLL, vuoto = il primo trovato)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 e Mini su USB (numero di serie in File o DLL, vuoto = il primo trovato)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ su USB (numero di serie in File o DLL, vuoto = il primo trovato)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF su USB, solo ricezione (numero di serie in File o DLL, vuoto = il primo trovato)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF e altri; dispositivo in File o DLL, per esempio driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protocollo 1 (Hermes-Lite 2, ANAN, Red Pitaya; indirizzo IP in File o DLL, vuoto = ricerca automatica)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avvisa se l&apos;Hound è sulla frequenza di chiamata FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound o SuperHound acceso con la radio sulla normale frequenza di chiamata FT8 (per esempio 14.074 MHz): un messaggio lo dice, una volta sola. Da solo non cambia niente.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 sulla frequenza di chiamata FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 è acceso e la radio è su %2 MHz, la normale frequenza di chiamata FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Le DXpedition in modo Fox/Hound lavorano di solito su altre frequenze: controlla quella che hanno annunciato.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Vai a %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Spegni %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Non avvisare più</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Si riaccende dal menu DXpedition (Fox/Hound) o dalle Impostazioni</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Contatore dei QSO e dei quadrati…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 quadrato</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 quadrati</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Tutti i modi: %1 QSO, %2 quadrati</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Dal %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Tutto il log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>I quadrati si contano dai primi 4 caratteri: JO32cg e JO32 sono lo stesso quadrato.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Clic: data di partenza, acceso o spento</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -31577,6 +31688,14 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Frasi libere (come oggi, menu delle righe Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Manda le stazioni che decodifichi in Q65 (tutte le bande) e in JT65 (da 50 MHz in su) a livecq.n6nu.org, la pagina pubblica di N6NU con l’attività EME dal vivo.&lt;/p&gt;&lt;p&gt;Con ogni decodifica partono il tuo nominativo e locatore, il nominativo e il locatore ricevuti, la stazione chiamata, frequenza, modo, ora, dB e DT. Sul sito li vede chiunque.&lt;/p&gt;&lt;p&gt;Non parte nulla dalle registrazioni, né finché la radio non ha dato la sua frequenza. Gli invii aspettano la fine della decodifica e della trasmissione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Manda le decodifiche Q65 e JT65 a LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -36193,6 +36312,226 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: l&apos;I/Q è tornato.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 non va bene per questo NBMODES a %2 bit, perché è di un altro tipo: ne serve una copia a %2 bit (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 c&apos;è ma non funziona (%2): installala di nuovo (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 non trovata: arriva col programma del ricevitore (%2) e non è inclusa in NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>il ricevitore SDR è stato staccato o si è fermato: controlla il cavo USB, poi riapri la sorgente SDR</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>questo ricevitore ha un canale solo: per due polarizzazioni ne serve uno con due ingressi sullo stesso orologio</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>nessun %1 collegato</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>il ricevitore «%1» non è collegato (trovati: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 non si apre (%2): chiudi gli altri programmi che lo usano</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>oppure dagli il driver WinUSB col programma Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>oppure installa le sue regole udev, così lo può aprire un utente normale</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: il ricevitore non parte (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>il ricevitore non arriva a %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatico</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Ingresso HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automatico (diretto sotto 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Sintonizzatore</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Diretto, ramo I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Diretto, ramo Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Guadagno</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Spento</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Acceso</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Attenuatore</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Preamplificatore</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Guadagno FI</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Guadagno in banda base</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenna</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>la versione %1 di SoapySDR non va bene (serve la 0.7, la 0.8 o la 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES non alimenta mai l'antenna: togli l'opzione del bias-tee da «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>nessun campionamento utilizzabile</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR non apre «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR non trova ricevitori: controlla il cavo e che il suo modulo di SoapySDR sia installato</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: l&apos;indirizzo «%1» non si capisce (esempio: 192.168.1.20; vuoto = ricerca automatica)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>il ricevitore HPSDR a %1 usa il protocollo 2: a NBMODES serve il firmware col protocollo 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>nessun ricevitore HPSDR sulla rete locale: controlla che sia acceso o scrivi il suo indirizzo IP (il firewall può bloccare la ricerca)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>nessun ricevitore HPSDR risponde a %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 ha un ingresso d&apos;antenna solo: per due polarizzazioni ne serve uno con due (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>il ricevitore HPSDR a %1 è già usato da un altro programma (se non ce n'è nessuno, spegni e riaccendi il ricevitore)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 riceve da 0 a %2 MHz: con un transverter scrivi il suo oscillatore locale</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Guadagno LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: il ricevitore è tornato.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: il ricevitore a %1 non manda più niente (spento, o cavo di rete?). NBMODES continua a riprovare.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>ricevitore SDRplay col numero di serie %1 non trovato (collegati: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>per due polarizzazioni serve un RSPduo: questo SDRplay ha un sintonizzatore solo</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>i due canali dell&apos;RSPduo non sono allineati: riapri la sorgente SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antenna A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antenna B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antenna C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Sintonizzatore 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Sintonizzatore 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Riduzione del guadagno FI</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Passo di riduzione LNA (0 = guadagno massimo)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Ingresso d&apos;antenna</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>per due polarizzazioni serve una scheda audio con 4 canali d&apos;ingresso (I1 Q1 I2 Q2): «%1» non li accetta a %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Scheda audio I/Q: sui canali 3 e 4 non c&apos;è un segnale proprio. Per due polarizzazioni deve avere 4 ingressi veri</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -37358,6 +37697,70 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Questo ricevitore è troppo stretto per MAP65 e QMAP: scegline un altro.</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>vuoto = il primo trovato</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 e Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (solo ricezione)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Due antenne, una per ogni polarizzazione</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Per i ricevitori con due ingressi sullo stesso orologio: MAP65 decodifica le due polarizzazioni, QMAP quella scelta all&apos;apertura. Dopo averla cambiata chiudi e riapri i due programmi</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Dispositivo</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Numero di serie</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>DLL a 64 bit: NBMODES la apre col suo programma nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Usa la libreria %1 installata col ricevitore, a 32 o 64 bit come NBMODES. Chiudi gli altri programmi che lo usano.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Usa SoapySDR (per esempio quello di PothosSDR) e il modulo del tuo ricevitore. NBMODES riceve soltanto.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Questi ricevitori arrivano a 61 MHz: per questa banda scrivi qui sotto l&apos;oscillatore del transverter.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protocollo 1 sulla rete locale. NBMODES riceve soltanto e non manda mai in trasmissione. Chiudi gli altri programmi che lo usano.</translation>
     </message>
 </context>
 <context>
@@ -42849,6 +43252,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Rimette impostazioni, log e liste da una copia completa, al prossimo avvio.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Quanti QSO e quanti quadrati diversi nel modo in uso, da una data scelta da te.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -44288,6 +44695,37 @@ NBMODES adesso si chiude: riaprilo e le ritrovi. Quelle di adesso si conservano 
     <message>
         <source>the settings cannot be written</source>
         <translation>le impostazioni non si scrivono</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Tutto il log</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>I quadrati si contano dai primi 4 caratteri: JO32cg e JO32 sono lo stesso quadrato.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Mostra il contatore</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Dal (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Contatore dei QSO e dei quadrati</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Da adesso</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Comincia a contare da questo minuto, per esempio all’inizio di un contest</translation>
     </message>
 </context>
 </TS>

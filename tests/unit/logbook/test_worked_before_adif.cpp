@@ -134,6 +134,10 @@ private Q_SLOTS:
   void nbm_other_adif_appended_qso_counts_once ();
   void nbm_other_adif_append_choice ();
   void nbm_other_adif_bench ();
+  void nbm_qso_count_follows_the_log ();
+  void nbm_qso_count_ignores_other_programs_and_reset_date ();
+  void nbm_qso_count_logged_while_loading ();
+  void nbm_qso_count_bench ();
 
 private:
   QString data_directory () const;
@@ -2391,6 +2395,167 @@ void TestWorkedBeforeAdif::nbm_other_adif_append_choice ()
     QVERIFY (c.nbm_other_adif_append ("K1ABC").isEmpty ());      // spento e riacceso: non riparte da solo
   }
   settings.clear ();
+}
+
+// ---- IC8TEM-Claude (29/12, voce 818): contatore dei QSO e dei quadrati ----
+namespace
+{
+  QByteArray count_record (QByteArray const& call, QByteArray const& mode, QByteArray const& submode, QByteArray const& grid,
+                           QByteArray const& date, QByteArray const& time)
+  {
+    auto const field = [] (char const * name, QByteArray const& v) {
+        return v.isEmpty () ? QByteArray {} : "<" + QByteArray {name} + ":" + QByteArray::number (v.size ()) + ">" + v + " ";
+      };
+    return field ("call", call) + field ("gridsquare", grid) + field ("mode", mode) + field ("submode", submode) + field ("band", "20m")
+      + field ("qso_date", date) + field ("time_on", time);
+  }
+  nbm::qsocount::Count pair (int qsos, int grids) {return {qsos, grids};}
+}
+
+void TestWorkedBeforeAdif::nbm_qso_count_follows_the_log ()
+{
+  auto const own = QDir {data_directory ()}.filePath ("nbmodes_log.adi");
+  auto const rec = [] (char const * call, char const * mode, char const * sub, char const * grid, char const * date, char const * time) {
+      return count_record (call, mode, sub, grid, date, time) + "<eor>\n";
+    };
+  QVERIFY (put (own, "x\n<eoh>\n" + rec ("K1AAA", "FT8", "", "JO32cg", "20261201", "120000") + rec ("K1BBB", "FT8", "", "JO32", "20261229", "100000")
+                + rec ("K1CCC", "MFSK", "FT4", "JN70", "20261229", "100100") + rec ("K1DDD", "MFSK", "Q65", "", "20261229", "100200")
+                + rec ("K1EEE", "MFSK", "FT2", "JN71", "20261229", "100300") + rec ("K1FFF", "MFSK", "JTTY", "JN72", "20261229", "100400")));
+  WorkedBefore w {configuration_.get ()};
+  QVERIFY (!w.qso_count_ready ());
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QSignalSpy changed {&w, &WorkedBefore::qso_count_changed};
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 1, 5000);
+  w.set_source_poll_interval (0);
+  QVERIFY (w.qso_count_ready ());
+  QCOMPARE (changed.count (), 1);
+  QCOMPARE (w.qso_count ("FT8"), pair (2, 1));
+  QCOMPARE (w.qso_count ("FT4"), pair (1, 1));
+  QCOMPARE (w.qso_count ("Q65"), pair (1, 0));
+  QCOMPARE (w.qso_count ("FT2"), pair (1, 1));
+  QCOMPARE (w.qso_count ("JTTY"), pair (1, 1));
+  QCOMPARE (w.qso_count ("MFSK"), pair (0, 0));
+  QCOMPARE (w.qso_count (), pair (6, 4));
+  // la partenza scelta vale subito e resta dopo una rilettura
+  w.set_qso_count_start (nbm::qsocount::startSeconds (QDateTime {QDate {2026, 12, 29}, QTime {10, 0, 40}, Qt::UTC}));
+  QCOMPARE (w.qso_count ("FT8"), pair (1, 1));
+  // un QSO registrato si aggiunge da solo, col sottomodo
+  auto const adif = count_record ("K1GGG", "MFSK", "FT4", "JN71", "20261229", "110000");
+  QVERIFY (w.add ("K1GGG", "JN71", "20m", "FT4", adif));
+  QCOMPARE (changed.count (), 2);
+  QCOMPARE (w.qso_count ("FT4"), pair (2, 2));
+  QCOMPARE (loaded.count (), 1);   // senza rileggere il file
+  // stesso QSO registrato due volte: conta una volta
+  QVERIFY (w.add ("K1GGG", "JN71", "20m", "FT4", adif));
+  QCOMPARE (w.qso_count ("FT4"), pair (2, 2));
+  // aggiunto in coda da un altro NBMODES: si leggono solo i byte nuovi
+  QVERIFY (put (own, rec ("K1HHH", "FT8", "", "AA00", "20261229", "120000"), QIODevice::Append));
+  w.set_source_poll_interval (50);
+  QTRY_COMPARE_WITH_TIMEOUT (w.qso_count ("FT8"), pair (2, 2), 5000);
+  QCOMPARE (loaded.count (), 1);
+  w.set_source_poll_interval (0);
+  w.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 2, 5000);
+  QCOMPARE (w.qso_count ("FT8"), pair (2, 2));
+  QCOMPARE (w.qso_count ("FT4"), pair (2, 2));
+  // un QSO cancellato (la finestra Log riscrive il file e lo fa rileggere)
+  QVERIFY (put (own, "x\n<eoh>\n" + rec ("K1BBB", "FT8", "", "JO32", "20261229", "100000")));
+  w.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 3, 5000);
+  QCOMPARE (w.qso_count (), pair (1, 1));
+  QVERIFY (w.erase_log ());
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 4, 5000);
+  QCOMPARE (w.qso_count (), pair (0, 0));
+}
+
+void TestWorkedBeforeAdif::nbm_qso_count_ignores_other_programs_and_reset_date ()
+{
+  auto const own = QDir {data_directory ()}.filePath ("nbmodes_log.adi"), other = settings_dir_.filePath ("station.adi");
+  QVERIFY (put (own, other_record ("K1ABC") + other_record ("K1DEF", "130000", "<station_callsign:5>W9ZZZ ")));
+  QVERIFY (put (other, other_record ("W1XYZ")));
+  auto const ma = nbm::malog::folder (own);
+  QVERIFY (QDir {}.mkpath (ma));
+  auto const maFile = QDir {ma}.filePath ("ma.adi");
+  QVERIFY (put (maFile, other_record ("K2MMM", "140000")));
+  struct Restore
+  {
+    QString dir;
+    ~Restore ()
+    {
+      nbm::setWorkedFilter ({}, {});
+      nbm::setWorkedCutoffUtc ({});
+      QDir {dir}.removeRecursively ();
+    }
+  } const restore {ma};
+  nbm::setWorkedCutoffUtc (QDateTime {QDate {2026, 1, 1}, QTime {0, 0}, Qt::UTC});   // «gia' lavorato» azzerato
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 1, 5000);
+  w.set_source_poll_interval (0);
+  QVERIFY (!w.call_worked ("K1ABC", "FT8", "20M"));
+  QCOMPARE (w.qso_count ("FT8"), pair (3, 1));   // log + Multi Answer divisa, non l'ADIF dell'altro programma
+  nbm::setWorkedFilter ("K9AAA", {});            // solo il nominativo attuale
+  w.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 2, 5000);
+  QCOMPARE (w.qso_count ("FT8"), pair (2, 1));   // resta fuori quello di W9ZZZ
+}
+
+void TestWorkedBeforeAdif::nbm_qso_count_logged_while_loading ()
+{
+  auto const own = QDir {data_directory ()}.filePath ("nbmodes_log.adi");
+  QVERIFY (put (own, other_record ("K1ABC")));
+  WorkedBefore w {configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  auto const adif = count_record ("K1NEW", "FT8", "", "JN70", "20261229", "110000");
+  QVERIFY (w.add ("K1NEW", "JN70", "20m", "FT8", adif));   // la lettura e' in corso: puo' averlo visto o no
+  w.set_qso_count_start (nbm::qsocount::startSeconds (QDateTime {QDate {2026, 1, 1}, QTime {0, 0}, Qt::UTC}));
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 1, 5000);
+  QCOMPARE (w.qso_count ("FT8"), pair (1, 1));
+}
+
+// misura con un log grande: NBM_BENCH_ADIF=100000
+void TestWorkedBeforeAdif::nbm_qso_count_bench ()
+{
+  int const n = qEnvironmentVariableIntValue ("NBM_BENCH_ADIF");
+  if (n <= 0) QSKIP ("NBM_BENCH_ADIF non impostata");
+  char const * const modes[][2] {{"FT8", ""}, {"MFSK", "FT4"}, {"MFSK", "Q65"}, {"MSK144", ""}};
+  QByteArray text {"x\n<eoh>\n"};
+  QVector<QStringList> fields;
+  auto const day = QDate {2015, 1, 1};
+  for (int i = 0; i < n; ++i)
+    {
+      auto const call = "K" + QByteArray::number (i);
+      auto const * m = modes[i % 4];
+      auto const grid = QByteArray (1, char ('A' + i % 18)) + char ('A' + i / 18 % 18) + QByteArray::number (10 + i / 324 % 90);
+      auto const date = day.addDays (i / 25).toString ("yyyyMMdd").toLatin1 ();
+      auto const time = QTime {0, 0}.addSecs (i * 37 % 86400).toString ("hhmmss").toLatin1 ();
+      text += count_record (call, m[0], m[1], grid, date, time) + "<eor>\n";
+      fields << QStringList {call, "20m", m[0], m[1], date, time, grid};
+    }
+  QElapsedTimer t;
+  t.start ();
+  nbm::qsocount::Log log;
+  for (auto const& f : fields) log.push ({f[0], f[1], f[2], f[3], f[4], f[5], f[6]});   // tutto il lavoro in piu' della lettura
+  log.settle (0);
+  auto const built = t.nsecsElapsed ();
+  t.restart ();
+  log.setStart (nbm::qsocount::startSeconds (QDateTime {QDate {2016, 1, 1}, QTime {0, 0}, Qt::UTC}));
+  auto const restarted = t.nsecsElapsed ();
+  t.restart ();
+  for (int i = 0; i < 100; ++i) log.add ({"W9" + QString::number (i), "20m", "FT8", {}, "20261229", "120000", "JN70"});
+  auto const added = t.nsecsElapsed () / 100;
+  qInfo ("MISURA contatore: %d QSO, preparare, ordinare e contare %.1f ms, cambio di data %.2f ms, un QSO nuovo %.4f ms, memoria %.2f MB",
+         log.size (), built / 1e6, restarted / 1e6, added / 1e6, log.bytes () / 1048576.);
+  QVERIFY (put (QDir {data_directory ()}.filePath ("nbmodes_log.adi"), text));
+  for (int round = 0; round < 3; ++round)
+    {
+      t.restart ();
+      WorkedBefore w {configuration_.get ()};
+      QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+      QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 60000);
+      qInfo ("MISURA lettura completa del log: %lld ms", t.elapsed ());
+      QCOMPARE (w.qso_count ().qsos, n);
+    }
 }
 
 // IC8TEM-Claude (22/12, voce 560, IW1DQS): misura con l'ADIF di un altro programma da NBM_BENCH_ADIF QSO (es. 100000).

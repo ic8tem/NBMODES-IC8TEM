@@ -1322,6 +1322,15 @@ if (WSJT_ENABLE_TESTS AND (APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Linux"))
 endif ()
 
 find_package (Portaudio REQUIRED)
+# IC8TEM-Claude (29/12, voce 813, IC8TEM: «sia in map65, sia in qmap deve partire un popup»): fonte e polarizzazione, una volta
+# sola per i due programmi. MAP65 e' in C++14: qui serve il 17, percio' una libreria
+add_library (nbm_iq_source STATIC widgets/NbmIqSource.cpp widgets/NbmIqSource.hpp widgets/NbmIqPrograms.cpp)
+wsjt_enable_qt_automoc (nbm_iq_source)
+target_include_directories (nbm_iq_source PUBLIC ${CMAKE_SOURCE_DIR})
+target_link_libraries (nbm_iq_source Qt5::Widgets Qt5::Network)
+if (WIN32)
+  target_link_libraries (nbm_iq_source iphlpapi ws2_32)
+endif ()
 add_subdirectory (map65)
 if (TARGET map65)
   wsjt_enable_qt_automoc (map65)
@@ -1479,6 +1488,17 @@ if (WSJT_ENABLE_TESTS)
     TIMEOUT 120)
   if (WIN32)
     set_property (TEST test_wsjtx_radio_guard APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
+  # IC8TEM-Claude (29/12, voce 817): avviso con l'Hound sulla frequenza di chiamata, nel programma vero con la radio finta
+  add_test (NAME test_wsjtx_hound_freq
+    COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-HOUNDFREQ)
+  set_tests_properties (test_wsjtx_hound_freq PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_HOUNDFREQ_CHECK=${CMAKE_BINARY_DIR}/hound-freq.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_hound_freq"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 180)
+  if (WIN32)
+    set_property (TEST test_wsjtx_hound_freq APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
   # IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato resta saltato (Esc, Hound, modi, Multi Answer, ogni vista e tema) e
   # c'e' ancora al riavvio, con le stesse impostazioni

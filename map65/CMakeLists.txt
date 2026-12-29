@@ -92,6 +92,7 @@ target_include_directories(map65 PRIVATE
 
 # Link libraries (same on all platforms except libusb)
 target_link_libraries(map65 PRIVATE
+    nbm_iq_source
     wsjt_qt
     m65impl
     ${FFTW3_LIBRARIES}

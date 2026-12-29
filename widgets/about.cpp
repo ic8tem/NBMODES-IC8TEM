@@ -185,6 +185,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
       "Ermanno, IK3BNO &middot; Luca, IK5AEQ &middot; Simone, IZ0BTV &middot; Angelo, IK3JLT &middot; Francesco, IZ7AUH &middot; Carmelo, IT9RWB &middot; Maurizio, IU1MJS &middot; Claudio, IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ &middot; Gaetano, IK0LYL &middot; Gianni, IU8MHG &middot; Stefano, IK2JUG &middot; Salvo, IT9SVJ &middot; Oreste, IZ8EDJ &middot; Luca, IZ5MMT &middot; I2SVA &middot; Rick, DV6YDG &middot; Carlo, IZ1KGY &middot; Massimo, I5MZY &middot; Felipe, CE3SX &middot; Paolino, IK6BFH &middot; IK4ICZ &middot; Steffen, DD0VF &middot; Davide, IZ8ESX" + br
     // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
     + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br
+    // IC8TEM-Claude (29/12, voce 818): stessa scritta del titolo della finestra, gia' tradotta
+    + QCoreApplication::translate ("nbm::qsocount::Window", "QSO and grid counter") + ": PA1HD" + br
     // IC8TEM-Claude (17/12, IC8TEM: «multi answer slot è una idea uguale a quella di hristo lz2hv, scrivilo nei ringraziamenti e sul manuale»)
     + QCoreApplication::translate ("CAboutDlg", "Multi Answer with simultaneous slots: the same idea as") + " Hristo, LZ2HV (MSHV)" + br
     + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br

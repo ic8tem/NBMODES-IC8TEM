@@ -3424,6 +3424,16 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>Zveze QSO podpiše TQSL in se pošljejo skupaj, največ enkrat na 30 minut. Če ne uspe, se pokaže opozorilo, zveze QSO pa ostanejo v vrsti</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Opozori, če je Hound na klicni frekvenci FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound ali SuperHound je vklopljen, postaja pa je na običajni klicni frekvenci FT8 (na primer 14.074 MHz): sporočilo to pove enkrat. Samo ne spremeni ničesar.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22233,6 +22243,83 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Ni programa za e-pošto: pošljite paket na ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Opozori, če je Hound na klicni frekvenci FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound ali SuperHound je vklopljen, postaja pa je na običajni klicni frekvenci FT8 (na primer 14.074 MHz): sporočilo to pove enkrat. Samo ne spremeni ničesar.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 na klicni frekvenci FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 je vklopljen, postaja pa je na %2 MHz, običajni klicni frekvenci FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Odprave DX v načinu Fox/Hound običajno delajo na drugih frekvencah: preverite tisto, ki so jo napovedale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Pojdi na %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Izklopi %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Ne opozarjaj več</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Znova se vklopi v meniju Odprava DX (Fox/Hound) ali v Nastavitvah</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Števec zvez in polj…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 polje</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · polja: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Vsi načini: %1 QSO, polja: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Od %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Celoten dnevnik</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Polja se štejejo po prvih 4 znakih: JO32cg in JO32 sta isto polje.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klik: začetni datum, vklop ali izklop</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -28907,6 +28994,14 @@ Desni klik za vstavljanje in brisanje.</translation>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Prosta besedila (kot doslej, meni vrstic Tx)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pošilja postaje, ki jih dekodirate v Q65 (vsi pasovi) in JT65 (od 50 MHz navzgor), na livecq.n6nu.org, javno stran N6NU z aktivnostjo EME v živo.&lt;/p&gt;&lt;p&gt;Z vsakim dekodiranjem se pošljejo vaš klicni znak in lokator, sprejeti klicni znak in lokator, klicana postaja, frekvenca, način, čas, dB in DT. Na strani jih lahko vidi vsak.&lt;/p&gt;&lt;p&gt;Iz posnetkov se ne pošlje nič, prav tako ne, dokler radio ne sporoči svoje frekvence. Pošiljanje počaka na konec dekodiranja in oddajanja.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Pošlji dekodiranja Q65 in JT65 na LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -40046,6 +40141,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Ob naslednjem zagonu obnovi nastavitve, dnevnik in sezname iz popolne kopije.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Koliko zvez in različnih polj v uporabljenem načinu od datuma, ki ga izberete.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -41560,6 +41659,37 @@ NBMODES se zdaj zapre: znova ga odprite in nastavitve bodo tam. Trenutne nastavi
     <message>
         <source>the settings cannot be written</source>
         <translation>nastavitev ni mogoče zapisati</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Celoten dnevnik</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Polja se štejejo po prvih 4 znakih: JO32cg in JO32 sta isto polje.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Pokaži števec</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Števec zvez in polj</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Od zdaj</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Začne šteti od te minute, na primer ob začetku tekmovanja</translation>
     </message>
 </context>
 </TS>

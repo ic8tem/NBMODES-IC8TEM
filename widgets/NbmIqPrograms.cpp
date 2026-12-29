@@ -2,7 +2,10 @@
 // NBMODES-IC8TEM, voci 639-641: MAP65 e QMAP su questo PC, vedi NbmIqPrograms.hpp
 #include "NbmIqPrograms.hpp"
 
+#include <QDir>
+#include <QLockFile>
 #include <QProcess>
+#include <QStandardPaths>
 #if defined (Q_OS_WIN)
 #include <iterator>
 #include <vector>
@@ -113,6 +116,18 @@ namespace nbm
       Q_UNUSED (mapping);
       return false;
 #endif
+    }
+
+    QString startingFile (bool qmap)
+    {
+      return QDir {QDir::tempPath ()}.filePath (QStringLiteral ("nbmodes-%1%2-starting.lock").arg (qmap ? "qmap" : "map65", QStandardPaths::isTestModeEnabled () ? "-test" : ""));
+    }
+
+    bool starting (bool qmap)
+    {
+      QLockFile file {startingFile (qmap)};
+      file.setStaleLockTime (0);               // non scade: vale finche' vive il programma
+      return !file.tryLock (0) && file.error () == QLockFile::LockFailedError;
     }
 
     // Con QProcess::startDetached da solo il programma si tiene aperto tutto quello che eredita. Linux: la porta della radio, che

@@ -3426,6 +3426,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO पर TQSL हस्ताक्षर करता है और वे एक साथ भेजे जाते हैं, हर 30 मिनट में अधिकतम एक बार। विफल होने पर चेतावनी आती है और QSO कतार में रहते हैं</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound FT8 कॉलिंग आवृत्ति पर हो तो चेतावनी दें</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound या SuperHound चालू हो और रेडियो सामान्य FT8 कॉलिंग आवृत्ति पर हो (जैसे 14.074 MHz): एक संदेश एक बार बताता है। वह अपने आप कुछ नहीं बदलता।</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22809,6 +22819,83 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>कोई ई-मेल प्रोग्राम नहीं: पैकेज ic8tem@gmail.com पर भेजें</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound FT8 कॉलिंग आवृत्ति पर हो तो चेतावनी दें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound या SuperHound चालू हो और रेडियो सामान्य FT8 कॉलिंग आवृत्ति पर हो (जैसे 14.074 MHz): एक संदेश एक बार बताता है। वह अपने आप कुछ नहीं बदलता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 FT8 कॉलिंग आवृत्ति पर</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 चालू है और रेडियो %2 MHz पर है, जो सामान्य FT8 कॉलिंग आवृत्ति है।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound मोड वाले DXpedition आम तौर पर दूसरी आवृत्तियों पर काम करते हैं: उनकी घोषित आवृत्ति जाँचें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>%1 MHz पर जाएँ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 बंद करें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>फिर चेतावनी न दें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>DXpedition (Fox/Hound) मेनू या सेटिंग्स से फिर चालू करें</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO और ग्रिड काउंटर…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 ग्रिड</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 ग्रिड</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>सभी मोड: %1 QSO, %2 ग्रिड</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC से</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>पूरा लॉग</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>ग्रिड पहले 4 अक्षरों से गिने जाते हैं: JO32cg और JO32 एक ही ग्रिड हैं।</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>क्लिक: आरंभ तिथि, चालू या बंद</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29327,6 +29414,14 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>मुक्त पाठ वाक्यांश (आज की तरह, Tx पंक्तियों का मेन्यू)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;आप Q65 (सभी बैंड) और JT65 (50 MHz और ऊपर) में जो स्टेशन डिकोड करते हैं, उन्हें livecq.n6nu.org पर भेजता है, जो लाइव EME गतिविधि दिखाने वाला N6NU का सार्वजनिक पेज है।&lt;/p&gt;&lt;p&gt;हर डिकोड के साथ आपका कॉलसाइन और लोकेटर, प्राप्त कॉलसाइन और लोकेटर, बुलाया गया स्टेशन, आवृत्ति, मोड, समय, dB और DT भेजे जाते हैं। साइट पर इन्हें कोई भी देख सकता है।&lt;/p&gt;&lt;p&gt;रिकॉर्डिंग से कुछ नहीं भेजा जाता, और न तब जब तक रेडियो ने अपनी आवृत्ति न बताई हो। भेजना डिकोडिंग और ट्रांसमिशन के समाप्त होने की प्रतीक्षा करता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 और JT65 डिकोड LiveCQ (N6NU) को भेजें</translation>
     </message>
 </context>
 <context>
@@ -36756,6 +36851,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>अगली शुरुआत पर पूरी प्रति से सेटिंग, लॉग और सूचियाँ वापस रखता है।</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>उपयोग में मोड में कितने QSO और अलग-अलग ग्रिड, आपकी चुनी हुई तिथि से।</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41703,6 +41802,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>सेटिंग लिखी नहीं जा सकतीं</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>पूरा लॉग</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>ग्रिड पहले 4 अक्षरों से गिने जाते हैं: JO32cg और JO32 एक ही ग्रिड हैं।</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>काउंटर दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>से (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO और ग्रिड काउंटर</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>अभी से</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>इसी मिनट से गिनना शुरू करता है, जैसे किसी प्रतियोगिता की शुरुआत में</translation>
     </message>
 </context>
 </TS>
