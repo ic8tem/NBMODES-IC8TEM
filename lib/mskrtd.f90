@@ -7,6 +7,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
 
   use packjt77
   use nbm_mskavg, only: nbm_msk_single, nbm_msk_pick_call   ! NBMODES voce 9e, voce 96
+  use nbm_mskmobile   ! NBMODES voce 828
 
   parameter (NZ=7168)                !Block size
   parameter (NSPM=864)               !Number of samples per message frame
@@ -50,6 +51,12 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   integer k_nutc00,k_nsnrlast,k_nsnrlastswl
   real k_tsec0,k_pnoise
   logical k_pick
+! NBMODES voce 828: fase mobile, solo dove il decoder di oggi non trova niente
+  type(nbm_msk_frames) frames
+  character*37 fmsg,shown
+  real tshown,pnoise0
+  integer nfok
+  integer*8 nt0,nt1,nrate
  
   data first/.true./
   data iavpatterns/ &
@@ -58,11 +65,17 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
        1,1,1,1,1,0,0,0, &
        1,1,1,1,1,1,1,0/
   data xmc/2.0,4.5,2.5,3.5/     !Used to set time at center of averaging mask
+  save frames,shown,tshown
   save first,tsec0,nutc00,pnoise,cdat,msglast,msglastswl,     &
        nsnrlast,nsnrlastswl,nhasharray,recent_shmsgs
 !       nsnrlast,nsnrlastswl,nhasharray,recent_shmsgs,mycall13
 
+  call system_clock(nt0)
+  nbm_msk_mobile_line=0
+  frames%n=0
   if(first) then
+     shown=' '
+     tshown=-99.0
      tsec0=tsec
      nutc00=nutc0
      pnoise=-1.0
@@ -111,6 +124,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
     nsnrlast=-99
     nsnrlastswl=-99
     nutc00=nutc0
+    if(.not.k_pick) shown=' '   ! voce 828
   endif
   
   tframe=float(NSPM)/12000.0 
@@ -145,7 +159,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
 ! 3 frames along with 2- and 3-frame averages. 
   np=8*NSPM
   call msk144spd(cdat,np,ntol,ndecodesuccess,msgreceived,fc,fest,tdec,navg,ct, &
-                 softbits)
+                 softbits,frames)
   bshdecode=.false.
   if(ndecodesuccess.eq.0 .and. (bshmsg.or.bswl)) then
      call msk40spd(cdat,np,ntol,mycall,hiscall,bswl,nhasharray,      &
@@ -176,6 +190,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
      call msk144sync(cdat(1:8*NSPM),8,ntol,deltaf,iavmask,npeaks,fc,           &
           fest,npkloc,nsyncsuccess,xmax,c)
      if( nsyncsuccess .eq. 0 ) cycle
+     call nbm_msk_keep(frames,c,npkloc,xmax,fest,xmc(iavg)*tframe)   ! voce 828
 
      do ipk=1,npeaks
         do is=1,3   
@@ -195,6 +210,7 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
 
   msgreceived=' '
 
+  pnoise0=pnoise   ! voce 828
 ! no decode - update noise level used for calculating displayed snr.  
   if( pnoise .lt. 0 ) then         ! initialize noise level
      pnoise=pavg
@@ -202,6 +218,29 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
      pnoise=0.9*pnoise+0.1*pavg
   elseif( pavg .lt. pnoise ) then  ! and quick to fall
      pnoise=pavg
+  endif
+
+! IC8TEM-Claude (29/12, voce 828): il decoder di oggi ha finito e non ha trovato niente. Si riprovano le stesse trame con
+! la fase che puo' muoversi piano (lib/nbm_mskmobile.f90). Una riga in piu' non tocca niente di cio' che il decoder di oggi
+! usa al blocco dopo: rumore, doppioni, tabelle dei nominativi. Non parte in Veloce ne' durante l'addestramento, ne', nel
+! tempo reale, se il decoder di oggi ha gia' speso nbm_msk_mobile_ms nel blocco.
+  nbm_msk_mobile_spent=0.
+  call system_clock(nt1,nrate)
+  if(nbm_msk_mobile.ne.0 .and. ndepth.ne.1 .and. .not.btrain .and. frames%n.gt.0 .and.                &
+       (k_pick .or. (nt1-nt0)*1000.lt.int(nbm_msk_mobile_ms,8)*nrate)) then
+     call nbm_msk_mobile_decode(frames,fmsg,fest,tdec,nfok)
+! stesso messaggio gia' mostrato nei due blocchi prima (che si sovrappongono a questo): niente seconda riga
+     if(nfok.eq.1 .and. .not.k_pick .and. fmsg.eq.shown .and. abs(tsec-tshown).lt.0.7) nfok=0
+     if(nfok.eq.1) then
+        nsnr=0
+        if(pnoise0.gt.0.0 .and. pmax.gt.pnoise0) nsnr=nint(max(-8.0,min(24.0,10.0*log10(pmax/pnoise0-1.0))))
+        write(line,1021) nutc0,nsnr,tsec+tdec,nint(fest),' &  ',fmsg,char(0)
+        nbm_msk_mobile_line=1
+        if(.not.k_pick) then
+           shown=fmsg
+           tshown=tsec
+        endif
+     endif
   endif
   go to 999
 
@@ -237,6 +276,10 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
 ! sovrapposti dello stesso ping. tsec.lt.tsec0 gestisce l'inizio di un nuovo periodo.
   bflag=ndecodesuccess.eq.1 .and.                                              &
         (msgreceived.ne.msglast .or. nsnr.ne.nsnrlast .or. tsec.lt.tsec0)
+  if(ndecodesuccess.eq.1 .and. .not.k_pick) then   ! voce 828
+     shown=msgreceived
+     tshown=tsec
+  endif
   if(bflag) then
      msglast=msgreceived
      nsnrlast=nsnr

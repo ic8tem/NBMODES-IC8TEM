@@ -4565,6 +4565,13 @@ Con due decoder ogni riga in Attività di banda porta un segno vicino al pallino
 **(M)** = da MSHV, **(WM)** = da tutti e due (una riga sola, non due). I dB di MSHV sono riportati sulla scala di WSJT-X,
 così i numeri si confrontano.
 
+**Fase mobile** (dalla 1.18.0): in un ping la fase del segnale può scivolare mentre la trama arriva, per esempio quando la
+frequenza si sposta, e allora il decoder di WSJT-X non legge. Quando in un tratto non ha trovato niente, NBMODES riprova le
+stesse trame lasciando la fase libera di muoversi piano. È sempre attiva e solo in aggiunta: le righe di prima restano
+uguali; quelle in più hanno lo stesso segno **(W)** ed escono un secondo e mezzo dopo, solo se nessun altro decoder ha letto quel ping. Aiuta sui ping vicini alla soglia; su quelli forti non cambia nulla. Nel
+tempo reale non lavora con la profondità **Veloce** né con **Solo MSHV**, e si ferma da sola se il PC non tiene il passo: in
+questi casi resta nella lettura del ping, automatica o col clic.
+
 > **PC vecchi**: se le decodifiche arrivano tardi, prova **Solo MSHV** o **Solo WSJT-X**: un decoder solo lavora meno.
 
 ### Ricevere in un solo periodo
