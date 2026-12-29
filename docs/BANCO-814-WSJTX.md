@@ -8,10 +8,9 @@ installata. NBMODES è la 1.17.0 (`aaca4d23e`). I dati di Decodium vengono dalla
 - **FT8**: sui 40 periodi veri WS con tutti i motori trovava il 2% di righe in più di NBMODES con tutti i motori. **Perdevamo.**
 - **FT4**: WS trovava di più, e i segnali in ritardo oltre 1,1 s da noi non uscivano mai.
 - **Q65**: pari.
-- **Per la 1.18** ci sono due correzioni, tutte e due senza perdere nemmeno una riga nelle prove: FT4 è ora pari con WS, e in FT8
-  tornano righe buone che un filtro buttava via.
+- **Per la 1.18** ci sono tre correzioni. Due aggiungono righe senza perderne nelle prove: FT4 è ora pari con WS, e in FT8 tornano
+  righe buone che un filtro buttava via. La terza toglie dall'FT8 rapporti inventati, con il sì di IC8TEM.
 - **Costo**: WS usa circa 6 volte la CPU di NBMODES in FT8 e circa il doppio in FT4.
-- **Resta aperto**: a volte in FT8 scriviamo un rapporto inventato (vedi «Rapporti inventati»).
 
 ## I 40 periodi veri di FT8
 
@@ -111,17 +110,40 @@ trovate più tardi beta8 o MSHV. Tutti i mittenti compaiono almeno 5 volte nel r
 Sugli stessi 96 periodi di quella mattina il solo WS multithread ha 5078 righe, il nostro principale 5033 prima e 5058 dopo. **Resta
 avanti WS, di 20 righe (0,4%)**, ma dopo il principale NBMODES ha ancora beta8 e MSHV.
 
-## Rapporti inventati (non corretto)
+## Terza correzione: rapporti inventati in FT8
 
-**Fatti.** In 136 periodi veri, 7 volte lo stesso segnale ha due testi: noi un rapporto, WS `RR73`. Esempio delle 09:16:30: noi
-`YO9DEH R6OJ -21` (segnato `a9`), ma YO9DEH aveva già mandato `R-09` e subito dopo saluta con `73`. Queste righe vengono dal
-confronto con i messaggi del periodo prima. I due nominativi combaciano, il resto no: dopo i nominativi combaciano 10-13 simboli su 39,
-quanto esce per caso scegliendo il migliore fra 76 testi. Nelle righe chiaramente buone sono da 14 a 31.
+**Fatti.** Alcune righe si leggono confrontando il segnale con i messaggi possibili dopo quello del periodo prima. Il controllo che
+c'era contava tutti i simboli insieme: bastavano i nominativi giusti per farlo passare. Dopo i nominativi ci sono 39 simboli, e il
+migliore di 76 testi ne azzecca per caso 10-13. Esempio delle 09:16:30: `YO9DEH R6OJ -21`, quando R6OJ aveva già mandato `-12` e
+ricevuto `R-09`.
 
-**Ipotesi.** La stazione c'è davvero, ma il suo segnale si interrompe o è coperto, e il rapporto è tirato a indovinare. Anche il `RR73` di
-WS in quei casi non ha appoggio nei simboli, almeno in quelli visti dal nostro decoder: è solo più probabile.
+**Cosa cambia.** Con 13 simboli giusti o meno su 39, un rapporto letto così non si scrive se cambia quello già mandato, o se i
+nominativi si leggono bene (almeno 15 simboli su 19). Il segnale resta a disposizione degli altri lettori. `RRR`, `RR73`, `73` e i
+locatori non si toccano: una regola più larga avrebbe tolto anche righe che il seguito del QSO conferma.
 
-Si può correggere chiedendo più simboli giusti dopo i nominativi. Toglierebbe righe che oggi escono, quindi serve il sì di IC8TEM.
+| | periodi | righe prima | righe dopo | tolte | nuove |
+|---|---:|---:|---:|---:|---:|
+| i 40 periodi veri | 40 | 1095 | 1093 | 2 | 0 |
+| 24/12, mai usati per scegliere la regola | 162 | 2667 | 2663 | 6 | 2 |
+| 29/12, dalle 8:43 alle 9:43 | 240 | 12710 | 12704 | 10 | 4 |
+| banda affollata simulata | 30 | 979 | 979 | 0 | 0 |
+| solo rumore, 200 periodi, e 40 al contrario | 240 | 1 | 1 | 0 | 0 |
+
+«Prima» è il decoder con la seconda correzione. Sulle quattro serie simulate provate (-21 e -22 dB, evanescenza a -19 e -20 dB) non si
+perde niente rispetto alla 1.17.0.
+
+Le 18 righe tolte, controllate una per una con `tools/banco814/tolte.js`:
+
+- **11 erano sbagliate**: le smentisce il seguito del QSO o un'altra riga dello stesso segnale. Per esempio `OE2SWM DH1NGL -23`, mentre
+  DH1NGL stava chiamando OK2DOE.
+- **6 non si possono decidere**: `EX7CQ M0OVG R-03`, `EA4HTI G8CZW +04`, `G5MJF TF4WD R+03`, `IU8RFW YL3UR +03` e due volte
+  `HB3YGD E27TE R+04`. Qualcuna può essere stata giusta. TF4WD la scrive anche WS, che però usa lo stesso metodo.
+- **1 era probabilmente buona**: `R0WW G7EVY IO83`, persa di riflesso perché stava accanto a un segnale tolto. Nella 1.17.0 non c'era:
+  l'aveva portata la seconda correzione, che su quell'ora scende da 62 a 61 righe in più.
+
+Al loro posto escono 6 righe, fra cui `RW4HD EA1AHP RR73`, `YR0M F5OYA/P RR73`, `OE8DBK CT7BRV RR73` e `CQ F6FBI IN96`. **Resta un
+difetto**: YO9DEH ora riceve `-12`, cioè il rapporto di prima ripetuto, mentre dal QSO ci si aspetta `RR73`. Quando il testo è uguale a
+quello del periodo prima la regola non interviene.
 
 ## Costo
 
@@ -143,6 +165,9 @@ La memoria di picco non cambia: 25 MB in FT4 e 48 in FT8; WS 58 e 77.
 - **Le registrazioni vere sono poche**: 40 periodi FT8 per il confronto, 40 di FT4.
 - **Il guadagno FT4 è misurato su segnali simulati**: quanti ritardi oltre 1,1 s ci siano in aria non lo so.
 - **«WS completo» è una somma fatta da me** di due suoi modi: chi usa WS ne tiene acceso uno.
+- **La regola sui rapporti** l'ho scelta guardando i periodi del 29/12; i 162 del 24/12 la confermano, ma i casi sono pochi: 18 in
+  442 periodi.
+- **Il costo in CPU** è stato misurato prima della terza correzione, che aggiunge solo un conteggio di 58 simboli.
 - **La soglia di -20,5 dB** l'ho scelta guardando 202 periodi e poi verificata su altri 240. Con molti disturbi qualche riga falsa in più
   è possibile.
 - **La compilazione completa del programma non l'ho fatta**: ho ricompilato i file cambiati e collegato il solo decoder. Nove test fissi

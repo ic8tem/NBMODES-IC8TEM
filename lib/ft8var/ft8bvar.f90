@@ -738,6 +738,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 32   if(lsd) then
         if(iqso.eq.4 .and. .not.ldeepsync) go to 64
         call ft8sd1var(s8,itone,msgd,msg37,lft8sd,lcq,codec)
+        call nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)   ! voce 814
         if(lft8sd) then
            call retire_ft8_period_hint(period_hint)
            i3=1
@@ -752,6 +753,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 64      if(iqso.eq.4) then
            if(.not.lcq) then
               call ft8mf1var(s8,itone,msgd,msg37,lft8sd,nthr)
+              call nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)   ! voce 814
               if(lft8sd) then
                  call retire_ft8_period_hint(period_hint)
                  i3=1
@@ -2338,6 +2340,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
               if(lsd .and. isubp2.eq.3 .and. nbadcrc.eq.1 .and. srr.lt.7.0) then ! low DR setups shall not try FT8SDvar for strong signals
                  call ft8sdvar(s8,srr,itone,msgd,msg37,lft8sd,lcq,codec)
+                 call nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)   ! voce 814
                  if(lft8sd) then
                     call retire_ft8_period_hint(period_hint)
                     i3=1
@@ -3130,6 +3133,57 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   endif
   return
 end subroutine ft8bvar
+
+! IC8TEM-Claude (29/12, voce 814): rapporti inventati nelle righe lette coi modelli del periodo prima. Quando combaciano
+! solo i nominativi, il migliore di 76 testi azzecca per caso 10-13 simboli su 39 e usciva 'YO9DEH R6OJ -21' al posto della
+! chiusura del QSO. Con cosi' pochi simboli un rapporto non si scrive se cambia quello gia' mandato, o se i nominativi si
+! leggono bene (il resto dello stesso segnale dovrebbe leggersi uguale). RRR, RR73, 73 e i locatori non si toccano: dal
+! seguito dei QSO risultano giusti anche con pochi simboli. Il segnale va avanti e lo provano gli altri lettori.
+subroutine nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)
+  implicit none
+  real, intent(in) :: s8(0:7,79)
+  integer, intent(in) :: itone(79)
+  character(len=37), intent(in) :: msgd
+  character(len=37), intent(inout) :: msg37
+  logical(1), intent(in) :: lcq
+  logical(1), intent(inout) :: lft8sd
+  integer, parameter :: MAX_CHANCE=13,CLEAR_CALLS=15
+  integer :: i,ncalls,ntext,knew,kold
+
+  if(.not.lft8sd .or. lcq .or. msg37.eq.msgd) return
+  knew=report_kind(msg37)
+  if(knew.eq.0) return
+  ncalls=0
+  ntext=0
+  do i=8,72
+     if(i.ge.37 .and. i.le.43) cycle
+     if(maxloc(s8(0:7,i),1)-1 .ne. itone(i)) cycle
+     if(i.le.26) then                 ! simboli 8-26: i due nominativi
+        ncalls=ncalls+1
+     else
+        ntext=ntext+1
+     endif
+  enddo
+  if(ntext.gt.MAX_CHANCE) return
+  kold=report_kind(msgd)
+  if(knew.ne.kold .and. ncalls.lt.CLEAR_CALLS) return
+  lft8sd=.false.
+  msg37=''
+
+contains
+
+! 1 = rapporto ('-12'), 2 = rapporto con la R ('R-12'), 0 = altro
+  integer function report_kind(msg) result(kind_of)
+    character(len=37), intent(in) :: msg
+    integer :: k
+
+    kind_of=0
+    k=index(trim(msg),' ',back=.true.)
+    if(k.le.0 .or. k.gt.33) return
+    if(msg(k+1:k+1).eq.'+' .or. msg(k+1:k+1).eq.'-') kind_of=1
+    if(msg(k+1:k+2).eq.'R+' .or. msg(k+1:k+2).eq.'R-') kind_of=2
+  end function report_kind
+end subroutine nbm_check_text
 
 subroutine normalizebmetvar(bmet,n)
   real bmet(n)
