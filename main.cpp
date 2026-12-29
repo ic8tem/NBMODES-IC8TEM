@@ -1291,9 +1291,16 @@ int main(int argc, char *argv[])
           auto temp_name = parser.value (rig_option);
           if (!temp_name.isEmpty ())
             {
-              if (temp_name.contains (QRegularExpression {R"([\\/,])"}))
+              // IC8TEM-Claude (29/12, voce 825): su Windows anche  : * ? " < > |  (con «IC9700:1» il programma non partiva e
+              // non diceva perche')
+#if defined (Q_OS_WIN)
+              QRegularExpression const bad_name {R"RX([\\/,:*?"<>|])RX"};
+#else
+              QRegularExpression const bad_name {R"([\\/,])"};
+#endif
+              if (temp_name.contains (bad_name))
                 {
-                  std::cerr << "Invalid rig name - \\ & / not allowed" << std::endl;
+                  std::cerr << "Invalid rig name - these characters are not allowed: \\ / , : * ? \" < > |" << std::endl;
                   parser.showHelp (-1);
                 }
                 
@@ -1358,15 +1365,28 @@ int main(int argc, char *argv[])
               qint64 owner_pid = 0;
               auto const owner = busy == BusyLock::Ask ? probe_lock_owner (probe, probe_path, owner_pid)
                                                        : nbm::instance::LockOwner {};
+              // IC8TEM-Claude (29/12, voce 825, DK5EW): un'istanza con questo nome e' gia' aperta? Prima si scopriva dopo, con la
+              // finestra «could not lock its temporary instance file», e il nome proposto era sempre IC9700
+              auto const instance_open = [&temp, &a] (QString const& name) {
+                  auto const path = temp.absoluteFilePath (a.applicationName () + " - " + name + ".lock");
+                  if (!QFileInfo::exists (path)) return false;
+                  QLockFile lock {path};
+                  lock.setStaleLockTime (0);
+                  qint64 pid = 0;
+                  auto const holder = probe_lock_owner (lock, path, pid);
+                  // una copia appesa o in chiusura no: di quelle si occupa il blocco vero, piu' avanti
+                  return nbm::instance::LockVerdict::Running == nbm::instance::judge (holder);
+                };
               QInputDialog second;
               second.setWindowTitle (NBM_APP_LABEL);
-              second.setLabelText (
+              auto const explain =
                   a.translate ("main", "%1 is already open.\n\n"
                                        "To use another radio at the same time, give this instance a name "
                                        "(e.g. IC9700). It starts with a copy of your settings, without the radio: "
                                        "choose its radio in Settings › Radio. Next time you can start it directly "
-                                       "with  -r <name>.").arg (NBM_APP_LABEL) + no_window_hint (owner, owner_pid));
-              second.setTextValue ("IC9700");
+                                       "with  -r <name>.").arg (NBM_APP_LABEL) + no_window_hint (owner, owner_pid);
+              second.setLabelText (explain);
+              second.setTextValue (instance_open ("IC9700") ? QString {} : QString {"IC9700"});
               // voce 652, terza revisione: la scritta di QInputDialog non va a capo: su uno schermo piccolo la fine delle righe
               // (che cosa fare se non si vede nessuna finestra) e i pulsanti restavano fuori
               if (auto * label = second.findChild<QLabel *> ())
@@ -1374,10 +1394,21 @@ int main(int argc, char *argv[])
                   label->setWordWrap (true);
                   label->setMinimumWidth (label->fontMetrics ().averageCharWidth () * 85);
                 }
-              bool const ok = QDialog::Accepted == second.exec ();
-              auto const name = second.textValue ().trimmed ();
-              if (!ok || name.isEmpty () || name.contains (QRegularExpression {R"([\\/,])"}))
-                return 0;
+              QString name;
+              // voce 825: un nome che non va si dice e si riscrive; prima il programma usciva in silenzio
+              for (;;)
+                {
+                  if (QDialog::Accepted != second.exec ()) return 0;
+                  name = second.textValue ().trimmed ();
+                  auto why = nbm::instance::secondInstanceNameProblem (name);
+                  if (why.isEmpty ()) why = nbm::instance::secondInstanceNameProblem (name, instance_open (name));
+                  if (why.isEmpty ()) break;
+                  second.setLabelText ((why == "name" ? a.translate ("main", "Enter a name.")
+                                        : why == "used" ? a.translate ("main", "%1 is already open with this name: choose another one.").arg (NBM_APP_LABEL)
+                                        : a.translate ("main", "The name cannot contain \\ / , : * ? \" < > | or end with a dot."))
+                                       + "\n\n" + explain);
+                  second.adjustSize ();
+                }
               // voce 479: la seconda istanza nuova parte dalle impostazioni della principale (senza la radio), non da un
               // .ini vuoto che sembra un primo avvio
               QDir const cfg {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};

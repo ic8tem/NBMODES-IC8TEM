@@ -3437,6 +3437,14 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound arba SuperHound įjungtas, o radijas yra įprastame FT8 šaukimo dažnyje (pavyzdžiui, 14.074 MHz): pranešimas tai pasako vieną kartą. Pats jis nieko nekeičia.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>iki</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW naudotojais laikomi šaukiniai, kurių paskutinis įkėlimas į LoTW yra ne vėlesnis nei ši data (dienų laukas nepaisomas). Su būsima data, pvz., 01/01/2030, tinka kiekvienas LoTW sąrašo šaukinys, net su senais įkėlimais. Kartu su «arba nuo»: tik įkėlimai tarp dviejų datų.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22899,6 +22907,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>Spustelėjimas: pradžios data, įjungta arba išjungta</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API raktas…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatiškai: NBMODES pati randa tvarkyklę; Failas arba DLL gali likti tuščias)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW parinktys…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24456,18 +24480,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: per daug naudotojų, visi kanalai užimti; naujas bandymas po 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: per daug naudotojų, visi kanalai užimti</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: slaptažodis atmestas arba be slaptažodžio nėra laisvo kanalo (pwd= „File“ arba „DLL“); naujas bandymas po 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: slaptažodis atmestas arba be slaptažodžio nėra laisvo kanalo (pwd= „File“ arba „DLL“)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: imtuvas neveikia arba atnaujinamas; naujas bandymas po 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: imtuvas neveikia arba atnaujinamas</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24476,8 +24500,33 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: pasiekta imtuvo laiko riba (%1); naujas bandymas po 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: pasiekta imtuvo laiko riba (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: imtuvas nutraukė ryšį neatsiuntęs duomenų, galbūt jūsų adresas užblokuotas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: imtuvas nutraukė ryšį</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: nėra ryšio, bandymų: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: pasiekta imtuvo dienos riba (%1 min). NBMODES sustoja: bandykite rytoj, dėl per daug bandymų jūsų adresas gali būti užblokuotas.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES pats nebebando: paspauskite OK lange Failas › SDR priėmimo šaltinis.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31627,6 +31676,14 @@ PTT veikia per CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>tai «Test mode» prieigos raktas, niekas neįrašoma: sukurkite įprastą</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ atmetė raktą (%1). Reikia API rakto, esančio qrz.com skiltyje My Logbook, Settings, o ne slaptažodžio. QRZ priima QSO tik su mokama XML prenumerata</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Jei praradote prieigos raktą ar API raktą, sukurkite naują clublog.org ir įrašykite jį į «Club Log prieigos raktas…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33834,8 +33891,20 @@ Atskirai: jie patenka tik į atskirą ADIF failą, po vieną kiekvienam Multi An
         <translation>Windows nemato IC-7610 [USB 2] prievade: įjunkite radiją ir jo [USB 2] prievadą junkite tiesiogiai prie kompiuterio USB 3 prievado, be šakotuvo.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows mato IC-7610 [USB 2] prievade, bet neturi jam tvarkyklės. Išjunkite radiją, atjunkite [USB 2] kabelį, įdiekite Icom USB I/Q paketą (setup64.exe arba setup32.exe 32 bitų Windows, NBMODES aplanke drivers\icom-ic7610-usb-iq), vėl prijunkite kabelį ir įjunkite radiją.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>trūksta IC-7610 tvarkyklės: išjunkite radiją, atjunkite [USB 2] kabelį, paleiskite %1 NBMODES aplanke drivers\icom-ic7610-usb-iq ir vėl prijunkite kabelį.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>trūksta ExtIO_IC7610.dll: išjunkite radiją, paleiskite %1 NBMODES aplanke drivers\icom-ic7610-usb-iq ir įjunkite radiją.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 prijungtas, bet neduoda I/Q: uždarykite HDSDR ir visas kitas jį naudojančias programas, tada išjunkite ir įjunkite radiją.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>radijas neatsako (CAT), o nežinant jo dažnio ExtIO DLL jį perstumtų: patikrinkite radijo ryšį ir vėl atidarykite SDR šaltinį.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35051,6 +35120,77 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Su IC-7610 centras yra radijo pagrindinis diapazonas, diskretizavimo dažnis fiksuotas: nustatykite radiją netoli jų arba pašalinkite iš sąrašo.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 arba QMAP naudoja imtuvą ir laiko jo centrą: uždarykite juos arba pašalinkite šiuos kanalus iš sąrašo.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Centras seka priėmimą: suderinkite jį arti jų arba pašalinkite juos iš sąrašo.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Imtuvą užėmė MAP65 arba QMAP: čia nieko nepriimama. Norėdami klausytis čia, juos uždarykite.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Imtuvas yra už konverterio (transverterio poslinkis %1 MHz): HF dažniai būtų klaidingi, todėl čia nieko nepriimama. Su HF antena nustatykite poslinkį 0 ties Failas › SDR priėmimo šaltinis ir išjunkite QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Tas pats imtuvas naudojamas priėmimui su %1 MHz transverterio poslinkiu, čia jis yra %2 MHz: čia nieko nepriimama. Suvienodinkite juos arba nustokite priimti iš SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q seka radiją, kuris yra ties %1 MHz: čia nieko nepriimama. Suderinkite radiją į šios kortelės juostą; transverteris įrašomas ties Nustatymai › Dažniai.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>kitai kortelei: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radijas yra už transverterio: įrašykite čia jo poslinkį ir spauskite Taikyti.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Imtuvas priskirtas MAP65 arba QMAP, bet jų niekas nepasiekia: priežastį rodo jų langas.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF ir 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ir aukščiau, su transverteriu</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Klauso tik atidaryta kortelė. Kiekviena išlaiko savo kanalus ir režimus</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Tik šiai kortelei, pavyzdžiui, 116 MHz iš 144 į 28 MHz. 0 = be transverterio. Tada spauskite Taikyti</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 arba QMAP priima iš %1, centras %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 ir QMAP nepriima iš NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transverterio poslinkis (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP iš SDR…</translation>
     </message>
 </context>
 <context>
@@ -36860,6 +37000,18 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Kiek QSO ir skirtingų kvadratų naudojamu režimu nuo jūsų pasirinktos datos.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Kas girdimas Q65 ir JT65 jūsų ruože, iš N6NU svetainės LiveCQ.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Įrašyti arba pakeisti savo QRZ.com žurnalo raktą.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Atveria nustatymus, kas laikomas LoTW naudotoju: dienos, nuo, iki.</translation>
     </message>
 </context>
 <context>
@@ -39836,6 +39988,14 @@ Skiriamasis skaitmuo + mano priesaga = %SO   Skiriamasis skaitmuo + jo priesaga 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Šis imtuvas MAP65 ir QMAP per siauras: pasirinkite kitą.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatiškai)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Atverti MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>
@@ -41840,6 +42000,189 @@ Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikarto
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Pradeda skaičiuoti nuo šios minutės, pavyzdžiui, varžybų pradžioje</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Skaityti iš svetainės kartą per minutę</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Klausia livecq.n6nu.org, kas per pastarąją valandą girdėta naudojamame ruože. Tik kol šis langas atidarytas, niekada dekoduojant ar perduodant. Jūsų šaukinys nesiunčiamas.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Šaukinys</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokatorius</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Režimas</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Pranešimas</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Girdėjo</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dukart spustelėkite: DX šaukinys, lokatorius ir dažnis. Režimas ir periodas lieka jūsų, TX niekada neįsijungia.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Skaitymas išjungtas.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Svetainė neapima šio ruožo.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Laukiama svetainės…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Atnaujinta %1 UTC, ruožas %2 MHz: %3 pranešimai per pastarąją valandą.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Svetainė neatsako. Kitas bandymas %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>TD</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Apverstas spektras</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antena arba transverteris</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Radijo TD išėjimas</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>To išėjimo tarpinis dažnis iš radijo vadovo: pavyzdžiui, 8.215 arba 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Kai kurių radijų TD spektras yra veidrodinis: pažymėkite, jei stotis, kurios dažnis kyla, matoma leidžiantis</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Imtuvas prijungtas prie</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Įrašykite radijo TD.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Imtuvas lieka ties TD, o dažnis seka radiją. Kur eina kabelis ir ar spektras apverstas, nuskaityti negalima: patikrinkite su stotimi, kurios dažnį žinote.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Šis imtuvas derina patį radiją, todėl jis nėra ties jo TD: pasirinkite anteną.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Imtuvas yra ties %1 ir nepasiekia TD, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Radijas neatsako (CAT): naudojamas paskutinis žinomas dažnis, kuris gali būti klaidingas.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Radijo dažnis yra įrašytas ranka: pakeiskite jį derindami. Su NBMODES CAT jis seka pats.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Imtuvas nepraneša savo dažnio: patikrinti negalima.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Patikrinta: imtuvas yra ties %1 ir apima TD.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Tuo metu NBMODES priėmimas iš SDR išjungtas.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Jūsų perdavimų nematyti, todėl jie nenutildomi.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Priimama tik tai, kas praeina pro radijo filtrus.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Radijas atsako ir yra sekamas.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Radijo dažnis</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Imtuvo adresas (Failas arba DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Mėgstamas: lieka sąrašo viršuje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Pašalina šį imtuvą iš sąrašo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Viešas sąrašas…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Naršyklėje atveria viešą KiwiSDR imtuvų sąrašą. Pasirinkite vieną, nukopijuokite jo puslapio adresą, uždarykite puslapį (jis užima vietą) ir įklijuokite adresą čia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Įklijuokite KiwiSDR tinklalapio adresą tokį, koks jis yra. Dažnis yra NBMODES dažnis: be radijo stoties diapazoną pasirinkite pagrindiniame lange.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Naudoti ir mėgstami imtuvai</translation>
     </message>
 </context>
 </TS>

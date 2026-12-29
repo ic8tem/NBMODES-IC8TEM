@@ -1,0 +1,33 @@
+# Voce 834: rilettura del codice riga per riga e ottimizzazioni
+
+IC8TEM, 29/12/2026: «DOPO LA 833 serve una ottimizzazione del codice: potresti leggerlo riga per riga e valutare se si possano fare
+ottimizzazioni, al costo di fare prove in locale. poi dopo questo provare le ottimizzazioni CPU GPU RAM».
+
+**Quando.** Dopo l'unione della 833 e delle altre voci già aperte per la 1.18: altrimenti si rilegge codice che sta cambiando.
+
+## 1. Prima: la misura di partenza
+Copia dell'eseguibile della 1.18 senza ottimizzazioni. Stesse registrazioni, stesse viste, PC libero, almeno tre giri: CPU per
+periodo (FT8 affollato, FT4, Q65, MSK144), CPU a riposo e in ricezione, RAM in uso e impegnata dopo avvio e dopo un'ora, GPU, tempo
+di avvio, risveglio dei timer. Anche con due soli core assegnati, per avvicinarsi ai PC vecchi.
+
+## 2. La lettura
+Circa 144.000 righe nostre, più i decoder FT8 e FT4 che usiamo (circa 21.000 in `lib/ft8var` e `lib/ft8`). Un blocco alla volta, segnando
+in un elenco i file letti, così si vede che cosa manca. Prima le parti che girano sempre:
+1. decoder e percorso delle righe decodificate;
+2. audio, SDR, banda larga;
+3. cascata, mappe, tabelle, ridisegni;
+4. timer, rete, registri, file scritti spesso;
+5. finestre aperte di rado, impostazioni.
+
+Non si leggono librerie di terzi e prove. Prima di proporre, guardare `OTTIMIZZAZIONI.md` e gli studi 462, 481, 487, 490 e 542: le strade
+già provate e scartate non si rifanno.
+
+## 3. Regole
+- Ogni proposta ha file e riga, il guadagno atteso e il rischio. Si fa solo se la misura lo conferma; se no si toglie.
+- Nessuna decodifica persa: le righe prima e dopo devono essere le stesse sulle registrazioni di prova, e i test fissi verdi.
+- Una modifica per commit, così si può togliere da sola. Niente riscritture per gusto.
+- Contano il PC con Windows 7, 4 GB e 2 core, non il PC di sviluppo. Niente MSHV spento, niente funzioni ridotte.
+
+## 4. Dopo: CPU, GPU e RAM
+Stessa misura del punto 1 sull'eseguibile ottimizzato. Tabella prima e dopo in `OTTIMIZZAZIONI.md` e nella pagina del sito, compreso
+quello che non è migliorato.

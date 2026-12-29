@@ -60,6 +60,7 @@ namespace iqchain
     int loseEvery {0};                 // un pacchetto perso ogni tanti
     double netFrom {-1}, netTo {-1};   // rete muta (s)
     double stopFrom {-1}, stopTo {-1}; // ricevitore fermo, come durante la propria trasmissione (s)
+    double moveAt {0};                 // voce 821: prima (s) il centro dichiarato era 30 kHz piu' giu'
 
     double centerIf () const
     {

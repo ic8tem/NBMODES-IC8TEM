@@ -166,6 +166,14 @@ void MainWindow::nbmHoundFreqOpen ()
 // Prova nel programma vero, senza schermo e con la radio finta: solo con NBM_TEST_GUI
 void MainWindow::nbmHoundFreqCheck (QString const& file)
 {
+  // IC8TEM-Claude (29/12, voce 821): a PC carico la radio finta parte tardi; si comincia quando risponde (al massimo 40 s)
+  static int waits = 0;
+  if (m_operatingFrequency.rx () != 14074000 && waits++ < 80)
+    {
+      requestNominalFrequencyChange (14074000, FrequencyRequestOrigin::User);
+      QTimer::singleShot (500, this, [this, file] {nbmHoundFreqCheck (file);});
+      return;
+    }
   using Choice = nbm::dxped::Choice;
   auto lines = std::make_shared<QStringList> ();
   auto errors = std::make_shared<int> (0);
@@ -208,9 +216,11 @@ void MainWindow::nbmHoundFreqCheck (QString const& file)
       check (QStringLiteral ("non copre Halt TX"), box && ui->stopTxButton->isVisible () && !box->frameGeometry ().intersects (halt));
       if (box)
         {
+          // IC8TEM-Claude (29/12, voce 821): con la radio finta partita tardi il pulsante manca, la prova deve dirlo e non arrestarsi
+          auto * goButton = box->findChild<QPushButton *> (QStringLiteral ("nbmHoundFreqGo"));
           nbmHoundFreqRefresh (true);
           check (QStringLiteral ("in TX i pulsanti che sarebbero rifiutati sono grigi, OK no"),
-                 !box->findChild<QPushButton *> (QStringLiteral ("nbmHoundFreqGo"))->isEnabled ()
+                 goButton && !goButton->isEnabled ()
                  && !box->findChild<QPushButton *> (QStringLiteral ("nbmHoundFreqOff"))->isEnabled () && box->button (QMessageBox::Ok)->isEnabled ());
           nbmHoundFreqRefresh (false);
           m_auto = true;

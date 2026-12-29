@@ -6,9 +6,9 @@ subroutine qmapa(dd,ss,savg,newdat,nutc,fcenter,ntol,nfa,nfb,         &
 !  Processes timf2 data received from Linrad to find and decode Q65 signals.
 
   use timer_module, only: timer
-  use qmap_decode_ipc, only: ndecodes, ncand2
+  use qmap_decode_ipc, only: ndecodes, ncand2, max_decode_rows
   use qmap_candidates_mod, only: candidate, getcand2
-  use qmap_params, only: nrate_active, nfft_active, nsmax_active
+  use qmap_params, only: nrate_active, nfft_active, nsmax_active, narrow_pass, narrow_now
 
   type good_decode
      real :: f            !Freq of sync tone, 0 to sample rate (kHz span)
@@ -27,6 +27,7 @@ subroutine qmapa(dd,ss,savg,newdat,nutc,fcenter,ntol,nfa,nfb,         &
   type(candidate) :: cand(MAX_CANDIDATES)
   type(good_decode) found(MAX_CANDIDATES)
   character*20 datetime
+  logical unread(MAX_CANDIDATES)     !voce 822: provati e non letti
   save
 
   tsec0=sec_midn()
@@ -64,6 +65,7 @@ subroutine qmapa(dd,ss,savg,newdat,nutc,fcenter,ntol,nfa,nfb,         &
      fqso=fselected
   endif
 
+  unread=.false.
   do icand=1,ncand2                        !Attempt to decode each candidate
      tsec=sec_midn() - tsec0
      if(ndiskdat.eq.0) then
@@ -97,6 +99,7 @@ subroutine qmapa(dd,ss,savg,newdat,nutc,fcenter,ntol,nfa,nfb,         &
           nkhz_center,newdat,nagain,bClickDecode,max_drift,offset,         &
           ndepth,datetime,nCFOM,ndop00,nhsym,idec)
      call timer('q65b    ',1)
+     unread(icand)=idec.lt.0
      if(bClickDecode .and. idec.ge.0) exit
      if(idec.ge.0) then
         ! Save some details on good decodes, to avoid duplicated effort
@@ -105,6 +108,47 @@ subroutine qmapa(dd,ss,savg,newdat,nutc,fcenter,ntol,nfa,nfb,         &
         found(ndecodes)%iseq=iseq
      end if
 10   continue
+  enddo  ! icand
+
+! IC8TEM-Claude (29/12, voce 822): secondo giro con le larghezze strette, che in C, D ed E il giro normale non prova. Parte
+! solo quando tutti i candidati hanno avuto il loro turno, e solo alla loro ultima chiamata del minuto: cosi' non toglie
+! tempo ne' posto a niente di quello che QMAP legge gia'
+  if(.not.narrow_pass .or. nagain.ge.2) return
+  if(bClickDecode .and. idec.ge.0) return
+  do icand=1,ncand2
+     if(.not.unread(icand)) cycle
+     f0=cand(icand)%f
+     ntrperiod=cand(icand)%ntrperiod
+     iseq=cand(icand)%iseq
+     mode_q65_tmp=mode_q65
+     if(ntrperiod.eq.30) mode_q65_tmp=max(1,mode_q65-1)
+     if(mode_q65_tmp.lt.3) cycle           !A e B le provano gia'
+     if(nagain.eq.0) then
+        nlast=390
+        if(ntrperiod.eq.30 .and. iseq.eq.0) nlast=200
+        if(nhsym.ne.nlast) cycle
+        tsec=sec_midn() - tsec0
+        if(nhsym.eq.200 .and. (tsec.gt.6.0 .or. ndecodes.ge.max_decode_rows/2)) exit
+        if(nhsym.eq.390 .and. (tsec.gt.10.0 .or. ndecodes.ge.max_decode_rows)) exit
+        if(any(abs(f0-found(1:ndecodes)%f).lt.0.005 .and. found(1:ndecodes)%ntrperiod.eq.ntrperiod  &
+             .and. found(1:ndecodes)%iseq.eq.iseq)) cycle
+     endif
+     ikhz=nint(f0+nkhz_center-real(nhalf)-1.27046)
+     idec=-1
+     narrow_now=.true.
+     call timer('q65b    ',0)
+     call q65b(nutc,nqd,fcenter,nfcal,nfsample,ikhz,mousedf,ntol,           &
+          ntrperiod,iseq,mycall,hiscall,hisgrid,mode_q65_tmp,f0,fqso,       &
+          nkhz_center,newdat,nagain,bClickDecode,max_drift,offset,         &
+          ndepth,datetime,nCFOM,ndop00,nhsym,idec)
+     call timer('q65b    ',1)
+     narrow_now=.false.
+     if(bClickDecode .and. idec.ge.0) exit
+     if(idec.ge.0) then
+        found(ndecodes)%f=f0
+        found(ndecodes)%ntrperiod=ntrperiod
+        found(ndecodes)%iseq=iseq
+     endif
   enddo  ! icand
 
   return

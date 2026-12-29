@@ -16,6 +16,7 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QLibrary>
+#include <QSet>
 #include <QTemporaryDir>
 #include <QUdpSocket>
 #include <QtTest>
@@ -23,6 +24,7 @@
 #include <boost/log/core.hpp>
 #include <boost/log/utility/setup/console.hpp>
 
+#include <algorithm>
 #include <cmath>
 #include <complex>
 #include <cstring>
@@ -164,12 +166,13 @@ private Q_SLOTS:
     FakeTciServer server {quint32 (rate), 20300.0};
     server.dds0 = 144125700.0;
     QVERIFY (server.listen ());
-    Program qmap, map65;
-    QVERIFY (qmap.open () && map65.open ());
+    Program qmap, map65, mskmap;                // la terza porta: MSKMAP, voce 820
+    QVERIFY (qmap.open () && map65.open () && mskmap.open ());
     Status status;
     nbm::SdrAudioInput sdr;
     watch (sdr, status);
     auto c = output (qmap, map65);
+    c["iqOutPort3"] = mskmap.socket.localPort ();
     c["backend"] = "tci";
     c["tciControl"] = server.address ();
     c["tciControlRx"] = 0;
@@ -180,10 +183,10 @@ private Q_SLOTS:
     QElapsedTimer clock;
     sdr.setConfig (c);
     sdr.startSecondOnly ();
-    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000), 20000);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000) && mskmap.heard (96000), 20000);
     clock.start ();
     qint64 const from = qmap.samples;
-    for (auto * p : {&qmap, &map65})
+    for (auto * p : {&qmap, &map65, &mskmap})
       {
         QCOMPARE (p->centerMHz, 144.125);
         QVERIFY2 (std::abs (p->toneRf () - 144146000.0) < 2, qPrintable (QString::number (p->toneRf (), 'f', 1)));
@@ -537,6 +540,160 @@ private Q_SLOTS:
     QVERIFY2 (qmap.almostNoneLost (), qPrintable (QString::number (qmap.lost)));
   }
 
+  // IC8TEM-Claude (29/12, voce 821, IC8TEM: «dove c'è la IF della radio come panadapter, evidentemente lo stesso si muoverà con la
+  // sintonia della radio: non creiamo imbarazzi, ma seguiamo senza fare intoppi»): l'SDR sta sulla IF (7,100 MHz) e non si muove mai;
+  // la portante finta, 26 kHz sotto la IF, e' una stazione 26 kHz sotto la radio, o sopra se lo spettro e' invertito
+  void extioOnTheIf_data ()
+  {
+    QTest::addColumn<QString> ("dll");
+    QTest::addColumn<bool> ("inverted");
+    QTest::newRow ("32 bit") << QStringLiteral (FINTA32_DLL) << false;
+    QTest::newRow ("64 bit, invertito") << QStringLiteral (FINTA64_DLL) << true;
+  }
+
+  void extioOnTheIf ()
+  {
+    QFETCH (QString, dll);
+    QFETCH (bool, inverted);
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    QList<int> items;
+    qint64 up = 0;
+    int closed = 0;
+    QList<double> asked;
+    QStringList warnings;
+    QSet<double> centres;
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    connect (&sdr, &nbm::SdrAudioInput::iqOutStatus, this, [&] (int state, QString, double, double center) {
+        if (state == nbm::SdrAudioInput::IqOutSending) centres << center;
+        else if (state == nbm::SdrAudioInput::IqOutOutOfBand || (state == nbm::SdrAudioInput::IqOutOff && !centres.isEmpty ())) ++closed;
+      });
+    connect (&sdr, &nbm::SdrAudioInput::iqOutTap, [&] (QList<int> list) {items = list;});
+    connect (&sdr, &nbm::SdrAudioInput::sdrStats, [&] (QString, double, double, bool, qint64, int, int, qint64 ms) {up = ms;});
+    connect (&sdr, &nbm::SdrAudioInput::centerAsked, [&] (double hz) {asked << hz;});
+    connect (&sdr, &nbm::SdrAudioInput::sdrWarning, [&] (QString t) {warnings << t;});
+    connect (&sdr, &nbm::SdrAudioInput::sdrError, [&] (QString t) {warnings << t;});
+    auto c = extio (qmap, map65, qPrintable (dll), 240000);
+    c["iqOutCenterHz"] = 144125000.0;
+    c["iqOutIfHz"] = 7100000.0;
+    c["iqOutIfInverted"] = inverted;
+    c["txPause"] = true;
+    c["ch2Enabled"] = true;                    // sposterebbe l'SDR sulla banda: si spegne, e lo si dice
+    c["ch2FollowDial"] = true;
+    double const off = inverted ? 26000.0 : -26000.0;
+    auto const right = [&] (Program& p, double radio) {
+        return std::abs (p.toneRf () - radio - off) < 2 && std::abs (p.centerMHz * 1e6 - radio) <= 5000;
+      };
+    double radio = 144125000.0;
+    sdr.setConfig (c);
+    sdr.setDial (radio);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000) && up > 0, 20000);
+    for (auto * p : {&qmap, &map65}) QVERIFY2 (right (*p, radio), qPrintable (QString::number (p->toneRf (), 'f', 1)));
+    using Item = nbm::iftap::Item;
+    QTRY_VERIFY_WITH_TIMEOUT (items.contains (int (Item::CentreOk)) || items.contains (int (Item::CentreElsewhere)), 5000);
+    QVERIFY (items.contains (int (Item::RadioOk)) && items.contains (int (Item::OthersOff)) && !items.contains (int (Item::OutOfReach)));
+
+    // manopola lenta: il centro resta, e le stazioni sono sempre al posto giusto
+    qint64 const opened = up;
+    double const centre = qmap.centerMHz;
+    for (int i = 0; i < 6; ++i)
+      {
+        sdr.setDial (radio += 300);
+        QTest::qWait (60);
+      }
+    qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (48000), 10000);
+    QCOMPARE (qmap.centerMHz, centre);
+    QVERIFY2 (right (qmap, radio), qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+
+    // manopola veloce: un centinaio di scatti, pochi centri nuovi
+    double seen = qmap.centerMHz;
+    int changes = 0;
+    QElapsedTimer spin;
+    spin.start ();
+    for (int i = 0; i < 100; ++i)
+      {
+        sdr.setDial (radio += 2000);
+        QTest::qWait (20);
+        if (qmap.centerMHz != seen) ++changes;
+        seen = qmap.centerMHz;
+      }
+    QVERIFY2 (changes >= 1 && changes <= int (spin.elapsed () / 250) + 1, qPrintable (QString::number (changes)));
+    QTest::qWait (600);
+    qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (48000), 10000);
+    QVERIFY2 (right (qmap, radio), qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+
+    // cambio di banda, e il transverter delle Impostazioni (la radio sta sui 28 MHz, NBMODES mostra i 432)
+    radio = 432065000.0;
+    sdr.setDial (radio);
+    sdr.setRadioShift (-404000000.0, -404000000.0);
+    QTest::qWait (600);
+    for (auto * p : {&qmap, &map65}) p->clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (48000) && map65.heard (48000), 10000);
+    for (auto * p : {&qmap, &map65})
+      {
+        QCOMPARE (p->centerMHz, 432.065);
+        QVERIFY2 (right (*p, radio), qPrintable (QString::number (p->toneRf (), 'f', 1)));
+        QVERIFY2 (p->almostNoneLost (), qPrintable (QString::number (p->lost)));
+      }
+
+    // la radio non risponde: si va avanti, e lo si dice
+    c["iqOutRadioSilent"] = true;
+    sdr.setConfig (c);
+    QTRY_VERIFY_WITH_TIMEOUT (items.contains (int (Item::RadioSilent)), 5000);
+    qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (48000), 10000);
+
+    // in trasmissione silenzio, anche se la TX e' su un'altra banda
+    sdr.setDial (radio = 1296100000.0);
+    sdr.setTransmitting (true);
+    QTest::qWait (300);
+    qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.iq.size () > 24000, 5000);
+    QVERIFY (std::all_of (qmap.iq.begin (), qmap.iq.end (), [] (std::complex<float> x) {return x == std::complex<float> {0, 0};}));
+    sdr.setTransmitting (false);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (48000), 15000);
+    QVERIFY2 (right (qmap, radio), qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+
+    // mai mosso, mai riaperto, mai fermato, niente avvisi. Il paracadute della voce 810 sa solo del centro sulla IF
+    QTRY_VERIFY_WITH_TIMEOUT (up > opened, 5000);
+    QCOMPARE (centres.size (), 1);
+    QVERIFY2 (std::abs (*centres.begin () - 7100000.0) < 79000, qPrintable (QString::number (*centres.begin (), 'f', 0)));
+    for (double hz : asked) QVERIFY2 (std::abs (hz - 7100000.0) < 79000, qPrintable (QString::number (hz, 'f', 0)));
+    QCOMPARE (closed, 0);
+    QVERIFY2 (warnings.isEmpty (), qPrintable (warnings.join (' ')));
+    sdr.stop ();
+    QVERIFY (nbm::SdrClosings::wait (nbm::SdrClosings::last (), 10000));
+  }
+
+  // la DLL dell'IC-7610 e' la radio: dichiarata sulla IF per sbaglio, non deve finire sulla IF
+  void extioRadioIsNotAnIf ()
+  {
+    QTemporaryDir temp;
+    QString const dll = temp.filePath ("ExtIO_IC7610.dll");
+    QVERIFY (QFile::copy (FINTA32_DLL, dll));
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    QList<int> items;
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    connect (&sdr, &nbm::SdrAudioInput::iqOutTap, [&] (QList<int> list) {items = list;});
+    auto c = extio (qmap, map65, qPrintable (dll), 240000);
+    c["iqOutIfHz"] = 8830000.0;
+    sdr.setConfig (c);
+    sdr.setDial (7074000.0);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (items.contains (int (nbm::iftap::Item::CentreIsRadio)), 20000);
+    QCOMPARE (status.center, 7074000.0);
+    sdr.stop ();
+    QVERIFY (nbm::SdrClosings::wait (nbm::SdrClosings::last (), 10000));
+  }
+
   // Voce 806, IK0NHT: «Quando mi sposto di banda il software mi manda su una qrg non standard». Doppio ascolto con la DLL
   // dell'IC-7610: al cambio di banda l'SDR chiedeva il centro 30 kHz sotto, e la radio ci andava. Con le altre DLL si fa ancora
   void extioBandChange_data ()
@@ -646,6 +803,73 @@ private Q_SLOTS:
     QCOMPARE (wide, qint64 (0));                 // Monitor ancora spento: solo l'uscita I/Q
     sdr.resume ();
     QTRY_VERIFY_WITH_TIMEOUT (wide > 0, 5000);
+    sdr.stop ();
+  }
+
+  // IC8TEM-Claude (29/12, voce 829, IK0NHT: «non deve poter confondere [...] ascolto utile a qmap o map65»): il centro e' di MAP65 e
+  // QMAP. Aprendo la banda larga non si sposta; se c'era prima lei, glielo lascia. In tutti e due i casi si sa quali canali restano fuori
+  void wideLeavesTheCentreToMap65 ()
+  {
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    QList<int> out {-1};
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    connect (&sdr, &nbm::SdrAudioInput::wideBand, [&] (QList<int> o) {out = o;});
+    auto c = extio (qmap, map65, FINTA32_DLL, 240000);
+    sdr.setConfig (c);
+    sdr.startSecondOnly ();
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutSending), 20000);
+    double const center = status.center;
+    c["wideDials"] = QVariantList {7300000.0, 7072500.0};
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (out, QList<int> {0}, 5000);
+    status.center = 0;
+    QTRY_VERIFY_WITH_TIMEOUT (status.center > 0, 5000);
+    QCOMPARE (status.center, center);
+
+    // la banda larga da sola, lontano; poi si apre QMAP
+    c["iqOut"] = false;
+    c["wideDials"] = QVariantList {7300000.0};
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (out, QList<int> {}, 5000);
+    c["iqOut"] = true;
+    qmap.clear ();
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (out, QList<int> {0}, 5000);
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutSending), 10000);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (48000), 10000);
+    QVERIFY2 (std::abs (qmap.toneRf () - ToneRf) < 2, qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+    sdr.stop ();
+  }
+
+  // Ricezione dall'SDR: aprire, cambiare e chiudere la banda larga non riapre il ricevitore (bucava il periodo in corso)
+  void wideDoesNotReopenTheReception ()
+  {
+    Program qmap, map65;
+    Detector detector;
+    qint64 up = 0, wide = 0;
+    nbm::SdrAudioInput sdr;
+    connect (&sdr, &nbm::SdrAudioInput::sdrStats, [&] (QString, double, double, bool, qint64, int, int, qint64 ms) {up = ms;});
+    connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x) {wide += x.size ();});
+    auto c = extio (qmap, map65, FINTA32_DLL, 192000);
+    c["enabled"] = true;
+    c["iqOut"] = false;
+    sdr.setConfig (c);
+    sdr.setDial (7072000.0);
+    sdr.start (QAudioDeviceInfo {}, 1024, &detector, 4);
+    QTRY_VERIFY_WITH_TIMEOUT (detector.samples > 24000 && up > 0, 15000);
+    for (auto const& dials : {QVariantList {7072500.0}, QVariantList {7072500.0, 7070000.0}, QVariantList {}})
+      {
+        qint64 const before = up;
+        wide = 0;
+        c["wideDials"] = dials;
+        sdr.setConfig (c);
+        if (!dials.isEmpty ()) QTRY_VERIFY_WITH_TIMEOUT (wide > 6000, 5000);
+        QTRY_VERIFY_WITH_TIMEOUT (up != before, 5000);
+        QVERIFY2 (up > before, "il ricevitore si e' riaperto");
+      }
     sdr.stop ();
   }
 

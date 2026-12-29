@@ -40,6 +40,7 @@ namespace
   {
     auto s = nbm::iqsources::names ();
     if (!s.contains ("extio")) s << "extio";
+    for (auto const * n : {"ic7610", "ic7610auto"}) if (!s.contains (n)) s << n;   // voce 833: se ne propone una sola
     return s << "airspy2";
   }
 

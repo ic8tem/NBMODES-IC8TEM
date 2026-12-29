@@ -8,7 +8,8 @@ name: NBMODES-IC8TEM Windows 64 bit
 
 on:
   push:
-    branches: [win64-pacchetti]
+    # prova-distribuzioni (29/12, voce 816): ramo di prova dei pacchetti nuovi, con la versione 1.18.0-prova
+    branches: [win64-pacchetti, prova-distribuzioni]
 
 permissions:
   contents: read
@@ -17,10 +18,21 @@ permissions:
 
 jobs:
   windows:
+    # voce 816: sul ramo di prova «[salta X]» nel messaggio del commit non rifa' un flusso gia' buono
+    if: ${{ (github.ref_name != 'prova-distribuzioni' || !contains(github.event.head_commit.message, '[salta win64]')) }}
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: "1.17.0"
+      version: ${{ (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.17.0' }}
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
       # prove pubblicate ma non bloccanti per il pacchetto (vedi build-windows.yml, tests_gate)
       tests_gate: report
+
+  # voce 816: lo zip senza installazione su un Windows pulito, e su un vero PC ARM (Snapdragon): il 64 bit li' gira emulato
+  prova:
+    needs: windows
+    if: ${{ !cancelled() && (github.ref_name != 'prova-distribuzioni' || !contains(github.event.head_commit.message, '[salta win64]')) }}
+    uses: ./.github/workflows/nbmodes-prova-windows.yml
+    with:
+      artefatto: nbmodes-ic8tem-windows-x64-portatile
+      minime: 14

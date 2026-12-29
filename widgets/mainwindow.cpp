@@ -1906,6 +1906,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   nbmCatPortSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita
+  nbmQsyServerSetup ();    // IC8TEM-Claude (29/12, voce 820): il doppio clic di MSKMAP
   nbmRadioGuardSetup ();   // IC8TEM-Claude (28/12, voce 810): paracadute, la radio che si sposta da sola
   nbmIniBackupSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono
   nbmPileupTestSetup ();   // IC8TEM-Claude (18/12, voce 499): misura del pile-up, solo nelle prove
@@ -2982,10 +2983,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
             m_config.select_frequencies_tab ();
             QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
           });
-        connect (bars, &nbm::TopBars::openSpotMap, this, [this] {
-            // mappa degli spot WSPR del mio nominativo (pagina pubblica di wspr.rocks)
-            QDesktopServices::openUrl (QUrl {QString {"https://wspr.rocks/livequery/?callsign=%1"}.arg (m_config.my_callsign ())});
-          });
+        connect (bars, &nbm::TopBars::openSpotMap, this, &MainWindow::nbmOpenSpotMap);   // voce 815: anche dalle altre viste
         ui->verticalLayout_6->insertWidget (0, bars);
         nbmBuildMockupLayout (bars);
         nbmUpdateTx1Tip ();   // IC8TEM-Claude (5/12, Tx1 dal clic destro, revisione): la disposizione ha riscritto il suggerimento di txb1
@@ -6473,10 +6471,13 @@ bool MainWindow::eventFilter (QObject * object, QEvent * event)
     }
   // IC8TEM-Claude (11/12, voce 13): finestra a banda larga chiusa con l'audio di ricezione dal TCI: senza canali
   // larghi (ne' secondo canale) l'I/Q si chiude, prima restava aperto e canalizzato per niente (CPU dei PC vecchi).
-  // Solo con l'audio TCI: con la scheda audio la nuova configurazione riavvierebbe anche la ricezione principale.
-  if (event->type () == QEvent::Hide && !event->spontaneous () && m_tci_audio && object->property ("nbmWideWatch").toBool ())
+  // IC8TEM-Claude (29/12, voce 829): non piu' solo con l'audio TCI. Con la scheda audio chiudere la finestra lasciava i canali
+  // accesi, e il centro del ricevitore preso anche per MAP65 e QMAP; dalla voce 565 la ricezione principale non si riavvia
+  if (event->type () == QEvent::Hide && !event->spontaneous () && object->property ("nbmWideWatch").toBool ())
     QTimer::singleShot (0, this, [this, w = QPointer<QWidget> {qobject_cast<QWidget *> (object)}] {
-        if (w && !w->isVisible ()) nbmApplySdrConfig (false);
+        if (!w || w->isVisible ()) return;
+        m_nbmWideApply = true;
+        nbmWideTick ();
       });
   // IC8TEM-Claude (7/12, come JTDX): un clic sul riquadro «TX 00/30» / «TX 15/45» cambia Tx pari/1o
   if (event->type () == QEvent::MouseButtonRelease && object->property ("nbmTxToggle").toBool ()
@@ -10864,7 +10865,7 @@ bool MainWindow::nbmRigDialTrue () const
 // Il ricevitore e' quello in uso: con MAP65 o QMAP aperti puo' non essere quello delle Impostazioni (voce 565)
 bool MainWindow::nbmWideDialTrue (bool wholePeriod) const
 {
-  return nbm::spotgate::wideDialTrue (m_nbmSdrBackend == QLatin1String ("ic7610"),
+  return nbm::spotgate::wideDialTrue (m_nbmSdrBackend.startsWith (QLatin1String ("ic7610")),   // voce 833: anche l'automatico
                                       nbmRigDialTrue (),
                                       !wholePeriod || m_nbmSpotWatch.capture (nbm::power::uptimeMs (), 60000));
 }
@@ -19301,6 +19302,9 @@ void MainWindow::readWidebandDecodes()
   int nsnr=0;
   int const max_qmap_decodes = sizeof qmapcom.result / sizeof qmapcom.result[0];
   int const qmap_decodes = qBound(0, qmapcom.ndecodes, max_qmap_decodes);
+  // IC8TEM-Claude (29/12, voce 821): con l'SDR sulla IF i MHz cambiano con la radio, e QMAP scrive solo i kHz. Per un minuto non si
+  // sa se una riga e' della banda di prima o di quella nuova: si mostra, ma niente spot. Uno in meno non fa danno, uno sbagliato si'
+  bool const bandUnsure = !m_nbmIqOutTap.isEmpty () && m_nbmIqOutMoved.isValid () && m_nbmIqOutMoved.elapsed () < 60000;
   while(m_fetched < qmap_decodes) {
     // Recover and parse each decoded line.
     auto const& row=qmapcom.result[m_fetched];
@@ -19330,7 +19334,7 @@ void MainWindow::readWidebandDecodes()
       m_EMECall[dxcall].ready2call=(bCQ);
       Frequency frequency = qmapBaseHz () + int(fsked*1000.0);
       bool bFromDisk=qmapcom.nQDecoderDone==2;
-      if(!bFromDisk && m_config.spot_to_psk_reporter () && nbmRigDialTrue ()   // voce 579
+      if(!bFromDisk && !bandUnsure && m_config.spot_to_psk_reporter () && nbmRigDialTrue ()   // voce 579
           && (m_EMECall[dxcall].grid4.contains(MainWindow::grid_regexp)  or bCQ)) {
         qDebug() << "To PSKreporter:" << dxcall << m_EMECall[dxcall].grid4 << frequency << m_mode << nsnr;
         if (!m_psk_Reporter.addRemoteStation (dxcall, m_EMECall[dxcall].grid4, frequency, m_mode, nsnr, qSpotTime)) {

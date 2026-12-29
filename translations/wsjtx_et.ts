@@ -3402,6 +3402,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound või SuperHound on sees ja raadio on tavalisel FT8 kutsesagedusel (näiteks 14.074 MHz): teade ütleb seda üks kord. Iseenesest ei muuda see midagi.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>kuni</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW kasutajateks loetakse kutsungid, mille viimane üleslaadimine LoTW-sse ei ole hilisem kui see kuupäev (päevade välja ei arvestata). Tulevase kuupäevaga, nt 01/01/2030, läheb arvesse iga LoTW nimekirja kutsung, ka vanade üleslaadimistega. Koos valikuga «või alates»: ainult kahe kuupäeva vahelised üleslaadimised.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23025,6 +23033,22 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Klõps: alguskuupäev, sees või väljas</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbooki API-võti…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automaatne: NBMODES leiab draiveri ise; Fail või DLL võib jääda tühjaks)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW valikud…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24596,18 +24620,18 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: liiga palju kasutajaid, kõik kanalid on hõivatud; uus katse 30 s pärast</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: liiga palju kasutajaid, kõik kanalid on hõivatud</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: parool lükati tagasi või pole vaba kanalit ilma paroolita (pwd= väljal File või DLL); uus katse 30 s pärast</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: parool lükati tagasi või pole vaba kanalit ilma paroolita (pwd= väljal File või DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: vastuvõtja on maas või seda uuendatakse; uus katse 30 s pärast</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: vastuvõtja on maas või seda uuendatakse</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24616,8 +24640,33 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: vastuvõtja ajapiirang täis (%1); uus katse 30 s pärast</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: vastuvõtja ajapiirang täis (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: vastuvõtja sulges ühenduse andmeid saatmata, võimalik, et sinu aadress on blokeeritud</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: vastuvõtja sulges ühenduse</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: ühendust pole, katseid tehtud: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: vastuvõtja päevapiirang täis (%1 min). NBMODES peatub: proovi homme, liiga palju katseid võib sinu aadressi blokeerida.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES ei proovi ise uuesti: vajuta OK aknas Fail › SDR vastuvõtuallikas.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31984,6 +32033,14 @@ PTT käib CAT kaudu.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>see on «Test mode» token, midagi ei logita: loo tavaline</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ lükkas võtme tagasi (%1). Vaja on API-võtit, mis on qrz.com lehel My Logbook, Settings, mitte parooli. QRZ võtab QSO-sid vastu ainult tasulise XML-tellimusega</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Kui token või võti on kadunud, loo clublog.org lehel uus token ja sisesta see kohta «Club Logi token…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -34151,8 +34208,20 @@ Eraldi: need lähevad ainult oma ADIF-faili, üks iga Multi Answeri seansi kohta
         <translation>Windows ei näe IC-7610 pordis [USB 2]: lülita raadio sisse ja ühenda selle port [USB 2] otse PC USB 3 porti, ilma jaoturita.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows näeb IC-7610 pordis [USB 2], kuid sellel pole draiverit. Lülita raadio välja, ühenda [USB 2] kaabel lahti, paigalda Icomi USB I/Q pakett (setup64.exe või 32-bitises Windowsis setup32.exe, NBMODES-i kaustas drivers\icom-ic7610-usb-iq), ühenda kaabel uuesti ja lülita raadio sisse.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 draiver puudub: lülitage raadio välja, ühendage [USB 2] kaabel lahti, käivitage %1 NBMODES-i kaustas drivers\icom-ic7610-usb-iq ja ühendage kaabel uuesti.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll puudub: lülitage raadio välja, käivitage %1 NBMODES-i kaustas drivers\icom-ic7610-usb-iq ja lülitage raadio sisse.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 on ühendatud, kuid ei anna I/Q-d: sulgege HDSDR ja kõik teised programmid, mis seda kasutavad, seejärel lülitage raadio välja ja uuesti sisse.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>raadio ei vasta (CAT) ja ilma selle sageduseta nihutaks ExtIO DLL seda: kontrollige raadio ühendust ja avage SDR-allikas uuesti.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35402,6 +35471,77 @@ autor Costantino IC8TEM</translation>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Lisab valitud FT2 sageduse režiimiga FT2 nimekirja; seejärel vajuta Rakenda</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 või QMAP kasutab vastuvõtjat ja hoiab selle keskpunkti: sulge need või eemalda need kanalid loendist.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Keskpunkt järgib vastuvõttu: häälesta see nende lähedale või eemalda need loendist.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Vastuvõtja on hõivatud MAP65 või QMAPiga: siin ei võeta midagi vastu. Siin kuulamiseks sulge need.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Vastuvõtja on konverteri taga (transverteri nihe %1 MHz): HF-sagedused oleksid valed, seega siin ei võeta midagi vastu. HF-antenni korral sea nihe väärtusele 0 kohas Fail › SDR vastuvõtuallikas ja lülita QO-100 välja.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Sama vastuvõtjat kasutatakse vastuvõtuks transverteri nihkega %1 MHz, siin on see %2 MHz: siin ei võeta midagi vastu. Tee need võrdseks või lõpeta vastuvõtt SDR-ist.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q järgib raadiot, mis on sagedusel %1 MHz: siin ei võeta midagi vastu. Häälesta raadio selle vahekaardi sagedusalale; transverter sisesta kohas Seaded › Sagedused.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>teise vahekaardi jaoks: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Raadio on transverteri taga: sisesta siia selle nihe ja vajuta Rakenda.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Vastuvõtja on määratud MAP65-le või QMAP-ile, kuid sinna ei jõua midagi: põhjuse ütleb nende aken.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF ja 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ja kõrgemad, transverteriga</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Kuulab ainult avatud vahekaart. Igaüks hoiab oma kanaleid ja režiime</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Ainult selle vahekaardi jaoks, näiteks 116 MHz 144-lt 28 MHz-le. 0 = transverterit pole. Seejärel vajuta Rakenda</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 või QMAP võtab vastu allikast %1, keskpunkt %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 ja QMAP ei võta NBMODESist vastu.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transverteri nihe (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP SDR-ist…</translation>
     </message>
 </context>
 <context>
@@ -40205,6 +40345,18 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Mitu QSO-d ja erinevat ruutu kasutatavas režiimis alates valitud kuupäevast.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Keda sinu lainealal Q65-s ja JT65-s kuuldakse, N6NU LiveCQ saidilt.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Sisesta või muuda oma QRZ.com logi võtit.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Avab seaded selle kohta, kes loetakse LoTW kasutajaks: päevad, alates, kuni.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41856,6 +42008,14 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>See vastuvõtja on MAP65 ja QMAP-i jaoks liiga kitsas: vali teine.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automaatne)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Ava MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42208,6 +42368,189 @@ NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded s�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Hakkab lugema sellest minutist, näiteks võistluse alguses</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Loe saidilt kord minutis</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Küsib saidilt livecq.n6nu.org, keda on viimase tunni jooksul kasutataval lainealal kuuldud. Ainult siis, kui see aken on avatud, mitte kunagi dekodeerimise või saatmise ajal. Sinu kutsungit ei saadeta.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Kutsung</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokaator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Režiim</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Sõnum</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Kuulis</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Topeltklõps: DX-i kutsung, lokaator ja sagedus. Režiim ja periood jäävad sinu omaks, saatmine ei käivitu kunagi.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Lugemine on väljas.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Sait ei kata seda laineala.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Saidi ootamine…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Uuendatud kell %1 UTC, laineala %2 MHz: %3 teadet viimase tunni jooksul.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Sait ei vasta. Järgmine katse kell %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>VS</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Peegeldatud spekter</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenn või transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Raadio VS-väljund</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Selle väljundi vahesagedus raadio kasutusjuhendist: näiteks 8.215 või 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Mõnel raadiol on VS-spekter peegelpildis: märgi, kui sageduselt tõusev jaam paistab langevat</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Vastuvõtja on ühendatud</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Kirjuta raadio VS.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Vastuvõtja jääb VS-ile ja sagedus järgib raadiot. Kuhu kaabel läheb ja kas spekter on peegeldatud, ei saa lugeda: kontrolli jaamaga, mille sagedust tead.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>See vastuvõtja häälestab raadiot ennast, seega ei ole ta selle VS-il: vali antenn.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Vastuvõtja on sagedusel %1 ega ulatu VS-ini, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Raadio ei vasta (CAT): kasutatakse viimast teadaolevat sagedust, mis võib olla vale.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Raadio sagedus on käsitsi kirjutatud: muuda seda häälestades. NBMODES-i CAT-iga järgib see ise.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Vastuvõtja ei ütle oma sagedust: seda ei saa kontrollida.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Kontrollitud: vastuvõtja on sagedusel %1 ja katab VS-i.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Senikaua on NBMODES-i vastuvõtt SDR-ist väljas.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Sinu saateid ei ole näha, seega neid ei vaigistata.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Vastu võetakse ainult see, mis läbib raadio filtrid.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Raadio vastab ja seda järgitakse.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Raadio sagedus</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Vastuvõtja aadress (Fail või DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Lemmik: jääb loendi algusesse</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Eemaldab selle vastuvõtja loendist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Avalik loend…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Avab brauseris KiwiSDR-vastuvõtjate avaliku loendi. Valige üks, kopeerige selle lehe aadress, sulgege leht (see võtab koha) ja kleepige aadress siia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Kleepige KiwiSDR-i veebilehe aadress muutmata kujul. Sagedus on NBMODES-i oma: ilma raadiota valige laineala peaaknas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Kasutatud ja lemmikvastuvõtjad</translation>
     </message>
 </context>
 </TS>

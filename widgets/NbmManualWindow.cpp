@@ -63,6 +63,8 @@ namespace
 {
   QString htmlResource (QString const& lang) {return QStringLiteral (":/manual/manual_%1.html").arg (lang);}
   QString wpResource (QString const& lang) {return QStringLiteral (":/manual/manual_wp-%1.html").arg (lang);}
+  // IC8TEM-Claude (29/12, voce 826, IK0XBX): scheda dell'IC-7610 come SDR, ricavata dal manuale da build-manual.sh
+  QString ic7610Resource (QString const& lang) {return QStringLiteral (":/manual/manual_ic7610-%1.html").arg (lang);}
   QString pdfResource (QString const& lang) {return QStringLiteral (":/manual/NBMODES-manuale-%1.pdf").arg (lang);}
 
   int const kMaxHits = 25;
@@ -214,6 +216,8 @@ namespace nbm
     docs_ << Doc {tr ("Manual"), htmlResource (lang_)};
     for (auto const& l : QStringList {lang_, QStringLiteral ("en"), QStringLiteral ("it")})
       if (QFile::exists (wpResource (l))) {docs_ << Doc {tr ("Wait and Pounce"), wpResource (l)}; break;}
+    for (auto const& l : QStringList {lang_, QStringLiteral ("en"), QStringLiteral ("it")})
+      if (QFile::exists (ic7610Resource (l))) {docs_ << Doc {QStringLiteral ("IC-7610 SDR"), ic7610Resource (l)}; break;}
 
     // --- riga in alto: Indietro, ricerca (come YA-NEC), frecce, Apri il PDF
     back_ = new QPushButton {tr ("Back"), this};

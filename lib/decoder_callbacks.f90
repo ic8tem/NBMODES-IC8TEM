@@ -426,7 +426,8 @@ contains
     real :: dtmed
     integer :: i
 
-    count=min(this%decodedvar,size(this%xdtt))
+    ! voce 814: le righe recuperate escono per ultime e non entrano nella media dei DT, che sposta la ricerca
+    count=min(max(0,this%decodedvar-nft8recovered),size(this%xdtt))
     sumdt=0.0
     dtmed=0.0
     if(count.le.2) then

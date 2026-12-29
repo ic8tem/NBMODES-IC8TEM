@@ -87,6 +87,7 @@
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
 #include "Audio/NbmSpyServer.hpp"                    // IC8TEM-Claude (16/12, voce 44b S7): spyserver::sourceLabel
 #include "Audio/NbmKiwiIq.hpp"                        // IC8TEM-Claude (16/12, voce 44b S7): kiwi::sourceLabel
+#include "widgets/NbmKiwiPanel.hpp"                   // IC8TEM-Claude (29/12, voce 832)
 #include "Audio/NbmIcomLan.hpp"                      // voce 608: audioRouted
 #include "Audio/NbmTciIq.hpp"                        // IC8TEM-Claude (11/12, voce 13): tciiq::startIqBeside
 #include "logbook/NbmNotify.hpp"
@@ -236,6 +237,7 @@
 #include "widgets/NbmWhoHearsMe.hpp"   // voce 503: «Chi mi riceve» (PSK Reporter) nella vista compatta
 #include "widgets/nbm_dual_listen.hpp"   // voce 396: S+R, nostra TX e periodi trasmessi del doppio ascolto
 #include "Audio/NbmSdrInput.hpp"
+#include "Audio/NbmIc7610Auto.hpp"       // voce 833: IC-7610 (automatico)
 #include "Audio/NbmIqSources.hpp"        // voce 705: nomi delle sorgenti SDR
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmMap65Window.hpp"
@@ -3543,6 +3545,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       };
     mk.volRow = volRow;
     mk.volW = volW;
+    big->addWidget (nbmV815Panel (qso, 0, "nbm815Strip"), 2);   // voce 815: lo spazio libero della riga, diviso coi volumi
     mk.volGap = new QSpacerItem {16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
     big->addItem (mk.volGap);
     big->addWidget (volW, 1);
@@ -4188,6 +4191,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * decodeTitle = label (tr ("Receive options"), "nbmCardTitle", c);
     decodeHead->addWidget (decodeTitle);
     decodeHead->addStretch (1);
+    {
+      // IC8TEM-Claude (29/12, voce 827): rimando alle opzioni LoTW; scritta corta, uguale in ogni lingua, per non allargare la colonna
+      auto * lotw = new QToolButton {c};
+      lotw->setObjectName (QStringLiteral ("nbmCardLotwOptions"));
+      lotw->setText (QStringLiteral ("LoTW…"));
+      lotw->setAutoRaise (true);
+      decodeHead->addWidget (lotw);
+    }
     l->addLayout (decodeHead);
     auto * dup = new QWidget {c};
     auto * dl = new QVBoxLayout {dup};
@@ -5803,9 +5814,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             if (m_nbmWide) m_nbmWide->addSamples (i, x, nbm::clockfix::fromPc (ms));
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (10/12, voce 115): i canali che l'SDR non riceve si dicono nella finestra (prima: saltati in silenzio)
-        connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi) {
+        connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi, int gen) {
             // IC8TEM-Claude (13/12, voce 380, punto 6): col TCI il centro e' il DDS della radio, il consiglio lo dice
-            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi, nbm::wide::centreBy (m_nbmSdrBackend));   // voce 557: anche l'IC-7610
+            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi, nbmWideCentre (), gen);   // voci 557 e 829: anche l'IC-7610, diretta o con la ExtIO
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q e correzioni automatiche nella finestra a banda larga
         connect (sdr, &nbm::SdrAudioInput::streamHealth, this, [this] (int code, int detail) {
@@ -5832,14 +5843,32 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (sdr, &nbm::SdrAudioInput::iqOutStatus, this,
                  [this] (int state, QString receiver, double rate, double center, double out, double noise, int packets) {
             bool const sending = state == nbm::SdrAudioInput::IqOutSending || state == nbm::SdrAudioInput::IqOutNoSamples;
+            m_nbmWideIqSending = state == nbm::SdrAudioInput::IqOutSending;   // voce 829
             m_nbmIqOutHz = sending && m_nbmIqOutHere ? Frequency (out) : Frequency (0);
+            // voce 821: con l'SDR sulla IF la banda cambia con la radio, vedi readWidebandDecodes
+            if (m_nbmIqOutHz > 0)
+              {
+                if (m_nbmIqOutWasHz > 0 && m_nbmIqOutWasHz / 1000000 != m_nbmIqOutHz / 1000000) m_nbmIqOutMoved.start ();
+                m_nbmIqOutWasHz = m_nbmIqOutHz;
+              }
             if (m_nbmMap65) m_nbmMap65->setIqOutStatus (state, receiver, rate, center, out, noise, packets);
+          }, Qt::QueuedConnection);
+        connect (sdr, &nbm::SdrAudioInput::iqOutTap, this, [this] (QList<int> items) {   // voce 821
+            m_nbmIqOutTap = items;
+            if (m_nbmMap65) m_nbmMap65->setIfTap (items);
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (16/12, voce 44b S7): avvisi del motore (KiwiSDR pieno, password sbagliata, tempo scaduto,
         // ritardo alto) nella barra di stato in rosso, senza popup (i server pubblici rifiutano spesso)
         connect (sdr, &nbm::SdrAudioInput::sdrWarning, this, [this] (QString text) {
             showStatusWarning (text);
             if (m_nbmMap65) m_nbmMap65->setSdrWarning (text);   // voce 632
+            // IC8TEM-Claude (29/12, voce 832): il KiwiSDR fermo aspetta l'operatore: la barra di stato dura 8 s, il riquadro resta
+            if (m_nbmSdrBackend.startsWith (QLatin1String ("kiwisdr")) && nbm::kiwi::isStopped (m_nbmSdrDevice))
+              {
+                m_settings->setValue ("NBM/Sdr/KiwiStopped", nbm::kiwi::stoppedReceivers ());
+                if (!m_automated_test)
+                  nbmShowAlert (QStringLiteral ("sdrkiwi"), nbm::alerts::Rank::Sdr, nbm::alerts::Kind::State, tr ("SDR source error"), text);
+              }
           }, Qt::QueuedConnection);
       }
     // IC8TEM-Claude (13/12, voce 381): Vista › Display MS, secondo canale (chiuso non si riapriva fino al riavvio)
@@ -5854,6 +5883,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setObjectName (QStringLiteral ("nbmActSdrSource"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
+    nbm::kiwi::restoreStopped (m_settings->value ("NBM/Sdr/KiwiStopped").toStringList (), QDateTime::currentMSecsSinceEpoch ());   // voce 832
     nbmApplySdrConfig (false);
     nbmApplyFeeds ();   // voce 393: server cluster e uscite della banda larga (spenti di serie)
     // voce 393, revisione: il client UDP della banda larga segue le Impostazioni › Segnalazione come quello principale
@@ -5872,6 +5902,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // Voce 392, revisione della sera punto 9: l'avviso parte subito dove m_transmitting cambia; qui resta come
         // rete di sicurezza (un confronto fra interi)
         nbmSdrTxNotify ();
+        nbmWideTick ();                       // voce 829
         nbmSyncMsPills ();                    // D5: pillole dei modi MS allineate al modo e al display MS
         if (m_nbmGridWin && m_nbmGridWin->isVisible ())
           {
@@ -5919,14 +5950,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // voce 565: dove sta davvero la radio rispetto alla frequenza mostrata (l'I/Q dell'IC-7610 e' centrato li'): transverter
         // delle Impostazioni e correzione Doppler che la radio ha davvero. Quella voluta no: a Monitor spento torna a 0 e la radio
         // resta dov'era, e MAP65 e QMAP mostravano tutto fuori posto
+        double const station = m_config.stations () ? double (m_config.stations ()->offset (m_operatingFrequency.rx ())) : 0.0;
         double const shift = double (qint64 (m_operatingFrequency.correctedRx ()) - qint64 (m_operatingFrequency.rx ()))
           - double (nbmRs44On () ? m_nbmSatDopRx : 0)   // voce 660: gia' nel dial mandato all'SDR
-          + (m_config.stations () ? double (m_config.stations ()->offset (m_operatingFrequency.rx ())) : 0.0);
-        if (shift != m_nbmSdrShift)
+          + station;
+        if (shift != m_nbmSdrShift || station != m_nbmSdrStation)
           {
             m_nbmSdrShift = shift;
+            m_nbmSdrStation = station;
             if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
-              QMetaObject::invokeMethod (sdr, "setRadioShift", Qt::QueuedConnection, Q_ARG (double, shift));
+              QMetaObject::invokeMethod (sdr, "setRadioShift", Qt::QueuedConnection, Q_ARG (double, shift), Q_ARG (double, station));
           }
       });
     t->start ();
@@ -8002,7 +8035,7 @@ void MainWindow::nbmRefreshMockup ()
     // decide da quella che gira davvero. Con l'audio TCI la sorgente SDR non parte, e col doppio ascolto (SameFreq)
     // la ricezione principale resta la radio: prima l'avviso dava la colpa all'«SDR» anche li', e il riavvio
     // automatico della scheda audio restava spento col doppio ascolto.
-    bool const sdr = sdrIn && nbmSdrMainRx ();   // voce 659: anche «l'SDR arriva su questa banda»; TCI e SameFreq li guarda lei
+    bool const sdr = sdrIn && nbmSdrHears ();   // voce 659: anche «l'SDR arriva su questa banda»; TCI e SameFreq li guarda lei
     // IC8TEM-Claude (9/12, voce 31): la scheda audio (non TCI ne' SDR) si riavvia da sola, subito e poi ogni 5 s.
     // Voce 593: anche col doppio ascolto, e anche quella che mancava all'avvio (nbmRxFromCard)
     bool const soundcard = nbmRxFromCard ();
@@ -10472,6 +10505,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         for (int ms : {100, 400}) QTimer::singleShot (ms, this, maTight);
       }
       nbmV741Jtdx (borrow, mk.compactMode);   // voce 741: i comandi che stavano solo nella vista normale o nel menu
+      nbmV815Jtdx (borrow);
       if (!mk.jtdxSyncTimer)
         {
           mk.jtdxSyncTimer = new QTimer {this};
@@ -11571,7 +11605,13 @@ void MainWindow::nbmApplyCompactSide (bool on)
               if (m_nbmMock && m_nbmMock->g19Hold && m_nbmMock->g19Hold->isChecked () != v) m_nbmMock->g19Hold->setChecked (v);
             });
           connect (ui->TxFreqSpinBox, qOverload<int> (&QSpinBox::valueChanged), mk.g19Hold.data (), holdText);
-          g->addWidget (mk.g19Hold, 1, 0, 1, 4);
+          {
+            auto * hr = new QHBoxLayout;   // voce 815: accanto, «Comandi» quando il riquadro ha lasciato il posto a una lista
+            hr->setSpacing (6);
+            hr->addWidget (mk.g19Hold, 1);
+            hr->addWidget (nbmV815CommandsButton (mk.g19Vit));
+            g->addLayout (hr, 1, 0, 1, 4);
+          }
         }
       mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.g19Side) + 1, mk.g19Vit, 0);
       mk.g19Vit->show ();
@@ -11850,7 +11890,8 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           // voce 562 (IK5AEQ): ora l'operatore lo apre da «Altro…» o dalla scritta «Attivi e non visibili qui»: F Tol, T/R,
           // Rapporto, Tx/Rx Hz e CQ selettivo non si potevano cambiare senza uscire dalla vista. Li' la scheda Multi Answer
           // non c'e' mai, quindi il riquadro si apre anche a Multi Answer accesa
-          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted () && !nbm1024On ())
+          // voce 815: dove la regola lo toglie, l'operatore lo riapre
+          bool const want = nbmV815Want (m.g19 && m.g19CmdInner, nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted () && !nbm1024On ()))
               && (!nbm1024On () || nbm1024CommandsOpen ());
           if (m.g19Cmd->isHidden () == want)
             {
@@ -11887,7 +11928,8 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
               // riquadro restava tagliato a destra. Senza le scritte «Segnale» e «Righe» ci sta; se no va a capo
               if (auto * lb = qobject_cast<nbm::listen::Block *> (m.listenG19.data ()))
                 lb->setTight (nbm1024On () && lb->parentWidget () == m.g19CmdInner && lb->captionedWidth () > m.g19Cmd->viewport ()->width ());
-              int const full = m.g19CmdInner->sizeHint ().height ();
+              int const whole = m.g19CmdInner->sizeHint ().height ();
+              int const full = whole - nbmV815Extra ();   // voce 815: a finestra bassa le righe in piu' si scorrono
               // voce 583: nella finestra bassa l'altezza la decide nbmCompactLowFit
               bool const lowH = m.lowCmdH >= 0 && !nbm1024On ();
               int const minH = lowH ? m.lowCmdH : nbmG19CommandsMin (full);
@@ -11897,7 +11939,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
               // IC8TEM-Claude (22/12, voce 562): il minimo dei pulsanti col foglio di stile e' quasi zero, quindi a corto di
               // posto il contenuto si schiacciava («Stop», «Ignora», «Caccia W&P+» a pochi pixel, anche dalla MSHV alla
               // compatta) invece di scorrere
-              if (m.g19CmdInner->minimumHeight () != full) m.g19CmdInner->setMinimumHeight (full);
+              if (m.g19CmdInner->minimumHeight () != whole) m.g19CmdInner->setMinimumHeight (whole);
               if (m.g19Cmd->maximumHeight () != maxH) m.g19Cmd->setMaximumHeight (maxH);
               if (m.g19Cmd->minimumHeight () != minH) m.g19Cmd->setMinimumHeight (minH);
             }
@@ -12076,6 +12118,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
       }
   }
   // F Tol, T/R e Sottomodo: solo nei modi che li usano (le caselle vere si mostrano e nascondono da se')
+  QGridLayout * pairs {nullptr};
   {
     auto * g = new QGridLayout;
     g->setHorizontalSpacing (4);
@@ -12090,8 +12133,13 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
     pair (m_submodeLabel, ui->sbSubmode, 1, 0);
     g->setColumnStretch (1, 1);
     g->setColumnStretch (3, 1);
+    pairs = g;
   }
   nbmV741Commands (in, take);   // voce 741: Sh, Ricerca e Aggiungi, ◀▶, Vol RX nella 1024
+  nbmV815Commands (in, pairs, take);   // voce 815: gli altri, quelli di un modo solo li'
+  // voce 815: la scritta «Max Drift» e' allineata alla scheda (130 px): qui allargava il riquadro oltre la colonna e i pulsanti a
+  // destra si tagliavano (Q65, vista 1024). Uscendo torna la misura presa in prestito
+  mk.g19CmdSyncs << [this] {if (m_maxDriftLabel && m_maxDriftLabel->minimumWidth () != 0) m_maxDriftLabel->setMinimumWidth (0);};
   v->addStretch (1);
 
   mk.g19Cmd->setWidget (in);
@@ -12237,7 +12285,8 @@ void MainWindow::nbmCompactLowFit ()
   bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
   bool const ftx = m_mode == "FT8" || m_mode == "FT4";
   bool const card = nbm::macardshow::compactCard (true, fox, pileup, ftx, nbmMaCardWanted ());
-  bool const commands = mk.g19Cmd && nbm::macardshow::compactCommands (true, mk.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted ());
+  bool const commands = mk.g19Cmd && mk.g19CmdInner
+    && (nbmV815Forced () || nbm::macardshow::compactCommands (true, mk.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted ()));
 
   low::In in;
   int const head = rh->height () - ui->decodedTextBrowser2->height ();
@@ -12281,7 +12330,7 @@ void MainWindow::nbmCompactLowFit ()
   int full = 0, minH = 0, areaH = 0;
   if (commands)
     {
-      full = mk.g19CmdInner->sizeHint ().height ();
+      full = mk.g19CmdInner->sizeHint ().height () - nbmV815Extra ();
       minH = nbmG19CommandsMin (full);
       areaH = std::min (full, mk.g19Cmd->sizeHint ().height ());
       // comode altre tre righe; mai piu' di quello che la colonna gli dava gia': dove tutto ci stava non cede niente
@@ -12453,7 +12502,7 @@ void MainWindow::nbmRefreshCompactMa ()
                   {hz = t.second + m_operatingFrequency.audioOffset (); break;}
               }
             QString const step = sl.state == 0 ? (sl.tx1 ? QStringLiteral ("Tx1") : tr ("report"))
-              : sl.state == 1 ? (sl.rcvd.isEmpty () ? QStringLiteral ("RR73") : sl.rcvd + QStringLiteral (" → RR73")) : tr ("closing");
+              : sl.state == 1 ? (sl.rcvd.isEmpty () ? nbm::ma::finalWord (sl) : sl.rcvd + QStringLiteral (" → ") + nbm::ma::finalWord (sl)) : tr ("closing");
             rows << Row {sl.call, hz, step, sl.tries, QStringLiteral ("slot:") + sl.call,
                          nbmMaSlotLimit (sl)};   // voce 694
           }
@@ -18443,6 +18492,7 @@ void MainWindow::nbmFilterDialog ()
   auto * apply = new QPushButton {tr ("OK"), &dlg};
   apply->setDefault (true);
   buttons->addWidget (reset);
+  buttons->addWidget (nbmLotwOptionsButton (&dlg, "nbmFilterLotwOptions"));   // voce 827
   buttons->addStretch (1);
   buttons->addWidget (cancel);
   buttons->addWidget (apply);
@@ -18692,6 +18742,10 @@ void MainWindow::nbmSetupCluster ()
   telnet->setObjectName (QStringLiteral ("nbmActTelnet"));
   connect (telnet, &QAction::triggered, this, [this] {nbmTelnetWindow ();});
   m_nbmChatMenu->addAction (telnet);
+  auto * livecq = new QAction {tr ("LiveCQ (N6NU)…"), this};   // voce 824
+  livecq->setObjectName (QStringLiteral ("nbmActLiveCq"));
+  connect (livecq, &QAction::triggered, this, [this] {nbmLiveCqWindow ();});
+  m_nbmChatMenu->addAction (livecq);
   nbmFt4Setup ();   // voce 748
   // G4 popup 5: tasto destro sulle decodifiche = spot al DX cluster
   auto hook = [this] (QMenu * menu, QString const& text) {
@@ -21087,13 +21141,15 @@ void MainWindow::nbmShowSdrError (QString const& message)
 {
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   m_nbmSdrError = message;
-  if (m_nbmMap65) m_nbmMap65->setSdrError (message);   // voce 565
+  // voce 833: la prima riga dice che cosa fare; il resto si legge nel suggerimento della riga SDR e nel registro
+  auto const brief = message.section (QLatin1Char ('\n'), 0, 0);
+  if (m_nbmMap65) m_nbmMap65->setSdrError (brief);   // voce 565
   // revisione: una riga sola nel registro (nbmShowError scrive gia' la sua)
   if (m_automated_test)
     LOG_WARN ("SDR: errore \"" << message.toStdString () << "\" (la scheda audio non c'entra)");
   else
     nbmShowAlert (QStringLiteral ("sdr"), nbm::alerts::Rank::Sdr, nbm::alerts::Kind::State, tr ("SDR source error"),
-                  message + QStringLiteral ("\n") + tr ("Check File › SDR receive source. The sound card is not involved."));
+                  brief + QStringLiteral ("\n") + tr ("Check File › SDR receive source. The sound card is not involved."));
   nbmRefreshSdrStatusRow ();
 }
 
@@ -21116,7 +21172,11 @@ void MainWindow::nbmRefreshSdrStatusRow ()
                     "Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. "
                     "Red: the SDR is not being received.");
   if (!open)
-    lines << dot (nbm::sdrstatus::levelColor (nbm::sdrstatus::Level::Bad)) + tr ("not open: %1").arg (m_nbmSdrError).toHtmlEscaped ();
+    {
+      lines << dot (nbm::sdrstatus::levelColor (nbm::sdrstatus::Level::Bad))
+        + tr ("not open: %1").arg (m_nbmSdrError.section (QLatin1Char ('\n'), 0, 0)).toHtmlEscaped ();
+      if (m_nbmSdrError.contains (QLatin1Char ('\n'))) tip = m_nbmSdrError;   // voce 833
+    }
   else
     {
       auto const lv = nbm::sdrstatus::level (s);
@@ -21169,7 +21229,7 @@ void MainWindow::nbmRefreshSdrStatusRow ()
 }
 
 // S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio
-void MainWindow::nbmApplySdrConfig (bool restart)
+void MainWindow::nbmApplySdrConfig (bool restart, bool operatorRetry)
 {
   auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
   if (!sdr) return;
@@ -21210,7 +21270,13 @@ void MainWindow::nbmApplySdrConfig (bool restart)
       LOG_INFO ("MAP65 e QMAP: " << (m_nbmIqOutWait ? "la radio non risponde e la sua frequenza non si sa, l'I/Q dell'IC-7610 aspetta"
                                                     : "l'I/Q dell'IC-7610 non aspetta piu' la radio"));
     }
+  // IC8TEM-Claude (29/12, voce 833, IK0XBX): «IC-7610 diretto» col file della DLL ExtIO, o il contrario: ci pensa l'automatico
+  c["backend"] = nbm::ic7610::effectiveBackend (c["backend"].toString (), c["device"].toString ());
+  m_nbmSdrRadioKnown = nbmSdrRadioKnown ();
+  c["radioKnown"] = m_nbmSdrRadioKnown;
+  c["retry"] = restart;
   m_nbmSdrBackend = c["backend"].toString ();
+  if (m_nbmSdrDevice != c["device"].toString ()) m_nbmSdrStat.label.clear ();   // voce 829: quel nome era della DLL di prima
   m_nbmSdrDevice = c["device"].toString ();
   // voce 810: DLL che il paracadute ha visto muovere la radio
   c["extioHoldCenter"] = m_nbmSdrBackend == QLatin1String ("extio")
@@ -21224,12 +21290,6 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["ch2Enabled"] = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
   c["ch2DialHz"] = m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ();
   c["ch2FollowDial"] = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
-  if (m_nbmWide && m_nbmWide->isVisible ())
-    {
-      QVariantList wd;
-      for (double hz : m_nbmWide->dialsHz ()) wd << hz;
-      c["wideDials"] = wd;
-    }
   if (c["ch2FollowDial"].toBool ()) {c["enabled"] = false; c["ch2Enabled"] = true;}   // popup 7: radio + SDR
   // IC8TEM-Claude (11/12, voce 13, IC8TEM: «Banda larga + TCI sullo stesso canale»): con la radio in TCI l'I/Q usa
   // lo stesso server e lo stesso ricevitore del controllo (TCI-client2 = RX2, oppure il #N dell'indirizzo), se il
@@ -21251,6 +21311,24 @@ void MainWindow::nbmApplySdrConfig (bool restart)
       c["tciMaxReconnects"] = 3;
     }
   nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
+  if (operatorRetry)
+    {
+      c["operatorRetry"] = true;
+      m_settings->remove ("NBM/Sdr/KiwiStopped");   // voce 832
+    }
+  if (operatorRetry || !c["backend"].toString ().startsWith (QLatin1String ("kiwisdr"))) nbmClearAlert (QStringLiteral ("sdrkiwi"));
+  // IC8TEM-Claude (29/12, voce 821): con l'SDR sulla IF della radio la ricezione torna alla scheda audio finche' MAP65 o QMAP e'
+  // aperto, e poi di nuovo all'SDR: in tutti e due i casi la sorgente audio va riaperta qui
+  c["iqOutByHand"] = m_config.is_dummy_rig ();
+  m_nbmIqOutSilent = c["iqOutRadioSilent"].toBool ();
+  {
+    bool const wanted = c["enabled"].toBool ();
+    nbm::SdrAudioInput::onlyTheIf (c);
+    bool const took = wanted && !c["enabled"].toBool ();
+    if (took != m_nbmIfTookSdr) restart = true;
+    m_nbmIfTookSdr = took;
+  }
+  nbmWideSdrConfig (c);    // voce 829: dopo tutti gli altri usi del ricevitore, vede se puo' ascoltare anche la banda larga
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   // IC8TEM-Claude (13/12, voce 381, revisione): con una configurazione che non usa piu' l'SDR l'errore di apertura di
   // prima non vale (la riga rossa restava fino al riavvio). Con l'SDR ancora in uso resta finche' si apre davvero
@@ -21337,14 +21415,22 @@ void MainWindow::nbmSdrDialog ()
   auto * backend = new QComboBox;
   // IC8TEM-Claude (22/12, voce 705): nomi in Audio/NbmIqSources.hpp, gli stessi della linguetta QO-100 delle Impostazioni
   for (auto const& n : nbm::iqBackendNames ()) backend->addItem (nbm::iqsources::label (n), n);
-  backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
+  // voce 833: quella salvata c'e' sempre, anche se non si propone piu'
+  auto const savedBackend = nbm::ic7610::effectiveBackend (m_settings->value ("NBM/Sdr/Backend", "file").toString (),
+                                                           m_settings->value ("NBM/Sdr/Device").toString ());
+  if (backend->findData (savedBackend) < 0) backend->addItem (nbm::iqsources::label (savedBackend), savedBackend);
+  backend->setCurrentIndex (qMax (0, backend->findData (savedBackend)));
   form->addRow (tr ("Source"), backend);
   auto * device = new QLineEdit {m_settings->value ("NBM/Sdr/Device").toString ()};
   auto * browse = new QPushButton {tr ("Browse…")};
   auto * row = new QHBoxLayout;
   row->addWidget (device, 1);
   row->addWidget (browse);
-  form->addRow (tr ("File or DLL"), row);
+  auto * deviceTitle = new QLabel {tr ("File or DLL")};
+  form->addRow (deviceTitle, row);
+  // IC8TEM-Claude (29/12, voce 832, IC8TEM: «come si fa? a me serve per gli sdr online»)
+  auto * kiwi = new nbm::KiwiPanel {device, m_settings->value ("NBM/Sdr/KiwiList").toStringList ()};
+  form->addRow (kiwi);
   connect (browse, &QPushButton::clicked, &d, [&] {
       auto const f = QFileDialog::getOpenFileName (&d, tr ("SDR source"), device->text (),
                                                    backend->currentData () == "file" ? tr ("WAV (*.wav)") : tr ("DLL (*.dll)"));
@@ -21360,6 +21446,20 @@ void MainWindow::nbmSdrDialog ()
   for (int r : {48000, 96000, 192000, 384000, 768000, 2000000, 2048000}) rate->addItem (QString::number (r), r);
   rate->setCurrentIndex (qMax (0, rate->findData (m_settings->value ("NBM/Sdr/Rate", 192000.0).toInt ())));
   form->addRow (tr ("Sample rate (S/s)"), rate);
+  // voce 832: col KiwiSDR «Sfoglia», centro e campionamento non servono
+  auto const kiwiRows = [this, form, backend, device, deviceTitle, kiwi, browse, center, rate] {
+      bool const on = backend->currentData ().toString ().startsWith (QLatin1String ("kiwisdr"));
+      deviceTitle->setText (on ? nbm::KiwiPanel::addressTitle () : tr ("File or DLL"));
+      device->setPlaceholderText (on ? QStringLiteral ("http://kiwi.example.org:8073") : QString {});
+      kiwi->setVisible (on);
+      browse->setVisible (!on);
+      for (QWidget * w : {static_cast<QWidget *> (center), static_cast<QWidget *> (rate)})
+        {
+          w->setVisible (!on);
+          form->labelForField (w)->setVisible (!on);
+        }
+    };
+  connect (backend, QOverload<int>::of (&QComboBox::currentIndexChanged), &d, kiwiRows);
   // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): col TCI I/Q la frequenza vera
   // (768000 e 2000000 diventano 384000) e la banda utile attorno al DDS, che NBMODES non sposta (+-45,5 kHz a 96000)
   auto * tciNote = new QLabel;
@@ -21431,7 +21531,7 @@ void MainWindow::nbmSdrDialog ()
                                     tr ("With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS."));
           return;
         }
-      if (b == "tci" || b == "ic7610" || (b == "rtl_tcp" && device->text ().contains ("ppm=", Qt::CaseInsensitive)))
+      if (b == "tci" || nbm::ic7610::effectiveBackend (b, device->text ()).startsWith ("ic7610") || (b == "rtl_tcp" && device->text ().contains ("ppm=", Qt::CaseInsensitive)))
         {
           QMessageBox::information (&d, tr ("SDR frequency calibration"),
                                     tr ("With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address."));
@@ -21503,14 +21603,29 @@ void MainWindow::nbmSdrDialog ()
   gr->setValue (m_settings->value ("NBM/Sdr/SdrplayGr", 40).toInt ());
   auto * agc = new QCheckBox {tr ("AGC")};
   agc->setChecked (m_settings->value ("NBM/Sdr/SdrplayAgc", false).toBool ());
-  auto * rsp = new QHBoxLayout;
+  auto * rspBox = new QWidget;
+  auto * rsp = new QHBoxLayout {rspBox};
+  rsp->setContentsMargins (0, 0, 0, 0);
   rsp->addWidget (new QLabel {tr ("LNA state")});
   rsp->addWidget (lna);
   rsp->addWidget (new QLabel {tr ("gain reduction")});
   rsp->addWidget (gr);
   rsp->addWidget (agc);
   rsp->addStretch ();
-  form->addRow (tr ("SDRplay RSP"), rsp);
+  form->addRow (tr ("SDRplay RSP"), rspBox);
+  // IC8TEM-Claude (29/12, voce 833, IK0XBX): con l'IC-7610 il centro e' il Main, il campionamento e' fisso e l'SDRplay non c'entra
+  auto const forTheIcom = [=] {
+      bool const icom = nbm::ic7610::centredOnRadio (backend->currentData ().toString (), device->text ());
+      for (auto * w : {static_cast<QWidget *> (center), static_cast<QWidget *> (rate), rspBox})
+        {
+          w->setVisible (!icom);
+          if (auto * l = form->labelForField (w)) l->setVisible (!icom);
+        }
+      device->setPlaceholderText (icom ? QCoreApplication::translate ("nbm::Map65Window", "empty = automatic search") : QString {});
+    };
+  connect (backend, QOverload<int>::of (&QComboBox::currentIndexChanged), &d, forTheIcom);
+  connect (device, &QLineEdit::textChanged, &d, forTheIcom);
+  forTheIcom ();
   auto * ch2 = new QCheckBox {tr ("Second channel (dual listening; also with the radio as main receiver)")};
   ch2->setChecked (m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ());
   auto * ch2f = new QDoubleSpinBox;
@@ -21541,6 +21656,7 @@ void MainWindow::nbmSdrDialog ()
   auto * v = new QVBoxLayout {&d};
   v->addLayout (form);
   v->addWidget (buttons);
+  kiwiRows ();   // voce 832: solo ora le righe hanno la finestra; prima, mostrate, ne aprirebbero una loro
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
     {
       QTimer::singleShot (25000, &d, &QDialog::reject);
@@ -21556,6 +21672,8 @@ void MainWindow::nbmSdrDialog ()
   if (d.exec () != QDialog::Accepted) return;
   m_settings->setValue ("NBM/Sdr/Enabled", enabled->isChecked ());
   m_settings->setValue ("NBM/Sdr/Backend", backend->currentData ());
+  if (backend->currentData ().toString ().startsWith (QLatin1String ("kiwisdr")))
+    m_settings->setValue ("NBM/Sdr/KiwiList", kiwi->accept ());   // voce 832: prima di leggere il campo, che qui si ripulisce
   m_settings->setValue ("NBM/Sdr/Device", device->text ());
   // voce 810: scelta confermata dall'operatore, il centro si riprova a chiedere. Se la DLL muove ancora la radio si ferma al primo colpo
   m_settings->remove ("NBM/Sdr/HoldCenterDlls");
@@ -21581,11 +21699,15 @@ void MainWindow::nbmSdrDialog ()
     {
       m_settings->setValue ("NBM/Sdr/SameFreq", false);
       nbmListenRefresh ();
-      nbmApplySdrConfig (true);
+      nbmApplySdrConfig (true, true);
     }
   if (m_nbmMap65) m_nbmMap65->load ();   // voce 565: mai usata, propone il ricevitore di adesso
   if (toMap65) nbmShowMap65Window ();
 }
+
+// IC8TEM-Claude (29/12, voce 833): la frequenza a video l'ha detta la radio, non l'operatore (radio «None»). Aprendosi, la DLL ExtIO
+// dell'IC-7610 porta il Main dove le si dice: senza saperlo non la si apre
+bool MainWindow::nbmSdrRadioKnown () const {return nbmRigDialTrue () && !m_config.is_dummy_rig ();}
 
 // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): ogni 2 s (dal giro di mezzo
 // secondo). Il ricevitore si apre per l'uscita I/Q quando MAP65 o QMAP aspetta i dati su questo PC, e si chiude dieci secondi
@@ -21596,6 +21718,12 @@ void MainWindow::nbmIqOutWatch ()
   if (!nbmIqOutMayChange ()) return;
   nbmIqOutApply ();
   if (++m_nbmIqTick % 4) return;
+  if (m_nbmSdrBackend == nbm::ic7610::autoKey () && nbmSdrRadioKnown () != m_nbmSdrRadioKnown)   // voce 833
+    {
+      m_nbmSdrRadioKnown = !m_nbmSdrRadioKnown;
+      if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+        QMetaObject::invokeMethod (sdr, "setRadioKnown", Qt::QueuedConnection, Q_ARG (bool, m_nbmSdrRadioKnown));
+    }
   int const before = m_nbmIqQuiet;
   m_nbmIqQuiet = IqQuietEnough;
   if (!m_settings->value ("NBM/Sdr/IqOut").toBool ()) return;
@@ -21606,7 +21734,7 @@ void MainWindow::nbmIqOutWatch ()
       apply = (before < IqQuietEnough) != (m_nbmIqQuiet < IqQuietEnough);
     }
   auto const c = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough, nbmRigDialTrue ());
-  if (apply || c["iqOutWait"].toBool () != m_nbmIqOutWait) nbmApplySdrConfig (false);
+  if (apply || c["iqOutWait"].toBool () != m_nbmIqOutWait || c["iqOutRadioSilent"].toBool () != m_nbmIqOutSilent) nbmApplySdrConfig (false);
 }
 
 // Voce 634: il ricevitore non si apre e non si chiude mai durante la trasmissione, come nbmReconnectTick. Dalla voce 707 lo fa in
@@ -21637,6 +21765,7 @@ void MainWindow::nbmShowMap65Window ()
       env.programDir = QCoreApplication::applicationDirPath ();
       env.testMode = QStandardPaths::isTestModeEnabled ();
       env.q65Mode = [this] {return m_mode == "Q65";};
+      env.qsyServer = nbmQsyServerName ();   // voce 820
       env.radioKnown = [this] {return nbmRigDialTrue ();};
       env.radioByHand = [this] {return m_config.is_dummy_rig ();};
       env.transmitting = [this] {return !nbmIqOutMayChange ();};
@@ -21647,6 +21776,7 @@ void MainWindow::nbmShowMap65Window ()
         };
       m_nbmMap65 = new nbm::Map65Window {m_settings, env, this};
       m_nbmMap65->restoreGeometry (m_settings->value ("NBM/Map65/Geometry").toByteArray ());
+      m_nbmMap65->setIfTap (m_nbmIqOutTap);   // voce 821
       // voce 813: guadagno, AGC e antenna del ricevitore aperto
       if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
         {
@@ -22054,7 +22184,7 @@ void MainWindow::nbmDualSameFreqPopup ()
   auto * head = new QLabel {tr ("🎧 Dual listening available")};
   head->setObjectName ("nbmCardTitle");
   v->addWidget (head);
-  QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}, {"sdrangel", "SDRangel"},
+  QMap<QString, QString> names {{"ic7610auto", "IC-7610"}, {"ic7610", "IC-7610"}, {"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}, {"sdrangel", "SDRangel"},
                                 {"rtl_tcp", nbm::rtltcp::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},   // IC8TEM-Claude (5/12, S4 etichetta)
                                 {"spyserver", nbm::spyserver::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},
                                 {"kiwisdr", nbm::kiwi::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},
@@ -22082,7 +22212,7 @@ void MainWindow::nbmDualSameFreqPopup ()
   m_settings->setValue ("NBM/Sdr/SameFreq", yes);
   nbmListenRefresh ();
   LOG_INFO ("Popup 7: doppio ascolto SDR + radio " << (yes ? "attivato" : "una fonte sola"));
-  nbmApplySdrConfig (true);
+  nbmApplySdrConfig (true, true);
 }
 
 // T2: finestra dell'ascolto a banda larga in HF
@@ -22090,11 +22220,9 @@ void MainWindow::nbmWideWatch ()
 {
   if (!m_nbmWide)
     {
+      nbmWideMigrate ();   // voce 829: canali e impostazioni di ogni linguetta
       m_nbmWide = new nbm::WideWatch {this};
-      QList<double> d;
-      for (auto const& v : m_settings->value ("NBM/Wide/DialsMHz").toList ()) d << v.toDouble () * 1e6;
-      if (d.isEmpty ()) for (double mhz : nbm::WideWatch::defaultDialsMHz ()) d << mhz * 1e6;
-      m_nbmWide->setDialsHz (d);
+      nbmWideConnect ();
       // IC8TEM-Claude (11/12, voce 13): alla chiusura della finestra, con l'audio dal TCI, il flusso I/Q si chiude
       // (MainWindow::eventFilter)
       m_nbmWide->setProperty ("nbmWideWatch", true);
@@ -22188,14 +22316,6 @@ void MainWindow::nbmWideWatch ()
           LOG_INFO ("Ascolto a banda larga: segnalazione a PSK Reporter " << (on ? "attivata" : "spenta")
                     << (on && !m_config.spot_to_psk_reporter_setting () ? " (ma PSK Reporter e' spento nelle Impostazioni)" : ""));
         });
-      connect (m_nbmWide.data (), &nbm::WideWatch::dialsChanged, this, [this] (QList<double> d, QString mode) {
-          QVariantList mhz;
-          for (double hz : d) mhz << hz / 1e6;
-          m_settings->setValue ("NBM/Wide/DialsMHz", mhz);
-          m_settings->setValue ("NBM/Wide/Mode", mode);
-          LOG_INFO ("Ascolto a banda larga: " << d.size () << " frequenze in " << mode);
-          nbmApplySdrConfig (true);
-        });
       // T2: spot al cluster o a DXSummit solo a mano, sempre con la stessa finestra di conferma delle decodifiche
       // IC8TEM-Claude (4/12, T2): frequenza vera del segnale (dial + audio) e il modo della finestra (prima sempre FT8);
       // se il cluster non e' collegato la finestra lo dice e lo spot parte dopo il login
@@ -22245,7 +22365,7 @@ void MainWindow::nbmWideWatch ()
   m_nbmWide->raise ();
   if (!m_settings->value ("NBM/Sdr/Backend").isValid ())
     nbmShowError (tr ("HF wide listening"), tr ("Choose the SDR first: File › SDR receive source."));
-  nbmApplySdrConfig (true);
+  nbmWideStart ();   // voce 829: senza riavviare la scheda audio, e mai durante la TX
   // IC8TEM-Claude (10/12, voce 115): prova a vista del riquadro rosso senza SDR vero, solo con NBM_TEST_GUI.
   // NBM_WIDE_BAND_DEMO = testo del campo Frequenze (letto come fa «Applica», senza salvare ne' toccare l'SDR);
   // SDR finto a 192 kS/s centrato su 14,05 MHz, stesso criterio del canalizzatore; foto della finestra in NBM_WIDE_GRAB

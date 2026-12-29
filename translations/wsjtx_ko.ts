@@ -3435,6 +3435,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound 또는 SuperHound가 켜져 있고 무전기가 일반 FT8 호출 주파수(예: 14.074 MHz)에 있으면 메시지로 한 번 알려 줍니다. 스스로 아무것도 바꾸지 않습니다.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>까지</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>마지막 LoTW 업로드가 이 날짜 이후가 아닌 호출부호를 LoTW 사용자로 봅니다(일수 칸은 무시). 미래 날짜(예: 01/01/2030)를 넣으면 오래된 업로드라도 LoTW 목록의 모든 호출부호가 포함됩니다. «또는 이후»와 함께 쓰면 두 날짜 사이의 업로드만 포함됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22893,6 +22901,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>클릭: 시작 날짜, 켜기 또는 끄기</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API 키…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (자동: NBMODES가 드라이버를 스스로 찾습니다. 파일 또는 DLL은 비워 두어도 됩니다)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW 옵션…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24450,18 +24474,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: 사용자가 너무 많고 모든 채널이 사용 중; 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: 사용자가 너무 많고 모든 채널이 사용 중</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: 비밀번호가 거부되었거나 비밀번호 없는 빈 채널이 없음(File 또는 DLL의 pwd=); 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: 비밀번호가 거부되었거나 비밀번호 없는 빈 채널이 없음(File 또는 DLL의 pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: 수신기가 꺼져 있거나 업데이트 중; 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: 수신기가 꺼져 있거나 업데이트 중</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24470,8 +24494,33 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: 수신기의 시간 제한에 도달함(%1); 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: 수신기의 시간 제한에 도달함(%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: 수신기가 데이터를 보내지 않고 연결을 닫음, 주소가 차단되었을 수 있음</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: 수신기가 연결을 닫았습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1회 시도 후에도 연결되지 않음</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: 수신기의 일일 제한에 도달함(%1분). NBMODES가 중지합니다: 내일 시도하십시오. 시도가 너무 많으면 주소가 차단될 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES는 스스로 다시 시도하지 않습니다: File › SDR receive source에서 OK를 누르십시오.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31621,6 +31670,14 @@ PTT는 CAT를 통해 처리됩니다.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>「Test mode」 토큰이라 아무것도 기록되지 않습니다: 일반 토큰을 만드세요</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ가 키를 거부했습니다 (%1). 비밀번호가 아니라 qrz.com의 My Logbook, Settings에 있는 API 키가 필요합니다. QRZ는 유료 XML 구독이 있어야만 QSO를 받습니다</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>토큰이나 키를 잃어버렸다면 clublog.org에서 새 토큰을 만들어 «Club Log 토큰…»에 입력하세요</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33826,8 +33883,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows가 [USB 2] 포트의 IC-7610을 인식하지 못합니다: 무전기를 켜고 [USB 2] 포트를 허브 없이 PC의 USB 3 포트에 직접 연결하십시오.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows가 [USB 2] 포트의 IC-7610을 인식하지만 드라이버가 없습니다. 무전기를 끄고 [USB 2] 케이블을 뽑은 뒤 Icom USB I/Q 패키지(NBMODES의 drivers\icom-ic7610-usb-iq 폴더의 setup64.exe, 32비트 Windows는 setup32.exe)를 설치하고, 케이블을 다시 꽂고 무전기를 켜십시오.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 드라이버가 없습니다: 무전기를 끄고 [USB 2] 케이블을 뽑은 뒤 NBMODES의 drivers\icom-ic7610-usb-iq 폴더에 있는 %1을(를) 실행하고 케이블을 다시 연결하세요.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll이 없습니다: 무전기를 끄고 NBMODES의 drivers\icom-ic7610-usb-iq 폴더에 있는 %1을(를) 실행한 뒤 무전기를 켜세요.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610이 연결되어 있지만 I/Q를 보내지 않습니다: HDSDR과 이 무전기를 쓰는 다른 프로그램을 모두 닫은 뒤 무전기를 껐다가 켜세요.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>무전기가 응답하지 않습니다(CAT). 주파수를 모르면 ExtIO DLL이 무전기의 주파수를 바꾸게 됩니다. 무전기 연결을 확인한 뒤 SDR 소스를 다시 여세요.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35039,6 +35108,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>IC-7610에서는 중심이 무전기의 Main 밴드이며 샘플 속도가 고정입니다: 무전기를 그 근처에 맞추거나 목록에서 제거하십시오.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 또는 QMAP이 수신기를 사용 중이며 중심을 유지합니다: 해당 프로그램을 닫거나 이 채널을 목록에서 제거하십시오.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>중심은 수신을 따라갑니다: 채널 가까이로 동조하거나 목록에서 제거하십시오.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>수신기를 MAP65 또는 QMAP이 사용 중입니다: 여기서는 아무것도 수신되지 않습니다. 여기서 들으려면 해당 프로그램을 닫으십시오.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>수신기가 컨버터 뒤에 있습니다(트랜스버터 오프셋 %1 MHz): HF 주파수가 틀리게 되므로 여기서는 아무것도 수신되지 않습니다. HF 안테나라면 File › SDR receive source에서 오프셋을 0으로 하고 QO-100을 끄십시오.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>같은 수신기가 트랜스버터 오프셋 %1 MHz로 수신에 사용되고 있으나 여기는 %2 MHz입니다: 여기서는 아무것도 수신되지 않습니다. 같게 맞추거나 SDR 수신을 중지하십시오.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q는 무전기를 따라가며, 무전기는 %1 MHz에 있습니다: 여기서는 아무것도 수신되지 않습니다. 무전기를 이 탭의 밴드로 맞추십시오. 트랜스버터는 설정 › 주파수에서 입력합니다.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>다른 탭용: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>무전기가 트랜스버터 뒤에 있습니다: 여기에 오프셋을 입력한 다음 적용을 누르십시오.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>수신기가 MAP65 또는 QMAP에 할당되었지만 아무것도 도달하지 않습니다: 이유는 해당 창에 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF 및 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF 이상, 트랜스버터 사용</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>열린 탭만 수신합니다. 탭마다 고유한 채널과 모드를 유지합니다</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>이 탭에만 적용됩니다. 예: 144에서 28 MHz로는 116 MHz. 0 = 트랜스버터 없음. 그런 다음 적용을 누르십시오</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 또는 QMAP이 %1에서 수신 중, 중심 %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65와 QMAP이 NBMODES에서 수신하고 있지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>트랜스버터 오프셋 (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDR에서 MAP65 / QMAP…</translation>
     </message>
 </context>
 <context>
@@ -36848,6 +36988,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>선택한 날짜부터 사용 중인 모드의 QSO 수와 서로 다른 그리드 수.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU의 LiveCQ 사이트에서 본, 내 밴드에서 Q65와 JT65로 들리는 국.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com 로그의 키를 입력하거나 변경합니다.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>누구를 LoTW 사용자로 볼지(일수, 시작일, 종료일) 정하는 설정을 엽니다.</translation>
     </message>
 </context>
 <context>
@@ -39749,6 +39901,14 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>이 수신기는 MAP65와 QMAP에 너무 좁습니다: 다른 것을 선택하십시오.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (자동)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP 열기</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>
@@ -41751,6 +41911,189 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>이 분부터 세기 시작합니다. 예: 콘테스트 시작 시</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>1분에 한 번 사이트에서 읽기</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>사용 중인 밴드에서 지난 한 시간 동안 들린 국을 livecq.n6nu.org에 묻습니다. 이 창이 열려 있을 때만 하며, 디코딩이나 송신 중에는 하지 않습니다. 내 호출부호는 보내지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>호출부호</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>로케이터</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>모드</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>메시지</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>수신국</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>두 번 클릭: DX 호출부호, 로케이터, 주파수. 모드와 주기는 그대로이고 송신은 절대 시작되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>읽기가 꺼져 있습니다.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>사이트가 이 밴드를 다루지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>사이트를 기다리는 중…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC에 업데이트, 밴드 %2 MHz: 지난 한 시간 보고 %3건.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>사이트가 응답하지 않습니다. 다음 시도는 %1 UTC입니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>반전된 스펙트럼</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>안테나 또는 트랜스버터</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>무전기의 IF 출력</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>그 출력의 중간 주파수로, 무전기 설명서에 있습니다. 예: 8.215 또는 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>일부 무전기는 IF 스펙트럼이 거울상입니다. 주파수가 올라가는 국이 내려가는 것으로 보이면 선택하세요</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>수신기 연결 위치</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>무전기의 IF를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>수신기는 IF에 머물고 주파수는 무전기를 따라갑니다. 케이블이 어디에 연결되었는지와 스펙트럼 반전 여부는 읽을 수 없습니다. 주파수를 아는 국으로 확인하세요.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>이 수신기는 무전기 자체를 동조하므로 그 IF에 있지 않습니다. 안테나를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>수신기가 %1에 있어 IF %2에 닿지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>무전기가 응답하지 않습니다 (CAT). 마지막으로 알려진 주파수를 사용하며 틀릴 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>무전기 주파수는 손으로 입력한 값입니다. 동조를 바꾸면 고치세요. NBMODES의 CAT를 쓰면 스스로 따라갑니다.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>수신기가 자기 주파수를 알려 주지 않아 확인할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>확인됨: 수신기가 %1에 있고 IF를 포함합니다.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>그동안 SDR을 통한 NBMODES 수신은 꺼집니다.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>송신을 감지할 수 없으므로 음소거되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>무전기 필터를 통과한 것만 수신됩니다.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>무전기가 응답하며 따라가고 있습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>무전기 주파수</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>수신기 주소 (파일 또는 DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>즐겨찾기: 목록 맨 위에 남습니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>이 수신기를 목록에서 제거합니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>공개 목록…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>브라우저에서 KiwiSDR 수신기의 공개 목록을 엽니다. 하나를 골라 해당 페이지의 주소를 복사하고, 페이지를 닫은 다음(자리를 하나 차지합니다) 주소를 여기에 붙여 넣으십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR 웹 페이지의 주소를 그대로 붙여 넣으십시오. 주파수는 NBMODES의 주파수입니다. 무전기가 없으면 메인 창에서 밴드를 선택하십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>사용한 수신기 및 즐겨찾기</translation>
     </message>
 </context>
 </TS>

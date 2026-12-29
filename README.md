@@ -10,6 +10,35 @@ NBMODES-IC8TEM è un programma per i modi digitali a banda stretta del radioamat
 >
 > **Novità (25/12/2026): che cos'è la metrica di Bessel nel Q65.** Un documento con figure spiega come NBMODES legge i segnali deboli e stretti, quanto si guadagna e quanto costa: PDF in [italiano](docs/Q65-BESSEL-it.pdf), [inglese](docs/Q65-BESSEL-en.pdf) e [tedesco](docs/Q65-BESSEL-de.pdf). I numeri vengono da segnali simulati: mancano ancora le prove in aria.
 
+## Scarica la versione per il tuo sistema
+
+Dalla 1.18.0 ogni versione esce per questi sistemi. I file sono nella pagina [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases) (al posto di `x.y.z` c'è il numero della versione); se un pacchetto manca, le note della versione lo dicono.
+
+| Sistema | Installatore | Archivio (senza installare) |
+|---|---|---|
+| Windows 10 e 11, 64 bit | `NBMODES-IC8TEM-x.y.z-windows-x64-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x64-portatile.zip` |
+| Windows 10, 32 bit | `NBMODES-IC8TEM-x.y.z-windows-x86-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x86-portatile.zip` |
+| Windows 11 su ARM (Snapdragon): il 64 bit, emulato | `NBMODES-IC8TEM-x.y.z-windows-x64-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x64-portatile.zip` |
+| Windows 7 SP1, 8, 8.1, 64 bit: lo stesso file | `NBMODES-IC8TEM-x.y.z-windows-x64-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x64-portatile.zip` |
+| Windows 7 SP1, 8, 8.1, 32 bit: lo stesso file | `NBMODES-IC8TEM-x.y.z-windows-x86-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x86-portatile.zip` |
+| macOS Apple Silicon (M1 e successivi) | `NBMODES-IC8TEM-x.y.z-macos-arm64.dmg` | `NBMODES-IC8TEM-x.y.z-macos-arm64-app.zip` |
+| macOS Intel | `NBMODES-IC8TEM-x.y.z-macos-x86_64.dmg` | `NBMODES-IC8TEM-x.y.z-macos-x86_64-app.zip` |
+| Debian, Ubuntu, Mint (x86_64) | `nbmodes-ic8tem_x.y.z_amd64.deb` | `NBMODES-IC8TEM-x.y.z-linux-x64.tar.gz` |
+| Fedora, openSUSE (x86_64) | `nbmodes-ic8tem-x.y.z-1.x86_64.rpm` | `NBMODES-IC8TEM-x.y.z-linux-x64.tar.gz` |
+| Arch, Manjaro, EndeavourOS (x86_64) | `nbmodes-ic8tem-x.y.z-1-x86_64.pkg.tar.zst` | `nbmodes-ic8tem-x.y.z-x86_64-portatile.tar.gz` |
+| Slackware-current (x86_64) | `nbmodes-ic8tem-x.y.z-x86_64-1_ic8tem.txz` | `NBMODES-IC8TEM-x.y.z-linux-x64.tar.gz` |
+| Qualsiasi Linux x86_64 (AppImage) | `NBMODES-IC8TEM-x.y.z-x86_64.AppImage` | `NBMODES-IC8TEM-x.y.z-linux-x64.tar.gz` |
+| Raspberry Pi OS 64 bit e altri Debian ARM64 | `nbmodes-ic8tem_x.y.z_arm64.deb` | `NBMODES-IC8TEM-x.y.z-linux-arm64.tar.gz` |
+| Fedora e openSUSE ARM64 | `nbmodes-ic8tem-x.y.z-1.aarch64.rpm` | `NBMODES-IC8TEM-x.y.z-linux-arm64.tar.gz` |
+| Arch Linux ARM (aarch64) | `nbmodes-ic8tem-x.y.z-1-aarch64.pkg.tar.zst` | `nbmodes-ic8tem-x.y.z-aarch64-portatile.tar.gz` |
+| Slackware ARM64 (current) | `nbmodes-ic8tem-x.y.z-aarch64-1_ic8tem.txz` | `NBMODES-IC8TEM-x.y.z-linux-arm64.tar.gz` |
+| Qualsiasi Linux ARM64 (AppImage) | `NBMODES-IC8TEM-x.y.z-aarch64.AppImage` | `NBMODES-IC8TEM-x.y.z-linux-arm64.tar.gz` |
+
+- **Archivio senza installare:** si estrae in una cartella e si apre `NBMODES.cmd` (Windows), l'app (Mac) o `nbmodes.sh` (Linux). Impostazioni e log restano nella cartella dell'utente, gli stessi della versione installata.
+- **Windows 7 SP1 a 64 bit** vuole l'aggiornamento Microsoft KB2999226.
+- **Linux:** serve glibc 2.35 o successiva (Ubuntu 22.04, Debian 12, Fedora 36). Slackware 15.0 è troppo vecchia: va la -current.
+- **Aggiornamenti automatici:** solo su Windows. Su Mac e Linux si scarica il pacchetto nuovo; il repository APT c'è solo per x86_64.
+
 ## Versione modificata di WSJT-X
 
 NBMODES-IC8TEM è **basato su WSJT-X 3.3.0-beta8** (Joe Taylor K1JT e WSJT Development Group) ed è una sua **versione modificata**, sviluppata da IC8TEM **dal 26 novembre 2026**.
@@ -135,7 +164,7 @@ Lo stesso testo da solo: [docs/OTTIMIZZAZIONI.md](docs/OTTIMIZZAZIONI.md).
 
 Un grazie speciale ai tester IK0NHT (Pierluigi, ex IU0DHV) · IK7FPV (Giuseppe) · IW2DNI (Johan) · IZ7NLJ (Fabio).
 
-Grazie anche a IU2SLB (Davide) · DK5EW (Erwin) · IW1DQS (Davide) · IU1TKT (Tamara) · IZ0JNY (Ivan) · IU6PPX (Cristian) · IT9FTP (Giuseppe) · IZ8DSX (Luigi) · IU5HIU (Simona, prove e programmi su Linux) · IC8FAX (Giacobbe) · IU8RYQ (Claudio) · IU1DOF (Mario) · IK0CHU (Mauro) · IK3BNO (Ermanno) · IK5AEQ (Luca) · IZ0BTV (Simone) · IK3JLT (Angelo) · IZ7AUH (Francesco) · IT9RWB (Carmelo) · IU1MJS (Maurizio) · IV3DXW (Claudio) · IW1ACL (Paolo) · IZ1DNQ (Fabrizio) · IK0LYL (Gaetano) · IU8MHG (Gianni) · IK2JUG (Stefano) · IT9SVJ (Salvo) · IZ8EDJ (Oreste) · IZ5MMT (Luca) · I2SVA · DV6YDG (Rick) · IZ1KGY (Carlo) · I5MZY (Massimo) · CE3SX (Felipe) · IK6BFH (Paolino) · IK4ICZ · DD0VF (Steffen) · IZ8ESX (Davide), e a tutti i radioamatori che provano le versioni di prova e mandano i loro registri.
+Grazie anche a IU2SLB (Davide) · DK5EW (Erwin) · IW1DQS (Davide) · IU1TKT (Tamara) · IZ0JNY (Ivan) · IU6PPX (Cristian) · IT9FTP (Giuseppe) · IZ8DSX (Luigi) · IU5HIU (Simona, prove e programmi su Linux) · IC8FAX (Giacobbe) · IU8RYQ (Claudio) · IU1DOF (Mario) · IK0CHU (Mauro) · IK3BNO (Ermanno) · IK5AEQ (Luca) · IZ0BTV (Simone) · IK3JLT (Angelo) · IZ7AUH (Francesco) · IT9RWB (Carmelo) · IU1MJS (Maurizio) · IV3DXW (Claudio) · IW1ACL (Paolo) · IZ1DNQ (Fabrizio) · IK0LYL (Gaetano) · IU8MHG (Gianni) · IK2JUG (Stefano) · IT9SVJ (Salvo) · IZ8EDJ (Oreste) · IZ5MMT (Luca) · I2SVA · DV6YDG (Rick) · IZ1KGY (Carlo) · I5MZY (Massimo) · CE3SX (Felipe) · IK6BFH (Paolino) · IK4ICZ · DD0VF (Steffen) · IZ8ESX (Davide) · IK0XBX (Francesco) · IW0QOX (Andrea), e a tutti i radioamatori che provano le versioni di prova e mandano i loro registri.
 
 Filtri della riga «Segnale» (voce 467; solo idee, codice scritto per NBMODES): **NB2**, il blanker che azzera gli impulsi, segue il noise blanker NB2 di WDSP di Warren Pratt, NR0V (GPLv2 o successiva), con il secondo passaggio «con e senza» di MSHV-IC8TEM (IC8TEM, su MSHV di LZ2HV) e la riparazione a predizione lineare, facoltativa, come nel blanker di UHSDR di Michael Wild, DL2FW (GPLv3); **ZAP**, che toglie le portanti fisse, segue lo ZAP del vecchio WSJT di Joe Taylor, K1JT, e del WSJT Development Group.
 
@@ -157,6 +186,35 @@ NBMODES-IC8TEM is a program for narrow-band amateur radio digital modes (FT8, FT
 > **Q65 and JT65** are always enabled since 1.15.0, like the other modes. On-air reports are welcome: write to ic8tem@gmail.com or support the project on [Ko-fi](https://ko-fi.com/ic8tem).
 >
 > **News (25 December 2026): what the Bessel metric is in Q65.** A document with pictures explains how NBMODES reads weak, narrow signals, what you gain and what it costs: PDF in [Italian](docs/Q65-BESSEL-it.pdf), [English](docs/Q65-BESSEL-en.pdf) and [German](docs/Q65-BESSEL-de.pdf). The numbers come from simulated signals: on-air tests are still to come.
+
+### Download the version for your system
+
+Since 1.18.0 every version comes out for these systems. The files are on the [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases) page (`x.y.z` stands for the version number); if a package is missing, the release notes say so.
+
+| System | Installer | Archive (no installation) |
+|---|---|---|
+| Windows 10 and 11, 64-bit | `NBMODES-IC8TEM-x.y.z-windows-x64-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x64-portatile.zip` |
+| Windows 10, 32-bit | `NBMODES-IC8TEM-x.y.z-windows-x86-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x86-portatile.zip` |
+| Windows 11 on ARM (Snapdragon): the 64-bit one, emulated | `NBMODES-IC8TEM-x.y.z-windows-x64-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x64-portatile.zip` |
+| Windows 7 SP1, 8, 8.1, 64-bit: the same file | `NBMODES-IC8TEM-x.y.z-windows-x64-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x64-portatile.zip` |
+| Windows 7 SP1, 8, 8.1, 32-bit: the same file | `NBMODES-IC8TEM-x.y.z-windows-x86-setup.exe` | `NBMODES-IC8TEM-x.y.z-windows-x86-portatile.zip` |
+| macOS Apple Silicon (M1 and later) | `NBMODES-IC8TEM-x.y.z-macos-arm64.dmg` | `NBMODES-IC8TEM-x.y.z-macos-arm64-app.zip` |
+| macOS Intel | `NBMODES-IC8TEM-x.y.z-macos-x86_64.dmg` | `NBMODES-IC8TEM-x.y.z-macos-x86_64-app.zip` |
+| Debian, Ubuntu, Mint (x86_64) | `nbmodes-ic8tem_x.y.z_amd64.deb` | `NBMODES-IC8TEM-x.y.z-linux-x64.tar.gz` |
+| Fedora, openSUSE (x86_64) | `nbmodes-ic8tem-x.y.z-1.x86_64.rpm` | `NBMODES-IC8TEM-x.y.z-linux-x64.tar.gz` |
+| Arch, Manjaro, EndeavourOS (x86_64) | `nbmodes-ic8tem-x.y.z-1-x86_64.pkg.tar.zst` | `nbmodes-ic8tem-x.y.z-x86_64-portatile.tar.gz` |
+| Slackware-current (x86_64) | `nbmodes-ic8tem-x.y.z-x86_64-1_ic8tem.txz` | `NBMODES-IC8TEM-x.y.z-linux-x64.tar.gz` |
+| Any x86_64 Linux (AppImage) | `NBMODES-IC8TEM-x.y.z-x86_64.AppImage` | `NBMODES-IC8TEM-x.y.z-linux-x64.tar.gz` |
+| Raspberry Pi OS 64-bit and other ARM64 Debian | `nbmodes-ic8tem_x.y.z_arm64.deb` | `NBMODES-IC8TEM-x.y.z-linux-arm64.tar.gz` |
+| Fedora and openSUSE ARM64 | `nbmodes-ic8tem-x.y.z-1.aarch64.rpm` | `NBMODES-IC8TEM-x.y.z-linux-arm64.tar.gz` |
+| Arch Linux ARM (aarch64) | `nbmodes-ic8tem-x.y.z-1-aarch64.pkg.tar.zst` | `nbmodes-ic8tem-x.y.z-aarch64-portatile.tar.gz` |
+| Slackware ARM64 (current) | `nbmodes-ic8tem-x.y.z-aarch64-1_ic8tem.txz` | `NBMODES-IC8TEM-x.y.z-linux-arm64.tar.gz` |
+| Any ARM64 Linux (AppImage) | `NBMODES-IC8TEM-x.y.z-aarch64.AppImage` | `NBMODES-IC8TEM-x.y.z-linux-arm64.tar.gz` |
+
+- **Archive, no installation:** extract it into a folder and open `NBMODES.cmd` (Windows), the app (Mac) or `nbmodes.sh` (Linux). Settings and log stay in your user folder, the same ones as the installed version.
+- **Windows 7 SP1 64-bit** needs Microsoft update KB2999226.
+- **Linux:** glibc 2.35 or later is required (Ubuntu 22.04, Debian 12, Fedora 36). Slackware 15.0 is too old: use -current.
+- **Automatic updates:** Windows only. On Mac and Linux download the new package; the APT repository is for x86_64 only.
 
 ### A modified version of WSJT-X
 
@@ -234,7 +292,7 @@ The same text on its own page: [docs/OPTIMIZATIONS.md](docs/OPTIMIZATIONS.md).
 
 Special thanks to the testers IK0NHT (Pierluigi, ex IU0DHV) · IK7FPV (Giuseppe) · IW2DNI (Johan) · IZ7NLJ (Fabio).
 
-Thanks also to IU2SLB (Davide) · DK5EW (Erwin) · IW1DQS (Davide) · IU1TKT (Tamara) · IZ0JNY (Ivan) · IU6PPX (Cristian) · IT9FTP (Giuseppe) · IZ8DSX (Luigi) · IU5HIU (Simona, tests and programs on Linux) · IC8FAX (Giacobbe) · IU8RYQ (Claudio) · IU1DOF (Mario) · IK0CHU (Mauro) · IK3BNO (Ermanno) · IK5AEQ (Luca) · IZ0BTV (Simone) · IK3JLT (Angelo) · IZ7AUH (Francesco) · IT9RWB (Carmelo) · IU1MJS (Maurizio) · IV3DXW (Claudio) · IW1ACL (Paolo) · IZ1DNQ (Fabrizio) · IK0LYL (Gaetano) · IU8MHG (Gianni) · IK2JUG (Stefano) · IT9SVJ (Salvo) · IZ8EDJ (Oreste) · IZ5MMT (Luca) · I2SVA · DV6YDG (Rick) · IZ1KGY (Carlo) · I5MZY (Massimo) · CE3SX (Felipe) · IK6BFH (Paolino) · IK4ICZ · DD0VF (Steffen) · IZ8ESX (Davide), and to all the radio amateurs who try the test versions and send their logs.
+Thanks also to IU2SLB (Davide) · DK5EW (Erwin) · IW1DQS (Davide) · IU1TKT (Tamara) · IZ0JNY (Ivan) · IU6PPX (Cristian) · IT9FTP (Giuseppe) · IZ8DSX (Luigi) · IU5HIU (Simona, tests and programs on Linux) · IC8FAX (Giacobbe) · IU8RYQ (Claudio) · IU1DOF (Mario) · IK0CHU (Mauro) · IK3BNO (Ermanno) · IK5AEQ (Luca) · IZ0BTV (Simone) · IK3JLT (Angelo) · IZ7AUH (Francesco) · IT9RWB (Carmelo) · IU1MJS (Maurizio) · IV3DXW (Claudio) · IW1ACL (Paolo) · IZ1DNQ (Fabrizio) · IK0LYL (Gaetano) · IU8MHG (Gianni) · IK2JUG (Stefano) · IT9SVJ (Salvo) · IZ8EDJ (Oreste) · IZ5MMT (Luca) · I2SVA · DV6YDG (Rick) · IZ1KGY (Carlo) · I5MZY (Massimo) · CE3SX (Felipe) · IK6BFH (Paolino) · IK4ICZ · DD0VF (Steffen) · IZ8ESX (Davide) · IK0XBX (Francesco) · IW0QOX (Andrea), and to all the radio amateurs who try the test versions and send their logs.
 
 Filters of the «Signal» row (item 467; ideas only, code written for NBMODES): **NB2**, the blanker that zeroes impulses, follows the NB2 noise blanker of WDSP by Warren Pratt, NR0V (GPLv2 or later), with the «with and without» second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker by Michael Wild, DL2FW (GPLv3); **ZAP**, which removes steady carriers, follows the ZAP of the old WSJT by Joe Taylor, K1JT, and the WSJT Development Group.
 

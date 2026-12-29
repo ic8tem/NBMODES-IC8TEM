@@ -19,6 +19,7 @@
 #include <QTimer>
 #include <QVariantMap>
 #include <memory>
+#include "widgets/NbmIfTapRow.hpp"
 
 class QCheckBox;
 class QComboBox;
@@ -33,7 +34,7 @@ namespace nbm
 {
   class IqControlsRow;
 
-  enum class IqProgram {Map65, Qmap};
+  enum class IqProgram {Map65, Qmap, Mskmap};   // Mskmap (voce 820): come QMAP, un canale solo e niente scheda audio
 
   // quello che si sceglie nel popup
   struct IqChoice
@@ -52,6 +53,7 @@ namespace nbm
     int antennas {0};                          // One.. o Single..
     bool swapped {false};                      // MAP65: il primo canale e' l'antenna a 90 (o 135) gradi
     bool ask {true};                           // popup a ogni avvio
+    IfTapChoice tap;                           // voce 821: il ricevitore e' sull'uscita IF della radio
     bool canTwo {true};                        // la tendina delle antenne era attiva: se no quello che dice non si salva
 
     bool two () const {return antennas > 0;}
@@ -131,6 +133,8 @@ namespace nbm
     bool live_, loading_ {false};
     QString backend_;
     QComboBox * source_, * rate_, * band_, * antennas_, * first_;
+    IfTapRow * tap_;                           // voce 821
+    QLabel * tapInfo_, * centerLabel_, * loLabel_;
     QGroupBox * receiverBox_, * controlsBox_;
     IqControlsRow * controls_;
     QLabel * deviceLabel_, * needs_, * hint_, * status_, * if_, * firstLabel_;

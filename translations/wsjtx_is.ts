@@ -3436,6 +3436,14 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Kveikt á Hound eða SuperHound með talstöðina á venjulegri FT8 kalltíðni (til dæmis 14.074 MHz): skilaboð segja frá því, einu sinni. Þau breyta engu sjálf.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>til og með</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Sem LoTW-notendur teljast kallmerki sem hlóðu síðast upp í LoTW ekki seinna en þennan dag (dagareiturinn er hunsaður). Með dagsetningu í framtíðinni, t.d. 01/01/2030, telst hvert kallmerki á LoTW-listanum, líka með gömlum upphleðslum. Ásamt «eða síðan»: aðeins upphleðslur milli dagsetninganna tveggja.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22896,6 +22904,22 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>Click: starting date, on or off</source>
         <translation>Smellur: upphafsdagur, kveikt eða slökkt</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API lykill…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (sjálfvirkt: NBMODES finnur rekilinn sjálft; Skrá eða DLL má vera autt)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-valkostir…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24453,18 +24477,18 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: of margir notendur, allar rásir uppteknar; reyni aftur eftir 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: of margir notendur, allar rásir uppteknar</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: lykilorði hafnað, eða engin laus rás án lykilorðs (pwd= í Skrá eða DLL); reyni aftur eftir 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: lykilorði hafnað, eða engin laus rás án lykilorðs (pwd= í Skrá eða DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: viðtækið er niðri eða verið að uppfæra það; reyni aftur eftir 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: viðtækið er niðri eða verið að uppfæra það</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24473,8 +24497,33 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: tímamörk viðtækisins náð (%1); reyni aftur eftir 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: tímamörk viðtækisins náð (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: viðtækið lokaði tengingunni án þess að senda gögn, vistfangið þitt er hugsanlega útilokað</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: viðtækið lokaði tengingunni</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: engin tenging, fjöldi tilrauna: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: dagsmörkum viðtækisins náð (%1 mín). NBMODES hættir: reyndu á morgun, of margar tilraunir geta útilokað vistfangið þitt.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES reynir ekki aftur af sjálfu sér: ýttu á OK í Skrá › SDR móttökuuppspretta.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31624,6 +31673,14 @@ PTT fer í gegnum CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>þetta er «Test mode» tóki, ekkert er skráð: búðu til venjulegan</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ hafnaði lyklinum (%1). Nota þarf API-lykilinn á qrz.com undir My Logbook, Settings, ekki lykilorðið. QRZ tekur aðeins við QSO með greiddri XML-áskrift</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ef þú hefur týnt tákninu eða lyklinum skaltu búa til nýtt á clublog.org og slá það inn í «Club Log tóki…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33830,8 +33887,20 @@ Sér: þau fara aðeins í eigin ADIF skrá, ein fyrir hverja Multi Answer lotu 
         <translation>Windows sér ekki IC-7610 á [USB 2] gáttinni: kveiktu á talstöðinni og tengdu [USB 2] gáttina beint í USB 3 gátt tölvunnar, án fjöltengis.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows sér IC-7610 á [USB 2] gáttinni en hefur engan rekil fyrir hana. Slökktu á talstöðinni, taktu [USB 2] snúruna úr sambandi, settu upp Icom USB I/Q pakkann (setup64.exe, eða setup32.exe á 32 bita Windows, í möppunni drivers\icom-ic7610-usb-iq í NBMODES), stingdu snúrunni aftur í og kveiktu á talstöðinni.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>rekilinn fyrir IC-7610 vantar: slökktu á talstöðinni, taktu snúruna [USB 2] úr sambandi, keyrðu %1 í möppunni drivers\icom-ic7610-usb-iq í NBMODES og tengdu svo snúruna aftur.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll vantar: slökktu á talstöðinni, keyrðu %1 í möppunni drivers\icom-ic7610-usb-iq í NBMODES og kveiktu svo á talstöðinni.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 er tengd en gefur ekki I/Q: lokaðu HDSDR og öllum öðrum forritum sem nota hana, slökktu svo og kveiktu á talstöðinni.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>talstöðin svarar ekki (CAT) og án tíðni hennar myndi ExtIO DLL færa hana: athugaðu tengingu talstöðvarinnar og opnaðu svo SDR-gjafann aftur.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35045,6 +35114,77 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Með IC-7610 er miðjan Main band talstöðvarinnar og sýnatökutíðnin föst: stilltu talstöðina nálægt þeim, eða fjarlægðu þær af listanum.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 eða QMAP notar viðtækið og heldur miðju þess: lokaðu þeim eða fjarlægðu þessar rásir af listanum.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Miðjan fylgir móttökunni: stilltu hana nálægt þeim eða fjarlægðu þær af listanum.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Viðtækið er upptekið af MAP65 eða QMAP: hér er engin móttaka. Lokaðu þeim til að hlusta hér.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Viðtækið er á eftir breyti (frávik transverters %1 MHz): HF-tíðnir yrðu rangar, því er engin móttaka hér. Á HF-loftneti skaltu setja frávikið á 0 í Skrá › SDR móttökuuppspretta og slökkva á QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Sama viðtæki er notað við móttöku með fráviki transverters %1 MHz, hér er það %2 MHz: hér er engin móttaka. Gerðu þau jöfn eða hættu móttöku frá SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q fylgir talstöðinni, sem er á %1 MHz: hér er engin móttaka. Stilltu talstöðina á band þessa flipa; transverter er skráður í Stillingar › Tíðnir.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>fyrir hinn flipann: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Talstöðin er á eftir transverter: skráðu frávik hans hér og ýttu á Virkja.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Viðtækinu er úthlutað til MAP65 eða QMAP, en ekkert berst þangað: gluggi þeirra segir hvers vegna.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF og 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF og ofar, með transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Aðeins opni flipinn hlustar. Hver flipi heldur sínum rásum og mótunum</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Aðeins fyrir þennan flipa, til dæmis 116 MHz frá 144 í 28 MHz. 0 = enginn transverter. Ýttu síðan á Virkja</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 eða QMAP tekur á móti frá %1, miðja %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 og QMAP taka ekki á móti frá NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Frávik transverters (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP frá SDR…</translation>
     </message>
 </context>
 <context>
@@ -36854,6 +36994,18 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hversu mörg QSO og ólíkir reitir í þeim hætti sem er í notkun, frá degi sem þú velur.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Hverjir heyrast í Q65 og JT65 á þínu bandi, af LiveCQ-vef N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Slá inn eða breyta lyklinum að loggnum þínum á QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Opnar stillingar um hver telst LoTW-notandi: dagar, síðan, til og með.</translation>
     </message>
 </context>
 <context>
@@ -39830,6 +39982,14 @@ Aðskilnaðartala + mitt viðskeyti = %SO   Aðskilnaðartala + hans viðskeyti 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Þetta viðtæki er of þröngt fyrir MAP65 og QMAP: veldu annað.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (sjálfvirkt)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Opna MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>
@@ -41833,6 +41993,189 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Byrjar að telja frá þessari mínútu, til dæmis við upphaf keppni</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Lesa af vefnum einu sinni á mínútu</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Spyr livecq.n6nu.org hverjir hafa heyrst síðustu klukkustund á bandinu sem er í notkun. Aðeins þegar þessi gluggi er opinn, aldrei við afkóðun eða sendingu. Kallmerkið þitt er ekki sent.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Kallmerki</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Staðsetning</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Hamur</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Skilaboð</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Heyrt af</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Forrit</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Tvísmellur: kallmerki, staðsetning og tíðni DX. Hamur og lota haldast þín, sending fer aldrei af stað.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Slökkt er á lestri.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Vefurinn nær ekki yfir þetta band.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Beðið eftir vefnum…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Uppfært kl. %1 UTC, band %2 MHz: %3 skýrslur síðustu klukkustund.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Vefurinn svarar ekki. Næsta tilraun kl. %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MT</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Speglað róf</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Loftnet eða transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>MT-útgangur stöðvarinnar</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Millitíðni þess útgangs, úr handbók stöðvarinnar: til dæmis 8.215 eða 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Í sumum stöðvum er MT-rófið speglað: hakaðu við ef stöð sem hækkar í tíðni sést lækka</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Viðtækið er tengt við</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Skrifaðu MT stöðvarinnar.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Viðtækið er áfram á MT og tíðnin fylgir stöðinni. Hvert snúran liggur, og hvort rófið er speglað, er ekki hægt að lesa: athugaðu með stöð sem þú veist tíðnina á.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Þetta viðtæki stillir stöðina sjálfa og er því ekki á MT hennar: veldu loftnetið.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Viðtækið er á %1 og nær ekki MT, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Stöðin svarar ekki (CAT): síðasta þekkta tíðni er notuð og getur verið röng.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Tíðni stöðvarinnar er sú sem var handskrifuð: breyttu henni þegar þú stillir. Með CAT í NBMODES fylgir hún sjálf.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Viðtækið gefur ekki upp tíðni sína: ekki er hægt að athuga hana.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Athugað: viðtækið er á %1 og nær yfir MT.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Á meðan er móttaka NBMODES frá SDR slökkt.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Sendingar þínar sjást ekki og eru því ekki þaggaðar.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Aðeins það sem kemst í gegnum síur stöðvarinnar er móttekið.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Stöðin svarar og er fylgt.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Tíðni stöðvarinnar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Vistfang viðtækis (Skrá eða DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Uppáhald: helst efst á listanum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Fjarlægir þetta viðtæki af listanum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Opinber listi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Opnar opinbera listann yfir KiwiSDR-viðtæki í vafranum þínum. Veldu eitt, afritaðu vistfang síðunnar, lokaðu síðunni (hún tekur upp pláss) og límdu vistfangið hér.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Límdu vistfang vefsíðu KiwiSDR eins og það er. Tíðnin er sú sem er í NBMODES: án talstöðvar skaltu velja bandið í aðalglugganum.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Notuð viðtæki og uppáhald</translation>
     </message>
 </context>
 </TS>

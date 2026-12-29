@@ -3401,6 +3401,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound 或 SuperHound 已開啟而電台位於一般 FT8 呼叫頻率（例如 14.074 MHz）時，以一則訊息提醒一次。它本身不會變更任何設定。</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>至</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>最後一次上傳到 LoTW 不晚於此日期的呼號算作 LoTW 使用者（忽略天數欄位）。使用未來日期（例如 01/01/2030）時，LoTW 清單中的每個呼號都算，即使上傳很舊。與「或自」一起使用時：只算兩個日期之間的上傳。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23657,6 +23665,22 @@ Until the file is back, decoding does not start.</source>
         <source>Click: starting date, on or off</source>
         <translation>按一下：起始日期、開啟或關閉</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API 金鑰…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (自動:NBMODES 自行尋找驅動程式;「檔案或 DLL」可以留空)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW 選項…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25224,18 +25248,18 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR:使用者過多,所有頻道都忙碌中;30 秒後重試</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR:使用者過多,所有頻道都忙碌中</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR:密碼被拒,或沒有免密碼的空閒頻道(在「檔案或 DLL」中填 pwd=);30 秒後重試</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR:密碼被拒,或沒有免密碼的空閒頻道(在「檔案或 DLL」中填 pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR:接收機停機或正在更新;30 秒後重試</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR:接收機停機或正在更新</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -25244,8 +25268,33 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR:已達接收機的時間限制(%1);30 秒後重試</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR:已達接收機的時間限制(%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR:接收機未傳送資料就關閉連線,您的位址可能已被封鎖</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR：接收機已關閉連線</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR:嘗試 %1 次後仍無法連線</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR:已達接收機的每日限制(%1 分鐘)。NBMODES 已停止:請明天再試,嘗試過多可能導致您的位址被封鎖。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES 不會自動重試:請在 檔案 › SDR 接收來源 中按 OK。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -32704,6 +32753,14 @@ PTT 透過 CAT。</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>這是「Test mode」權杖，不會記錄任何內容：請建立一般權杖</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ 拒絕了金鑰 (%1)。需要的是 qrz.com 上 My Logbook、Settings 中的 API 金鑰，而不是密碼。QRZ 僅在有付費 XML 訂閱時接受 QSO</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>如果權杖或金鑰遺失，請在 clublog.org 建立新權杖並填入 «Club Log 權杖…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -34870,8 +34927,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows 在 [USB 2] 連接埠上看不到 IC-7610：請開啟無線電，並將其 [USB 2] 連接埠直接連接到 PC 的 USB 3 連接埠，不要經過集線器。</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows 在 [USB 2] 連接埠上看到了 IC-7610，但沒有它的驅動程式。請關閉無線電，拔下 [USB 2] 纜線，安裝 Icom USB I/Q 套件（setup64.exe，32 位元 Windows 用 setup32.exe，位於 NBMODES 的 drivers\icom-ic7610-usb-iq 資料夾中），然後重新接上纜線並開啟無線電。</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>缺少 IC-7610 的驅動程式:請關閉電台,拔下 [USB 2] 纜線,執行 NBMODES 的 drivers\icom-ic7610-usb-iq 資料夾中的 %1,然後重新接上纜線。</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>缺少 ExtIO_IC7610.dll:請關閉電台,執行 NBMODES 的 drivers\icom-ic7610-usb-iq 資料夾中的 %1,然後開啟電台。</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 已連接,但沒有輸出 I/Q:請關閉 HDSDR 和其他使用它的程式,然後將電台關閉再開啟。</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>電台沒有回應 (CAT),在不知道其頻率時 ExtIO DLL 會改變電台頻率:請檢查電台連線,然後重新開啟 SDR 訊號源。</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -36119,6 +36188,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>將所選 FT2 頻率以 FT2 模式加入清單；再按「套用」</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 或 QMAP 正在使用接收機並保持其中心頻率：請關閉它們，或從清單中移除這些頻道。</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>中心頻率跟隨接收：請調諧到它們附近，或從清單中移除它們。</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>接收機正被 MAP65 或 QMAP 佔用：此處不接收任何訊號。要在此處接收，請關閉它們。</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>接收機位於轉頻器之後（轉頻器偏移 %1 MHz）：HF 頻率會出錯，因此此處不接收任何訊號。接 HF 天線時，請在 檔案 › SDR 接收來源 中將偏移設為 0 並關閉 QO-100。</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>同一接收機正以 %1 MHz 的轉頻器偏移用於接收，而此處為 %2 MHz：此處不接收任何訊號。請使兩者相同，或停止從 SDR 接收。</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q 跟隨電台，電台位於 %1 MHz：此處不接收任何訊號。請將電台調到此分頁的波段；轉頻器在 設定 › 頻率 中填寫。</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>用於另一個分頁：%1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>電台位於轉頻器之後：請在此輸入其偏移，然後按「套用」。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>接收機已分配給 MAP65 或 QMAP，但沒有訊號到達：其視窗會說明原因。</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF 和 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF 及以上，使用轉頻器</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>只有開啟的分頁在接收。每個分頁保留自己的頻道和模式</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>僅用於此分頁，例如從 144 到 28 MHz 為 116 MHz。0 = 無轉頻器。然後按「套用」</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 或 QMAP 正在從 %1 接收，中心 %2 MHz。</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 和 QMAP 沒有從 NBMODES 接收。</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>轉頻器偏移 (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>由 SDR 開啟 MAP65 / QMAP…</translation>
     </message>
 </context>
 <context>
@@ -40920,6 +41060,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>從您選擇的日期起，目前模式的 QSO 數與不同網格數。</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>來自 N6NU 的 LiveCQ 網站：您的波段上 Q65 和 JT65 中被聽到的電台。</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>輸入或變更您在 QRZ.com 上日誌的金鑰。</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>開啟設定：誰算作 LoTW 使用者（天數、起始日期、截止日期）。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42571,6 +42723,14 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>這台接收機的頻寬對 MAP65 與 QMAP 太窄：請換一台。</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (自動)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>開啟 MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42848,6 +43008,189 @@ NBMODES 現在會關閉:重新開啟後即可看到這些設定。目前的設�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>從這一分鐘開始計數，例如在競賽開始時</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>每分鐘從網站讀取一次</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>向 livecq.n6nu.org 查詢目前波段最近一小時內被聽到的電台。僅在此視窗開啟時進行，解碼或發射期間絕不進行。不會傳送您的呼號。</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>呼號</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>網格</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>訊息</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>接收者</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>程式</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>按兩下：DX 呼號、網格定位和頻率。模式和週期保持不變，絕不會啟動發射。</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>讀取已關閉。</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>該網站不包含此波段。</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>正在等待網站…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>更新於 %1 UTC，波段 %2 MHz：最近一小時 %3 筆報告。</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>網站沒有回應。下次嘗試時間 %1 UTC。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>中頻</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>頻譜反轉</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>天線或變頻器</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>電台的中頻輸出</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>該輸出的中頻，見電台說明書：例如 8.215 或 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>有些電台的中頻頻譜是鏡像的：如果頻率上升的電台看起來在下降，請勾選</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>接收機連接到</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>請填寫電台的中頻。</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>接收機停在中頻上，頻率跟隨電台。電纜接在哪裡、頻譜是否反轉無法讀取：請用已知頻率的電台核對。</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>這台接收機調諧的是電台本身，因此不在其中頻上：請選擇天線。</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>接收機在 %1，涵蓋不到中頻 %2。</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>電台沒有回應（CAT）：使用最後已知的頻率，可能有誤。</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>電台頻率是手動填寫的：調諧時請修改。使用 NBMODES 的 CAT 時會自動跟隨。</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>接收機不回報自己的頻率：無法核對。</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>已核對：接收機在 %1，涵蓋中頻。</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>在此期間 NBMODES 從 SDR 的接收已關閉。</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>無法得知您的發射，因此不會靜音。</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>只能收到通過電台濾波器的訊號。</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>電台有回應，正在跟隨。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>電台頻率</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>接收機位址 (檔案或 DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>我的最愛:保留在清單頂端</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>從清單中移除此接收機</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>公開清單…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>在瀏覽器中開啟 KiwiSDR 接收機的公開清單。選擇一個,複製其頁面位址,關閉該頁面(它會占用一個名額),然後將位址貼到這裡。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>請原樣貼上 KiwiSDR 網頁的位址。頻率以 NBMODES 為準:沒有電台時,請在主視窗中選擇波段。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>用過的與最愛的接收機</translation>
     </message>
 </context>
 </TS>

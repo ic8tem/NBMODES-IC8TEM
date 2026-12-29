@@ -26,6 +26,13 @@ namespace nbm
       return list;
     }
 
+    // voce 820: il centro per MSKMAP. In 2 m la chiamata MSK144 e' 144,360 e in 6 m 50,280 (Regione 1): dentro anche quello che c'e'
+    // attorno. Nelle altre bande l'MSK144 non ha un posto fisso
+    inline double msk144Centre (Band const& b)
+    {
+      return QLatin1String {b.key} == QLatin1String {"2m"} ? 144.350 : QLatin1String {b.key} == QLatin1String {"6m"} ? 50.270 : b.center;
+    }
+
     inline int bandOf (double mhz)            // -1 = fuori da tutte
     {
       int band = bands ().size () - 1;
@@ -39,6 +46,11 @@ namespace nbm
     struct Receiver {QString key; char const * label; Device device; char const * hint; QVector<int> rates; bool two; bool shown;};
     inline QVector<Receiver> const& all ()
     {
+#if defined (Q_OS_WIN)
+      bool constexpr autoIcom = true;          // voce 833: due strade, sceglie il motore; altrove c'e' solo la diretta
+#else
+      bool constexpr autoIcom = false;
+#endif
       static QVector<Receiver> const list {
         {"sdrplay", QT_TRANSLATE_NOOP ("nbm::Map65Window", "SDRplay RSP"), Device::Serial, QT_TRANSLATE_NOOP ("nbm::Map65Window", "empty = the first one"), {96000, 192000, 384000, 768000, 2000000}, true, true},
         {"rtlsdr", QT_TRANSLATE_NOOP ("nbm::Map65Window", "RTL-SDR (USB)"), Device::Serial, QT_TRANSLATE_NOOP ("nbm::Map65Window", "empty = the first one"), {240000, 960000, 1920000, 2400000}, false, true},
@@ -48,8 +60,10 @@ namespace nbm
         {"soapy", QT_TRANSLATE_NOOP ("nbm::Map65Window", "SoapySDR (Lime, Pluto, USRP, bladeRF…)"), Device::Serial, "driver=lime", {96000, 192000, 384000, 768000, 2000000}, true, true},
         {"hpsdr", QT_TRANSLATE_NOOP ("nbm::Map65Window", "Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)"), Device::Address, QT_TRANSLATE_NOOP ("nbm::Map65Window", "empty = automatic search"), {96000, 192000, 384000}, true, true},
         {"extio", QT_TRANSLATE_NOOP ("nbm::Map65Window", "ExtIO DLL"), Device::File, "ExtIO_….dll", {96000, 192000, 384000, 768000, 2000000}, false, true},
+        {"ic7610auto", QT_TRANSLATE_NOOP ("nbm::Map65Window", "IC-7610 (automatic)"), Device::File,
+         QT_TRANSLATE_NOOP ("nbm::Map65Window", "empty = automatic search"), {1920000}, false, autoIcom},
         {"ic7610", QT_TRANSLATE_NOOP ("nbm::Map65Window", "IC-7610 ([USB 2] port)"), Device::File,
-         QT_TRANSLATE_NOOP ("nbm::Map65Window", "empty = automatic search"), {1920000}, false, true},
+         QT_TRANSLATE_NOOP ("nbm::Map65Window", "empty = automatic search"), {1920000}, false, !autoIcom},
         {"tci", QT_TRANSLATE_NOOP ("nbm::Map65Window", "TCI (SunSDR, ExpertSDR)"), Device::Address, "localhost:40001", {96000, 192000, 384000}, false, true},
         {"rtl_tcp", QT_TRANSLATE_NOOP ("nbm::Map65Window", "RTL-SDR via network (rtl_tcp)"), Device::Address, "127.0.0.1:1234 gain=30", {240000, 960000, 2048000, 2400000}, false, true},
         {"spyserver", QT_TRANSLATE_NOOP ("nbm::Map65Window", "SpyServer (Airspy, HF+)"), Device::Address, "127.0.0.1:5555 gain=10", {96000, 192000, 384000, 768000}, false, true},

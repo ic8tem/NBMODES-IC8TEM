@@ -16,7 +16,8 @@ name: NBMODES-IC8TEM Windows 32 bit
 
 on:
   push:
-    branches: [win32-pacchetti]
+    # prova-distribuzioni (29/12, voce 816): ramo di prova dei pacchetti nuovi, con la versione 1.18.0-prova
+    branches: [win32-pacchetti, prova-distribuzioni]
   workflow_dispatch:
     inputs:
       version:
@@ -51,6 +52,8 @@ env:
 
 jobs:
   mxe:
+    # voce 816: vedi nbmodes-macos.yml
+    if: ${{ (github.ref_name != 'prova-distribuzioni' || !contains(github.event.head_commit.message, '[salta win32]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     outputs:
@@ -145,7 +148,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 210   # voce 470: +10-20 minuti per le prove a 32 bit con Wine
     env:
-      NBM_VERSION: ${{ inputs.version || '1.17.0' }}
+      NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.17.0' }}
       NBM_FORTRAN_VARIANTS: ${{ inputs.fortran_variants || 'AUTO' }}
       # voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere 'ON': basta questa riga
       WSJT_SKIP_QMAP: 'OFF'
@@ -343,6 +346,7 @@ jobs:
           [ -f "$payload/bin/map65.exe" ] || { echo "::error::manca map65.exe nel pacchetto"; exit 1; }
           [ -f "$payload/bin/extio32/nbm-extio32.exe" ] || { echo "::error::manca nbm-extio32.exe nel pacchetto"; exit 1; }
           [ -f "$payload/bin/qmap.exe" ] || echo "::warning::pacchetto senza QMAP"
+          [ -f "$payload/bin/mskmap.exe" ] || { echo "::error::manca mskmap.exe nel pacchetto"; exit 1; }   # voce 820
           python3 "$GITHUB_WORKSPACE/.github/scripts/make-nbm-update-pkg.py" "$payload" \
             "../out/NBMODES-IC8TEM-$NBM_VERSION-windows-x86-update.nbmpkg2"
           cd ../out
@@ -353,6 +357,21 @@ jobs:
         with:
           name: nbmodes-ic8tem-windows-x86
           path: out/*
+          if-no-files-found: error
+
+      # IC8TEM-Claude (29/12, voce 816): zip senza installazione, stessi file; dopo il caricamento dell'installatore
+      - name: Zip senza installazione (voce 816)
+        id: portatile
+        run: |
+          set -euo pipefail
+          exe="$(find build/_CPack_Packages -type f -path '*/bin/nbmodes.exe' | head -n 1)"
+          pwsh -NoProfile -File .github/scripts/fai-portatile-windows.ps1 -Origine "$(dirname "$(dirname "$exe")")" \
+            -Versione "$NBM_VERSION" -Bit 32 -Uscita "portatile/NBMODES-IC8TEM-$NBM_VERSION-windows-x86-portatile.zip"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.portatile.outcome == 'success' }}
+        with:
+          name: nbmodes-ic8tem-windows-x86-portatile
+          path: portatile/*.zip
           if-no-files-found: error
 
       # IC8TEM-Claude (17/12, voce 470, IC8TEM: «si procedi» sulla proposta 3 di docs/CRITICITA-E-LEZIONI.md): la 32 bit
@@ -457,3 +476,12 @@ jobs:
           WINEPATH='' bash .github/scripts/prova-avvio-qmap.sh wine "$qmap" -platform "$finta" || ko=1
           wineserver -k || true
           exit $ko
+
+  # voce 816: lo zip a 32 bit su un Windows vero a 64 bit e su un PC ARM. 32 bit su Windows 7 non si puo' provare su GitHub
+  prova:
+    needs: win32
+    if: ${{ !cancelled() && (github.ref_name != 'prova-distribuzioni' || !contains(github.event.head_commit.message, '[salta win32]')) }}
+    uses: ./.github/workflows/nbmodes-prova-windows.yml
+    with:
+      artefatto: nbmodes-ic8tem-windows-x86-portatile
+      minime: 12

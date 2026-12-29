@@ -18,7 +18,6 @@
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QUrl>
-#include <QUrlQuery>
 #include <algorithm>
 #include <climits>
 #include "Logger.hpp"
@@ -109,6 +108,9 @@ namespace nbm
         c.c = keychain::load (service (s), "api-key");
         c.token = keychain::load (service (s), "api-token");   // lo stesso dello stato DXCC (NbmDxccOnline)
       }
+    // voce 835: anche le chiavi salvate prima, con lo spazio copiato dalla pagina web
+    if (s == Service::Qrz) c.a = uploadpolicy::cleanKey (c.a);
+    else {c.a = c.a.trimmed (); c.c = uploadpolicy::cleanKey (c.c); c.token = uploadpolicy::cleanKey (c.token);}
     c.complete = s == Service::Qrz ? !c.a.isEmpty () : !c.token.isEmpty () || (!c.a.isEmpty () && !c.b.isEmpty () && !c.c.isEmpty ());
     return c;
   }
@@ -246,21 +248,18 @@ namespace nbm
   void LogUpload::sendOne (Service s, Creds const& c)
   {
     auto const record = queue (s).first ();
-    QUrlQuery q;
+    QList<QPair<QString, QString>> q;
     if (s == Service::Qrz)
       {
-        q.addQueryItem ("KEY", c.a);
-        q.addQueryItem ("ACTION", "INSERT");
-        q.addQueryItem ("ADIF", record);
+        q << qMakePair (QStringLiteral ("KEY"), c.a) << qMakePair (QStringLiteral ("ACTION"), QStringLiteral ("INSERT"))
+          << qMakePair (QStringLiteral ("ADIF"), record);
       }
     else
       {
         // Club Log realtime.php: e-mail, password dell'applicazione, nominativo, record e chiave API dell'applicazione
-        q.addQueryItem ("email", c.a);
-        q.addQueryItem ("password", c.b);
-        q.addQueryItem ("callsign", callOf (record));
-        q.addQueryItem ("adif", record);
-        q.addQueryItem ("api", c.c);
+        q << qMakePair (QStringLiteral ("email"), c.a) << qMakePair (QStringLiteral ("password"), c.b)
+          << qMakePair (QStringLiteral ("callsign"), callOf (record)) << qMakePair (QStringLiteral ("adif"), record)
+          << qMakePair (QStringLiteral ("api"), c.c);
       }
     QNetworkRequest req {QUrl {url (s, false)}};
     req.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
@@ -268,7 +267,7 @@ namespace nbm
     req.setTransferTimeout (30000);   // senza, una linea appesa lascerebbe la coda ferma per sempre
     lane (s).state.busy = true;
     auto const sent = print (c);
-    auto * reply = nam_->post (req, q.query (QUrl::FullyEncoded).toUtf8 ());
+    auto * reply = nam_->post (req, uploadpolicy::formBody (q));
     connect (reply, &QNetworkReply::finished, this, [this, reply, s, sent] {
         reply->deleteLater ();
         auto const body = QString::fromUtf8 (reply->readAll ()).trimmed ();
@@ -387,7 +386,11 @@ namespace nbm
         // log suo in Club Log) lo si dice, cosi' l'operatore capisce e decide lui
         if (s == Service::ClubLog && !q.isEmpty ())
           stop (s, true, sentPrint, tr ("Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)")
-                .arg (callOf (q.first ())).arg (http).arg (oneLine (body)));
+                .arg (callOf (q.first ())).arg (http).arg (oneLine (body)) + QStringLiteral (". ")
+                + tr ("If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»"));
+        else if (s == Service::Qrz)
+          stop (s, true, sentPrint, tr ("QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. "
+                                        "QRZ accepts uploads only with a paid XML subscription").arg (oneLine (uploadpolicy::qrzReason (body))));
         else
           stop (s, true, sentPrint, tr ("credentials refused (HTTP %1: %2)").arg (http).arg (oneLine (body)));
         break;

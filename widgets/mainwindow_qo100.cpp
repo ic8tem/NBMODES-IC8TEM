@@ -163,7 +163,7 @@ void MainWindow::nbmQo100Apply (bool fromSettings)
             << qint64 (m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ()) << " Hz, aggancio al beacon "
             << (m_settings->value ("NBM/Qo100/Track", true).toBool () ? "si'" : "no"));
   nbmCrossbandReload (false, goToRx);
-  if (fromSettings) nbmApplySdrConfig (true);
+  if (fromSettings) nbmApplySdrConfig (true, true);
   nbmQo100Tick ();
 }
 

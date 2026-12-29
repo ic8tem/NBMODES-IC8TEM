@@ -3436,6 +3436,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound ή SuperHound ενεργό με το ραδιόφωνο στην κανονική συχνότητα κλήσης FT8 (για παράδειγμα 14.074 MHz): ένα μήνυμα το λέει, μία φορά. Από μόνο του δεν αλλάζει τίποτα.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>έως</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Ως χρήστες LoTW μετρούν τα διακριτικά με τελευταία αποστολή στο LoTW όχι μετά από αυτή την ημερομηνία (το πεδίο ημερών αγνοείται). Με μελλοντική ημερομηνία, π.χ. 01/01/2030, μετρά κάθε διακριτικό της λίστας LoTW, ακόμη και με παλιές αποστολές. Μαζί με «ή από»: μόνο οι αποστολές ανάμεσα στις δύο ημερομηνίες.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22896,6 +22904,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>Κλικ: ημερομηνία έναρξης, ενεργό ή ανενεργό</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Κλειδί API QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (αυτόματα: το NBMODES βρίσκει μόνο του το πρόγραμμα οδήγησης, το Αρχείο ή DLL μπορεί να μείνει κενό)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Επιλογές LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24453,18 +24477,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: πάρα πολλοί χρήστες, όλα τα κανάλια είναι κατειλημμένα· νέα προσπάθεια σε 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: πάρα πολλοί χρήστες, όλα τα κανάλια είναι κατειλημμένα</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: ο κωδικός απορρίφθηκε ή δεν υπάρχει ελεύθερο κανάλι χωρίς κωδικό (pwd= στο Αρχείο ή DLL)· νέα προσπάθεια σε 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: ο κωδικός απορρίφθηκε ή δεν υπάρχει ελεύθερο κανάλι χωρίς κωδικό (pwd= στο Αρχείο ή DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: ο δέκτης είναι εκτός ή ενημερώνεται· νέα προσπάθεια σε 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: ο δέκτης είναι εκτός ή ενημερώνεται</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24473,8 +24497,33 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: συμπληρώθηκε το όριο χρόνου του δέκτη (%1)· νέα προσπάθεια σε 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: συμπληρώθηκε το όριο χρόνου του δέκτη (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: ο δέκτης έκλεισε τη σύνδεση χωρίς να στείλει δεδομένα, ίσως η διεύθυνσή σας έχει αποκλειστεί</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: ο δέκτης έκλεισε τη σύνδεση</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: καμία σύνδεση μετά από %1 προσπάθειες</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: συμπληρώθηκε το ημερήσιο όριο του δέκτη (%1 λεπτά). Το NBMODES σταματά: δοκιμάστε αύριο, πολλές προσπάθειες μπορεί να αποκλείσουν τη διεύθυνσή σας.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>Το NBMODES δεν ξαναδοκιμάζει μόνο του: πατήστε OK στο Αρχείο › Πηγή λήψης SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31624,6 +31673,14 @@ The PTT goes through CAT.</source>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>αυτό είναι token «Test mode», δεν καταγράφεται τίποτα: δημιουργήστε ένα κανονικό</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>Το QRZ απέρριψε το κλειδί (%1). Χρειάζεται το κλειδί API από το qrz.com, My Logbook, Settings, όχι ο κωδικός πρόσβασης. Το QRZ δέχεται QSO μόνο με τη συνδρομή XML επί πληρωμή</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Αν χάσατε το token ή το κλειδί, δημιουργήστε νέο token στο clublog.org και γράψτε το στο «Token του Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33830,8 +33887,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Τα Windows δεν βλέπουν το IC-7610 στη θύρα [USB 2]: ανοίξτε το ραδιόφωνο και συνδέστε τη θύρα [USB 2] απευθείας σε θύρα USB 3 του PC, χωρίς hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Τα Windows βλέπουν το IC-7610 στη θύρα [USB 2] αλλά δεν έχουν οδηγό γι&apos; αυτό. Σβήστε το ραδιόφωνο, βγάλτε το καλώδιο [USB 2], εγκαταστήστε το πακέτο Icom USB I/Q (setup64.exe ή setup32.exe σε Windows 32 bit, στον φάκελο drivers\icom-ic7610-usb-iq του NBMODES), ξανασυνδέστε το καλώδιο και ανοίξτε το ραδιόφωνο.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>λείπει το πρόγραμμα οδήγησης του IC-7610: κλείστε τον πομποδέκτη, αποσυνδέστε το καλώδιο [USB 2], εκτελέστε το %1 στον φάκελο drivers\icom-ic7610-usb-iq του NBMODES και συνδέστε ξανά το καλώδιο.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>λείπει το ExtIO_IC7610.dll: κλείστε τον πομποδέκτη, εκτελέστε το %1 στον φάκελο drivers\icom-ic7610-usb-iq του NBMODES και ανοίξτε τον πομποδέκτη.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>το IC-7610 είναι συνδεδεμένο αλλά δεν δίνει το I/Q: κλείστε το HDSDR και κάθε άλλο πρόγραμμα που το χρησιμοποιεί και μετά κλείστε και ανοίξτε τον πομποδέκτη.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>ο πομποδέκτης δεν απαντά (CAT) και χωρίς τη συχνότητά του το ExtIO DLL θα τον μετακινούσε: ελέγξτε τη σύνδεση του πομποδέκτη και ανοίξτε ξανά την πηγή SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35045,6 +35114,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Με το IC-7610 το κέντρο είναι η μπάντα Main του ραδιοφώνου και ο ρυθμός δειγματοληψίας είναι σταθερός: συντονίστε το ραδιόφωνο κοντά τους, ή αφαιρέστε τα από τη λίστα.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>Το MAP65 ή το QMAP χρησιμοποιεί τον δέκτη και κρατά το κέντρο του: κλείστε τα ή αφαιρέστε αυτά τα κανάλια από τη λίστα.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Το κέντρο ακολουθεί τη λήψη: συντονίστε την κοντά τους ή αφαιρέστε τα από τη λίστα.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Ο δέκτης είναι απασχολημένος με το MAP65 ή το QMAP: εδώ δεν λαμβάνεται τίποτα. Για να ακούσετε εδώ, κλείστε τα.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Ο δέκτης είναι πίσω από μετατροπέα (offset transverter %1 MHz): οι συχνότητες HF θα ήταν λάθος, γι&apos; αυτό εδώ δεν λαμβάνεται τίποτα. Στην κεραία HF, βάλτε το offset στο 0 στο Αρχείο › Πηγή λήψης SDR και κλείστε το QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Ο ίδιος δέκτης χρησιμοποιείται για λήψη με offset transverter %1 MHz, εδώ είναι %2 MHz: εδώ δεν λαμβάνεται τίποτα. Κάντε τα ίσα ή σταματήστε τη λήψη από το SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>Το I/Q ακολουθεί τον πομποδέκτη, που είναι στους %1 MHz: εδώ δεν λαμβάνεται τίποτα. Συντονίστε τον στην μπάντα αυτής της καρτέλας· το transverter δηλώνεται στο Ρυθμίσεις › Συχνότητες.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>για την άλλη καρτέλα: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Ο πομποδέκτης είναι πίσω από transverter: γράψτε εδώ το offset του και πατήστε Εφαρμογή.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Ο δέκτης έχει δοθεί στο MAP65 ή στο QMAP, αλλά δεν τους φτάνει τίποτα: το παράθυρό τους λέει γιατί.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF και 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF και πάνω, με transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Ακούει μόνο η ανοιχτή καρτέλα. Κάθε μία κρατά τα δικά της κανάλια και modes</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Μόνο για αυτή την καρτέλα, για παράδειγμα 116 MHz από 144 σε 28 MHz. 0 = χωρίς transverter. Μετά πατήστε Εφαρμογή</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>Το MAP65 ή το QMAP λαμβάνει από %1, κέντρο %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>Το MAP65 και το QMAP δεν λαμβάνουν από το NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Offset transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP από το SDR…</translation>
     </message>
 </context>
 <context>
@@ -36854,6 +36994,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Πόσα QSO και διαφορετικά τετράγωνα στον τρόπο που χρησιμοποιείται, από ημερομηνία που επιλέγετε.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Ποιοι ακούγονται σε Q65 και JT65 στην μπάντα σας, από τον ιστότοπο LiveCQ του N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Γράψτε ή αλλάξτε το κλειδί του log σας στο QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Ανοίγει τις Ρυθμίσεις για το ποιος μετρά ως χρήστης LoTW: ημέρες, από, έως.</translation>
     </message>
 </context>
 <context>
@@ -39830,6 +39982,14 @@ Locator 4 χαρακτήρων = %G4   Locator 6 χαρακτήρων = %G6
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Αυτός ο δέκτης είναι πολύ στενός για MAP65 και QMAP: επιλέξτε άλλον.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (αυτόματα)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Άνοιγμα MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>
@@ -41833,6 +41993,189 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Αρχίζει να μετρά από αυτό το λεπτό, για παράδειγμα στην αρχή ενός διαγωνισμού</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Ανάγνωση από τον ιστότοπο μία φορά το λεπτό</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Ρωτά το livecq.n6nu.org ποιοι ακούστηκαν την τελευταία ώρα στην μπάντα που χρησιμοποιείτε. Μόνο όσο αυτό το παράθυρο είναι ανοιχτό, ποτέ κατά την αποκωδικοποίηση ή την εκπομπή. Το διακριτικό σας δεν αποστέλλεται.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Σήμα κλήσης</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Λειτουργία</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Μήνυμα</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Ακούστηκε από</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Πρόγραμμα</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Διπλό κλικ: διακριτικό, locator και συχνότητα του DX. Ο τρόπος και η περίοδος μένουν δικά σας, η εκπομπή δεν ξεκινά ποτέ.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Η ανάγνωση είναι κλειστή.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Ο ιστότοπος δεν καλύπτει αυτή την μπάντα.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Αναμονή για τον ιστότοπο…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Ενημερώθηκε στις %1 UTC, μπάντα %2 MHz: %3 αναφορές την τελευταία ώρα.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Ο ιστότοπος δεν απαντά. Επόμενη προσπάθεια στις %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Ανεστραμμένο φάσμα</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Κεραία ή transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Έξοδος IF του πομποδέκτη</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Η ενδιάμεση συχνότητα αυτής της εξόδου, από το εγχειρίδιο του πομποδέκτη: για παράδειγμα 8.215 ή 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Σε ορισμένους πομποδέκτες το φάσμα IF είναι κατοπτρικό: επιλέξτε το αν ένας σταθμός που ανεβαίνει σε συχνότητα φαίνεται να κατεβαίνει</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Ο δέκτης είναι συνδεδεμένος σε</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Γράψτε την IF του πομποδέκτη.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Ο δέκτης μένει στην IF και η συχνότητα ακολουθεί τον πομποδέκτη. Πού πηγαίνει το καλώδιο και αν το φάσμα είναι ανεστραμμένο δεν μπορεί να διαβαστεί: ελέγξτε το με σταθμό γνωστής συχνότητας.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Αυτός ο δέκτης συντονίζει τον ίδιο τον πομποδέκτη, άρα δεν είναι στην IF του: επιλέξτε την κεραία.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Ο δέκτης είναι στους %1 και δεν φτάνει στην IF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Ο πομποδέκτης δεν απαντά (CAT): χρησιμοποιείται η τελευταία γνωστή συχνότητα, που μπορεί να είναι λάθος.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Η συχνότητα του πομποδέκτη είναι αυτή που γράφτηκε με το χέρι: αλλάξτε την όταν συντονίζετε. Με το CAT του NBMODES ακολουθεί μόνη της.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Ο δέκτης δεν λέει τη συχνότητά του: δεν μπορεί να ελεγχθεί.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Ελέγχθηκε: ο δέκτης είναι στους %1 και καλύπτει την IF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Στο μεταξύ η λήψη του NBMODES από το SDR είναι κλειστή.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Οι εκπομπές σας δεν φαίνονται, άρα δεν σιγάζονται.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Λαμβάνεται μόνο ό,τι περνά από τα φίλτρα του πομποδέκτη.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Ο πομποδέκτης απαντά και ακολουθείται.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Συχνότητα του πομποδέκτη</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Διεύθυνση δέκτη (Αρχείο ή DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Αγαπημένος: μένει στην κορυφή της λίστας</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Αφαιρεί αυτόν τον δέκτη από τη λίστα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Δημόσια λίστα…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Ανοίγει στον περιηγητή σας τη δημόσια λίστα των δεκτών KiwiSDR. Διαλέξτε έναν, αντιγράψτε τη διεύθυνση της σελίδας του, κλείστε τη σελίδα (πιάνει μία θέση) και επικολλήστε τη διεύθυνση εδώ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Επικολλήστε τη διεύθυνση της ιστοσελίδας του KiwiSDR όπως είναι. Η συχνότητα είναι αυτή του NBMODES: χωρίς πομποδέκτη, διαλέξτε την μπάντα στο κύριο παράθυρο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Χρησιμοποιημένοι και αγαπημένοι δέκτες</translation>
     </message>
 </context>
 </TS>

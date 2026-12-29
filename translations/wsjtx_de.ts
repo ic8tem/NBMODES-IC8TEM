@@ -3416,6 +3416,14 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound oder SuperHound ist an und das Funkgerät steht auf der normalen FT8-Anruffrequenz (zum Beispiel 14.074 MHz): Eine Meldung weist einmal darauf hin. Von selbst ändert sie nichts.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>bis</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Als LoTW-Nutzer zählen Rufzeichen, deren letzter LoTW-Upload nicht nach diesem Datum liegt (das Feld mit den Tagen wird ignoriert). Mit einem Datum in der Zukunft, z. B. 01/01/2030, zählt jedes Rufzeichen der LoTW-Liste, auch mit alten Uploads. Zusammen mit «oder seit»: nur Uploads zwischen den beiden Daten.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23460,6 +23468,22 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Klick: Startdatum, ein oder aus</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ-Logbook-API-Schlüssel…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatisch: NBMODES findet den Treiber selbst; Datei oder DLL kann leer bleiben)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-Optionen…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25027,18 +25051,18 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: zu viele Benutzer, alle Kanäle belegt; neuer Versuch in 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: zu viele Benutzer, alle Kanäle belegt</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: Passwort abgelehnt oder kein freier Kanal ohne Passwort (pwd= in „Datei oder DLL“); neuer Versuch in 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: Passwort abgelehnt oder kein freier Kanal ohne Passwort (pwd= in „Datei oder DLL“)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: der Empfänger ist außer Betrieb oder wird aktualisiert; neuer Versuch in 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: der Empfänger ist außer Betrieb oder wird aktualisiert</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -25047,8 +25071,33 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: Zeitlimit des Empfängers erreicht (%1); neuer Versuch in 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: Zeitlimit des Empfängers erreicht (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: der Empfänger hat die Verbindung ohne Daten geschlossen, Ihre Adresse ist möglicherweise gesperrt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: Der Empfänger hat die Verbindung geschlossen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: keine Verbindung nach %1 Versuchen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: Tageslimit des Empfängers erreicht (%1 min). NBMODES hält an: versuchen Sie es morgen, zu viele Versuche können zur Sperrung Ihrer Adresse führen.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES versucht es nicht von selbst erneut: drücken Sie OK in Datei › SDR-Empfangsquelle.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -32426,6 +32475,14 @@ PTT erfolgt über CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>dies ist ein «Test mode»-Token, es wird nichts eingetragen: Erstellen Sie ein normales</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ hat den Schlüssel abgelehnt (%1). Nötig ist der API-Schlüssel von qrz.com unter My Logbook, Settings, nicht das Passwort. QRZ nimmt QSOs nur mit bezahltem XML-Abonnement an</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Wenn du das Token oder den Schlüssel verloren hast, erstelle auf clublog.org ein neues Token und trage es unter «Club-Log-Token…» ein</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -34593,8 +34650,20 @@ Getrennt: Sie gehen nur in eine eigene ADIF-Datei, eine pro Multi-Answer-Sitzung
         <translation>Windows sieht den IC-7610 am Port [USB 2] nicht: das Funkgerät einschalten und seinen Port [USB 2] direkt mit einem USB-3-Port des PC verbinden, ohne Hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows sieht den IC-7610 am Port [USB 2], hat aber keinen Treiber dafür. Das Funkgerät ausschalten, das Kabel [USB 2] abziehen, das USB-I/Q-Paket von Icom installieren (setup64.exe, oder setup32.exe bei 32-Bit-Windows, im Ordner drivers\icom-ic7610-usb-iq von NBMODES), das Kabel wieder anschließen und das Funkgerät einschalten.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>der Treiber des IC-7610 fehlt: Funkgerät ausschalten, das Kabel [USB 2] abziehen, %1 im Ordner drivers\icom-ic7610-usb-iq von NBMODES starten, dann das Kabel wieder anschließen.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll fehlt: Funkgerät ausschalten, %1 im Ordner drivers\icom-ic7610-usb-iq von NBMODES starten, dann das Funkgerät einschalten.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>der IC-7610 ist angeschlossen, liefert aber kein I/Q: HDSDR und jedes andere Programm schließen, das ihn benutzt, dann das Funkgerät aus- und wieder einschalten.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>das Funkgerät antwortet nicht (CAT), und ohne seine Frequenz würde die ExtIO-DLL es verstellen: Verbindung des Funkgeräts prüfen, dann die SDR-Quelle erneut öffnen.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35844,6 +35913,77 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Fügt die gewählte FT2-Frequenz mit dem Modus FT2 zur Liste hinzu; dann Übernehmen drücken</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 oder QMAP benutzt den Empfänger und behält dessen Mitte: Schließen Sie sie oder entfernen Sie diese Kanäle aus der Liste.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Die Mitte folgt dem Empfang: Stimmen Sie ihn in ihre Nähe ab oder entfernen Sie sie aus der Liste.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Der Empfänger ist durch MAP65 oder QMAP belegt: Hier wird nichts empfangen. Um hier zu hören, schließen Sie sie.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Der Empfänger liegt hinter einem Konverter (Transverter-Offset %1 MHz): KW-Frequenzen wären falsch, daher wird hier nichts empfangen. An der KW-Antenne den Offset unter Datei › SDR-Empfangsquelle auf 0 setzen und QO-100 ausschalten.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Derselbe Empfänger dient dem Empfang mit einem Transverter-Offset von %1 MHz, hier sind es %2 MHz: Hier wird nichts empfangen. Gleichen Sie beide an oder beenden Sie den Empfang vom SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>Das I/Q folgt dem Funkgerät, das auf %1 MHz steht: Hier wird nichts empfangen. Stimmen Sie das Funkgerät auf das Band dieses Reiters ab; einen Transverter tragen Sie unter Einstellungen › Frequenzen ein.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>für den anderen Reiter: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Das Funkgerät liegt hinter einem Transverter: Tragen Sie hier dessen Offset ein und drücken Sie Anwenden.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Der Empfänger ist MAP65 oder QMAP zugeteilt, aber dort kommt nichts an: Ihr Fenster nennt den Grund.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>KW und 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF und höher, mit Transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Nur der offene Reiter empfängt. Jeder behält seine eigenen Kanäle und Betriebsarten</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Nur für diesen Reiter, zum Beispiel 116 MHz von 144 auf 28 MHz. 0 = kein Transverter. Dann Anwenden drücken</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 oder QMAP empfängt von %1, Mitte %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 und QMAP empfangen nicht von NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transverter-Offset (HF − ZF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP vom SDR…</translation>
     </message>
 </context>
 <context>
@@ -40646,6 +40786,18 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Wie viele QSOs und verschiedene Felder in der aktuellen Betriebsart, ab einem gewählten Datum.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Wer gerade in Q65 und JT65 auf Ihrem Band gehört wird, von der LiveCQ-Seite von N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Den Schlüssel deines Logs auf QRZ.com eingeben oder ändern.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Öffnet die Einstellungen dazu, wer als LoTW-Nutzer zählt: Tage, seit, bis.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42297,6 +42449,14 @@ Importieren: Ihre QSOs werden einmalig ohne Duplikate ins NBMODES-Log kopiert.</
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Dieser Empfänger ist zu schmal für MAP65 und QMAP: Wählen Sie einen anderen.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatisch)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP öffnen</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42574,6 +42734,189 @@ NBMODES wird jetzt beendet: Öffnen Sie es wieder, dann sind sie da. Die aktuell
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Zählt ab dieser Minute, zum Beispiel zu Beginn eines Contests</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Einmal pro Minute von der Seite lesen</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Fragt livecq.n6nu.org, wer in der letzten Stunde auf dem aktuellen Band gehört wurde. Nur solange dieses Fenster offen ist, nie beim Dekodieren oder Senden. Ihr Rufzeichen wird nicht gesendet.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Rufzeichen</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modus</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Nachricht</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Gehört von</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Doppelklick: DX-Rufzeichen, Locator und Frequenz. Modus und Periode bleiben Ihre, TX startet nie.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Lesen ist aus.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Die Seite deckt dieses Band nicht ab.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Warten auf die Seite…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Aktualisiert um %1 UTC, Band %2 MHz: %3 Meldungen in der letzten Stunde.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Die Seite antwortet nicht. Nächster Versuch um %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>ZF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Spektrum invertiert</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenne oder Transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>ZF-Ausgang des Funkgeräts</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Die Zwischenfrequenz dieses Ausgangs laut Handbuch des Funkgeräts: zum Beispiel 8.215 oder 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Bei manchen Funkgeräten ist das ZF-Spektrum gespiegelt: ankreuzen, wenn eine Station, die in der Frequenz steigt, nach unten wandert</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Der Empfänger ist angeschlossen an</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Geben Sie die ZF des Funkgeräts ein.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Der Empfänger bleibt auf der ZF, und die Frequenz folgt dem Funkgerät. Wohin das Kabel führt und ob das Spektrum invertiert ist, lässt sich nicht auslesen: Prüfen Sie es mit einer Station bekannter Frequenz.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Dieser Empfänger stimmt das Funkgerät selbst ab, er liegt also nicht auf dessen ZF: Wählen Sie die Antenne.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Der Empfänger steht auf %1 und erreicht die ZF %2 nicht.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Das Funkgerät antwortet nicht (CAT): Die letzte bekannte Frequenz wird verwendet und kann falsch sein.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Die Frequenz des Funkgeräts ist die von Hand eingegebene: Ändern Sie sie beim Abstimmen. Mit dem CAT von NBMODES folgt sie von selbst.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Der Empfänger teilt seine Frequenz nicht mit: Sie lässt sich nicht prüfen.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Geprüft: Der Empfänger steht auf %1 und deckt die ZF ab.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Solange ist der Empfang von NBMODES über den SDR aus.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Ihre Aussendungen sind nicht erkennbar und werden daher nicht stummgeschaltet.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Empfangen wird nur, was die Filter des Funkgeräts durchlassen.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Das Funkgerät antwortet, und die Frequenz folgt ihm.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frequenz des Funkgeräts</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Empfängeradresse (Datei oder DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favorit: bleibt oben in der Liste</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Entfernt diesen Empfänger aus der Liste</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Öffentliche Liste…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Öffnet die öffentliche Liste der KiwiSDR-Empfänger in Ihrem Browser. Wählen Sie einen aus, kopieren Sie die Adresse seiner Seite, schließen Sie die Seite (sie belegt einen Platz) und fügen Sie die Adresse hier ein.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Fügen Sie die Adresse der KiwiSDR-Webseite unverändert ein. Es gilt die Frequenz von NBMODES: ohne Funkgerät wählen Sie das Band im Hauptfenster.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Benutzte Empfänger und Favoriten</translation>
     </message>
 </context>
 </TS>

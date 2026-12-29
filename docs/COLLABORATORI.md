@@ -10,7 +10,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 
 | Nominativo | Nome | Ruolo | Voci |
 |---|---|---|---|
-| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore, cambio di banda con la ExtIO dell'IC-7610 | 156, 405, 806 |
+| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore, cambio di banda con la ExtIO dell'IC-7610, ascolto a banda larga a linguette | 156, 405, 806, 829 |
 | IK7FPV | Giuseppe | prove delle versioni di collaudo | — |
 | IW2DNI | Johan | prove con SunSDR e TCI, sorgente SDR TCI | 381 |
 | IZ7NLJ | Fabio | vista JTDX su schermi piccoli, grafica, colori delle decodifiche | 98, 335 |
@@ -55,8 +55,11 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | CE3SX | Felipe | pulsante «Pulisci DX» in tutte le viste, pillole delle bande tolte che restavano (QO-100), linee e ora della cascata a scelta, Tx1 saltato che tornava dopo Esc | 655-658 |
 | IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione; azimut anche nel riquadro piccolo | 782, 808 |
 | IK4ICZ | — | cambio del modo accanto alla banda nella vista JTDX; Ricercati in grassetto e copiati in Frequenza RX | 793, 794 |
-| DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato | 803 |
+| DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato; data limite, anche futura, per gli utenti LoTW | 803, 827 |
 | IZ8ESX | Davide | Caccia W&P+ su stati USA e quadrati nuovi, con l'elenco di quelli cercati | 804 |
+| IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR | 826 |
+| IW0QOX | Andrea | 73 al posto dell'RR73 in chiusura nella Multi Answer a più slot; ROS con più slot | 831 |
+| IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR; scelta automatica del driver dell'IC-7610 | 826, 833 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

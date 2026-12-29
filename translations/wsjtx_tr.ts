@@ -3400,6 +3400,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound veya SuperHound açık ve telsiz normal FT8 çağrı frekansında (örneğin 14.074 MHz): bir ileti bunu bir kez söyler. Kendiliğinden hiçbir şeyi değiştirmez.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>şu tarihe kadar</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW&apos;a son yüklemesi bu tarihten sonra olmayan çağrı işaretleri LoTW kullanıcısı sayılır (gün alanı dikkate alınmaz). Gelecekteki bir tarihle, örn. 01/01/2030, yüklemeleri eski olsa bile LoTW listesindeki her çağrı işareti sayılır. «veya şu tarihten beri» ile birlikte: yalnızca iki tarih arasındaki yüklemeler.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23019,6 +23027,22 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Tıklama: başlangıç tarihi, açık veya kapalı</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API anahtarı…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (otomatik: NBMODES sürücüyü kendisi bulur; Dosya veya DLL boş kalabilir)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW seçenekleri…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24589,18 +24613,18 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: çok fazla kullanıcı, tüm kanallar dolu; 30 s sonra yeni deneme</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: çok fazla kullanıcı, tüm kanallar dolu</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: parola reddedildi veya parolasız boş kanal yok (Dosya veya DLL alanında pwd=); 30 s sonra yeni deneme</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: parola reddedildi veya parolasız boş kanal yok (Dosya veya DLL alanında pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: alıcı kapalı veya güncelleniyor; 30 s sonra yeni deneme</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: alıcı kapalı veya güncelleniyor</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24609,8 +24633,33 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: alıcının zaman sınırına ulaşıldı (%1); 30 s sonra yeni deneme</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: alıcının zaman sınırına ulaşıldı (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: alıcı veri göndermeden bağlantıyı kapattı, adresiniz engellenmiş olabilir</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: alıcı bağlantıyı kapattı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1 denemeden sonra bağlantı yok</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: alıcının günlük sınırına ulaşıldı (%1 dk). NBMODES duruyor: yarın deneyin, çok fazla deneme adresinizin engellenmesine yol açabilir.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES kendiliğinden yeniden denemez: Dosya › SDR alış kaynağı penceresinde OK&apos;e basın.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31953,6 +32002,14 @@ PTT, CAT üzerinden yapılır.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>bu bir «Test mode» belirteci, hiçbir şey kaydedilmez: normal bir tane oluşturun</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ anahtarı reddetti (%1). Parola değil, qrz.com üzerinde My Logbook, Settings altındaki API anahtarı gerekir. QRZ, QSO&apos;ları yalnızca ücretli XML aboneliğiyle kabul eder</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Belirteci veya anahtarı kaybettiyseniz clublog.org üzerinde yeni bir belirteç oluşturup «Club Log belirteci…» içine yazın</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -34119,8 +34176,20 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
         <translation>Windows, IC-7610&apos;u [USB 2] portunda görmüyor: telsizi açın ve [USB 2] portunu, çoklayıcı kullanmadan doğrudan PC&apos;nin bir USB 3 portuna bağlayın.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows, IC-7610&apos;u [USB 2] portunda görüyor ancak sürücüsü yok. Telsizi kapatın, [USB 2] kablosunu çıkarın, Icom USB I/Q paketini kurun (NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki setup64.exe veya 32 bit Windows&apos;ta setup32.exe), kabloyu yeniden takın ve telsizi açın.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 sürücüsü eksik: telsizi kapatın, [USB 2] kablosunu çıkarın, NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki %1 dosyasını çalıştırın, sonra kabloyu yeniden takın.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll eksik: telsizi kapatın, NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki %1 dosyasını çalıştırın, sonra telsizi açın.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 bağlı ama I/Q vermiyor: HDSDR&apos;yi ve onu kullanan diğer programları kapatın, sonra telsizi kapatıp açın.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>telsiz yanıt vermiyor (CAT) ve frekansı bilinmeden ExtIO DLL onu kaydırırdı: telsizin bağlantısını kontrol edin, sonra SDR kaynağını yeniden açın.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35368,6 +35437,77 @@ Costantino IC8TEM tarafından</translation>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Seçilen FT2 frekansını FT2 moduyla listeye ekler; sonra Uygula&apos;ya basın</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 veya QMAP alıcıyı kullanıyor ve merkezini tutuyor: onları kapatın veya bu kanalları listeden çıkarın.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Merkez alışı izler: onu bunlara yakın ayarlayın veya bunları listeden çıkarın.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Alıcı MAP65 veya QMAP tarafından kullanılıyor: burada hiçbir şey alınmıyor. Burada dinlemek için onları kapatın.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Alıcı bir konvertörün arkasında (transverter ofseti %1 MHz): HF frekansları yanlış olurdu, bu yüzden burada hiçbir şey alınmıyor. HF anteninde ofseti Dosya › SDR alış kaynağı içinde 0 yapın ve QO-100&apos;ü kapatın.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Aynı alıcı %1 MHz transverter ofsetiyle alış için kullanılıyor, burada %2 MHz: burada hiçbir şey alınmıyor. Bunları eşitleyin veya SDR&apos;den alışı durdurun.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q, %1 MHz&apos;de olan telsizi izler: burada hiçbir şey alınmıyor. Telsizi bu sekmenin bandına ayarlayın; transverter Ayarlar › Frekanslar içinde girilir.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>diğer sekme için: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Telsiz bir transverterin arkasında: ofsetini buraya girin, sonra Uygula&apos;ya basın.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Alıcı MAP65 veya QMAP&apos;e atanmış, ama onlara hiçbir şey ulaşmıyor: nedenini kendi pencereleri söyler.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF ve 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ve üstü, transverter ile</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Yalnızca açık sekme dinler. Her biri kendi kanallarını ve modlarını saklar</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Yalnızca bu sekme için, örneğin 144&apos;ten 28 MHz&apos;e 116 MHz. 0 = transverter yok. Sonra Uygula&apos;ya basın</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 veya QMAP %1 üzerinden alış yapıyor, merkez %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 ve QMAP, NBMODES&apos;ten alış yapmıyor.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transverter ofseti (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDR&apos;den MAP65 / QMAP…</translation>
     </message>
 </context>
 <context>
@@ -40170,6 +40310,18 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Seçtiğiniz tarihten itibaren kullanılan modda kaç QSO ve farklı kare olduğu.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU’nun LiveCQ sitesinden, bandınızda Q65 ve JT65’te kimin duyulduğu.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com&apos;daki günlüğünüzün anahtarını yazın veya değiştirin.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Kimin LoTW kullanıcısı sayılacağını belirleyen Ayarları açar: gün, başlangıç, bitiş.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41821,6 +41973,14 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Bu alıcı MAP65 ve QMAP için çok dar: başkasını seçin.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (otomatik)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP&apos;i aç</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42098,6 +42258,189 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Bu dakikadan itibaren saymaya başlar, örneğin bir yarışmanın başında</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Siteden dakikada bir oku</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>livecq.n6nu.org sitesine, kullanılan bantta son bir saatte kimin duyulduğunu sorar. Yalnızca bu pencere açıkken, kod çözme veya gönderme sırasında asla. Çağrı işaretiniz gönderilmez.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Çağrı İşareti</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokatör</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Duyan</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Çift tıklama: DX çağrı işareti, lokatör ve frekans. Mod ve periyot sizinki kalır, TX asla başlamaz.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Okuma kapalı.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Site bu bandı kapsamıyor.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Site bekleniyor…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC’de güncellendi, bant %2 MHz: son bir saatte %3 rapor.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Site yanıt vermiyor. Sonraki deneme %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Ters spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Anten veya transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Telsizin IF çıkışı</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Bu çıkışın ara frekansı, telsizin kılavuzundan: örneğin 8.215 veya 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Bazı telsizlerde IF spektrumu aynalıdır: frekansı yükselen bir istasyon alçalıyor görünüyorsa işaretleyin</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Alıcının bağlı olduğu yer</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Telsizin IF değerini yazın.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Alıcı IF üzerinde kalır, frekans telsizi izler. Kablonun nereye gittiği ve spektrumun ters olup olmadığı okunamaz: frekansını bildiğiniz bir istasyonla denetleyin.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Bu alıcı telsizin kendisini ayarlıyor, yani onun IF çıkışında değil: anteni seçin.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Alıcı %1 üzerinde ve IF değerine, %2, ulaşmıyor.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Telsiz yanıt vermiyor (CAT): bilinen son frekans kullanılıyor ve yanlış olabilir.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Telsizin frekansı elle yazılan değerdir: ayar yaptığınızda değiştirin. NBMODES CAT ile kendiliğinden izler.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Alıcı frekansını bildirmiyor: denetlenemez.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Denetlendi: alıcı %1 üzerinde ve IF değerini kapsıyor.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Bu sırada NBMODES&apos;in SDR&apos;den alımı kapalıdır.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Gönderimleriniz görülemiyor, bu yüzden susturulmuyor.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Yalnızca telsizin filtrelerinden geçen alınır.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Telsiz yanıt veriyor ve izleniyor.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Telsizin frekansı</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Alıcı adresi (Dosya veya DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favori: listenin başında kalır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Bu alıcıyı listeden kaldırır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Herkese açık liste…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>KiwiSDR alıcılarının herkese açık listesini tarayıcınızda açar. Birini seçin, sayfasının adresini kopyalayın, sayfayı kapatın (bir yer kaplar) ve adresi buraya yapıştırın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR web sayfasının adresini olduğu gibi yapıştırın. Frekans NBMODES&apos;inkidir: telsiz yoksa bandı ana pencerede seçin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Kullanılan ve favori alıcılar</translation>
     </message>
 </context>
 </TS>

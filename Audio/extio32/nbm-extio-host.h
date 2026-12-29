@@ -329,16 +329,18 @@ static void nbmExtIoStop (NbmExtIoHost * h)
 static void nbmExtIoTune (NbmExtIoHost * h, double hz, uint32_t seq)
 {
   int refused = 1;                     // diverso da 0: fuori dai limiti della DLL, che resta dov'era
+  uint32_t read;                       // voce 821: 1 = lo dice la DLL, 0 = e' solo quello chiesto
   double real;
   if (h->setHWLOdbl) refused = h->setHWLOdbl (hz) != 0;
   else if (h->setHWLO64) refused = h->setHWLO64 ((int64_t) hz) != 0;
   else if (h->setHWLO) refused = h->setHWLO ((long) (int64_t) hz) != 0;
   real = nbmExtIoReadCenter (h);
-  if (real > 0) h->center = real;
+  read = real > 0;
+  if (read) h->center = real;
   else if (!refused) h->center = hz;
   h->seq = seq;
   real = h->center;
-  nbmExtIoSay (h, NbmExtIoMsgCenter, seq, 0, &real, sizeof real);
+  nbmExtIoSay (h, NbmExtIoMsgCenter, seq, read, &real, sizeof real);
 }
 
 static void nbmExtIoNewRate (NbmExtIoHost * h)
@@ -532,7 +534,7 @@ static void nbmExtIoHostWork (NbmExtIoHost * h)
           if (real > 0 && real != h->center)
             {
               h->center = real;
-              nbmExtIoSay (h, NbmExtIoMsgCenter, h->seq, 0, &real, sizeof real);
+              nbmExtIoSay (h, NbmExtIoMsgCenter, h->seq, 1, &real, sizeof real);
             }
         }
       if ((todo & NbmExtIoTodoShow) && h->showGUI) h->showGUI ();
@@ -584,6 +586,33 @@ static void nbmExtIoPickRate (NbmExtIoHost * h)
         }
     }
   if (at >= 0 && !(h->getSrateIdx && h->getSrateIdx () == at)) h->setSrate (at);
+}
+
+// IC8TEM-Claude (29/12, voce 833, foto di IK0XBX): il pacchetto Icom mette ExtIO_IC7610.dll nella cartella di HDSDR e la sua
+// FTD3XX.dll nella sottocartella ExtIO_IC7610, dove Windows non cerca. La si carica prima, da li': chi poi la chiede per nome trova
+// quella. Se ce n'e' una accanto alla DLL vale quella
+static HMODULE nbmExtIoLoadFtdi (WCHAR const * dll)
+{
+  static WCHAR const name[] = L"\\FTD3XX.dll";
+  WCHAR path[520];
+  int n = 0, slash = -1, dot = -1, i, k;
+  for (; dll[n]; ++n)
+    {
+      if (n >= 500) return 0;
+      path[n] = dll[n];
+      if (dll[n] == L'\\') {slash = n; dot = -1;}
+      else if (dll[n] == L'.') dot = n;
+    }
+  if (slash < 0 || dot < 0) return 0;
+  for (k = 0; k < 2; ++k)
+    {
+      int const at = k ? dot : slash;
+      for (i = 0; i < n; ++i) path[i] = dll[i];
+      for (i = 0; i < (int) (sizeof name / sizeof name[0]); ++i) path[at + i] = name[i];
+      if (GetFileAttributesW (path) != INVALID_FILE_ATTRIBUTES)
+        return k ? LoadLibraryExW (path, 0, LOAD_WITH_ALTERED_SEARCH_PATH) : 0;
+    }
+  return 0;
 }
 
 // 0 = la DLL e' partita; altrimenti NbmExtIoErr…. Se intanto arriva Close si va avanti: lo esegue il ciclo dei comandi
@@ -677,7 +706,7 @@ static uint32_t nbmExtIoOpen (NbmExtIoHost * h, uint32_t * detail)
         hello.name[i] = i + 1 < sizeof hello.name ? h->name[i] : 0;
         hello.model[i] = i + 1 < sizeof hello.model ? h->model[i] : 0;
       }
-    nbmExtIoSay (h, NbmExtIoMsgHello, 0, 0, &hello, sizeof hello);
+    nbmExtIoSay (h, NbmExtIoMsgHello, real > 0, 0, &hello, sizeof hello);
   }
   h->live = 1;
   nbmExtIoReadControls (h);
@@ -691,6 +720,7 @@ static void nbmExtIoHostRun (NbmExtIoHost * h)
   static WCHAR const className[] = L"NbmExtIoHost";
   HINSTANCE const self = GetModuleHandleW (0);
   HMODULE const ole = LoadLibraryW (L"ole32.dll");
+  HMODULE ftdi = 0;
   uint32_t code, detail = 0;
   WCHAR * slash = 0, * p;
   WNDCLASSW wc;
@@ -720,6 +750,7 @@ static void nbmExtIoHostRun (NbmExtIoHost * h)
       *slash = 0;
       SetDllDirectoryW (h->dll);
       *slash = L'\\';
+      ftdi = nbmExtIoLoadFtdi (h->dll);
     }
   code = nbmExtIoOpen (h, &detail);
   SetDllDirectoryW (0);
@@ -756,6 +787,7 @@ static void nbmExtIoHostRun (NbmExtIoHost * h)
   }
   // con una callback ancora in corso la DLL resta: serve al suo ritorno
   if (h->lib && !nbmExtIoInside) FreeLibrary (h->lib);
+  if (ftdi && !nbmExtIoInside) FreeLibrary (ftdi);
   if (ole)
     {
       typedef void (__stdcall * OleExit) (void);

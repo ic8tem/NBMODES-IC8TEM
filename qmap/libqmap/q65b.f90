@@ -56,7 +56,7 @@ subroutine q65b(nutc,nqd,fcenter,nfcal,nfsample,ikhz,mousedf,ntol,          &
   use iso_fortran_env, only: int16
   use cacb_mod, only: init_cacb
   use qmap_q65_samples_mod, only: build_q65_samples
-  use qmap_params, only: nrate_active, nfft_active, nfft_big_active
+  use qmap_params, only: nrate_active, nfft_active, nfft_big_active, narrow_now
 
   parameter (MAXFFT2=336000)               !56*6000 (downsampled to 12 kHz: independent of input rate)
   parameter (NMAX=60*12000)
@@ -144,7 +144,7 @@ subroutine q65b(nutc,nqd,fcenter,nfcal,nfsample,ikhz,mousedf,ntol,          &
 ! NB: Frequency of ipk is now shifted to 1000 Hz.
   nagain2=0
   call map65_mmdec(nutc1,iwave,nqd,ntrperiod,nsubmode,nfa,nfb,1000,ntol,     &
-       newdat,nagain2,max_drift,ndepth,mycall,hiscall,hisgrid)
+       newdat,nagain2,max_drift,ndepth,mycall,hiscall,hisgrid,narrow_now)
   MHz=fcenter
   freq0=MHz + 0.001d0*ikhz
 

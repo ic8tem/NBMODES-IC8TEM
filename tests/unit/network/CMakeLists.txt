@@ -87,6 +87,18 @@ add_executable (test_nbm_livecq
 target_link_libraries (test_nbm_livecq wsjt_qt wsjt_fort_common Qt5::Test Qt5::Network)
 add_test (NAME test_nbm_livecq COMMAND test_nbm_livecq)
 
+# voce 824: lettura da LiveCQ e la sua finestra, con un server finto su questo PC
+add_executable (test_nbm_livecq_read
+  test_nbm_livecq_read.cpp
+  ${CMAKE_SOURCE_DIR}/Network/NbmLiveCqRead.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmLiveCqWindow.cpp
+  )
+target_include_directories (test_nbm_livecq_read PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_compile_definitions (test_nbm_livecq_read PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_livecq_read wsjt_qt wsjt_fort_common Qt5::Test Qt5::Network Qt5::Widgets)
+add_test (NAME test_nbm_livecq_read COMMAND test_nbm_livecq_read)
+set_tests_properties (test_nbm_livecq_read PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 180)   # da sola 6 s, col PC carico oltre 60
+
 add_executable (test_eqsl_upload test_eqsl_upload.cpp)
 target_link_libraries (test_eqsl_upload wsjt_qt Qt5::Test Qt5::Network)
 add_test (NAME test_eqsl_upload COMMAND test_eqsl_upload)

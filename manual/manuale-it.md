@@ -1770,8 +1770,12 @@ per radio. Ognuno ha le sue impostazioni, il suo log e il suo colore.
 
 1. Crea un secondo collegamento a NBMODES sul desktop.
 2. Nelle proprietà del collegamento aggiungi in fondo alla destinazione `--rig-name=NOME` (oppure `-r "NOME"`), per
-   esempio `nbmodes.exe -r "IC-9700"`. Il nome non può contenere `\`, `/` o la virgola.
+   esempio `nbmodes.exe -r "IC-9700"`. Il nome non può contenere
+   `\ / , : * ? " < > |`.
 3. Avvia quel collegamento: la prima volta parte come un programma nuovo, con la sua finestra di benvenuto.
+
+Se apri NBMODES quando è già aperto, ti chiede lui il nome della seconda istanza. Dalla 1.18.0, se il nome non va o se
+quell'istanza è già aperta, la finestra lo dice e puoi riscriverlo (prima il programma si chiudeva senza avvisare).
 
 Il nome dell'istanza si vede nella fascia delle viste compatta e MSHV, con un pallino del suo colore. Il colore si
 sceglie in **Vista › Colore dell'istanza…**.
@@ -1866,10 +1870,15 @@ nelle Impostazioni; il nome del profilo è il nominativo stesso (oppure «Profil
    - **Nominativo**: da 3 a 12 caratteri; lettere, cifre e «/» (la «/» non all'inizio né alla fine). Deve contenere
      almeno una lettera e una cifra.
    - **Locatore**: 4, 6, 8 o 10 caratteri (JN35, JN35ab, …). Non può restare vuoto.
+   Dalla 1.18.0 nominativo e locatore sono già scritti: cambia quello che serve.
 3. Premi **OK**. Il profilo nuovo compare nel menu della pillola (e nella tendina e nel menu del pulsante col nome del
    profilo) ma **non diventa attivo** da solo: per usarlo sceglilo dall'elenco.
 
 Il nominativo viene scritto in maiuscolo e il locatore nella forma giusta (JN35ab) anche se lo scrivi in modo diverso.
+
+**Vuoi un profilo per un'altra radio** (per esempio «IC-9700» e «FTDX-10»)? Non è questo: qui cambiano solo nominativo e
+locatore. Dalla 1.18.0 il pulsante **Profilo per un'altra radio…** della stessa finestra ti porta alla creazione di un
+**profilo completo**, col nome già scritto (vedi «Profili completi» più avanti).
 
 Se qualcosa non va, sotto le caselle compare in rosso il motivo e la finestra resta aperta:
 
@@ -1879,6 +1888,7 @@ Se qualcosa non va, sotto le caselle compare in rosso il motivo e la finestra re
 | «Questo nome è già usato.» | scegli un nome diverso |
 | «Scrivi un nominativo valido.» | controlla lunghezza (da 3 a 12) e caratteri del nominativo |
 | «Scrivi un locatore come JN35 o JN35ab.» | scrivi un locatore completo di 4, 6, 8 o 10 caratteri |
+| «Il profilo … ha già questo nominativo e questo locatore.» | cambia nominativo o locatore; per un'altra radio premi **Profilo per un'altra radio…** |
 
 ### Cambiare profilo
 
@@ -3188,7 +3198,9 @@ La scheda **Registro e LoTW** dice a NBMODES dove sono i tuoi QSO (per segnare i
 
 - L'elenco degli utenti si scarica dall'indirizzo scritto in **URL del file CSV degli utenti:** con **Scarica ora**. Per averlo sempre aggiornato accendi **Aggiorna CALL3.TXT e LoTW ogni giorno** (qui sotto, o in **File › Liste e database**).
 - **Utente LoTW se ha caricato negli ultimi:** [365 giorni]: un nominativo conta come utente LoTW se ha caricato il log su LoTW da meno di quei giorni.
-- **oppure dal** [data] (come in MSHV-IC8TEM): se la spunti, al posto dei giorni conta la data. Chi ha l'ultimo caricamento prima di quella data non conta come utente LoTW, e il campo dei giorni si spegne.
+- **oppure dal** [data] (come in MSHV-IC8TEM): se la spunti, al posto dei giorni conta la data. Chi ha l'ultimo caricamento prima di quella data non conta come utente LoTW, e il campo dei giorni si spegne. Qui una data futura lascia solo chi carica oggi, cioè quasi nessuno: per una data futura usa **fino al**.
+- **fino al** [data] (dalla versione dopo la 1.17.0, voce 827, DD0VF; spento di serie): conta come utente LoTW chi ha l'ultimo caricamento non dopo quella data, e il campo dei giorni si spegne. Con una **data futura**, per esempio 01/01/2030, conta ogni nominativo dell'elenco LoTW, anche se non carica da anni, e la scelta non scade fino a quel giorno. Insieme a **oppure dal**: solo chi ha l'ultimo caricamento fra le due date, comprese. Se anche **oppure dal** è nel futuro, conta solo **fino al**. Esempio: dal 01/12/2025 fino al 01/01/2030.
+- Il rimando **Opzioni LoTW…** porta qui da ogni vista: vedi «Filtri».
 - Il segno **● a fine riga** per gli utenti LoTW si accende o si spegne in **Vista › Aspetto › Già lavorato › Segno LoTW a fine riga** (acceso di serie).
 
 **TQSL e scarichi giornalieri** (riquadro sotto **Convalida dell'utente Logbook of the World**).
@@ -3760,6 +3772,7 @@ Con la banda piena Attività di banda scorre troppo in fretta. I filtri nascondo
 
 - In tutte le viste: pulsante **Bypass** nella testata di **Attività di banda** (dalla 1.11.0, sempre visibile, arancione quando è acceso). Bypass fa vedere tutto per un momento senza perdere le scelte dei filtri: accendendolo si spengono **Filtri** e **CQ/73**; accendendo uno dei due si spegne Bypass. Spegnendo Bypass, Filtri e CQ/73 **non** si riaccendono da soli. Se la testata è stretta, il pulsante «Cancella» accanto diventa «✕».
 - In tutte le viste: pulsante **Filtri** del blocco di ascolto (verde = accesi). Clic: accende o spegne. **Clic destro**: **Finestra Filtri…**, **Solo stazioni LoTW**, **Nascondi già lavorati**, **Lavorato = gruppo di bande (HF / VHF-up)**, **Solo nuovi DXCC o quadrati sulla banda**.
+- **Opzioni LoTW…** (dalla versione dopo la 1.17.0, voce 827) apre **Impostazioni › Registro e LoTW** sul riquadro degli utenti LoTW, dove si scelgono giorni, **oppure dal** e **fino al**. In tutte le viste: clic destro su **Filtri**, pannello **Altro…**, in fondo alla **Finestra Filtri** e in **☰ › Decodifica › Righe da mostrare**. Nel pannello **Altro…** e nella scheda **Opzioni ascolto** è il pulsante corto **LoTW…**.
 - Menu: **☰ › Decodifica › Righe da mostrare**.
 - **☰ › Decodifica › Righe da mostrare › Nascondi le TX interrotte** (dalla 1.11.0, come in JTDX): se cambi messaggio
   entro 2 secondi dall'inizio della trasmissione, la riga del messaggio lasciato a metà viene sostituita da quella
@@ -3804,7 +3817,7 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 
 ### Solo stazioni LoTW
 
-**Solo stazioni LoTW** (pannello Altro…) e la pillola **non su LoTW** (riga Nascondi della finestra Filtri) sono la stessa scelta, «Nascondi chi non usa LoTW». Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati in **Impostazioni › Registro e LoTW**. Chi chiama te resta sempre visibile.
+**Solo stazioni LoTW** (pannello Altro…) e la pillola **non su LoTW** (riga Nascondi della finestra Filtri) sono la stessa scelta, «Nascondi chi non usa LoTW». Nasconde i nominativi che non hanno caricato su LoTW entro i giorni o le date impostati in **Impostazioni › Registro e LoTW** (ci porta **Opzioni LoTW…**). Chi chiama te resta sempre visibile.
 
 ### Evidenzia nominativi, locatori e paesi (come JTDX)
 
@@ -4266,7 +4279,8 @@ Con la Multi Answer il doppio clic mette in coda anche chi hai già lavorato: la
 - i segnali sono sommati in un'onda sola, come il Fox: **la potenza si divide** fra gli slot. La riga di stato la mostra: 2 slot −6,0 dB per slot, 3 slot −9,5 dB, 4 slot −12,0 dB, 5 slot −14,0 dB;
 - con **Messaggio composto SMSG (RR73 + rapporto, come il Fox)** (acceso di serie) a due stazioni si risponde in un messaggio solo: `K1ABC RR73; W9XYZ <IK0NHT> -10`. L'SMSG porta solo nominativi standard e rapporti pari; un nominativo non standard va da solo;
 - con **CQ in uno slot libero (come MSHV)** (spento di serie), se ci sono meno QSO che slot uno slot libero chiama CQ;
-- **il QSO si registra quando parte il suo RR73**, come nel Fox. Si apre la finestra **Log QSO**, salvo che sia acceso **Registra automaticamente** con **Solo in Contest** spento (*Impostazioni › Segnalazione*).
+- **l'ultimo messaggio** è `RR73` (Tx4) a chi ti manda `R-12`, che aspetta la tua conferma, e `73` (Tx5) a chi ha già chiuso lui con `RR73` o `73` (dalla 1.18). Il 73 parte da solo, mai dentro un SMSG, che porta soltanto l'RR73;
+- **il QSO si registra quando parte il suo RR73 (o il 73)**, come nel Fox. Si apre la finestra **Log QSO**, salvo che sia acceso **Registra automaticamente** con **Solo in Contest** spento (*Impostazioni › Segnalazione*).
 
 ### Esempio con tre slot
 
@@ -5584,7 +5598,8 @@ Nella tendina **Sorgente** trovi:
 | **DLL ExtIO** | la DLL ExtIO | solo Windows; a 32 o a 64 bit (vedi sotto) |
 | **SDRplay RSP (API SDRplay 3.x)** | niente | serve l'API di SDRplay, da installare a parte; sotto ci sono **Stato LNA**, **riduzione di guadagno** e **AGC** |
 | **TCI I/Q (ExpertSDR, SunSDR…)** | l'indirizzo, per esempio `localhost:40001` | vuoto = lo stesso server TCI della radio |
-| **IC-7610 diretto, porta I/Q [USB 2]** | niente (ricerca automatica), oppure la FTD3XX.dll o la sua cartella | serve il driver FTDI D3XX e una **FTD3XX.dll della stessa larghezza di NBMODES** (64 o 32 bit, vedi sotto) |
+| **IC-7610 (automatico)** (1.18.0) | niente; oppure la `ExtIO_IC7610.dll` o la FTD3XX.dll | solo Windows; NBMODES sceglie da solo fra la DLL di Icom e la FTD3XX.dll (vedi [NBMODES con l'IC-7610 come SDR, passo per passo](#nbmodes-con-lic-7610-come-sdr-passo-per-passo)) |
+| **IC-7610 diretto, porta I/Q [USB 2]** (Linux e macOS; in Windows se l'avevi già salvata) | niente (ricerca automatica), oppure la FTD3XX.dll o la sua cartella | serve il driver FTDI D3XX e una **FTD3XX.dll della stessa larghezza di NBMODES** (64 o 32 bit, vedi sotto) |
 | **I/Q da scheda audio stereo (FUNcube, Softrock, FiFi-SDR)** | il nome della scheda audio | |
 | **SDRangel (tutti gli altri SDR)** | il programma SDRangel o il suo script di avvio | API su 127.0.0.1:8091, I/Q su UDP 9998 |
 | **RTL-SDR via rete (rtl_tcp)** | indirizzo e opzioni, per esempio `192.168.1.20:1234 gain=30` | vuoto = 127.0.0.1:1234 |
@@ -5605,17 +5620,46 @@ fuori.
 
 **Ricevitori in rete (1.11.0): KiwiSDR e SpyServer.** Servono solo a ricevere: la trasmissione resta sempre sulla
 radio e la frequenza segue quella della radio. `ritardo=` (in secondi) compensa il ritardo della rete; sopra 2 secondi
-compare un avviso. Gli errori (per esempio «KiwiSDR: too many users, all channels are busy; new attempt in 30 s»)
-compaiono in rosso nella barra di stato, senza finestre, e NBMODES riprova ogni 30 secondi. Nel doppio ascolto queste
+compare un avviso. Gli errori (per esempio «KiwiSDR: troppi utenti, tutti i canali sono occupati»)
+compaiono in rosso nella barra di stato, senza finestre. Se è il gestore del KiwiSDR a chiudere (posti pieni, password, minuti
+del giorno finiti, inattività, indirizzo escluso) NBMODES si ferma, lo dice in un riquadro e non riprova da solo, nemmeno se
+lo chiudi e lo riapri coi minuti del giorno finiti: premi **OK** in **File › Sorgente SDR
+in ricezione** quando vuoi riprovare. Se cade la rete riprova da solo, sempre più di rado e al massimo quattro volte, poi si
+ferma e lo dice. Nel doppio ascolto queste
 sorgenti contano sempre come **ricevitore remoto** (vedi «Doppio ascolto»). Con il KiwiSDR il pulsante **Calibra…** non
 usa la correzione ppm. Nessuna delle tre è ancora stata provata con un server vero: segnala a IC8TEM come va.
+
+**Ascoltare un KiwiSDR online e decodificare l'FT8, passo per passo (1.18.0).**
+
+1. Modo **FT8**, e scegli la banda, per esempio 20 m. **La frequenza del KiwiSDR è quella di NBMODES**: con la radio collegata segue la
+   radio; senza radio metti **None** come radio in **File › Impostazioni › Radio** e scegli la banda nella finestra principale.
+2. **File › Sorgente SDR in ricezione…**, spunta **Ricevi dall'SDR al posto della scheda audio** e scegli la sorgente **KiwiSDR I/Q**.
+   Corregge da sola il ritardo della rete, se il ricevitore ha l'ora GPS.
+3. **Elenco pubblico…** apre nel tuo browser l'elenco dei KiwiSDR. Scegline uno con un posto libero, copia l'indirizzo della sua
+   pagina e **chiudi la pagina**, perché occupa un posto.
+4. Incolla l'indirizzo così com'è, anche con `http://`, frequenza e modo: NBMODES tiene solo quello che serve e mostra accanto a ✓
+   l'indirizzo capito. La frequenza scritta nell'indirizzo non conta. Dopo uno spazio puoi aggiungere `pwd=segreto` o `ritardo=1`.
+5. L'**Offset del transverter** deve essere 0. Premi **OK**. Se hai la radio, alla domanda sul doppio ascolto **Una fonte sola** decodifica solo
+   il KiwiSDR.
+6. **Monitor** acceso e **Abilita TX** spento: le decodifiche arrivano alla fine del periodo.
+
+I ricevitori usati restano nella tendina **Ricevitori usati e preferiti**: ★ tiene un ricevitore in cima, ✕ lo toglie. La password di un
+ricevitore resta scritta in chiaro nelle impostazioni, come l'indirizzo. Quando hai finito togli la spunta del punto 2: molti ricevitori
+hanno pochi posti e un limite di minuti al giorno. Senti con l'antenna di un altro: se non vuoi che le stazioni risultino ricevute dal
+tuo locatore, togli l'invio a PSK Reporter in **File › Impostazioni › Segnalazione**.
+
+**Altri ricevitori online (WebSDR, OpenWebRX).** NBMODES non ci si collega: servono il tuo browser e un cavo audio virtuale, per esempio
+VB-CABLE. Manda il suono del browser a **CABLE Input**, e in NBMODES scegli **CABLE Output** come ingresso in **File › Impostazioni ›
+Audio**. Nella pagina scegli USB e un filtro largo, e in NBMODES la stessa banda. Se il **DT** è alto per tutte le stazioni, è il ritardo della
+pagina: oltre 1 secondo e mezzo le decodifiche si perdono. Spegni la cascata della pagina, che pesa sul processore.
 
 **DLL ExtIO a 32 e a 64 bit (1.13.0).** Quasi tutte le ExtIO fatte per HDSDR sono a 32 bit. NBMODES a 64 bit le apre con un suo
 piccolo programma, `extio32\nbm-extio32.exe`, che parte e si chiude da solo; quelle a 64 bit con `nbm-extio64.exe`. Non devi
 scegliere niente: scrivi la DLL in **File o DLL** e NBMODES guarda di che tipo è. NBMODES a 32 bit apre solo le DLL a 32 bit.
 Lascia la DLL nella sua cartella: spesso ha bisogno dei file che le stanno accanto. Se la DLL si blocca o si chiude, NBMODES
-resta aperto e lo dice nella barra di stato; se non risponde, dopo 30 secondi. Con una DLL vera non è ancora stato provato:
-segnala a IC8TEM come va.
+resta aperto e lo dice nella barra di stato; se non risponde, dopo 30 secondi. Con la DLL a 32 bit di Icom e una
+IC-7610 vera funziona (vedi [NBMODES con l'IC-7610 come SDR, passo per passo](#nbmodes-con-lic-7610-come-sdr-passo-per-passo)); con le altre
+DLL non è ancora stato provato: segnala a IC8TEM come va.
 
 **IC-7610 diretto: la FTD3XX.dll deve avere la stessa larghezza di NBMODES (1.12.0).** Il pacchetto USB I/Q di Icom è
 fatto per HDSDR, che è a 32 bit: mette una FTD3XX.dll **a 32 bit** nella cartella di HDSDR. NBMODES a 64 bit non può
@@ -5630,7 +5674,8 @@ usarla. Cosa fare con NBMODES a 64 bit:
    (cartella x64 o amd64 del pacchetto);
 3. copiala nella cartella `bin` di NBMODES, quella di `nbmodes.exe` (il messaggio di NBMODES la scrive per intero);
    oppure lasciala dove vuoi e scrivi in **File o DLL** della **Sorgente SDR in ricezione** il suo percorso (pulsante
-   **Sfoglia…**) o la sua cartella. Una DLL con un altro nome (per esempio una ExtIO rimasta da prima) viene ignorata.
+   **Sfoglia…**) o la sua cartella. Una DLL con un altro nome (per esempio una ExtIO rimasta da prima) viene ignorata;
+   dalla 1.18.0, se è la `ExtIO_IC7610.dll` di Icom, NBMODES passa da solo alla scelta automatica.
 
 Con NBMODES a 32 bit va bene la FTD3XX.dll a 32 bit di HDSDR: la trova da solo. NBMODES cerca la DLL in quest'ordine:
 il percorso scritto in **File o DLL**, la cartella di `nbmodes.exe`, `System32`, le cartelle HDSDR e FTDI in Program
@@ -5646,7 +5691,8 @@ secondo canale e la banda larga ricevono solo lì dentro. Tieni scelta la banda 
 la porta la usa un programma per volta. Se la radio è spenta o stacchi il cavo, NBMODES avvisa e riprova da solo ogni 5
 secondi. Se il messaggio dice che Windows non vede la radio, controlla cavo e porta; se dice che manca il driver, installa
 il pacchetto di Icom come sopra. Nel registro verboso, una volta al minuto, c'è quanta parte dell'I/Q è arrivata: deve
-essere vicina al 100 %. *Ancora da provare con la radio vera.*
+essere vicina al 100 %. *Questa sorgente è ancora da provare con la radio vera; la
+strada già provata, con la DLL ExtIO di Icom, è in [NBMODES con l'IC-7610 come SDR, passo per passo](#nbmodes-con-lic-7610-come-sdr-passo-per-passo).*
 
 **Cosa c'è nell'installatore (1.12.0).** Accanto a `nbmodes.exe` c'è la **FTD3XXWU.dll** di FTDI (D3XX 1.4.0.6 per il
 driver **WinUSB** di Windows) della stessa larghezza di NBMODES; nella cartella `drivers` di NBMODES ci sono il
@@ -5732,6 +5778,151 @@ controlla, così non compaiono rossi falsi.
   Sorgente SDR in ricezione. La scheda audio non c'entra.»
 - **Nessun audio**: dopo 5 secondi senza dati compare il riquadro **«Nessun audio in ricezione»**, che dice da quale
   sorgente manca (per esempio «l'SDR»).
+
+<!-- scheda ic7610: inizio -->
+
+## NBMODES con l'IC-7610 come SDR, passo per passo
+
+Suggerita da Francesco, IK0XBX.
+<!-- solo nel manuale -->C'è anche come scheda a parte da stampare:
+**[IC-7610 come SDR](manual_ic7610-it.html)** (pulsante **Apri il PDF**).<!-- fine -->
+
+Con questo collegamento **NBMODES riceve direttamente dall'IC-7610 un pezzo intero di banda**, circa 830 kHz sotto e sopra la
+frequenza della banda **Main**, invece del solo canale audio. Lo fa dalla porta **[USB 2]**, da solo, senza altri programmi SDR.
+La trasmissione resta sulla radio, come sempre.
+
+### Che cosa puoi fare in NBMODES
+
+| Vuoi… | In NBMODES apri | Che cosa ottieni |
+|---|---|---|
+| sentire molte frequenze insieme | *Strumenti › Ascolto a banda larga HF (SDR)…* | decodifiche FT8, FT4 e FT2 di più canali, mentre lavori sul tuo |
+| un secondo canale | *File › Sorgente SDR in ricezione…*, poi il blocco «Altro…» | un'altra frequenza decodificata accanto a quella della radio |
+| lavorare coi programmi EME | *Strumenti › MAP65 / QMAP dall'SDR…* | NBMODES passa loro l'I/Q (sopra i 50 MHz serve un transverter) |
+
+Per il normale FT8 su **una** frequenza non serve: basta l'audio della [USB 1]. La stessa antenna sente le stesse stazioni: nel
+registro di un tester, in 40 e 80 metri, le righe lette solo dall'I/Q erano al massimo l'1&nbsp;%. Sui **PC vecchi** (2 core, 4 GB) usa
+pochi canali: il doppio ascolto raddoppia circa il lavoro della CPU.
+
+### I due cavi
+
+| Porta della radio | Che cosa passa | Che cosa serve sul PC |
+|---|---|---|
+| **[USB 1]** | comandi (CAT), PTT e audio | driver CP210x di Icom |
+| **[USB 2]** | solo l'I/Q | pacchetto USB I/Q di Icom, porta USB 3, cavo USB 3 corto, senza hub |
+
+Servono tutti e due: la [USB 2] non trasmette e non sostituisce il CAT. Al posto della [USB 1] va bene anche la rete
+(**Icom LAN**).
+
+### 32 o 64 bit: che cosa scegliere
+
+Le cose da guardare sono due, e non vanno confuse:
+
+- il **driver** segue **Windows**: `setup64.exe` con Windows a 64 bit, `setup32.exe` con Windows a 32 bit;
+- la **DLL** di Icom, `ExtIO_IC7610.dll`, è **a 32 bit** anche su Windows a 64 bit. **Va bene così**: NBMODES a 64 bit la apre
+  da solo con il suo programma `nbm-extio32.exe`. Non devi cercare una DLL a 64 bit.
+
+| Il tuo Windows | NBMODES da installare | Pacchetto USB I/Q di Icom |
+|---|---|---|
+| **64 bit** (di solito) | `…-windows-x64-setup.exe` | `setup64.exe` |
+| 64 bit, ma vuoi NBMODES a 32 bit | `…-windows-x86-setup.exe` | `setup64.exe` |
+| **32 bit** | `…-windows-x86-setup.exe` | `setup32.exe` |
+
+In tutti e tre i casi in **Sorgente** scegli **IC-7610 (automatico)** e lascia vuoto **File o DLL**: NBMODES trova la DLL da solo.
+
+Per sapere se Windows è a 64 bit: *Impostazioni di Windows › Sistema › Informazioni sul sistema*, riga **Tipo sistema**; in
+Windows 7 tasto destro su *Computer › Proprietà*.
+
+> **Che cosa è stato provato.** La prima riga lavora con una IC-7610 vera (Windows 11, NBMODES a 64 bit, DLL a 32 bit): I/Q
+> completo per ore. Le altre due sono provate solo con una DLL finta, e su Windows 7 il pacchetto di Icom non è stato provato:
+> scrivi a IC8TEM com'è andata.
+
+### Prima di cominciare
+
+1. Usa **NBMODES 1.18.0 o successivo**, che ha la voce **IC-7610 (automatico)**. Le versioni prima della 1.13.0 non aprono la DLL a 32 bit; dalla 1.13.0 alla 1.16.0, cambiando
+   banda, NBMODES poteva spostare la radio di 30 kHz.
+2. La radio deve avere il **firmware 1.20 o successivo**.
+3. Il CAT e l'audio dalla [USB 1] devono già funzionare: in *Impostazioni › Radio* scegli l'IC-7610 e la sua porta COM. Se la
+   porta COM non compare, il driver è nella cartella `drivers\icom-cp210x` di NBMODES: `Win10` per Windows 10 e 11, `Win7_81_10` per Windows 7 e 8.1;
+   il file finisce in `x64` per Windows a 64 bit, in `x86` per Windows a 32 bit. Con l'audio della [USB 1], sulla radio
+   *SET › Connectors › MOD Input › DATA1 MOD* deve stare su **USB**.
+
+### Installare il pacchetto di Icom (una volta sola)
+
+1. Spegni la radio e **stacca il cavo della [USB 2]**: si collega solo dopo.
+2. Apri la cartella `drivers\icom-ic7610-usb-iq` dentro la cartella di NBMODES e avvia `setup64.exe` o `setup32.exe`,
+   secondo **Windows** (con NBMODES a 64 bit trovi solo `setup64.exe`: è quello giusto).
+3. Collega la [USB 2] a una porta USB 3 del PC e accendi la radio.
+4. In *Gestione dispositivi*, sotto i controller USB, deve comparire **IC-7610 I/Q OUT Port**.
+5. Il pacchetto mette la DLL di Icom, `ExtIO_IC7610.dll`, di solito nella cartella `C:\Program Files (x86)\HDSDR`
+   (`C:\Program Files\HDSDR` con Windows a 32 bit). È solo il nome della cartella: **NBMODES non usa HDSDR**, né prima né dopo.
+   Lascia la DLL dov'è: ha bisogno dei file che le stanno accanto.
+
+### I passi in NBMODES
+
+Sulla radio scegli la banda **Main** e chiudi gli altri programmi che usano l'I/Q: la [USB 2] ne serve uno per volta. Poi apri
+*File › Sorgente SDR in ricezione…* e compila la finestra così:
+
+| Nella finestra di NBMODES | Metti |
+|---|---|
+| **Sorgente** | **IC-7610 (automatico)** |
+| **File o DLL** | lascialo vuoto. Se la DLL è in una cartella insolita, premi **Sfoglia…** e scegli `ExtIO_IC7610.dll` |
+| **Offset del transverter (RF − FI)** | 0 in HF e in 50 MHz |
+| **Ricevi dall'SDR al posto della scheda audio** | **senza spunta** per la banda larga; **con la spunta** per ricevere dall'I/Q |
+
+Frequenza centrale, campionamento e guadagno non compaiono: li decide la radio. Premi **OK**, tieni acceso **Monitor**, e poi:
+
+- **banda larga** (senza spunta): apri *Strumenti › Ascolto a banda larga HF (SDR)…* e tieni aperta quella finestra. I canali devono
+  stare entro circa 830 kHz dalla frequenza della radio: oltre, i segnali possono mancare senza avviso;
+- **ricezione dall'I/Q** (con la spunta): NBMODES chiede «Doppio ascolto disponibile». Scegli **Una fonte sola** (consigliato sui PC
+  vecchi) oppure **Attiva doppio ascolto** per sentire insieme radio e I/Q in FT8, FT4 e MSK144.
+
+### Che cosa fa «IC-7610 (automatico)»
+
+Le strade per l'I/Q sono due: la DLL di Icom (`ExtIO_IC7610.dll`) e la `FTD3XX.dll` di FTDI. NBMODES prova prima il file che hai
+indicato, poi la DLL di Icom nelle cartelle dove si trova di solito, poi la `FTD3XX.dll` con i bit giusti. Se una strada non si apre
+passa da solo all'altra, **una per volta**; se non va nessuna delle due si ferma e ti dice la prima cosa da fare. La riga **SDR** del
+riquadro **Stato** dice quale usa: «IC-7610 (ExtIO)» o «IC-7610 (FTD3XX)».
+
+- NBMODES **non sposta la radio**: la DLL di Icom si apre dov'è già sintonizzata la banda Main. Per questo serve il CAT: se la radio
+  non risponde, quella DLL non viene aperta.
+- In trasmissione non si apre niente; se accendi la radio dopo NBMODES, la ricezione parte da sola.
+- Se avevi già salvato **DLL ExtIO** o **IC-7610 diretto** e funziona, non devi cambiare niente.
+
+### Controllare che funzioni
+
+- In ricezione, dopo qualche secondo, la riga **SDR** del riquadro **Stato** ha il pallino **verde** e dice «arrivano 1920 kS/s».
+- Gira la manopola: il centro deve seguire la radio.
+- Se i kS/s sono molti meno di 1920, controlla cavo e porta USB 3.
+- Per chi vuole il dettaglio: con la banda larga o il doppio ascolto il registro `NBMODES-verbose.log` scrive ogni 10 minuti i
+  campioni ricevuti; devono essere circa 115 milioni in 60 secondi.
+
+### Se qualcosa non va
+
+| Che cosa vedi | Che cosa fare |
+|---|---|
+| «questa DLL ExtIO è a 32 bit e NBMODES è a 64 bit» | NBMODES è più vecchio della 1.13.0: aggiornalo |
+| «manca il ponte a 32 bit…» o «il ponte a 32 bit… non è partito» | guarda se l'antivirus ha bloccato `nbm-extio32.exe`; reinstalla NBMODES |
+| «la DLL ExtIO non risponde» | controlla che la radio sia accesa, il cavo collegato e che nessun altro programma stia usando l'I/Q |
+| «Trovata FTD3XX.dll a 32 bit…» con **IC-7610 diretto** e il file `ExtIO_IC7610.dll` | sono due strade mescolate. Dalla 1.18.0 NBMODES usa da solo quella giusta; con una versione più vecchia aggiorna, o scegli **DLL ExtIO** |
+| «manca il driver dell'IC-7610» | spegni la radio, stacca il cavo [USB 2], avvia il `setup` che il messaggio indica nella cartella `drivers\icom-ic7610-usb-iq`, ricollega |
+| «l'IC-7610 è collegato ma non dà il suo I/Q» | un altro programma lo sta usando: chiudilo, poi spegni e riaccendi la radio |
+| «la radio non risponde (CAT)…» | controlla *Impostazioni › Radio* e il cavo della [USB 1], poi riapri la sorgente SDR |
+| «InitHW: dispositivo non trovato» o «OpenHW: apertura non riuscita» | radio accesa? cavo nella [USB 2] e in una porta USB 3? un altro programma sta usando l'I/Q? |
+| «DLL ExtIO non caricata» | la DLL è stata spostata, o le manca un file accanto: ripeti il pacchetto di Icom |
+| non trovi `ExtIO_IC7610.dll` | ripeti il pacchetto di Icom |
+| **IC-7610 I/Q OUT Port** non compare | stacca il cavo, ripeti il pacchetto giusto per Windows, ricollega |
+| riceve ma la frequenza è sbagliata | banda **Main** scelta sulla radio, offset del transverter a 0, CAT collegato |
+| la radio si sposta da sola | aggiorna alla 1.17.0 o successiva: ferma la trasmissione, ti avvisa e, se la sposta l'SDR, riporta la radio dov'era |
+
+### L'altra strada: la FTD3XX.dll
+
+La seconda strada non usa la DLL di Icom ma la `FTD3XX.dll` di FTDI, che deve avere **gli stessi bit di NBMODES**: con NBMODES a
+64 bit quella a 32 bit messa da Icom non basta. Su **Linux** e **macOS** è l'unica, e in **Sorgente** si chiama **IC-7610 diretto,
+porta I/Q [USB 2]**. Finora questa strada, e il passaggio automatico dall'una all'altra, sono stati provati solo con una radio finta. I dettagli sono nel manuale di
+NBMODES, capitolo **SDR e ascolto a banda larga**, paragrafo **Sorgenti SDR**; per **MAP65 e QMAP** vedi
+**MAP65 e QMAP dall'SDR**.
+
+<!-- scheda ic7610: fine -->
 
 ## Correzione di frequenza (ppm)
 
@@ -5920,6 +6111,36 @@ non hai mai scelto un SDR, un avviso dice: «Prima scegli l'SDR: File › Sorgen
 
 La finestra usa l'SDR scelto in *File › Sorgente SDR in ricezione…*. Funziona anche con una radio TCI: in quel caso l'I/Q
 usa lo stesso server e lo stesso ricevitore del controllo, se il campo «File o DLL» è vuoto.
+
+### Le linguette: HF e 50 MHz, VHF con transverter, MAP65 e QMAP
+
+*Dalla 1.18.0 (voce 829, chiesta da IK0NHT).* In alto ci sono tre linguette. **Ascolta solo quella aperta**, e solo finché
+la finestra è aperta (ridotta a icona continua; chiusa si ferma). Ogni linguetta ha i suoi canali e i suoi modi.
+
+| Linguetta | A che cosa serve | Transverter |
+|---|---|---|
+| **HF e 50 MHz** | FT8, FT4 e FT2 fino a 60 MHz | mai: quello scritto altrove qui non conta (un upconverter sì, cioè un offset sotto zero nella sorgente SDR) |
+| **VHF e oltre, con transverter** | gli stessi modi da 70 MHz in su, con le frequenze vere (144,174); anche i 50 MHz, se hanno un transverter (offset 22 MHz, da 50 a 28) | il suo: **Offset del transverter (RF − FI)**, per esempio 116 MHz da 144 a 28 MHz; 0 = l'SDR arriva da solo a quelle frequenze |
+| **MAP65 / QMAP** | dice se ricevono e da quale ricevitore, e apre la loro finestra | si scrive nella loro finestra |
+
+Le frequenze che avevi prima si dividono da sole fra le prime due linguette. Se in una linguetta scrivi una frequenza
+dell'altra, non entra e la riga di stato lo dice: «per l'altra linguetta: 144.174».
+
+Il ricevitore è uno solo. Quando un altro uso lo occupa, la linguetta **non riceve niente** e un riquadro rosso dice il
+motivo e che cosa fare. NBMODES non sposta niente di nascosto.
+
+| Il riquadro dice | Che cosa fare |
+|---|---|
+| Il ricevitore è occupato da MAP65 o QMAP | chiudili: hanno sempre la precedenza. Se usano lo stesso ricevitore e lo stesso offset si ascolta insieme, ma il centro resta il loro |
+| Il ricevitore è dietro un convertitore | in *File › Sorgente SDR in ricezione…* c'è un offset: se ora l'SDR è sull'antenna HF, mettilo a 0 (e spegni QO-100) |
+| La radio è dietro un transverter | con la DLL ExtIO dell'IC-7610 scrivi qui il suo offset e premi **Applica** |
+| Lo stesso ricevitore serve alla ricezione con un altro offset | scrivi lo stesso offset in tutti e due i posti, oppure togli la spunta a *Ricevi dall'SDR* |
+| L'I/Q segue la radio, che è su … | con l'**IC-7610** il centro è sempre la banda Main e NBMODES non sposta la radio: portala tu sulla banda della linguetta |
+
+**IC-7610 con transverter:** scrivi il transverter in *Impostazioni › Frequenze*. Così la radio su 28,174 si legge 144,174,
+e NBMODES sa che non è più in HF.
+
+A PSK Reporter vanno solo le righe della linguetta HF, da 1,8 a 30 MHz: in VHF la casella è grigia.
 
 ### Passi
 
@@ -6127,6 +6348,29 @@ dopo. Per non mandare più niente togli la spunta a **Manda l'I/Q**.
    regolano anche dalla finestra di NBMODES.
 4. NBMODES conserva le regolazioni della DLL e gliele rimette alla prossima apertura.
 
+### SDR collegato all'uscita IF della radio
+
+Se il tuo SDR non è sull'antenna ma sull'uscita IF della radio (come panadapter), dillo una volta sola: dalla 1.18.0 c'è la scelta **Il
+ricevitore è collegato a**, nella finestra di NBMODES e in quella che MAP65 e QMAP mostrano all'avvio.
+
+1. Scegli **Uscita IF della radio** e scrivi la **IF** in MHz: la trovi nel manuale della radio.
+2. Se una stazione che sale di frequenza la vedi scendere, metti la spunta a **Spettro invertito**.
+
+NBMODES ricorda la risposta per quella DLL o quel ricevitore. L'SDR resta fermo sulla IF e MAP65 e QMAP seguono la radio quando giri la
+manopola o cambi banda: non devi fermare né confermare niente. Se la sposti di molto a metà periodo, quello ricevuto prima si scarta,
+perché avrebbe la frequenza sbagliata.
+
+Sotto la scelta una riga dice che cosa NBMODES ha letto: dove sta il ricevitore, se copre la IF e se la radio risponde. Dove va il cavo e
+se lo spettro è invertito non si può leggere: controlla con una stazione di cui conosci la frequenza. Inoltre:
+
+- serve il **CAT** collegato. Se la radio non risponde si continua con l'ultima frequenza, e la riga lo dice: in quel caso le frequenze,
+  e gli spot che MAP65 manda a PSK Reporter, possono essere sbagliati;
+- aprendo MAP65 o QMAP **senza NBMODES** la frequenza della radio la scrivi tu, e va cambiata quando ti sposti;
+- ricevi solo quello che passa dai filtri della radio, spesso meno di 90 kHz;
+- finché MAP65 o QMAP è aperto, NBMODES non riceve dallo stesso SDR: usa l'audio della radio.
+
+Non è ancora stato provato con una radio vera: chi lo usa ci scriva com'è andata.
+
 ### IC-7610
 
 1. Installa il pacchetto USB I/Q di Icom e la FTD3XX.dll giusta, come spiegato in **Sorgenti SDR**. HDSDR deve essere chiuso.
@@ -6146,11 +6390,36 @@ dopo. Per non mandare più niente togli la spunta a **Manda l'I/Q**.
 Il centro è quello della radio (DDS) e NBMODES non lo sposta. A 192 kS/s il DDS può stare fino a 50 kHz dal centro, a 384
 kS/s fino a 146 kHz. A 96 kS/s deve stare sul centro.
 
+### MSKMAP: l'MSK144 su tutta la banda
+
+**MSKMAP** è un programma a parte, come MAP65 e QMAP, ma per l'**MSK144**. Decodifica insieme tutte le stazioni in circa 88 kHz, anche
+quelle fuori dalla frequenza di chiamata o da quella dove sta la radio. Serve un SDR: con l'audio della radio si sente una frequenza sola.
+
+1. In questa stessa finestra scegli ricevitore e banda e premi **Apri MSKMAP**. Se MAP65 e QMAP sono chiusi il ricevitore va da solo
+   dove si usa l'MSK144: centro 144,350 in 2 m e 50,270 in 6 m. Puoi cambiarlo, e si ricorda a parte.
+2. In alto scorre la banda, coi nominativi sulla loro frequenza. Sotto ci sono i ping, a sinistra, e le stazioni, a destra.
+3. **Doppio clic** su una stazione, su un ping o sulla banda: NBMODES va su quella frequenza in MSK144. **Non trasmette mai da solo**, e
+   se stai trasmettendo, hai *Abilita TX* acceso o una chiamata automatica pronta (per esempio W&P) non si sposta: MSKMAP lo scrive in rosso.
+4. **Decode from … to** restringe il tratto da decodificare: su un PC lento consuma meno. **All** lo riporta tutto. **Only CQ** mostra
+   solo i CQ.
+
+**Radio MHz** è la frequenza da mettere sulla radio, sul kHz intero. **DF** dice di quanti Hz il segnale è lontano dai 1500 Hz audio: è il
+Doppler, più l'errore delle due radio. Per esempio, un segnale col centro a 144,3487 è radio su 144,347 con DF +200. Il doppio clic va sul
+kHz intero e non insegue il Doppler. MSKMAP cerca fino a 500 Hz per lato, come *F Tol* al massimo: se in NBMODES
+l'hai stretta, un segnale con DF più grande lì non si decodifica.
+
+I ping finiscono anche in un file, *File › Open the log folder*. Mentre NBMODES
+trasmette MSKMAP non riceve. Si può aprire anche da solo, a NBMODES chiuso, scegliendo il ricevitore nella finestra d'avvio; con Linrad
+ascolta la porta 50006. La finestra è in inglese.
+
 ### Quello che torna a NBMODES
 
 - **QMAP**: con NBMODES nel modo **Q65** le stazioni compaiono in *Accessori › Finestre › Stazioni Attive*; un clic porta la
   radio sulla stazione, anche se il transverter l'hai scritto solo qui. Gli spot a PSK Reporter hanno la frequenza dell'I/Q, anche se la radio è su un'altra banda. Il Q65 è
   spento di serie: si accende in *Impostazioni › Generale › Modi non ancora collaudati in aria*.
+- **QMAP, segnali stretti (dalla 1.18).** Quando un segnale Q65-60C, D, E o Q65-30C, D non si legge, QMAP lo riprova da solo
+  cercando un tono stretto, quasi fermo. In simulazione si leggono circa 980 segnali invece di 768, senza perderne nessuno. In aria
+  non è ancora stato provato. Non c'è niente da accendere.
 - **MAP65** non rimanda niente a NBMODES: le sue righe si leggono nelle sue finestre.
 
 ### Livello
@@ -6302,6 +6571,7 @@ A ogni QSO registrato NBMODES lo manda da solo a **QRZ Logbook** e/o a **Club Lo
 **File › Log › Caricamento del log (QRZ, Club Log)**:
 
 - **Carica ogni QSO su QRZ Logbook**;
+- **Chiave API di QRZ Logbook…** (voce 835, dalla 1.18): per scrivere o cambiare la chiave quando vuoi;
 - **Carica ogni QSO su Club Log**;
 - **Token di Club Log…** (voce 796, dalla 1.17);
 - **Manda i QSO a LoTW da solo (TQSL)** (voce 797, dalla 1.17);
@@ -6317,7 +6587,18 @@ A ogni QSO registrato NBMODES lo manda da solo a **QRZ Logbook** e/o a **Club Lo
 4. Da quel momento ogni QSO registrato parte da solo. La barra di stato dice l'esito («Caricamento del log su Club Log:
    ok»).
 
+### La chiave di QRZ.com
+
+- La chiave API **non è la password** di QRZ. Su qrz.com apri *My Logbook*, scegli il log del tuo nominativo, poi *Settings*:
+  la chiave è lì. Ogni log ha la sua.
+- Per l'invio dei QSO da un programma QRZ chiede l'**abbonamento XML** a pagamento (o superiore). Senza, rifiuta anche una chiave
+  giusta.
+- Dalla 1.18 gli spazi copiati insieme alla chiave si tolgono da soli. Con le versioni di prima copiala senza spazi davanti e
+  in fondo.
+
 ### Club Log con il token
+
+Club Log mostra il token **una volta sola**, quando lo crei. Se lo hai perso non serve ritrovarlo: creane uno nuovo.
 
 Al posto di e-mail, password e chiave API puoi usare un **token** (voce 796). Su clublog.org apri *Settings › API* e crealo
 (comincia per `cl_`), poi incollalo in **Token di Club Log…**. Sta nel portachiavi del sistema. Per toglierlo riapri la voce,
@@ -6458,6 +6739,18 @@ registrarsi).
   avviso: NBMODES riprova da solo sempre più di rado (da 30 secondi a 5 minuti) e lascia perdere gli spot più vecchi di 15
   minuti. Il primo errore è scritto nel registro.
 - **MAP65 e QMAP** mandano le loro decodifiche per conto proprio, con le loro impostazioni: questa casella non le cambia.
+
+**Leggere chi si sta sentendo.** **☰ › Accessori › Chat & Cluster › LiveCQ (N6NU)…** apre una finestra con le decodifiche
+dell'ultima ora di tutte le stazioni che le mandano al sito, sulla banda in uso (al massimo le 100 più recenti): ora,
+nominativo, locatore, modo, messaggio, dB, DT, frequenza, chi ha ricevuto e con quale programma.
+
+- La lettura è **spenta di serie**: accendi **Leggi dal sito una volta al minuto** in alto nella finestra.
+- Legge solo con la finestra aperta, al massimo una volta al minuto, mai durante la decodifica o la trasmissione. Il tuo
+  nominativo non viene mandato.
+- **Doppio clic** su una riga: nominativo, locatore e frequenza del DX. Modo e periodo restano i tuoi: guarda la colonna
+  *Modo* e cambiali se serve. **La TX non parte mai**; se *Abilita TX* era acceso si spegne, come con il cluster.
+- Se il sito non risponde lo dice la riga in alto, e NBMODES riprova sempre più di rado (fino a 15 minuti).
+- Mandare e leggere sono due scelte separate: puoi accendere solo l'una o solo l'altra.
 
 ## CALL3.TXT, locatori e utenti LoTW
 
@@ -7879,7 +8172,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX; Andrea, IW0QOX.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO, contatore dei QSO e dei quadrati per modo; idee riscritte per NBMODES).
 

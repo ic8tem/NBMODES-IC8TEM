@@ -7,7 +7,8 @@ program test_map65_pass_snapshots
   use npar_ptrs_mod, only: snap_latest_idx, set_nhsym, set_nagain, set_ndiskdat, &
        publish_decode_request, claim_decode_request, active_request_expired, &
        active_request_lagged, active_snap_idx, snapshot_release, advance_live_input_generation, &
-       get_decoder_lag_count, get_decoder_lag_kind, note_decoder_lag
+       get_decoder_lag_count, get_decoder_lag_kind, note_decoder_lag, &
+       set_fcenter, set_snap_fcenter, fcenter
   implicit none
 
   integer, parameter :: nsmax = 4000, ncol = 12, nfft = 16
@@ -123,9 +124,31 @@ program test_map65_pass_snapshots
   call note_decoder_lag(3)
   call require(get_decoder_lag_count() == lag0 + 1, 'budget abort counted')
   call require(get_decoder_lag_kind() == 3, 'budget abort is event kind 3')
+
+  ! 6. The pass uses the centre its samples were received with, also when the
+  !    radio (SDR on its IF) has moved before the request is published. 0 = as before.
+  call set_fcenter(144.125d0)
+  call set_snap_fcenter(2, 144.125d0)
+  call snapshot_buffers(2, 3800, 12)
+  call set_fcenter(432.065d0)
+  rid = publish_decode_request()
+  call require(claim_decode_request(), 'fifth request claimed')
+  call require(abs(fcenter - 144.125d0) < 1d-9, 'centre of the snapshot')
+  call set_snap_fcenter(2, 432.065d0)
+  call snapshot_release()
+  call require(claim_after(0d0), 'sixth request claimed')
+  call require(abs(fcenter - 432.065d0) < 1d-9, 'no centre noted: the requested one')
   print *, 'test_map65_pass_snapshots: PASS'
 
 contains
+
+  logical function claim_after(centre)
+    real(8), intent(in) :: centre
+    call set_snap_fcenter(2, centre)
+    call snapshot_buffers(2, 3800, 12)
+    rid = publish_decode_request()
+    claim_after = claim_decode_request()
+  end function claim_after
 
   subroutine require(ok, what)
     logical, intent(in) :: ok

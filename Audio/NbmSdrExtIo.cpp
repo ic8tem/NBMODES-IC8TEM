@@ -369,6 +369,8 @@ namespace nbm
       // Voce 806: se il centro e' la frequenza della radio (IC-7610) no, come col motore nativo: la sposta solo il CAT, e il centro
       // nuovo lo dice la DLL
       void holdCenter () override {radioCenter_ = true;}
+      bool centerIsRadio () const override {return radioCenter_;}   // voce 821
+      bool centerRead () const override {return centerRead_;}
 
       bool setCenterHz (double hz) override
       {
@@ -423,6 +425,18 @@ namespace nbm
 
       void connectLink (bool bridge)
       {
+        // voce 833: la DLL porta la radio dove le si dice. Se il motore automatico sa dove sta, si parte da li', letta adesso;
+        // finche' non lo sa, o si trasmette, si aspetta (al piu' extioOpenMs)
+        if (radioCentre)
+          {
+            double const at = radioCentre ();
+            if (!(at > 0))
+              {
+                QTimer::singleShot (200, ctx_.get (), [this, bridge] {if (opening_) connectLink (bridge);});
+                return;
+              }
+            params_.centerHz = center_ = askedHz_ = at;
+          }
         LOG_INFO ("ExtIO: apro " << QDir::toNativeSeparators (params_.dll)
                   << (!bridge ? " (dentro NBMODES)" : bits_ == 32 ? " (32 bit, col ponte)" : " (64 bit, col ponte)"));
         bridge_ = bridge;
@@ -466,6 +480,13 @@ namespace nbm
             if (extioCenterIsRadio (hwName + ' ' + hwModel)) radioCenter_ = true;   // voce 806: DLL con un altro nome
             if (radioCenter_) LOG_INFO ("ExtIO: il centro e' la frequenza della radio, NBMODES non lo sposta");
             else if (onCenterAsked) onCenterAsked (askedHz_);   // voce 810: ci va adesso, l'apertura puo' durare mezzo minuto
+            // voce 833: banda cambiata proprio mentre partiva: la radio l'ha riportata indietro la DLL, e il paracadute deve saperlo
+            double const now = radioCentre ? radioCentre () : 0;
+            if (now > 0 && std::abs (now - params_.centerHz) > 1000.0)
+              {
+                LOG_WARN ("ExtIO: mentre si apriva a " << qint64 (params_.centerHz) << " Hz la radio e' andata a " << qint64 (now) << " Hz");
+                if (onCenterAsked) onCenterAsked (params_.centerHz);
+              }
             if (hello.rate > 0) rate_ = hello.rate;
             if (hello.center > 0 && !seq_) center_ = hello.center;   // con un centro gia' chiesto vale la sua risposta
             LOG_INFO ("ExtIO: " << hwName << " " << hwModel << ", formato " << hello.type << ", " << rate_.load ()
@@ -496,7 +517,7 @@ namespace nbm
               hello.name[sizeof hello.name - 1] = hello.model[sizeof hello.model - 1] = 0;
               rateSeen_ = hello.rate > 0 ? hello.rate : rate_.load ();
               holdSamples ();
-              post ([this, hello] {started (hello);});
+              post ([this, hello, read = head.value != 0] {centerRead_ = read; started (hello);});
             }
             break;
           case NbmExtIoMsgError:
@@ -507,7 +528,7 @@ namespace nbm
             newRate (number (head, data));
             break;
           case NbmExtIoMsgCenter:
-            post ([this, seq = head.value, hz = number (head, data)] {centerAnswer (seq, hz);});
+            post ([this, seq = head.value, read = head.detail != 0, hz = number (head, data)] {centerRead_ = read; centerAnswer (seq, hz);});
             break;
           case NbmExtIoMsgRun:
             flush ();
@@ -830,6 +851,7 @@ namespace nbm
       QElapsedTimer sinceOpened_;
       double askedHz_ {0}, told_ {0};
       bool answered_ {true}, answering_ {false};
+      bool centerRead_ {false};        // voce 821: detto dalla DLL (GetHWLO)
       bool radioCenter_ {false};       // voce 806: il centro e' la frequenza della radio
       int chain_ {0};
       quint32 seq_ {0};

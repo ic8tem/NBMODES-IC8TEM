@@ -3435,6 +3435,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>เปิด Hound หรือ SuperHound โดยวิทยุอยู่ที่ความถี่เรียก FT8 ปกติ (เช่น 14.074 MHz): ข้อความจะแจ้งหนึ่งครั้ง และไม่เปลี่ยนอะไรเอง</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>ถึง</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>นับเป็นผู้ใช้ LoTW เฉพาะสัญญาณเรียกขานที่อัปโหลดไป LoTW ครั้งล่าสุดไม่เกินวันที่นี้ (ไม่ใช้ช่องจำนวนวัน) ถ้าเป็นวันที่ในอนาคต เช่น 01/01/2030 จะนับทุกสัญญาณเรียกขานในรายการ LoTW แม้อัปโหลดไว้นานแล้ว เมื่อใช้ร่วมกับ «หรือตั้งแต่»: เฉพาะการอัปโหลดระหว่างสองวันที่</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22893,6 +22901,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>คลิก: วันที่เริ่มต้น เปิดหรือปิด</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>คีย์ API ของ QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (อัตโนมัติ: NBMODES หาไดรเวอร์เอง ช่องไฟล์หรือ DLL เว้นว่างได้)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>ตัวเลือก LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24450,18 +24474,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: ผู้ใช้มากเกิน ทุกช่องเต็ม; ลองใหม่ใน 30 วิ</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: ผู้ใช้มากเกิน ทุกช่องเต็ม</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: รหัสผ่านถูกปฏิเสธ หรือไม่มีช่องว่างที่ไม่ใช้รหัสผ่าน (pwd= ใน File หรือ DLL); ลองใหม่ใน 30 วิ</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: รหัสผ่านถูกปฏิเสธ หรือไม่มีช่องว่างที่ไม่ใช้รหัสผ่าน (pwd= ใน File หรือ DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: ตัวรับล่มหรือกำลังอัปเดต; ลองใหม่ใน 30 วิ</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: ตัวรับล่มหรือกำลังอัปเดต</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24470,8 +24494,33 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: ถึงเวลาจำกัดของตัวรับ (%1); ลองใหม่ใน 30 วิ</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: ถึงเวลาจำกัดของตัวรับ (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: ตัวรับปิดการเชื่อมต่อโดยไม่ส่งข้อมูล ที่อยู่ของคุณอาจถูกปิดกั้น</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: เครื่องรับปิดการเชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: ไม่มีการเชื่อมต่อหลังลอง %1 ครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: ถึงขีดจำกัดรายวันของตัวรับ (%1 นาที) NBMODES หยุด: ลองใหม่พรุ่งนี้ การลองมากเกินไปอาจทำให้ที่อยู่ของคุณถูกปิดกั้น</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES จะไม่ลองใหม่เอง: กด OK ใน ไฟล์ › แหล่งรับ SDR</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31621,6 +31670,14 @@ PTT ผ่าน CAT</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>นี่คือโทเค็น «Test mode» จะไม่บันทึกอะไร: สร้างโทเค็นแบบปกติ</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ ปฏิเสธคีย์ (%1) ต้องใช้คีย์ API จาก qrz.com ที่ My Logbook, Settings ไม่ใช่รหัสผ่าน QRZ รับ QSO เฉพาะเมื่อมีการสมัครสมาชิก XML แบบชำระเงิน</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>หากโทเค็นหรือคีย์หาย ให้สร้างโทเค็นใหม่ที่ clublog.org แล้วใส่ใน «โทเค็น Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33826,8 +33883,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows ไม่เห็น IC-7610 ที่พอร์ต [USB 2]: เปิดวิทยุและต่อพอร์ต [USB 2] ตรงเข้าพอร์ต USB 3 ของ PC ไม่ผ่านฮับ</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows เห็น IC-7610 ที่พอร์ต [USB 2] แต่ไม่มีไดรเวอร์ ปิดวิทยุ ถอดสาย [USB 2] ติดตั้งแพ็กเกจ Icom USB I/Q (setup64.exe หรือ setup32.exe บน Windows 32 บิต ในโฟลเดอร์ drivers\icom-ic7610-usb-iq ของ NBMODES) เสียบสายใหม่แล้วเปิดวิทยุ</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>ไม่มีไดรเวอร์ของ IC-7610: ปิดวิทยุ ถอดสาย [USB 2] เรียกใช้ %1 ในโฟลเดอร์ drivers\icom-ic7610-usb-iq ของ NBMODES แล้วต่อสายอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ไม่มี ExtIO_IC7610.dll: ปิดวิทยุ เรียกใช้ %1 ในโฟลเดอร์ drivers\icom-ic7610-usb-iq ของ NBMODES แล้วเปิดวิทยุ</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 ต่ออยู่แต่ไม่ส่ง I/Q: ปิด HDSDR และโปรแกรมอื่นทุกตัวที่ใช้วิทยุนี้ แล้วปิดและเปิดวิทยุใหม่</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>วิทยุไม่ตอบ (CAT) และหากไม่ทราบความถี่ DLL ExtIO จะทำให้ความถี่เลื่อน: ตรวจการเชื่อมต่อของวิทยุ แล้วเปิดแหล่ง SDR อีกครั้ง</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35039,6 +35108,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>กับ IC-7610 ศูนย์คือย่าน Main ของวิทยุและอัตราสุ่มคงที่: จูนวิทยุใกล้พวกมัน หรือลบออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 หรือ QMAP กำลังใช้เครื่องรับและคงศูนย์กลางไว้: ปิดโปรแกรมเหล่านั้น หรือลบช่องเหล่านี้ออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>ศูนย์กลางตามการรับ: ปรับให้ใกล้ช่องเหล่านี้ หรือลบออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>เครื่องรับถูกใช้โดย MAP65 หรือ QMAP: ที่นี่ไม่มีการรับ หากต้องการฟังที่นี่ ให้ปิดโปรแกรมเหล่านั้น</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>เครื่องรับอยู่หลังตัวแปลง (ออฟเซ็ต Transverter %1 MHz): ความถี่ HF จะผิด จึงไม่มีการรับที่นี่ หากใช้สายอากาศ HF ให้ตั้งออฟเซ็ตเป็น 0 ใน ไฟล์ › แหล่งรับ SDR และปิด QO-100</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>เครื่องรับเดียวกันใช้รับด้วยออฟเซ็ต Transverter %1 MHz แต่ที่นี่เป็น %2 MHz: ที่นี่ไม่มีการรับ ตั้งให้เท่ากัน หรือหยุดรับจาก SDR</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q ตามวิทยุ ซึ่งอยู่ที่ %1 MHz: ที่นี่ไม่มีการรับ ปรับวิทยุไปยังแบนด์ของแท็บนี้ และใส่ Transverter ใน การตั้งค่า › ความถี่</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>สำหรับแท็บอื่น: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>วิทยุอยู่หลัง Transverter: ใส่ออฟเซ็ตที่นี่ แล้วกด นำไปใช้</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>เครื่องรับถูกกำหนดให้ MAP65 หรือ QMAP แต่ไม่มีสัญญาณไปถึง: หน้าต่างของโปรแกรมจะบอกสาเหตุ</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF และ 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ขึ้นไป พร้อม Transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>เฉพาะแท็บที่เปิดอยู่เท่านั้นที่รับฟัง แต่ละแท็บเก็บช่องและโหมดของตัวเอง</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>เฉพาะแท็บนี้ เช่น 116 MHz จาก 144 เป็น 28 MHz ค่า 0 = ไม่มี Transverter แล้วกด นำไปใช้</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 หรือ QMAP กำลังรับจาก %1 ศูนย์กลาง %2 MHz</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 และ QMAP ไม่ได้รับจาก NBMODES</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>ออฟเซ็ต Transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP จาก SDR…</translation>
     </message>
 </context>
 <context>
@@ -36848,6 +36988,18 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>จำนวน QSO และกริดที่ไม่ซ้ำกันในโหมดที่ใช้อยู่ ตั้งแต่วันที่ที่คุณเลือก</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>ใครถูกได้ยินใน Q65 และ JT65 บนย่านของคุณ จากเว็บไซต์ LiveCQ ของ N6NU</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>ใส่หรือเปลี่ยนคีย์ของล็อกของคุณบน QRZ.com</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>เปิดการตั้งค่าว่าใครนับเป็นผู้ใช้ LoTW: จำนวนวัน, ตั้งแต่, ถึง</translation>
     </message>
 </context>
 <context>
@@ -39824,6 +39976,14 @@ QRG สุ่ม = %QRG   เลขลำดับ = %N
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>ตัวรับนี้แคบเกินไปสำหรับ MAP65 และ QMAP: เลือกตัวอื่น</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (อัตโนมัติ)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>เปิด MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>
@@ -41826,6 +41986,189 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>เริ่มนับตั้งแต่นาทีนี้ เช่น ตอนเริ่มการแข่งขัน</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>อ่านจากเว็บไซต์นาทีละครั้ง</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>ถาม livecq.n6nu.org ว่าใครถูกได้ยินในชั่วโมงที่ผ่านมาบนย่านที่ใช้อยู่ เฉพาะเมื่อหน้าต่างนี้เปิดอยู่ ไม่ทำระหว่างถอดรหัสหรือส่งเด็ดขาด ไม่มีการส่งสัญญาณเรียกขานของคุณ</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>สัญญาณเรียกขาน</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>ตัวระบุตำแหน่ง</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>โหมด</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>ข้อความ</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>ได้ยินโดย</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>โปรแกรม</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>ดับเบิลคลิก: สัญญาณเรียกขาน ตัวระบุตำแหน่ง และความถี่ของ DX โหมดและช่วงเวลายังเป็นของคุณ TX ไม่เริ่มเอง</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>ปิดการอ่านอยู่</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>เว็บไซต์ไม่ครอบคลุมย่านนี้</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>กำลังรอเว็บไซต์…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>อัปเดตเมื่อ %1 UTC ย่าน %2 MHz: %3 รายงานในชั่วโมงที่ผ่านมา</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>เว็บไซต์ไม่ตอบ ลองใหม่เวลา %1 UTC</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>สเปกตรัมกลับด้าน</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>สายอากาศหรือทรานส์เวอร์เตอร์</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>ช่องออก IF ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>ความถี่ปานกลางของช่องออกนั้น จากคู่มือวิทยุ เช่น 8.215 หรือ 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>วิทยุบางรุ่นมีสเปกตรัม IF กลับด้านเหมือนกระจก: ทำเครื่องหมายถ้าสถานีที่ความถี่สูงขึ้นกลับเห็นว่าต่ำลง</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>เครื่องรับต่ออยู่กับ</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>เขียนค่า IF ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>เครื่องรับอยู่ที่ IF และความถี่ตามวิทยุ สายต่อไปที่ใดและสเปกตรัมกลับด้านหรือไม่นั้นอ่านไม่ได้: ตรวจสอบกับสถานีที่คุณรู้ความถี่</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>เครื่องรับนี้จูนตัววิทยุเอง จึงไม่ได้อยู่ที่ IF ของวิทยุ: เลือกสายอากาศ</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>เครื่องรับอยู่ที่ %1 และไปไม่ถึง IF %2</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>วิทยุไม่ตอบ (CAT): ใช้ความถี่ล่าสุดที่รู้ ซึ่งอาจผิด</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>ความถี่ของวิทยุคือค่าที่เขียนด้วยมือ: เปลี่ยนเมื่อคุณจูน ด้วย CAT ของ NBMODES จะตามเอง</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>เครื่องรับไม่บอกความถี่ของตัวเอง: ตรวจสอบไม่ได้</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>ตรวจแล้ว: เครื่องรับอยู่ที่ %1 และครอบคลุม IF</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>ระหว่างนี้การรับของ NBMODES จาก SDR ปิดอยู่</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>มองไม่เห็นการส่งของคุณ จึงไม่ถูกปิดเสียง</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>รับได้เฉพาะสิ่งที่ผ่านฟิลเตอร์ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>วิทยุตอบและกำลังถูกติดตาม</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>ความถี่ของวิทยุ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>ที่อยู่ตัวรับ (ไฟล์หรือ DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>รายการโปรด: อยู่บนสุดของรายการเสมอ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>ลบตัวรับนี้ออกจากรายการ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>รายการสาธารณะ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>เปิดรายการสาธารณะของตัวรับ KiwiSDR ในเบราว์เซอร์ของคุณ เลือกหนึ่งตัว คัดลอกที่อยู่ของหน้านั้น ปิดหน้า (เพราะใช้ที่ว่างหนึ่งที่) แล้ววางที่อยู่ที่นี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>วางที่อยู่หน้าเว็บของ KiwiSDR ตามที่เป็นอยู่ ความถี่เป็นของ NBMODES: หากไม่มีวิทยุ ให้เลือกแบนด์ในหน้าต่างหลัก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>ตัวรับที่เคยใช้และรายการโปรด</translation>
     </message>
 </context>
 </TS>

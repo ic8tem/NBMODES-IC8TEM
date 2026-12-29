@@ -8,7 +8,7 @@
 // Variabili d'ambiente: NBM_FINTA_RATE, NBM_FINTA_TIPO (tipo dei campioni), NBM_FINTA_CNT (cnt della callback, 0 = coppie),
 // NBM_FINTA_GUASTO (vedi enum), NBM_FINTA_NOME (1 = InitHW carica per nome per_nome.dll, che sta accanto), NBM_FINTA_ORDINE
 // (un ordine eseguito dal thread dei dati dopo 0,3 s: le DLL vere chiamano da thread loro), NBM_FINTA_LENTA (ms che ci mettono
-// InitHW e StopHW).
+// InitHW e StopHW). Voce 833: NBM_FINTA_NOME=2 carica per nome FTD3XX.dll, NBM_FINTA_MUTA=1 si apre ma non manda campioni.
 // Voce 813: NBM_FINTA_REGOLE (regolazioni: 1 = buone, 2 = senza fine e senza terminatore, 3 = errore a meta'),
 // NBM_FINTA_GUADAGNI (1 = attenuatore, guadagno e AGC; 2 = in piu' ogni lettura annuncia un cambio), NBM_FINTA_DICE (1 = OpenHW
 // manda come avviso quello che ha ricevuto prima di InitHW).
@@ -49,7 +49,7 @@ static HANDLE thread;
 static HINSTANCE library;
 static HWND window;
 static int volatile rate = 96000, type = 3, running, lo = 7000000, dirty, swapped;
-static int guasto, cntOut, misaligned, order, slow;
+static int guasto, muta, cntOut, misaligned, order, slow;
 static int shift;                                               // Hz in piu' al prossimo StartHW, senza dirlo
 static int volatile longer = 1;                                 // blocchi piu' lunghi
 static int block;                                               // coppie per blocco nella tabella di adesso
@@ -223,7 +223,7 @@ static DWORD WINAPI data (void * unused)
       n = block;
       while (running && sent + n <= (double) (t.QuadPart - t0.QuadPart) / (double) f.QuadPart * rate)
         {
-          callback (cntOut ? cntOut : n, 0, 0, table + phase * pairBytes ());
+          if (!muta) callback (cntOut ? cntOut : n, 0, 0, table + phase * pairBytes ());
           phase = (phase + n) % (rate / 1000);
           sent += n;
         }
@@ -300,7 +300,9 @@ API (unsigned char) InitHW (char * name, char * model, int * hwType)
   type = number ("NBM_FINTA_TIPO", 3);
   cntOut = number ("NBM_FINTA_CNT", 0);
   order = number ("NBM_FINTA_ORDINE", 0);
-  if (number ("NBM_FINTA_NOME", 0) && !LoadLibraryW (L"per_nome.dll")) return 0;
+  if (number ("NBM_FINTA_NOME", 0) == 1 && !LoadLibraryW (L"per_nome.dll")) return 0;
+  if (number ("NBM_FINTA_NOME", 0) == 2 && !LoadLibraryW (L"FTD3XX.dll")) return 0;   // voce 833: la DLL di Icom
+  muta = number ("NBM_FINTA_MUTA", 0);
 #ifdef FINTA_POVERA
   if (vicina () != 32) return 0;
 #endif

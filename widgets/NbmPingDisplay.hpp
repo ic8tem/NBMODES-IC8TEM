@@ -8,6 +8,7 @@
 
 #include "NbmPingDisplayKeys.hpp"   // IC8TEM-Claude (18/12, voce 491)
 #include <functional>
+#include <QCheckBox>
 #include <QByteArray>
 #include <QElapsedTimer>
 #include <QImage>
@@ -148,6 +149,22 @@ namespace nbm
     // della riga bianca, ZAP e NB2; poi la riga del modo con Decodifica tutto, Tempo reale, TX e livello audio
     void setEmbedded (bool on);
     bool embedded () const {return embedded_;}
+    // IC8TEM-Claude (29/12, voce 815): i comandi del modo nella riga «TX:», per copiarli nelle viste dove il display non sta
+    // nella finestra. Valgono adesso se il modo non li nasconde (updateFskBox, updateMskAlso), anche col display chiuso
+    static int constexpr modeCommandCount {10};
+    QWidget * modeCommand (int i) const
+    {
+      QWidget * const all[] {fskThreshold_, fskPartial_, fskEngineN_, skedBtn_, skedMin_, fskNoClicks_, sLimitSpin_, mskAlso_, decodeAll_, live_};
+      return i >= 0 && i < modeCommandCount ? all[i] : nullptr;
+    }
+    QString modeCommandLabel (int i) const {return i == 0 ? tr ("Threshold") : i == 6 && sLimitLab_ ? sLimitLab_->text () : QString {};}
+    bool modeCommandApplies (int i) const
+    {
+      auto * w = modeCommand (i);
+      for (auto * p = w; p && p != status_; p = p->parentWidget ())
+        if (p->testAttribute (Qt::WA_WState_ExplicitShowHide) && p->isHidden ()) return false;
+      return w;
+    }
     // IC8TEM-Claude (9/12, voce 95): altezza di ciascuno dei due pannelli dentro la finestra (2D; 1D = il doppio).
     // La sceglie la finestra principale dalla sua altezza (nbm::mshvMsPanelHeight)
     void setEmbeddedPanelHeight (int h);

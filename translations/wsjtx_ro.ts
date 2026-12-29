@@ -3437,6 +3437,14 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound sau SuperHound pornit cu radioul pe frecvența normală de apel FT8 (de exemplu 14.074 MHz): un mesaj o spune, o singură dată. Nu schimbă nimic de la sine.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>până la</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Sunt considerați utilizatori LoTW indicativele a căror ultimă încărcare în LoTW nu este după această dată (câmpul cu zile este ignorat). Cu o dată viitoare, de ex. 01/01/2030, contează fiecare indicativ din lista LoTW, chiar și cu încărcări vechi. Împreună cu «sau de la»: numai încărcările dintre cele două date.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22899,6 +22907,22 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>Click: starting date, on or off</source>
         <translation>Clic: data de început, pornit sau oprit</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Cheie API QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automat: NBMODES găsește singur driverul; Fișier sau DLL poate rămâne gol)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opțiuni LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24456,18 +24480,18 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: prea mulți utilizatori, toate canalele sunt ocupate; nouă încercare în 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: prea mulți utilizatori, toate canalele sunt ocupate</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: parolă refuzată sau niciun canal liber fără parolă (pwd= în Fișier sau DLL); nouă încercare în 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: parolă refuzată sau niciun canal liber fără parolă (pwd= în Fișier sau DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: receptorul e căzut sau în actualizare; nouă încercare în 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: receptorul e căzut sau în actualizare</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24476,8 +24500,33 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: limita de timp a receptorului atinsă (%1); nouă încercare în 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: limita de timp a receptorului atinsă (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: receptorul a închis conexiunea fără să trimită date, poate că adresa ta este exclusă</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: receptorul a închis conexiunea</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: nicio conexiune după %1 încercări</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: limita zilnică a receptorului atinsă (%1 min). NBMODES se oprește: încearcă mâine, prea multe încercări pot duce la excluderea adresei tale.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES nu mai încearcă singur: apasă OK în Fișier › Sursă de recepție SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31627,6 +31676,14 @@ PTT-ul trece prin CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>acesta este un token «Test mode», nu se înregistrează nimic: creați unul normal</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ a refuzat cheia (%1). Este nevoie de cheia API de pe qrz.com din My Logbook, Settings, nu de parolă. QRZ acceptă QSO-uri numai cu abonamentul XML plătit</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Dacă ai pierdut tokenul sau cheia, creează un token nou pe clublog.org și scrie-l în «Token Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33834,8 +33891,20 @@ Separat: merg doar într-un fișier ADIF propriu, unul pe sesiune Multi Answer (
         <translation>Windows nu vede IC-7610 pe portul [USB 2]: pornește radioul și conectează portul lui [USB 2] direct la un port USB 3 al PC-ului, fără hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows vede IC-7610 pe portul [USB 2], dar nu are driver pentru el. Oprește radioul, scoate cablul [USB 2], instalează pachetul Icom USB I/Q (setup64.exe sau setup32.exe pe Windows 32 de biți, în folderul drivers\icom-ic7610-usb-iq al NBMODES), conectează din nou cablul și pornește radioul.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>lipsește driverul pentru IC-7610: opriți radioul, deconectați cablul [USB 2], rulați %1 din dosarul drivers\icom-ic7610-usb-iq al NBMODES, apoi reconectați cablul.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>lipsește ExtIO_IC7610.dll: opriți radioul, rulați %1 din dosarul drivers\icom-ic7610-usb-iq al NBMODES, apoi porniți radioul.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 este conectat, dar nu dă semnalul I/Q: închideți HDSDR și orice alt program care îl folosește, apoi opriți și porniți radioul.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>radioul nu răspunde (CAT), iar fără frecvența lui DLL-ul ExtIO l-ar muta: verificați conexiunea radioului, apoi redeschideți sursa SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35051,6 +35120,77 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Cu IC-7610 centrul este banda Main a radioului și rata de eșantionare e fixă: acordează radioul în apropiere sau scoate-le din listă.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 sau QMAP folosește receptorul și îi păstrează centrul: închide-le sau scoate aceste canale din listă.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Centrul urmează recepția: acord-o lângă ele sau scoate-le din listă.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Receptorul este ocupat de MAP65 sau QMAP: aici nu se recepționează nimic. Pentru a asculta aici, închide-le.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Receptorul este în spatele unui convertor (decalaj transverter %1 MHz): frecvențele HF ar fi greșite, deci aici nu se recepționează nimic. Pe antena HF, pune decalajul la 0 în Fișier › Sursă de recepție SDR și oprește QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Același receptor este folosit pentru recepție cu un decalaj de transverter de %1 MHz, aici este %2 MHz: aici nu se recepționează nimic. Fă-le egale sau oprește recepția de la SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q urmează radioul, care este pe %1 MHz: aici nu se recepționează nimic. Acordează radioul pe banda acestei file; transverterul se introduce în Setări › Frecvențe.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>pentru cealaltă filă: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radioul este în spatele unui transverter: introdu aici decalajul lui, apoi apasă Aplică.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Receptorul este atribuit pentru MAP65 sau QMAP, dar nu ajunge nimic la ele: fereastra lor spune de ce.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF și 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF și mai sus, cu transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Ascultă doar fila deschisă. Fiecare își păstrează canalele și modurile</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Doar pentru această filă, de exemplu 116 MHz de la 144 la 28 MHz. 0 = fără transverter. Apoi apasă Aplică</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 sau QMAP recepționează de la %1, centru %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 și QMAP nu recepționează de la NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Decalaj transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP din SDR…</translation>
     </message>
 </context>
 <context>
@@ -36860,6 +37000,18 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Câte QSO-uri și careuri diferite în modul folosit, de la o dată aleasă de tine.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Cine se aude în Q65 și JT65 în banda dvs., de pe site-ul LiveCQ al N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Scrie sau schimbă cheia logului tău de pe QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Deschide Setările despre cine este considerat utilizator LoTW: zile, de la, până la.</translation>
     </message>
 </context>
 <context>
@@ -39836,6 +39988,14 @@ Cifră de separare + sufixul meu = %SO   cifră de separare + sufixul lui = %SH<
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Acest receptor este prea îngust pentru MAP65 și QMAP: alege altul.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automat)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Deschide MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>
@@ -41840,6 +42000,189 @@ Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplic
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Începe să numere din acest minut, de exemplu la începutul unui concurs</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Citește de pe site o dată pe minut</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Întreabă livecq.n6nu.org cine a fost auzit în ultima oră în banda folosită. Doar cât timp această fereastră este deschisă, niciodată în timpul decodării sau al emisiei. Indicativul dvs. nu este trimis.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Auzit de</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dublu clic: indicativul, locatorul și frecvența DX. Modul și perioada rămân ale dvs., emisia nu pornește niciodată.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Citirea este oprită.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Site-ul nu acoperă această bandă.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Se așteaptă site-ul…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Actualizat la %1 UTC, banda %2 MHz: %3 rapoarte în ultima oră.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Site-ul nu răspunde. Următoarea încercare la %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>FI</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Spectru inversat</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenă sau transverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Ieșirea FI a stației</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Frecvența intermediară a acelei ieșiri, din manualul stației: de exemplu 8.215 sau 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>La unele stații spectrul FI este în oglindă: bifați dacă o stație care urcă în frecvență se vede coborând</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Receptorul este conectat la</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Scrieți FI a stației.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Receptorul rămâne pe FI, iar frecvența urmează stația. Unde merge cablul și dacă spectrul este inversat nu se poate citi: verificați cu o stație a cărei frecvență o cunoașteți.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Acest receptor acordează chiar stația, deci nu este pe FI a ei: alegeți antena.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Receptorul este pe %1 și nu ajunge la FI, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Stația nu răspunde (CAT): se folosește ultima frecvență cunoscută, care poate fi greșită.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Frecvența stației este cea scrisă de mână: schimbați-o când vă acordați. Cu CAT-ul NBMODES urmează singură.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Receptorul nu își spune frecvența: nu se poate verifica.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Verificat: receptorul este pe %1 și acoperă FI.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Între timp, recepția NBMODES de la SDR este oprită.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Emisiile dvs. nu pot fi văzute, deci nu sunt amuțite.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Se recepționează doar ce trece prin filtrele stației.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Stația răspunde și este urmărită.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frecvența stației</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Adresa receptorului (Fișier sau DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favorit: rămâne la începutul listei</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Elimină acest receptor din listă</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Lista publică…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Deschide în browser lista publică a receptoarelor KiwiSDR. Alege unul, copiază adresa paginii lui, închide pagina (ocupă un loc) și lipește adresa aici.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Lipește adresa paginii web a KiwiSDR așa cum este. Frecvența este cea din NBMODES: fără radio, alege banda în fereastra principală.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Receptoare folosite și favorite</translation>
     </message>
 </context>
 </TS>

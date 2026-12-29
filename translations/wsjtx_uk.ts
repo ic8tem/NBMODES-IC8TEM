@@ -3376,6 +3376,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound або SuperHound увімкнено, а трансивер на звичайній викличній частоті FT8 (наприклад, 14.074 MHz): повідомлення каже про це один раз. Саме воно нічого не змінює.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>по</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Користувачами LoTW вважаються позивні, у яких останнє завантаження до LoTW не пізніше цієї дати (поле днів не враховується). З майбутньою датою, наприклад 01/01/2030, враховується кожен позивний зі списку LoTW, навіть зі старими завантаженнями. Разом із «або з»: лише завантаження між двома датами.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22973,6 +22981,22 @@ Until the file is back, decoding does not start.</source>
         <source>Click: starting date, on or off</source>
         <translation>Клацання: дата початку, увімк. або вимк.</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Ключ API QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (автоматично: NBMODES сам знаходить драйвер; поле «Файл або DLL» можна лишити порожнім)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Параметри LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24539,18 +24563,18 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: забагато користувачів, усі канали зайняті; нова спроба через 30 с</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: забагато користувачів, усі канали зайняті</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: пароль відхилено або немає вільного каналу без пароля (pwd= у полі «Файл або DLL»); нова спроба через 30 с</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: пароль відхилено або немає вільного каналу без пароля (pwd= у полі «Файл або DLL»)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: приймач вимкнено або він оновлюється; нова спроба через 30 с</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: приймач вимкнено або він оновлюється</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24559,8 +24583,33 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: досягнуто ліміту часу приймача (%1); нова спроба через 30 с</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: досягнуто ліміту часу приймача (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: приймач закрив з&apos;єднання, не надіславши даних, можливо, вашу адресу заблоковано</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: приймач закрив з&apos;єднання</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: немає з&apos;єднання, спроб: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: досягнуто добового ліміту приймача (%1 хв). NBMODES зупиняється: спробуйте завтра, через забагато спроб вашу адресу можуть заблокувати.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES сам більше не пробує: натисніть OK у вікні Файл › Джерело прийому SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31854,6 +31903,14 @@ PTT через CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>це токен «Test mode», нічого не записується: створіть звичайний</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ відхилив ключ (%1). Потрібен API-ключ із qrz.com, розділ My Logbook, Settings, а не пароль. QRZ приймає QSO лише з платною підпискою XML</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Якщо токен або ключ втрачено, створіть новий токен на clublog.org і введіть його в «Токен Club Log…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -34022,8 +34079,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows не бачить IC-7610 на порту [USB 2]: увімкніть трансивер і під&apos;єднайте його порт [USB 2] безпосередньо до порту USB 3 на PC, без хаба.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows бачить IC-7610 на порту [USB 2], але не має для нього драйвера. Вимкніть трансивер, від&apos;єднайте кабель [USB 2], встановіть пакет Icom USB I/Q (setup64.exe або setup32.exe для 32-бітної Windows, у теці drivers\icom-ic7610-usb-iq програми NBMODES), знову під&apos;єднайте кабель і ввімкніть трансивер.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>немає драйвера IC-7610: вимкніть трансивер, від&apos;єднайте кабель [USB 2], запустіть %1 з папки drivers\icom-ic7610-usb-iq програми NBMODES і знову під&apos;єднайте кабель.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>немає ExtIO_IC7610.dll: вимкніть трансивер, запустіть %1 з папки drivers\icom-ic7610-usb-iq програми NBMODES і ввімкніть трансивер.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 під&apos;єднано, але він не віддає I/Q: закрийте HDSDR і всі інші програми, які його використовують, потім вимкніть і ввімкніть трансивер.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>трансивер не відповідає (CAT), а без його частоти ExtIO DLL перелаштувала б його: перевірте з&apos;єднання з трансивером, потім знову відкрийте джерело SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35275,6 +35344,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Додає вибрану частоту FT2 до списку з режимом FT2; потім натисніть «Застосувати»</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 або QMAP використовує приймач і тримає його центр: закрийте їх або приберіть ці канали зі списку.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Центр іде за прийомом: налаштуйте його поруч із ними або приберіть їх зі списку.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Приймач зайнятий MAP65 або QMAP: тут нічого не приймається. Щоб слухати тут, закрийте їх.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Приймач стоїть за конвертером (зсув трансвертера %1 МГц): частоти КХ були б хибними, тому тут нічого не приймається. На КХ-антені встановіть зсув 0 у меню Файл › Джерело прийому SDR і вимкніть QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Той самий приймач використовується для прийому зі зсувом трансвертера %1 МГц, тут %2 МГц: тут нічого не приймається. Зробіть їх рівними або припиніть прийом із SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q іде за радіостанцією, яка на %1 МГц: тут нічого не приймається. Налаштуйте радіостанцію на діапазон цієї вкладки; трансвертер вказується в Налаштування › Частоти.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>для іншої вкладки: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Радіостанція стоїть за трансвертером: введіть тут його зсув і натисніть «Застосувати».</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Приймач призначено MAP65 або QMAP, але до них нічого не доходить: причину вказано в їхньому вікні.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>КХ і 50 МГц</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>УКХ і вище, з трансвертером</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Слухає лише відкрита вкладка. Кожна зберігає свої канали та режими</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Лише для цієї вкладки, наприклад 116 МГц зі 144 на 28 МГц. 0 = без трансвертера. Потім натисніть «Застосувати»</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 або QMAP приймає з %1, центр %2 МГц.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 і QMAP не приймають з NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Зсув трансвертера (RF − ПЧ)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP з SDR…</translation>
     </message>
 </context>
 <context>
@@ -40078,6 +40218,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Скільки QSO і різних квадратів у поточному виді зв’язку від вибраної вами дати.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Кого чути в Q65 і JT65 на вашому діапазоні, із сайту LiveCQ від N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Ввести або змінити ключ вашого журналу на QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Відкриває Налаштування: хто вважається користувачем LoTW (дні, з, по).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41729,6 +41881,14 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Цей приймач завузький для MAP65 і QMAP: виберіть інший.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (автоматично)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Відкрити MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42006,6 +42166,189 @@ NBMODES зараз закриється: відкрийте програму з�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Починає рахувати від цієї хвилини, наприклад на початку змагань</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Читати із сайту раз на хвилину</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Запитує в livecq.n6nu.org, кого чули за останню годину на поточному діапазоні. Лише поки це вікно відкрите, ніколи під час декодування чи передавання. Ваш позивний не надсилається.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Позивний</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Локатор</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Режим</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Повідомлення</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Хто чув</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Програма</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Подвійне клацання: позивний, локатор і частота DX. Режим і період лишаються вашими, передавання ніколи не вмикається.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Читання вимкнено.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Сайт не охоплює цей діапазон.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Очікування сайту…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Оновлено о %1 UTC, діапазон %2 МГц: %3 повідомлень за останню годину.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Сайт не відповідає. Наступна спроба о %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>ПЧ</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Інвертований спектр</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Антена або трансвертер</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Вихід ПЧ трансивера</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Проміжна частота цього виходу з посібника трансивера: наприклад, 8.215 або 73.095 МГц</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>У деяких трансиверах спектр ПЧ дзеркальний: позначте, якщо станцію, що йде вгору за частотою, видно як таку, що йде вниз</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Приймач під&apos;єднано до</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Вкажіть ПЧ трансивера.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Приймач залишається на ПЧ, а частота йде за трансивером. Куди йде кабель і чи інвертовано спектр, прочитати не можна: перевірте за станцією з відомою частотою.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Цей приймач перелаштовує сам трансивер, отже, він не на його ПЧ: виберіть антену.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Приймач на %1 і не дістає до ПЧ, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Трансивер не відповідає (CAT): використовується остання відома частота, вона може бути хибною.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Частоту трансивера введено вручну: змінюйте її під час перелаштування. З CAT програми NBMODES вона йде сама.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Приймач не повідомляє свою частоту: перевірити не можна.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Перевірено: приймач на %1 і охоплює ПЧ.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Приймання NBMODES із SDR на цей час вимкнено.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Ваших передач не видно, тому вони не заглушуються.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Приймається лише те, що проходить крізь фільтри трансивера.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Трансивер відповідає, частота йде за ним.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Частота трансивера</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Адреса приймача (Файл або DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Обраний: лишається вгорі списку</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Прибирає цей приймач зі списку</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Загальний список…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Відкриває у браузері загальнодоступний список приймачів KiwiSDR. Виберіть один, скопіюйте адресу його сторінки, закрийте сторінку (вона займає місце) і вставте адресу сюди.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Вставте адресу вебсторінки KiwiSDR як є. Частота береться з NBMODES: без радіо виберіть діапазон у головному вікні.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Використані та обрані приймачі</translation>
     </message>
 </context>
 </TS>

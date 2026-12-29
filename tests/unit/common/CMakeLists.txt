@@ -1045,7 +1045,7 @@ add_executable (test_nbm_kiwi_iq test_nbm_kiwi_iq.cpp
 target_include_directories (test_nbm_kiwi_iq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_kiwi_iq Qt5::Network Qt5::WebSockets Qt5::Test)
 add_test (NAME test_nbm_kiwi_iq COMMAND test_nbm_kiwi_iq)
-set_tests_properties (test_nbm_kiwi_iq PROPERTIES TIMEOUT 90)
+set_tests_properties (test_nbm_kiwi_iq PROPERTIES TIMEOUT 200)
 
 # IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in audio USB (ADPCM contro un tono noto, nuova frequenza, server pieno,
 # riconnessione) con un finto server websocket, e il trucco (2x, 0) attraverso il canalizzatore
@@ -1055,6 +1055,14 @@ target_include_directories (test_nbm_kiwi_audio PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_kiwi_audio Qt5::Network Qt5::WebSockets Qt5::Test)
 add_test (NAME test_nbm_kiwi_audio COMMAND test_nbm_kiwi_audio)
 set_tests_properties (test_nbm_kiwi_audio PROPERTIES TIMEOUT 90)
+
+# IC8TEM-Claude (29/12, voce 832): indirizzo della pagina incollato, ricevitori usati e preferiti, elenco pubblico nel browser
+add_executable (test_nbm_kiwi_panel test_nbm_kiwi_panel.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKiwiPanel.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKiwiPanel.hpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiAudio.cpp)
+target_include_directories (test_nbm_kiwi_panel PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_kiwi_panel Qt5::Widgets Qt5::Network Qt5::WebSockets Qt5::Test)
+add_test (NAME test_nbm_kiwi_panel COMMAND test_nbm_kiwi_panel)
+set_tests_properties (test_nbm_kiwi_panel PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # IC8TEM-Claude (11/12, voce 13): flusso I/Q TCI che si corregge da solo (riavvio del flusso, riconnessione, cambio
 # sorgente, resa dopo il limite) contro un finto server TCI su 127.0.0.1 (nbm_fake_tci.hpp), senza radio ne' TX
@@ -1071,6 +1079,7 @@ set (NBM_SDR_INPUT_SOURCES
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIoBridge.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrPlay.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrTci.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmTciIq.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAngel.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIcomD3xx.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIc7610Auto.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSoundIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrRtlTcp.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSpyServer.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSpyServer.cpp
@@ -1162,6 +1171,15 @@ if (TARGET nbm-extio64)
   add_dependencies (test_nbm_iq_out_sdr extio_finte32 extio_finta64)
   target_compile_definitions (test_nbm_iq_out_sdr PRIVATE NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
     FINTA32_DLL="${_nbm_finta}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
+  # IC8TEM-Claude (29/12, voce 833, IK0XBX): IC-7610 automatico, con la FTD3XX.dll e le DLL ExtIO finte: scelta della strada, foto
+  add_executable (test_nbm_ic7610_auto test_nbm_ic7610_auto.cpp ${NBM_SDR_INPUT_SOURCES})
+  add_dependencies (test_nbm_ic7610_auto ftd3xx_finta extio_finte32 extio_finta64 nbm-extio64)
+  target_compile_definitions (test_nbm_ic7610_auto PRIVATE FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>"
+    NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}" FINTA32_DLL="${_nbm_finta}")
+  target_include_directories (test_nbm_ic7610_auto PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries (test_nbm_ic7610_auto wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
+  add_test (NAME test_nbm_ic7610_auto COMMAND test_nbm_ic7610_auto)
+  set_tests_properties (test_nbm_ic7610_auto PROPERTIES TIMEOUT 300)
   # IC8TEM-Claude (22/12, voce 707): aprire e chiudere un ricevitore lento non ferma il thread dell'audio. Misura dei tempi: da sola
   add_executable (test_nbm_sdr_no_gap test_nbm_sdr_no_gap.cpp ${NBM_SDR_INPUT_SOURCES})
   add_dependencies (test_nbm_sdr_no_gap sdrplay_finta ftd3xx_finta extio_finte32 extio_finta64)
@@ -1248,6 +1266,13 @@ target_include_directories (test_nbm_wide_modes PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wide_modes Qt5::Test)
 add_test (NAME test_nbm_wide_modes COMMAND test_nbm_wide_modes)
 set_tests_properties (test_nbm_wide_modes PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (29/12, voce 829): linguette dell'ascolto a banda larga: chi puo' usare il ricevitore, impostazioni, finestra
+add_executable (test_nbm_wide_use test_nbm_wide_use.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmWideTabs.cpp)
+target_compile_definitions (test_nbm_wide_use PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_include_directories (test_nbm_wide_use PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_wide_use Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_wide_use COMMAND test_nbm_wide_use)
+set_tests_properties (test_nbm_wide_use PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_FONTDIR=C:/Windows/Fonts")
 # IC8TEM-Claude (16/12, voce 62 / T3): scheda Segnalazioni DX dell'ascolto a banda larga (logica pura)
 add_executable (test_nbm_dx_alert test_nbm_dx_alert.cpp)
 target_include_directories (test_nbm_dx_alert PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2141,6 +2166,13 @@ target_include_directories (test_nbm_iq_out PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_iq_out Qt5::Test)
 add_test (NAME test_nbm_iq_out COMMAND test_nbm_iq_out)
 set_tests_properties (test_nbm_iq_out PROPERTIES TIMEOUT 60)
+
+# IC8TEM-Claude (29/12, voce 821): SDR sulla IF della radio per MAP65 e QMAP (Audio/NbmIfTap.hpp, solo intestazioni)
+add_executable (test_nbm_if_tap test_nbm_if_tap.cpp)
+target_include_directories (test_nbm_if_tap PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_if_tap Qt5::Test)
+add_test (NAME test_nbm_if_tap COMMAND test_nbm_if_tap)
+set_tests_properties (test_nbm_if_tap PROPERTIES TIMEOUT 60)
 
 # IC8TEM-Claude (12/12, voce 393): riga «DX de», doppioni e ALL_WIDE delle uscite per gli altri programmi (solo intestazioni)
 add_executable (test_nbm_spot_format test_nbm_spot_format.cpp)

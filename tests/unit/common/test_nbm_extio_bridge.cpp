@@ -256,7 +256,7 @@ private slots:
     qputenv ("NBM_EXTIO32", NBM_EXTIO32_EXE);
     qputenv ("NBM_EXTIO64", NBM_EXTIO64_EXE);
     qunsetenv ("NBM_EXTIO_DIRECT");
-    for (auto const * n : {"RATE", "TIPO", "CNT", "GUASTO", "NOME", "ORDINE", "LENTA", "REGOLE", "GUADAGNI", "DICE"}) qunsetenv (QByteArray ("NBM_FINTA_") + n);
+    for (auto const * n : {"RATE", "TIPO", "CNT", "GUASTO", "NOME", "ORDINE", "LENTA", "REGOLE", "GUADAGNI", "DICE", "MUTA"}) qunsetenv (QByteArray ("NBM_FINTA_") + n);
     QVERIFY (bridges ().empty ());
   }
 
@@ -279,6 +279,55 @@ private slots:
     QVERIFY (r.inPlace ());                                    // a +24 kHz: il verso di I e Q e' giusto
     r.b->close ();
     QVERIFY (r.warnings.isEmpty ());
+  }
+
+  // voce 833 (IK0XBX): la DLL dell'IC-7610 cerca FTD3XX.dll per nome, e il pacchetto di Icom la mette nella sottocartella
+  // col nome della DLL: C:/Program Files (x86)/HDSDR/ExtIO_IC7610/FTD3XX.dll
+  void ftdiInTheSubfolder ()
+  {
+    qputenv ("NBM_FINTA_NOME", "2");
+    QTemporaryDir d;
+    QString const dll = d.filePath ("ExtIO_IC7610.dll");
+    QVERIFY (QFile::copy (dll32, dll));
+    {
+      Receiver r;
+      QVERIFY (!r.open (dll));                                   // senza: la DLL di Icom non parte
+      QVERIFY2 (!r.error.isEmpty (), "nessun errore");
+    }
+    QVERIFY (QDir {d.path ()}.mkpath ("ExtIO_IC7610"));
+    QVERIFY (QFile::copy (dll32, d.filePath ("ExtIO_IC7610/FTD3XX.dll")));
+    Receiver r;
+    QVERIFY2 (r.open (dll, 7050300), qPrintable (r.error));
+    QVERIFY (r.inPlace ());
+    r.b->close ();
+  }
+
+  // voce 833: il centro vale quello che dice la radio quando la DLL parte, non quando la si e' chiesta; finche' non lo dice si aspetta
+  void startsWhereTheRadioIsNow ()
+  {
+    double radio = 0;
+    Receiver r;
+    std::vector<double> asked;
+    r.b->radioCentre = [&] {return radio;};
+    r.b->onCenterAsked = [&] (double hz) {asked.push_back (hz);};
+    QVERIFY (r.begin (dll32, 3573000, {{"extioHoldCenter", true}}));
+    QTest::qWait (1500);
+    QCOMPARE (int (bridges ().size ()), 0);
+    QVERIFY (r.b->opening ());
+    radio = 7070000;
+    QTRY_COMPARE_WITH_TIMEOUT (r.opened, 1, 20000);
+    QCOMPARE (r.error, QString {});
+    QCOMPARE (r.b->centerHz (), 7070000.0);
+    QVERIFY (r.inPlace ());
+    QVERIFY (asked.empty ());                                    // niente per il paracadute
+    r.b->close ();
+    // banda cambiata mentre la DLL parte: la DLL riporta li' la radio, e il paracadute lo sa
+    qputenv ("NBM_FINTA_LENTA", "1500");
+    QVERIFY (r.begin (dll32, 3573000, {{"extioHoldCenter", true}}));
+    QTRY_COMPARE_WITH_TIMEOUT (int (bridges ().size ()), 1, 10000);
+    radio = 14074000;
+    QTRY_COMPARE_WITH_TIMEOUT (r.opened, 1, 20000);
+    QCOMPARE (asked, std::vector<double> {7070000});
   }
 
   void center ()

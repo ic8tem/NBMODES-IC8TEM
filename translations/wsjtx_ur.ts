@@ -3436,6 +3436,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound یا SuperHound آن ہو اور ریڈیو معمول کی FT8 کالنگ فریکوئنسی پر ہو (مثلاً 14.074 MHz): ایک پیغام ایک بار بتاتا ہے۔ یہ خود کچھ نہیں بدلتا۔</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>تک</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>وہ کال سائن LoTW صارف شمار ہوتے ہیں جن کا آخری LoTW اپ لوڈ اس تاریخ کے بعد کا نہ ہو (دنوں کا خانہ نظر انداز ہوتا ہے)۔ مستقبل کی تاریخ، مثلاً 01/01/2030، کے ساتھ LoTW فہرست کا ہر کال سائن شمار ہوتا ہے، چاہے اپ لوڈ پرانے ہوں۔ «یا اس کے بعد سے» کے ساتھ: صرف دونوں تاریخوں کے درمیان کے اپ لوڈ۔</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22896,6 +22904,22 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>کلک: آغاز کی تاریخ، آن یا آف</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API کلید…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (خودکار: NBMODES ڈرائیور خود ڈھونڈتا ہے؛ فائل یا DLL خالی رہ سکتا ہے)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW کے اختیارات…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24453,18 +24477,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: صارف بہت زیادہ، سب چینلز مصروف؛ ‎30 s میں دوبارہ کوشش</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: صارف بہت زیادہ، سب چینلز مصروف</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: پاس ورڈ رد، یا بغیر پاس ورڈ کوئی خالی چینل نہیں (File یا DLL میں pwd=)؛ ‎30 s میں دوبارہ کوشش</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: پاس ورڈ رد، یا بغیر پاس ورڈ کوئی خالی چینل نہیں (File یا DLL میں pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: ریسیور بند ہے یا اپ ڈیٹ ہو رہا ہے؛ ‎30 s میں دوبارہ کوشش</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: ریسیور بند ہے یا اپ ڈیٹ ہو رہا ہے</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24473,8 +24497,33 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: ریسیور کی وقت کی حد پوری (%1)؛ ‎30 s میں دوبارہ کوشش</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: ریسیور کی وقت کی حد پوری (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: ریسیور نے ڈیٹا بھیجے بغیر رابطہ بند کر دیا، شاید آپ کا پتہ بلاک ہے</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: ریسیور نے رابطہ بند کر دیا</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1 کوششوں کے بعد بھی رابطہ نہیں</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: ریسیور کی روزانہ حد پوری (%1 منٹ)۔ NBMODES رک جاتا ہے: کل کوشش کریں، بہت زیادہ کوششوں سے آپ کا پتہ بلاک ہو سکتا ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES خود دوبارہ کوشش نہیں کرتا: File › SDR receive source میں OK دبائیں۔</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31624,6 +31673,14 @@ PTT بذریعہ CAT جاتا ہے۔</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>یہ «Test mode» ٹوکن ہے، کچھ درج نہیں ہوتا: ایک عام ٹوکن بنائیں</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ نے کلید مسترد کر دی (%1)۔ پاس ورڈ نہیں، qrz.com پر My Logbook, Settings میں موجود API کلید درکار ہے۔ QRZ صرف ادا شدہ XML رکنیت کے ساتھ QSO قبول کرتا ہے</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>اگر ٹوکن یا کلید گم ہو گئی ہے تو clublog.org پر نیا ٹوکن بنائیں اور اسے «Club Log ٹوکن…» میں لکھیں</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33830,8 +33887,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows کو [USB 2] پورٹ پر IC-7610 نظر نہیں آتا: ریڈیو آن کریں اور اس کا [USB 2] پورٹ بغیر hub کے PC کے USB 3 پورٹ سے جوڑیں۔</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows کو [USB 2] پورٹ پر IC-7610 نظر آتا ہے مگر اس کا ڈرائیور نہیں۔ ریڈیو آف کریں، [USB 2] کیبل نکالیں، Icom USB I/Q پیکج انسٹال کریں (setup64.exe، یا 32-bit Windows پر setup32.exe، NBMODES کے فولڈر drivers\icom-ic7610-usb-iq میں)، کیبل دوبارہ لگائیں اور ریڈیو آن کریں۔</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 کا ڈرائیور موجود نہیں: ریڈیو بند کریں، [USB 2] کیبل نکالیں، NBMODES کے فولڈر drivers\icom-ic7610-usb-iq سے %1 چلائیں، پھر کیبل دوبارہ لگائیں۔</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll موجود نہیں: ریڈیو بند کریں، NBMODES کے فولڈر drivers\icom-ic7610-usb-iq سے %1 چلائیں، پھر ریڈیو آن کریں۔</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 جڑا ہوا ہے مگر اپنا I/Q نہیں دے رہا: HDSDR اور اسے استعمال کرنے والا ہر دوسرا پروگرام بند کریں، پھر ریڈیو بند کر کے آن کریں۔</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>ریڈیو جواب نہیں دے رہا (CAT)، اور اس کی فریکوئنسی کے بغیر ExtIO DLL اسے ہلا دے گی: ریڈیو کا کنکشن دیکھیں، پھر SDR ماخذ دوبارہ کھولیں۔</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35045,6 +35114,77 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>IC-7610 کے ساتھ مرکز ریڈیو کا Main بینڈ ہے اور sample rate مقرر: ریڈیو ان کے قریب ٹیون کریں، یا انہیں فہرست سے ہٹائیں۔</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 یا QMAP ریسیور استعمال کر رہا ہے اور اس کا مرکز برقرار رکھتا ہے: انہیں بند کریں، یا یہ چینل فہرست سے ہٹا دیں۔</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>مرکز وصولی کی پیروی کرتا ہے: اسے ان کے قریب ٹیون کریں، یا انہیں فہرست سے ہٹا دیں۔</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>ریسیور MAP65 یا QMAP میں مصروف ہے: یہاں کچھ وصول نہیں ہو رہا۔ یہاں سننے کے لیے انہیں بند کریں۔</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>ریسیور کنورٹر کے پیچھے ہے (ٹرانسورٹر آفسیٹ %1 MHz): HF فریکوئنسیاں غلط ہوں گی، اس لیے یہاں کچھ وصول نہیں ہو رہا۔ HF اینٹینا پر File › SDR receive source میں آفسیٹ 0 کریں اور QO-100 بند کریں۔</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>یہی ریسیور %1 MHz کے ٹرانسورٹر آفسیٹ کے ساتھ وصولی کے لیے استعمال ہو رہا ہے، یہاں یہ %2 MHz ہے: یہاں کچھ وصول نہیں ہو رہا۔ انہیں برابر کریں، یا SDR سے وصولی روک دیں۔</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q ریڈیو کی پیروی کرتا ہے، جو %1 MHz پر ہے: یہاں کچھ وصول نہیں ہو رہا۔ ریڈیو کو اس ٹیب کے بینڈ پر ٹیون کریں؛ ٹرانسورٹر ترتیبات › فریکوئنسیاں میں درج کریں۔</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>دوسرے ٹیب کے لیے: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>ریڈیو ٹرانسورٹر کے پیچھے ہے: یہاں اس کا آفسیٹ درج کریں، پھر لاگو کریں دبائیں۔</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>ریسیور MAP65 یا QMAP کو دیا گیا ہے، لیکن ان تک کچھ نہیں پہنچ رہا: وجہ ان کی ونڈو بتاتی ہے۔</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF اور 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF اور اوپر، ٹرانسورٹر کے ساتھ</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>صرف کھلا ٹیب سنتا ہے۔ ہر ایک اپنے چینل اور موڈ محفوظ رکھتا ہے</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>صرف اس ٹیب کے لیے، مثلاً 144 سے 28 MHz کے لیے 116 MHz۔ 0 = ٹرانسورٹر نہیں۔ پھر لاگو کریں دبائیں</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 یا QMAP %1 سے وصول کر رہا ہے، مرکز %2 MHz۔</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 اور QMAP، NBMODES سے وصول نہیں کر رہے۔</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>ٹرانسورٹر آفسیٹ (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDR سے MAP65 / QMAP…</translation>
     </message>
 </context>
 <context>
@@ -36854,6 +36994,18 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>استعمال ہونے والے موڈ میں کتنے QSO اور مختلف گرڈز، آپ کی منتخب کردہ تاریخ سے۔</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>آپ کے بینڈ پر Q65 اور JT65 میں کون سنا جا رہا ہے، N6NU کی LiveCQ سائٹ سے۔</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com پر اپنے لاگ کی کلید لکھیں یا بدلیں۔</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>ترتیبات کھولتا ہے کہ کون LoTW صارف شمار ہوتا ہے: دن، کب سے، کب تک۔</translation>
     </message>
 </context>
 <context>
@@ -39830,6 +39982,14 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>یہ ریسیور MAP65 اور QMAP کے لیے بہت تنگ ہے: دوسرا چنیں۔</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (خودکار)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP کھولیں</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>
@@ -41833,6 +41993,189 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>اسی منٹ سے گننا شروع کرتا ہے، مثلاً مقابلے کے آغاز پر</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>سائٹ سے منٹ میں ایک بار پڑھیں</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>livecq.n6nu.org سے پوچھتا ہے کہ زیر استعمال بینڈ پر پچھلے ایک گھنٹے میں کون سنا گیا۔ صرف جب یہ ونڈو کھلی ہو، ڈی کوڈنگ یا ترسیل کے دوران کبھی نہیں۔ آپ کا کال سائن نہیں بھیجا جاتا۔</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>کال</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>لوکیٹر</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>موڈ</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>پیغام</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>کس نے سنا</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>پروگرام</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>ڈبل کلک: DX کال، لوکیٹر اور فریکوئنسی۔ موڈ اور دورانیہ آپ ہی کے رہتے ہیں، TX کبھی شروع نہیں ہوتا۔</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>پڑھنا بند ہے۔</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>سائٹ اس بینڈ کا احاطہ نہیں کرتی۔</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>سائٹ کا انتظار…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC پر تازہ، بینڈ %2 MHz: پچھلے ایک گھنٹے میں %3 رپورٹیں۔</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>سائٹ جواب نہیں دے رہی۔ اگلی کوشش %1 UTC پر۔</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>الٹا سپیکٹرم</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>اینٹینا یا ٹرانسورٹر</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>ریڈیو کا IF آؤٹ پٹ</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>اس آؤٹ پٹ کی درمیانی فریکوئنسی، ریڈیو کے کتابچے سے: مثلاً 8.215 یا 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>کچھ ریڈیوز میں IF سپیکٹرم آئینے کی طرح الٹا ہوتا ہے: نشان لگائیں اگر فریکوئنسی میں اوپر جانے والا اسٹیشن نیچے جاتا دکھائی دے</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>ریسیور جڑا ہے</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>ریڈیو کی IF لکھیں۔</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>ریسیور IF پر رہتا ہے اور فریکوئنسی ریڈیو کے ساتھ چلتی ہے۔ کیبل کہاں جاتی ہے اور سپیکٹرم الٹا ہے یا نہیں، یہ پڑھا نہیں جا سکتا: ایسے اسٹیشن سے جانچیں جس کی فریکوئنسی آپ جانتے ہوں۔</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>یہ ریسیور خود ریڈیو کو ٹیون کرتا ہے، اس لیے اس کی IF پر نہیں ہے: اینٹینا چنیں۔</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>ریسیور %1 پر ہے اور IF، %2، تک نہیں پہنچتا۔</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>ریڈیو جواب نہیں دیتا (CAT): آخری معلوم فریکوئنسی استعمال ہو رہی ہے اور غلط ہو سکتی ہے۔</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>ریڈیو کی فریکوئنسی ہاتھ سے لکھی ہوئی ہے: ٹیون کرتے وقت اسے بدلیں۔ NBMODES کے CAT کے ساتھ یہ خود چلتی ہے۔</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>ریسیور اپنی فریکوئنسی نہیں بتاتا: جانچ ممکن نہیں۔</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>جانچ لیا: ریسیور %1 پر ہے اور IF کا احاطہ کرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>اس دوران SDR سے NBMODES کی وصولی بند ہے۔</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>آپ کی نشریات دکھائی نہیں دیتیں، اس لیے خاموش نہیں کی جاتیں۔</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>صرف وہی موصول ہوتا ہے جو ریڈیو کے فلٹرز سے گزرتا ہے۔</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>ریڈیو جواب دیتا ہے اور اس کا پیچھا کیا جا رہا ہے۔</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>ریڈیو کی فریکوئنسی</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>ریسیور کا پتا (فائل یا DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>پسندیدہ: فہرست میں سب سے اوپر رہتا ہے</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>اس ریسیور کو فہرست سے ہٹاتا ہے</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>عوامی فہرست…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>آپ کے براؤزر میں KiwiSDR ریسیورز کی عوامی فہرست کھولتا ہے۔ ایک منتخب کریں، اس کے صفحے کا پتا کاپی کریں، صفحہ بند کریں (یہ ایک جگہ گھیرتا ہے) اور پتا یہاں چسپاں کریں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR کے ویب صفحے کا پتا جوں کا توں چسپاں کریں۔ فریکوئنسی NBMODES والی ہی رہتی ہے: ریڈیو کے بغیر مرکزی ونڈو میں بینڈ منتخب کریں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>استعمال شدہ اور پسندیدہ ریسیور</translation>
     </message>
 </context>
 </TS>

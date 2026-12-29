@@ -76,6 +76,14 @@ namespace nbm
         || (rFirst && state == 0 && (w == QLatin1String ("RR73") || w == QLatin1String ("73")));
     }
 
+    // IC8TEM-Claude (29/12, voce 831, IW0QOX: «ci sarebbe da cambiare RR73 in 73 quando chiude il qso in multi answer», 145845
+    // «IW0QOX SH6SSH RR73» e io «SH6SSH IW0QOX RR73»; IC8TEM: «siamo su tx5»): ha gia' chiuso lui (RR73 o 73, o RRR dopo il mio
+    // R+rapporto)? Allora il mio ultimo messaggio e' il 73 (Tx5). A chi manda R+rapporto resta l'RR73 (Tx4): aspetta la mia conferma
+    inline bool partnerClosed (QString const& w, bool rFirst)
+    {
+      return w == QLatin1String ("RR73") || w == QLatin1String ("73") || (rFirst && w == QLatin1String ("RRR"));
+    }
+
     inline bool rogerHasReport (QString const& w) {return w.startsWith ('R') && isReport (w);}
 
     // QSO registrato negli ultimi 10 minuti (nominativo base: «/P» e simili contano come lo stesso)
@@ -596,13 +604,18 @@ namespace nbm
           // e chi aveva gia' avuto l'RR73 in un periodo prima (si chiude solo alla passata finale)
           if (sl.state == 2 && sl.rr73At != period)
             {
-              if (roger) {sl.state = 1; sl.tries = 0; return SlotStep::Keep;}   // non ha copiato l'RR73: si ripete
+              if (roger) {sl.state = 1; sl.tries = 0; sl.bye = partnerClosed (w, sl.rFirst); return SlotStep::Keep;}   // non ha copiato l'RR73: si ripete
               return finalPass ? SlotStep::Closed : SlotStep::Keep;
             }
-          if (sl.state != 0) return SlotStep::Keep;
+          if (sl.state != 0)
+            {
+              if (hasReport) sl.bye = false;   // voce 831: l'RR73 dubbio della passata prima era un R+rapporto
+              return SlotStep::Keep;
+            }
           if (roger)
             {
               if (hasReport) sl.rcvd = w.mid (1);
+              sl.bye = partnerClosed (w, sl.rFirst);   // voce 831
               sl.state = 1;
               sl.tries = 0;
               sl.logged = sl.logged || recentlyLoggedCall;   // niente doppioni
@@ -613,12 +626,13 @@ namespace nbm
         }
       if (sl.state == 2)
         {
-          if (roger) {sl.state = 1; sl.tries = 0; return SlotStep::Keep;}   // non ha copiato l'RR73: si ripete (senza registrare)
+          if (roger) {sl.state = 1; sl.tries = 0; sl.bye = partnerClosed (w, sl.rFirst); return SlotStep::Keep;}   // non ha copiato l'RR73: si ripete (senza registrare)
           return finalPass ? SlotStep::Closed : SlotStep::Keep;   // l'R ripetuto e debole arriva spesso solo nella finale
         }
       if (sl.state == 0 && roger)
         {
           if (hasReport) sl.rcvd = w.mid (1);
+          sl.bye = partnerClosed (w, sl.rFirst);   // voce 831
           sl.state = 1;
           sl.tries = 0;
           sl.logged = sl.logged || recentlyLoggedCall;   // niente doppioni
@@ -642,6 +656,7 @@ namespace nbm
         {
           if (rogerHasReport (w2)) sl.rcvd = w2.mid (1);
           bool const repeat = sl.state == 2;   // non ha copiato il mio RR73: si ripete senza registrare
+          sl.bye = partnerClosed (w2, sl.rFirst);   // voce 831
           sl.state = 1;
           sl.tries = 0;
           sl.logged = sl.logged || repeat || recentlyLoggedCall;
@@ -668,6 +683,7 @@ namespace nbm
       if (closed && recentlyLoggedCall) return SlotStart::SkipClosedLogged;
       if (closed)
         {
+          sl.bye = true;   // voce 831
           sl.state = 1;
           sl.rFirst = false;
           return SlotStart::ClosedNotLogged;
@@ -675,6 +691,7 @@ namespace nbm
       if (rx == QLatin1String ("RRR") || (rx.startsWith ('R') && isReport (rx)))
         {
           if (rx != QLatin1String ("RRR")) sl.rcvd = rx.mid (1);
+          sl.bye = partnerClosed (rx, sl.rFirst);   // voce 831
           sl.state = 1;
           sl.rFirst = false;
           sl.logged = recentlyLoggedCall;
@@ -722,6 +739,21 @@ namespace nbm
       return QStringLiteral ("<%1> %2").arg (his, my);   // tutti e due non standard: nessuna forma a 77 bit porta il rapporto
     }
 
+    // voce 831: l'ultimo messaggio dello slot: 73 a chi ha gia' chiuso, se no RR73. Stesse forme per i nominativi non standard
+    template <class Slot>
+    QString finalWord (Slot const& sl) {return sl.bye ? QStringLiteral ("73") : QStringLiteral ("RR73");}
+
+    template <class Slot>
+    QString finalMessage (Slot const& sl, QString const& my) {return calls77 (sl.call, my, true) + QLatin1Char (' ') + finalWord (sl);}
+
+    // voce 831: msg e' l'ultimo messaggio (RR73 o 73) per call? Anche composto SMSG: «X RR73; Y <io> -08»
+    inline bool isFinalFor (QString const& msg, QString const& call)
+    {
+      auto const w = msg.section (QLatin1Char (';'), 0, 0).remove ('<').remove ('>').split (' ', Qt::SkipEmptyParts);
+      return w.size () >= 2 && Radio::base_callsign (w.first ()) == Radio::base_callsign (call)
+        && (w.last () == QLatin1String ("RR73") || w.last () == QLatin1String ("73"));
+    }
+
     // il messaggio composto SMSG (come il Fox) porta due nominativi standard: un non standard va da solo
     inline bool smsgCall (QString const& call) {return Radio::is_standard_callsign (Radio::base_callsign (call));}
 
@@ -757,7 +789,7 @@ namespace nbm
           auto const pair = std::find_if (reportIdx.begin (), reportIdx.end (), [&slotList] (int j) {
               return !slotList[j].rFirst && !slotList[j].tx1 && smsgCall (slotList[j].call);
             });
-          if (smsg && smsgCall (sl.call) && pair != reportIdx.end ())
+          if (smsg && !sl.bye && smsgCall (sl.call) && pair != reportIdx.end ())   // voce 831: il composto porta solo l'RR73
             {
               auto& nx = slotList[*pair];
               reportIdx.erase (pair);
@@ -773,7 +805,7 @@ namespace nbm
               }
               msgs << QStringLiteral ("%1 RR73; %2 <%3> %4").arg (baseCall (sl.call), baseCall (nx.call), my, nx.sent);
             }
-          else msgs << calls77 (sl.call, my, true) + QStringLiteral (" RR73");
+          else msgs << finalMessage (sl, my);
           if (!sl.logged) {logSlot (sl); sl.logged = true;}
           sl.state = 2;
           sl.rr73At = period;

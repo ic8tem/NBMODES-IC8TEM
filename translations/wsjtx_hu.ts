@@ -3378,6 +3378,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>A Hound vagy a SuperHound be van kapcsolva, és a rádió a szokásos FT8 hívófrekvencián áll (például 14.074 MHz): egy üzenet egyszer jelzi. Magától semmit sem változtat.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>eddig:</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW-felhasználónak számítanak azok a hívójelek, amelyek utolsó LoTW-feltöltése nem későbbi ennél a dátumnál (a napok mezője nem számít). Jövőbeli dátummal, pl. 01/01/2030, a LoTW-lista minden hívójele számít, régi feltöltéssel is. A(z) «vagy ettől:» beállítással együtt: csak a két dátum közötti feltöltések.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23219,6 +23227,22 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>Click: starting date, on or off</source>
         <translation>Kattintás: kezdő dátum, be vagy ki</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook API kulcs…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatikus: az NBMODES maga találja meg az illesztőprogramot; a Fájl vagy DLL üresen maradhat)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-beállítások…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24786,18 +24810,18 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: túl sok felhasználó, minden csatorna foglalt; új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: túl sok felhasználó, minden csatorna foglalt</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: a jelszó elutasítva, vagy nincs szabad csatorna jelszó nélkül (pwd= a Fájl vagy DLL mezőben); új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: a jelszó elutasítva, vagy nincs szabad csatorna jelszó nélkül (pwd= a Fájl vagy DLL mezőben)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: a vevő nem működik vagy frissítés alatt áll; új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: a vevő nem működik vagy frissítés alatt áll</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24806,8 +24830,33 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: elérte a vevő időkorlátját (%1); új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: elérte a vevő időkorlátját (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: a vevő adatküldés nélkül bontotta a kapcsolatot, lehet, hogy a címe ki van tiltva</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: a vevő lezárta a kapcsolatot</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: nincs kapcsolat %1 próbálkozás után</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: elérte a vevő napi korlátját (%1 perc). Az NBMODES leáll: próbálja holnap, a túl sok próbálkozás a címe kitiltásához vezethet.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>Az NBMODES magától nem próbálja újra: nyomja meg az OK gombot itt: Fájl › SDR vételi forrás.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -32121,6 +32170,14 @@ A PTT a CAT-on keresztül megy.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>ez egy «Test mode» token, semmit sem rögzít: hozzon létre egy rendeset</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>A QRZ elutasította a kulcsot (%1). A qrz.com My Logbook, Settings oldalán lévő API-kulcs kell, nem a jelszó. A QRZ csak fizetős XML-előfizetéssel fogad QSO-kat</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ha elveszett a token vagy a kulcs, hozz létre új tokent a clublog.org oldalon, és írd be itt: «Club Log token…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -34287,8 +34344,20 @@ Külön: csak a saját ADIF-fájljukba kerülnek, Multi Answer munkamenetenként
         <translation>A Windows nem látja az IC-7610-et az [USB 2] porton: kapcsolja be a rádiót, és csatlakoztassa az [USB 2] portját közvetlenül a PC egyik USB 3 portjához, elosztó nélkül.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>A Windows látja az IC-7610-et az [USB 2] porton, de nincs hozzá meghajtója. Kapcsolja ki a rádiót, húzza ki az [USB 2] kábelt, telepítse az Icom USB I/Q csomagot (setup64.exe, 32 bites Windowson setup32.exe, az NBMODES drivers\icom-ic7610-usb-iq mappájában), dugja vissza a kábelt, és kapcsolja be a rádiót.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>hiányzik az IC-7610 illesztőprogramja: kapcsolja ki a rádiót, húzza ki a [USB 2] kábelt, futtassa a(z) %1 programot az NBMODES drivers\icom-ic7610-usb-iq mappájából, majd csatlakoztassa újra a kábelt.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>hiányzik az ExtIO_IC7610.dll: kapcsolja ki a rádiót, futtassa a(z) %1 programot az NBMODES drivers\icom-ic7610-usb-iq mappájából, majd kapcsolja be a rádiót.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>az IC-7610 csatlakoztatva van, de nem ad I/Q jelet: zárja be a HDSDR-t és minden más programot, amely használja, majd kapcsolja ki és be a rádiót.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>a rádió nem válaszol (CAT), és a frekvenciája nélkül az ExtIO DLL elhangolná: ellenőrizze a rádió kapcsolatát, majd nyissa meg újra az SDR-forrást.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35536,6 +35605,77 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>A kiválasztott FT2 frekvenciát FT2 üzemmóddal a listához adja; utána nyomja meg az Alkalmaz gombot</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>A MAP65 vagy a QMAP használja a vevőt és tartja a közepét: zárja be őket, vagy vegye ki ezeket a csatornákat a listából.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>A közép a vételt követi: hangolja a közelükbe, vagy vegye ki őket a listából.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>A vevőt a MAP65 vagy a QMAP foglalja: itt nincs vétel. Ha itt szeretne figyelni, zárja be őket.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>A vevő konverter mögött van (transzverter-eltolás %1 MHz): az RH-frekvenciák hibásak lennének, ezért itt nincs vétel. RH-antennán állítsa az eltolást 0-ra itt: Fájl › SDR vételi forrás, és kapcsolja ki a QO-100-at.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Ugyanez a vevő %1 MHz transzverter-eltolással szolgál a vételre, itt %2 MHz van: itt nincs vétel. Tegye őket egyenlővé, vagy állítsa le a vételt az SDR-ről.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>Az I/Q a rádiót követi, amely %1 MHz-en áll: itt nincs vétel. Hangolja a rádiót ennek a lapnak a sávjára; a transzvertert itt adja meg: Beállítások › Frekvenciák.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>a másik laphoz: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>A rádió transzverter mögött van: írja be itt az eltolását, majd nyomja meg az Alkalmaz gombot.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>A vevő a MAP65-höz vagy a QMAP-hoz van rendelve, de semmi nem ér el hozzájuk: az okot az ablakuk mutatja.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>RH és 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF és feljebb, transzverterrel</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Csak a megnyitott lap figyel. Mindegyik megőrzi a saját csatornáit és üzemmódjait</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Csak ehhez a laphoz, például 116 MHz 144-ről 28 MHz-re. 0 = nincs transzverter. Utána nyomja meg az Alkalmaz gombot</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>A MAP65 vagy a QMAP innen vesz: %1, közép %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>A MAP65 és a QMAP nem vesz az NBMODES-ból.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transzverter-eltolás (RF − KF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP az SDR-ről…</translation>
     </message>
 </context>
 <context>
@@ -40337,6 +40477,18 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hány QSO és különböző négyzet a használt üzemmódban, az Ön által választott dátumtól.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Kit hallanak Q65-ben és JT65-ben az Ön sávján, az N6NU LiveCQ oldaláról.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>A QRZ.com-on lévő naplód kulcsának megadása vagy cseréje.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Megnyitja a Beállításokat: ki számít LoTW-felhasználónak (napok, ettől, eddig).</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41988,6 +42140,14 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Ez a vevő túl keskeny a MAP65-höz és a QMAP-hoz: válasszon másikat.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatikus)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP megnyitása</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42265,6 +42425,189 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Ettől a perctől kezd számolni, például egy verseny kezdetén</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Olvasás az oldalról percenként egyszer</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Megkérdezi a livecq.n6nu.org oldalt, kit hallottak az elmúlt órában a használt sávon. Csak amíg ez az ablak nyitva van, dekódolás vagy adás közben soha. Az Ön hívójelét nem küldi el.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokátor</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mód</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Üzenet</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Hallotta</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dupla kattintás: a DX hívójele, lokátora és frekvenciája. Az üzemmód és a periódus az Öné marad, az adás soha nem indul el.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Az olvasás ki van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Az oldal nem fedi le ezt a sávot.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Várakozás az oldalra…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Frissítve %1 UTC-kor, %2 MHz-es sáv: %3 jelentés az elmúlt órában.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Az oldal nem válaszol. Következő próba %1 UTC-kor.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>KF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Tükrözött spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Antenna vagy transzverter</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>A rádió KF kimenete</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Annak a kimenetnek a középfrekvenciája a rádió kézikönyvéből: például 8.215 vagy 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Egyes rádiókban a KF spektrum tükrözött: jelölje be, ha egy felfelé mozgó állomás lefelé látszik menni</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>A vevő ide van kötve:</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Írja be a rádió KF-jét.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>A vevő a KF-en marad, a frekvencia pedig követi a rádiót. Azt, hogy hova megy a kábel, és hogy tükrözött-e a spektrum, nem lehet kiolvasni: ellenőrizze egy ismert frekvenciájú állomással.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Ez a vevő magát a rádiót hangolja, tehát nem annak KF-jén van: válassza az antennát.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>A vevő itt van: %1, és nem éri el a KF-et: %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>A rádió nem válaszol (CAT): az utolsó ismert frekvencia érvényes, amely hibás lehet.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>A rádió frekvenciája a kézzel beírt érték: hangoláskor módosítsa. Az NBMODES CAT-jével magától követi.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>A vevő nem közli a frekvenciáját: nem ellenőrizhető.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Ellenőrizve: a vevő itt van: %1, és lefedi a KF-et.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Közben az NBMODES vétele az SDR-ről ki van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Az Ön adásai nem láthatók, ezért nincsenek elnémítva.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Csak az vehető, ami átjut a rádió szűrőin.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>A rádió válaszol, és a program követi.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>A rádió frekvenciája</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>A vevő címe (Fájl vagy DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Kedvenc: a lista elején marad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Eltávolítja ezt a vevőt a listáról</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Nyilvános lista…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Megnyitja a böngészőben a KiwiSDR-vevők nyilvános listáját. Válasszon egyet, másolja ki az oldala címét, zárja be az oldalt (helyet foglal), és illessze be ide a címet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Illessze be a KiwiSDR weboldalának címét úgy, ahogy van. A frekvencia az NBMODES-é: rádió nélkül a sávot a főablakban válassza ki.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Használt és kedvenc vevők</translation>
     </message>
 </context>
 </TS>

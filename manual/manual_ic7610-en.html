@@ -1,0 +1,418 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>NBMODES</title>
+<style type="text/css">
+body { font-family: "Segoe UI", "Inter", sans-serif; font-size: 10pt; }
+h1 { font-size: 16pt; color: #1f4e8c; margin-top: 18px; }
+h2 { font-size: 12.5pt; color: #1f4e8c; margin-top: 14px; }
+h3 { font-size: 11pt; color: #333333; }
+p.titolo { font-size: 20pt; font-weight: bold; color: #1f4e8c; margin-bottom: 0px; }
+p.sottotitolo { font-size: 11pt; color: #555555; margin-top: 2px; }
+code { font-family: Consolas, monospace; background-color: #eef2f7; }
+blockquote { background-color: #f3f6fa; margin-left: 10px; margin-right: 10px; }
+table { border-collapse: collapse; }
+th { background-color: #e3eaf3; text-align: left; padding: 3px 6px; }
+td { padding: 3px 6px; }
+div.indice { background-color: #f6f8fb; }
+</style>
+</head>
+<body>
+<a name="inizio"></a>
+<p class="titolo">NBMODES with the IC-7610 as an SDR, step by step</p>
+<p class="sottotitolo">NBMODES-IC8TEM</p>
+<div class="indice">
+<ul>
+<li><a href="#what-you-can-do-in-nbmodes"
+id="toc-what-you-can-do-in-nbmodes"><span
+class="toc-section-number">1</span> What you can do in NBMODES</a></li>
+<li><a href="#the-two-cables" id="toc-the-two-cables"><span
+class="toc-section-number">2</span> The two cables</a></li>
+<li><a href="#or-64-bit-what-to-choose"
+id="toc-or-64-bit-what-to-choose"><span
+class="toc-section-number">3</span> 32 or 64 bit: what to
+choose</a></li>
+<li><a href="#before-you-start" id="toc-before-you-start"><span
+class="toc-section-number">4</span> Before you start</a></li>
+<li><a href="#installing-icoms-package-once-only"
+id="toc-installing-icoms-package-once-only"><span
+class="toc-section-number">5</span> Installing Icom’s package (once
+only)</a></li>
+<li><a href="#the-steps-in-nbmodes" id="toc-the-steps-in-nbmodes"><span
+class="toc-section-number">6</span> The steps in NBMODES</a></li>
+<li><a href="#what-ic-7610-automatic-does"
+id="toc-what-ic-7610-automatic-does"><span
+class="toc-section-number">7</span> What «IC-7610 (automatic)»
+does</a></li>
+<li><a href="#checking-that-it-works"
+id="toc-checking-that-it-works"><span
+class="toc-section-number">8</span> Checking that it works</a></li>
+<li><a href="#if-something-is-wrong"
+id="toc-if-something-is-wrong"><span class="toc-section-number">9</span>
+If something is wrong</a></li>
+<li><a href="#the-other-way-the-ftd3xx.dll"
+id="toc-the-other-way-the-ftd3xx.dll"><span
+class="toc-section-number">10</span> The other way: the
+FTD3XX.dll</a></li>
+</ul>
+</div>
+<p>Suggested by Francesco, IK0XBX.</p>
+<p>With this connection <strong>NBMODES receives directly from the
+IC-7610 a whole piece of band</strong>, about 830 kHz below and above
+the frequency of the <strong>Main</strong> band, instead of the single
+audio channel. It does so from the <strong>[USB 2]</strong> port, by
+itself, without other SDR programs. Transmission stays on the radio, as
+always.</p>
+<h1 id="what-you-can-do-in-nbmodes"><a name="what-you-can-do-in-nbmodes"></a><span
+class="header-section-number">1</span> What you can do in NBMODES</h1>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>You want…</th>
+<th>In NBMODES open</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>to hear many frequencies together</td>
+<td><em>Tools › HF wide listening (SDR)…</em></td>
+<td>FT8, FT4 and FT2 decodes from several channels, while you work on
+yours</td>
+</tr>
+<tr>
+<td>a second channel</td>
+<td><em>File › SDR receive source…</em>, then the listening options</td>
+<td>another frequency decoded next to the radio’s</td>
+</tr>
+<tr>
+<td>to use the EME programs</td>
+<td><em>Tools › MAP65 / QMAP from the SDR…</em></td>
+<td>NBMODES passes them the I/Q (above 50 MHz a transverter is
+needed)</td>
+</tr>
+</tbody>
+</table>
+<p>For normal FT8 on <strong>one</strong> frequency it is not needed:
+the audio of [USB 1] is enough. The same antenna hears the same
+stations: in a tester’s log, on 40 and 80 metres, the lines read only
+from the I/Q were 1 % at most. On <strong>old PCs</strong> (2 cores, 4
+GB) use few channels: dual listening roughly doubles the work of the
+CPU.</p>
+<h1 id="the-two-cables"><a name="the-two-cables"></a><span class="header-section-number">2</span> The
+two cables</h1>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Port of the radio</th>
+<th>What goes through it</th>
+<th>What the PC needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[USB 1]</strong></td>
+<td>commands (CAT), PTT and audio</td>
+<td>Icom’s CP210x driver</td>
+</tr>
+<tr>
+<td><strong>[USB 2]</strong></td>
+<td>only the I/Q</td>
+<td>Icom’s USB I/Q package, a USB 3 port, a short USB 3 cable, no
+hub</td>
+</tr>
+</tbody>
+</table>
+<p>You need both: [USB 2] does not transmit and does not replace the
+CAT. Instead of [USB 1] you can also use the network (<strong>Icom
+LAN</strong>).</p>
+<h1 id="or-64-bit-what-to-choose"><a name="or-64-bit-what-to-choose"></a><span
+class="header-section-number">3</span> 32 or 64 bit: what to choose</h1>
+<p>There are two things to look at, and they must not be confused:</p>
+<ul>
+<li>the <strong>driver</strong> follows <strong>Windows</strong>:
+<code>setup64.exe</code> on 64-bit Windows, <code>setup32.exe</code> on
+32-bit Windows;</li>
+<li>Icom’s <strong>DLL</strong>, <code>ExtIO_IC7610.dll</code>, is
+<strong>32-bit</strong> even on 64-bit Windows. <strong>That is
+fine</strong>: 64-bit NBMODES opens it by itself with its own program
+<code>nbm-extio32.exe</code>. You do not have to look for a 64-bit
+DLL.</li>
+</ul>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Your Windows</th>
+<th>NBMODES to install</th>
+<th>Icom’s USB I/Q package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>64-bit</strong> (the usual case)</td>
+<td><code>…-windows-x64-setup.exe</code></td>
+<td><code>setup64.exe</code></td>
+</tr>
+<tr>
+<td>64-bit, but you want 32-bit NBMODES</td>
+<td><code>…-windows-x86-setup.exe</code></td>
+<td><code>setup64.exe</code></td>
+</tr>
+<tr>
+<td><strong>32-bit</strong></td>
+<td><code>…-windows-x86-setup.exe</code></td>
+<td><code>setup32.exe</code></td>
+</tr>
+</tbody>
+</table>
+<p>In all three cases choose <strong>IC-7610 (automatic)</strong> in
+<strong>Source</strong> and leave <strong>File or DLL</strong> empty:
+NBMODES finds the DLL by itself.</p>
+<p>To find out whether Windows is 64-bit: <em>Windows Settings › System
+› About</em>, <strong>System type</strong> line; in Windows 7
+right-click <em>Computer › Properties</em>.</p>
+<blockquote>
+<p><strong>What has been tested.</strong> The first row works with a
+real IC-7610 (Windows 11, 64-bit NBMODES, 32-bit DLL): complete I/Q for
+hours. The other two have been tested only with a fake DLL, and Icom’s
+package has not been tested on Windows 7: write to IC8TEM how it
+went.</p>
+</blockquote>
+<h1 id="before-you-start"><a name="before-you-start"></a><span class="header-section-number">4</span>
+Before you start</h1>
+<ol style="list-style-type: decimal">
+<li>Use <strong>NBMODES 1.18.0 or later</strong>, which has the
+<strong>IC-7610 (automatic)</strong> entry. Versions before 1.13.0 do
+not open the 32-bit DLL; from 1.13.0 to 1.16.0, when changing band,
+NBMODES could move the radio by 30 kHz.</li>
+<li>The radio must have <strong>firmware 1.20 or later</strong>.</li>
+<li>CAT and audio from [USB 1] must already work: in <em>Settings ›
+Radio</em> choose the IC-7610 and its COM port. If the COM port does not
+appear, the driver is in the <code>drivers\icom-cp210x</code> folder of
+NBMODES: <code>Win10</code> for Windows 10 and 11,
+<code>Win7_81_10</code> for Windows 7 and 8.1; the file ends in
+<code>x64</code> for 64-bit Windows, in <code>x86</code> for 32-bit
+Windows. With the audio of [USB 1], on the radio <em>SET › Connectors ›
+MOD Input › DATA1 MOD</em> must be on <strong>USB</strong>.</li>
+</ol>
+<h1 id="installing-icoms-package-once-only"><a name="installing-icoms-package-once-only"></a><span
+class="header-section-number">5</span> Installing Icom’s package (once
+only)</h1>
+<ol style="list-style-type: decimal">
+<li>Switch the radio off and <strong>unplug the [USB 2] cable</strong>:
+it is connected only afterwards.</li>
+<li>Open the <code>drivers\icom-ic7610-usb-iq</code> folder inside the
+NBMODES folder and run <code>setup64.exe</code> or
+<code>setup32.exe</code>, according to <strong>Windows</strong> (with
+64-bit NBMODES you find only <code>setup64.exe</code>: it is the right
+one).</li>
+<li>Connect [USB 2] to a USB 3 port of the PC and switch the radio
+on.</li>
+<li>In <em>Device Manager</em>, under the USB controllers,
+<strong>IC-7610 I/Q OUT Port</strong> must appear.</li>
+<li>The package puts Icom’s DLL, <code>ExtIO_IC7610.dll</code>, usually
+in the <code>C:\Program Files (x86)\HDSDR</code> folder
+(<code>C:\Program Files\HDSDR</code> on 32-bit Windows). It is only the
+name of the folder: <strong>NBMODES does not use HDSDR</strong>, neither
+before nor after. Leave the DLL where it is: it needs the files next to
+it.</li>
+</ol>
+<h1 id="the-steps-in-nbmodes"><a name="the-steps-in-nbmodes"></a><span
+class="header-section-number">6</span> The steps in NBMODES</h1>
+<p>On the radio select the <strong>Main</strong> band and close the
+other programs that use the I/Q: [USB 2] serves one at a time. Then open
+<em>File › SDR receive source…</em> and fill in the window like
+this:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>In the NBMODES window</th>
+<th>Put</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source</strong></td>
+<td><strong>IC-7610 (automatic)</strong></td>
+</tr>
+<tr>
+<td><strong>File or DLL</strong></td>
+<td>leave it empty. If the DLL is in an unusual folder, press
+<strong>Browse…</strong> and choose <code>ExtIO_IC7610.dll</code></td>
+</tr>
+<tr>
+<td><strong>Transverter offset (RF − IF)</strong></td>
+<td>0 on HF and 50 MHz</td>
+</tr>
+<tr>
+<td><strong>Receive from the SDR instead of the sound card</strong></td>
+<td><strong>unticked</strong> for wide listening;
+<strong>ticked</strong> to receive from the I/Q</td>
+</tr>
+</tbody>
+</table>
+<p>Center frequency, sample rate and gain are not shown: the radio
+decides them. Press <strong>OK</strong>, keep <strong>Monitor</strong>
+on, and then:</p>
+<ul>
+<li><strong>wide listening</strong> (unticked): open <em>Tools › HF wide
+listening (SDR)…</em> and keep that window open. The channels must be
+within about 830 kHz of the radio’s frequency: beyond that, signals may
+be missing without a warning;</li>
+<li><strong>receiving from the I/Q</strong> (ticked): NBMODES asks «Dual
+listening available». Choose <strong>One source only</strong> (advised
+on old PCs) or <strong>Enable dual listening</strong> to hear radio and
+I/Q together in FT8, FT4 and MSK144.</li>
+</ul>
+<h1 id="what-ic-7610-automatic-does"><a name="what-ic-7610-automatic-does"></a><span
+class="header-section-number">7</span> What «IC-7610 (automatic)»
+does</h1>
+<p>There are two ways to get the I/Q: Icom’s DLL
+(<code>ExtIO_IC7610.dll</code>) and FTDI’s <code>FTD3XX.dll</code>.
+NBMODES first tries the file you chose, then Icom’s DLL in the folders
+where it usually is, then the <code>FTD3XX.dll</code> with the right
+bits. If one way does not open it moves to the other by itself,
+<strong>one at a time</strong>; if neither works it stops and tells you
+the first thing to do. The <strong>SDR</strong> line of the
+<strong>Status</strong> box says which one is in use: «IC-7610 (ExtIO)»
+or «IC-7610 (FTD3XX)».</p>
+<ul>
+<li>NBMODES <strong>does not move the radio</strong>: Icom’s DLL is
+opened where the Main band is already tuned. This is why the CAT is
+needed: if the radio does not answer, that DLL is not opened.</li>
+<li>Nothing is opened while transmitting; if you switch the radio on
+after NBMODES, reception starts by itself.</li>
+<li>If you had already saved <strong>ExtIO DLL</strong> or
+<strong>IC-7610 direct</strong> and it works, you do not have to change
+anything.</li>
+</ul>
+<h1 id="checking-that-it-works"><a name="checking-that-it-works"></a><span
+class="header-section-number">8</span> Checking that it works</h1>
+<ul>
+<li>While receiving, after a few seconds, the <strong>SDR</strong> line
+of the <strong>Status</strong> box has a <strong>green</strong> dot and
+says «receiving 1920 kS/s».</li>
+<li>Turn the knob: the centre must follow the radio.</li>
+<li>If the kS/s are far fewer than 1920, check the cable and the USB 3
+port.</li>
+<li>For those who want the detail: with wide listening or dual listening
+the <code>NBMODES-verbose.log</code> file writes the samples received
+every 10 minutes; they must be about 115 million in 60 seconds.</li>
+</ul>
+<h1 id="if-something-is-wrong"><a name="if-something-is-wrong"></a><span
+class="header-section-number">9</span> If something is wrong</h1>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«this ExtIO DLL is 32-bit and NBMODES is 64-bit»</td>
+<td>NBMODES is older than 1.13.0: update it</td>
+</tr>
+<tr>
+<td>«the 32-bit bridge for ExtIO DLLs is missing» or did not start</td>
+<td>check whether the antivirus blocked <code>nbm-extio32.exe</code>;
+install NBMODES again</td>
+</tr>
+<tr>
+<td>«the ExtIO DLL does not answer»</td>
+<td>check that the radio is on, the cable connected and no other program
+is using the I/Q</td>
+</tr>
+<tr>
+<td>«Found FTD3XX.dll (32-bit)…» with <strong>IC-7610 direct</strong>
+and the file <code>ExtIO_IC7610.dll</code></td>
+<td>two ways mixed together. Since 1.18.0 NBMODES uses the right one by
+itself; with an older version update, or choose <strong>ExtIO
+DLL</strong></td>
+</tr>
+<tr>
+<td>«the driver of the IC-7610 is missing»</td>
+<td>switch the radio off, unplug the [USB 2] cable, run the
+<code>setup</code> named in the message from the
+<code>drivers\icom-ic7610-usb-iq</code> folder, plug it in again</td>
+</tr>
+<tr>
+<td>«the IC-7610 is connected but does not give its I/Q»</td>
+<td>another program is using it: close it, then switch the radio off and
+on</td>
+</tr>
+<tr>
+<td>«the radio does not answer (CAT)…»</td>
+<td>check <em>Settings › Radio</em> and the [USB 1] cable, then open the
+SDR source again</td>
+</tr>
+<tr>
+<td>«InitHW: device not found» or «OpenHW: opening failed»</td>
+<td>radio on? cable in [USB 2] and in a USB 3 port? is another program
+using the I/Q?</td>
+</tr>
+<tr>
+<td>«ExtIO DLL not loaded»</td>
+<td>the DLL was moved, or a file next to it is missing: run Icom’s
+package again</td>
+</tr>
+<tr>
+<td>you do not find <code>ExtIO_IC7610.dll</code></td>
+<td>run Icom’s package again</td>
+</tr>
+<tr>
+<td><strong>IC-7610 I/Q OUT Port</strong> does not appear</td>
+<td>unplug the cable, run the right package for Windows again, plug it
+in</td>
+</tr>
+<tr>
+<td>it receives but the frequency is wrong</td>
+<td><strong>Main</strong> band selected on the radio, transverter offset
+at 0, CAT connected</td>
+</tr>
+<tr>
+<td>the radio moves by itself</td>
+<td>update to 1.17.0 or later: it stops the transmission, warns you and,
+if the SDR moves the radio, puts it back</td>
+</tr>
+</tbody>
+</table>
+<h1 id="the-other-way-the-ftd3xx.dll"><a name="the-other-way-the-ftd3xx.dll"></a><span
+class="header-section-number">10</span> The other way: the
+FTD3XX.dll</h1>
+<p>The second way does not use Icom’s DLL but FTDI’s
+<code>FTD3XX.dll</code>, which must have <strong>the same bits as
+NBMODES</strong>: with 64-bit NBMODES the 32-bit one installed by Icom
+is not enough. On <strong>Linux</strong> and <strong>macOS</strong> it
+is the only one, and in <strong>Source</strong> it is called
+<strong>IC-7610 direct, [USB 2] I/Q port</strong>. So far this way, and
+the automatic move from one to the other, have been tested only with a
+fake radio. The details are in the NBMODES manual, <strong>SDR and
+wideband listening</strong> chapter, <strong>SDR sources</strong>
+section; for <strong>MAP65 and QMAP</strong> see <strong>MAP65 and QMAP
+from the SDR</strong>.</p>
+</body>
+</html>

@@ -3437,6 +3437,14 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound alebo SuperHound je zapnutý a rádio je na bežnej volacej frekvencii FT8 (napríklad 14.074 MHz): správa to raz oznámi. Sama nič nemení.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>do</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Za používateľov LoTW sa považujú značky, ktorých posledné nahratie do LoTW nie je po tomto dátume (pole dní sa ignoruje). S budúcim dátumom, napr. 01/01/2030, sa počíta každá značka zo zoznamu LoTW, aj so starými nahratiami. Spolu s «alebo od»: len nahratia medzi oboma dátumami.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22899,6 +22907,22 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <source>Click: starting date, on or off</source>
         <translation>Kliknutie: počiatočný dátum, zapnúť alebo vypnúť</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>Kľúč API QRZ Logbook…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automaticky: NBMODES nájde ovládač sám; Súbor alebo DLL môže zostať prázdne)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Možnosti LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -24456,18 +24480,18 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: príliš veľa používateľov, všetky kanály sú obsadené; nový pokus za 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: príliš veľa používateľov, všetky kanály sú obsadené</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: heslo odmietnuté alebo niet voľného kanála bez hesla (pwd= v Súbor alebo DLL); nový pokus za 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: heslo odmietnuté alebo niet voľného kanála bez hesla (pwd= v Súbor alebo DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: prijímač je vypnutý alebo sa aktualizuje; nový pokus za 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: prijímač je vypnutý alebo sa aktualizuje</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24476,8 +24500,33 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: dosiahnutý časový limit prijímača (%1); nový pokus za 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: dosiahnutý časový limit prijímača (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: prijímač ukončil spojenie bez odoslania dát, vaša adresa je možno vylúčená</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: prijímač ukončil spojenie</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: bez spojenia, počet pokusov: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: dosiahnutý denný limit prijímača (%1 min). NBMODES končí: skúste to zajtra, priveľa pokusov môže viesť k vylúčeniu vašej adresy.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES to sám znova neskúša: stlačte OK v Súbor › Zdroj príjmu SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -31627,6 +31676,14 @@ PTT ide cez CAT.</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>toto je token „Test mode“, nič sa nezaznamená: vytvorte bežný</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ odmietol kľúč (%1). Potrebný je API kľúč z qrz.com, My Logbook, Settings, nie heslo. QRZ prijíma QSO len s plateným predplatným XML</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>Ak ste token alebo kľúč stratili, vytvorte na clublog.org nový token a zadajte ho v «Token Club Logu…»</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -33834,8 +33891,20 @@ Samostatne: idú len do vlastného súboru ADIF, jeden na reláciu Multi Answer 
         <translation>Windows nevidí IC-7610 na porte [USB 2]: zapnite rádio a jeho port [USB 2] pripojte priamo do portu USB 3 v PC, bez rozbočovača.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows vidí IC-7610 na porte [USB 2], ale nemá preň ovládač. Vypnite rádio, odpojte kábel [USB 2], nainštalujte balík Icom USB I/Q (setup64.exe, alebo setup32.exe na 32-bitovom Windows, v priečinku drivers\icom-ic7610-usb-iq v NBMODES), znova zapojte kábel a zapnite rádio.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>chýba ovládač IC-7610: vypnite rádio, odpojte kábel [USB 2], spustite %1 v priečinku drivers\icom-ic7610-usb-iq programu NBMODES a kábel znova pripojte.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>chýba ExtIO_IC7610.dll: vypnite rádio, spustite %1 v priečinku drivers\icom-ic7610-usb-iq programu NBMODES a rádio zapnite.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 je pripojený, ale nedáva I/Q: zatvorte HDSDR a každý iný program, ktorý ho používa, potom rádio vypnite a zapnite.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>rádio neodpovedá (CAT) a bez jeho frekvencie by ho knižnica ExtIO preladila: skontrolujte pripojenie rádia a potom znova otvorte zdroj SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -35051,6 +35120,77 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>S IC-7610 je stred pásmo Main rádia a vzorkovacia rýchlosť je pevná: nalaďte rádio blízko nich alebo ich odstráňte zo zoznamu.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 alebo QMAP používa prijímač a drží jeho stred: zatvorte ich alebo odstráňte tieto kanály zo zoznamu.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Stred sleduje príjem: nalaďte ho do ich blízkosti alebo ich odstráňte zo zoznamu.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Prijímač je obsadený programom MAP65 alebo QMAP: tu sa nič neprijíma. Ak chcete počúvať tu, zatvorte ich.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Prijímač je za konvertorom (posun transvertora %1 MHz): frekvencie KV by boli nesprávne, preto sa tu nič neprijíma. Na anténe KV nastavte posun na 0 v Súbor › Zdroj príjmu SDR a vypnite QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Rovnaký prijímač slúži na príjem s posunom transvertora %1 MHz, tu je %2 MHz: tu sa nič neprijíma. Nastavte ich rovnako alebo ukončite príjem z SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q sleduje rádio, ktoré je na %1 MHz: tu sa nič neprijíma. Nalaďte rádio na pásmo tejto karty; transvertor sa zadáva v Nastavenia › Frekvencie.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>pre druhú kartu: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Rádio je za transvertorom: zadajte tu jeho posun a stlačte Použiť.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Prijímač je pridelený programu MAP65 alebo QMAP, ale nič k nim neprichádza: dôvod uvádza ich okno.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>KV a 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VKV a vyššie, s transvertorom</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Počúva iba otvorená karta. Každá má svoje vlastné kanály a módy</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Iba pre túto kartu, napríklad 116 MHz zo 144 na 28 MHz. 0 = bez transvertora. Potom stlačte Použiť</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 alebo QMAP prijíma z %1, stred %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 a QMAP neprijímajú z NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Posun transvertora (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP z SDR…</translation>
     </message>
 </context>
 <context>
@@ -36860,6 +37000,18 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Koľko QSO a rôznych štvorcov v používanom móde od dátumu, ktorý zvolíte.</translation>
+    </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Koho počuť v Q65 a JT65 na vašom pásme, zo stránky LiveCQ od N6NU.</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>Zadať alebo zmeniť kľúč svojho logu na QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Otvorí Nastavenia, kto sa počíta ako používateľ LoTW: dni, od, do.</translation>
     </message>
 </context>
 <context>
@@ -39761,6 +39913,14 @@ Oddeľovacia číslica + môj sufix = %SO   Oddeľovacia číslica + jeho sufix 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Tento prijímač je pre MAP65 a QMAP príliš úzky: zvoľte iný.</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automaticky)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Otvoriť MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>
@@ -41765,6 +41925,189 @@ Importovať: jeho QSO sa raz skopírujú do logu NBMODES bez duplicít.</transla
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Začne počítať od tejto minúty, napríklad na začiatku preteku</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Čítať zo stránky raz za minútu</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Pýta sa livecq.n6nu.org, koho bolo za poslednú hodinu počuť na používanom pásme. Len kým je toto okno otvorené, nikdy počas dekódovania alebo vysielania. Vaša značka sa neodosiela.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokátor</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mód</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Správa</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Počul</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dvojklik: značka, lokátor a frekvencia DX. Režim a perióda zostávajú vaše, vysielanie sa nikdy nespustí.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Čítanie je vypnuté.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Stránka toto pásmo nepokrýva.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Čaká sa na stránku…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Aktualizované o %1 UTC, pásmo %2 MHz: %3 hlásení za poslednú hodinu.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Stránka neodpovedá. Ďalší pokus o %1 UTC.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>MF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>Prevrátené spektrum</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>Anténa alebo transvertor</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>Výstup MF rádia</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>Medzifrekvencia tohto výstupu z návodu k rádiu: napríklad 8.215 alebo 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>Pri niektorých rádiách je spektrum MF zrkadlové: zaškrtnite, ak stanicu, ktorá ide vo frekvencii nahor, vidno ísť nadol</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>Prijímač je pripojený k</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>Zapíšte MF rádia.</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>Prijímač zostáva na MF a frekvencia sleduje rádio. Kam vedie kábel a či je spektrum prevrátené, sa nedá zistiť: overte to so stanicou, ktorej frekvenciu poznáte.</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>Tento prijímač ladí samotné rádio, nie je teda na jeho MF: zvoľte anténu.</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>Prijímač je na %1 a nedosiahne na MF, %2.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>Rádio neodpovedá (CAT): použije sa posledná známa frekvencia, ktorá môže byť chybná.</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>Frekvencia rádia je zapísaná ručne: pri ladení ju zmeňte. S CAT v NBMODES sleduje rádio sama.</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>Prijímač neoznamuje svoju frekvenciu: nedá sa overiť.</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>Overené: prijímač je na %1 a pokrýva MF.</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>Príjem NBMODES z SDR je zatiaľ vypnutý.</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>Vaše vysielanie nevidno, preto sa nestlmí.</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>Prijíma sa len to, čo prejde filtrami rádia.</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>Rádio odpovedá a sleduje sa.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>Frekvencia rádia</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Adresa prijímača (Súbor alebo DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Obľúbený: zostáva na začiatku zoznamu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Odstráni tento prijímač zo zoznamu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Verejný zoznam…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Otvorí v prehliadači verejný zoznam prijímačov KiwiSDR. Vyberte jeden, skopírujte adresu jeho stránky, stránku zatvorte (zaberá miesto) a adresu vložte sem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Vložte adresu webovej stránky KiwiSDR tak, ako je. Frekvencia je tá z NBMODES: bez rádia vyberte pásmo v hlavnom okne.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Použité a obľúbené prijímače</translation>
     </message>
 </context>
 </TS>

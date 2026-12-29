@@ -69,6 +69,7 @@ namespace nbm
         {"nbmActOtherAdif", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses the log of another program for worked before."), nullptr, false, false},
         {"nbmMenuLogUpload", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sends each QSO to the online logs by itself. Needs the Internet."), nullptr, false, false},
         {"nbmActUploadQrz", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook."), nullptr, false, false},
+        {"nbmActQrzKey", QT_TRANSLATE_NOOP ("NbmMenuTips", "Enter or change the key of your logbook on QRZ.com."), nullptr, false, false},   // voce 835
         {"nbmActUploadClubLog", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to Club Log. Needs your Club Log login."), nullptr, false, false},
         {"nbmActClubLogToken", QT_TRANSLATE_NOOP ("NbmMenuTips", "The token you create in Club Log: it replaces e-mail, password and API key."), nullptr, false, false},   // voce 796
         {"nbmActUploadLotw", QT_TRANSLATE_NOOP ("NbmMenuTips", "TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails."), nullptr, false, false},   // voce 797
@@ -235,6 +236,7 @@ namespace nbm
         {"nbmActOnlyNew", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only countries or grids new on this band."), nullptr, false, false},
         {"nbmActHideB4", QT_TRANSLATE_NOOP ("NbmMenuTips", "Hides the stations already in the log."), nullptr, false, false},
         {"nbmActOnlyLotw", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only the stations that use LoTW."), nullptr, false, false},
+        {"nbmActLotwOptions", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the Settings on who counts as a LoTW user: days, since, until."), nullptr, false, false},   // voce 827
         {"nbmActWorkedByGroup", QT_TRANSLATE_NOOP ("NbmMenuTips", "A station worked on one band counts as worked on the whole group (HF or VHF and up)."), nullptr, false, false},
         {"actionHide_FT8_dupe_messages", QT_TRANSLATE_NOOP ("NbmMenuTips", "If the same message is decoded twice in a period, shows it only once."), nullptr, false, false},
         // IC8TEM-Claude (17/12, voce 465): due opzioni delle righe che vengono da JTDX
@@ -276,6 +278,7 @@ namespace nbm
         {"nbmActCluster", QT_TRANSLATE_NOOP ("NbmMenuTips", "DX spots in real time. Double click: the radio goes to the frequency."), nullptr, false, false},
         {"nbmActClusterSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Cluster address, login and filters."), nullptr, false, false},
         {"nbmActTelnet", QT_TRANSLATE_NOOP ("NbmMenuTips", "The cluster as plain text, where you can type commands."), nullptr, false, false},
+        {"nbmActLiveCq", QT_TRANSLATE_NOOP ("NbmMenuTips", "Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site."), nullptr, false, false},
         {"nbmActFt4Alert", QT_TRANSLATE_NOOP ("NbmMenuTips", "While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there."), nullptr, false, false},
         {"nbmActKst", QT_TRANSLATE_NOOP ("NbmMenuTips", "ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands."), nullptr, false, false},
         {"nbmActKstSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Callsign, password and room of the KST chat."), nullptr, false, false},

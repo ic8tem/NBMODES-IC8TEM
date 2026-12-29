@@ -182,6 +182,19 @@ namespace nbm
               QStringLiteral ("NBM/Instance/Color")};
     }
 
+    // IC8TEM-Claude (29/12, voce 825, DK5EW: IC-9700 e FTDX-10): perche' il nome scritto per una seconda istanza non va; «» = va bene.
+    // Il nome diventa quello di una cartella e del suo .ini: con «IC9700:1» o «FTDX10?» Windows non li crea, e il programma
+    // non partiva (provato il 29/12); con «/» o «,» usciva senza dire niente. inUse = istanza gia' aperta
+    inline QString secondInstanceNameProblem (QString const& typed, bool inUse = false)
+    {
+      auto const name = typed.trimmed ();
+      if (name.isEmpty ()) return QStringLiteral ("name");
+      for (auto const c : name)
+        if (c < QLatin1Char (' ') || QStringLiteral ("\\/,:*?\"<>|").contains (c)) return QStringLiteral ("chars");
+      if (name.endsWith (QLatin1Char ('.'))) return QStringLiteral ("chars");   // Windows toglie il punto in fondo
+      return inUse ? QStringLiteral ("used") : QString {};
+    }
+
     // seconda istanza nuova: parte da una copia delle impostazioni dell'istanza principale (nominativo, locatore,
     // audio, viste, liste), senza la radio (CAT «None», PTT VOX) e senza il colore, cosi' non sembra un primo avvio
     // che ha perso tutto. Se il suo .ini esiste gia' non si tocca. Vero se ha copiato.
@@ -195,6 +208,9 @@ namespace nbm
       {
         QSettings s {newIni, QSettings::IniFormat};
         for (auto const& k : radioKeys ()) s.remove (k);
+        // voce 825: i QSO della principale in attesa di Wavelog, QRZ o Club Log li manda lei: qui partivano una seconda volta
+        for (auto const& k : s.allKeys ())
+          if (k.startsWith (QLatin1String ("NBM/Held/")) || k.contains (QLatin1String ("/NBM/Held/"))) s.remove (k);
         s.setValue (QStringLiteral ("NBM/Instance/CopiedFrom"), QFileInfo {baseIni}.completeBaseName ());
         s.sync ();
       }

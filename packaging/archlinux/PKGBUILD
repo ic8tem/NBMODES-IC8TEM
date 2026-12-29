@@ -92,6 +92,7 @@ package() {
   # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
   [ -x "$pkgdir$_prefix/bin/map65" ] || { echo "manca map65 nel pacchetto" >&2; return 1; }
   [ -x "$pkgdir$_prefix/bin/qmap" ] || echo "::warning::pacchetto senza QMAP"
+  [ -x "$pkgdir$_prefix/bin/mskmap" ] || { echo "manca mskmap nel pacchetto" >&2; return 1; }   # voce 820
   # niente intestazioni e librerie statiche di Hamlib nel pacchetto
   rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
   find "$pkgdir$_prefix/lib" -name '*.la' -delete

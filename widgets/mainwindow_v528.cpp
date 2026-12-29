@@ -246,6 +246,10 @@ void MainWindow::nbm1024Setup ()
     QTimer::singleShot (6000, this, [this] {nbmQ65Check (qEnvironmentVariable ("NBM_Q65_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V741_CHECK"))   // voce 741
     QTimer::singleShot (6000, this, [this] {nbmV741Check (qEnvironmentVariable ("NBM_V741_CHECK"));});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V827_CHECK"))   // voce 827
+    QTimer::singleShot (6000, this, [this] {nbmV827Check (qEnvironmentVariable ("NBM_V827_CHECK"));});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V815_CHECK"))   // voce 815
+    QTimer::singleShot (6000, this, [this] {nbmV815Check (qEnvironmentVariable ("NBM_V815_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_INV"))   // voci 740 e 741
     QTimer::singleShot (6000, this, [this] {
         // NBM_INV_LINES: quante righe d'esempio nei due pannelli
@@ -468,7 +472,12 @@ void MainWindow::nbm1024Enter ()
           s.commandsAct->setObjectName (QStringLiteral ("nbm1024CommandsAct"));
           s.commandsAct->setCheckable (true);
           s.commandsAct->setToolTip (tr ("Shows the Commands box of the compact view under the buttons; RX frequency gets shorter"));
-          connect (s.commandsAct.data (), &QAction::triggered, this, [this] (bool on) {nbm1024SetCommands (on);});
+          connect (s.commandsAct.data (), &QAction::triggered, this, [this] (bool on) {
+              // voce 815: con Fox e col Pile-up Q65 il riquadro si apre quando lo chiede l'operatore
+              if (on && !nbm1024CanOpenCommands ()) {setProperty ("nbmCmdForce", true); m_nbm1024->commandsOpen = false;}
+              nbm1024SetCommands (on);
+              if (!on) setProperty ("nbmCmdForce", false);
+            });
           if (m_nbmMaAct) m->addAction (m_nbmMaAct);   // la stessa voce del menu ☰ › Automazione
           m->addSeparator ();
           s.tuneAct = m->addAction (ui->tuneButton->text ());
@@ -488,7 +497,7 @@ void MainWindow::nbm1024Enter ()
           connect (m, &QMenu::aboutToShow, this, [this] {
               if (!m_nbm1024) return;
               auto& z = *m_nbm1024;
-              if (z.commandsAct) {z.commandsAct->setEnabled (nbm1024CanOpenCommands ()); z.commandsAct->setChecked (z.commandsOpen && nbm1024CanOpenCommands ());}
+              if (z.commandsAct) {z.commandsAct->setEnabled (nbm1024On ()); z.commandsAct->setChecked (z.commandsOpen && nbm1024CanOpenCommands ());}
               if (z.tuneAct) {z.tuneAct->setChecked (ui->tuneButton->isChecked ()); z.tuneAct->setEnabled (ui->tuneButton->isEnabled ());}
               if (z.decodeAct) {z.decodeAct->setChecked (ui->DecodeButton->isChecked ()); z.decodeAct->setEnabled (ui->DecodeButton->isEnabled ());}
               if (z.holdAct)
@@ -618,7 +627,7 @@ void MainWindow::nbm1024Arrange (bool force)
   in.dxH += colGap - in.gap + 8 + txMore;
   int const noCommandsH = in.dxH;
   auto * const area = qobject_cast<QScrollArea *> (s.commands.data ());
-  int const fullH = area && area->widget () ? area->widget ()->sizeHint ().height () : 0;
+  int const fullH = area && area->widget () ? area->widget ()->sizeHint ().height () - nbmV815Extra () : 0;
   bool const commandsShown = area && !area->isHidden ();
   if (commandsShown) in.dxH += fullH + colGap;
   in.rowPx = rowPitch (ui->decodedTextBrowser2);
@@ -842,7 +851,7 @@ bool MainWindow::nbm1024CommandsOpen () const
 bool MainWindow::nbm1024CanOpenCommands () const
 {
   auto const op = m_config.special_op_id ();
-  return nbm1024On () && op != SpecOp::FOX && !(m_mode == "Q65" && op == SpecOp::Q65_PILEUP);
+  return nbm1024On () && (nbmV815Forced () || (op != SpecOp::FOX && !(m_mode == "Q65" && op == SpecOp::Q65_PILEUP)));
 }
 
 void MainWindow::nbm1024SetCommands (bool on)

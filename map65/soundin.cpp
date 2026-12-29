@@ -4,7 +4,9 @@
 #include "Network/LinradPolarization.hpp"
 #include "Network/NbmIqLaunch.hpp"
 #include "Network/LinradSequence.hpp"
+#include "Network/LinradCentre.hpp"
 #include <math.h>
+#include <algorithm>
 #include <complex>
 #include "mainwindow.h"
 
@@ -384,6 +386,7 @@ void SoundInThread::inputUDP()
   bool qe = quitExecution;
   LinradPacket b;
   LinradSequence sequence;      // voce 565: silenzio al posto dei pacchetti persi, i tempi restano giusti
+  LinradCentre centre;          // voce 821
   bool warned_invalid_packet = false;
 
   int ntr0=99;
@@ -416,6 +419,7 @@ void SoundInThread::inputUDP()
       if(ntr < ntr0 or !m_monitoring or m_TRperiod!=m_TRperiod0) {
         advance_live_input_generation();
         k=0;
+        centre.restart ();
         spectrumScheduler.reset ();
         m_TRperiod0=m_TRperiod;
       }
@@ -438,6 +442,12 @@ void SoundInThread::inputUDP()
 
         // If buffer will not overflow, move data into datcom_
         if ((k + iz) <= 60 * m_rate) {
+          // IC8TEM-Claude (29/12, voce 821): con l'SDR sulla IF il centro segue la radio anche a meta' periodo. Quello gia'
+          // ricevuto, che era di un'altra frequenza, diventa silenzio: prima questo, poi il centro nuovo
+          if (NbmIqLaunch::current().active()) {
+            int const from = centre.silenceFrom (b.cfreq, k);
+            std::fill (dd + 4 * size_t (from), dd + 4 * size_t (k), 0.f);
+          }
           int nsam=-1;
           recvpkt_(&nsam, &b.iblk, &b.nrx, &k, b.d8, b.d8, b.d8);
           double fcenter;

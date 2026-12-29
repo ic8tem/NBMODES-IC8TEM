@@ -2,6 +2,7 @@
 #ifndef NBM_IQ_SOURCE_SERVER_HPP
 #define NBM_IQ_SOURCE_SERVER_HPP
 // IC8TEM-Claude (29/12, voce 813): il lato che tiene aperto il ricevitore, vedi NbmIqSourceLink.hpp
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QHash>
 #include <QLocalServer>
@@ -36,6 +37,7 @@ namespace nbm
     QHash<QLocalSocket *, bool> clients_;      // vero: vuole le due antenne
     QVariantMap wanted_;                       // l'ultima configurazione chiesta, senza dualPol
     QVariantMap applied_;
+    QJsonArray tap_;                           // voce 821: SdrAudioInput::iqOutTap
     QJsonObject status_, controls_, error_;    // le ultime, per chi si collega dopo
     QTimer idle_;
   };

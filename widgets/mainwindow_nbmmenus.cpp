@@ -407,7 +407,7 @@ void MainWindow::nbmMenuTree ()
   auto * decRows = newSub (ui->menuDecode, "nbmMenuRows", tr ("Lines to show"));
   place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActHighlight"), SEP,
                    act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,
-                   act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
+                   act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActLotwOptions"), act ("nbmActWorkedByGroup"),
                    ui->actionHide_FT8_dupe_messages, act ("nbmActHidePartialTx")});   // voce 465: TX interrotte (JTDX)
   auto * decPc = newSub (ui->menuDecode, "nbmMenuPcPower", tr ("PC power"));
   place (decPc, {act ("nbmActFt8Light"), m_nbmAdaptLoad, act ("nbmActSensitiveAuto"), sub ("nbmMenuThinning")});   // voce 742: leggero o pieno

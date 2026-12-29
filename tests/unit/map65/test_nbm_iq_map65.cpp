@@ -4,6 +4,7 @@
 // la frequenza (MHz della sintonia e DF) si legge da map65_rx.log.
 #include "tests/unit/common/NbmIqChain.hpp"
 #include "map65/commons.h"
+#include "Network/LinradCentre.hpp"
 #include "map65/half_symbol_scheduler.h"
 
 #include <QCoreApplication>
@@ -219,6 +220,13 @@ private Q_SLOTS:
     tci96.stopFrom = 10.0;
     tci96.stopTo = 12.0;
     QTest::newRow ("tci96k") << tci96;
+    // voce 821, SDR sulla IF: la radio si sposta di 30 kHz a periodo iniziato
+    iqchain::Case moved;
+    moved.rate = 192000;
+    moved.outRf = 144.125e6;
+    moved.noise = 3e-4;
+    moved.moveAt = 24;
+    QTest::newRow ("movedIf") << moved;
   }
 
   void receives ()
@@ -238,6 +246,14 @@ private Q_SLOTS:
     iqchain::FakeReceiver receiver {c};
     for (auto const& s : sent)
       receiver.add (s.jt ? iqchain::jt65 (s.text, 2, s.rf - c.lo, s.snr) : iqchain::q65 (s.text, 60, 1, s.rf - c.lo, s.snr));
+    // voce 821: sentita prima che la radio si spostasse, col centro 30 kHz piu' giu': col centro di adesso la frequenza sarebbe falsa
+    char const * const gone = "CQ DL9OLD JO40";
+    if (c.moveAt > 0)
+      {
+        auto old = iqchain::q65 (gone, 60, 1, outRf - 9000.0 + 1270.5 - c.lo, -6);
+        old.tones.resize (std::size_t ((c.moveAt - old.start) / old.symbol));
+        receiver.add (old);
+      }
     iqchain::Chain chain {receiver, c, minute};
     QVERIFY (chain.open ());
 
@@ -249,6 +265,7 @@ private Q_SLOTS:
     static float spectrum[Nfft];
     static uchar lstrong[1024];
     LinradSequence sequence;
+    LinradCentre centre;
     Map65HalfSymbolScheduler scheduler;
     std::atomic_bool busy {false};
     advance_live_input_generation ();
@@ -263,6 +280,8 @@ private Q_SLOTS:
         recvpkt_ (&nsam, &silence.iblk, &silence.nrx, &k, silence.d8, silence.d8, silence.d8);
       if (k + iz <= 60 * Rate)
         {
+          if (ms < c.moveAt * 1000) b.cfreq -= 0.030;
+          std::fill (dd_.begin () + 4 * centre.silenceFrom (b.cfreq, k), dd_.begin () + 4 * k, 0.f);
           recvpkt_ (&nsam, &b.iblk, &b.nrx, &k, b.d8, b.d8, b.d8);
           set_fcenter (b.cfreq);
         }
@@ -297,6 +316,7 @@ private Q_SLOTS:
 
     // rumore sempre allo stesso livello, qualunque sia il ricevitore
     QVERIFY2 (std::abs (double (px) - 33) < 2.5, qPrintable (QString::number (double (px))));
+    for (auto const& r : rows) QVERIFY2 (r.message != QLatin1String (gone), qPrintable (QString::number (r.mhz, 'f', 3)));
     for (auto const& s : sent)
       {
         bool found {false};

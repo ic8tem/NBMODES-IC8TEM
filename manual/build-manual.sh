@@ -24,19 +24,26 @@ TMPD=$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/nbm_manual_$$")
 mkdir -p "$TMPD"
 trap 'rm -rf "$TMPD" 2>/dev/null || true' EXIT
 winpath() { if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else echo "$1"; fi; }
+# IC8TEM-Claude (29/12, voce 826, IK0XBX; IC8TEM: «voglio pure una scheda estratta in pdf del manuale»): la scheda
+# dell'IC-7610 si ricava dal capitolo fra i due segni «scheda ic7610», nel manuale di ogni lingua che ce l'ha
+for M in manuale-*.md; do
+  if grep -q '^<!-- scheda ic7610: inizio -->' "$M"; then node scheda-ic7610.js "$M"; fi
+done
 LANGS=${*:-$(ls manuale-*.md | sed 's/manuale-\(.*\)\.md/\1/')}
 for L in $LANGS; do
   SRC=manuale-$L.md
   # HTML semplice per QTextBrowser (sottoinsieme di HTML 4 e CSS che Qt sa mostrare)
-  pandoc "$SRC" -f markdown+ascii_identifiers -t html4 -s --toc --toc-depth=2 --number-sections \
+  pandoc "$SRC" --strip-comments -f markdown+ascii_identifiers -t html4 -s --toc --toc-depth=2 --number-sections \
     --metadata pagetitle="NBMODES" --template=template-qt.html -o manual_$L.html
   node qt-anchors.js manual_$L.html
   # HTML per la stampa (CSS completo) e PDF A4
-  pandoc "$SRC" -f markdown+ascii_identifiers -t html5 -s --toc --toc-depth=2 --number-sections \
-    --css=print.css --embed-resources --standalone -o "$TMPD/nbm_manual_print_$L.html"
+  # la scheda e' di poche pagine: niente indice, niente pagina nuova a ogni titolo
+  case $L in ic7610-*) STAMPA="--css=print.css --css=print-scheda.css";; *) STAMPA="--toc --toc-depth=2 --css=print.css";; esac
+  pandoc "$SRC" --strip-comments -f markdown+ascii_identifiers -t html5 -s --number-sections \
+    $STAMPA --embed-resources --standalone -o "$TMPD/nbm_manual_print_$L.html"
   # IC8TEM-Claude (22/12, voce 689): nel PDF il collegamento al manuale W&P (manual_wp-<lingua>.html) non porta da nessuna
   # parte e mostra la cartella del PC dove si e' fatta la stampa: resta il testo, senza collegamento
-  node -e 'const fs=require("fs"),f=process.argv[1];fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace(/<a\s+href="manual_wp-[^"]*"[^>]*>([\s\S]*?)<\/a>/g,(m,x)=>x))' \
+  node -e 'const fs=require("fs"),f=process.argv[1];fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace(/<a\s+href="manual_(?:wp|ic7610)-[^"]*"[^>]*>([\s\S]*?)<\/a>/g,(m,x)=>x))' \
     "$TMPD/nbm_manual_print_$L.html"
   if [ -n "$CHROME" ]; then
     rm -f NBMODES-manuale-$L.pdf

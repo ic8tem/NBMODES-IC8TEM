@@ -35,6 +35,9 @@ Ogni passo finito lascia una riga con data e commit in `docs/COMMIT-MANCANTI.md`
    - Push su `collaudo` e tag.
    - Release con `carica-release`: tutti e due i pacchetti `.nbmpkg2`, x64 e x86, e le impronte confrontate prima
      della pubblicazione.
+   - Dalla voce 816 le RUNS sono cinque (win64, win32, macos, linux, archlinux). Guardare i lavori «prova» e l'avviso
+     «Pacchetti che mancano»: un pacchetto secondario che manca non ferma la release, si aggiunge dopo rilanciando.
+     Nelle note servono le righe `@TABELLA_IT@` e `@TABELLA_EN@`.
    - Poi sito e Facebook.
 
 Prima di mandare in pubblicazione: la versione è nelle note? I tester nominati sono in Informazioni e nel README?

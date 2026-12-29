@@ -3439,6 +3439,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound または SuperHound がオンで、無線機が通常の FT8 呼び出し周波数(例: 14.074 MHz)にあるとき、一度だけメッセージで知らせます。自動では何も変更しません。</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>次の日付まで</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTWへの最終アップロードがこの日付以前のコールサインをLoTWユーザーとみなします（日数欄は無視されます）。未来の日付（例：01/01/2030）にすると、古いアップロードでもLoTWリストのすべてのコールサインが対象です。「または次の日付以降」と併用すると、2つの日付の間のアップロードだけが対象です。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24061,6 +24069,22 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Click: starting date, on or off</source>
         <translation>クリック: 開始日時、オン/オフ</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook API key…</source>
+        <translation>QRZ Logbook の API キー…</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (自動: NBMODES がドライバーを自分で探します。ファイルまたは DLL は空欄でかまいません)</translation>
+    </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTWオプション…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25640,18 +25664,18 @@ NBMODESを再インストールしてください: パッケージをダウン�
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: ユーザーが多すぎて全チャンネルが使用中です。30 秒後に再試行</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: ユーザーが多すぎて全チャンネルが使用中です</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: パスワードが拒否されたか、パスワードなしの空きチャンネルがありません(「ファイルまたは DLL」に pwd=)。30 秒後に再試行</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: パスワードが拒否されたか、パスワードなしの空きチャンネルがありません(「ファイルまたは DLL」に pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: 受信機が停止中または更新中です。30 秒後に再試行</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: 受信機が停止中または更新中です</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -25660,8 +25684,33 @@ NBMODESを再インストールしてください: パッケージをダウン�
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: 受信機の時間制限に達しました(%1)。30 秒後に再試行</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: 受信機の時間制限に達しました(%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: 受信機がデータを送らずに接続を閉じました。アドレスが拒否されている可能性があります</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: 受信機が接続を閉じました</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1 回試しても接続できません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: 受信機の 1 日の制限に達しました(%1 分)。NBMODES は停止します。明日試してください。試行が多すぎるとアドレスが拒否されることがあります。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES は自動では再試行しません。ファイル › SDR 受信ソース で OK を押してください。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -33120,6 +33169,14 @@ PTT は CAT 経由です。</translation>
         <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
         <translation>これは「Test mode」トークンで、何も記録されません: 通常のトークンを作成してください</translation>
     </message>
+    <message>
+        <source>QRZ refused the key (%1). Use the API key found on qrz.com in My Logbook, Settings, not the password. QRZ accepts uploads only with a paid XML subscription</source>
+        <translation>QRZ がキーを拒否しました (%1)。パスワードではなく、qrz.com の My Logbook、Settings にある API キーが必要です。QRZ は有料の XML 契約がある場合だけ QSO を受け付けます</translation>
+    </message>
+    <message>
+        <source>If you lost the token or the key, create a new token on clublog.org and enter it in «Club Log token…»</source>
+        <translation>トークンやキーを失くした場合は、clublog.org で新しいトークンを作成し、«Club Log トークン…» に入力してください</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogWindow</name>
@@ -35286,8 +35343,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows が [USB 2] ポートの IC-7610 を認識していません: 無線機の電源を入れ、その [USB 2] ポートをハブを使わずに PC の USB 3 ポートへ直接接続してください。</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows は [USB 2] ポートの IC-7610 を認識していますが、ドライバーがありません。無線機の電源を切り、[USB 2] ケーブルを抜いて、Icom の USB I/Q パッケージ (NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある setup64.exe、32 ビット版 Windows では setup32.exe) をインストールし、ケーブルを接続し直してから無線機の電源を入れてください。</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 のドライバーがありません: 無線機の電源を切り、[USB 2] ケーブルを抜き、NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある %1 を実行してから、ケーブルを接続し直してください。</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll がありません: 無線機の電源を切り、NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある %1 を実行してから、無線機の電源を入れてください。</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 は接続されていますが I/Q が届きません: HDSDR など、この無線機を使うほかのプログラムを閉じてから、無線機の電源を入れ直してください。</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>無線機が応答しません (CAT)。周波数が分からないまま ExtIO DLL を開くと周波数が動いてしまいます。無線機の接続を確認してから、SDR ソースを開き直してください。</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -36535,6 +36604,77 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>選んだFT2周波数をFT2モードで一覧に追加します。その後「適用」を押してください</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 または QMAP が受信機を使用中で、中心周波数を保持しています。それらを閉じるか、これらのチャンネルをリストから削除してください。</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>中心は受信に追従します。その近くに同調するか、リストから削除してください。</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>受信機は MAP65 または QMAP が使用中です。ここでは何も受信しません。ここで受信するには、それらを閉じてください。</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>受信機はコンバーターの後段にあります (トランスバーターのオフセット %1 MHz)。HF の周波数が誤りになるため、ここでは何も受信しません。HF アンテナの場合は ファイル › SDR 受信ソース でオフセットを 0 にし、QO-100 をオフにしてください。</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>同じ受信機がトランスバーターのオフセット %1 MHz で受信に使われていますが、ここでは %2 MHz です。ここでは何も受信しません。同じ値にするか、SDR からの受信を止めてください。</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q は無線機に追従し、無線機は %1 MHz にあります。ここでは何も受信しません。無線機をこのタブのバンドに合わせてください。トランスバーターは 設定 › 周波数 で設定します。</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>別のタブ用: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>無線機はトランスバーターの後段にあります。ここにオフセットを入力し、「適用」を押してください。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>受信機は MAP65 または QMAP に割り当てられていますが、何も届いていません。理由はそのウィンドウに表示されます。</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF と 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF 以上、トランスバーター使用</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>開いているタブだけが受信します。チャンネルとモードはタブごとに保存されます</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>このタブ専用です。例: 144 から 28 MHz なら 116 MHz。0 = トランスバーターなし。その後「適用」を押してください</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 または QMAP が %1 から受信中、中心 %2 MHz。</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 と QMAP は NBMODES から受信していません。</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>トランスバーターのオフセット (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDRからMAP65 / QMAP…</translation>
     </message>
 </context>
 <context>
@@ -41336,6 +41476,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>使用中のモードでの QSO 数と異なるグリッド数（選んだ日時から）。</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU の LiveCQ サイトから、使用中のバンドで Q65 と JT65 で聞こえている局。</translation>
+    </message>
+    <message>
+        <source>Enter or change the key of your logbook on QRZ.com.</source>
+        <translation>QRZ.com のログのキーを入力または変更します。</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>LoTWユーザーとみなす条件（日数、開始日、終了日）の設定を開きます。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42987,6 +43139,14 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>この受信機はMAP65とQMAPには帯域が狭すぎます: 別の受信機を選んでください。</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (自動)</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAPを開く</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -43264,6 +43424,189 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>この分から数え始めます。コンテストの開始時などに</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>1分に1回サイトから読み込む</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>使用中のバンドで過去1時間に聞こえた局を livecq.n6nu.org に問い合わせます。このウィンドウが開いている間だけで、デコード中や送信中には行いません。自局のコールサインは送信されません。</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>ロケーター</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>受信局</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>ダブルクリック: DXのコール、ロケーター、周波数。モードと周期はそのままで、送信は始まりません。</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>読み込みはオフです。</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>このバンドはサイトの対象外です。</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>サイトを待っています…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC に更新、バンド %2 MHz: 過去1時間のレポート %3 件。</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>サイトが応答しません。次の試行は %1 UTC です。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IfTapRow</name>
+    <message>
+        <source>IF</source>
+        <translation>IF</translation>
+    </message>
+    <message>
+        <source>Inverted spectrum</source>
+        <translation>スペクトル反転</translation>
+    </message>
+    <message>
+        <source>Antenna or transverter</source>
+        <translation>アンテナまたはトランスバーター</translation>
+    </message>
+    <message>
+        <source>IF output of the radio</source>
+        <translation>無線機の IF 出力</translation>
+    </message>
+    <message>
+        <source>The intermediate frequency of that output, from the manual of the radio: for example 8.215 or 73.095 MHz</source>
+        <translation>その出力の中間周波数。無線機の取扱説明書にあります。例: 8.215 または 73.095 MHz</translation>
+    </message>
+    <message>
+        <source>In some radios the IF spectrum is mirrored: tick it if a station that goes up in frequency is seen going down</source>
+        <translation>無線機によっては IF スペクトルが鏡像になります。周波数が上がる局が下がって見える場合はチェックしてください</translation>
+    </message>
+    <message>
+        <source>The receiver is connected to</source>
+        <translation>受信機の接続先</translation>
+    </message>
+    <message>
+        <source>Write the IF of the radio.</source>
+        <translation>無線機の IF を入力してください。</translation>
+    </message>
+    <message>
+        <source>The receiver stays on the IF and the frequency follows the radio. Where the cable goes, and whether the spectrum is inverted, cannot be read: check with a station whose frequency you know.</source>
+        <translation>受信機は IF にとどまり、周波数は無線機に追従します。ケーブルの接続先とスペクトル反転の有無は読み取れません。周波数の分かっている局で確認してください。</translation>
+    </message>
+    <message>
+        <source>This receiver tunes the radio itself, so it is not on its IF: choose the antenna.</source>
+        <translation>この受信機は無線機自体を同調させるため、その IF にはありません。アンテナを選んでください。</translation>
+    </message>
+    <message>
+        <source>The receiver is on %1 and does not reach the IF, %2.</source>
+        <translation>受信機は %1 にあり、IF %2 に届きません。</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): the last known frequency is used and may be wrong.</source>
+        <translation>無線機が応答しません (CAT)。最後に分かった周波数を使用しますが、間違っている可能性があります。</translation>
+    </message>
+    <message>
+        <source>The frequency of the radio is the one written by hand: change it when you tune. With the CAT of NBMODES it follows by itself.</source>
+        <translation>無線機の周波数は手入力の値です。同調を変えたら書き換えてください。NBMODES の CAT なら自動で追従します。</translation>
+    </message>
+    <message>
+        <source>The receiver does not say its frequency: it cannot be checked.</source>
+        <translation>受信機が周波数を知らせないため、確認できません。</translation>
+    </message>
+    <message>
+        <source>Checked: the receiver is on %1 and covers the IF.</source>
+        <translation>確認済み: 受信機は %1 にあり、IF をカバーしています。</translation>
+    </message>
+    <message>
+        <source>Meanwhile the reception of NBMODES from the SDR is off.</source>
+        <translation>その間、NBMODES の SDR からの受信はオフです。</translation>
+    </message>
+    <message>
+        <source>Your transmissions cannot be seen, so they are not muted.</source>
+        <translation>あなたの送信は検出できないため、ミュートされません。</translation>
+    </message>
+    <message>
+        <source>Only what passes the filters of the radio is received.</source>
+        <translation>無線機のフィルターを通るものだけが受信されます。</translation>
+    </message>
+    <message>
+        <source>The radio answers and is followed.</source>
+        <translation>無線機は応答し、追従しています。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IqSourceDialog</name>
+    <message>
+        <source>Frequency of the radio</source>
+        <translation>無線機の周波数</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>受信機のアドレス (ファイルまたは DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>お気に入り: 一覧の先頭に残ります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>この受信機を一覧から削除します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>公開リスト…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>KiwiSDR 受信機の公開リストをブラウザーで開きます。1 つ選んでそのページのアドレスをコピーし、ページを閉じて(接続枠を 1 つ使うため)、アドレスをここに貼り付けてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR のウェブページのアドレスをそのまま貼り付けてください。周波数は NBMODES のものを使います。無線機がないときは、メインウィンドウでバンドを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>使用した受信機とお気に入り</translation>
     </message>
 </context>
 </TS>
