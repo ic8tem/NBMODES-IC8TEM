@@ -129,3 +129,130 @@ R C 60    2.0 L    0.0  -24.0  0 N   40 lette    8   14 piu   6 perse   0 false 
 R D 60    0.0 L    0.0    0.0  0 N    0 lette    0    0 piu   0 perse   0 false  6  6 righe    6    6 doppie  0  0 CQ    0    0    0 cand    17    17 max  2 cpu    1.36    1.41 cpumax    2.08    2.31 B    0    0 soglie 1.40 5.00
 # 11:37:00 BANCO_IBWA=1 BANCO_WAV=C:/Users/IC8TEM/Documents/NBMODES-build/bench-v822/wav/201212_1838.wav |  D 60 0 L 0 3 0 10 413 390
 R D 60    0.0 L    0.0    3.0  0 N    0 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ    0    0    0 cand    16    16 max  2 cpu    1.48    1.58 cpumax    2.17    2.36 B    0    0 soglie 1.40 5.00
+## strette12
+# 12:31:25 BANCO_STRETTE=1 BANCO_LARGHE=5,8 |  C 60 2 L 0 -24 40 3 203 390
+R C 60    2.0 L    0.0  -24.0  0 N  120 lette   21   52 piu  31 perse   0 false  0  0 righe   21   52 doppie  0  0 CQ   60   15   21 cand    59    59 max 21 cpu    4.73    6.86 cpumax    5.42    7.80 B    0    0 soglie 1.40 5.00
+# 12:32:40 BANCO_STRETTE=1 BANCO_LARGHE=5,8 |  C 60 8 L 0 -24 40 3 205 390
+R C 60    8.0 L    0.0  -24.0  0 N  120 lette    8   30 piu  22 perse   0 false  0  0 righe    8   30 doppie  0  0 CQ   60    7   15 cand    35    35 max 13 cpu    3.31    4.72 cpumax    3.95    5.61 B    0    0 soglie 1.40 5.00
+# 12:33:32 BANCO_STRETTE=1 BANCO_LARGHE=5,8 |  D 60 4 L 0 -24 40 3 213 390
+R D 60    4.0 L    0.0  -24.0  0 N  120 lette   11   44 piu  33 perse   0 false  0  0 righe   11   44 doppie  0  0 CQ   60   11   23 cand    52    52 max 22 cpu    8.61   13.25 cpumax   11.03   17.70 B    0    0 soglie 1.40 5.00
+# 12:35:26 BANCO_STRETTE=1 BANCO_LARGHE=5,8 |  E 60 0 L 0 -24 40 3 219 390
+R E 60    0.0 L    0.0  -24.0  0 N  120 lette   10   28 piu  18 perse   0 false  0  0 righe   10   28 doppie  0  0 CQ   60    9   15 cand    33    33 max 13 cpu    7.96   12.01 cpumax    9.28   14.02 B    0    0 soglie 1.40 5.00
+# 12:37:12 BANCO_STRETTE=1 BANCO_LARGHE=5,7 |  C 60 2 L 0 -24 40 3 203 390
+R C 60    2.0 L    0.0  -24.0  0 N  120 lette   21   52 piu  31 perse   0 false  0  0 righe   21   52 doppie  0  0 CQ   60   15   21 cand    59    59 max 21 cpu    4.96    6.86 cpumax    5.67    7.72 B    0    0 soglie 1.40 5.00
+# 12:38:22 BANCO_STRETTE=1 BANCO_LARGHE=5,7 |  C 60 8 L 0 -24 40 3 205 390
+R C 60    8.0 L    0.0  -24.0  0 N  120 lette    8   30 piu  22 perse   0 false  0  0 righe    8   30 doppie  0  0 CQ   60    7   15 cand    35    35 max 13 cpu    3.26    4.77 cpumax    3.94    5.61 B    0    0 soglie 1.40 5.00
+# 12:39:07 BANCO_STRETTE=1 BANCO_LARGHE=5,7 |  D 60 4 L 0 -24 40 3 213 390
+R D 60    4.0 L    0.0  -24.0  0 N  120 lette   11   44 piu  33 perse   0 false  0  0 righe   11   44 doppie  0  0 CQ   60   11   23 cand    52    52 max 22 cpu    9.08   12.97 cpumax   11.50   17.30 B    0    0 soglie 1.40 5.00
+# 12:40:54 BANCO_STRETTE=1 BANCO_LARGHE=5,7 |  E 60 0 L 0 -24 40 3 219 390
+R E 60    0.0 L    0.0  -24.0  0 N  120 lette   10   28 piu  18 perse   0 false  0  0 righe   10   28 doppie  0  0 CQ   60    9   15 cand    33    33 max 13 cpu    8.40   12.15 cpumax    9.91   14.30 B    0    0 soglie 1.40 5.00
+# 12:42:30 BANCO_STRETTE=1 BANCO_LARGHE=6,7 |  C 60 2 L 0 -24 40 3 203 390
+R C 60    2.0 L    0.0  -24.0  0 N  120 lette   21   49 piu  28 perse   0 false  0  0 righe   21   49 doppie  0  0 CQ   60   15   21 cand    59    59 max 21 cpu    4.92    6.93 cpumax    5.66    7.81 B    0    0 soglie 1.40 5.00
+# 12:43:36 BANCO_STRETTE=1 BANCO_LARGHE=6,7 |  C 60 8 L 0 -24 40 3 205 390
+R C 60    8.0 L    0.0  -24.0  0 N  120 lette    8   29 piu  21 perse   0 false  0  0 righe    8   29 doppie  0  0 CQ   60    7   15 cand    35    35 max 13 cpu    3.23    4.54 cpumax    3.86    5.23 B    0    0 soglie 1.40 5.00
+# 12:44:25 BANCO_STRETTE=1 BANCO_LARGHE=6,7 |  D 60 4 L 0 -24 40 3 213 390
+R D 60    4.0 L    0.0  -24.0  0 N  120 lette   11   42 piu  31 perse   0 false  0  0 righe   11   42 doppie  0  0 CQ   60   11   23 cand    52    52 max 22 cpu    8.84   12.30 cpumax   11.20   15.73 B    0    0 soglie 1.40 5.00
+# 12:46:37 BANCO_STRETTE=1 BANCO_LARGHE=6,7 |  E 60 0 L 0 -24 40 3 219 390
+R E 60    0.0 L    0.0  -24.0  0 N  120 lette   10   27 piu  17 perse   0 false  0  0 righe   10   27 doppie  0  0 CQ   60    9   15 cand    33    33 max 13 cpu    8.32   11.47 cpumax    9.81   13.34 B    0    0 soglie 1.40 5.00
+# 12:49:07 BANCO_STRETTE=1 BANCO_LARGHE=6,6 |  C 60 2 L 0 -24 40 3 203 390
+R C 60    2.0 L    0.0  -24.0  0 N  120 lette   21   49 piu  28 perse   0 false  0  0 righe   21   49 doppie  0  0 CQ   60   15   21 cand    59    59 max 21 cpu    4.96    6.75 cpumax    5.58    7.36 B    0    0 soglie 1.40 5.00
+# 12:50:42 BANCO_STRETTE=1 BANCO_LARGHE=6,6 |  C 60 8 L 0 -24 40 3 205 390
+R C 60    8.0 L    0.0  -24.0  0 N  120 lette    8   29 piu  21 perse   0 false  0  0 righe    8   29 doppie  0  0 CQ   60    7   15 cand    35    35 max 13 cpu    3.32    4.46 cpumax    4.00    5.17 B    0    0 soglie 1.40 5.00
+# 12:51:49 BANCO_STRETTE=1 BANCO_LARGHE=6,6 |  D 60 4 L 0 -24 40 3 213 390
+R D 60    4.0 L    0.0  -24.0  0 N  120 lette   11   42 piu  31 perse   0 false  0  0 righe   11   42 doppie  0  0 CQ   60   11   23 cand    52    52 max 22 cpu    8.85   11.71 cpumax   11.28   15.34 B    0    0 soglie 1.40 5.00
+# 12:53:47 BANCO_STRETTE=1 BANCO_LARGHE=6,6 |  E 60 0 L 0 -24 40 3 219 390
+R E 60    0.0 L    0.0  -24.0  0 N  120 lette   10   26 piu  16 perse   0 false  0  0 righe   10   26 doppie  0  0 CQ   60    9   15 cand    33    33 max 13 cpu    8.11   10.91 cpumax    9.36   12.59 B    0    0 soglie 1.40 5.00
+# 12:55:35 BANCO_STRETTE=1 BANCO_LARGHE=7,7 |  C 60 2 L 0 -24 40 3 203 390
+R C 60    2.0 L    0.0  -24.0  0 N  120 lette   21   39 piu  18 perse   0 false  0  0 righe   21   39 doppie  0  0 CQ   60   15   18 cand    59    59 max 21 cpu    4.74    6.67 cpumax    5.39    7.62 B    0    0 soglie 1.40 5.00
+# 12:56:46 BANCO_STRETTE=1 BANCO_LARGHE=7,7 |  C 60 8 L 0 -24 40 3 205 390
+R C 60    8.0 L    0.0  -24.0  0 N  120 lette    8   25 piu  17 perse   0 false  0  0 righe    8   25 doppie  0  0 CQ   60    7   15 cand    35    35 max 13 cpu    3.18    4.45 cpumax    3.78    5.12 B    0    0 soglie 1.40 5.00
+# 12:57:42 BANCO_STRETTE=1 BANCO_LARGHE=7,7 |  D 60 4 L 0 -24 40 3 213 390
+R D 60    4.0 L    0.0  -24.0  0 N  120 lette   11   32 piu  21 perse   0 false  0  0 righe   11   32 doppie  0  0 CQ   60   11   20 cand    52    52 max 22 cpu    8.60   11.72 cpumax   10.86   14.95 B    0    0 soglie 1.40 5.00
+# 12:59:33 BANCO_STRETTE=1 BANCO_LARGHE=7,7 |  E 60 0 L 0 -24 40 3 219 390
+R E 60    0.0 L    0.0  -24.0  0 N  120 lette   10   26 piu  16 perse   0 false  0  0 righe   10   26 doppie  0  0 CQ   60    9   15 cand    33    33 max 13 cpu    8.11   10.92 cpumax    9.75   12.81 B    0    0 soglie 1.40 5.00
+## strette13
+# 13:01:19 BANCO_STRETTE=1 BANCO_LARGHE=5,8 |  C 60 15 L 0 -23 40 5 206 390
+R C 60   15.0 L    0.0  -23.0  0 N  200 lette   62   72 piu  10 perse   0 false  0  0 righe   62   72 doppie  0  0 CQ  100   39   39 cand    77    77 max 18 cpu    2.29    2.62 cpumax    3.14    4.05 B    0    0 soglie 1.40 5.00
+# 13:02:20 BANCO_STRETTE=1 BANCO_LARGHE=5,8 |  D 60 50 L 0 -20 40 5 215 390
+R D 60   50.0 L    0.0  -20.0  0 N  200 lette   27   27 piu   0 perse   0 false  0  0 righe   27   27 doppie  0  0 CQ  100   16   16 cand    27    27 max  8 cpu    0.85    0.83 cpumax    1.22    1.17 B    0    0 soglie 1.40 5.00
+# 13:02:57 BANCO_STRETTE=1 BANCO_LARGHE=5,8 |  D 60 10 L 0 -23 40 3 214 390
+R D 60   10.0 L    0.0  -23.0  0 N  120 lette   50   67 piu  17 perse   0 false  0  0 righe   50   67 doppie  0  0 CQ   60   34   36 cand    70    70 max 28 cpu    6.26    7.97 cpumax    7.72    9.72 B    0    0 soglie 1.40 5.00
+# 13:04:14 BANCO_STRETTE=1 BANCO_LARGHE=5,7 |  C 60 15 L 0 -23 40 5 206 390
+R C 60   15.0 L    0.0  -23.0  0 N  200 lette   62   72 piu  10 perse   0 false  0  0 righe   62   72 doppie  0  0 CQ  100   39   39 cand    77    77 max 18 cpu    2.28    2.59 cpumax    3.33    3.94 B    0    0 soglie 1.40 5.00
+# 13:05:17 BANCO_STRETTE=1 BANCO_LARGHE=5,7 |  D 60 50 L 0 -20 40 5 215 390
+R D 60   50.0 L    0.0  -20.0  0 N  200 lette   27   27 piu   0 perse   0 false  0  0 righe   27   27 doppie  0  0 CQ  100   16   16 cand    27    27 max  8 cpu    0.85    0.87 cpumax    1.16    1.19 B    0    0 soglie 1.40 5.00
+# 13:05:58 BANCO_STRETTE=1 BANCO_LARGHE=5,7 |  D 60 10 L 0 -23 40 3 214 390
+R D 60   10.0 L    0.0  -23.0  0 N  120 lette   50   67 piu  17 perse   0 false  0  0 righe   50   67 doppie  0  0 CQ   60   34   36 cand    70    70 max 28 cpu    6.36    7.72 cpumax    7.67    9.52 B    0    0 soglie 1.40 5.00
+## finale14
+# 13:09:47 BANCO_STRETTE=1 |  C 60 1 L 0 -24 40 5 601 tutte
+R C 60    1.0 L    0.0  -24.0  0 N  200 lette   30   85 piu  55 perse   0 false  0  0 righe   30   85 doppie  0  0 CQ  100   25   45 cand   234   234 max 24 cpu   12.97   15.30 cpumax   15.55   18.84 B    0    0 soglie 1.40 5.00
+# 13:14:44 BANCO_STRETTE=1 |  C 60 4 L 2 -24 40 5 602 tutte
+R C 60    4.0 L    2.0  -24.0  0 N  200 lette   42   97 piu  55 perse   0 false  0  0 righe   42   97 doppie  0  0 CQ  100   36   48 cand   268   268 max 25 cpu   14.16   15.82 cpumax   16.48   18.22 B    0    0 soglie 1.40 5.00
+# 13:19:49 BANCO_STRETTE=1 |  C 60 15 L 6.6 -23 40 5 603 tutte
+R C 60   15.0 L    6.6  -23.0  0 N  200 lette   60   63 piu   3 perse   0 false  0  0 righe   60   63 doppie  0  0 CQ  100   42   42 cand   171   171 max 17 cpu    7.05    7.18 cpumax    8.34    8.47 B    0    0 soglie 1.40 5.00
+# 13:22:34 BANCO_STRETTE=1 |  C 60 15 L 0 -22 40 5 604 tutte
+R C 60   15.0 L    0.0  -22.0  0 N  200 lette  170  171 piu   1 perse   0 false  0  0 righe  170  171 doppie  0  0 CQ  100   83   83 cand   436   436 max 38 cpu   11.22   11.44 cpumax   13.77   13.77 B    0    0 soglie 1.40 5.00
+# 13:28:04 BANCO_STRETTE=1 |  D 60 50 L 0 -20 40 5 605 tutte
+R D 60   50.0 L    0.0  -20.0  0 N  200 lette  110  110 piu   0 perse   0 false  0  0 righe  110  110 doppie  0  0 CQ  100   57   57 cand   230   230 max 23 cpu    9.91    9.97 cpumax   10.53   10.88 B    0    0 soglie 1.40 5.00
+# 13:31:56 BANCO_STRETTE=1 |  D 60 10 L 0 -23 40 5 606 tutte
+R D 60   10.0 L    0.0  -23.0  0 N  200 lette   92  127 piu  35 perse   0 false  0  0 righe   92  127 doppie  0  0 CQ  100   63   66 cand   279   279 max 29 cpu   16.94   18.98 cpumax   20.03   22.95 B    0    0 soglie 1.40 5.00
+# 13:37:11 BANCO_STRETTE=1 |  E 60 100 L 0 -17 40 5 607 tutte
+R E 60  100.0 L    0.0  -17.0  0 N  200 lette  149  149 piu   0 perse   0 false  0  0 righe  149  149 doppie  0  0 CQ  100   85   85 cand   325   325 max 31 cpu   15.53   15.90 cpumax   17.09   18.05 B    0    0 soglie 1.40 5.00
+# 13:41:21 BANCO_STRETTE=1 |  D 30 0 L 0 -22 40 5 608 tutte
+R D 30    0.0 L    0.0  -22.0  0 N  200 lette   44  107 piu  63 perse   0 false  0  0 righe   44  107 doppie  0  0 CQ  100   33   54 cand   142   142 max 19 cpu    6.48    8.20 cpumax    7.28    9.14 B    0    0 soglie 1.40 5.00
+# 13:43:46 BANCO_STRETTE=1 |  B 60 4 L 2.2 -24 40 3 609 tutte
+R B 60    4.0 L    2.2  -24.0  0 N  120 lette   67   67 piu   0 perse   0 false  0  0 righe   67   67 doppie  0  0 CQ   60   39   39 cand   176   176 max 31 cpu    9.77    9.77 cpumax   13.48   13.23 B    0    0 soglie 1.40 5.00
+# 13:45:44 BANCO_STRETTE=1 |  C 60 4 L 0 -23 1 5 610 tutte
+R C 60    4.0 L    0.0  -23.0  0 N    5 lette    4    4 piu   0 perse   0 false  0  0 righe    4    4 doppie  0  0 CQ    5    4    4 cand    12    12 max  1 cpu    1.37    1.41 cpumax    1.75    1.88 B    0    0 soglie 1.40 5.00
+# 13:46:19 BANCO_STRETTE=1 |  C 60 0 L 0 0 0 10 611 tutte
+R C 60    0.0 L    0.0    0.0  0 N    0 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ    0    0    0 cand     4     4 max  1 cpu    0.97    0.98 cpumax    1.14    1.42 B    0    0 soglie 1.40 5.00
+## finale15
+# 14:50:01 BANCO_STRETTE=1 |  C 60 15 L 0 -22 40 5 503 tutte 0 0 3
+R C 60   15.0 L    0.0  -22.0  0 N  200 lette  170  170 piu   0 perse   0 false  0  0 righe  170  170 doppie  0  0 CQ  100   89   89 cand   436   436 max 39 cpu    8.30    8.31 cpumax    9.06    8.97 B    0    0 soglie 1.40 5.00
+# 14:53:10 BANCO_STRETTE=1 |  E 60 100 L 0 -17 40 5 504 tutte 0 0 3
+PERSA   3  13 CQ WM0DOY MK42                       
+R E 60  100.0 L    0.0  -17.0  0 N  200 lette   87   87 piu   1 perse   1 false  0  0 righe   87   87 doppie  0  0 CQ  100   51   51 cand   331   331 max 31 cpu    9.68    9.81 cpumax   11.80   11.48 B    0    0 soglie 1.40 5.00
+# 14:56:54 BANCO_STRETTE=1 |  E 60 0 L 0 -22 40 5 505 tutte 0 0 3
+PERSA   3  25 CQ KC5ENB RI28                       
+R E 60    0.0 L    0.0  -22.0  0 N  200 lette   82   81 piu   0 perse   1 false  0  0 righe   82   81 doppie  0  0 CQ  100   41   40 cand   314   314 max 39 cpu   10.56   10.73 cpumax   11.75   11.77 B    0    0 soglie 1.40 5.00
+# 15:00:02 BANCO_STRETTE=0 |  C 60 15 L 0 -22 40 5 503 tutte 0 0 3
+R C 60   15.0 L    0.0  -22.0  0 N  200 lette  170  171 piu   1 perse   0 false  0  0 righe  170  171 doppie  0  0 CQ  100   89   90 cand   436   436 max 39 cpu    8.15    8.09 cpumax    8.77    8.69 B    0    0 soglie 1.40 5.00
+# 15:02:48 BANCO_STRETTE=0 |  E 60 100 L 0 -17 40 5 504 tutte 0 0 3
+R E 60  100.0 L    0.0  -17.0  0 N  200 lette   89   90 piu   1 perse   0 false  0  0 righe   89   90 doppie  0  0 CQ  100   52   52 cand   331   331 max 31 cpu    9.52    9.55 cpumax   11.67   11.38 B    0    0 soglie 1.40 5.00
+# 15:05:43 BANCO_STRETTE=0 |  E 60 0 L 0 -22 40 5 505 tutte 0 0 3
+PERSA   1  20 CQ KI7FDU JC73                       
+PERSA   1  21 CQ WQ8GXT RB90                       
+PERSA   4  21 CQ KL1IUN AB21                       
+R E 60    0.0 L    0.0  -22.0  0 N  200 lette   89   86 piu   0 perse   3 false  0  0 righe   89   86 doppie  0  0 CQ  100   45   42 cand   314   314 max 39 cpu   10.69   10.78 cpumax   11.56   11.67 B    0    0 soglie 1.40 5.00
+## finale16
+# 13:47:17 BANCO_STRETTE=1 BANCO_SMIN=1.15 BANCO_SYNC=3 |  C 60 0 L 0 0 0 20 801 390
+R C 60    0.0 L    0.0    0.0  0 N    0 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ    0    0    0 cand  1000  1000 max 50 cpu   13.39   18.69 cpumax   14.77   20.47 B    0    0 soglie 1.15 3.00
+# 14:04:32 BANCO_STRETTE=1 BANCO_SMIN=1.15 BANCO_SYNC=3 |  D 60 0 L 0 0 0 10 802 390
+R D 60    0.0 L    0.0    0.0  0 N    0 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ    0    0    0 cand   500   500 max 50 cpu   19.76   33.48 cpumax   21.75   36.98 B    0    0 soglie 1.15 3.00
+# 14:18:24 BANCO_STRETTE=1 BANCO_SMIN=1.15 BANCO_SYNC=3 |  E 60 0 L 0 0 0 10 803 390
+R E 60    0.0 L    0.0    0.0  0 N    0 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ    0    0    0 cand   419   419 max 48 cpu   24.19   40.85 cpumax   26.78   45.47 B    0    0 soglie 1.15 3.00
+# 14:36:05 BANCO_STRETTE=1 |  C 60 0 L 0 -15 40 5 804 tutte 0 1
+R C 60    0.0 L    0.0  -15.0  0 N  200 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ  100    0    0 cand   253   253 max 21 cpu   15.77   17.96 cpumax   16.55   18.92 B    0    0 soglie 1.40 5.00
+# 14:40:32 BANCO_STRETTE=1 |  D 60 0 L 0 -15 40 5 805 tutte 0 2
+R D 60    0.0 L    0.0  -15.0  0 N  200 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ  100    0    0 cand   213   213 max 19 cpu   20.11   25.44 cpumax   22.25   28.61 B    0    0 soglie 1.40 5.00
+# 14:47:18 BANCO_STRETTE=1 BANCO_WAV=C:/Users/IC8TEM/Documents/NBMODES-build/bench-v822/wav/201212_1838.wav |  D 60 0 L 0 -99 0 1 411 390
+R D 60    0.0 L    0.0  -99.0  0 N    0 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ    0    0    0 cand     0     0 max  0 cpu    0.27    0.23 cpumax    0.27    0.23 B    0    0 soglie 1.40 5.00
+# 14:47:23 BANCO_STRETTE=1 BANCO_WAV=C:/Users/IC8TEM/Documents/NBMODES-build/bench-v822/wav/201212_1838.wav |  D 60 0 L 0 0 0 10 412 390
+FALSA 1 120100   91.976   92.0   2.78  -18  60D  VK7MO K6QPV DM12
+FALSA 0 120100   91.976   92.0   2.78  -18  60D  VK7MO K6QPV DM12
+FALSA 0 120200   91.993   92.0   2.78  -18  60D  VK7MO K6QPV DM12
+FALSA 1 120200   91.993   92.0   2.78  -18  60D  VK7MO K6QPV DM12
+FALSA 0 120400   91.993   92.0   2.62  -18  60D  VK7MO K6QPV DM12
+FALSA 1 120400   91.993   92.0   2.62  -18  60D  VK7MO K6QPV DM12
+FALSA 0 120800   91.970   92.0   2.78  -19  60D  VK7MO K6QPV DM12
+FALSA 1 120800   91.970   92.0   2.78  -19  60D  VK7MO K6QPV DM12
+FALSA 1 120900   91.984   92.0   2.78  -18  60D  VK7MO K6QPV DM12
+FALSA 0 120900   91.984   92.0   2.78  -18  60D  VK7MO K6QPV DM12
+FALSA 0 121000   92.005   92.0   2.78  -18  60D  VK7MO K6QPV DM12
+FALSA 1 121000   92.005   92.0   2.78  -18  60D  VK7MO K6QPV DM12
+R D 60    0.0 L    0.0    0.0  0 N    0 lette    0    0 piu   0 perse   0 false  6  6 righe    6    6 doppie  0  0 CQ    0    0    0 cand    17    17 max  2 cpu    0.97    1.41 cpumax    1.52    2.36 B    0    0 soglie 1.40 5.00
+# 14:48:33 BANCO_STRETTE=1 BANCO_WAV=C:/Users/IC8TEM/Documents/NBMODES-build/bench-v822/wav/201212_1838.wav |  D 60 0 L 0 3 0 10 413 390
+R D 60    0.0 L    0.0    3.0  0 N    0 lette    0    0 piu   0 perse   0 false  0  0 righe    0    0 doppie  0  0 CQ    0    0    0 cand    16    16 max  2 cpu    1.05    1.65 cpumax    1.42    2.34 B    0    0 soglie 1.40 5.00
+## finale17
+# 15:08:35 BANCO_STRETTE=1 |  C 60 2 L 0 -24 1 15 701 390 0 0 0 1 1
+R C 60    2.0 L    0.0  -24.0  0 N   15 lette    6    7 piu   1 perse   0 false  0  0 righe    6    7 doppie  0  0 CQ   15    6    7 cand     7     7 max  1 cpu    0.48    0.52 cpumax    2.88    3.47 B    0    0 soglie 1.40 5.00

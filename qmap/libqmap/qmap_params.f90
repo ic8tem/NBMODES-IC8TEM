@@ -33,6 +33,11 @@ module qmap_params
   ! Sample rate (Hz) found in the header of the .qm file most recently read by read_qm.
   integer :: qm_file_rate = 0
 
+  ! IC8TEM-Claude (29/12, voce 822): secondo giro con le larghezze strette in C, D ed E (qmapa). narrow_pass lo spegne solo
+  ! il banco di prova; narrow_now e' vero mentre il secondo giro chiama q65b.
+  logical :: narrow_pass = .true.
+  logical :: narrow_now  = .false.
+
 contains
 
   subroutine qmap_set_runtime_params(rate_hz, nfft) bind(c, name='qmap_set_runtime_params')

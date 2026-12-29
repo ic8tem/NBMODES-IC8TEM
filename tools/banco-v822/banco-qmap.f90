@@ -7,11 +7,13 @@
 !   ROVESCIA 1 = I/Q rovesciato nel tempo, 2 = nel tempo senza invertire lo spettro
 !   Con la variabile BANCO_WAV=file.wav (12 kHz, 60 s) al posto dei segnali simulati si mette in banda la registrazione, 40 kHz sopra
 !   il bordo, col rumore di fondo della stessa densita' piu' SNR dB di rumore aggiunto (SNR = -99: niente rumore in piu')
+!   Con BANCO_STRETTE=1 si confronta il secondo giro di QMAP (larghezze strette) spento e acceso, a Bessel spenta; 0 = spento due volte
 !   LENTO 0 = senza limiti di tempo di qmapa, x = orologio di qmapa = CPU per x
 program banco_qmap
   use qmap_params, only: MAX_NSMAX, MAX_NFFT, qmap_set_runtime_params
   use prog_args, only: data_dir
   use q65, only: q65_bessel_mode
+  use qmap_params, only: narrow_pass
   implicit none
   integer, parameter :: FS=96000, NS=60*FS, NF=32768, MAXSIG=48, NHSYM_MAX=400
   real dd1,ss1,savg1,dd,ss,savg,fsel1,fselected
@@ -162,6 +164,13 @@ program banco_qmap
         q65_bessel_mode=iv
         call get_environment_variable("BANCO_AMB",arg,length=i)
         if(i.gt.0 .and. iv.eq.1) q65_bessel_mode=-1          !la scelta la legge il decoder da NBM_Q65_BESSEL, come nel QMAP vero
+        call get_environment_variable('BANCO_STRETTE',arg,length=i)
+        if(i.gt.0) then                                      !si confronta il secondo giro (voce 822, seguito) e non la Bessel
+           q65_bessel_mode=0
+           narrow_pass=iv.eq.1 .and. arg(1:1).ne.'0'           !0 = spento tutte e due le volte (controllo)
+        else
+           narrow_pass=.false.
+        endif
         ndecodes=0; nbessel=0
         nold=0; c=0.
         do is=1,nstage

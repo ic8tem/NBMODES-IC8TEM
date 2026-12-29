@@ -1,16 +1,16 @@
 # Voce 822 – La metrica di Bessel in QMAP: conviene?
 
-Richiesta di IC8TEM del 29/12: «valuta per l'inserimento in qmap della metrica di bessel». Studio per la 1.18, fatto sul codice della 1.17.0 (aaca4d23e). **Nessun programma è stato cambiato.**
+Richiesta di IC8TEM del 29/12: «valuta per l'inserimento in qmap della metrica di bessel». Studio per la 1.18, fatto sul codice della 1.17.0 (aaca4d23e). Lo studio non ha cambiato programmi; **il seguito dello stesso giorno sì: il secondo giro con le larghezze strette è scritto in QMAP (parte 9).**
 
 ## In breve
 
 - **Da sola non conviene.** In 60A e 60B aggiunge quasi niente. Nelle prove fatte come un EME vero a 1296 MHz e a 10 GHz aggiunge zero.
 - **Guadagna solo in 60C, 60D, 60E (e 30C, 30D) con segnali quasi fermi**, allargati al massimo di circa 4 Hz e con poca deriva: fino a 58 righe in più ogni 200 segnali al limite.
-- **Il motivo è un altro.** In quei sottomodi il decoder parte da una larghezza di circa 76 Hz e non prova mai quelle strette. La Bessel copre in parte questo buco.
+- **Il motivo è un altro.** In quei sottomodi il decoder nel giro normale prova solo due larghezze, 131 e 227 Hz (da 76 Hz solo col clic), e mai quelle strette. La Bessel copre in parte questo buco.
 - **Provare anche le larghezze strette rende di più**: arriva fino a 8-15 Hz di allargamento, costa quasi lo stesso tempo, e con quelle la Bessel aggiunge 0-2 righe ogni 200.
 - Righe false: zero, con e senza. Righe perse: zero su 3583 senza limiti di tempo. Su un PC lento con la banda affollata non è escluso che se ne perda qualcuna.
 
-**Consiglio:** non mettere la Bessel in QMAP e studiare le larghezze strette in una voce a parte.
+**Fatto:** niente Bessel in QMAP; al suo posto un secondo giro con le larghezze strette, che aggiunge righe senza toglierne. Misure nella parte 9.
 
 ## 1. Basta accenderla?
 
@@ -134,7 +134,7 @@ In `lib/q65_decode.f90` la prima larghezza provata è `ibwa` = 1 in A, 3 in B, 8
 
 Il tempo di CPU resta simile a oggi. Sulla registrazione vera a 10 GHz: 6 righe come oggi.
 
-**Non è pronta**, perché mancano:
+**Questa variante di prova non era pronta** (quella scritta davvero è nella parte 9), perché mancavano:
 
 - il confronto riga per riga: qui ho solo i totali, qualche riga di oggi potrebbe mancare. Cambiare `ibwa` sposta anche quali larghezze si provano, quindi va scritta come aggiunta dopo le prove di oggi;
 - righe false e PC lento;
@@ -155,7 +155,7 @@ Fatta da me, senza un secondo revisore.
 **DOVE POTREI SBAGLIARE**
 
 - L'allargamento vero a 432 e 1296 MHz può essere molto più piccolo di quello che ho usato, con antenne grandi o librazione bassa. In quel caso la Bessel in 60C servirebbe più di quanto dico.
-- Le larghezze strette potrebbero perdere righe di oggi o dare righe false: non l'ho controllato, e il vantaggio potrebbe ridursi quando saranno scritte come sola aggiunta.
+- Le larghezze strette potevano perdere righe di oggi o dare righe false: controllato dopo, vedi la parte 9.
 - Le perdite sul PC lento sono poche (7 contro 2): può essere caso o effetto vero. Il PC lento è simulato, non è una macchina da 4 GB.
 - I tempi sono presi con il PC carico: differenze di pochi punti percentuali non sono sicure.
 
@@ -166,4 +166,60 @@ Tutto in `tools/banco-v822/`:
 - `banco-qmap.f90`: il banco. Argomenti e variabili sono spiegati in testa al file.
 - `prove.txt`: i comandi usati. `risultati.txt`: i risultati.
 - `variante-soglie.patch` e `variante-larghezze.patch`: modifiche **solo di prova**, da applicare a una copia dei sorgenti, mai al programma.
+- `BANCO_STRETTE=1` confronta il secondo giro spento e acceso (liste 12-17); `BANCO_STRETTE=0` è il controllo, spento tutte e due le volte.
+- `fa3.sh`, `fa3s.sh`: compilazione del banco per il seguito; con `BANCO_LARGHE` usano copie di prova di `q65_decode.f90` che sono solo in `NBMODES-build\bench-v822`.
 - `fa.sh`, `giro.sh`, `giro2.sh`, `conti.js`: compilazione, esecuzione e conti. Usano i percorsi di questo PC e le librerie copiate in `NBMODES-build\bench-v822`.
+
+## 9. Seguito del 29/12: il secondo giro scritto in QMAP
+
+### Come funziona
+
+- QMAP fa prima **tutto** il lavoro di oggi. Solo dopo riprova i segnali trovati ma non letti, con tre larghezze strette: 15, 26 e 45 Hz.
+- Vale solo in 60C, 60D, 60E e 30C, 30D. In A e B le larghezze strette ci sono già.
+- Ogni segnale si riprova una volta al minuto, alla sua ultima chiamata.
+- Per iniziare un nuovo tentativo il limite è più severo di quello di oggi: 10 secondi invece di 16 a fine minuto, 6 invece di 10 a metà. Se le righe sono finite non parte.
+- Col clic parte solo se il giro normale non ha letto niente.
+- Nessuna casella e nessuna scritta nuova. Le righe hanno lo stesso formato, quindi NBMODES e LiveCQ non cambiano. MAP65 e NBMODES non lo usano.
+
+Codice: `qmapa.f90` (il giro), `q65_decode.f90` (le larghezze), poche righe in `q65b.f90`, `qmap_params.f90`, `map65_mmdec.f90` e `q65.f90`.
+
+### Righe in più e tempo (misurato, senza limiti di tempo)
+
+Tutte le passate di QMAP, 200 segnali per riga (120 in 60B), segnali nuovi rispetto alle tabelle di prima. CPU in secondi al minuto, con 40 segnali al minuto.
+
+| Modo | Allargamento e deriva | SNR | Prima | Dopo | Perse | CPU prima | CPU dopo |
+|---|---|---|---|---|---|---|---|
+| 60C | 1 Hz | −24 | 30 | 85 | 0 | 13,0 | 15,3 (+18%) |
+| 60C | 4 Hz, 2 Hz/min | −24 | 42 | 97 | 0 | 14,2 | 15,8 (+12%) |
+| 60C | 15 Hz, 6,6 Hz/min (1296 MHz) | −23 | 60 | 63 | 0 | 7,1 | 7,2 |
+| 60C | 15 Hz | −22 | 170 | 171 | 0 | 11,2 | 11,4 |
+| 60D | 10 Hz | −23 | 92 | 127 | 0 | 16,9 | 19,0 (+12%) |
+| 60D | 50 Hz (10 GHz) | −20 | 110 | 110 | 0 | 9,9 | 10,0 |
+| 60E | 100 Hz | −17 | 149 | 149 | 0 | 15,5 | 15,9 |
+| 30C | fermo | −22 | 44 | 107 | 0 | 6,5 | 8,2 (+27%) |
+| 60B | 4 Hz, 2,2 Hz/min | −24 | 67 | 67 | 0 | 9,8 | 9,8 |
+
+Con un solo segnale 60C: 1,37 → 1,41 s. Banda vuota: 0,97 → 0,98 s. Col clic (60C, 2 Hz, 15 prove): 6 → 7 lette, 0 perse.
+
+**Totale: 1725 segnali, 768 letti prima, 980 dopo, 0 persi.** Il totale dipende dai casi scelti: in EME a 1296 MHz e a 10 GHz il guadagno è quasi zero.
+
+### Righe false (misurato)
+
+**Zero in più** su 2385 candidati riprovati: 1919 di solo rumore con le soglie abbassate apposta (60C, 60D, 60E) e 466 di segnali rovesciati nel tempo. Quindi meno di circa 1 ogni 800. La registrazione vera a 10 GHz dà le stesse 6 righe VK7MO prima e dopo.
+
+### Costo peggiore e PC a 2 core
+
+- **Caso peggiore**, 50 candidati al minuto che non si leggono mai, senza limiti di tempo, una passata: 60C 13,4 → 18,7 s (+40%), 60D 19,8 → 33,5 (+69%), 60E 24,2 → 40,9 (+69%). È un caso costruito: con le soglie vere, in 10 minuti di banda vuota i candidati sono 4.
+- **I limiti di tempo lo fermano**: passati 10 secondi a fine minuto non parte nessun nuovo tentativo, quindi il minuto non si allunga oltre il limite di oggi.
+- **PC lento simulato** (tre volte più lento, 40 segnali al minuto, 600 segnali): 1 riga in più e 2 perse. Il controllo, spento tutte e due le volte, ne dà 2 in più e 3 perse: è la solita oscillazione dei limiti di tempo. La CPU resta uguale (8,3 e 8,3 s in 60C).
+- Quindi su un PC lento con la banda piena il secondo giro **quasi non parte**: non pesa, ma non aiuta. Aiuta quando i segnali sono pochi, e questo su un PC lento non l'ho misurato.
+
+### Prova automatica
+
+`test_qmap_narrow_pass`: 20 segnali 60D, uno forte e gli altri deboli. Con le librerie di prima fallisce (4 → 4), con quelle nuove passa (4 → 11). Controlla che ogni riga di prima resti, nello stesso ordine, senza righe false o doppie. Passano anche le altre 21 prove di QMAP, MAP65 e Q65. Il ctest completo non è stato fatto.
+
+### DOVE POTREI SBAGLIARE
+
+- Il guadagno è tutto su segnali finti. Non ho registrazioni vere di QMAP, e non so quanti segnali veri in 60C-60E siano così stretti.
+- Il «nessuna riga persa» vale per costruzione dentro il minuto. Se un PC è molto lento, il lavoro in più a fine minuto potrebbe ritardare l'inizio del minuto dopo: non provato su un PC vero a 2 core.
+- I tempi sono presi col PC carico per altre sessioni: contano le differenze, non i numeri assoluti.

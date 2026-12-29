@@ -1,0 +1,4 @@
+#!/bin/bash
+# fa3.sh: banco col secondo giro (q65_decode di prova che legge le larghezze da BANCO_LARGHE)
+cd /c/Users/IC8TEM/Documents/NBMODES-build/bench-v822; export PATH=/c/msys64/ucrt64/bin:$PATH; S=C:/Users/IC8TEM/Documents/NBMODES-IC8TEM/.claude/worktrees/v822-bessel-qmap-5d9214
+gfortran -fallow-argument-mismatch -std=legacy -O3 -funroll-loops -fno-second-underscore -ffree-line-length-none -I$S/lib -Jmod3 -Imod3 -o run/$1  var3/larghezze.f90 $S/lib/qra/q65/q65.f90 $S/lib/qra/q65/q65_loops.f90 $S/lib/spec64.f90 $S/lib/qra/q65/genq65.f90 ${2:-var3/q65_decode.f90} $S/lib/map65_mmdec.f90  $S/qmap/libqmap/qmap_params.f90 $S/qmap/libqmap/q65b.f90 $S/qmap/libqmap/q65c.f90 $S/qmap/libqmap/qmapa.f90 $S/tools/banco-v822/banco-qmap.f90  -Llib -lqmap_impl -lwsjt_fort_omp -lwsjt_cxx -lqcp -lwsjt_fort_omp -lwsjt_cxx -L../fftw-prefix/lib -lfftw3f_threads -lfftw3f -lfftw3 -lgomp -lstdc++ -lQt5Core -Wl,--stack,33554432
