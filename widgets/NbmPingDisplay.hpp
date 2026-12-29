@@ -7,6 +7,9 @@
 #define NBM_PING_DISPLAY_HPP
 
 #include "NbmPingDisplayKeys.hpp"   // IC8TEM-Claude (18/12, voce 491)
+#include <QSpinBox>
+#include <QPushButton>
+#include <QLabel>
 #include <functional>
 #include <QCheckBox>
 #include <QByteArray>
