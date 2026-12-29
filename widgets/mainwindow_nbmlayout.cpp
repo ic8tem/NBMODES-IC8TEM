@@ -22715,7 +22715,7 @@ void MainWindow::nbmHuntCollect (DecodedText const& d)
       m_nbmHuntPeriod = period;
       m_nbmHuntCands.clear ();
     }
-  if (d.isLowConfidence ()) return;
+  if (d.isLowConfidence () || nbmGridDoubtHolds (d)) return;   // voce 840
   auto const msg = d.message ().trimmed ();
   if (msg.startsWith (QStringLiteral ("CQ "))) {m_nbmHuntCands.push_back (d); return;}
   // 1/12: chi mi chiama (risposta al mio CQ: locatore o rapporto, non la chiusura di un QSO)

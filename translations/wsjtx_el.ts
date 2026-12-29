@@ -3914,6 +3914,14 @@ Error: %2 - %3</source>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>Το &lt;...&gt; μπορεί να είναι ο %1, που λήφθηκε ολόκληρος στα %2 Hz στις %3. Μόνο μια ένδειξη από τη συχνότητα: δεν χρησιμοποιείται ποτέ για κλήση ή καταγραφή.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>locator;</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ locator;: αυτός ο locator είναι μακριά από τη χώρα του διακριτικού, άρα η γραμμή είναι πιθανώς ψευδής αποκωδικοποίηση. Μόνο σημειώνεται, δεν αφαιρείται ποτέ: δεν μετρά ως νέο τετράγωνο, δεν στέλνεται στο PSK Reporter και τίποτα δεν απαντά αυτόματα. Μπορείτε να απαντήσετε με ένα κλικ. Αν ο σταθμός ακουστεί ξανά με τον ίδιο locator, το σημάδι φεύγει.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

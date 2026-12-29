@@ -1777,6 +1777,15 @@ add_test (NAME test_nbm_dxcc_alert COMMAND test_nbm_dxcc_alert)
 set_tests_properties (test_nbm_dxcc_alert PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+# IC8TEM-Claude (29/12, voce 840): locatore fuori dal paese del mittente
+add_executable (test_nbm_grid_country test_nbm_grid_country.cpp)
+target_compile_definitions (test_nbm_grid_country PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_grid_country wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_grid_country COMMAND test_nbm_grid_country)
+set_tests_properties (test_nbm_grid_country PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
 # IC8TEM-Claude (11/12, voce 34 seguito): stato DXCC da Club Log (JSON finto, cache, orari, unione col log) e
 # avvisi Telegram; la rete solo verso un server finto dentro la prova (127.0.0.1), credenziali inventate
 add_executable (test_nbm_clublog_dxcc test_nbm_clublog_dxcc.cpp

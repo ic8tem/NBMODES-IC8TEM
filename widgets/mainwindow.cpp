@@ -10603,7 +10603,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         } else {
           bProcessMsgNormally=true;
         }
-        if(bProcessMsgNormally) {
+        if(bProcessMsgNormally && !nbmGridDoubtHolds (decodedtext)) {   // voce 840
           QScopedValueRollback<bool> selectionContext {m_bDoubleClicked};
           m_bDoubleClicked=true;
           m_bAutoReply = true;
@@ -10920,9 +10920,25 @@ void MainWindow::pskPost (DecodedText const& decodedtext)
   pskPost (decodedtext, currentDecodeOperatingContext ());
 }
 
+// IC8TEM-Claude (29/12, voce 840, IC8TEM: «si potrebbe fare un controllo di congruenza della decodifica tra paese e
+// locatore?»): riga da non seguire da soli (risposta automatica, Caccia, Multi Answer). La stazione del QSO in corso
+// l'ha scelta l'operatore: per lei non vale
+bool MainWindow::nbmGridDoubtHolds (DecodedText const& line)
+{
+  QString call, grid;
+  line.deCallAndGrid (call, grid);
+  if (call.isEmpty () || grid.isEmpty ()
+      || (!m_hisCall.isEmpty () && Radio::base_callsign (call) == Radio::base_callsign (m_hisCall))) return false;
+  if (!decodeGridDoubt (line, m_mode, m_logBook)) return false;
+  LOG_INFO ("LOCATORE DUBBIO: " << line.string ().simplified ().toStdString () << ": " << grid.toStdString ()
+            << " non sta nel paese di " << call.toStdString () << ", niente risposta automatica");
+  return true;
+}
+
 void MainWindow::pskPost (DecodedText const& decodedtext,
                           DecodeOperatingContext const& context)
 {
+  if (decodeGridDoubt (decodedtext, context.mode, m_logBook)) return;   // voce 840: lo spot porterebbe il locatore falso
   auto const baseCall = Radio::base_callsign (context.myCall);
   if (context.diskData || !nbmSpotAllowed (context) || decodedtext.isLowConfidence ()   // voce 579
       || (decodedtext.string().contains(baseCall) && decodedtext.string().contains(m_config.my_grid().left(4)))) return; // prevent self-spotting when running multiple instances
@@ -22042,10 +22058,13 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
       decodedtext.deCallAndGrid (deCall, deGrid);
       m_nbmG7->request (deCall);
       // 1/12: locatori cambiati imparati dalle decodifiche (stazioni spostate, portatili)
+      // IC8TEM-Claude (29/12, voce 840): il locatore fuori dal paese vale come decodifica incerta, non si impara da solo
+      bool const gridDoubt = classification ? classification->gridDoubt : decodeGridDoubt (decodedtext, m_mode, m_logBook);
       if (!deGrid.isEmpty ())
-        m_nbmG7->observe (deCall, deGrid, decodedtext.string ().left (6).trimmed (), decodedtext.snr (), decodedtext.isLowConfidence ());
+        m_nbmG7->observe (deCall, deGrid, decodedtext.string ().left (6).trimmed (), decodedtext.snr (),
+                          decodedtext.isLowConfidence () || gridDoubt);
       // IC8TEM-Claude (8/12, Attivita' del mercoledi'): locatore sentito in aria, prima fonte del confronto
-      if (!deGrid.isEmpty () && !decodedtext.isLowConfidence ())
+      if (!deGrid.isEmpty () && !decodedtext.isLowConfidence () && !gridDoubt)
         nbm::locatorVote ().note (nbm::LocatorVote::Decode, deCall, deGrid);
     }
   auto const decision = decodeFilterDecision (decodedtext, filtered, classification);
@@ -22191,6 +22210,7 @@ void MainWindow::completeBestSP (quint64 backendRequest)
       // S+P in FT4 (deferCQSelection) saltava il controllo dei CQ diretti: un «CQ NA» o un «CQ DX» dal mio continente
       // poteva essere scelto e chiamato, mentre il W&P normale (updateRespondTarget) li scarta. Ora come il W&P.
       if (nbmDirectedCqNotForMe (message.message (), false)) return {};
+      if (facts.gridDoubt) return {};   // voce 840: locatore fuori dal paese
       if (nbmFilterSkipsCall (message, "Best S+P")) return {};   // voce 576: pillola «Wait and Pounce» dei Filtri
       if (ui->actionIgnoreIgnored->isChecked () && nbm_ignore_has (ignoreList, facts.sender)) return {};
       if (ui->actionIgnoreB4->isChecked () && !ui->cbBypass->isChecked ()
@@ -22431,6 +22451,7 @@ MainWindow::DecodeAlertSound MainWindow::selectDecodeAlertSound(bool alertsEnabl
 
 bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_right_display)
 {
+  if (nbmGridDoubtHolds (message)) return false;   // voce 840: solo il clic dell'operatore
   auto snapshot = qsoReactionSnapshot(Qt::NoModifier, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
   snapshot.doubleClicked = true;
   snapshot.quickCall = false;

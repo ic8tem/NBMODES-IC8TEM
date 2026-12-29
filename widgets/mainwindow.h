@@ -1531,6 +1531,7 @@ private:
   int m_nbmStatN {0};
   int m_nbmStatShown {0};
   // Caccia W&P+ (bozzetto approvato 30/11)
+  bool nbmGridDoubtHolds (DecodedText const& line);   // voce 840: locatore fuori dal paese, niente risposta automatica
   void nbmHuntCollect (DecodedText const&);
   // Multi Answer (M1, M2, M4) e W2 (auto-sequenza che segue chi risponde), mainwindow_multianswer.cpp
   struct NbmMaEntry

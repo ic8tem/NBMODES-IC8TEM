@@ -3884,6 +3884,14 @@ Hiba: %2 - %3</translation>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>A &lt;...&gt; lehet %1, amely teljesen bejött %2 Hz-en, ekkor: %3. Csak a frekvencia alapján adott tipp: hívásra vagy naplózásra soha nem használja a program.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokátor?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokátor?: ez a lokátor messze van a hívójel országától, ezért a sor valószínűleg hamis dekódolás. Csak megjelöljük, soha nem töröljük: nem számít új négyzetnek, nem kerül a PSK Reporterre, és semmi sem válaszol rá automatikusan. Kattintással így is válaszolhat. Ha az állomás újra hallható ugyanazzal a lokátorral, a jelölés eltűnik.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

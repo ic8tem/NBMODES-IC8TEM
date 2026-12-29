@@ -1255,6 +1255,18 @@ Nelle prove ha trovato in FT8 3 righe in più su 50 periodi (CPU circa +4%), in 
 
 Con il mouse sopra il segno **⚠** in Attività di banda, un fumetto spiega perché la riga è dubbia: in FT8/FT4 il controllo delle decodifiche false la giudica probabilmente falsa; nei modi meteor scatter a testo una riga con meno di due nominativi spesso è rumore. La riga viene solo segnata, mai tolta.
 
+**«⚠ locatore?» (dalla 1.18.0, voce 840).** In FT8 e FT4 NBMODES controlla che il locatore stia nel paese del nominativo, o
+nelle zone vicine. Se è lontano, per esempio «IZ7NLJ DG1DBO R PB21» (un tedesco in Antartide), accanto al paese compare
+**⚠ locatore?**: quasi sempre è una decodifica falsa. La riga resta al suo posto, ma:
+
+- non prende il colore di «quadrato nuovo»;
+- non va a PSK Reporter;
+- Multi Answer, Wait and Pounce e le risposte automatiche non la seguono. Con un clic puoi rispondere comunque.
+
+Se la stazione si risente in un altro periodo con lo stesso locatore, il segno sparisce: è il caso di chi trasmette dall'estero
+senza /P. I nominativi con la barra (/P, /MM, EA8/…) e i paesi con poche stazioni conosciute non si giudicano. Un locatore
+sbagliato ma dentro il paese giusto non si può scoprire.
+
 Descrizione completa nel capitolo **Decodifica**.
 
 ## Wait and Pounce: attesa del DX e filtri
@@ -3667,6 +3679,7 @@ Altri segni che puoi trovare sulla riga:
 | sottolineato giallo | quella stazione ti ha ricevuto (PSK Reporter) |
 | testo grigio con **?** | decodifica incerta (AP con «?» o motore sensibile) |
 | testo grigio con **⚠** | decodifica dubbia; passa sopra il ⚠ col mouse per il fumetto |
+| **⚠ locatore?** | FT8/FT4: il locatore è lontano dal paese del nominativo (dalla 1.18.0) |
 | **(L)** | riga della fase tardiva |
 | **d** a fine riga | recuperata col drift |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | decodifica a priori confermata o mostrata a mano (vedi «Decodifiche a priori») |

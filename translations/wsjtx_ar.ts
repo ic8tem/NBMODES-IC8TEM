@@ -3918,6 +3918,14 @@ Error: %2 - %3</source>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>قد يكون &lt;...&gt; هو %1، الذي سُمع كاملًا على %2 Hz في %3. مجرد تلميح من التردد: لا يُستخدم أبدًا للنداء أو التسجيل.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>المحدد؟</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ المحدد؟: هذا المحدد بعيد عن بلد علامة النداء، لذا فالسطر على الأرجح فك ترميز خاطئ. يُعلَّم فقط ولا يُحذف أبدًا: لا يُحسب مربعًا جديدًا، ولا يُرسل إلى PSK Reporter، ولا يُرد عليه تلقائيًا. يمكنك الرد بنقرة. إذا سُمعت المحطة مرة أخرى بالمحدد نفسه تختفي العلامة.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

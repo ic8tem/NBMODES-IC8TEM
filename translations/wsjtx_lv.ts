@@ -3922,6 +3922,14 @@ Kļūda: %2 - %3</translation>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; varētu būt %1, pilnībā uztverts %2 Hz plkst. %3. Tikai mājiens pēc frekvences: to nekad neizmanto izsaukšanai vai ierakstīšanai žurnālā.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokators?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokators?: šis lokators ir tālu no izsaukuma signāla valsts, tāpēc rinda, visticamāk, ir kļūdaina dekodēšana. Tā tiek tikai atzīmēta, nekad netiek noņemta: tā neskaitās kā jauns kvadrāts, netiek sūtīta uz PSK Reporter, un nekas uz to neatbild automātiski. Ar klikšķi joprojām varat atbildēt. Ja staciju dzird atkal ar to pašu lokatoru, atzīme pazūd.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

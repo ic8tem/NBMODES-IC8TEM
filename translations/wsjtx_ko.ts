@@ -3913,6 +3913,14 @@ Error: %2 - %3</source>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt;는 %1일 수 있습니다. %2 Hz에서 %3에 전체를 수신했습니다. 주파수에 따른 추정일 뿐이며, 호출이나 로그 기록에는 절대 사용하지 않습니다.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>로케이터?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ 로케이터?: 이 로케이터는 호출부호의 국가에서 멀리 떨어져 있으므로 이 줄은 아마 잘못된 디코드입니다. 표시만 하고 절대 삭제하지 않습니다. 새 그리드로 세지 않고, PSK Reporter로 보내지 않으며, 자동으로 응답하지 않습니다. 클릭하면 그래도 응답할 수 있습니다. 같은 로케이터로 다시 들리면 표시가 사라집니다.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

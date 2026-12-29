@@ -3914,6 +3914,14 @@ Error: %2 - %3</source>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; עשוי להיות %1, שנקלט במלואו ב-%2 Hz בשעה %3. רק רמז לפי התדר: לעולם לא משמש לקריאה או לרישום ביומן.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>לוקטור?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ לוקטור?: לוקטור זה רחוק ממדינת אות הקריאה, ולכן השורה היא כנראה פענוח שגוי. היא רק מסומנת ולעולם אינה מוסרת: אינה נחשבת כריבוע חדש, אינה נשלחת ל-PSK Reporter ודבר אינו עונה לה אוטומטית. עדיין אפשר לענות בלחיצה. אם התחנה נשמעת שוב עם אותו לוקטור, הסימון נעלם.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

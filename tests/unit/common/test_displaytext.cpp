@@ -1785,6 +1785,24 @@ private slots:
     QVERIFY (!facts.workedOnBand);
   }
 
+  // voce 840: locatore fuori dal paese, segno accanto al paese; la riga resta e non e' grigia
+  void gridDoubtMark ()
+  {
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    nbm::gridcountry::heard ().clear ();
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~ CQ TA2ABC PB21"}, "W1AAA", "FT8", true, logbook, "20m"));
+    QVERIFY2 (display.toPlainText ().contains ("locator?"), qPrintable (display.toPlainText ()));
+    QVERIFY (display.toPlainText ().contains ("CQ TA2ABC PB21"));
+    display.clear ();
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~ CQ TA2ABC KN40"}, "W1AAA", "FT8", true, logbook, "20m"));
+    QVERIFY (!display.toPlainText ().contains ("locator?"));
+    nbm::gridcountry::heard ().clear ();
+  }
+
   void initTestCase ()
   {
     register_types ();

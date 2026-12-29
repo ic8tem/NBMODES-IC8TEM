@@ -233,6 +233,9 @@ void MainWindow::nbmMaCollect (DecodedText const& line, bool stale)
     }
   if (m_nbmMaIgnored.contains (Radio::base_callsign (sender))) return;   // tolto dall'operatore (tasto destro)
   if (w.size () >= 3 && isSignoff (w[2])) return;   // chi chiude un QSO non va seguito ne' messo in coda
+  // IC8TEM-Claude (29/12, voce 840): «IC8TEM JI0WLI JL08»: locatore fuori dal paese, non si mette in coda ne' si segue da
+  // soli; il clic dell'operatore vale come sempre
+  if (nbmGridDoubtHolds (d)) return;
   if (!stale) m_nbmMaToMe.insert (sender, d.string ());
   if (!m_nbmMaOn) return;
   // in coda: chi mi chiama (locatore o rapporto), con le novita' e la distanza

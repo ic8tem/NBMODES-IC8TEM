@@ -852,6 +852,15 @@ bool DisplayText::viewportEvent (QEvent * e)
           else if (st & 128)
             warn = tr ("⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two "
                        "callsigns is often noise. It is only marked, never removed: check it before answering.");
+          // voce 840: puo' stare insieme al segno della N2
+          if (st & 256)
+            {
+              if (!warn.isEmpty ()) warn += QStringLiteral ("\n\n");
+              warn += tr ("⚠ locator?: this locator is far from the country of the callsign, so the line is probably a "
+                          "false decode. It is only marked, never removed: it does not count as a new grid, it is not "
+                          "sent to PSK Reporter and nothing answers it automatically. You can still answer with a "
+                          "click. If the station is heard again with the same locator, the mark goes away.");
+            }
         }
       // IC8TEM-Claude (28/12, voce 799, idea vista in Signal DX di K9CJS): sopra un mittente «<...>» il fumetto dice chi c'e' forse
       // dietro (NbmHashGuess.hpp). Solo testo del fumetto: riga, DX Call, messaggi e log non cambiano
@@ -2184,6 +2193,15 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       }
   }
 
+  // IC8TEM-Claude (29/12, voce 840, IC8TEM: «Sì, falla»): locatore fuori dal paese del mittente («IZ7NLJ DG1DBO R PB21»,
+  // un tedesco in Antartide): segno accanto al paese. La riga resta, col suo colore; il fumetto spiega il segno
+  if (facts.gridDoubt)
+    {
+      message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ')
+        + QStringLiteral ("⚠ ") + tr ("locator?");
+      nbmMark |= 256;
+      nbmDoubtRow = true;   // il grassetto dei Ricercati resta alle righe sicure
+    }
   bool nbmLotwDot {false};
   // NBMODES (C8, C9): sottolineatura gialla per chi mi ha ricevuto su PSKReporter e
   // segno LoTW a fine riga (facoltativo)

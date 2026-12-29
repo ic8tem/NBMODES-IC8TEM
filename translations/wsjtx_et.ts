@@ -3935,6 +3935,14 @@ Viga: %2 - %3</translation>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; võib olla %1, mis võeti tervikuna vastu sagedusel %2 Hz kell %3. Ainult vihje sageduse põhjal: seda ei kasutata kunagi kutsumiseks ega logimiseks.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokaator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokaator?: see lokaator on kutsungi riigist kaugel, seega on rida tõenäoliselt vale dekodeering. See ainult märgitakse, mitte kunagi ei eemaldata: seda ei loeta uueks ruuduks, seda ei saadeta PSK Reporterisse ja miski ei vasta sellele automaatselt. Klõpsuga saab siiski vastata. Kui jaama kuuldakse uuesti sama lokaatoriga, märk kaob.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

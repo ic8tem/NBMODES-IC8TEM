@@ -3934,6 +3934,14 @@ Erro: %2 - %3</translation>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; pode ser %1, recebido por inteiro em %2 Hz às %3. É apenas uma pista pela frequência: nunca é usada para chamar nem para registar.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>locator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ locator?: este locator está longe do país do indicativo, por isso a linha é provavelmente uma descodificação falsa. É apenas assinalada, nunca removida: não conta como quadrícula nova, não é enviada para o PSK Reporter e nada lhe responde automaticamente. Pode responder na mesma com um clique. Se a estação voltar a ser ouvida com o mesmo locator, o sinal desaparece.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

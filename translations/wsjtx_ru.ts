@@ -3913,6 +3913,14 @@ Error: %2 - %3</source>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; может быть %1, принятым полностью на %2 Hz в %3. Это лишь подсказка по частоте: она никогда не используется для вызова или записи в журнал.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>локатор?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ локатор?: этот локатор далеко от страны позывного, поэтому строка, вероятно, ложное декодирование. Она только помечается и никогда не удаляется: не считается новым квадратом, не отправляется в PSK Reporter, и автоматически на неё ничто не отвечает. Ответить можно щелчком. Если станция снова слышна с тем же локатором, пометка исчезает.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

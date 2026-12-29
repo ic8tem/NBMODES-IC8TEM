@@ -3919,6 +3919,14 @@ Błąd: %2 - %3</translation>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; to być może %1, odebrany w całości na %2 Hz o %3. To tylko wskazówka na podstawie częstotliwości: nigdy nie służy do wołania ani do wpisu w logu.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokator?: ten lokator jest daleko od kraju znaku, więc wiersz jest prawdopodobnie fałszywym dekodowaniem. Jest tylko oznaczany, nigdy usuwany: nie liczy się jako nowy kwadrat, nie jest wysyłany do PSK Reporter i nic nie odpowiada na niego automatycznie. Nadal możesz odpowiedzieć kliknięciem. Jeśli stacja zostanie usłyszana ponownie z tym samym lokatorem, znak znika.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

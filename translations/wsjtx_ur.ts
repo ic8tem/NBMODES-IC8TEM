@@ -3914,6 +3914,14 @@ Error: %2 - %3</source>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; شاید %1 ہے، جو %2 Hz پر %3 بجے پورا سنا گیا تھا۔ یہ فریکوئنسی سے محض ایک اشارہ ہے: اسے کال کرنے یا لاگ کرنے کے لیے کبھی استعمال نہیں کیا جاتا۔</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>لوکیٹر؟</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ لوکیٹر؟: یہ لوکیٹر کال سائن کے ملک سے دور ہے، اس لیے یہ سطر غالباً غلط ڈیکوڈ ہے۔ اسے صرف نشان زد کیا جاتا ہے، کبھی ہٹایا نہیں جاتا: یہ نیا گرڈ شمار نہیں ہوتا، PSK Reporter کو نہیں بھیجا جاتا اور کوئی اس کا خودکار جواب نہیں دیتا۔ آپ کلک سے پھر بھی جواب دے سکتے ہیں۔ اگر اسٹیشن اسی لوکیٹر کے ساتھ دوبارہ سنائی دے تو نشان ہٹ جاتا ہے۔</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

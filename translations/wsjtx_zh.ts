@@ -3925,6 +3925,14 @@ Error: %2 - %3</source>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; 可能是 %1，曾于 %3 在 %2 Hz 完整收到。这只是根据频率的提示：绝不用于呼叫或记录日志。</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>网格?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ 网格?: 该网格与呼号所属国家相距很远，因此这一行很可能是错误解码。只做标记，从不删除：不算新网格，不发送到 PSK Reporter，也不会自动应答。您仍可单击应答。如果再次以相同网格听到该电台，标记就会消失。</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

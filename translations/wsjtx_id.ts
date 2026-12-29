@@ -3913,6 +3913,14 @@ Kesalahan: %2 - %3</translation>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; mungkin %1, yang diterima lengkap pada %2 Hz pukul %3. Hanya petunjuk dari frekuensi: tidak pernah dipakai untuk memanggil atau mencatat log.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokator?: lokator ini jauh dari negara tanda panggilan, jadi baris ini kemungkinan dekode palsu. Baris hanya ditandai, tidak pernah dihapus: tidak dihitung sebagai grid baru, tidak dikirim ke PSK Reporter dan tidak ada yang menjawabnya secara otomatis. Anda tetap dapat menjawab dengan klik. Jika stasiun terdengar lagi dengan lokator yang sama, tandanya hilang.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

@@ -3935,6 +3935,14 @@ Pogreška: %2 - %3</translation>
         <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
         <translation>&lt;...&gt; bi mogao biti %1, primljen u cijelosti na %2 Hz u %3. Samo naznaka prema frekvenciji: nikad se ne koristi za pozivanje ni za upis u dnevnik.</translation>
     </message>
+    <message>
+        <source>locator?</source>
+        <translation>lokator?</translation>
+    </message>
+    <message>
+        <source>⚠ locator?: this locator is far from the country of the callsign, so the line is probably a false decode. It is only marked, never removed: it does not count as a new grid, it is not sent to PSK Reporter and nothing answers it automatically. You can still answer with a click. If the station is heard again with the same locator, the mark goes away.</source>
+        <translation>⚠ lokator?: ovaj je lokator daleko od zemlje pozivne oznake, pa je redak vjerojatno lažno dekodiranje. Samo se označava, nikad se ne uklanja: ne broji se kao novi kvadrat, ne šalje se na PSK Reporter i ništa ne odgovara automatski. I dalje možete odgovoriti klikom. Ako se postaja ponovno čuje s istim lokatorom, oznaka nestaje.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>

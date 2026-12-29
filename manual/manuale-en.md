@@ -858,6 +858,18 @@ In the tests it found 3 more lines in 50 periods in FT8 (CPU about +4%), and abo
 
 With the mouse over the **⚠** sign in Band Activity, a tooltip explains why the line is doubtful: in FT8/FT4 the false-decode check judges it probably false; in the text-based meteor scatter modes a line with fewer than two callsigns is often noise. The line is only marked, never removed.
 
+**«⚠ locator?» (from 1.18.0, item 840).** In FT8 and FT4 NBMODES checks that the locator lies in the country of the callsign, or
+in the areas next to it. If it is far away, for example «IZ7NLJ DG1DBO R PB21» (a German in Antarctica), **⚠ locator?** appears
+next to the country: it is almost always a false decode. The line stays where it is, but:
+
+- it does not get the «new grid» colour;
+- it is not sent to PSK Reporter;
+- Multi Answer, Wait and Pounce and the automatic replies do not follow it. You can still answer with a click.
+
+If the station is heard again in another period with the same locator, the mark goes away: this is the case of stations operating
+abroad without /P. Callsigns with a slash (/P, /MM, EA8/…) and countries with few known stations are not judged. A wrong locator
+inside the right country cannot be found.
+
 Full description in the **Decoding** chapter.
 
 ## Wait and Pounce: waiting for the DX and filters
@@ -3242,6 +3254,7 @@ Other marks you may find on the line:
 | yellow underline | that station has copied you (PSK Reporter) |
 | grey text with **?** | uncertain decode (AP with «?» or sensitive engine) |
 | grey text with **⚠** | doubtful decode; hover the mouse over the ⚠ for the tooltip |
+| **⚠ locator?** | FT8/FT4: the locator is far from the country of the callsign (from 1.18.0) |
 | **(L)** | late phase line |
 | **d** at the end of the line | recovered with drift recovery |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | a-priori decode confirmed or shown by hand (see «A-priori decodes») |
