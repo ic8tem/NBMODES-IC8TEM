@@ -201,8 +201,9 @@ fai_deb () {
   deps=$(cd "$LAVORO/shlib"; elf "$d" | grep -v /riserva/ | tr '\n' '\0' \
     | xargs -0 dpkg-shlibdeps -O -l"$d/$OPT/lib" --ignore-missing-info 2> avvisi | sed -n 's/^shlibs:Depends=//p') || true
   [ -n "$deps" ] || { cat "$LAVORO/shlib/avvisi" >&2; errore "dpkg-shlibdeps non ha dato dipendenze"; }
-  # JACK c'e' gia' di riserva
-  deps=$(printf '%s' "$deps" | sed -E 's/(^|, )libjack-[^,]*//; s/^, //')
+  # JACK c'e' gia' di riserva. Qt e' dentro il pacchetto (controllato sopra), ma i suoi plugin portano la richiesta della Qt di
+  # Ubuntu (qtbase-abi-5-15-3): su Debian non c'e' e il pacchetto non si installava (29/12, prova su GitHub)
+  deps=$(printf '%s' "$deps" | sed 's/, */\n/g' | grep -vE '^(libjack-|libqt5|qtbase-abi)' | paste -sd, | sed 's/,/, /g')
   # una versione di prova viene prima di quella vera
   cat > "$d/DEBIAN/control" <<EOF
 Package: nbmodes-ic8tem
