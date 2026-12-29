@@ -1,6 +1,7 @@
 program test_msk_spectrum_edges
   use msk_spectrum, only: msk_clip_spectrum_window,msk_peak_offset
   use packjt77, only: MAXRECENT
+  use nbm_mskmobile, only: nbm_msk_frames
   use, intrinsic :: iso_fortran_env, only: real64
   use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan,ieee_value
   implicit none
@@ -229,6 +230,7 @@ contains
     character(len=37) :: message
     complex, allocatable :: c40(:),c144(:)
     complex :: ct(NSPM144)
+    type(nbm_msk_frames), save :: frames
     integer :: navg,nhasharray(MAXRECENT,MAXRECENT),nsuccess
     logical(kind=1) :: bswl
     real :: fret,nan_value,softbits(144),tret
@@ -243,7 +245,7 @@ contains
 
     nsuccess=-1
     call msk144spd(c144,1,50,nsuccess,message,1500.0,fret,tret,navg,ct, &
-         softbits)
+         softbits,frames)
     call assert_true(nsuccess.eq.0 .and. len_trim(message).eq.0, &
          'short MSK144 input returns no decode')
 
@@ -255,7 +257,7 @@ contains
 
     nsuccess=-1
     call msk144spd(c144,N144,50,nsuccess,message,1500.0,fret,tret,navg,ct, &
-         softbits)
+         softbits,frames)
     call assert_true(nsuccess.eq.0 .and. len_trim(message).eq.0, &
          'oversized MSK144 input returns no decode within metric bounds')
 
@@ -267,7 +269,7 @@ contains
 
     nsuccess=-1
     call msk144spd(c144,N144,-1,nsuccess,message,1500.0,fret,tret,navg,ct, &
-         softbits)
+         softbits,frames)
     call assert_true(nsuccess.eq.0 .and. len_trim(message).eq.0, &
          'reversed MSK144 windows return no decode')
 
@@ -279,7 +281,7 @@ contains
 
     nsuccess=-1
     call msk144spd(c144,N144,huge(0),nsuccess,message,1500.0,fret,tret,navg, &
-         ct,softbits)
+         ct,softbits,frames)
     call assert_true(nsuccess.eq.0 .and. len_trim(message).eq.0, &
          'extreme MSK144 tolerance returns no decode without overflow')
 
@@ -291,7 +293,7 @@ contains
 
     nsuccess=-1
     call msk144spd(c144,N144,50,nsuccess,message,huge(1.0),fret,tret,navg, &
-         ct,softbits)
+         ct,softbits,frames)
     call assert_true(nsuccess.eq.0 .and. len_trim(message).eq.0, &
          'out-of-range MSK144 frequency returns no decode')
 

@@ -15930,116 +15930,16 @@ Sursa a fost deschisă doar pentru citire.</translation>
         <translation>Comandă (ex. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: setări</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>gazdă:port, ex. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Adaugă server…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Adaugă server</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>gazdă:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Salvat doar în keychain-ul sistemului, niciodată în fișierul de setări.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Nu s-a găsit niciun portofel de chei (keychain) al sistemului: parola se folosește doar în această sesiune și nu se scrie în fișierul de setări.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>în keychain-ul sistemului</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>doar această sesiune (nesalvat)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>indicativul profilului folosit</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Numărul de după indicativ, de ex. 2 pentru %1. Este necesar numai dacă alt program folosește același indicativ pe acest cluster.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Parolă</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Comenzi la pornire</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>reconectare automată</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>server de rezervă dacă primul nu răspunde</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Activează spotarea DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Adaugă „Spot pe DXSummit…” în meniul de clic dreapta al decodărilor. Un spot este trimis la dxsummit.fi doar după ce îl confirmi.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Testează conexiunea</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>se testează…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 răspunsuri</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20128,10 +20028,6 @@ Stațiile care te cheamă, DX-ul curent, coada de vânătoare, apelul automat al
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>neconectat, NBMODES reîncearcă singur; între timp sublinierile galbene vin doar de la PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>După două încercări nereușite pe primul server se folosește cel de rezervă. Primul server e reîncercat la fiecare 15 minute, niciodată în timpul transmisiei.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41362,6 +41258,125 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: setări</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>gazdă:port, ex. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Adaugă server…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Adaugă server</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>gazdă:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>indicativul profilului folosit</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Salvat doar în keychain-ul sistemului, niciodată în fișierul de setări.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Nu s-a găsit niciun portofel de chei (keychain) al sistemului: parola se folosește doar în această sesiune și nu se scrie în fișierul de setări.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>în keychain-ul sistemului</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>doar această sesiune (nesalvat)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Parolă</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Comenzi la pornire</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>reconectare automată</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>server de rezervă dacă primul nu răspunde</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>După două încercări nereușite pe primul server se folosește cel de rezervă. Primul server e reîncercat la fiecare 15 minute, niciodată în timpul transmisiei.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automat pentru fiecare QSO înregistrat</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Când un QSO este înregistrat în log, stația lucrată este anunțată pe DX cluster cu indicativul dvs.: o vede toată lumea. Numai cât timp clusterul este conectat și o singură dată pentru aceeași stație și bandă.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Activează spotarea DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Adaugă „Spot pe DXSummit…” în meniul de clic dreapta al decodărilor. Un spot este trimis la dxsummit.fi doar după ce îl confirmi.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Testează conexiunea</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvare</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nesetat</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Numărul de după indicativ, de ex. 2 pentru %1. Este necesar numai dacă alt program folosește același indicativ pe acest cluster.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>se testează…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 răspunsuri</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41414,6 +41429,18 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
     <message>
         <source>Connect</source>
         <translation>Conectează</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Setări</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Font…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Fontul textului din cluster</translation>
     </message>
 </context>
 <context>

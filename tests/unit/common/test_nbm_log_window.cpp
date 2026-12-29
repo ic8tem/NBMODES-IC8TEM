@@ -3,6 +3,7 @@
 // alla prima modifica, e dopo una scrittura non riuscita la selezione indicava altri QSO
 #include <QtTest>
 #include <QApplication>
+#include <QHeaderView>
 #include <QLockFile>
 #include <QMessageBox>
 #include <QPushButton>
@@ -13,6 +14,7 @@
 
 #include "widgets/NbmLogWindow.hpp"
 #include "widgets/NbmLogBook.hpp"
+#include "widgets/NbmLogOrder.hpp"
 
 // quella vera sta in WorkedBefore.cpp, che si porta dietro mezzo programma: qui l'azzeramento fittizio non serve
 namespace nbm {QDateTime parseLogResetUtc (QString const&) {return {};}}
@@ -164,6 +166,62 @@ private Q_SLOTS:
   }
 #endif
 
+  // IC8TEM-Claude (29/12, voce 837, IC8FAX: «messa in ordine del log per data e ora»)
+  void orderedByDateAndTime ()
+  {
+    auto rec = [] (char const * call, char const * date, char const * on, char const * off) {
+        return QStringLiteral ("<CALL:%1>%2 <QSO_DATE:8>%3 <TIME_ON:%4>%5 <TIME_OFF:%6>%7 <MODE:3>FT8 <EOR>\n")
+          .arg (qstrlen (call)).arg (call, date).arg (qstrlen (on)).arg (on).arg (qstrlen (off)).arg (off).toUtf8 ();
+      };
+    QByteArray const file = "prova\n<EOH>\n" + rec ("A1A", "20261228", "140015", "140215") + rec ("B1B", "20261228", "2359", "0002")
+      + rec ("C1C", "20261229", "152000", "152100") + rec ("D1D", "20261229", "184645", "184747")
+      + rec ("E1E", "20261227", "230000", "230100") + rec ("F1F", "20261229", "0905", "0906") + rec ("G1G", "20261229", "184645", "184700");
+    {
+      QFile f {path_};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write (file);
+    }
+    QSettings s {dir_.filePath ("s.ini"), QSettings::IniFormat};
+    nbm::LogWindow w {path_, &s, {}};
+    auto * t = w.findChild<QTableWidget *> ();
+    auto calls = [t] {
+        QString out;
+        for (int r = 0; r < t->rowCount (); ++r) out += t->item (r, 3)->text ().left (1);
+        return out;
+      };
+    // di serie il piu' recente in alto, ore comprese; a pari ora prima l'ultimo scritto nel file
+    QCOMPARE (calls (), QStringLiteral ("GDCFBAE"));
+    w.show ();
+    auto click = [t] (int column) {
+        auto * h = t->horizontalHeader ();
+        QTest::mouseClick (h->viewport (), Qt::LeftButton, {}, {h->sectionViewportPosition (column) + 8, h->height () / 2});
+      };
+    click (0);
+    QCOMPARE (calls (), QStringLiteral ("EABFCDG"));      // Data, l'altro verso: data e ora salgono insieme
+    click (1);
+    auto const start = calls ();
+    QVERIFY2 (start == "EABFCDG" || start == "GDCFBAE", qPrintable (start));    // Inizio: mai i giorni mescolati
+    click (1);
+    QCOMPARE (calls (), QString (start == "EABFCDG" ? "GDCFBAE" : "EABFCDG"));
+    t->sortItems (2, Qt::DescendingOrder);
+    QCOMPARE (calls (), QStringLiteral ("DGCFBAE"));      // Fine: 23:59-00:02 finisce il giorno dopo
+    // la riga scelta e' sempre quella giusta e il resto del file resta nel suo ordine
+    erase (w, {"C1C"});
+    QFile f {path_};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    QString left;
+    for (auto const& r : nbm::logbook::parse (QString::fromUtf8 (f.readAll ())).records) left += callOf (r).left (1);
+    QCOMPARE (left, QStringLiteral ("ABDEFG"));
+    // casi storti: senza data in fondo, data di fine scritta, ora a 4 cifre
+    QCOMPARE (nbm::logorder::when ({}, "1200"), 0LL);
+    QCOMPARE (nbm::logorder::when ("2026xx29", "1200"), 0LL);
+    QCOMPARE (nbm::logorder::when ("20261229", "0905"), 20261229090500LL);
+    QCOMPARE (nbm::logorder::end ("20261231", "2359", {}, "0002"), 20270101000200LL);
+    QCOMPARE (nbm::logorder::end ("20261229", "1000", "20261230", "0900"), 20261230090000LL);
+    QCOMPARE (nbm::logorder::end ("20261229", "1000", {}, {}), 20261229100000LL);
+    QCOMPARE (nbm::logorder::end ("20261229", "140015", {}, "1400"), 20261229140000LL);   // stesso minuto, non il giorno dopo
+  }
+
   // IC8TEM-Claude (16/12, voce 447 A1): misura, solo con NBM_MISURE=1 (prima e dopo, su 2 core). Log di 10.000 QSO,
   // finestra aperta, un QSO in piu' e la rilettura che fa il programma dopo il log (refreshIfIdle)
   void misura447 ()
@@ -198,6 +256,14 @@ private Q_SLOTS:
       }
     std::sort (ms.begin (), ms.end ());
     qInfo ("misura447 log: rilettura dopo un QSO, mediana %lld ms (min %lld, max %lld)", ms[2], ms.first (), ms.last ());
+    auto * table = w.findChild<QTableWidget *> ();
+    for (int c : {0, 3})   // voce 837: la colonna Data (numeri) accanto a Nominativo (testo, come prima)
+      {
+        t.restart ();
+        table->sortItems (c, Qt::AscendingOrder);
+        table->sortItems (c, Qt::DescendingOrder);
+        qInfo ("misura837 log: due ordinamenti sulla colonna %d, %lld ms", c, t.elapsed ());
+      }
     QCOMPARE (w.findChild<QTableWidget *> ()->rowCount (), 10005);
   }
 };

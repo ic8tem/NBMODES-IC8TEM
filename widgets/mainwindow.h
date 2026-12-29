@@ -198,6 +198,7 @@ namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (1
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck; class ClockPopup;}   // IC8TEM-Claude (9/12, voce 2; popup 17/12)
 namespace nbm {namespace udplog {struct Qso;}}    // voce 789
+namespace nbm {namespace autospot {struct Qso;}}  // voce 838
 namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
 namespace nbm {namespace fullprof {enum class Busy;}}   // IC8TEM-Claude (22/12, voce 650)
 namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
@@ -2316,7 +2317,8 @@ private:
   void nbmLiveCqWindow ();     // voce 824: mainwindow_v824.cpp
   void nbmTelnetWindow ();     // IC8TEM-Claude (16/12, voce 409): mainwindow_nbm409.cpp
   void nbmAirDataWindow ();    // voce 409: scambio dati con adsb.fi, VHF e Superiori, OpenSky
-  void nbmClusterSettings ();
+  void nbmClusterSettings ();   // voce 839: le impostazioni stanno nella finestra Telnet (mainwindow_nbm409.cpp)
+  void nbmAutoSpot (nbm::autospot::Qso q);   // voce 838: mainwindow_v838.cpp
   // #8 chat KST (ON4KST)
   nbm::KstChat * m_nbmKst {nullptr};
   QPointer<nbm::KstDialog> m_nbmKstWin;
@@ -2564,7 +2566,8 @@ private:
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
   nbm::fsk441rx::PeriodPolicy m_nbmFskTr;   // IC8TEM-Claude (10/12, voce 110): periodo T/R FSK441 (15/30 s)
-  void nbmFastDecodeLine (QString message, char source = 0);   // source 'W'/'M' = doppia passata MSK144
+  void nbmMobileLine (QString const& line, bool picked);   // voce 828: riga della fase mobile di MSK144, si mostra dopo un'attesa
+  void nbmFastDecodeLine (QString message, char source = 0, bool mobile = false);   // source 'W'/'M' = doppia passata MSK144
   bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
   // IC8TEM-Claude (6/12, voce 9c): decoder MSK144 scelti (NBM/Msk144Decoders: auto, both, wsjtx, mshv) e misura
   bool m_nbmMsk144MshvOnly {false};  // solo MSHV: il decoder in tempo reale di WSJT-X non gira
@@ -2602,7 +2605,7 @@ private:
   void nbmSetEmeView (bool on, bool byOperator);
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
-  struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src;};
+  struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src; bool mobile {false};};
   QList<NbmDualPing> m_nbmDualBuf;
   QString m_nbmDualUtc;
   QList<NbmDualPing> m_nbmDualShown;   // IC8TEM-Claude (7/12): righe (W) gia' mostrate, per il segno (WM)

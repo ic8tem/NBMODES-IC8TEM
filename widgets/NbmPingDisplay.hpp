@@ -7,6 +7,9 @@
 #define NBM_PING_DISPLAY_HPP
 
 #include "NbmPingDisplayKeys.hpp"   // IC8TEM-Claude (18/12, voce 491)
+#include <QSpinBox>
+#include <QPushButton>
+#include <QLabel>
 #include <functional>
 #include <QCheckBox>
 #include <QByteArray>
@@ -48,6 +51,7 @@ namespace nbm
     QString message;
     bool picked {false};  // trovata con il clic
     bool realTime {false};  // IC8TEM-Claude (17/12, voce 473): riga di mskrtd in tempo reale (fastSink)
+    bool mobile {false};    // IC8TEM-Claude (29/12, voce 828): riga in piu' della fase mobile: non ferma le altre letture del ping
   };
 
   struct PingPeriod
@@ -96,7 +100,7 @@ namespace nbm
     // senza aspettare il periodo dopo, che da un file non arriva; il display resta com'e'
     void finishPeriod ();
     // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
-    void addDecodeLine (QString const& line, bool picked = false, bool realTime = false);   // realTime: voce 473
+    void addDecodeLine (QString const& line, bool picked = false, bool realTime = false, bool mobile = false);   // realTime: voce 473; mobile: voce 828
     void addDecode (PingDecode d);
     // IC8TEM-Claude (16/12, voce 447 A3): libera i due periodi (display del secondo canale chiuso). Mai sul display
     // principale: i suoi campioni vanno a MSHV con periodCompleted anche quando non si vede

@@ -15929,116 +15929,16 @@ NBMODES لاگ میں درآمد: %3
         <translation>کمانڈ (مثلاً sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX کلسٹر: ترتیبات</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port، مثلاً dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>سرور شامل کریں…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>سرور شامل کریں</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>ہوسٹ:پورٹ</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>سرور</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>صرف سسٹم کی چین میں محفوظ، ترتیبات کی فائل میں کبھی نہیں۔</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>سسٹم کی کی چین نہیں ملی: پاس ورڈ صرف اس سیشن کے لیے استعمال ہوگا اور ترتیبات کی فائل میں نہیں لکھا جائے گا۔</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>سسٹم کی چین میں</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>صرف اس سیشن کے لیے (محفوظ نہیں)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>زیر استعمال پروفائل کا کال سائن</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>کال سائن کے بعد کا نمبر، مثلاً %1 کے لیے 2۔ صرف اس وقت ضروری ہے جب کوئی دوسرا پروگرام اس کلسٹر پر یہی کال سائن استعمال کرے۔</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>پاس ورڈ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>آغاز کی کمانڈز</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>خودکار دوبارہ کنکشن</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>پہلا جواب نہ دے تو بیک اپ سرور</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>DXSummit اسپاٹنگ فعال کریں</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>ڈی کوڈز کے دائیں کلک مینو میں "Spot to DXSummit…" شامل کرتا ہے۔ اسپاٹ dxsummit.fi کو صرف آپ کی تصدیق کے بعد بھیجا جاتا ہے۔</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>کنکشن ٹیسٹ کریں</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>ٹیسٹ جاری…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 جوابات</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20126,10 +20026,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>منسلک نہیں، NBMODES خود دوبارہ کوشش کرتا ہے؛ تب تک پیلی لکیریں صرف PSK Reporter سے آتی ہیں</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>پہلے سرور پر دو ناکام کوششوں کے بعد متبادل استعمال ہوتا ہے۔ پہلا ہر 15 منٹ میں دوبارہ آزمایا جاتا ہے، ٹرانسمٹ کے دوران کبھی نہیں۔</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41355,6 +41251,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX کلسٹر: ترتیبات</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port، مثلاً dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>سرور شامل کریں…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>سرور شامل کریں</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>ہوسٹ:پورٹ</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>سرور</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>زیر استعمال پروفائل کا کال سائن</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>کال سائن</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>صرف سسٹم کی چین میں محفوظ، ترتیبات کی فائل میں کبھی نہیں۔</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>سسٹم کی کی چین نہیں ملی: پاس ورڈ صرف اس سیشن کے لیے استعمال ہوگا اور ترتیبات کی فائل میں نہیں لکھا جائے گا۔</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>سسٹم کی چین میں</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>صرف اس سیشن کے لیے (محفوظ نہیں)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>پاس ورڈ</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>آغاز کی کمانڈز</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>خودکار دوبارہ کنکشن</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>پہلا جواب نہ دے تو بیک اپ سرور</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>پہلے سرور پر دو ناکام کوششوں کے بعد متبادل استعمال ہوتا ہے۔ پہلا ہر 15 منٹ میں دوبارہ آزمایا جاتا ہے، ٹرانسمٹ کے دوران کبھی نہیں۔</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>لاگ ہونے والے ہر QSO کا خودکار اسپاٹ بھیجیں</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>جب کوئی QSO لاگ ہوتا ہے تو جس اسٹیشن سے رابطہ ہوا اس کا اسپاٹ آپ کے کال سائن کے ساتھ DX کلسٹر پر بھیجا جاتا ہے: سب اسے دیکھتے ہیں۔ صرف جب کلسٹر جڑا ہو، اور ایک ہی اسٹیشن اور بینڈ کے لیے صرف ایک بار۔</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>DXSummit اسپاٹنگ فعال کریں</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>ڈی کوڈز کے دائیں کلک مینو میں "Spot to DXSummit…" شامل کرتا ہے۔ اسپاٹ dxsummit.fi کو صرف آپ کی تصدیق کے بعد بھیجا جاتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>کنکشن ٹیسٹ کریں</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>منسوخ کریں</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>محفوظ کریں</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>سیٹ نہیں</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>کال سائن کے بعد کا نمبر، مثلاً %1 کے لیے 2۔ صرف اس وقت ضروری ہے جب کوئی دوسرا پروگرام اس کلسٹر پر یہی کال سائن استعمال کرے۔</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>ٹیسٹ جاری…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 جوابات</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41407,6 +41422,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>جوڑیں</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>ترتیبات</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>فونٹ…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>کلسٹر کے متن کا فونٹ</translation>
     </message>
 </context>
 <context>

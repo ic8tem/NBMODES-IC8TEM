@@ -1,9 +1,11 @@
 // IC8TEM-Claude (16/12, voce 409): finestre «Telnet cluster» e «Dati aerei». Dati inventati (nominativi, aerei,
 // segreti finti), cluster finto su 127.0.0.1: niente rete vera, niente portachiavi.
 #include <QtTest>
-
 #include <QApplication>
+#include <QCheckBox>
 #include <QClipboard>
+#include <QComboBox>
+#include <QFontMetricsF>
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QPushButton>
@@ -155,6 +157,141 @@ private Q_SLOTS:
     QTRY_VERIFY (w.shownLines ().join ('\n').contains ("riga 1499"));
     QVERIFY (w.shownLines ().size () <= TelnetWindow::kMaxLines);
     client.disconnectFromCluster ();
+  }
+
+  // IC8TEM-Claude (29/12, voce 839, IC8FAX: «un carattere diverso, più vicino a courier new o simili, ma modificabile»): le
+  // colonne restano allineate anche col foglio di stile del programma, che impone a tutti il carattere dell'interfaccia
+  void telnetFont ()
+  {
+    auto const before = qApp->styleSheet ();
+    qApp->setStyleSheet (QStringLiteral ("* {font-family: Arial; font-size: 9pt;}"));
+    QTemporaryDir dir;
+    QSettings settings {dir.filePath ("prova.ini"), QSettings::IniFormat};
+    auto aligned = [] (TelnetWindow& w) {
+        auto * view = w.findChild<QPlainTextEdit *> ("nbmTelnetView");
+        view->ensurePolished ();
+        QFontMetricsF const m {view->font ()};
+        return qAbs (m.horizontalAdvance (QStringLiteral ("iiii1144")) - m.horizontalAdvance (QStringLiteral ("WWWWMM  "))) < .5
+          && view->document ()->defaultFont ().family () == view->font ().family ();
+      };
+    {
+      ClusterClient client;
+      TelnetWindow w {&client, &settings, nullptr};
+      w.setAttribute (Qt::WA_DeleteOnClose, false);
+      w.show ();
+      auto * view = w.findChild<QPlainTextEdit *> ("nbmTelnetView");
+      QVERIFY2 (aligned (w), qPrintable (view->font ().family ()));
+      QCOMPARE (view->font ().family (), TelnetWindow::defaultFont ().family ());
+      auto bigger = TelnetWindow::defaultFont ();
+      bigger.setPointSize (15);
+      w.setTextFont (bigger);
+      QCOMPARE (view->font ().pointSize (), 15);
+      QVERIFY (aligned (w));
+      settings.setValue ("NBM/Telnet/Font", bigger.toString ());
+    }
+    {
+      ClusterClient client;                                // ricordato alla riapertura
+      TelnetWindow w {&client, &settings, nullptr};
+      w.setAttribute (Qt::WA_DeleteOnClose, false);
+      QCOMPARE (w.findChild<QPlainTextEdit *> ("nbmTelnetView")->font ().pointSize (), 15);
+    }
+    QFont missing {QStringLiteral ("CarattereCheNonEsiste"), 12};
+    settings.setValue ("NBM/Telnet/Font", missing.toString ());
+    QCOMPARE (TelnetWindow::savedFont (&settings).family (), TelnetWindow::defaultFont ().family ());
+    QCOMPARE (TelnetWindow::savedFont (&settings).pointSize (), 12);
+    settings.setValue ("NBM/Telnet/Font", QStringLiteral ("rotto"));
+    QCOMPARE (TelnetWindow::savedFont (&settings).family (), TelnetWindow::defaultFont ().family ());
+    qApp->setStyleSheet (before);
+  }
+
+  // voce 839 (IC8FAX): «unisci la finestra di impostazioni del cluster a quella del telnet visibile». Valori gia' salvati letti,
+  // scritti con le stesse chiavi, una copia sola
+  void telnetSettingsPanel ()
+  {
+    QTemporaryDir dir;
+    QSettings settings {dir.filePath ("prova.ini"), QSettings::IniFormat};
+    settings.setValue ("NBM/Cluster/Server", "127.0.0.1:7300");
+    settings.setValue ("NBM/Cluster/Servers", QStringList {"127.0.0.1:7300", "127.0.0.1:8000"});
+    settings.setValue ("NBM/Cluster/Ssid", "2");
+    settings.setValue ("NBM/Cluster/Startup", "set/ft8\nsh/dx 30");
+    settings.setValue ("NBM/Cluster/StartupCall", "IZ0TST");
+    settings.setValue ("NBM/Cluster/AutoReconnect", false);
+    settings.setValue ("NBM/Cluster/UseBackup", true);
+    settings.setValue ("NBM/Cluster/Backup", "127.0.0.1:9000");
+    settings.setValue ("NBM/Cluster/BackupChosen", true);
+    settings.setValue ("NBM/DxSummit/Enabled", true);
+    auto snapshot = [&settings] {
+        QVariantMap m;
+        for (auto const& k : settings.allKeys ()) if (!k.startsWith ("NBM/Telnet/")) m[k] = settings.value (k);
+        return m;
+      };
+    auto const before = snapshot ();
+    ClusterClient client;
+    TelnetWindow w {&client, &settings, nullptr};
+    w.setAttribute (Qt::WA_DeleteOnClose, false);
+    QString call = QStringLiteral ("IZ0TST");
+    w.setMyCall ([&call] {return call;});
+    w.show ();
+    int const narrow = w.width ();
+    QVERIFY (!w.findChild<QWidget *> ("nbmClusterSettingsPanel"));   // non costa niente finche' non si apre
+    auto * button = w.findChild<QPushButton *> ("nbmTelnetSettings");
+    button->click ();
+    auto * panel = w.findChild<QWidget *> ("nbmClusterSettingsPanel");
+    QVERIFY (panel && panel->isVisible () && button->isChecked ());
+    QVERIFY (w.findChild<QPlainTextEdit *> ("nbmTelnetView")->isVisible ());   // il testo del cluster resta in vista
+    auto * server = panel->findChild<QComboBox *> ("nbmClusterServer");
+    auto * startup = panel->findChild<QPlainTextEdit *> ("nbmClusterStartup");
+    auto * ssid = panel->findChild<QLineEdit *> ("nbmClusterSsid");
+    auto box = [panel] (char const * name) {return panel->findChild<QCheckBox *> (name);};
+    QCOMPARE (server->currentText (), QStringLiteral ("127.0.0.1:7300"));
+    QCOMPARE (server->count (), 2);
+    QCOMPARE (ssid->text (), QStringLiteral ("2"));
+    QCOMPARE (startup->toPlainText (), QStringLiteral ("set/ft8\nsh/dx 30"));
+    QVERIFY (!box ("nbmClusterReconnect")->isChecked () && box ("nbmClusterUseBackup")->isChecked () && box ("nbmClusterDxSummit")->isChecked ());
+    QCOMPARE (panel->findChild<QLineEdit *> ("nbmClusterBackup")->text (), QStringLiteral ("127.0.0.1:9000"));
+    QVERIFY (!box ("nbmClusterAutoSpot")->isChecked ());             // voce 838: spento di serie
+
+    // Annulla: niente scritto, e alla riapertura tornano i valori salvati
+    auto * save = panel->findChild<QPushButton *> ("nbmClusterSave");
+    auto * cancel = panel->findChild<QPushButton *> ("nbmClusterCancel");
+    QSignalSpy spy {&w, &TelnetWindow::settingsSaved};
+    server->setCurrentText ("127.0.0.1:1111");
+    box ("nbmClusterAutoSpot")->setChecked (true);
+    cancel->click ();
+    QVERIFY (!panel->isVisible () && !button->isChecked ());
+    QCOMPARE (w.width (), narrow);
+    QCOMPARE (snapshot (), before);
+    QCOMPARE (spy.size (), 0);
+    w.showSettings (true);
+    QCOMPARE (server->currentText (), QStringLiteral ("127.0.0.1:7300"));
+    QVERIFY (!box ("nbmClusterAutoSpot")->isChecked ());
+
+    // Salva senza toccare niente: gli stessi valori di prima (in piu' solo lo spot automatico, spento)
+    save->click ();
+    QCOMPARE (spy.size (), 1);
+    auto same = snapshot ();
+    QCOMPARE (same.take ("NBM/Cluster/AutoSpot").toBool (), false);
+    for (auto const& k : before.keys ()) QCOMPARE (same.value (k).toString () + same.value (k).toStringList ().join (','),
+                                                   before.value (k).toString () + before.value (k).toStringList ().join (','));
+    QCOMPARE (same.size (), before.size ());
+
+    // Salva con le modifiche
+    w.showSettings (true);
+    server->setCurrentText ("127.0.0.1:1111");
+    box ("nbmClusterAutoSpot")->setChecked (true);
+    save->click ();
+    QCOMPARE (settings.value ("NBM/Cluster/Server").toString (), QStringLiteral ("127.0.0.1:1111"));
+    QVERIFY (settings.value ("NBM/Cluster/AutoSpot").toBool ());
+
+    // profilo cambiato mentre si scrive: niente salvato a nome di un altro
+    w.showSettings (true);
+    ssid->setText ("7");
+    call = QStringLiteral ("IZ0ALT");
+    save->click ();
+    QCOMPARE (settings.value ("NBM/Cluster/Ssid").toString (), QStringLiteral ("2"));
+    QCOMPARE (ssid->text (), QStringLiteral ("2"));
+    w.close ();
+    QVERIFY (!panel->isVisible ());
   }
 
   // revisione: password salvata e comandi d'avvio; la password salvata risponde solo al primo «password:», poi

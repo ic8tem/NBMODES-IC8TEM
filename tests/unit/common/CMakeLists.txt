@@ -1729,6 +1729,12 @@ target_include_directories (test_nbm_ping_once PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ping_once Qt5::Test)
 add_test (NAME test_nbm_ping_once COMMAND test_nbm_ping_once)
 set_tests_properties (test_nbm_ping_once PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (29/12, voce 828): righe della fase mobile di MSK144 solo in aggiunta a quelle di oggi
+add_executable (test_nbm_msk_mobile_rows test_nbm_msk_mobile_rows.cpp)
+target_include_directories (test_nbm_msk_mobile_rows PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_msk_mobile_rows Qt5::Test)
+add_test (NAME test_nbm_msk_mobile_rows COMMAND test_nbm_msk_mobile_rows)
+set_tests_properties (test_nbm_msk_mobile_rows PROPERTIES TIMEOUT 60)
 # IC8TEM-Claude (17/12, voce 481): guardia della memoria con la cascata su GPU (widgets/NbmGpuLeakGuard.hpp)
 add_executable (test_nbm_gpu_leak_guard test_nbm_gpu_leak_guard.cpp)
 target_include_directories (test_nbm_gpu_leak_guard PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2282,6 +2288,7 @@ set_tests_properties (test_nbm_hot_spot PROPERTIES TIMEOUT 30)
 add_executable (test_nbm_telnet_airdata test_nbm_telnet_airdata.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmTelnetWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmClusterSettingsPanel.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmAirData.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmAirDataWindow.cpp
@@ -2302,6 +2309,17 @@ target_include_directories (test_nbm_cluster_retry PRIVATE ${CMAKE_SOURCE_DIR} $
 target_link_libraries (test_nbm_cluster_retry wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Boost::log_setup)
 add_test (NAME test_nbm_cluster_retry COMMAND test_nbm_cluster_retry)
 set_tests_properties (test_nbm_cluster_retry PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 300)
+
+# IC8TEM-Claude (29/12, voce 838, IC8FAX): spot automatico del QSO messo a log, cluster finto su 127.0.0.1
+add_executable (test_nbm_auto_spot test_nbm_auto_spot.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_auto_spot PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_compile_definitions (test_nbm_auto_spot PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_auto_spot wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Boost::log_setup)
+add_test (NAME test_nbm_auto_spot COMMAND test_nbm_auto_spot)
+set_tests_properties (test_nbm_auto_spot PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
 # IC8TEM-Claude (25/12, voce 792, IC8FAX): il DX cluster segue il nominativo del profilo (widgets/NbmClusterCall.hpp), cluster finto su 127.0.0.1
 add_executable (test_nbm_cluster_call test_nbm_cluster_call.cpp

@@ -248,6 +248,7 @@ QsoLogData MainWindow::captureLogQso ()
     data.dialFreq = Frequency (lf.freq);
     data.freqRx = Frequency (lf.freqRx);
     data.satName = lf.satName;
+    data.nbmDialRx = m_operatingFrequency.rx ();   // voce 838: lo spot automatico solo se la radio e' ancora li'
   }
   data.noSuffix = m_noSuffix;
   data.xSent = m_xSent;

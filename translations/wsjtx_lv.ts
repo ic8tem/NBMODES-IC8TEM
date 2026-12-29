@@ -15191,16 +15191,6 @@ Pārbaudiet antenu</translation>
         <translation>✓ ieslēgts · ☐ izslēgts · ▮ CPU slodze: augšā vieglākie, apakšā smagākie</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Pievienot serveri</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Pievienot serveri…</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11877"/>
         <source>Bands</source>
         <translation>Diapazoni</translation>
@@ -15266,12 +15256,6 @@ Pārbaudiet antenu</translation>
         <translation>DX cluster iestatījumi…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: iestatījumi</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
         <source>DX cluster…</source>
         <translation>DX cluster…</translation>
@@ -15327,45 +15311,14 @@ Pārbaudiet antenu</translation>
         <translation>Spots uz DX cluster…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Starta komandas</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Pārbaudīt savienojumu</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12233"/>
         <source>add the signal (%1 dB)</source>
         <translation>pievienot signālu (%1 dB)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automātiska atkārtota pieslēgšanās</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>rezerves serveris, ja pirmais neatbild</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
         <source>disconnected</source>
         <translation>atvienots</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, piem., dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
@@ -15380,34 +15333,6 @@ Pārbaudiet antenu</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11900"/>
         <source>only new grids/DXCC</source>
         <translation>tikai jauni kvadrāti/DXCC</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>pārbauda…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>tikai šai sesijai (netiek saglabāts)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>izmantotā profila izsaukuma signāls</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Skaitlis aiz izsaukuma signāla, piem., 2 signālam %1. Vajadzīgs tikai tad, ja cita programma šajā klasterī izmanto to pašu izsaukuma signālu.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 atbild</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12394"/>
@@ -15581,21 +15506,6 @@ Pārbaudiet antenu</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12369"/>
         <source>valid locator: importable</source>
         <translation>derīgs lokators: var importēt</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Saglabāta tikai sistēmas atslēgu glabātuvē, nekad iestatījumu failā.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Sistēmas atslēgu glabātuve nav atrasta: parole tiek izmantota tikai šai sesijai un netiek ierakstīta iestatījumu failā.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>sistēmas atslēgu glabātuvē</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9515"/>
@@ -15962,16 +15872,6 @@ Pārbaudiet antenu</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11813"/>
         <source>Spot to DXSummit…</source>
         <translation>Spots uz DXSummit…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Iespējot spotus uz DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Pievieno &quot;Spots uz DXSummit…&quot; dekodējumu labā klikšķa izvēlnei. Spots tiek nosūtīts uz dxsummit.fi tikai pēc jūsu apstiprinājuma.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -22390,10 +22290,6 @@ Stacijas, kas sauc jūs, pašreizējais DX, medību rinda, meklēto automātisk�
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>nav savienojuma, NBMODES pats mēģina vēlreiz; pa to laiku dzeltenie pasvītrojumi nāk tikai no PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Pēc diviem neveiksmīgiem mēģinājumiem pirmajā serverī izmanto rezerves serveri. Pirmo mēģina vēlreiz ik pēc 15 minūtēm, nekad raidīšanas laikā.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -37758,6 +37654,125 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: iestatījumi</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, piem., dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Pievienot serveri…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Pievienot serveri</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Serveris</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>izmantotā profila izsaukuma signāls</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Izsaukuma signāls</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Saglabāta tikai sistēmas atslēgu glabātuvē, nekad iestatījumu failā.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Sistēmas atslēgu glabātuve nav atrasta: parole tiek izmantota tikai šai sesijai un netiek ierakstīta iestatījumu failā.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>sistēmas atslēgu glabātuvē</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>tikai šai sesijai (netiek saglabāts)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Parole</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Starta komandas</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automātiska atkārtota pieslēgšanās</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>rezerves serveris, ja pirmais neatbild</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Pēc diviem neveiksmīgiem mēģinājumiem pirmajā serverī izmanto rezerves serveri. Pirmo mēģina vēlreiz ik pēc 15 minūtēm, nekad raidīšanas laikā.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automātiski nosūtīt spotu par katru žurnālā ierakstīto QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Kad QSO tiek ierakstīts žurnālā, nostrādātā stacija tiek paziņota DX klasterī ar jūsu izsaukuma signālu: to redz visi. Tikai tad, kad klasteris ir pieslēgts, un tikai vienu reizi vienai un tai pašai stacijai un joslai.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Iespējot spotus uz DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Pievieno &quot;Spots uz DXSummit…&quot; dekodējumu labā klikšķa izvēlnei. Spots tiek nosūtīts uz dxsummit.fi tikai pēc jūsu apstiprinājuma.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Pārbaudīt savienojumu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Saglabāt</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nav iestatīts</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Skaitlis aiz izsaukuma signāla, piem., 2 signālam %1. Vajadzīgs tikai tad, ja cita programma šajā klasterī izmanto to pašu izsaukuma signālu.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>pārbauda…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 atbild</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -37810,6 +37825,18 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Connect</source>
         <translation>Savienot</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Iestatījumi</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Fonts…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Klastera teksta fonts</translation>
     </message>
 </context>
 <context>

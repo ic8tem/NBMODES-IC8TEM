@@ -206,7 +206,7 @@ private Q_SLOTS:
     Bench b;
     b.open ();
     auto * where = b.get<QComboBox> ("nbmTapWhere");
-    b.choose ("nbmMap65Receiver", "ic7610");
+    b.choose ("nbmMap65Receiver", icom);
     QVERIFY (!where->isVisible ());
     b.choose ("nbmMap65Receiver", "extio");
     QVERIFY (where->isVisible ());

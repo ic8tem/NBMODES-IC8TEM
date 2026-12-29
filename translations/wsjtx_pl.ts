@@ -14620,33 +14620,6 @@ pominięte (brak znaku lub daty): %4
         <translation>Polecenie (np. sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: ustawienia</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>host:port, np. dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>Dodaj serwer…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>Dodaj serwer</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>host:port</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
@@ -14661,83 +14634,10 @@ pominięte (brak znaku lub daty): %4
         <translation>Znak wywoławczy</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>Zapisywane tylko w systemowym magazynie haseł, nigdy w pliku ustawień.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>Nie znaleziono systemowego magazynu haseł: hasło jest używane tylko w tej sesji i nie jest zapisywane w pliku ustawień.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>w systemowym magazynie haseł</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>tylko ta sesja (nie zapisane)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>znak używanego profilu</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>Numer po znaku, np. 2 dla %1. Potrzebny tylko wtedy, gdy inny program używa tego samego znaku na tym klastrze.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>Hasło</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>Polecenia przy starcie</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>automatyczne ponowne łączenie</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>serwer zapasowy, jeśli pierwszy nie odpowiada</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>Włącz spotowanie na DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>Dodaje &quot;Spot do DXSummit…&quot; do menu prawego przycisku na dekodowaniach. Spot jest wysyłany do dxsummit.fi dopiero po Twoim potwierdzeniu.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>Testuj połączenie</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>testowanie…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 odpowiada</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -23046,10 +22946,6 @@ Stacje wołające ciebie, bieżący DX, kolejka polowania, automatyczne wywołan
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>brak połączenia, NBMODES sam ponawia próby; tymczasem żółte podkreślenia pochodzą tylko z PSK Reporter</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>Po dwóch nieudanych próbach na pierwszym serwerze używany jest zapasowy. Pierwszy serwer jest sprawdzany ponownie co 15 minut, nigdy podczas nadawania.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -38606,6 +38502,125 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: ustawienia</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:port, np. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Dodaj serwer…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>Dodaj serwer</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:port</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Serwer</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>znak używanego profilu</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Znak wywoławczy</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Zapisywane tylko w systemowym magazynie haseł, nigdy w pliku ustawień.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Nie znaleziono systemowego magazynu haseł: hasło jest używane tylko w tej sesji i nie jest zapisywane w pliku ustawień.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>w systemowym magazynie haseł</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>tylko ta sesja (nie zapisane)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Hasło</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Polecenia przy starcie</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>automatyczne ponowne łączenie</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>serwer zapasowy, jeśli pierwszy nie odpowiada</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Po dwóch nieudanych próbach na pierwszym serwerze używany jest zapasowy. Pierwszy serwer jest sprawdzany ponownie co 15 minut, nigdy podczas nadawania.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automatyczny spot każdego QSO zapisanego w logu</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Gdy QSO trafia do logu, zrobiona stacja jest zgłaszana w DX clusterze z Twoim znakiem: widzą to wszyscy. Tylko przy połączonym clusterze i tylko raz dla tej samej stacji i pasma.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Włącz spotowanie na DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Dodaje &quot;Spot do DXSummit…&quot; do menu prawego przycisku na dekodowaniach. Spot jest wysyłany do dxsummit.fi dopiero po Twoim potwierdzeniu.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Testuj połączenie</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Zapis</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nie ustawiono</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Numer po znaku, np. 2 dla %1. Potrzebny tylko wtedy, gdy inny program używa tego samego znaku na tym klastrze.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>testowanie…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 odpowiada</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -38658,6 +38673,18 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
     <message>
         <source>Connect</source>
         <translation>Połącz</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ustawienia</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>Czcionka…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>Czcionka tekstu clustera</translation>
     </message>
 </context>
 <context>

@@ -4,6 +4,8 @@
 #include "Audio/NbmTxDumpFilter.hpp"   // voce 396
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
+#include "NbmMskMobile.hpp"   // voce 828
+#include "NbmAutoSpot.hpp"   // IC8TEM-Claude (29/12, voce 838): spot automatico del QSO messo a log
 #include "NbmRigServer.hpp"   // IC8TEM-Claude (16/12, voce 413): radio condivisa con altri programmi
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
@@ -450,6 +452,9 @@ extern "C" {
   void symspec_(struct dec_data *, int* k, int* nsps, int* ingain,
                 bool* bLowSidelobes, int* minw, float* px, float s[], float* df3,
                 int* nhsym, int* npts8, float *m_pxmax, int* npct);
+
+  void nbm_msk_set_mobile_ (int * on, int * totalMs, int * ownMs);   // voce 828: la fase mobile e' spenta di serie (jt9), la accende la finestra
+  int nbm_msk_last_mobile_ ();   // lib/nbm_mskmobile.f90, voce 828: 1 se la riga di hspec viene dalla fase mobile
 
   void hspec_(short int d2[], int* k, int* nutc0, int* ntrperiod, int* nrxfreq, int* ntol,
               bool* bmsk144, bool* btrain, double const pcoeffs[], int* ingain,
@@ -4566,6 +4571,8 @@ void MainWindow::fastSink(qint64 frames)
     }
   // IC8TEM-Claude (9/12, voce 97): periodo escluso dalla ricezione (RX solo 1o/2o, TX spento): mskrtd non gira
   if (bmskRt && !nbmRxPeriodOk (nutc0, false, "tempo reale (mskrtd)")) bmskRt = false;
+  static bool const mobileOn = [] {int on = 1, keep = 0; nbm_msk_set_mobile_ (&on, &keep, &keep); return true;} ();   // voce 828
+  Q_UNUSED (mobileOn)
   hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmskRt,
       &m_bTrain,m_phaseEqCoefficients.constData(),&m_inGain,&dec_data.params.mycall[0],
       &dec_data.params.hiscall[0],&bshmsg,&bswl,
@@ -4588,11 +4595,12 @@ void MainWindow::fastSink(qint64 frames)
       // il confine e il primo blocco del periodo RX dopo risultava «in TX» (revisione)
       if ((m_transmitting || m_tune) && k > 12000) nbmMsNoDecodeNote (nutc0, true);
       // IC8TEM-Claude (17/12, voce 473): riga di mskrtd in tempo reale, la decodifica automatica del ping la rispetta
-      if (line[0] != 0) m_nbmPing->addDecodeLine (QString::fromLatin1 (line), false, true);
+      if (line[0] != 0 && !nbm_msk_last_mobile_ ()) m_nbmPing->addDecodeLine (QString::fromLatin1 (line), false, true);   // mobile: voce 828
     }
 
 
-  if(bmsk144 and (line[0]!=0)) nbmFastDecodeLine (QString::fromLatin1 (line), 'W');   // provenienza WSJT-X (doppia passata)
+  if (bmsk144 && line[0] != 0 && nbm_msk_last_mobile_ ()) nbmMobileLine (QString::fromLatin1 (line), false);   // voce 828
+  else if(bmsk144 and (line[0]!=0)) nbmFastDecodeLine (QString::fromLatin1 (line), 'W');   // provenienza WSJT-X (doppia passata)
 
   float fracTR=float(k)/(12000.0*m_TRperiod);
   decodeNow=false;
@@ -4727,7 +4735,29 @@ void MainWindow::nbmDualFlush ()
   m_nbmDualFlushing = false;
 }
 
-void MainWindow::nbmFastDecodeLine (QString message, char source)
+// IC8TEM-Claude (29/12, voce 828): riga della fase mobile di MSK144 (lib/nbm_mskmobile.f90). Aspetta che il decoder di oggi, la
+// lettura del ping e MSHV abbiano avuto la loro occasione sullo stesso ping: se uno di loro l'ha letto non si mostra. Se intanto
+// l'operatore ha cambiato modo o banda si lascia perdere (registro e PSK Reporter avrebbero la banda sbagliata)
+void MainWindow::nbmMobileLine (QString const& line, bool picked)
+{
+  bool ok = false;
+  int const hms = line.trimmed ().section (QLatin1Char (' '), 0, 0).toInt (&ok);
+  if (ok && nbmRxPeriodOk (hms, false, "righe dei decoder", true)) nbmMsNoDecodeNote (hms, false);   // il periodo ha una riga
+  auto const band = nominalRxBand ();
+  QTimer::singleShot (nbm::mskmobile::kHoldMs, this, [this, line, picked, band] {
+      if (m_mode != "MSK144" || nominalRxBand () != band) return;
+      if (m_nbmPing) m_nbmPing->addDecodeLine (line, picked, false, true);
+      // parte pulita (voce 396) e rimette i segni com'erano: la riga di oggi che viene dopo non deve ereditare i suoi
+      bool const f0 = filtered, i0 = ignored, m0 = m_muted;
+      filtered = ignored = m_muted = false;
+      nbmFastDecodeLine (line.trimmed (), 'W', true);
+      filtered = f0;
+      ignored = i0;
+      m_muted = m0;
+    });
+}
+
+void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
 {
   // IC8TEM-Claude (12/12, voce 396): filtered/ignored/m_muted sono globali e si azzerano solo per le righe del decoder e
   // in fastSink (MSK144): la riga del secondo canale ereditava quelli dell'ultima riga della radio (nascosta = anche la
@@ -4774,12 +4804,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           // IC8TEM-Claude (8/12, IC8TEM: «se incontra un ping lo deve decodificare all'istante con il sistema mshv e wsjtx e
           // poi stampare la decodifica»): anche la riga di MSHV si stampa subito (prima aspettava la fine del periodo nel
           // buffer della doppia passata); il secondo motore che legge lo stesso ping cambia il segno in (WM)
-          auto const seenBy = [&] () -> char {
-              for (auto const& w : m_nbmDualShown)
-                if (w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6) return w.src;
-              return 0;
-            };
-          char const prev = seenBy ();
+          // voce 828: una riga di oggi non guarda quelle della fase mobile; una mobile si scarta se il ping e' gia' mostrato
+          char const prev = nbm::mskmobile::seenBy (m_nbmDualShown, parts[0], msg, T, mobile);
+          if (prev && mobile) return;
           if (prev)
             {
               if (prev != source && prev != 'B')
@@ -4787,13 +4814,13 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
                   bool up = ui->decodedTextBrowser->nbmUpgradeSourceMark (parts[0], msg);
                   up = ui->decodedTextBrowser2->nbmUpgradeSourceMark (parts[0], msg) || up;
                   for (auto& w : m_nbmDualShown)
-                    if (w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6) w.src = 'B';
+                    if (!w.mobile && w.utc == parts[0] && w.msg == msg && std::abs (w.T - T) <= 0.6) w.src = 'B';
                   LOG_INFO ("MSK144 ping letto da tutti e due i motori: " << parts[0].toStdString () << " " << msg.toStdString ()
                             << (up ? " -> (WM)" : " (riga non trovata)"));
                 }
               return;
             }
-          m_nbmDualShown.append ({parts[0], parts[1].toInt (), T, parts[3].toInt (), msg, source});
+          m_nbmDualShown.append ({parts[0], parts[1].toInt (), T, parts[3].toInt (), msg, source, mobile});
           while (m_nbmDualShown.size () > 200) m_nbmDualShown.removeFirst ();
           // e cade nel display normale qui sotto, col segno (W) o (M)
         }
@@ -15142,7 +15169,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
 
   // voce 553: col log diviso della MA niente UDP, N1MM, QRZ/Club Log, Cloudlog ed eQSL (fino alla fine dei log esterni)
   if (nbmSplit)
-    LOG_INFO ("LOG QSO " << call.toStdString () << ": log diviso della Multi Answer, niente UDP, N1MM, QRZ, Club Log, Cloudlog, eQSL");
+    LOG_INFO ("LOG QSO " << call.toStdString () << ": log diviso della Multi Answer, niente UDP, N1MM, QRZ, Club Log, Cloudlog, eQSL, spot automatico");
   if (!nbmSplit) {
   m_messageClient->qso_logged (QSO_date_off, call, grid, dial_freq, mode, rpt_sent, rpt_received
                                , tx_power, comments, name, QSO_date_on, operator_call, my_call, my_grid
@@ -15176,6 +15203,20 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   // voce 805: dopo il log di NBMODES. Non i QSO della Multi Answer col log diviso, come gli altri log; e solo da qui: i QSO
   // importati, scritti a mano nella finestra Log o ricevuti via UDP non passano di qua
   nbmOtherAdifQso (ADIF, my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call);
+  // voce 838: dopo i log, lo spot sul DX cluster se l'operatore l'ha acceso
+  {
+    nbm::autospot::Qso q;
+    q.logged = nbmAdif != 2;
+    q.satellite = !satellite.isEmpty () || propmode == QLatin1String ("SAT");
+    q.qsoDialKHz = request ? request->data.nbmDialRx / 1000.0 : 0.;
+    q.call = call.trimmed ().toUpper ();
+    q.grid = grid;
+    q.mode = mode;
+    q.report = rpt_sent;
+    q.myCall = my_call.trimmed ().isEmpty () ? m_config.my_callsign () : my_call;
+    q.end = QSO_date_off;
+    nbmAutoSpot (q);
+  }
   }   // voce 553: fine dei log esterni
 
   if (request && request->context->defersClear ()

@@ -15,6 +15,8 @@
 
 #include <functional>
 
+#include "NbmAutoSpot.hpp"
+
 class QTcpSocket;
 class QTimer;
 
@@ -77,6 +79,9 @@ namespace nbm
     void sendCommand (QString const& command, bool secret = false);
     bool expectsSecret () const {return secretNext_;}   // voce 409: il server ha appena chiesto una password
     void sendSpot (double kHz, QString const& call, QString const& comment);
+    // voce 838: spot del QSO messo a log. Parte solo se il cluster e' gia' collegato e risponde: mai in coda, mai un
+    // collegamento aperto apposta, mai due volte la stessa stazione sulla stessa banda. Vuoto = partito, se no il perche'
+    QString sendAutoSpot (double kHz, QString const& call, QString const& comment);
 
     Q_SIGNAL void spot (nbm::ClusterSpot const&);
     Q_SIGNAL void line (QString const&);
@@ -156,6 +161,10 @@ namespace nbm
     bool firstWordsDone_ {false};
     QString lastError_;
     bool checkServerNotice (QString const& text);
+    void noteSpot (QString const& command);   // voce 838: anche gli spot a mano contano per i doppioni
+    autospot::Sent sentSpots_;
+    QElapsedTimer clock_;
+    qint64 secretAt_ {0};         // voce 838: quando il server ha chiesto la password
     bool secretNext_ {false};   // voce 409: il server ha chiesto una password, la prossima riga e' segreta
     int promptShown_ {0};       // voce 409: byte dell'invito gia' mostrati con fragment (non si ripetono)
     bool passwordSent_ {false}; // voce 409: password salvata gia' mandata su questo collegamento

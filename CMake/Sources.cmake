@@ -313,6 +313,8 @@ set (wsjtx_CXXSRCS
   widgets/NbmAirDataWindow.cpp
   widgets/NbmTelnet.cpp
   widgets/NbmTelnetWindow.cpp
+  widgets/NbmClusterSettingsPanel.cpp   # voce 839: impostazioni del cluster nella finestra Telnet
+  widgets/mainwindow_v838.cpp      # voce 838: spot automatico sul DX cluster
   widgets/NbmIniCopiesDialog.cpp   # IC8TEM-Claude (23/12, voce 739): impostazioni dei giorni scorsi
   widgets/mainwindow_nbm409.cpp
   widgets/NbmLiveCqWindow.cpp      # voce 824: finestra LiveCQ di N6NU
@@ -734,6 +736,7 @@ set (wsjt_FSRCS
   lib/ft8/h1.f90
   lib/hash.f90
   lib/hint65.f90
+  lib/nbm_mskmobile.f90
   lib/hspec.f90
   lib/nbm_mskavg.f90
   lib/nbm_mskpick.f90

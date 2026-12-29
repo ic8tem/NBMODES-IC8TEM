@@ -4128,6 +4128,13 @@ Then adjust **Vol RX** (or the radio volume) until the noise sits on the **0 dB 
 
 With two decoders every line in Band Activity carries a mark next to the LoTW dot: **(W)** = found by WSJT-X, **(M)** = by MSHV, **(WM)** = by both (one line only, not two). MSHV dB values are converted to the WSJT-X scale, so the numbers can be compared.
 
+**Moving phase** (since 1.18.0): within a ping the phase of the signal can drift while the frame arrives, for example when the
+frequency shifts, and then the WSJT-X decoder cannot read it. When it has found nothing in a stretch, NBMODES tries the same
+frames again, letting the phase move slowly. It is always on and only adds: the lines you had before stay the same, and the
+extra ones carry the same **(W)** mark and appear a second and a half later, only if no other decoder has read that ping. It helps with pings close to the threshold; nothing changes on strong ones. In real
+time it does not run with the **Fast** depth or with **MSHV only**, and it stops by itself if the PC cannot keep up: in these
+cases it remains in the reading of the ping, automatic or by click.
+
 > **Old PCs**: if the decodes arrive late, try **MSHV only** or **WSJT-X only**: one decoder alone does less work.
 
 ### Receiving in one period only
@@ -4623,7 +4630,7 @@ If the last message of the chosen station contains a sked request (for example �
 
 ### Connecting
 
-1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **SSID** (from 1.17.0, see below), **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers.
+1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **SSID** (from 1.17.0, see below), **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers. Since 1.18.0 these settings are a panel of the **Telnet cluster** window.
 2. Open **Accessories › Chat & Cluster ▸ DX cluster…** (separate window).
 
 **Which callsign is used** (from 1.17.0). You always log in to the cluster with the callsign of the **profile in use**: the settings window only shows it. If you load another light profile (name, callsign and locator), or change callsign in the Settings, NBMODES closes the connection and after about 3 seconds logs in again with the new callsign: spots go out in the name of the operator who loaded the profile. If the cluster was off, it stays off.
@@ -4654,6 +4661,10 @@ If the last message of the chosen station contains a sked request (for example �
 just as it arrives, on the same connection as the table: useful to give commands such as `sh/dx 20` and read their
 answer.
 
+- **Settings** (since 1.18.0) opens the cluster settings next to the text; **Save** and **Cancel** close them. There is no longer a
+  separate window: the menu and the **Settings** button of the table lead here too.
+- **Font…** (since 1.18.0): Courier New by default, fixed width, so the columns are aligned. You can change it and it is
+  remembered.
 - **Command:** box with the history of the commands given, **Send** button.
 - **Stop scrolling**, **Copy**, **Clear**, **Connect**/**Disconnect**; the last 1000 lines are kept.
 - Double click on a «DX de» line: QSY and callsign, never transmission.
@@ -4667,6 +4678,16 @@ answer.
 ### Sending a spot
 
 Right-click on a decode: **Spot to DX cluster…** (and **Spot to DXSummit…** if you enabled it). A confirmation window always opens with editable frequency, callsign and comment (for DXSummit also the text preview) and the **«add the signal (… dB)»** box; the spot goes out only with **Send spot**. It also works with FSK441 and JT6M lines.
+
+**Automatic spot** (since 1.18.0, off by default). In the cluster settings turn on **spot every logged QSO automatically**: when a
+QSO is logged, the station you worked is spotted with your callsign, with frequency, locator, mode and signal. **Everybody sees
+it**, and there is no confirmation.
+
+- It goes out only if the cluster is already connected: if not, the spot is lost and does not wait.
+- The same station on the same band goes out only once while the program is open, counting the spots you send by hand too.
+- It does not go out for satellite and QO-100 QSOs, for those that ended more than 10 minutes ago, if the radio does not answer or
+  has already changed frequency, with decodes from a WAV file, and for QSOs imported or added by hand in the log window.
+- With the **Multi Answer** one spot goes out for every logged station (none with the split log): with many callers keep it off.
 
 > **Old PCs**: the table is redrawn at most every 1.5 s even when many spots arrive. Keep on only the bands you need.
 
@@ -5773,6 +5794,8 @@ The log is an **ADIF** file, as in WSJT-X. «Worked before» is read directly fr
 - The table: Date, Start, End, Callsign, Locator, Sent, Rcvd, Mode, Band, Freq kHz, Prop, Distance, Comment. Click on a
   heading to sort; **double click** on a row to edit it.
 - At the bottom: **Edit QSO**, **Add QSO manually**, **Delete selected**, **Default sort**, **Close**.
+- Since 1.18.0 the table is sorted by **date and time together**, with the latest QSO at the top. A click on **Date**, **Start** or
+  **End** sorts by date and time and does not mix the days. Only the view changes: the ADIF file stays as it is.
 
 The **☰ Menu** contains: **Create new log (with a copy of the old one)**, **Create a copy of the log**, **Add ADIF to the
 log (without duplicates)…**, **Add from QLog / Log4OM / CQRLOG / KLog…**, the exports (**Export selected in ADIF…**,

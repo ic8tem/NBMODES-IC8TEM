@@ -173,7 +173,7 @@ private Q_SLOTS:
       IqSourceDialog d {&s, IqProgram::Map65, {}, {}, 1, nullptr, false};
       auto * source = part<QComboBox> (d, "nbmSource");
       if (source->findData ("extio") < 0) source->addItem ("ExtIO", "extio");      // Linux e Mac
-      pick (source, "ic7610");
+      pick (source, source->findData ("ic7610auto") >= 0 ? "ic7610auto" : "ic7610");   // voce 833: su Windows si propone l'automatico
       QVERIFY (part<QComboBox> (d, "nbmTapWhere")->parentWidget ()->isHidden ());
       pick (source, "extio");
       QVERIFY (!part<QComboBox> (d, "nbmTapWhere")->parentWidget ()->isHidden ());

@@ -6,8 +6,11 @@
 #ifndef NBM_TELNET_WINDOW_HPP
 #define NBM_TELNET_WINDOW_HPP
 
+#include <QFont>
 #include <QStringList>
 #include <QWidget>
+
+#include <functional>
 
 #include "NbmCluster.hpp"
 #include "NbmTelnet.hpp"
@@ -17,10 +20,14 @@ class QLabel;
 class QLineEdit;
 class QPlainTextEdit;
 class QPushButton;
+class QScrollArea;
 class QSettings;
+class QSplitter;
 
 namespace nbm
 {
+  class ClusterSettingsPanel;
+
   class TelnetWindow final : public QWidget
   {
     Q_OBJECT
@@ -31,15 +38,25 @@ namespace nbm
     ~TelnetWindow () override;
     static TelnetWindow * find (QObject * parent);   // la finestra aperta, se c'e'
 
+    // voce 839 (IC8FAX): impostazioni del cluster accanto al testo; il riquadro nasce alla prima apertura
+    void setMyCall (std::function<QString ()> myCall) {myCall_ = std::move (myCall);}
+    void showSettings (bool on);
+    // voce 839: carattere del testo. Di serie Courier New; dove manca, quello a larghezza fissa del sistema
+    static QFont defaultFont ();
+    static QFont savedFont (QSettings const * settings);
+    void setTextFont (QFont const& font);
+
     // per le prove: righe a schermo (senza l'ora)
     QStringList shownLines () const;
 
+    Q_SIGNAL void settingsSaved ();                      // impostazioni del cluster scritte: MainWindow le passa al client
     Q_SIGNAL void toggleConnection ();                   // Connetti/Scollega, come nella tabella DX cluster
     Q_SIGNAL void spotActivated (nbm::ClusterSpot const&);   // doppio clic su una riga «DX de»: solo QSY e nominativo
 
   protected:
     bool eventFilter (QObject * watched, QEvent * event) override;
     void closeEvent (QCloseEvent * event) override;
+    void changeEvent (QEvent * event) override;
 
   private:
     void appendLine (QString const& text, QChar mark);
@@ -47,12 +64,20 @@ namespace nbm
     void flush ();
     void send ();
     void updateState (QString const& state = {});
+    void chooseFont ();
+    void setTabs ();
 
     ClusterClient * client_;
     QSettings * settings_;
     QLabel * state_;
     QPushButton * link_;
-    QPlainTextEdit * view_;
+    QPlainTextEdit * view_ {nullptr};
+    QSplitter * split_;
+    QPushButton * settingsButton_;
+    QScrollArea * panelArea_ {nullptr};
+    ClusterSettingsPanel * panel_ {nullptr};
+    std::function<QString ()> myCall_;
+    int widened_ {0};            // quanto si e' allargata la finestra per le impostazioni
     QLineEdit * command_;
     QCheckBox * pause_;
     telnet::History history_;

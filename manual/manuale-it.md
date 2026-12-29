@@ -4565,6 +4565,13 @@ Con due decoder ogni riga in Attività di banda porta un segno vicino al pallino
 **(M)** = da MSHV, **(WM)** = da tutti e due (una riga sola, non due). I dB di MSHV sono riportati sulla scala di WSJT-X,
 così i numeri si confrontano.
 
+**Fase mobile** (dalla 1.18.0): in un ping la fase del segnale può scivolare mentre la trama arriva, per esempio quando la
+frequenza si sposta, e allora il decoder di WSJT-X non legge. Quando in un tratto non ha trovato niente, NBMODES riprova le
+stesse trame lasciando la fase libera di muoversi piano. È sempre attiva e solo in aggiunta: le righe di prima restano
+uguali; quelle in più hanno lo stesso segno **(W)** ed escono un secondo e mezzo dopo, solo se nessun altro decoder ha letto quel ping. Aiuta sui ping vicini alla soglia; su quelli forti non cambia nulla. Nel
+tempo reale non lavora con la profondità **Veloce** né con **Solo MSHV**, e si ferma da sola se il PC non tiene il passo: in
+questi casi resta nella lettura del ping, automatica o col clic.
+
 > **PC vecchi**: se le decodifiche arrivano tardi, prova **Solo MSHV** o **Solo WSJT-X**: un decoder solo lavora meno.
 
 ### Ricevere in un solo periodo
@@ -5203,7 +5210,7 @@ mette nel 2° periodo e accende lo sked del display MS.
 1. **Accessori › Chat & Cluster ▸ Impostazioni DX cluster…**: **Server** (computer:porta, con **Aggiungi server…**),
    **SSID** (dalla 1.17.0, vedi sotto), **Password** (solo nel portachiavi di sistema), **Comandi all'avvio**, **riconnessione automatica**,
    **server di riserva se il primo non risponde**, **Abilita gli spot su DXSummit**. **Prova collegamento** dice se il
-   server risponde.
+   server risponde. Dalla 1.18.0 queste impostazioni sono un riquadro della finestra **Telnet cluster**.
 2. Apri **Accessori › Chat & Cluster ▸ DX cluster…** (finestra separata).
 
 **Con quale nominativo** (dalla 1.17.0). Nel cluster entri sempre col nominativo del **profilo in uso**: nella finestra delle
@@ -5256,6 +5263,10 @@ riparte da capo.
 **☰ › Accessori › Chat & Cluster › Telnet cluster…** (o il pulsante **Telnet / comandi…**) mostra il testo del server
 così come arriva, sulla stessa connessione della tabella: utile per dare comandi come `sh/dx 20` e leggerne la risposta.
 
+- **Impostazioni** (dalla 1.18.0) apre accanto al testo le impostazioni del cluster; **Salva** e **Annulla** le richiudono. Non
+  c'è più una finestra a parte: ci portano anche il menu e il pulsante **Impostazioni** della tabella.
+- **Carattere…** (dalla 1.18.0): di serie Courier New, a larghezza fissa, così le colonne sono allineate. Si può cambiare e resta
+  ricordato.
 - Casella **Comando:** con la storia dei comandi dati, pulsante **Invia**.
 - **Ferma scorrimento**, **Copia**, **Pulisci**, **Connetti**/**Scollega**; restano le ultime 1000 righe.
 - Doppio clic su una riga «DX de»: QSY e nominativo, mai la trasmissione. Fra FT8 e FT4 cambia anche il modo.
@@ -5267,6 +5278,16 @@ così come arriva, sulla stessa connessione della tabella: utile per dare comand
 Tasto destro su una decodifica: **Spot al DX cluster…** (e **Spot su DXSummit…** se l'hai abilitato). Si apre sempre una
 finestra di conferma con frequenza, nominativo e commento modificabili (per DXSummit anche l'anteprima del testo) e la
 casella **«aggiungi il segnale (… dB)»**; parte solo con **Invia spot**. Funziona anche con le righe FSK441 e JT6M.
+
+**Spot automatico** (dalla 1.18.0, spento di serie). Nelle impostazioni del cluster accendi **spot automatico di ogni QSO messo
+a log**: quando un QSO va a log, la stazione collegata viene segnalata col tuo nominativo, con frequenza, locatore, modo e
+segnale. **Lo vedono tutti**, e non c'è conferma.
+
+- Parte solo se il cluster è già collegato: se non lo è, lo spot si perde e non resta in attesa.
+- La stessa stazione sulla stessa banda va una volta sola finché il programma resta aperto, contando anche gli spot fatti a mano.
+- Non parte per i QSO via satellite e QO-100, per quelli finiti da più di 10 minuti, se la radio non risponde o ha già cambiato
+  frequenza, con le decodifiche da un file WAV e per i QSO importati o aggiunti a mano nella finestra Log.
+- Con la **Multi Answer** parte uno spot per ogni stazione registrata (nessuno col log diviso): con molte chiamate tienilo spento.
 
 > **PC vecchi**: la tabella si ridisegna al massimo ogni 1,5 s anche se arrivano molti spot. Tieni accese solo le bande
 > che ti servono.
@@ -6476,6 +6497,8 @@ registro di **MSHV** (LZ2HV), adattata.
 - La tabella: Data, Inizio, Fine, Nominativo, Locatore, Inv., Ric., Modo, Banda, Freq kHz, Prop, Distanza, Commento.
   Clic su un titolo per ordinare; **doppio clic** su una riga per modificarla.
 - In basso: **Modifica QSO**, **Aggiungi QSO a mano**, **Elimina selezionati**, **Ordine predefinito**, **Chiudi**.
+- Dalla 1.18.0 la tabella è in ordine di **data e ora insieme**, col QSO più recente in alto. Un clic su **Data**, **Inizio** o
+  **Fine** ordina per data e ora e non mescola i giorni. Cambia solo la vista: il file ADIF resta com'è.
 
 Il **☰ Menu** contiene: **Crea log nuovo (con copia del vecchio)**, **Crea copia del log**, **Aggiungi ADIF al log
 (senza doppioni)…**, **Aggiungi da QLog / Log4OM / CQRLOG / KLog…**, le esportazioni (**Esporta selezionati in ADIF…**,

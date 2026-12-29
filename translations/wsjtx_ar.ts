@@ -15933,116 +15933,16 @@ The source was opened read-only.</source>
         <translation>الأمر (مثل sh/dx 20):</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12056"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12058"/>
-        <source>DX cluster: settings</source>
-        <translation>DX cluster: الإعدادات</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12069"/>
-        <source>host:port, e.g. dxspider.example:7300</source>
-        <translation>المضيف:المنفذ، مثل dxspider.example:7300</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12070"/>
-        <source>Add server…</source>
-        <translation>إضافة خادم…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <source>Add server</source>
-        <translation>إضافة خادم</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12073"/>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12117"/>
-        <source>host:port</source>
-        <translation>المضيف:المنفذ</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12076"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15552"/>
         <source>Server</source>
         <translation>الخادم</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12094"/>
-        <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation>يُحفظ فقط في سلسلة مفاتيح النظام، وليس أبداً في ملف الإعدادات.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
-        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation>لم يُعثر على سلسلة مفاتيح النظام: تُستخدم كلمة المرور لهذه الجلسة فقط ولا تُكتب في ملف الإعدادات.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>in the system keychain</source>
-        <translation>في سلسلة مفاتيح النظام</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
-        <source>this session only (not saved)</source>
-        <translation>لهذه الجلسة فقط (غير محفوظ)</translation>
-    </message>
-    <message>
-        <source>callsign of the profile in use</source>
-        <translation>نداء الملف الشخصي المستخدم</translation>
-    </message>
-    <message>
-        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
-        <translation>الرقم بعد النداء، مثلاً 2 من أجل %1. يلزم فقط إذا كان برنامج آخر يستخدم النداء نفسه على هذا الكلستر.</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
         <translation>كلمة المرور</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12107"/>
-        <source>Startup commands</source>
-        <translation>أوامر البدء</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12110"/>
-        <source>automatic reconnection</source>
-        <translation>إعادة الاتصال تلقائياً</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
-        <source>backup server if the first does not answer</source>
-        <translation>خادم احتياطي إذا لم يستجب الأول</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12123"/>
-        <source>Enable DXSummit spotting</source>
-        <translation>تفعيل إرسال البلاغات إلى DXSummit</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
-        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation>يضيف "إرسال Spot إلى DXSummit…" إلى قائمة النقر بالزر الأيمن لفكوك الترميز. لا يُرسل الإبلاغ (spot) إلى dxsummit.fi إلا بعد تأكيدك.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
-        <source>Test connection</source>
-        <translation>اختبار الاتصال</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12146"/>
-        <source>testing…</source>
-        <translation>جارٍ الاختبار…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✓ %1 answers</source>
-        <translation>✓ %1 إجابات</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12150"/>
-        <source>✗ %1: %2</source>
-        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12215"/>
@@ -20134,10 +20034,6 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
         <translation>غير متصل، يعيد NBMODES المحاولة من تلقاء نفسه؛ وفي هذه الأثناء تأتي الخطوط الصفراء تحت الأسطر من PSK Reporter فقط</translation>
-    </message>
-    <message>
-        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
-        <translation>بعد محاولتين فاشلتين على الخادم الأول يُستخدم الاحتياطي. يعاد تجربة الخادم الأول كل 15 دقيقة، أبدًا أثناء الإرسال.</translation>
     </message>
     <message>
         <source>paused below 144 MHz</source>
@@ -41308,6 +41204,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
+    <name>nbm::ClusterSettingsPanel</name>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: الإعدادات</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>المضيف:المنفذ، مثل dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>إضافة خادم…</translation>
+    </message>
+    <message>
+        <source>Add server</source>
+        <translation>إضافة خادم</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>المضيف:المنفذ</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>الخادم</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>نداء الملف الشخصي المستخدم</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>النداء</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>يُحفظ فقط في سلسلة مفاتيح النظام، وليس أبداً في ملف الإعدادات.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>لم يُعثر على سلسلة مفاتيح النظام: تُستخدم كلمة المرور لهذه الجلسة فقط ولا تُكتب في ملف الإعدادات.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>في سلسلة مفاتيح النظام</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>لهذه الجلسة فقط (غير محفوظ)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>كلمة المرور</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>أوامر البدء</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>إعادة الاتصال تلقائياً</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>خادم احتياطي إذا لم يستجب الأول</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>بعد محاولتين فاشلتين على الخادم الأول يُستخدم الاحتياطي. يعاد تجربة الخادم الأول كل 15 دقيقة، أبدًا أثناء الإرسال.</translation>
+    </message>
+    <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>إرسال سبوت تلقائي لكل QSO مسجَّل</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>عند تسجيل QSO يُعلَن عن المحطة التي اتصلت بها على DX cluster بإشارة ندائك: يراها الجميع. فقط أثناء اتصال الـ cluster، ومرة واحدة فقط للمحطة والنطاق نفسيهما.</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>تفعيل إرسال البلاغات إلى DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>يضيف "إرسال Spot إلى DXSummit…" إلى قائمة النقر بالزر الأيمن لفكوك الترميز. لا يُرسل الإبلاغ (spot) إلى dxsummit.fi إلا بعد تأكيدك.</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>اختبار الاتصال</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>حفظ</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>غير مضبوط</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>الرقم بعد النداء، مثلاً 2 من أجل %1. يلزم فقط إذا كان برنامج آخر يستخدم النداء نفسه على هذا الكلستر.</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>جارٍ الاختبار…</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 إجابات</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>nbm::TelnetWindow</name>
     <message>
         <source>Telnet cluster</source>
@@ -41360,6 +41375,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Connect</source>
         <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>الإعدادات</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>الخط…</translation>
+    </message>
+    <message>
+        <source>Font of the cluster text</source>
+        <translation>خط نص الـ cluster</translation>
     </message>
 </context>
 <context>

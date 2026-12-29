@@ -35,6 +35,7 @@ namespace
     QString since;
     bool answered {false};
     bool clicked {false};
+    bool bye {false};      // voce 831
   };
 
   Entry entry (char const * call, int score, bool clicked = false, bool qso = false)
