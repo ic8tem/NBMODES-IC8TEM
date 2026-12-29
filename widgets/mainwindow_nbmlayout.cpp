@@ -13320,6 +13320,7 @@ void MainWindow::nbmFitMainArrangement ()
                 };
               auto const before = shape ();
               if (k.jtdxView) for (auto const& f : k.jtdxSyncs) f ();
+              if (k.hiddenNote) nbmRefreshHiddenNote ();   // il suo posto dipende dalla larghezza: se no restava al solo triangolo fino al giro dopo
               nbmFitMainArrangement ();
               if (k.fitWin != size ()) return;   // misura nuova: il conto e' gia' ripartito
               // ferma quando due passate di fila non cambiano niente: una sola poteva uscire subito (colonna Stato piegata, misure
@@ -14423,6 +14424,9 @@ void MainWindow::nbmFitMainArrangement ()
   // larghezza scelta col mouse si riporta solo se la finestra o la disposizione cambiano: appena lasciata la maniglia resta li'
   bool const bandAuto = !(QGuiApplication::mouseButtons () & Qt::LeftButton);
   bool const bandAgain = changed || moving || W != mk.narrowPushW;
+  // voce 819: la larghezza scelta dall'operatore si metteva una volta sola: se in quel momento la colonna accanto era ancora larga
+  // (uscendo dalla MSHV) restava tagliata per sempre. Ogni trascinamento aggiorna la quota: 3 px sono il suo arrotondamento
+  auto const bandLost = [bandAuto] (int now, int target) {return bandAuto && std::abs (now - target) > 3;};
   mk.narrowPushW = W;
   if (right && narrow && (bandAgain || bandAuto) && sp->count () == 2)
     {
@@ -14442,7 +14446,7 @@ void MainWindow::nbmFitMainArrangement ()
           // voce 740, idea B: nella MSHV dello schermo piccolo lo spazio che la scheda non usa va alla banda, fino al paese intero
           if (mk.mshvView && nbmSmallMore () && user <= 0)
             target = std::max (target, std::min (bandWide, tot - std::max ({rightMin, mshvCard (), rhMin}) - 40));
-          if (s[0] != target && target < tot && (user <= 0 || bandAgain))
+          if (s[0] != target && target < tot && (user <= 0 || bandAgain || bandLost (s[0], target)))
             {
               s[1] = tot - target;
               s[0] = target;
@@ -14468,7 +14472,7 @@ void MainWindow::nbmFitMainArrangement ()
           int const user = mshvUser (tot);
           if (user > 0) target = std::max (bandNarrowMin, std::min (user, tot - rightMin));   // voce 740
           // in tutte e due le direzioni (revisione: rimpicciolendo la finestra la scheda finiva sotto la sua misura)
-          if (s[0] != target && target < tot && (user <= 0 || bandAgain))
+          if (s[0] != target && target < tot && (user <= 0 || bandAgain || bandLost (s[0], target)))
             {
               s[1] = tot - target;
               s[0] = target;
@@ -14563,7 +14567,7 @@ void MainWindow::nbmFitMainArrangement ()
           // 60 caratteri e a 1920 px tutto il resto andava a destra
           int const target = user > 0 ? std::max (bandMin, std::min (most, user))
                                       : nbm::grid::bandWidth (tot, 38, bandMin, bandWide, tot - most);
-          if (s[0] != target && target < tot && (user <= 0 || bandAgain))
+          if (s[0] != target && target < tot && (user <= 0 || bandAgain || bandLost (s[0], target)))
             {
               s[1] = tot - target;
               s[0] = target;
@@ -14589,7 +14593,7 @@ void MainWindow::nbmFitMainArrangement ()
           int const user = px > 0 ? px : tot * qBound (0, m_settings->value (nbm::banddrag::classicKey (mk.mshvView), 0).toInt (), 1000) / 1000;
           int const low = W >= bandMin + handle + rhMin ? bandMin : std::min (bandNarrowMin, std::max (0, tot - rhMin));
           int const target = user > 0 ? std::max (low, std::min (user, tot - rhMin)) : nbm::grid::bandWidth (tot, 45, low, bandWide, rhMin);
-          if (tot > 0 && s[0] != target && target > 0 && target < tot && (user <= 0 || px > 0 || bandAgain))
+          if (tot > 0 && s[0] != target && target > 0 && target < tot && (user <= 0 || px > 0 || bandAgain || bandLost (s[0], target)))
             {
               s[1] = tot - target;
               s[0] = target;

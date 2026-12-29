@@ -1450,7 +1450,7 @@ if (WSJT_ENABLE_TESTS)
     add_test (NAME test_wsjtx_view1024_${_nbm_1024_name}
       COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VIEW1024-${_nbm_1024_name} --language ${_nbm_1024_lang})
     set_tests_properties (test_wsjtx_view1024_${_nbm_1024_name} PROPERTIES
-      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=${_nbm_1024_small};NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_GRAB_AUDIO_OK=1;NBM_SMALL_SCREEN=${_nbm_1024_small};NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
       LABELS "gui;integration"
       PROCESSORS 1
       TIMEOUT 180)

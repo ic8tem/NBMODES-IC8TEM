@@ -438,6 +438,29 @@ private slots:
     QVERIFY (zap->toolTip ().contains ("FT8") && zap->isEnabled ());
   }
 
+  // voce 819: tre colonne se ci stanno, se no due e il pannello e' piu' stretto; le righe restano le stesse
+  void panel_folds_when_the_screen_is_narrow ()
+  {
+    Hub hub;
+    QCheckBox a, b, c;
+    hub.bind (ApDecode, &a, false);
+    hub.bind (Zap, &b, false);
+    hub.bind (LotwOnly, &c, false);
+    hub.setMode ("FT8");
+    QString const text {QStringLiteral ("Una riga abbastanza lunga per tre colonne")};
+    Panel panel {&hub, {{Group::Decoding, ApDecode, text, "", "", true}, {Group::Cleaning, Zap, text, "MSK144", "", true},
+                        {Group::Rows, LotwOnly, text, "", "", true}}, {new QPushButton {"Filters window"}}};
+    QCOMPARE (panel.columns (), 3);
+    int const wide = panel.sizeHint ().width ();
+    panel.fitTo (wide - 1);
+    QCOMPARE (panel.columns (), 2);
+    QVERIFY (panel.sizeHint ().width () < wide * 4 / 5);
+    QCOMPARE (panel.findChildren<QCheckBox *> ().size (), 3);
+    panel.fitTo (wide);
+    QCOMPARE (panel.columns (), 3);
+    QCOMPARE (panel.sizeHint ().width (), wide);
+  }
+
   // voce 646: dai 50 MHz in su «Trattieni le AP deboli» di serie non fa niente anche in FT8: la riga e' grigia e dice perche'
   void a_row_can_be_grey_for_another_reason ()
   {

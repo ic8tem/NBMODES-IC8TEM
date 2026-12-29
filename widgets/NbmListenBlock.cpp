@@ -1,5 +1,8 @@
 #include "NbmListenBlock.hpp"
 
+#include <QShowEvent>
+#include <QScreen>
+#include <QGridLayout>
 #include <QActionGroup>
 #include <QCheckBox>
 #include <QCoreApplication>
@@ -576,8 +579,9 @@ namespace nbm
     {
       setObjectName (QStringLiteral ("nbmListenPanel"));
       setWindowTitle (tr ("Receive options"));   // voce 567: lo stesso nome della scheda
-      auto * columns = new QHBoxLayout {this};
-      columns->setSpacing (14);
+      grid_ = new QGridLayout {this};
+      grid_->setHorizontalSpacing (14);
+      grid_->setVerticalSpacing (10);
       struct Head {Group group; QString title; QString sub;};
       QList<Head> const heads {
         {Group::Decoding, tr ("Decoding"), tr ("how hard the decoder works")},
@@ -585,19 +589,21 @@ namespace nbm
         {Group::Rows, tr ("Lines to show"), tr ("touches neither audio nor decoder")}};
       for (auto const& head : heads)
         {
-          auto * v = new QVBoxLayout;
+          auto * part = new QWidget {this};
+          parts_ << part;
+          auto * v = new QVBoxLayout {part};
+          v->setContentsMargins (0, 0, 0, 0);
           v->setSpacing (3);
-          columns->addLayout (v, 1);
-          auto * title = new QLabel {head.title, this};
+          auto * title = new QLabel {head.title, part};
           {QFont f = title->font (); f.setBold (true); title->setFont (f);}
           v->addWidget (title);
-          auto * sub = new QLabel {head.sub, this};
+          auto * sub = new QLabel {head.sub, part};
           sub->setObjectName (QStringLiteral ("nbmMuted"));
           v->addWidget (sub);
           for (auto const& r : rows)
             {
               if (r.group != head.group) continue;
-              auto * line = new QFrame {this};
+              auto * line = new QFrame {part};
               auto * h = new QHBoxLayout {line};
               h->setContentsMargins (0, 0, 0, 0);
               h->setSpacing (6);
@@ -636,7 +642,7 @@ namespace nbm
             }
           if (head.group == Group::Decoding)
             {
-              auto * always = new QLabel {tr ("SD decoder: always on"), this};
+              auto * always = new QLabel {tr ("SD decoder: always on"), part};
               always->setObjectName (QStringLiteral ("nbmMuted"));
               v->addWidget (always);
             }
@@ -645,7 +651,7 @@ namespace nbm
               auto * f = new QHBoxLayout;
               for (auto * b : footers)
                 {
-                  b->setParent (this);
+                  b->setParent (part);
                   f->addWidget (b);
                 }
               f->addStretch (1);
@@ -654,8 +660,42 @@ namespace nbm
             }
           v->addStretch (1);
         }
+      fitTo (QWIDGETSIZE_MAX);
       if (hub_) connect (hub_.data (), &Hub::changed, this, [this] {if (isVisible ()) sync ();});
       sync ();
+    }
+
+    // IC8TEM-Claude (29/12, voce 819): le tre colonne chiedono da 1030 a 1187 px secondo la lingua e a 1024 il pannello usciva
+    // dallo schermo. Se non ci stanno, «Pulizia del segnale» e «Righe da mostrare» vanno una sotto l'altra
+    void Panel::fitTo (int width)
+    {
+      auto const place = [this] (bool three) {
+          if (columns_ == (three ? 3 : 2)) return;
+          columns_ = three ? 3 : 2;
+          for (auto * w : parts_) grid_->removeWidget (w);
+          if (three)
+            for (int i = 0; i < parts_.size (); ++i) grid_->addWidget (parts_[i], 0, i);
+          else
+            {
+              grid_->addWidget (parts_[0], 0, 0, 2, 1);
+              grid_->addWidget (parts_[1], 0, 1);
+              grid_->addWidget (parts_[2], 1, 1);
+            }
+          for (int i = 0; i < 3; ++i) grid_->setColumnStretch (i, i < columns_ ? 1 : 0);
+          grid_->setRowStretch (three ? 0 : 1, 1);
+          grid_->setRowStretch (three ? 1 : 0, 0);
+          grid_->activate ();
+        };
+      place (true);
+      if (grid_->totalMinimumSize ().width () > width) place (false);
+    }
+
+    void Panel::showEvent (QShowEvent * e)
+    {
+      if (auto const * s = parentWidget () && parentWidget ()->screen () ? parentWidget ()->screen () : screen ())
+        fitTo (s->availableGeometry ().width () - 24);   // 24: i bordi della finestra
+      if (!e->spontaneous ()) adjustSize ();
+      QDialog::showEvent (e);
     }
 
     void Panel::sync ()
