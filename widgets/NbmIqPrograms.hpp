@@ -22,6 +22,11 @@ namespace nbm
     // esiste finche' vive. Altrove falso: li' ogni copia ha il suo. Il nome si cambia solo nelle prove
     bool map65Running (wchar_t const * mapping = L"MAP65_STDOUT_MAPPING");
 
+    // voce 813: MAP65 o QMAP e' fermo alla finestra della fonte: non ha ancora ne' porta ne' blocco di memoria, ma c'e'. Il file
+    // lo tiene lui (widgets/NbmIqSource.cpp) finche' non apre la finestra principale
+    QString startingFile (bool qmap);
+    bool starting (bool qmap);
+
     // avvia un programma che resta aperto anche dopo NBMODES, senza lasciargli le porte seriali e i file aperti di NBMODES
     bool launch (QString const& program, QStringList const& args);
   }

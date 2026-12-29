@@ -173,3 +173,9 @@ target_include_directories (test_nbm_ssl_question PRIVATE ${CMAKE_SOURCE_DIR} ${
 target_link_libraries (test_nbm_ssl_question Qt5::Test Qt5::Network Qt5::Widgets)
 add_test (NAME test_nbm_ssl_question COMMAND test_nbm_ssl_question)
 set_tests_properties (test_nbm_ssl_question PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (29/12, voce 813, IC8TEM: «devi mantenere la compatibilità con linrad»): pacchetti Linrad a uno e a due canali
+add_executable (test_nbm_linrad_polarization test_nbm_linrad_polarization.cpp)
+target_include_directories (test_nbm_linrad_polarization PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_linrad_polarization Qt5::Test Qt5::Network)
+add_test (NAME test_nbm_linrad_polarization COMMAND test_nbm_linrad_polarization)

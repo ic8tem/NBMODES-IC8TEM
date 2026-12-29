@@ -1066,6 +1066,13 @@ set (NBM_SDR_INPUT_SOURCES
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSpyServer.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSpyServer.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrKiwiIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiIq.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrKiwiAudio.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiAudio.cpp
+  # voce 813
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrRtlSdr.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAirspy.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAirspyHf.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrHackRf.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSoapy.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrHpsdr.cpp
   ${CMAKE_SOURCE_DIR}/Audio/soundin.cpp ${CMAKE_SOURCE_DIR}/Audio/AudioInputSource.hpp
   ${CMAKE_SOURCE_DIR}/Audio/AudioStreamDescriptor.cpp)
 add_executable (test_nbm_tci_wide test_nbm_tci_wide.cpp ${NBM_SDR_INPUT_SOURCES})
@@ -1119,7 +1126,8 @@ endif ()
 
 # IC8TEM-Claude (22/12, voce 565): il motore ExtIO con DLL finte (extio_finta32.c): a 32 bit col ponte nbm-extio32.exe (nomi
 # semplici, e nomi decorati con le sole funzioni obbligatorie) e a 64 bit dentro il programma. Niente radio
-if (TARGET nbm-extio32)
+# IC8TEM-Claude (29/12, voce 813): quelle a 64 bit anche col ponte nbm-extio64.exe, che c'e' solo con NBMODES a 64 bit
+if (TARGET nbm-extio64)
   set (_nbm_finta "${CMAKE_CURRENT_BINARY_DIR}/extio_finta32.dll")
   set (_nbm_povera "${CMAKE_CURRENT_BINARY_DIR}/extio_finta32_povera.dll")
   nbm_extio32_build ("${_nbm_finta}" "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.c"
@@ -1134,9 +1142,9 @@ if (TARGET nbm-extio32)
   set_target_properties (extio_finta64 PROPERTIES PREFIX "")
   add_executable (test_nbm_extio_bridge test_nbm_extio_bridge.cpp
     ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIoBridge.cpp)
-  add_dependencies (test_nbm_extio_bridge extio_finte32 extio_finta64)
+  add_dependencies (test_nbm_extio_bridge extio_finte32 extio_finta64 nbm-extio64)
   target_compile_definitions (test_nbm_extio_bridge PRIVATE NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
-    FINTA32_DLL="${_nbm_finta}" FINTA32_POVERA_DLL="${_nbm_povera}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
+    NBM_EXTIO64_EXE="${NBM_EXTIO64_EXE}" FINTA32_DLL="${_nbm_finta}" FINTA32_POVERA_DLL="${_nbm_povera}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
   target_include_directories (test_nbm_extio_bridge PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
   target_link_libraries (test_nbm_extio_bridge wsjt_qt wsjt_cxx Qt5::Test Boost::log_setup psapi)
   add_test (NAME test_nbm_extio_bridge COMMAND test_nbm_extio_bridge)
@@ -2736,6 +2744,17 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_map65_window COMMAND test_nbm_map65_window)
 set_tests_properties (test_nbm_map65_window PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (29/12, voce 813, IC8TEM: «sia in map65, sia in qmap deve partire un popup con la fonte scelta e l'assegnazione
+# della polarizzazione»): popup, impostazioni che scrive, collegamento col processo che tiene il ricevitore e quel processo con
+# un server TCI finto. Niente ricevitori veri
+add_executable (test_nbm_iq_source test_nbm_iq_source.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmIqSourceServer.cpp ${NBM_SDR_INPUT_SOURCES})
+target_include_directories (test_nbm_iq_source PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries (test_nbm_iq_source nbm_iq_source wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup)
+if (WIN32)
+  target_link_libraries (test_nbm_iq_source setupapi)
+endif ()
+add_test (NAME test_nbm_iq_source COMMAND test_nbm_iq_source)
+set_tests_properties (test_nbm_iq_source PROPERTIES TIMEOUT 200 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # IC8TEM-Claude (22/12, voci 639-641): MAP65 e QMAP su questo PC: di chi e' la porta UDP, e avvio senza lasciargli i file aperti
 add_executable (test_nbm_iq_programs test_nbm_iq_programs.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmIqPrograms.cpp)
 target_include_directories (test_nbm_iq_programs PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2787,3 +2806,8 @@ target_include_directories (test_nbm_full_copy PRIVATE ${CMAKE_SOURCE_DIR} ${CMA
 target_link_libraries (test_nbm_full_copy wsjt_qt wsjt_cxx Qt5::Test Qt5::Widgets Qt5::Concurrent Boost::log_setup)
 add_test (NAME test_nbm_full_copy COMMAND test_nbm_full_copy)
 set_tests_properties (test_nbm_full_copy PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+include (NbmSdrNative.cmake)
+# voce 813: la catena a due antenne, col ricevitore SoapySDR finto
+add_dependencies (test_nbm_iq_source soapy8_finta)
+target_compile_definitions (test_nbm_iq_source PRIVATE FAKE_SOAPY_DIR="${CMAKE_CURRENT_BINARY_DIR}/sdr_finte/soapy8")
+include (NbmSdrHpsdr.cmake)

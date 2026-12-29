@@ -3,6 +3,8 @@
 // per le DLL ExtIO a 32 bit. Lo avvia NBMODES a 64 bit (NbmSdrExtIoBridge.cpp) con tre handle ereditati sulla riga di
 // comando: pipe dei comandi (da leggere), pipe dei dati (da scrivere), evento «ci sono dati». Il protocollo e' in
 // NbmExtIoBridge.h, la DLL la tiene l'ospite di nbm-extio-host.h.
+// IC8TEM-Claude (29/12, voce 813, IC8TEM: «Sì, preparale»): da questo sorgente viene anche nbm-extio64.exe, per le DLL a 64 bit:
+// ExtIO_sddc (RX888) e altre possono chiudere il programma che le usa, e quello non deve essere NBMODES.
 //
 // Thread: il principale fa l'ospite; uno legge i comandi, e quando NBMODES chiude o non c'e' piu' (pipe interrotta) fa
 // chiudere la DLL e poi, se non basta, il processo; uno scrive i dati. La callback della DLL copia i campioni in una coda ad
@@ -44,6 +46,7 @@ static struct
   NbmExtIoOpen open;
   WCHAR dll[32768];
 } request;
+static char settings[NBM_EXTIO_MAX_SAVED] __attribute__ ((aligned (16)));   // vuoto non occupa RAM
 
 // gcc le chiama da se' per copie e azzeramenti; in assembler, cosi' non le trasforma in chiamate a se stesse
 __attribute__ ((used)) void * memcpy (void * to, void const * from, size_t n)
@@ -79,7 +82,7 @@ static int enqueue (NbmExtIoHost * h, NbmExtIoHeader const * head, void const * 
   static unsigned char const zeros[16];
   uint32_t const padded = NBM_EXTIO_PAD (head->size);
   uint32_t const need = (uint32_t) sizeof *head + padded;
-  int const isData = head->type == NbmExtIoMsgData;
+  int const isData = head->type == NbmExtIoMsgData || head->type == NbmExtIoMsgText;   // vengono dai thread della DLL
   int done = 0;
   (void) h;
   while (!done && !queue.broken)
@@ -88,7 +91,7 @@ static int enqueue (NbmExtIoHost * h, NbmExtIoHeader const * head, void const * 
       if (need + (isData ? EventBytes : 0) <= QueueBytes - queue.used)
         {
           put (head, sizeof *head);
-          put (data, head->size);
+          if (head->size) put (data, head->size);
           put (zeros, padded - head->size);
           if (queue.idle)
             {
@@ -189,10 +192,10 @@ static int readArguments (void)
   for (; *p && (quoted || *p != ' '); ++p) if (*p == '"') quoted = !quoted;
   for (i = 0; i < 3; ++i)
     {
-      uint32_t v = 0;
+      uintptr_t v = 0;
       while (*p == ' ') ++p;
       if (*p < '0' || *p > '9') return 0;
-      for (; *p >= '0' && *p <= '9'; ++p) v = v * 10 + (uint32_t) (*p - '0');
+      for (; *p >= '0' && *p <= '9'; ++p) v = v * 10 + (uintptr_t) (*p - '0');
       *out[i] = (HANDLE) v;
       // i programmi avviati dalla DLL non devono ereditarli e tenerli aperti
       if (!SetHandleInformation (*out[i], HANDLE_FLAG_INHERIT, 0)) return 0;
@@ -205,6 +208,7 @@ void WINAPI start (void)
   NbmExtIoHeader head;
   WCHAR * slash = 0, * p;
   HANDLE writer;
+  DWORD written;
   int i;
   // avviato a mano: niente da fare
   if (!readArguments () || !readCommand (&head, &request, sizeof request - sizeof (WCHAR)) || head.type != NbmExtIoCmdOpen
@@ -217,6 +221,12 @@ void WINAPI start (void)
   queue.ready = CreateEventW (0, FALSE, FALSE, 0);
   queue.idle = 1;
   hostDone = CreateEventW (0, TRUE, FALSE, 0);
+  // Voce 813: «ci sono», scritto subito e non in coda. Se la DLL pianta il ponte nei primi millisecondi la coda si perde: NBMODES
+  // crederebbe che il ponte non sia partito, e aprirebbe dentro di se' proprio quella DLL
+  head.type = NbmExtIoMsgStep;
+  head.size = 0;
+  head.value = NbmExtIoStepLoad;
+  WriteFile (dataPipe, &head, sizeof head, &written, 0);
   writer = CreateThread (0, 0, writeData, 0, 0, 0);
   SetThreadPriority (writer, THREAD_PRIORITY_ABOVE_NORMAL);
   if (request.open.closeMs) closeMs = request.open.closeMs;
@@ -227,8 +237,15 @@ void WINAPI start (void)
   host.wantRate = request.open.rate;
   if (request.open.protocol != NBM_EXTIO_PROTOCOL)
     nbmExtIoSay (&host, NbmExtIoMsgError, NbmExtIoErrProtocol, NBM_EXTIO_PROTOCOL, 0, 0);
+  else if (request.open.settingsSize && (!readCommand (&head, settings, sizeof settings) || head.type != NbmExtIoCmdSettings))
+    ExitProcess (CodeUsage);           // NBMODES se n'e' gia' andato
   else
     {
+      if (request.open.settingsSize)
+        {
+          host.settings = settings;
+          host.settingsSize = head.size;
+        }
       CreateThread (0, 0, readCommands, 0, 0, 0);
       // HDSDR sta nella cartella delle sue DLL: alcune cercano i loro file nella cartella corrente
       for (p = request.dll; *p; ++p) if (*p == '\\') slash = p;
