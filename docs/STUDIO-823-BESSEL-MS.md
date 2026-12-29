@@ -175,6 +175,33 @@ stelle col testo non giusto o non intero. Soglia di oggi 0,25; per energia e Bes
   Il pericolo è serio: l'errore tipico è un rapporto per un altro, per esempio 48 invece di 58 o R49 invece di 49.
 - **FSK441, prima di tutto: il rivelatore dei ping**, che sotto +2 dB ne perde metà.
 
+## Seguito: un controllo per scartare le righe sbagliate (FSK441)
+
+Un solo tentativo, limitato alle somme di ripetizioni nel ping e di ping (★). Il controllo tiene una riga nuova solo se ha la forma
+esatta di un messaggio e supera delle soglie: evidenza delle ripetizioni, distacco fra la prima e la seconda lettera nel punto più
+debole, tratto continuo dentro un solo ping, numero di ping. Condizione per entrare nel programma: nessuna riga falsa in più.
+
+Sedici scene simulate da 120 periodi (ping da 50 a 200 ms, evanescenza, due stazioni, messaggio che cambia, audio rovesciato, solo
+rumore). Soglie scelte sulla prima serie e fissate prima di guardare la seconda, che ha semi diversi.
+
+| Regola | Taratura: in più / false | Serie nuova: in più / false |
+|---|---|---|
+| Somma di ping, distacco ≥ 4, almeno 6 ping (quella scelta) | 4 / 0 | **3 / 1** |
+| Messaggi completi letti oggi | 957 | 919 |
+
+- La riga falsa è `SP1Q 9A2LDD R49` al posto di `SP1AQ 9A2LDD R49`: ha evidenza e distacco più alti di molte righe giuste, quindi
+  alzare le soglie non la separa.
+- Ripetizioni nel ping: in taratura nessuna soglia dà messaggi in più senza false. Con distacco ≥ 3, sulla serie nuova 8 e 8.
+- Altre regole provate sulla serie nuova: distacco ≥ 4 e tratto ≥ 5 dà 5 in più e 0 false, ma in taratura aveva 1 falsa.
+  Sceglierla adesso vorrebbe dire scegliere guardando il risultato.
+- Solo rumore: nessuna riga, né oggi né col controllo (120 periodi per serie, cioè un'ora).
+- Le decodifiche di oggi non si perdono, perché il controllo può solo aggiungere.
+- Calcolo aggiunto: al massimo circa 8 ms di processore a periodo a 3,6 GHz. Su un PC vecchio a 2 core, a stima e non misurato, qualche
+  decina di ms: il costo non è il problema.
+- Una seconda serie di verifica, più lunga, è stata fermata prima della fine: non entra nei numeri.
+
+**Esito: non conviene.** Circa lo 0,3-0,4% di messaggi in più, con una riga falsa già alla prima verifica. Il programma non cambia.
+
 ## Stime (non misurate)
 
 - Fase mobile dentro il decoder di oggi, riusando la ricerca già fatta: da +4 a +7% di calcolo in MSK144. È un
@@ -209,9 +236,13 @@ confronto a parità di calcolo non è stato fatto.
 - **MSK144: no alla Bessel.** Se si vuole qualcosa, conviene provare la fase mobile su registrazioni vere, con F Tol 500.
 - **FSK441: no per leggere le lettere.** Nelle somme (ripetizioni nel ping e ★) la Bessel è la metrica migliore e un guadagno c'è, ma
   con circa una o due righe sbagliate per ogni riga giusta e nessuna prova vera: non proporla ora.
+- **Il controllo sulle righe sbagliate non basta** (vedi «Seguito»): voce chiusa, non conviene.
 - Servono registrazioni vere, soprattutto di FSK441, prima di toccare il programma.
 
 ## Rifare le prove
 
 `tools/ms_bessel/compila.sh <build> <uscita>`, poi per esempio `banco_msk sim 100 0 0 0 30 301`, `banco_fsk uno 100 2 100 301`,
 `banco_fsk stella 100 2 4 400 304`. L'ultimo numero è il seme: con lo stesso seme il risultato è identico.
+
+Per il seguito: `banco_fsk_filtro <ms> <dB> <n ping> <periodi> <seme> [modo] [spread]`, poi `node tools/ms_bessel/filtro.js cerca <file>` per le
+soglie e `node tools/ms_bessel/filtro.js prova S 0 4 0 6 <file>` per la verifica.
