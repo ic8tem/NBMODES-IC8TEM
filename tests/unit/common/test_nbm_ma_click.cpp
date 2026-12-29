@@ -20,7 +20,6 @@ namespace
     int path {0};
     int trendAdj {0};
     bool clicked {false};
-    bool bye {false};      // voce 831
   };
 
   struct Slot
@@ -36,6 +35,7 @@ namespace
     QString since;
     bool answered {false};
     bool clicked {false};
+    bool bye {false};      // voce 831
   };
 
   Entry entry (char const * call, int score, bool clicked = false, bool qso = false)
