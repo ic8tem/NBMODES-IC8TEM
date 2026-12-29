@@ -22809,6 +22809,38 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Δεν υπάρχει πρόγραμμα e-mail: στείλτε το πακέτο στο ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Μετρητής QSO και τετραγώνων…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 τετράγωνο</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 τετράγωνα</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Όλοι οι τρόποι: %1 QSO, %2 τετράγωνα</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Από %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Όλο το ημερολόγιο</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Τα τετράγωνα μετρώνται από τους 4 πρώτους χαρακτήρες: JO32cg και JO32 είναι το ίδιο τετράγωνο.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Κλικ: ημερομηνία έναρξης, ενεργό ή ανενεργό</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36756,6 +36788,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Επαναφέρει ρυθμίσεις, log και λίστες από πλήρες αντίγραφο στην επόμενη εκκίνηση.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Πόσα QSO και διαφορετικά τετράγωνα στον τρόπο που χρησιμοποιείται, από ημερομηνία που επιλέγετε.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41703,6 +41739,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>οι ρυθμίσεις δεν μπορούν να γραφτούν</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Όλο το ημερολόγιο</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Τα τετράγωνα μετρώνται από τους 4 πρώτους χαρακτήρες: JO32cg και JO32 είναι το ίδιο τετράγωνο.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Εμφάνιση του μετρητή</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Από (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Μετρητής QSO και τετραγώνων</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Από τώρα</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Αρχίζει να μετρά από αυτό το λεπτό, για παράδειγμα στην αρχή ενός διαγωνισμού</translation>
     </message>
 </context>
 </TS>

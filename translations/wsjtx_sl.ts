@@ -22233,6 +22233,38 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Ni programa za e-pošto: pošljite paket na ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Števec zvez in polj…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 polje</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · polja: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Vsi načini: %1 QSO, polja: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Od %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Celoten dnevnik</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Polja se štejejo po prvih 4 znakih: JO32cg in JO32 sta isto polje.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klik: začetni datum, vklop ali izklop</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -40046,6 +40078,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Ob naslednjem zagonu obnovi nastavitve, dnevnik in sezname iz popolne kopije.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Koliko zvez in različnih polj v uporabljenem načinu od datuma, ki ga izberete.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -41560,6 +41596,37 @@ NBMODES se zdaj zapre: znova ga odprite in nastavitve bodo tam. Trenutne nastavi
     <message>
         <source>the settings cannot be written</source>
         <translation>nastavitev ni mogoče zapisati</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Celoten dnevnik</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Polja se štejejo po prvih 4 znakih: JO32cg in JO32 sta isto polje.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Pokaži števec</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Števec zvez in polj</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Od zdaj</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Začne šteti od te minute, na primer ob začetku tekmovanja</translation>
     </message>
 </context>
 </TS>

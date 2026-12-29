@@ -23570,6 +23570,38 @@ Until the file is back, decoding does not start.</source>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>沒有郵件程式：請將支援套件寄到 ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO 與網格計數器…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 個網格</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 個網格</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>所有模式：%1 QSO，%2 個網格</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>自 %1 UTC 起</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>整個日誌</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>網格依前 4 個字元計數：JO32cg 與 JO32 是同一個網格。</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>按一下：起始日期、開啟或關閉</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40821,6 +40853,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>下次啟動時從完整副本還原設定、日誌和清單。</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>從您選擇的日期起，目前模式的 QSO 數與不同網格數。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42718,6 +42754,37 @@ NBMODES 現在會關閉:重新開啟後即可看到這些設定。目前的設�
     <message>
         <source>the settings cannot be written</source>
         <translation>無法寫入設定</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>整個日誌</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>網格依前 4 個字元計數：JO32cg 與 JO32 是同一個網格。</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>顯示計數器</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>起始 (UTC)：</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO 與網格計數器</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>從現在起</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>從這一分鐘開始計數，例如在競賽開始時</translation>
     </message>
 </context>
 </TS>

@@ -24101,6 +24101,38 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Intet e-mailprogram: send pakken til ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Tæller for QSO’er og felter…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 felt</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 felter</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Alle modes: %1 QSO, %2 felter</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Siden %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Hele loggen</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Felter tælles efter de første 4 tegn: JO32cg og JO32 er det samme felt.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Klik: startdato, til eller fra</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41372,6 +41404,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Gendanner indstillinger, log og lister fra en fuld kopi ved næste start.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Hvor mange QSO’er og forskellige felter i den aktuelle mode, fra en dato du vælger.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43269,6 +43305,37 @@ NBMODES lukker nu: åbn det igen, så finder du dem. De nuværende indstillinger
     <message>
         <source>the settings cannot be written</source>
         <translation>indstillingerne kan ikke skrives</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Hele loggen</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Felter tælles efter de første 4 tegn: JO32cg og JO32 er det samme felt.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Vis tælleren</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Siden (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Tæller for QSO’er og felter</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Fra nu</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Begynder at tælle fra dette minut, for eksempel ved starten af en contest</translation>
     </message>
 </context>
 </TS>

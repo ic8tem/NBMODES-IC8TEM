@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Per la 1.18.0
+
+- **[FATTA il 29/12, da guardare a video in tutte le viste a 1024x768] 818**, contatore dei QSO e dei quadrati per modo, da una data scelta (IC8TEM: «Sì, mettilo»; idea di PA1HD). Prove: test_nbm_qso_count, test_worked_before_adif, test_nbm_log_reset_sim, test_wsjtx_comandi_viste (la scritta non copre niente in nessuna vista a 1024x768; in MSHV quasi sempre non ha posto). Misure con 100.000 QSO inventati: circa 90 ms in più sui 6 s della lettura del log, fuori dal filo della finestra; 2,3 MB di memoria; cambio di data 0,5 ms; un QSO nuovo meno di 0,03 ms. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
+
 ## Per la 1.17.0
 
 - **[FATTA il 29/12, da provare su un PC vero da 4 GB e sul Mac] 809**, ottimizzazione prima della 1.17.0 (IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»). ctest completo: un solo rosso, quello noto (`test_wsjtx_space_linux_1600x900`). Resta: copiare `docs/bozze/ottimizzazioni-1.17.0.html` e `.en.html` nel sito alla pubblicazione; la FFTW con NEON (`docs/STUDIO-MAC-809.md`) è fuori dalla 1.17.0 finché manca il confronto sul Mac.

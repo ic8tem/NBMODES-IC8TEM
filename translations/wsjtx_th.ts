@@ -22806,6 +22806,38 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>ไม่มีโปรแกรมอีเมล: ส่งแพ็กเกจไปที่ ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>ตัวนับ QSO และกริด…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 กริด</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 กริด</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>ทุกโหมด: %1 QSO, %2 กริด</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>ตั้งแต่ %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>บันทึกทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>นับกริดจาก 4 ตัวอักษรแรก: JO32cg และ JO32 คือกริดเดียวกัน</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>คลิก: วันที่เริ่มต้น เปิดหรือปิด</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36750,6 +36782,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>นำการตั้งค่า ล็อก และรายการจากสำเนาครบถ้วนกลับมาเมื่อเริ่มครั้งถัดไป</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>จำนวน QSO และกริดที่ไม่ซ้ำกันในโหมดที่ใช้อยู่ ตั้งแต่วันที่ที่คุณเลือก</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41696,6 +41732,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>เขียนการตั้งค่าไม่ได้</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>บันทึกทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>นับกริดจาก 4 ตัวอักษรแรก: JO32cg และ JO32 คือกริดเดียวกัน</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>แสดงตัวนับ</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>ตั้งแต่ (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>ตัวนับ QSO และกริด</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>ตั้งแต่ตอนนี้</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>เริ่มนับตั้งแต่นาทีนี้ เช่น ตอนเริ่มการแข่งขัน</translation>
     </message>
 </context>
 </TS>

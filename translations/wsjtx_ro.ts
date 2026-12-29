@@ -22812,6 +22812,38 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Niciun program de e-mail: trimite pachetul la ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Contor de QSO-uri și careuri…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 careu</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · careuri: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Toate modurile: %1 QSO, careuri: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Din %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Tot jurnalul</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Careurile se numără după primele 4 caractere: JO32cg și JO32 sunt același careu.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Clic: data de început, pornit sau oprit</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36762,6 +36794,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Restaurează setările, logul și listele dintr-o copie completă la următoarea pornire.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Câte QSO-uri și careuri diferite în modul folosit, de la o dată aleasă de tine.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41710,6 +41746,37 @@ Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplic
     <message>
         <source>the settings cannot be written</source>
         <translation>setările nu pot fi scrise</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Tot jurnalul</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Careurile se numără după primele 4 caractere: JO32cg și JO32 sunt același careu.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Arată contorul</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Din (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Contor de QSO-uri și careuri</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>De acum</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Începe să numere din acest minut, de exemplu la începutul unui concurs</translation>
     </message>
 </context>
 </TS>

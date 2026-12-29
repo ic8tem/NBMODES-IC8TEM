@@ -22812,6 +22812,38 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Žádný e-mailový program: pošlete balíček na ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Počítadlo QSO a čtverců…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 čtverec</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · čtverce: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Všechny módy: %1 QSO, čtverce: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Od %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Celý deník</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Čtverce se počítají podle prvních 4 znaků: JO32cg a JO32 jsou tentýž čtverec.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Kliknutí: počáteční datum, zapnout nebo vypnout</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36762,6 +36794,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Obnoví nastavení, deník a seznamy z úplné kopie při příštím spuštění.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Kolik QSO a různých čtverců v používaném módu od data, které zvolíte.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41635,6 +41671,37 @@ Importovat: jeho QSO se jednou zkopírují do logu NBMODES, bez duplicit.</trans
     <message>
         <source>the settings cannot be written</source>
         <translation>nastavení nelze zapsat</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Celý deník</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Čtverce se počítají podle prvních 4 znaků: JO32cg a JO32 jsou tentýž čtverec.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Zobrazit počítadlo</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Počítadlo QSO a čtverců</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Od teď</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Začne počítat od této minuty, například na začátku závodu</translation>
     </message>
 </context>
 </TS>

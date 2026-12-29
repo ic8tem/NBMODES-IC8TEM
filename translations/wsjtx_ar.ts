@@ -22821,6 +22821,38 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>لا يوجد برنامج بريد إلكتروني: أرسل الحزمة إلى ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>عداد الاتصالات والمربعات…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 مربع</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · المربعات: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>كل الأنماط: %1 QSO، المربعات: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>منذ %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>السجل كله</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>تُحسب المربعات من أول 4 أحرف: JO32cg وJO32 هما المربع نفسه.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>نقرة: تاريخ البدء، تشغيل أو إيقاف</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36780,6 +36812,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>يستعيد الإعدادات والسجل والقوائم من نسخة كاملة عند بدء التشغيل التالي.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>عدد الاتصالات والمربعات المختلفة في النمط المستخدم، منذ تاريخ تختاره.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41656,6 +41692,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>تتعذّر كتابة الإعدادات</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>السجل كله</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>تُحسب المربعات من أول 4 أحرف: JO32cg وJO32 هما المربع نفسه.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>إظهار العداد</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>منذ (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>عداد الاتصالات والمربعات</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>من الآن</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>يبدأ العد من هذه الدقيقة، مثلاً عند بداية مسابقة</translation>
     </message>
 </context>
 </TS>

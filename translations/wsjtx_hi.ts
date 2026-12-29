@@ -22809,6 +22809,38 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>कोई ई-मेल प्रोग्राम नहीं: पैकेज ic8tem@gmail.com पर भेजें</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO और ग्रिड काउंटर…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 ग्रिड</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 ग्रिड</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>सभी मोड: %1 QSO, %2 ग्रिड</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC से</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>पूरा लॉग</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>ग्रिड पहले 4 अक्षरों से गिने जाते हैं: JO32cg और JO32 एक ही ग्रिड हैं।</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>क्लिक: आरंभ तिथि, चालू या बंद</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36756,6 +36788,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>अगली शुरुआत पर पूरी प्रति से सेटिंग, लॉग और सूचियाँ वापस रखता है।</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>उपयोग में मोड में कितने QSO और अलग-अलग ग्रिड, आपकी चुनी हुई तिथि से।</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41703,6 +41739,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>सेटिंग लिखी नहीं जा सकतीं</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>पूरा लॉग</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>ग्रिड पहले 4 अक्षरों से गिने जाते हैं: JO32cg और JO32 एक ही ग्रिड हैं।</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>काउंटर दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>से (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO और ग्रिड काउंटर</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>अभी से</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>इसी मिनट से गिनना शुरू करता है, जैसे किसी प्रतियोगिता की शुरुआत में</translation>
     </message>
 </context>
 </TS>

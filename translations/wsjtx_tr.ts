@@ -22932,6 +22932,38 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>E-posta programı yok: paketi ic8tem@gmail.com adresine gönderin</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO ve kare sayacı…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 kare</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 kare</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Tüm modlar: %1 QSO, %2 kare</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Başlangıç: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Tüm kayıt defteri</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kareler ilk 4 karaktere göre sayılır: JO32cg ve JO32 aynı karedir.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Tıklama: başlangıç tarihi, açık veya kapalı</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40071,6 +40103,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Bir sonraki açılışta ayarları, logu ve listeleri tam kopyadan geri yükler.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Seçtiğiniz tarihten itibaren kullanılan modda kaç QSO ve farklı kare olduğu.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41968,6 +42004,37 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
     <message>
         <source>the settings cannot be written</source>
         <translation>ayarlar yazılamıyor</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Tüm kayıt defteri</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kareler ilk 4 karaktere göre sayılır: JO32cg ve JO32 aynı karedir.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Sayacı göster</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Başlangıç (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO ve kare sayacı</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Şu andan itibaren</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Bu dakikadan itibaren saymaya başlar, örneğin bir yarışmanın başında</translation>
     </message>
 </context>
 </TS>

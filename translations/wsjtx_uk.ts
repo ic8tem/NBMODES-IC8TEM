@@ -22886,6 +22886,38 @@ Until the file is back, decoding does not start.</source>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Немає поштової програми: надішліть пакет на ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Лічильник QSO і квадратів…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 квадрат</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · квадратів: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Усі види: %1 QSO, квадратів: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Від %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Увесь журнал</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Квадрати рахуються за першими 4 знаками: JO32cg і JO32 — той самий квадрат.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Клацання: дата початку, увімк. або вимк.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39979,6 +40011,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Відновлює налаштування, журнал і списки з повної копії під час наступного запуску.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Скільки QSO і різних квадратів у поточному виді зв’язку від вибраної вами дати.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41876,6 +41912,37 @@ NBMODES зараз закриється: відкрийте програму з�
     <message>
         <source>the settings cannot be written</source>
         <translation>не вдається записати налаштування</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Увесь журнал</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Квадрати рахуються за першими 4 знаками: JO32cg і JO32 — той самий квадрат.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Показувати лічильник</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Від (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Лічильник QSO і квадратів</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Відтепер</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Починає рахувати від цієї хвилини, наприклад на початку змагань</translation>
     </message>
 </context>
 </TS>

@@ -5458,6 +5458,28 @@ log (without duplicates)…**, **Add from QLog / Log4OM / CQRLOG / KLog…**, th
 > **Protection.** If in an export you choose the log file name by mistake, NBMODES refuses: «This is the log file itself:
 > choose another file name.»
 
+### How many QSOs and grids in the mode in use
+
+From 1.18.0 a small text says how many QSOs and how many different grids you have made in the mode in use, for example
+**«FT8: 36 QSO · 21 grids»** (an idea by PA1HD). It follows the mode by itself, and is updated when you log, correct, import or
+delete a QSO.
+
+- **Where it is.** In space that was already empty: the bottom row in the compact view, the status bar in the JTDX view, the
+  colour legend or the menu bar in the normal view, the top strip in the MSHV and 1024 views. It covers no button and does not
+  widen the window. If there is little room it becomes **«36 · 21»**, and if that does not fit it disappears. At 1024x768 the
+  compact view shows it in full, the normal and 1024 views usually in the short form, the JTDX view in full but not always, the
+  MSHV view hardly ever. The numbers can always be read in the counter window.
+- **With the mouse over it** you see the total of all modes and the starting date. **A click** opens the window with the choices.
+- **File › Log › QSO and grid counter…** opens the same window: on or off (on by default), **Whole log** or **Since (UTC)** with
+  date and time. **From now** starts counting from this minute, for example at the start of a contest. The choices are kept at
+  the next start.
+- **Grids** are counted by the first 4 characters of the locator: JO32cg and JO32 are the same grid. A QSO without a locator
+  counts as a QSO and not as a grid.
+
+It counts only the NBMODES log (including the Multi Answer one, if you keep it apart), not the log of another program used for
+«worked before». The fictitious log reset does not change it: the counter has its own date. QSOs without a date count only with
+**Whole log**. In WSPR, FST4W, Echo and FreqCal the text is not shown.
+
 ### Log copies and checks
 
 The **File › Log** menu also has a few items taken from MSHV:
@@ -7032,6 +7054,6 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX.
 
-**Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
+**Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window, QSO and grid counter by mode; ideas rewritten for NBMODES).
 
 And to all the radio amateurs who try the test versions and send their logs.
