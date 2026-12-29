@@ -27,11 +27,12 @@ case "$MIN_GB" in ''|*[!0-9]*) MIN_GB=8 ;; esac
 who="${1:?nome sessione}"; shift
 who="${who//[^A-Za-z0-9_-]/_}"
 
-L=""; U=""
+L=""; U=""; T=""
 fine () {
   # il posto si libera solo se e' ancora nostro: dopo 3 ore un'altra sessione puo' averlo preso
   if [ -n "$L" ] && { [ ! -f "$L/chi" ] || grep -q "PID $$\$" "$L/chi" 2>/dev/null; }; then rm -rf "$L"; fi
   [ -n "$U" ] && rm -f "$U"
+  [ -n "$T" ] && rm -f "$T"
 }
 trap fine EXIT
 trap 'exit 130' INT
@@ -74,8 +75,27 @@ if [ -z "$BD" ]; then   # poi gli script: prima la riga NBM_BUILD=..., poi il pr
   done
 fi
 
+# IC8TEM-Claude (29/12): la 815 ha aspettato quasi tre ore perche' passava chi guardava per caso al momento giusto, e la 821
+# teneva due posti. Ora in ordine di arrivo: ogni attesa ha un biglietto in coda-build/ (ora d'arrivo, sessione), rinnovato
+# a ogni giro; dopo 5 minuti senza rinnovo non conta piu'. Chi ha gia' un posto lascia passare le altre sessioni.
+Q="$B/coda-build"; mkdir -p "$Q"; T="$Q/$(date +%s%N).$who.$$"; : > "$T"
+tocca_a_me () {
+  local now t n w m primo="" primo_libero="" occ=" "
+  now=$(date +%s)
+  for t in "$B"/turno-build.lock*/chi; do read -r w _ < "$t" 2>/dev/null && occ="$occ$w "; done
+  for t in "$Q"/*; do
+    [ -f "$t" ] || continue
+    m=$(stat -c %Y "$t" 2>/dev/null); [ -n "$m" ] || continue
+    if [ $(( now - m )) -gt 300 ]; then [ $(( now - m )) -gt 3600 ] && rm -f "$t"; continue; fi
+    [ -n "$primo" ] || primo="$t"
+    n="${t##*/}"; w="${n#*.}"; w="${w%.*}"
+    case "$occ" in *" $w "*) ;; *) [ -n "$primo_libero" ] || primo_libero="$t" ;; esac
+  done
+  [ "${primo_libero:-$primo}" = "$T" ]
+}
 avvisato=""
 while :; do
+  : > "$T"
   # spazio libero sul disco della cartella comune, in MB (df -BG arrotonda per eccesso: 7,1 GB diventano 8)
   free=$(df -BM --output=avail "$B" 2>/dev/null | tail -n 1 | tr -dc '0-9')
   if [ -n "$free" ] && [ "$free" -lt $(( MIN_GB * 1024 )) ]; then
@@ -86,6 +106,7 @@ while :; do
     fi
     sleep 60; continue
   fi
+  if tocca_a_me; then
   for P in "$B/turno-build.lock" "$B/turno-build.lock2" "$B/turno-build.lock3"; do
     # posto lasciato da una sessione morta da piu' di 3 ore: lo libero
     # 17/12 (segnalato dalla 407): il file "chi" puo' sparire fra il controllo e stat (posto appena liberato o non
@@ -95,9 +116,11 @@ while :; do
       echo "turno: posto vecchio di $(cat "$P/chi" 2>/dev/null), lo libero"; rm -rf "$P"; fi
     if mkdir "$P" 2>/dev/null; then L="$P"; break 2; fi
   done
-  sleep 30
+  fi
+  sleep "${NBM_TURNO_ATTESA:-30}"
 done
 echo "$who $(date '+%d/%m %H:%M') PID $$" > "$L/chi"
+rm -f "$T"; T=""
 
 if [ -n "$BD" ]; then
   mkdir -p "$BD" 2>/dev/null
