@@ -11,22 +11,32 @@ export NBM_LANCIA=
 # shellcheck disable=SC1091
 ( . /etc/os-release; echo "=== $(basename "$PACCHETTO") su ${PRETTY_NAME:-$NAME}, $(uname -m)" )
 
+# se il gestore dei pacchetti rifiuta, il motivo va anche negli avvisi della run (i registri li vede solo chi e' collegato)
+installa () {
+  local r=0
+  "$@" > /tmp/installa.txt 2>&1 || r=$?
+  cat /tmp/installa.txt
+  [ "$r" -eq 0 ] && return 0
+  echo "::error::installazione non riuscita ($r):%0A$(tail -n 15 /tmp/installa.txt | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+  return "$r"
+}
+
 case "$PACCHETTO" in
   *.deb)
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq
-    apt-get install -y --no-install-recommends "$PACCHETTO" ;;
+    installa apt-get install -y --no-install-recommends "$PACCHETTO" ;;
   *.rpm)
-    if command -v dnf >/dev/null 2>&1; then dnf install -y --setopt=install_weak_deps=False "$PACCHETTO"
-    else zypper --non-interactive refresh; zypper --non-interactive install --no-recommends --allow-unsigned-rpm "$PACCHETTO"; fi ;;
+    if command -v dnf >/dev/null 2>&1; then installa dnf install -y --setopt=install_weak_deps=False "$PACCHETTO"
+    else zypper --non-interactive refresh; installa zypper --non-interactive install --no-recommends --allow-unsigned-rpm "$PACCHETTO"; fi ;;
   *.pkg.tar.*)
     # il contenitore non permette il sandbox di pacman 7
     pacman-key --init >/dev/null 2>&1 || true
     pacman-key --populate >/dev/null 2>&1 || true
     pacman --disable-sandbox -Syu --noconfirm
-    pacman --disable-sandbox -U --noconfirm "$PACCHETTO" ;;
+    installa pacman --disable-sandbox -U --noconfirm "$PACCHETTO" ;;
   *.txz)
-    installpkg --terse "$PACCHETTO"
+    installa installpkg --terse "$PACCHETTO"
     # l'immagine di Slackware e' ridotta all'osso, senza X11: qui si prova solo il decoder
     export NBM_SOLO_DECODER=1 ;;
   *.tar.gz)

@@ -220,6 +220,7 @@ Description: NBMODES-IC8TEM, narrow band digital modes for amateur radio
  included. Installed in /$OPT.
 EOF
   cat "$d/DEBIAN/control"
+  echo "::notice title=Dipendenze del deb $DEB::$deps"
   fakeroot dpkg-deb --build -Zxz "$d" "$USCITA/nbmodes-ic8tem_${VER}_$DEB.deb"
 }
 

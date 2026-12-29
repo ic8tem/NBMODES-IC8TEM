@@ -13,7 +13,7 @@
 # Bash 3.2 (quella di macOS) e Git Bash su Windows.
 set -uo pipefail
 
-BIN=${1:?cartella bin del programma}
+BIN=$(cd "${1:?cartella bin del programma}" && pwd) || exit 1   # assoluta: la decodifica gira in un'altra cartella
 MINIME=${2:-14}
 QUI=$(cd "$(dirname "$0")/../.." && pwd)
 CAMPIONE="$QUI/samples/FT8/210703_133430.wav"
@@ -21,6 +21,8 @@ ATTESE="$QUI/test/fixtures/ft8_210703_133430.expected.txt"
 ko=0
 
 errore () { echo "::error::prova del pacchetto: $*"; ko=1; }
+# le ultime righe anche negli avvisi della run: i registri interi GitHub li mostra solo a chi e' collegato
+coda () { tail -n 30 "$1"; echo "::error::$(tail -n 8 "$1" | tr -d '\r' | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; }
 
 programma () {   # primo nome che esiste
   local n
@@ -55,7 +57,7 @@ trovate=$(comm -12 "$T/attese" "$T/lette" | wc -l | tr -d ' ')
 totale=$(wc -l < "$T/attese" | tr -d ' ')
 echo "righe attese trovate: $trovate di $totale (minimo $MINIME)"
 if [ "$trovate" -lt "$totale" ]; then echo "mancano:"; comm -23 "$T/attese" "$T/lette"; fi
-if [ "$rc" -ne 0 ]; then errore "il decoder e' uscito con $rc"; tail -n 30 "$T/uscita.txt"; fi
+if [ "$rc" -ne 0 ]; then errore "il decoder e' uscito con $rc"; coda "$T/uscita.txt"; fi
 if [ "$trovate" -lt "$MINIME" ]; then errore "decodificate $trovate righe attese, minimo $MINIME"; tail -n 30 "$T/uscita.txt"; fi
 
 [ "${NBM_SOLO_DECODER:-0}" = 1 ] && { echo "avvio di NBMODES non provato qui (NBM_SOLO_DECODER)"; exit $ko; }
@@ -72,6 +74,6 @@ elif [ "$rc" -eq 0 ] && command -v cygpath >/dev/null 2>&1; then
   echo "NBMODES parte e si chiude da solo (uscita 0)"
 else
   errore "NBMODES non arriva alla finestra pronta (uscita $rc)"
-  tail -n 40 "$T/avvio.txt"
+  coda "$T/avvio.txt"
 fi
 exit $ko

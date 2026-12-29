@@ -12,6 +12,7 @@ param (
 $ErrorActionPreference = 'Stop'
 $Origine = (Resolve-Path $Origine).Path
 $Uscita = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Uscita)
+New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Uscita) | Out-Null
 if (-not (Test-Path (Join-Path $Origine 'bin/nbmodes.exe'))) { throw "manca bin/nbmodes.exe in $Origine" }
 
 $lavoro = Join-Path ([IO.Path]::GetTempPath()) ("nbm-portatile-" + [guid]::NewGuid().ToString('N'))

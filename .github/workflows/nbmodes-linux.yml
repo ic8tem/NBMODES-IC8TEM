@@ -70,7 +70,7 @@ jobs:
             libqt5websockets5-dev libqt5sql5-sqlite libqt5svg5-dev qt5-image-formats-plugins qtwayland5 \
             libboost-all-dev libfftw3-dev libusb-1.0-0-dev libudev-dev portaudio19-dev libssl-dev \
             libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 \
-            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot zsync rpm xvfb xauth
+            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot zsync rpm xvfb xauth patchelf
 
       - name: Hamlib 4.7
         run: |
@@ -150,11 +150,21 @@ jobs:
           # ARM64: qui serve solo l'albero (lo usa l'AppImage); il .deb lo fa crea-pacchetti.sh con le librerie dentro, cosi' va
           # su Raspberry Pi OS Bookworm e Trixie, che hanno Boost diverse da quella di Ubuntu 22.04
           if [ "$NBM_ARCH" != x86_64 ]; then mkdir -p out; exit 0; fi
-          # dipendenze dalle librerie davvero usate (Qt5, Boost, FFTW, gfortran, portaudio, libusb...)
+          # IC8TEM-Claude (29/12, voce 816): la Boost di Ubuntu 22.04 (1.74) su Debian 13 non c'e' piu' e il pacchetto non si
+          # installava. Va dentro /opt/nbmodes-ic8tem/lib come Hamlib, con la ICU che chiede lei; il resto viene dal sistema
+          L="$D$PREFIX/lib"
+          copia () { awk -v m="$1" '$2 == "=>" && $1 ~ m && $3 ~ /^\// {print $3}' | sort -u | while IFS= read -r f; do cp -Ln "$f" "$L/"; done; }
+          for f in "$D$PREFIX"/bin/*; do ldd "$f" 2>/dev/null || true; done | copia '^libboost_'
+          for f in "$L"/libboost_*; do ldd "$f"; done | copia '^lib(boost_|icu)'
+          for f in "$L"/libboost_* "$L"/libicu*; do if [ -e "$f" ]; then chmod 755 "$f"; patchelf --set-rpath '$ORIGIN' "$f"; fi; done
+          ls -l "$L"
+          # dipendenze dalle librerie davvero usate (Qt5, FFTW, gfortran, portaudio, libusb...)
           mkdir -p debian
           printf 'Source: nbmodes-ic8tem\n\nPackage: nbmodes-ic8tem\nArchitecture: amd64\n' > debian/control
           exes=$(find "$D$PREFIX/bin" -type f -executable -exec sh -c 'file -b "$1" | grep -q ELF' _ {} \; -print)
           deps=$(dpkg-shlibdeps -O -l"$D$PREFIX/lib" --ignore-missing-info $exes 2>/dev/null | sed -n 's/^shlibs:Depends=//p')
+          case "$deps" in *libboost*) echo "::error::il .deb chiede ancora la Boost del sistema: $deps"; exit 1 ;; esac
+          echo "::notice title=Dipendenze del deb amd64::$deps"
           rm -f debian/control   # solo questo: la cartella e' dei sorgenti e serve a CMake (prove in fondo, voce 549)
           cat > "$D/DEBIAN/control" <<EOF
           Package: nbmodes-ic8tem

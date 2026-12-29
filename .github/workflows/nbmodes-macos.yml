@@ -33,6 +33,8 @@ permissions:
 
 jobs:
   macos:
+    # voce 816: sul ramo di prova «[salta X]» nel messaggio del commit non rifa' un flusso gia' buono
+    if: ${{ !contains(github.event.head_commit.message, '[salta macos]') }}
     strategy:
       fail-fast: false
       matrix:
