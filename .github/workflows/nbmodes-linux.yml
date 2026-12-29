@@ -1,4 +1,12 @@
-# NBMODES-IC8TEM - pacchetti Linux x86_64 per Ubuntu/Debian e derivate (IC8TEM, 10/12: «pubblica la 1.7.2 anche come
+# NBMODES-IC8TEM - pacchetti Linux, x86_64 e ARM64
+# IC8TEM-Claude (29/12, voce 816, IC8TEM: «per la 1.18 voglio queste distribuzioni», con la tabella di YAEC 1.9.23): una
+# matrice con le due architetture, stessi passi. Dalla stessa compilazione escono anche tar.gz senza installazione, rpm
+# (Fedora, openSUSE) e txz (Slackware), e su ARM64 il .deb per Raspberry Pi OS (packaging/linux/crea-pacchetti.sh). Vanno in
+# un artefatto a parte, nbmodes-ic8tem-linux-altri-<arch>, DOPO quello di sempre: se uno non riesce, .deb e AppImage x86_64 ci
+# sono lo stesso. Il lavoro «prova» installa ogni pacchetto in una distribuzione pulita, lo avvia e decodifica un campione.
+# Per un'architettura nuova: una riga in «include» e una in crea-pacchetti.sh.
+#
+# Pacchetti x86_64 per Ubuntu/Debian e derivate (IC8TEM, 10/12: «pubblica la 1.7.2 anche come
 # pacchetto linux x86_64», formato «tutti e due»: AppImage e .deb).
 # Compila su Ubuntu 22.04 (glibc 2.35: l'AppImage parte anche sulle distribuzioni di quegli anni e successive) con la
 # Qt 5.15 di Ubuntu e Hamlib 4.7 compilata qui (stessa Hamlib della versione Windows), come packaging/archlinux/PKGBUILD:
@@ -14,7 +22,8 @@ name: NBMODES-IC8TEM Linux
 
 on:
   push:
-    branches: [linux-pacchetti]
+    # prova-distribuzioni (29/12, voce 816): ramo di prova dei pacchetti nuovi, con la versione 1.18.0-prova
+    branches: [linux-pacchetti, prova-distribuzioni]
   workflow_dispatch:
     inputs:
       version:
@@ -26,10 +35,23 @@ permissions:
 
 jobs:
   linux:
-    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+            altri: tar rpm txz
+          - arch: aarch64
+            runner: ubuntu-22.04-arm
+            altri: tar deb rpm txz
+    name: linux ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     env:
-      NBM_VERSION: ${{ inputs.version || '1.17.0' }}
+      NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.17.0' }}
+      # non «ARCH»: la legge anche appimagetool
+      NBM_ARCH: ${{ matrix.arch }}
       PREFIX: /opt/nbmodes-ic8tem
       # voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere 'ON': basta questa riga
       WSJT_SKIP_QMAP: 'OFF'
@@ -48,7 +70,7 @@ jobs:
             libqt5websockets5-dev libqt5sql5-sqlite libqt5svg5-dev qt5-image-formats-plugins qtwayland5 \
             libboost-all-dev libfftw3-dev libusb-1.0-0-dev libudev-dev portaudio19-dev libssl-dev \
             libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 \
-            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot zsync
+            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot zsync rpm xvfb xauth patchelf
 
       - name: Hamlib 4.7
         run: |
@@ -84,7 +106,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: registro-compilazione-linux
+          name: registro-compilazione-linux-${{ matrix.arch }}
           path: |
             build.log
             build/CMakeFiles/CMakeError.log
@@ -125,11 +147,24 @@ jobs:
           EOF
           sed -i 's/^ *//' "$D/usr/share/applications/nbmodes-ic8tem.desktop"
           cp icons/Unix/wsjtx_icon.png "$D/usr/share/pixmaps/nbmodes-ic8tem.png"
-          # dipendenze dalle librerie davvero usate (Qt5, Boost, FFTW, gfortran, portaudio, libusb...)
+          # ARM64: qui serve solo l'albero (lo usa l'AppImage); il .deb lo fa crea-pacchetti.sh con le librerie dentro, cosi' va
+          # su Raspberry Pi OS Bookworm e Trixie, che hanno Boost diverse da quella di Ubuntu 22.04
+          if [ "$NBM_ARCH" != x86_64 ]; then mkdir -p out; exit 0; fi
+          # IC8TEM-Claude (29/12, voce 816): la Boost di Ubuntu 22.04 (1.74) su Debian 13 non c'e' piu' e il pacchetto non si
+          # installava. Va dentro /opt/nbmodes-ic8tem/lib come Hamlib, con la ICU che chiede lei; il resto viene dal sistema
+          L="$D$PREFIX/lib"
+          copia () { awk -v m="$1" '$2 == "=>" && $1 ~ m && $3 ~ /^\// {print $3}' | sort -u | while IFS= read -r f; do cp -Ln "$f" "$L/"; done; }
+          for f in "$D$PREFIX"/bin/*; do ldd "$f" 2>/dev/null || true; done | copia '^libboost_'
+          for f in "$L"/libboost_*; do ldd "$f"; done | copia '^lib(boost_|icu)'
+          for f in "$L"/libboost_* "$L"/libicu*; do if [ -e "$f" ]; then chmod 755 "$f"; patchelf --set-rpath '$ORIGIN' "$f"; fi; done
+          ls -l "$L"
+          # dipendenze dalle librerie davvero usate (Qt5, FFTW, gfortran, portaudio, libusb...)
           mkdir -p debian
           printf 'Source: nbmodes-ic8tem\n\nPackage: nbmodes-ic8tem\nArchitecture: amd64\n' > debian/control
           exes=$(find "$D$PREFIX/bin" -type f -executable -exec sh -c 'file -b "$1" | grep -q ELF' _ {} \; -print)
           deps=$(dpkg-shlibdeps -O -l"$D$PREFIX/lib" --ignore-missing-info $exes 2>/dev/null | sed -n 's/^shlibs:Depends=//p')
+          case "$deps" in *libboost*) echo "::error::il .deb chiede ancora la Boost del sistema: $deps"; exit 1 ;; esac
+          echo "::notice title=Dipendenze del deb amd64::$deps"
           rm -f debian/control   # solo questo: la cartella e' dei sorgenti e serve a CMake (prove in fondo, voce 549)
           cat > "$D/DEBIAN/control" <<EOF
           Package: nbmodes-ic8tem
@@ -161,27 +196,27 @@ jobs:
           mkdir -p "$A/usr/share/applications" "$A/usr/share/icons/hicolor/256x256/apps"
           sed "s|^Exec=.*|Exec=nbmodes|" deb/usr/share/applications/nbmodes-ic8tem.desktop > "$A/usr/share/applications/nbmodes-ic8tem.desktop"
           cp icons/Unix/wsjtx_icon.png "$A/usr/share/icons/hicolor/256x256/apps/nbmodes-ic8tem.png"
-          wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
-          wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          wget -q "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-$NBM_ARCH.AppImage"
+          wget -q "https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-$NBM_ARCH.AppImage"
           chmod +x linuxdeploy*.AppImage
           extra=""
           for e in "$A"/usr/bin/*; do
             [ -f "$e" ] && file -b "$e" | grep -q ELF && [ "$(basename "$e")" != nbmodes ] && extra="$extra --executable=$e"
           done
           export QMAKE=/usr/bin/qmake LD_LIBRARY_PATH="$A/usr/lib" EXTRA_QT_PLUGINS="multimedia;sqldrivers;printsupport"
-          export LDAI_OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage" OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage"
+          export LDAI_OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-$NBM_ARCH.AppImage" OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-$NBM_ARCH.AppImage"
           # IC8TEM-Claude (20/12, voce 552, IC8TEM: «si può usare update manager su linux per le distro?»): informazione
           # di aggiornamento dentro l'AppImage (sezione .upd_info) e file .zsync accanto: AppImageUpdate e Gear Lever
           # guardano l'ultima release di GitHub e scaricano solo i pezzi cambiati. Il .zsync va nella release insieme
           # all'AppImage (nbmodes-carica-release.yml prende tutti i file dell'artefatto).
-          UPD='gh-releases-zsync|ic8tem|NBMODES-IC8TEM|latest|*x86_64.AppImage.zsync'
+          UPD="gh-releases-zsync|ic8tem|NBMODES-IC8TEM|latest|*$NBM_ARCH.AppImage.zsync"
           export LDAI_UPDATE_INFORMATION="$UPD" UPDATE_INFORMATION="$UPD"
-          ./linuxdeploy-x86_64.AppImage --appimage-extract-and-run --appdir "$A" \
+          "./linuxdeploy-$NBM_ARCH.AppImage" --appimage-extract-and-run --appdir "$A" \
             --executable "$A/usr/bin/nbmodes" $extra \
             --desktop-file "$A/usr/share/applications/nbmodes-ic8tem.desktop" \
             --icon-file "$A/usr/share/icons/hicolor/256x256/apps/nbmodes-ic8tem.png" \
             --plugin qt --output appimage
-          AI="NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage"
+          AI="NBMODES-IC8TEM-${NBM_VERSION}-$NBM_ARCH.AppImage"
           objcopy --dump-section .upd_info="$RUNNER_TEMP/upd_info" "out/$AI" "$RUNNER_TEMP/copia-elf"
           rm -f "$RUNNER_TEMP/copia-elf"
           dentro=$(tr -d '\0' < "$RUNNER_TEMP/upd_info")
@@ -203,9 +238,38 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: nbmodes-ic8tem-linux-x86_64
+          name: nbmodes-ic8tem-linux-${{ matrix.arch }}
           path: out/*
           if-no-files-found: error
+
+      # voce 816: dallo stesso albero dell'AppImage, senza ricompilare. Il plugin «offscreen» serve alla prova di avvio: Qt e'
+      # gia' in memoria quando si carica, quindi non ha bisogno di percorsi suoi
+      - name: Altri pacchetti (${{ matrix.altri }})
+        id: altri
+        run: |
+          set -euo pipefail
+          cp "$(qmake -query QT_INSTALL_PLUGINS)/platforms/libqoffscreen.so" AppDir/usr/plugins/platforms/
+          # shellcheck disable=SC2086
+          bash packaging/linux/crea-pacchetti.sh AppDir/usr "$NBM_ARCH" "$NBM_VERSION" altri ${{ matrix.altri }}
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.altri.outcome != 'skipped' }}
+        with:
+          name: nbmodes-ic8tem-linux-altri-${{ matrix.arch }}
+          path: altri/*
+          if-no-files-found: error
+
+      # l'AppImage ha solo il plugin xcb: si apre su uno schermo finto
+      - name: Prova minima dell'AppImage (voce 816)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          rm -rf squashfs-root
+          "./out/NBMODES-IC8TEM-$NBM_VERSION-$NBM_ARCH.AppImage" --appimage-extract >/dev/null
+          NBM_PIATTAFORMA=xcb xvfb-run -a -s "-screen 0 1280x1024x24" \
+            bash .github/scripts/prova-pacchetto.sh squashfs-root/usr/bin ${{ matrix.arch == 'x86_64' && 14 || 12 }}
+          rm -rf squashfs-root
 
       # IC8TEM-Claude (22/12, voce 549, IK0LYL su Mac: NBMODES chiuso di colpo, jt9 rimasto vivo che blocca il riavvio,
       # registro verboso enorme): le parti solo Mac e Linux non si possono provare sul PC, e i flussi di WSJT-X con le
@@ -279,3 +343,50 @@ jobs:
           # cinque ricevitori e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
           grep -q "out of 8" prove-706.log || { echo "::error::non sono girate tutte le 8 prove"; exit 1; }
           exit $ko
+
+  # voce 816: ogni pacchetto installato in una distribuzione pulita col suo gestore, avviato, con un campione decodificato
+  # (packaging/linux/prova-installa.sh). Debian 12 e 13 ARM64 sono la base di Raspberry Pi OS. Il .deb amd64 e' quello di sempre,
+  # con le librerie della distribuzione: qui si vede su quali versioni si installa davvero. Una prova rossa non toglie il
+  # pacchetto: va guardata prima di pubblicare.
+  prova:
+    needs: linux
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, artefatto: linux-x86_64, file: "*_amd64.deb", immagine: "ubuntu:24.04"}
+          - {arch: x86_64, artefatto: linux-x86_64, file: "*_amd64.deb", immagine: "debian:12"}
+          - {arch: x86_64, artefatto: linux-x86_64, file: "*_amd64.deb", immagine: "debian:13"}
+          - {arch: x86_64, artefatto: linux-altri-x86_64, file: "*.tar.gz", immagine: "debian:12"}
+          - {arch: x86_64, artefatto: linux-altri-x86_64, file: "*.tar.gz", immagine: "ubuntu:24.04"}
+          - {arch: x86_64, artefatto: linux-altri-x86_64, file: "*.rpm", immagine: "fedora:latest"}
+          - {arch: x86_64, artefatto: linux-altri-x86_64, file: "*.rpm", immagine: "opensuse/leap:16.0"}
+          - {arch: x86_64, artefatto: linux-altri-x86_64, file: "*.rpm", immagine: "opensuse/tumbleweed"}
+          - {arch: x86_64, artefatto: linux-altri-x86_64, file: "*.txz", immagine: "aclemons/slackware:current"}
+          - {arch: aarch64, artefatto: linux-altri-aarch64, file: "*_arm64.deb", immagine: "debian:12"}
+          - {arch: aarch64, artefatto: linux-altri-aarch64, file: "*_arm64.deb", immagine: "debian:13"}
+          - {arch: aarch64, artefatto: linux-altri-aarch64, file: "*.tar.gz", immagine: "debian:12"}
+          - {arch: aarch64, artefatto: linux-altri-aarch64, file: "*.rpm", immagine: "fedora:latest"}
+          - {arch: aarch64, artefatto: linux-altri-aarch64, file: "*.txz", immagine: "aclemons/slackware:current"}
+    name: prova ${{ matrix.file }} su ${{ matrix.immagine }} (${{ matrix.arch }})
+    runs-on: ${{ matrix.arch == 'x86_64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: nbmodes-ic8tem-${{ matrix.artefatto }}
+          path: pacchetti
+      - name: Installa, avvia e decodifica
+        env:
+          MODELLO: ${{ matrix.file }}
+          IMMAGINE: ${{ matrix.immagine }}
+          MINIME: ${{ matrix.arch == 'x86_64' && 14 || 12 }}
+        run: |
+          set -euo pipefail
+          file=$(find pacchetti -type f -name "$MODELLO")
+          [ "$(printf '%s\n' "$file" | grep -c .)" = 1 ] || { echo "::error::atteso un solo $MODELLO, trovato: $file"; exit 1; }
+          docker run --rm --shm-size=1g -v "$PWD:/w:ro" -w /w "$IMMAGINE" bash packaging/linux/prova-installa.sh "$file" "$MINIME"

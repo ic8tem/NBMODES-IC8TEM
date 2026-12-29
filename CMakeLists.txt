@@ -509,6 +509,13 @@ if (MINGW AND CMAKE_SIZEOF_VOID_P EQUAL 4)
   add_compile_options ("$<$<NOT:$<COMPILE_LANGUAGE:RC>>:-msse2>" "$<$<NOT:$<COMPILE_LANGUAGE:RC>>:-mfpmath=sse>")
 endif ()
 
+# IC8TEM-Claude (29/12, voce 816, IC8TEM: «per la 1.18 voglio queste distribuzioni»): su Linux ARM «char» e' senza segno, su
+# x86, Windows e Mac (anche Apple Silicon) ha il segno. Il codice nato sui PC (MSHV, WSJT-X, NBMODES) conta sul segno: stessa
+# regola dappertutto, cosi' i decoder non cambiano su Raspberry Pi
+if (NOT APPLE AND NOT WIN32 AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm)")
+  add_compile_options ("$<$<COMPILE_LANGUAGE:C>:-fsigned-char>" "$<$<COMPILE_LANGUAGE:CXX>:-fsigned-char>")
+endif ()
+
 # build a library of package functionality (without and optionally with OpenMP support)
 add_library (wsjt_cxx STATIC ${wsjt_CSRCS} ${wsjt_CXXSRCS})
 target_link_libraries (wsjt_cxx Boost::log_setup ${LIBM_LIBRARIES})

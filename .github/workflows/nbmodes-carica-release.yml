@@ -32,6 +32,12 @@
 # chiave in packaging/repository/LEGGIMI-CHIAVE.md. Parte solo se c'e' il secret APT_GPG_KEY (senza: job saltato e
 # la release esce come prima). Con SOLO_REPOSITORY=1 nel .env non si carica niente nella release: si rifa' solo il
 # repository per TAG, che deve essere gia' pubblicato e l'ultima release (per esempio la prima volta, a chiave nuova).
+# IC8TEM-Claude (29/12, voce 816, IC8TEM: «per la 1.18 voglio queste distribuzioni»): i pacchetti nuovi (portatili di Windows,
+# zip dell'app Mac, tar.gz, rpm, Slackware, ARM64) entrano da soli, perche' i loro artefatti si chiamano «nbmodes-ic8tem-*».
+# La release esce anche se ne manca qualcuno: obbligatori restano solo i file di Windows. Chi manca e' scritto fra gli avvisi
+# della run, nel riepilogo e nella tabella «Scarica la versione per il tuo sistema», che prende il posto delle righe
+# @TABELLA_IT@ e @TABELLA_EN@ nelle note (.github/scripts/tabella-scarica.sh). Per aggiungerli dopo: si rilancia con le RUNS
+# che mancavano, e la tabella si rifa' da sola.
 name: NBMODES-IC8TEM carica nella release
 
 on:
@@ -97,7 +103,7 @@ jobs:
                           | select((.name | startswith("nbmodes-ic8tem-")) or (.name == "wsjtx-'"$V"'-windows-x86_64-update")
                                    or (.name == "wsjtx-'"$V"'-windows-x86_64-installer"))
                           | .name')
-            if [ -z "$names" ]; then echo "::error::run $run: nessun artefatto nbmodes-ic8tem-* o wsjtx-$V-windows-x86_64-(update|installer)"; exit 1; fi
+            if [ -z "$names" ]; then echo "::warning::run $run: nessun artefatto nbmodes-ic8tem-* o wsjtx-$V-windows-x86_64-(update|installer), si va avanti senza"; continue; fi
             for n in $names; do
               echo "== run $run: $n"
               gh run download "$run" -n "$n" -D "dl/$run/$n"
@@ -146,6 +152,12 @@ jobs:
             awk -v n="NBMODES-IC8TEM-$V-$nome" '$2 == n && length ($1) == 64 {f = 1} END {exit !f}' impronte.txt \
               || { echo "::error::manca NBMODES-IC8TEM-$V-$nome: la release resta com'era"; exit 1; }
           done
+          # voce 816: i pacchetti previsti che non ci sono non fermano la release, ma si dicono
+          awk '{print $2}' impronte.txt > nomi.txt
+          bash .github/scripts/tabella-scarica.sh mancano "$V" nomi.txt > mancano.txt
+          if [ -s mancano.txt ]; then
+            echo "::warning title=Pacchetti che mancano in $TAG::$(tr '\n' ' ' < mancano.txt)"
+          fi
           # file con le impronte di tutti gli allegati (tranne se stesso), controllato anche lui dopo il caricamento
           awk 'length ($1) == 64' impronte.txt > "$SUMS"
           if [ "$(wc -l < "$SUMS")" != "$(wc -l < impronte.txt)" ]; then echo "::error::allegati senza impronta di GitHub: la release resta com'era"; exit 1; fi
@@ -155,12 +167,16 @@ jobs:
             -q ".[] | select(.tag_name == \"$TAG\") | .assets[] | select(.name == \"$SUMS\") | (.digest // \"\") | ltrimstr(\"sha256:\")" > impronta-sums.txt
           [ "$(cat impronta-sums.txt)" = "$atteso" ] || { echo "::error::$SUMS caricato male: la release resta com'era"; exit 1; }
           if [ -n "$NOTE" ]; then
-            { cat "$NOTE"; printf '\n### SHA-256\n\n```\n'; cat impronte.txt; printf '```\n'; } > note.md
+            bash .github/scripts/tabella-scarica.sh note "$V" nomi.txt it > tabella-it.md
+            bash .github/scripts/tabella-scarica.sh note "$V" nomi.txt en > tabella-en.md
+            sed -e '/^@TABELLA_IT@$/{r tabella-it.md' -e 'd}' -e '/^@TABELLA_EN@$/{r tabella-en.md' -e 'd}' "$NOTE" > note-tabella.md
+            { cat note-tabella.md; printf '\n### SHA-256\n\n```\n'; cat impronte.txt; printf '```\n'; } > note.md
             gh release edit "$TAG" --notes-file note.md
           fi
           # voce 454: anche --prerelease=false (una bozza di collaudo nasce prerelease e i programmi la ignorerebbero)
           gh release edit "$TAG" --draft=false --prerelease=false --latest
-          { echo "## Allegati a $TAG"; echo '```'; cat impronte.txt; echo "$atteso  $SUMS"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Allegati a $TAG"; echo '```'; cat impronte.txt; echo "$atteso  $SUMS"; echo '```'
+            if [ -s mancano.txt ]; then echo; echo "**Mancano:**"; sed 's/^/- /' mancano.txt; else echo; echo "Ci sono tutti i pacchetti previsti."; fi; } >> "$GITHUB_STEP_SUMMARY"
 
   # IC8TEM-Claude (20/12, voce 552): repository APT e pacman firmati su GitHub Pages, dai pacchetti della release appena
   # pubblicata. Il sito si rifa' intero ogni volta (solo l'ultima versione: e' quella che apt e pacman propongono).

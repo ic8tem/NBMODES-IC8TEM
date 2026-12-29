@@ -13,6 +13,9 @@
 
 - **[FATTA il 29/12, da guardare a video in tutte le viste a 1024x768] 818**, contatore dei QSO e dei quadrati per modo, da una data scelta (IC8TEM: «Sì, mettilo»; idea di PA1HD). Prove: test_nbm_qso_count, test_worked_before_adif, test_nbm_log_reset_sim, test_wsjtx_comandi_viste (la scritta non copre niente in nessuna vista a 1024x768; in MSHV quasi sempre non ha posto). Misure con 100.000 QSO inventati: circa 90 ms in più sui 6 s della lettura del log, fuori dal filo della finestra; 2,3 MB di memoria; cambio di data 0,5 ms; un QSO nuovo meno di 0,03 ms. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 - **[FATTA il 29/12, da provare in aria] 822**, segnali Q65 stretti in QMAP (IC8TEM: «valuta per l'inserimento in qmap della metrica di bessel»). La Bessel da sola non conviene e non è stata messa. Al suo posto QMAP riprova in 60C-60E e 30C-30D, con larghezze strette, i segnali trovati e non letti, dopo aver finito tutto il lavoro di oggi. Sul banco 768 → 980 righe su 1725 segnali, nessuna persa e nessuna falsa; quasi niente in più in EME a 1296 MHz e 10 GHz. Prova: test_qmap_narrow_pass. Nessuna scritta nuova da tradurre; manca una frase nei manuali. Resta: registrazioni vere di QMAP e un PC vero a 2 core. Vedi `docs/STUDIO-822-BESSEL-QMAP.md`.
+## Per la 1.18.0
+
+- **[FATTA il 29/12, provata su GitHub, da provare su PC e Raspberry Pi veri] 816**, distribuzioni come la tabella di YAEC (IC8TEM: «per la 1.18 voglio queste distribuzioni»). Tutto verde sul ramo `prova-distribuzioni`, tranne il Mac Apple Silicon che GitHub non ha fatto partire. Resta: 1) rifare quella prova quando ci sono macchine libere; 2) nelle note della 1.18 le sezioni di `docs/bozze/note-1180-pacchetti.md`; 3) secondo gruppo (ARMv7, i686, Alpine) e repository APT per ARM64, da decidere. Studio: `docs/STUDIO-DISTRIBUZIONI-816.md`.
 
 ## Per la 1.17.0
 
