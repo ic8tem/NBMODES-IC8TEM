@@ -5,6 +5,13 @@ ottimizzazioni, al costo di fare prove in locale. poi dopo questo provare le ott
 
 **Quando.** Dopo l'unione della 833 e delle altre voci già aperte per la 1.18: altrimenti si rilegge codice che sta cambiando.
 
+IC8TEM, 29/12 sera: «quando hai finito questi test, fai un altro giro di ottimizzazione delle linee di codice, ottimizzazione cpu gpu ram».
+«Questi test» sono i 1023 periodi FT8 con Decodium e WSJT-X 3.2.1 (voce 795, notte fra il 29 e il 30/12): la 834 parte da sola la
+mattina del 30/12, appena finiti, dai file che le voci ancora aperte (819, 828, 837-839) non toccano; gli altri dopo la loro unione.
+
+Primo lavoro, già trovato dallo studio 836: liberare il motore MSHV della fase tardiva quando si lascia FT8/FT4 o si spegne la fase
+tardiva (`widgets/mainwindow_late.cpp`, `m_nbmLateMshv`).
+
 ## 1. Prima: la misura di partenza
 Copia dell'eseguibile della 1.18 senza ottimizzazioni. Stesse registrazioni, stesse viste, PC libero, almeno tre giri: CPU per
 periodo (FT8 affollato, FT4, Q65, MSK144), CPU a riposo e in ricezione, RAM in uso e impegnata dopo avvio e dopo un'ora, GPU, tempo
