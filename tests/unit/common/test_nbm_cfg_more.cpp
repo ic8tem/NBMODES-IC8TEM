@@ -7,9 +7,11 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDateEdit>
 #include <QDialog>
 #include <QDoubleSpinBox>
 #include <QElapsedTimer>
+#include <QFile>
 #include <QFontDatabase>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -28,6 +30,7 @@
 
 #include "Configuration.hpp"
 #include "MetaDataRegistry.hpp"
+#include "Network/LotWUsers.hpp"
 #include "widgets/NbmCfgMore.hpp"
 #include "widgets/NbmTheme.hpp"
 #ifdef Q_OS_WIN
@@ -367,6 +370,96 @@ private Q_SLOTS:
     configuration_->select_box ("nbmNoSuchBox");
     dialog_->show ();
     QCOMPARE (tabs->currentIndex (), 0);
+    dialog_->hide ();
+  }
+
+  // IC8TEM-Claude (29/12, voce 827): «fino al» spenta di serie; salvata e riletta; i giorni contano solo senza date
+  void lotwUntilIsSavedAndReloaded ()
+  {
+    auto * days = static_cast<QWidget *> (nullptr);
+    auto * on = static_cast<QCheckBox *> (nullptr);
+    auto * date = static_cast<QDateEdit *> (nullptr);
+    auto const open = [&] {
+        loadConfiguration ();
+        days = dialog_->findChild<QWidget *> ("LotW_days_since_upload_spin_box");
+        on = dialog_->findChild<QCheckBox *> ("nbmLotwUntilOn");
+        date = dialog_->findChild<QDateEdit *> ("nbmLotwUntilDate");
+      };
+    open ();
+    QVERIFY (days && on && date);
+    QVERIFY (!on->isChecked () && !date->isEnabled () && days->isEnabled ());
+    QVERIFY (date->date () > QDate::currentDate ());
+    on->setChecked (true);
+    date->setDate (QDate {2030, 1, 1});
+    QVERIFY (date->isEnabled () && !days->isEnabled ());
+    dialog_->accept ();
+    QCOMPARE (settings_->value ("NBM/LotwUntilOn").toBool (), true);
+    QCOMPARE (settings_->value ("NBM/LotwUntil").toDate (), QDate (2030, 1, 1));
+    settings_->sync ();
+    configuration_.reset ();   // prima: chiudendosi salva ancora nelle impostazioni
+    settings_.reset (new QSettings {directory_.filePath ("settings.ini"), QSettings::IniFormat});   // come al riavvio
+    open ();
+    QVERIFY (on->isChecked () && date->isEnabled () && !days->isEnabled ());
+    QCOMPARE (date->date (), QDate (2030, 1, 1));
+    on->setChecked (false);
+    QVERIFY (days->isEnabled ());
+    dialog_->accept ();
+    QCOMPARE (settings_->value ("NBM/LotwUntilOn").toBool (), false);
+    QCOMPARE (settings_->value ("NBM/LotwUntil").toDate (), QDate (2030, 1, 1));   // la data resta per la prossima volta
+  }
+
+  // voce 827, revisione: la scelta deve valere davvero anche dopo un riavvio, senza premere OK (prima «oppure dal» si perdeva)
+  void lotwDatesWorkAfterRestart ()
+  {
+    loadConfiguration (false);
+    auto const path = configuration_->writeable_data_dir ().absoluteFilePath ("lotw-user-activity.csv");
+    struct Clean {QString path; ~Clean () {QFile::remove (path);}} const clean {path};
+    auto const today = QDateTime::currentDateTimeUtc ().date ();
+    {
+      QFile f {path};
+      QVERIFY (f.open (QFile::WriteOnly));
+      for (auto const& c : {qMakePair (QByteArray {"K1NEW"}, 2), qMakePair (QByteArray {"K1MID"}, 200), qMakePair (QByteArray {"K1OLD"}, 3000)})
+        f.write (c.first + ',' + today.addDays (-c.second).toString (Qt::ISODate).toLatin1 () + ",12:00:00\n");
+    }
+    auto const counted = [&] {
+        QString out;
+        for (auto const * c : {"K1NEW", "K1MID", "K1OLD"}) if (configuration_->lotw_users ().user (c)) out += QString {c}.mid (2) + ' ';
+        return out.trimmed ();
+      };
+    auto const restart = [&] {
+        configuration_.reset ();
+        loadConfiguration (false);
+        QTRY_COMPARE (configuration_->lotw_users ().size (), 3);
+      };
+    restart ();
+    QCOMPARE (counted (), QString {"NEW MID"});   // di serie: 365 giorni
+    settings_->setValue ("NBM/LotwUntilOn", true);
+    settings_->setValue ("NBM/LotwUntil", QDate {today.year () + 4, 1, 1});
+    restart ();
+    QCOMPARE (counted (), QString {"NEW MID OLD"});
+    dialog_->show ();
+    dialog_->findChild<QCheckBox *> ("nbmLotwUntilOn")->setChecked (false);
+    dialog_->accept ();
+    QCOMPARE (counted (), QString {"NEW MID"});   // subito all'OK
+    settings_->setValue ("NBM/LotwSinceOn", true);
+    settings_->setValue ("NBM/LotwSince", today.addDays (-100));
+    restart ();
+    QCOMPARE (counted (), QString {"NEW"});
+  }
+
+  // voce 827: il rimando dai Filtri apre la linguetta «Registro e LoTW» col riquadro degli utenti LoTW in vista
+  void selectBoxShowsLotw ()
+  {
+    loadConfiguration ();
+    auto * tabs = dialog_->findChild<QTabWidget *> ("configuration_tabs");
+    auto * box = dialog_->findChild<QWidget *> ("groupBox_11");
+    QVERIFY (tabs && box);
+    tabs->setCurrentIndex (0);
+    configuration_->select_box ("groupBox_11");
+    dialog_->show ();
+    QVERIFY (inside (box, "colors_tab"));
+    QVERIFY (tabs->currentWidget ()->isAncestorOf (box));
+    QTRY_VERIFY (box->isVisible () && !box->visibleRegion ().isEmpty ());
     dialog_->hide ();
   }
 

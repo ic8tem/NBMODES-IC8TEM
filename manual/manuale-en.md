@@ -2771,7 +2771,9 @@ The **Log and LoTW** tab tells NBMODES where your QSOs are (to mark the «worked
 
 - The list of users is downloaded from the address in **Users CSV file URL:** with **Download now**. To keep it always up to date leave on **Update CALL3.TXT and LoTW every day** (box **TQSL and daily downloads**, below; also in **File › Lists and databases**).
 - **LoTW user if uploaded within:** [365 days]: a callsign counts as a LoTW user if it uploaded its log to LoTW less than that many days ago.
-- **or since** [date] (as in MSHV-IC8TEM): if you tick it, the date counts instead of the days. Whoever has the last upload before that date does not count as a LoTW user, and the days field is greyed out.
+- **or since** [date] (as in MSHV-IC8TEM): if you tick it, the date counts instead of the days. Whoever has the last upload before that date does not count as a LoTW user, and the days field is greyed out. A future date here leaves only those who upload today, that is almost nobody: for a future date use **until**.
+- **until** [date] (from the version after 1.17.0, item 827, DD0VF; off by default): whoever has the last upload not later than that date counts as a LoTW user, and the days field is greyed out. With a **future date**, for example 01/01/2030, every callsign in the LoTW list counts, even if it has not uploaded for years, and the choice does not expire until that day. Together with **or since**: only those whose last upload is between the two dates, inclusive. If **or since** is in the future too, only **until** counts. Example: since 01/12/2025 until 01/01/2030.
+- The **LoTW options…** link brings you here from every view: see «Filters».
 - The **● mark at the end of the line** for LoTW users is turned on or off in **View › Appearance › Worked before › LoTW mark at the end of the line** (on by default).
 
 **TQSL and daily downloads** (box below the LoTW users).
@@ -3345,6 +3347,7 @@ With the band full, Band Activity scrolls too fast. Filters hide the lines you a
 
 - In every view: the **Bypass** button in the header of **Band Activity** (since 1.11.0, always visible, orange when on). Bypass shows everything for a moment without losing the filter choices: switching it on switches off **Filters** and **CQ/73**; switching on one of the two switches off Bypass. When you switch Bypass off, Filters and CQ/73 do **not** come back on by themselves. If the header is narrow, the «Clear» button next to it becomes «✕».
 - In every view: the **Filters** button of the listening block (green = on). Click: switches on or off. **Right-click**: **Filters window…**, **Only LoTW stations**, **Hide worked before**, **Worked = whole band group (HF / VHF-up)**, **Only new DXCC or grids on the band**.
+- **LoTW options…** (from the version after 1.17.0, item 827) opens **Settings › Log and LoTW** on the LoTW users box, where you choose days, **or since** and **until**. In every view: right-click on **Filters**, the **More…** panel, the bottom of the **Filters window** and **☰ › Decode › Lines to show**. In the **More…** panel and in the **Receive options** card it is the short **LoTW…** button.
 - Menu: **☰ › Decode › Lines to show**.
 - **☰ › Decode › Lines to show › Hide partially transmitted messages** (since 1.11.0, as in JTDX): if you change
   message within 2 seconds of the start of the transmission, the line of the message left half done is replaced by the
@@ -3389,7 +3392,7 @@ At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes e
 
 ### Only LoTW stations
 
-**Only LoTW stations** (More… panel) and the **not on LoTW** pill (Hide row of the Filters window) are the same choice, «Hide stations that do not use LoTW». It hides the callsigns that have not uploaded to LoTW within the days set in **Settings › Log and LoTW**. Stations calling you always stay visible.
+**Only LoTW stations** (More… panel) and the **not on LoTW** pill (Hide row of the Filters window) are the same choice, «Hide stations that do not use LoTW». It hides the callsigns that have not uploaded to LoTW within the days or dates set in **Settings › Log and LoTW** (**LoTW options…** takes you there). Stations calling you always stay visible.
 
 ### Highlight callsigns, grids and countries (as in JTDX)
 

@@ -432,6 +432,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v796.cpp   # voci 796-798: token di Club Log, LoTW automatico, copia completa
   widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)
   widgets/mainwindow_v741.cpp   # voce 741: comandi portati nelle viste compatta, 1024 e JTDX
+  widgets/mainwindow_v827.cpp   # voce 827: prova del rimando alle opzioni LoTW accanto ai Filtri
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo
   widgets/NbmViewInventory.cpp   # voci 740 e 741: inventario delle viste, solo prove
   widgets/mainwindow_waitpounce.cpp

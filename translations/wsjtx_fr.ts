@@ -3404,6 +3404,14 @@ Jamais pendant une émission, après une erreur CAT ou un plantage, ni quand NBM
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound ou SuperHound activé avec la radio sur la fréquence d&apos;appel FT8 habituelle (par exemple 14.074 MHz) : un message le signale, une seule fois. Rien n&apos;est changé automatiquement.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>jusqu&apos;au</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Comptent comme utilisateurs LoTW les indicatifs dont le dernier envoi à LoTW n&apos;est pas postérieur à cette date (le champ des jours est ignoré). Avec une date future, par ex. 01/01/2030, chaque indicatif de la liste LoTW compte, même avec des envois anciens. Avec «ou depuis le» : seulement les envois entre les deux dates.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23030,6 +23038,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (automatique : NBMODES trouve seul le pilote ; Fichier ou DLL peut rester vide)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Options LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40326,6 +40338,10 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>Saisir ou changer la clé de votre log sur QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Ouvre les Réglages sur qui compte comme utilisateur LoTW : jours, depuis, jusqu&apos;au.</translation>
     </message>
 </context>
 <context>

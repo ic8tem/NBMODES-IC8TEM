@@ -3400,6 +3400,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound veya SuperHound açık ve telsiz normal FT8 çağrı frekansında (örneğin 14.074 MHz): bir ileti bunu bir kez söyler. Kendiliğinden hiçbir şeyi değiştirmez.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>şu tarihe kadar</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW&apos;a son yüklemesi bu tarihten sonra olmayan çağrı işaretleri LoTW kullanıcısı sayılır (gün alanı dikkate alınmaz). Gelecekteki bir tarihle, örn. 01/01/2030, yüklemeleri eski olsa bile LoTW listesindeki her çağrı işareti sayılır. «veya şu tarihten beri» ile birlikte: yalnızca iki tarih arasındaki yüklemeler.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23031,6 +23039,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (otomatik: NBMODES sürücüyü kendisi bulur; Dosya veya DLL boş kalabilir)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW seçenekleri…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40305,6 +40317,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>QRZ.com&apos;daki günlüğünüzün anahtarını yazın veya değiştirin.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Kimin LoTW kullanıcısı sayılacağını belirleyen Ayarları açar: gün, başlangıç, bitiş.</translation>
     </message>
 </context>
 <context>

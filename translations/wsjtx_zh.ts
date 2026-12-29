@@ -3419,6 +3419,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound 或 SuperHound 已开启而电台位于普通 FT8 呼叫频率（例如 14.074 MHz）时，用一条消息提醒一次。它本身不会更改任何设置。</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>至</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>最后一次上传到 LoTW 不晚于此日期的呼号算作 LoTW 用户（忽略天数字段）。使用未来日期（例如 01/01/2030）时，LoTW 列表中的每个呼号都算，即使上传很旧。与“或自”一起使用时：只算两个日期之间的上传。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23979,6 +23987,10 @@ Until the file is back, decoding does not start.</source>
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (自动:NBMODES 自行查找驱动程序;“文件或 DLL”可以留空)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW 选项…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41330,6 +41342,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>输入或更改您在 QRZ.com 上日志的密钥。</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>打开设置：谁算作 LoTW 用户（天数、起始日期、截止日期）。</translation>
     </message>
 </context>
 <context>

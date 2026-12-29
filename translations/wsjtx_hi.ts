@@ -3436,6 +3436,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound या SuperHound चालू हो और रेडियो सामान्य FT8 कॉलिंग आवृत्ति पर हो (जैसे 14.074 MHz): एक संदेश एक बार बताता है। वह अपने आप कुछ नहीं बदलता।</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>तक</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>वे कॉलसाइन LoTW उपयोगकर्ता गिने जाते हैं जिनका अंतिम LoTW अपलोड इस तारीख के बाद का नहीं है (दिनों का फ़ील्ड नहीं गिना जाता)। भविष्य की तारीख, जैसे 01/01/2030, के साथ LoTW सूची का हर कॉलसाइन गिना जाता है, पुराने अपलोड वाले भी। «या तब से» के साथ: केवल दोनों तारीखों के बीच के अपलोड।</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22908,6 +22916,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (स्वचालित: NBMODES ड्राइवर खुद ढूँढता है; फ़ाइल या DLL खाली रह सकता है)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW विकल्प…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36990,6 +37002,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>QRZ.com पर अपने लॉग की कुंजी लिखें या बदलें।</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>सेटिंग्स खोलता है कि LoTW उपयोगकर्ता कौन गिना जाए: दिन, कब से, कब तक।</translation>
     </message>
 </context>
 <context>

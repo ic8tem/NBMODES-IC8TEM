@@ -3435,6 +3435,14 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound atau SuperHound aktif dengan radio di frekuensi panggilan FT8 biasa (misalnya 14.074 MHz): sebuah pesan memberi tahu, satu kali. Pesan itu tidak mengubah apa pun.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>sampai</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Yang dihitung sebagai pengguna LoTW adalah callsign dengan unggahan LoTW terakhir tidak setelah tanggal ini (kolom hari diabaikan). Dengan tanggal di masa depan, mis. 01/01/2030, setiap callsign dalam daftar LoTW dihitung, juga dengan unggahan lama. Bersama «atau sejak»: hanya unggahan di antara kedua tanggal.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22905,6 +22913,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (otomatis: NBMODES menemukan sendiri drivernya; File atau DLL boleh kosong)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opsi LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36984,6 +36996,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>Masukkan atau ganti kunci log Anda di QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Membuka Pengaturan tentang siapa yang dihitung sebagai pengguna LoTW: hari, sejak, sampai.</translation>
     </message>
 </context>
 <context>

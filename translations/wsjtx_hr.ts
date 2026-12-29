@@ -3401,6 +3401,14 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound ili SuperHound uključen, a radio na uobičajenoj FT8 pozivnoj frekvenciji (na primjer 14.074 MHz): poruka to kaže jednom. Sama ništa ne mijenja.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>do</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Kao korisnici LoTW-a broje se pozivne oznake čiji posljednji prijenos na LoTW nije nakon ovog datuma (polje dana se zanemaruje). S budućim datumom, npr. 01/01/2030, broji se svaka oznaka s LoTW popisa, i sa starim prijenosima. Zajedno s «ili od»: samo prijenosi između dva datuma.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23040,6 +23048,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (automatski: NBMODES sam pronalazi upravljački program; Datoteka ili DLL može ostati prazno)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opcije LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40335,6 +40347,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>Upišite ili promijenite ključ svojeg dnevnika na QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Otvara Postavke o tome tko se broji kao korisnik LoTW-a: dani, od, do.</translation>
     </message>
 </context>
 <context>

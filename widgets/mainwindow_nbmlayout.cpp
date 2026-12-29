@@ -4153,6 +4153,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * decodeTitle = label (tr ("Receive options"), "nbmCardTitle", c);
     decodeHead->addWidget (decodeTitle);
     decodeHead->addStretch (1);
+    {
+      // IC8TEM-Claude (29/12, voce 827): rimando alle opzioni LoTW; scritta corta, uguale in ogni lingua, per non allargare la colonna
+      auto * lotw = new QToolButton {c};
+      lotw->setObjectName (QStringLiteral ("nbmCardLotwOptions"));
+      lotw->setText (QStringLiteral ("LoTW…"));
+      lotw->setAutoRaise (true);
+      decodeHead->addWidget (lotw);
+    }
     l->addLayout (decodeHead);
     auto * dup = new QWidget {c};
     auto * dl = new QVBoxLayout {dup};
@@ -18328,6 +18336,7 @@ void MainWindow::nbmFilterDialog ()
   auto * apply = new QPushButton {tr ("OK"), &dlg};
   apply->setDefault (true);
   buttons->addWidget (reset);
+  buttons->addWidget (nbmLotwOptionsButton (&dlg, "nbmFilterLotwOptions"));   // voce 827
   buttons->addStretch (1);
   buttons->addWidget (cancel);
   buttons->addWidget (apply);

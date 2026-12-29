@@ -3435,6 +3435,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound 또는 SuperHound가 켜져 있고 무전기가 일반 FT8 호출 주파수(예: 14.074 MHz)에 있으면 메시지로 한 번 알려 줍니다. 스스로 아무것도 바꾸지 않습니다.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>까지</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>마지막 LoTW 업로드가 이 날짜 이후가 아닌 호출부호를 LoTW 사용자로 봅니다(일수 칸은 무시). 미래 날짜(예: 01/01/2030)를 넣으면 오래된 업로드라도 LoTW 목록의 모든 호출부호가 포함됩니다. «또는 이후»와 함께 쓰면 두 날짜 사이의 업로드만 포함됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22905,6 +22913,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (자동: NBMODES가 드라이버를 스스로 찾습니다. 파일 또는 DLL은 비워 두어도 됩니다)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW 옵션…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36984,6 +36996,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>QRZ.com 로그의 키를 입력하거나 변경합니다.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>누구를 LoTW 사용자로 볼지(일수, 시작일, 종료일) 정하는 설정을 엽니다.</translation>
     </message>
 </context>
 <context>

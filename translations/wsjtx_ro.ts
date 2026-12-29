@@ -3437,6 +3437,14 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound sau SuperHound pornit cu radioul pe frecvența normală de apel FT8 (de exemplu 14.074 MHz): un mesaj o spune, o singură dată. Nu schimbă nimic de la sine.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>până la</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Sunt considerați utilizatori LoTW indicativele a căror ultimă încărcare în LoTW nu este după această dată (câmpul cu zile este ignorat). Cu o dată viitoare, de ex. 01/01/2030, contează fiecare indicativ din lista LoTW, chiar și cu încărcări vechi. Împreună cu «sau de la»: numai încărcările dintre cele două date.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22911,6 +22919,10 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (automat: NBMODES găsește singur driverul; Fișier sau DLL poate rămâne gol)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Opțiuni LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36996,6 +37008,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>Scrie sau schimbă cheia logului tău de pe QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Deschide Setările despre cine este considerat utilizator LoTW: zile, de la, până la.</translation>
     </message>
 </context>
 <context>

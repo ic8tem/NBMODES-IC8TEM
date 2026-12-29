@@ -3437,6 +3437,14 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound arba SuperHound įjungtas, o radijas yra įprastame FT8 šaukimo dažnyje (pavyzdžiui, 14.074 MHz): pranešimas tai pasako vieną kartą. Pats jis nieko nekeičia.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>iki</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>LoTW naudotojais laikomi šaukiniai, kurių paskutinis įkėlimas į LoTW yra ne vėlesnis nei ši data (dienų laukas nepaisomas). Su būsima data, pvz., 01/01/2030, tinka kiekvienas LoTW sąrašo šaukinys, net su senais įkėlimais. Kartu su «arba nuo»: tik įkėlimai tarp dviejų datų.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22911,6 +22919,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (automatiškai: NBMODES pati randa tvarkyklę; Failas arba DLL gali likti tuščias)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW parinktys…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36996,6 +37008,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>Įrašyti arba pakeisti savo QRZ.com žurnalo raktą.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Atveria nustatymus, kas laikomas LoTW naudotoju: dienos, nuo, iki.</translation>
     </message>
 </context>
 <context>

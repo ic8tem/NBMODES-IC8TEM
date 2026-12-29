@@ -168,7 +168,6 @@ public:
     , network_manager_ {network_manager}
     , url_valid_ {false}
     , redirect_count_ {0}
-    , age_constraint_ {365}
     , connected_ {false}
   {
     lotw_downloader_.setParent (this);
@@ -323,7 +322,7 @@ public:
   QString active_file_;
   QString pending_file_;
   shared_dictionary last_uploaded_;   // vuoto finche' non c'e' un caricamento riuscito
-  qint64 age_constraint_;       // days
+  nbm::LotwWindow window_;      // voce 827: giorni (di serie 365) oppure date
   FileDownload lotw_downloader_;
   bool connected_;
 };
@@ -353,7 +352,13 @@ void LotWUsers::load (QString const& url, bool fetch, bool force_download)
 
 void LotWUsers::set_age_constraint (qint64 uploaded_since_days)
 {
-  m_->age_constraint_ = uploaded_since_days;
+  m_->window_ = {};
+  m_->window_.days = uploaded_since_days;
+}
+
+void LotWUsers::set_window (nbm::LotwWindow const& window)
+{
+  m_->window_ = window;
 }
 
 bool LotWUsers::user (QString const& call) const
@@ -363,8 +368,7 @@ bool LotWUsers::user (QString const& call) const
       auto const d = m_->last_uploaded_->find (call);
       if (d.isValid ())
         {
-          auto const age = d.daysTo (QDateTime::currentDateTimeUtc ().date ());
-          return age >= 0 && age <= m_->age_constraint_;
+          return nbm::lotwCounts (d, QDateTime::currentDateTimeUtc ().date (), m_->window_);   // voce 827
         }
     }
   return false;

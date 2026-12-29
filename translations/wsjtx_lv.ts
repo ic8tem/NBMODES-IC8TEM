@@ -3410,6 +3410,14 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound vai SuperHound ieslēgts, un radio ir parastajā FT8 izsaukuma frekvencē (piemēram, 14.074 MHz): ziņojums to pasaka vienu reizi. Pats tas neko nemaina.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>līdz</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Par LoTW lietotājiem uzskata izsaukuma signālus, kuru pēdējā augšupielāde LoTW nav vēlāka par šo datumu (dienu lauku neņem vērā). Ar nākotnes datumu, piem., 01/01/2030, der katrs LoTW saraksta signāls, arī ar vecām augšupielādēm. Kopā ar «vai kopš»: tikai augšupielādes starp abiem datumiem.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22912,6 +22920,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (automātiski: NBMODES pats atrod draiveri; Fails vai DLL var palikt tukšs)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW opcijas…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40032,6 +40044,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>Ievadīt vai mainīt sava QRZ.com žurnāla atslēgu.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Atver iestatījumus par to, ko uzskata par LoTW lietotāju: dienas, kopš, līdz.</translation>
     </message>
 </context>
 <context>

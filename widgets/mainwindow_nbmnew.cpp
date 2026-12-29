@@ -378,6 +378,13 @@ void MainWindow::nbmOpenRotorSettings ()
   ui->actionSettings->trigger ();
 }
 
+// voce 827: chi conta come utente LoTW (giorni, «oppure dal», «fino al»). Stessa strada del rotore
+void MainWindow::nbmOpenLotwSettings ()
+{
+  m_config.select_box (QStringLiteral ("groupBox_11"));
+  ui->actionSettings->trigger ();
+}
+
 // nessun timer e nbmStationFeed () esce subito (solo il controllo del puntatore)
 void MainWindow::nbmStationOpen ()
 {

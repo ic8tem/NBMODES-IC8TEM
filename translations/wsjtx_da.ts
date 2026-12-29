@@ -3436,6 +3436,14 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound eller SuperHound er slået til med radioen på den normale FT8-kaldefrekvens (for eksempel 14.074 MHz): en besked siger det, én gang. Den ændrer intet af sig selv.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>til og med</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Som LoTW-brugere tæller kaldesignaler, hvis seneste LoTW-upload ikke er efter denne dato (feltet med dage ignoreres). Med en fremtidig dato, f.eks. 01/01/2030, tæller hvert kaldesignal på LoTW-listen, også med gamle uploads. Sammen med «eller siden»: kun uploads mellem de to datoer.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24200,6 +24208,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (automatisk: NBMODES finder selv driveren; Fil eller DLL kan være tom)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>LoTW-valg…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41606,6 +41618,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>Skriv eller skift nøglen til din log på QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Åbner Indstillinger om, hvem der tæller som LoTW-bruger: dage, siden, til og med.</translation>
     </message>
 </context>
 <context>

@@ -2301,6 +2301,8 @@ private:
   // IC8TEM-Claude (16/12, voce 428): finestra «Stazione» (rotore e wattmetro), creata alla prima apertura
   QPointer<nbm::StationWindow> m_nbmStationWin;
   unsigned m_nbmStationTicks {0};
+  void nbmOpenLotwSettings ();    // voce 827: Impostazioni › Registro e LoTW, riquadro degli utenti LoTW (rimando dai Filtri)
+  QPushButton * nbmLotwOptionsButton (QWidget * parent, char const * name);   // voce 827: preme la voce di menu nbmActLotwOptions
   void nbmOpenRotorSettings ();   // voce 679: Impostazioni › Varie, riquadro «Rotore» (voci del rotore e finestra Stazione)
   void nbmStationOpen ();
   void nbmStationRefresh ();
@@ -2736,6 +2738,7 @@ private:
   void nbmV741HuntMenu (QWidget * w);
   void nbmV741ModeMenu (QComboBox * modes);
   void nbmV741WatchdogMenu ();
+  void nbmV827Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_lotw_rimandi_*)
   void nbmV741Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_comandi_viste)
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5

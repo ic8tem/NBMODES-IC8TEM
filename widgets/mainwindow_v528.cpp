@@ -246,6 +246,8 @@ void MainWindow::nbm1024Setup ()
     QTimer::singleShot (6000, this, [this] {nbmQ65Check (qEnvironmentVariable ("NBM_Q65_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V741_CHECK"))   // voce 741
     QTimer::singleShot (6000, this, [this] {nbmV741Check (qEnvironmentVariable ("NBM_V741_CHECK"));});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V827_CHECK"))   // voce 827
+    QTimer::singleShot (6000, this, [this] {nbmV827Check (qEnvironmentVariable ("NBM_V827_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_INV"))   // voci 740 e 741
     QTimer::singleShot (6000, this, [this] {
         // NBM_INV_LINES: quante righe d'esempio nei due pannelli

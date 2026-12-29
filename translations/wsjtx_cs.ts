@@ -3437,6 +3437,14 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
         <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
         <translation>Hound nebo SuperHound je zapnutý a rádio je na běžné volací frekvenci FT8 (například 14.074 MHz): zpráva to jednou oznámí. Sama nic nemění.</translation>
     </message>
+    <message>
+        <source>until</source>
+        <translation>do</translation>
+    </message>
+    <message>
+        <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
+        <translation>Za uživatele LoTW se považují značky, jejichž poslední nahrání do LoTW není po tomto datu (pole dnů se ignoruje). S budoucím datem, např. 01/01/2030, se počítá každá značka ze seznamu LoTW, i se starými nahráními. Spolu s «nebo od»: jen nahrání mezi oběma daty.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22911,6 +22919,10 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
         <translation>IC-7610 (automaticky: NBMODES najde ovladač sám; Soubor nebo DLL může zůstat prázdné)</translation>
     </message>
+    <message>
+        <source>LoTW options…</source>
+        <translation>Možnosti LoTW…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36996,6 +37008,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Enter or change the key of your logbook on QRZ.com.</source>
         <translation>Zadat nebo změnit klíč svého logu na QRZ.com.</translation>
+    </message>
+    <message>
+        <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
+        <translation>Otevře Nastavení, kdo se počítá jako uživatel LoTW: dny, od, do.</translation>
     </message>
 </context>
 <context>
