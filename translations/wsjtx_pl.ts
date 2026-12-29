@@ -42396,6 +42396,10 @@ Zaimportuj go: jego QSO są raz kopiowane do logu NBMODES, bez duplikatów.</tra
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Ten odbiornik jest za wąski dla MAP65 i QMAP: wybierz inny.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Otwórz MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

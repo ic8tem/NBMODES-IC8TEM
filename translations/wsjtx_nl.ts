@@ -39755,6 +39755,10 @@ Scheidingscijfer + mijn achtervoegsel = %SO   Scheidingscijfer + zijn achtervoeg
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Deze ontvanger is te smal voor MAP65 en QMAP: kies een andere.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP openen</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

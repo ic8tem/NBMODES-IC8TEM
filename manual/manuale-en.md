@@ -5453,6 +5453,19 @@ send nothing at all, clear the **Send the I/Q** box.
 The centre is the one of the radio (DDS) and NBMODES does not move it. At 192 kS/s the DDS can be up to 50 kHz away from the
 centre, at 384 kS/s up to 146 kHz. At 96 kS/s it must be on the centre.
 
+### MSKMAP: MSK144 across the whole band
+
+**MSKMAP** is a separate program, like MAP65 and QMAP, but for **MSK144**. It decodes all the stations within about 88 kHz at once, also those away from the calling frequency or from the one your radio is on. It needs an SDR: the audio of the radio only carries one frequency.
+
+1. In this same window choose the receiver and the band and press **Open MSKMAP**. If MAP65 and QMAP are closed, the receiver goes by itself where MSK144 is used: centre 144.350 on 2 m and 50.270 on 6 m. You can change it, and it is remembered separately.
+2. The band scrolls at the top, with the callsigns on their frequencies. Below are the pings, on the left, and the stations, on the right.
+3. **Double-click** a station, a ping or the band: NBMODES moves to that frequency in MSK144. It **never transmits by itself**, and if you are transmitting, *Enable Tx* is on or an automatic call is armed (for example W&P) it does not move: MSKMAP says so in red.
+4. **Decode from … to** narrows the range to decode: on a slow PC it uses less CPU. **All** goes back to the whole range. **Only CQ** shows only the CQs.
+
+**Radio MHz** is the frequency to set on the radio, on the whole kHz. **DF** is how many Hz the signal is away from 1500 Hz audio: the Doppler, plus the frequency error of the two radios. For example, a signal centred on 144.3487 is radio on 144.347 with DF +200. Double-clicking goes to the whole kHz and does not chase the Doppler. MSKMAP searches up to 500 Hz each way, like *F Tol* at its maximum: if you have narrowed it in NBMODES, a signal with a larger DF is not decoded there.
+
+The pings also go to a file, *File › Open the log folder*. While NBMODES transmits MSKMAP does not receive. It can also be opened on its own, with NBMODES closed, choosing the receiver in the startup window; with Linrad it listens on port 50006.
+
 ### What comes back to NBMODES
 
 - **QMAP**: with NBMODES in **Q65**, the stations appear in *Accessories › Windows › Active Stations*; a click takes the

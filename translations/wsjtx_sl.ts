@@ -34661,6 +34661,10 @@ Costantino IC8TEM</translation>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Ta sprejemnik je za MAP65 in QMAP preozek: izberite drugega.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Odpri MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

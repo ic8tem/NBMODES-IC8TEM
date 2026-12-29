@@ -24573,6 +24573,34 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>Click: starting date, on or off</source>
         <translation>Clic: data di partenza, acceso o spento</translation>
     </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Questa frequenza non è valida</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES si sta chiudendo</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES sta trasmettendo o ha Abilita TX acceso: prima spegnilo</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES è pronto a chiamare da solo: prima spegni quella funzione</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>L&apos;MSK144 non si può usare col contest scelto in NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES ora non può cambiare modo</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>La radio non ha accettato la frequenza</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -37761,6 +37789,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
         <translation>Protocollo 1 sulla rete locale. NBMODES riceve soltanto e non manda mai in trasmissione. Chiudi gli altri programmi che lo usano.</translation>
+    </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Apri MSKMAP</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>L&apos;MSK144 su tutta la larghezza del ricevitore, non solo sulla frequenza di chiamata</translation>
     </message>
 </context>
 <context>

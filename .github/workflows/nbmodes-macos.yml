@@ -334,6 +334,7 @@ jobs:
           # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
           [ -x "$APP/Contents/MacOS/map65" ] || { echo "::error::manca map65 nel bundle"; exit 1; }
           [ -x "$APP/Contents/MacOS/qmap" ] || echo "::warning::bundle senza QMAP"
+          [ -x "$APP/Contents/MacOS/mskmap" ] || { echo "::error::manca mskmap nel bundle"; exit 1; }   # voce 820
           echo "app=$APP" >> "$GITHUB_OUTPUT"
 
       - name: Librerie dentro il bundle (script di WSJT-X)

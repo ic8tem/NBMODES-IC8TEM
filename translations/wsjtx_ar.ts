@@ -39779,6 +39779,10 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>هذا المستقبل ضيق جدًا لـ MAP65 وQMAP: اختر آخر.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>فتح MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

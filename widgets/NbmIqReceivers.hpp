@@ -26,6 +26,13 @@ namespace nbm
       return list;
     }
 
+    // voce 820: il centro per MSKMAP. In 2 m la chiamata MSK144 e' 144,360 e in 6 m 50,280 (Regione 1): dentro anche quello che c'e'
+    // attorno. Nelle altre bande l'MSK144 non ha un posto fisso
+    inline double msk144Centre (Band const& b)
+    {
+      return QLatin1String {b.key} == QLatin1String {"2m"} ? 144.350 : QLatin1String {b.key} == QLatin1String {"6m"} ? 50.270 : b.center;
+    }
+
     inline int bandOf (double mhz)            // -1 = fuori da tutte
     {
       int band = bands ().size () - 1;

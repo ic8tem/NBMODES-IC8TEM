@@ -268,6 +268,26 @@ private Q_SLOTS:
     QVERIFY (!nbm::iqprograms::starting (true));
   }
 
+  // voce 820: MSKMAP ha il suo popup, come QMAP, e parte dove si usa l'MSK144
+  void mskmap_has_its_own_popup ()
+  {
+    QSettings s {ini (), QSettings::IniFormat};
+    IqSourceDialog d {&s, IqProgram::Mskmap, {}, {}, 1, nullptr, false};
+    QVERIFY (d.windowTitle ().startsWith ("MSKMAP"));
+    QCOMPARE (int (d.choice ().kind), int (IqChoice::Network));
+    QCOMPARE (part<QComboBox> (d, "nbmSource")->findData ("card"), -1);
+    pick (part<QComboBox> (d, "nbmSource"), "sdrplay");
+    QCOMPARE (d.choice ().sdrConfig (s)["iqOutCenterHz"].toDouble (), 144350000.0);
+    QCOMPARE (nbm::iqreceivers::msk144Centre (nbm::iqreceivers::bands ()[0]), 50.270);
+
+    QVERIFY (!nbm::iqprograms::starting ("mskmap"));
+    NbmIqLaunch::current ().quiet = true;
+    nbm::IqSource source {ini (), IqProgram::Mskmap, {}, true};
+    source.start ();
+    QVERIFY (nbm::iqprograms::starting ("mskmap"));
+    QVERIFY (!nbm::iqprograms::starting (true) && !nbm::iqprograms::starting (false));
+  }
+
   // il processo del ricevitore finisce pulito anche col ricevitore aperto
   void server_ends_with_the_receiver_open ()
   {

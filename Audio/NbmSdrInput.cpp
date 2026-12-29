@@ -1262,8 +1262,8 @@ namespace nbm
   void SdrAudioInput::setIqDests ()
   {
     QString const hostText = config_.value ("iqOutHost", "127.0.0.1").toString ().trimmed ();
-    int const ports[] {config_.value ("iqOutPort", 50004).toInt (), config_.value ("iqOutPort2").toInt ()};
-    QString const key = QStringLiteral ("%1|%2|%3").arg (hostText).arg (ports[0]).arg (ports[1]);
+    int const ports[] {config_.value ("iqOutPort", 50004).toInt (), config_.value ("iqOutPort2").toInt (), config_.value ("iqOutPort3").toInt ()};
+    QString const key = QStringLiteral ("%1|%2|%3|%4").arg (hostText).arg (ports[0]).arg (ports[1]).arg (ports[2]);
     if (key == iqDestKey_) return;
     iqDestKey_ = key;
     for (auto& d : iqDests_) d.socket->deleteLater ();
@@ -1273,13 +1273,14 @@ namespace nbm
       ? QHostAddress {QHostAddress::LocalHost} : QHostAddress {hostText};
     if (!host.isNull ())
       for (int port : ports)
-        if (port > 0 && port < 65536 && (iqDests_.empty () || iqDests_[0].port != port))
+        if (port > 0 && port < 65536 && std::none_of (iqDests_.begin (), iqDests_.end (), [port] (auto const& d) {return d.port == port;}))
           iqDests_.push_back ({host, quint16 (port), new QUdpSocket {this}});
     if (iqDests_.empty ())
       LOG_WARN ("SDR: uscita I/Q, indirizzo non valido: " << hostText << " (serve un indirizzo IP)");
     else
       LOG_INFO ("SDR: uscita I/Q verso " << iqDests_[0].host.toString () << ", porta " << iqDests_[0].port
-                << (iqDests_.size () > 1 ? QStringLiteral (" e %1").arg (iqDests_[1].port) : QString {}));
+                << (iqDests_.size () > 1 ? QStringLiteral (" e %1").arg (iqDests_[1].port) : QString {})
+                << (iqDests_.size () > 2 ? QStringLiteral (" e %1").arg (iqDests_[2].port) : QString {}));
   }
 
   bool SdrAudioInput::iqOutFits () const

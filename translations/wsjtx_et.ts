@@ -41856,6 +41856,10 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>See vastuvõtja on MAP65 ja QMAP-i jaoks liiga kitsas: vali teine.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Ava MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

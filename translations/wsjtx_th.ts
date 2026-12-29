@@ -39824,6 +39824,10 @@ QRG สุ่ม = %QRG   เลขลำดับ = %N
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>ตัวรับนี้แคบเกินไปสำหรับ MAP65 และ QMAP: เลือกตัวอื่น</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>เปิด MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

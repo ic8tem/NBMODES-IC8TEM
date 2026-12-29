@@ -343,6 +343,7 @@ jobs:
           [ -f "$payload/bin/map65.exe" ] || { echo "::error::manca map65.exe nel pacchetto"; exit 1; }
           [ -f "$payload/bin/extio32/nbm-extio32.exe" ] || { echo "::error::manca nbm-extio32.exe nel pacchetto"; exit 1; }
           [ -f "$payload/bin/qmap.exe" ] || echo "::warning::pacchetto senza QMAP"
+          [ -f "$payload/bin/mskmap.exe" ] || { echo "::error::manca mskmap.exe nel pacchetto"; exit 1; }   # voce 820
           python3 "$GITHUB_WORKSPACE/.github/scripts/make-nbm-update-pkg.py" "$payload" \
             "../out/NBMODES-IC8TEM-$NBM_VERSION-windows-x86-update.nbmpkg2"
           cd ../out

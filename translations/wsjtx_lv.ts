@@ -41548,6 +41548,10 @@ Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikāti
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Šis uztvērējs ir par šauru MAP65 un QMAP: izvēlieties citu.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Atvērt MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

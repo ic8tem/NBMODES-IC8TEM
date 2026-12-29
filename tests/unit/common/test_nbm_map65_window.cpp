@@ -88,6 +88,8 @@ namespace
       if (qmap) writeFile (dir.filePath ("qmap" + exe));
       settings.setValue ("NBM/Sdr/IqOutPort", freePort ());
       settings.setValue ("NBM/Sdr/IqOutPort2", freePort ());
+      settings.setValue ("NBM/Sdr/IqOutPort3", freePort ());
+      writeFile (dir.filePath ("mskmap" + exe));
       for (auto i = saved.cbegin (); i != saved.cend (); ++i) settings.setValue (i.key (), i.value ());
       reception = receptionNow ();
     }
@@ -108,6 +110,7 @@ namespace
       env.stationOffsetHz = [this] (double) {return stationOffset;};
       env.programDir = dir.path ();
       env.testMode = testMode;
+      env.qsyServer = "nome";
       env.q65Mode = [this] {return q65;};
       env.radioKnown = [this] {return radio;};
       env.radioByHand = [this] {return byHand;};
@@ -397,6 +400,39 @@ private Q_SLOTS:
     QVERIFY (b.button ("Open QMAP")->isEnabled ());
   }
 
+  // voce 820: MSKMAP si apre come gli altri due, e il ricevitore va dove si usa l'MSK144. Se un altro e' aperto resta dov'e'
+  void opensMskmap ()
+  {
+    Bench b;
+    b.open ();
+    auto * center = b.get<QDoubleSpinBox> ("nbmMap65Center");
+    center->setValue (144.130);
+    b.button ("Open MSKMAP")->click ();
+    QCOMPARE (b.launched, (QStringList {QStringLiteral ("mskmap%1 --nbmodes-iq=%2 --nbmodes-source=SDRplay RSP --nbmodes-qsy=nome").arg (exe).arg (b.sdr ("IqOutPort3").toInt ())}));
+    QCOMPARE (center->value (), 144.350);
+    QCOMPARE (b.config ("iqOutCenterHz").toDouble (), 144350000.0);
+    QCOMPARE (b.config ("iqOutPort3").toInt (), b.sdr ("IqOutPort3").toInt ());
+    center->setValue (144.340);                // il suo centro si ricorda a parte
+
+    QUdpSocket mskmap;
+    QVERIFY (listenOn (mskmap, b.sdr ("IqOutPort3").toInt ()));
+    QVERIFY (Map65Window::programListening (b.settings, Bench::owner));
+    QTRY_VERIFY_WITH_TIMEOUT (b.get<QLabel> ("nbmMap65MskmapState")->text ().contains ("It is open"), 4000);
+    b.button ("Open QMAP")->click ();
+    QCOMPARE (center->value (), 144.340);
+    mskmap.close ();
+    b.button ("Open MAP65")->click ();        // QMAP sta ancora aprendosi: non gli si toglie la banda
+    QCOMPARE (center->value (), 144.340);
+    b.open ();
+    center = b.get<QDoubleSpinBox> ("nbmMap65Center");
+    b.button ("Open MAP65")->click ();
+    QCOMPARE (center->value (), 144.130);
+    QTRY_COMPARE (b.sdr ("IqOutCenterMHz").toDouble (), 144.130);
+    b.open ();
+    b.button ("Open MSKMAP")->click ();
+    QCOMPARE (b.get<QDoubleSpinBox> ("nbmMap65Center")->value (), 144.340);
+  }
+
   void qmapNotIncluded ()
   {
     Bench b {{}, false};
@@ -463,6 +499,9 @@ private Q_SLOTS:
     b.open ();
     b.button ("Open MAP65")->click ();
     b.button ("Open QMAP")->click ();
+    // e la terza, scritta uguale a una delle altre due, si sposta
+    b.settings.setValue ("NBM/Sdr/IqOutPort3", port);
+    QVERIFY (b.config ("iqOutPort3").toInt () != port && b.config ("iqOutPort3").toInt () != b.config ("iqOutPort2").toInt ());
     QCOMPARE (b.launched, (QStringList {QStringLiteral ("map65%1 --nbmodes-iq=%2 --nbmodes-source=SDRplay RSP").arg (exe).arg (b.config ("iqOutPort2").toInt ()),
                                         QStringLiteral ("qmap%1 --nbmodes-iq=%2 --nbmodes-source=SDRplay RSP").arg (exe).arg (port)}));
   }
@@ -495,7 +534,7 @@ private Q_SLOTS:
   // per chi ha acceso l'uscita nella 1.12 e i programmi li apre a mano
   void onlyMap65AndQmapOpenTheReceiver ()
   {
-    Bench b {{{"NBM/Sdr/IqOut", true}, {"NBM/Map65/Backend", "sdrplay"}, {"NBM/Sdr/IqOutPort", 50004}, {"NBM/Sdr/IqOutPort2", 50005}}};
+    Bench b {{{"NBM/Sdr/IqOut", true}, {"NBM/Map65/Backend", "sdrplay"}, {"NBM/Sdr/IqOutPort", 50004}, {"NBM/Sdr/IqOutPort2", 50005}, {"NBM/Sdr/IqOutPort3", 50006}}};
     auto const opens = [&b] (int busyPort, QString const& program) {
         return Map65Window::programListening (b.settings, [&] (int port, QStringList const& programs) {return port == busyPort && programs.contains (program);});
       };

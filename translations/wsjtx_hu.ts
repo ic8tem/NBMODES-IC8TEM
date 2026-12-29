@@ -41988,6 +41988,10 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Ez a vevő túl keskeny a MAP65-höz és a QMAP-hoz: válasszon másikat.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP megnyitása</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

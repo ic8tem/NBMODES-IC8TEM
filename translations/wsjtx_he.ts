@@ -39755,6 +39755,10 @@ QRG אקראי = %QRG   מספר סידורי = %N
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>מקלט זה צר מדי ל-MAP65 ול-QMAP: בחר אחר.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>פתח את MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

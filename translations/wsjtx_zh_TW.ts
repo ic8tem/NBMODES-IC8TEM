@@ -42571,6 +42571,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>這台接收機的頻寬對 MAP65 與 QMAP 太窄：請換一台。</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>開啟 MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

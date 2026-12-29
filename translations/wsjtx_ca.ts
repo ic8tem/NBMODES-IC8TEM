@@ -42272,6 +42272,10 @@ Importa&apos;l: els seus QSO es copien un sol cop al log de NBMODES, sense dupli
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Aquest receptor és massa estret per a MAP65 i QMAP: trieu-ne un altre.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Obre MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

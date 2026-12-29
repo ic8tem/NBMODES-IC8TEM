@@ -39830,6 +39830,10 @@ Skilletegn (tall) + mitt suffiks = %SO   Skilletegn (tall) + hans suffiks = %SH<
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Denne mottakeren er for smal for MAP65 og QMAP: velg en annen.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Åpne MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

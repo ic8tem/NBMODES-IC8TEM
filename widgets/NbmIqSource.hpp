@@ -33,7 +33,7 @@ namespace nbm
 {
   class IqControlsRow;
 
-  enum class IqProgram {Map65, Qmap};
+  enum class IqProgram {Map65, Qmap, Mskmap};   // Mskmap (voce 820): come QMAP, un canale solo e niente scheda audio
 
   // quello che si sceglie nel popup
   struct IqChoice

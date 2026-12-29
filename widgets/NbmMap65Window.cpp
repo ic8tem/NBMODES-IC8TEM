@@ -58,6 +58,14 @@ namespace nbm
       int const qmap = s.value ("NBM/Sdr/IqOutPort", 50004).toInt (), map65 = s.value ("NBM/Sdr/IqOutPort2", 50005).toInt ();
       return {qmap, map65 != qmap ? map65 : qmap < 65535 ? qmap + 1 : qmap - 1};
     }
+    // voce 820: quella di MSKMAP, diversa dalle altre due
+    int mskPort (QSettings const& s)
+    {
+      auto const p = ports (s);
+      int port = s.value ("NBM/Sdr/IqOutPort3", 50006).toInt ();
+      while (port == p.first || port == p.second || port < 1 || port > 65535) port = port < 65535 ? port + 1 : 1024;
+      return port;
+    }
   }
 
   QVariantMap Map65Window::sdrConfig (QSettings const& s, bool listening, bool radioKnown)
@@ -66,7 +74,7 @@ namespace nbm
     bool const here = thisComputer (host), on = s.value ("NBM/Sdr/IqOut", false).toBool () && (listening || !here);
     double const center = s.value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble () * 1e6;
     auto const p = ports (s);
-    QVariantMap c {{"iqOut", on}, {"iqOutCenterHz", center}, {"iqOutPort", p.first}, {"iqOutPort2", p.second},
+    QVariantMap c {{"iqOut", on}, {"iqOutCenterHz", center}, {"iqOutPort", p.first}, {"iqOutPort2", p.second}, {"iqOutPort3", mskPort (s)},
                    // MAP65 e QMAP aperti da NBMODES ascoltano solo su 127.0.0.1
                    {"iqOutHost", here ? QStringLiteral ("127.0.0.1") : host},
                    {"iqOutHold", s.value ("NBM/Sdr/IqOutHold", false).toBool ()},
@@ -107,7 +115,7 @@ namespace nbm
     auto const p = ports (settings);
     QStringList qmap {QStringLiteral ("qmap")}, map65 {QStringLiteral ("map65")};
     if (settings.value ("NBM/Map65/Backend").toString ().isEmpty ()) qmap = map65 = qmap + map65;
-    return ownedBy (p.first, qmap) || ownedBy (p.second, map65);
+    return ownedBy (p.first, qmap) || ownedBy (p.second, map65) || ownedBy (mskPort (settings), {QStringLiteral ("mskmap")});
   }
 
   Map65Window::Map65Window (QSettings * settings, Env env, QWidget * parent)
@@ -232,16 +240,19 @@ namespace nbm
     v->addLayout (grid);
     programs_[0].name = "MAP65";
     programs_[1].name = "QMAP";
-    for (int i = 0; i < 2; ++i)
+    programs_[2].name = "MSKMAP";   // IC8TEM-Claude (29/12, voce 820): MSK144 su tutta la banda
+    char const * const states[] {"nbmMap65Map65State", "nbmMap65QmapState", "nbmMap65MskmapState"};
+    for (int i = 0; i < 3; ++i)
       {
         auto& p = programs_[i];
-        p.open = button (i ? tr ("Open QMAP") : tr ("Open MAP65"));
-        p.state = lines (i ? "nbmMap65QmapState" : "nbmMap65Map65State", 1);
+        p.open = button (i == 0 ? tr ("Open MAP65") : i == 1 ? tr ("Open QMAP") : tr ("Open MSKMAP"));
+        p.state = lines (states[i], 1);
         p.state->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
         grid->addWidget (p.open, i, 0);
         grid->addWidget (p.state, i, 1);
         connect (p.open, &QPushButton::clicked, this, [this, &p] {openProgram (p);});
       }
+    programs_[2].open->setToolTip (tr ("MSK144 on the whole width of the receiver, not only on the calling frequency"));
     grid->setColumnStretch (1, 1);
     h = row (v);
     send_ = new QCheckBox {tr ("Send the I/Q")};
@@ -289,7 +300,7 @@ namespace nbm
         {
           QScopedValueRollback<bool> const guard {loading_, true};
           center_->setRange (bands[i].from, bands[i].to);
-          center_->setValue (settings_->value (bandKey ("CenterMHz"), bands[i].center).toDouble ());
+          center_->setValue (settings_->value (bandKey (msk_ ? "MskCenterMHz" : "CenterMHz"), msk_ ? iqreceivers::msk144Centre (bands[i]) : bands[i].center).toDouble ());
           lo_->setValue (transverterMHz (center_->value ()));
         }
         changed ();
@@ -298,7 +309,7 @@ namespace nbm
         connect (spin, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this, what] (double value) {
             if (loading_) return;
             // un oscillatore piu' alto della banda e' un errore di scrittura
-            if (band_->currentIndex () >= 0 && ifHz () > 0) settings_->setValue (bandKey (what), value);
+            if (band_->currentIndex () >= 0 && ifHz () > 0) settings_->setValue (bandKey (msk_ && !qstrcmp (what, "CenterMHz") ? "MskCenterMHz" : what), value);
             changed ();
           });
       };
@@ -364,6 +375,8 @@ namespace nbm
     auto const p = ports (*settings_);
     programs_[0].port = p.second;
     programs_[1].port = p.first;
+    programs_[2].port = mskPort (*settings_);
+    msk_ = settings_->value ("NBM/Map65/Msk", false).toBool ();
     send_->setChecked (on);
     two_->setChecked (settings_->value ("NBM/Map65/Two", false).toBool ());
     hold_->setChecked (settings_->value ("NBM/Sdr/IqOutHold", false).toBool ());
@@ -487,13 +500,34 @@ namespace nbm
     refreshStatus ();
   }
 
+  bool Map65Window::starting (Program const& p) {return iqprograms::starting (QString {p.name}.toLower ().toLatin1 ().constData ());}
+
+  void Map65Window::useCentre (bool msk)
+  {
+    int const band = band_->currentIndex ();
+    if (msk == msk_ || band < 0) return;
+    // quello che si lascia si ritrova, anche se era scritto solo come centro in uso (prima della 1.18)
+    settings_->setValue (bandKey (msk_ ? "MskCenterMHz" : "CenterMHz"), center_->value ());
+    msk_ = msk;
+    settings_->setValue ("NBM/Map65/Msk", msk);
+    {
+      QScopedValueRollback<bool> const guard {loading_, true};
+      center_->setValue (settings_->value (bandKey (msk ? "MskCenterMHz" : "CenterMHz"), msk ? iqreceivers::msk144Centre (bands[band]) : bands[band].center).toDouble ());
+    }
+    changed ();
+  }
+
   void Map65Window::openProgram (Program& p)
   {
+    // voce 820: il ricevitore e' uno. Se gli altri sono chiusi va dove serve a questo programma; se no resta dov'e'
+    bool alone = true;
+    for (auto const& o : programs_) if (&o != &p && (portBusy (o.port) || o.phase == Program::Starting || starting (o))) alone = false;   // anche ferma al suo popup
+    if (alone && !portBusy (p.port)) useCentre (&p == &programs_[2]);
     p.failed = false;
     // voce 639: un secondo MAP65 rovina le decodifiche del primo (stesso blocco di memoria) e vuole un altro giga e mezzo di RAM
     p.other = &p == &programs_[0] && !portBusy (p.port) && env_.map65Running ();
     if (p.other) return refreshPrograms ();
-    if (!portBusy (p.port) && iqprograms::starting (&p == &programs_[1]))
+    if (!portBusy (p.port) && starting (p))
       {
         p.phase = Program::Starting;             // la sua finestra della fonte aspetta Start: un secondo no (voce 639)
         p.since.start ();
@@ -504,6 +538,7 @@ namespace nbm
         // voce 813: per il popup d'avvio di MAP65 e QMAP
         QStringList args {QStringLiteral ("--nbmodes-iq=%1").arg (p.port), QStringLiteral ("--nbmodes-source=") + labelOf (backend_)};
         if (receiver (backend_).two && two_->isChecked ()) args << QStringLiteral ("--nbmodes-channels=2");
+        if (&p == &programs_[2] && !env_.qsyServer.isEmpty ()) args << QStringLiteral ("--nbmodes-qsy=") + env_.qsyServer;
         if (env_.testMode) args << QStringLiteral ("--test-mode");
         p.failed = !env_.launch (program (p), args);
         p.phase = p.failed ? Program::Idle : Program::Starting;
@@ -555,7 +590,7 @@ namespace nbm
         p.other = p.other && !busy && env_.map65Running ();
         if (busy ? p.phase == Program::Starting : p.phase == Program::Running) p.phase = busy ? Program::Running : Program::Idle;
         // voce 813: finche' e' aperta la sua finestra della fonte non ascolta ancora, e non e' detto che l'operatore prema subito
-        if (p.phase == Program::Starting && p.since.elapsed () > 25000 && iqprograms::starting (qmap)) p.since.start ();
+        if (p.phase == Program::Starting && p.since.elapsed () > 25000 && starting (p)) p.since.start ();
         if (p.phase == Program::Starting && p.since.elapsed () > 30000) p.phase = Program::Idle;
         p.open->setEnabled (here && there && p.phase != Program::Starting && ifHz () > 0);
         auto const * color = grey;

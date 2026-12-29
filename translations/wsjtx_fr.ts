@@ -41842,6 +41842,10 @@ L&apos;importer : ses QSO sont copiés une fois dans le journal de NBMODES, sans
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Ce récepteur est trop étroit pour MAP65 et QMAP : choisissez-en un autre.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Ouvrir MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

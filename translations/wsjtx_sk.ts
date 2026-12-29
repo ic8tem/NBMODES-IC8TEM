@@ -39761,6 +39761,10 @@ Oddeľovacia číslica + môj sufix = %SO   Oddeľovacia číslica + jeho sufix 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Tento prijímač je pre MAP65 a QMAP príliš úzky: zvoľte iný.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Otvoriť MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

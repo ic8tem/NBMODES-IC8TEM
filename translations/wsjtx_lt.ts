@@ -39836,6 +39836,10 @@ Skiriamasis skaitmuo + mano priesaga = %SO   Skiriamasis skaitmuo + jo priesaga 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Šis imtuvas MAP65 ir QMAP per siauras: pasirinkite kitą.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Atverti MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

@@ -43,6 +43,7 @@ namespace nbm
       // vuote = quelle di NbmIqPrograms.hpp
       std::function<bool (QString const& program, QStringList const& args)> launch;
       std::function<bool ()> map65Running;
+      QString qsyServer;                                     // voce 820: a chi MSKMAP chiede di spostarsi
       PortOwner portOwnedBy;
     };
 
@@ -117,7 +118,10 @@ namespace nbm
     QDoubleSpinBox * center_;
     QDoubleSpinBox * lo_;
     QLabel * if_;
-    Program programs_[2];
+    Program programs_[3];          // MAP65, QMAP e, voce 820, MSKMAP
+    static bool starting (Program const& p);   // ferma alla sua finestra della fonte
+    void useCentre (bool msk);     // il centro dell'MSK144 o quello dell'EME: due frequenze diverse della stessa banda
+    bool msk_ {false};
     QCheckBox * send_;
     QCheckBox * hold_;
     QComboBox * computer_;

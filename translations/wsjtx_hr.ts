@@ -41851,6 +41851,10 @@ Uvezi ga: njegovi QSO-i kopiraju se jednom u dnevnik NBMODES-a, bez duplikata.</
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Ovaj je prijemnik preuzak za MAP65 i QMAP: odaberite drugi.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Otvori MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

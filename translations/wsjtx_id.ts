@@ -39824,6 +39824,10 @@ Angka pemisah + sufiks saya = %SO   Angka pemisah + sufiks dia = %SH</translatio
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Penerima ini terlalu sempit untuk MAP65 dan QMAP: pilih yang lain.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Buka MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

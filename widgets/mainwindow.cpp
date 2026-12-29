@@ -1905,6 +1905,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   nbmCatPortSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita
+  nbmQsyServerSetup ();    // IC8TEM-Claude (29/12, voce 820): il doppio clic di MSKMAP
   nbmRadioGuardSetup ();   // IC8TEM-Claude (28/12, voce 810): paracadute, la radio che si sposta da sola
   nbmIniBackupSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono
   nbmPileupTestSetup ();   // IC8TEM-Claude (18/12, voce 499): misura del pile-up, solo nelle prove

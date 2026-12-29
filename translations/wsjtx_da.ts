@@ -43122,6 +43122,10 @@ Importér den: dens QSO&apos;er kopieres én gang til NBMODES-loggen uden dublet
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Denne modtager er for smal til MAP65 og QMAP: vælg en anden.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Åbn MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>

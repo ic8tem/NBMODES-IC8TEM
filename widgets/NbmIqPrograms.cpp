@@ -118,17 +118,19 @@ namespace nbm
 #endif
     }
 
-    QString startingFile (bool qmap)
+    QString startingFile (char const * program)
     {
-      return QDir {QDir::tempPath ()}.filePath (QStringLiteral ("nbmodes-%1%2-starting.lock").arg (qmap ? "qmap" : "map65", QStandardPaths::isTestModeEnabled () ? "-test" : ""));
+      return QDir {QDir::tempPath ()}.filePath (QStringLiteral ("nbmodes-%1%2-starting.lock").arg (QLatin1String {program}, QLatin1String {QStandardPaths::isTestModeEnabled () ? "-test" : ""}));
     }
+    QString startingFile (bool qmap) {return startingFile (qmap ? "qmap" : "map65");}
 
-    bool starting (bool qmap)
+    bool starting (char const * program)
     {
-      QLockFile file {startingFile (qmap)};
+      QLockFile file {startingFile (program)};
       file.setStaleLockTime (0);               // non scade: vale finche' vive il programma
       return !file.tryLock (0) && file.error () == QLockFile::LockFailedError;
     }
+    bool starting (bool qmap) {return starting (qmap ? "qmap" : "map65");}
 
     // Con QProcess::startDetached da solo il programma si tiene aperto tutto quello che eredita. Linux: la porta della radio, che
     // staccata e riattaccata cambia nome (ttyUSB1) e NBMODES non la ritrova. Windows: NBMODES-verbose.log, che non si archivia

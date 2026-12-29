@@ -22,7 +22,7 @@ namespace nbm
   namespace iqlink
   {
     // non 50004 e 50005: li' ascoltano MAP65 e QMAP aperti da NBMODES (che aprirebbe anche il suo ricevitore) o per Linrad
-    enum Port {QmapPort = 50024, Map65Port = 50025};
+    enum Port {QmapPort = 50024, Map65Port = 50025, MskmapPort = 50026};   // MSKMAP: voce 820
 
     // uno per ogni utente del PC, e uno a parte per le prove
     inline QString serverName (bool testMode)

@@ -39830,6 +39830,10 @@ Aðskilnaðartala + mitt viðskeyti = %SO   Aðskilnaðartala + hans viðskeyti 
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Þetta viðtæki er of þröngt fyrir MAP65 og QMAP: veldu annað.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Opna MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

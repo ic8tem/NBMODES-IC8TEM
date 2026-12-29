@@ -39749,6 +39749,10 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>이 수신기는 MAP65와 QMAP에 너무 좁습니다: 다른 것을 선택하십시오.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>MSKMAP 열기</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

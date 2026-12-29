@@ -7,6 +7,7 @@
 //   B  solo ping corti (msk144spd: cerca i due toni del segnale al quadrato, poi decodifica solo li')
 //   C  B + medie lunghe solo dove lo spettro del quadrato dell'intero blocco mostra i due toni (ricerca larga, sync stretto)
 //   V  la catena di oggi: IqChannel a 12 kHz + mskrtd, un canale per ping
+//   N  il motore di MSKMAP (mskmap/engine.cpp): n=1 solo ping corti, n=2 anche le medie lunghe
 // Uso: banco <scena> chiave=valore ...   (vedi main)
 #include <algorithm>
 #include <chrono>
@@ -24,6 +25,7 @@
 #include <windows.h>
 #include <psapi.h>
 #include "../../lib/nbm_iqchan.hpp"
+#include "../../mskmap/engine.hpp"
 
 typedef std::complex<float> cf;
 extern "C" {
@@ -50,7 +52,7 @@ static double cpu ()       // secondi di CPU di questo thread, dai cicli (base 3
   ULONG64 c; QueryThreadCycleTime (GetCurrentThread (), &c); return c / hz;
 }
 struct Ping {double t, f, snr, w; std::string msg; int tone[144]; int group;
-  bool b = false, c = false, a = false, v = false, aDone = false; double eB = -99, eA = -99, mA = 0, qB = 0; double off = 0;};
+  bool b = false, c = false, a = false, v = false, n = false, aDone = false; double eB = -99, eA = -99, mA = 0, qB = 0; double off = 0;};
 static std::string trim (char const * s, int n) {std::string r (s, n); while (!r.empty () && (r.back () == ' ' || !r.back ())) r.pop_back (); return r;}
 static std::map<std::string, double> opt;
 static double o (char const * k, double d) {auto i = opt.find (k); return i == opt.end () ? d : i->second;}
@@ -82,10 +84,11 @@ int main (int argc, char ** argv)
   double const snr0 = o ("snr0", -2), snr1 = o ("snr1", 8);
   std::vector<double> widths {0.03, 0.06, 0.12, 0.3};
   if (o ("w", 0) > 0) widths = {o ("w", 0)};
-  if (scena == "sparsi" || scena == "disturbi")
+  if ((scena == "sparsi" || scena == "disturbi") && o ("ping", 1) > 0)
     for (double t = 0.4; t < T - 2; t += 1.8)
       for (double f = -half + 2000; f < half - 1500; f += 6000)
-        add (t + 0.5 * u (rng), f + (u (rng) - .5) * 3000, std::floor (snr0 + (snr1 - snr0 + 1) * u (rng)), widths[size_t (u (rng) * widths.size ())], 0);
+        // scarto=Hz: tutti i ping a quella distanza dal centro di un canale (il Doppler); senza, a caso
+        add (t + 0.5 * u (rng), opt.count ("scarto") ? std::round ((f + (u (rng) - .5) * 3000) / 1000) * 1000 + o ("scarto", 0) : f + (u (rng) - .5) * 3000, std::floor (snr0 + (snr1 - snr0 + 1) * u (rng)), widths[size_t (u (rng) * widths.size ())], 0);
   if (scena == "coppie")                              // due ping insieme: distanza e dislivello
     {
       int k = 0; double const sep[] {500, 1000, 1500, 2000, 2500, 3000, 5000}, lev[] {0, 10, 20, 30};
@@ -111,11 +114,34 @@ int main (int argc, char ** argv)
           ph += 6.283185307179586 * (p.f + (p.tone[(i / sps) % 144] ? 500.0 : -500.0)) / fs; if (ph > 1e3) ph = std::fmod (ph, 6.283185307179586);
         }
     }
-  if (scena == "disturbi")                            // portanti fisse ogni 7,3 kHz e impulsi di rete a 100 Hz
+  if (scena == "disturbi")                            // portanti fisse ogni 7,3 kHz (portanti=0 niente) e impulsi di rete a 100 Hz
     {
-      int k = 0; for (double f = -half + 700; f < half; f += 7300, ++k)
+      int k = 0; if (o ("portanti", 1) > 0) for (double f = -half + 700; f < half; f += 7300, ++k)
         {double const a = std::pow (10.0, (5 + 10 * (k % 3)) / 20.0), w = 6.283185307179586 * f / fs; for (size_t i = 0; i < N; ++i) x[i] += cf (float (a * std::cos (w * i)), float (a * std::sin (w * i)));}
       double const ai = o ("impulsi", 0); if (ai > 0) for (size_t i = 0; i < N; i += size_t (fs / 100)) for (int j = 0; j < R; ++j) x[i + j] += cf (g (rng), g (rng)) * float (ai * sg);
+    }
+
+  // --- strada N: il motore del programma
+  if (int const doN = int (o ("n", 0)))
+    {
+      nbm::mskmap::Engine::Config ec; ec.ratio = R; ec.low = -half; ec.high = half; ec.step = step; ec.tolerance = ntol; ec.longAverages = doN > 1; ec.longThreshold = float (thrM);
+      nbm::mskmap::Engine e {ec}; nbm::mskmap::PingList list; std::map<std::string, int> wrong; long lines = 0, blocks = 0; double busy = 0, worst = 0;
+      for (size_t b = 0; b + size_t (e.blockSize ()) <= N; b += size_t (e.hopSize ()), ++blocks)
+        {
+          double const t = cpu (); auto const found = e.process (&x[b], b / fs); double const dt = cpu () - t; busy += dt; worst = std::max (worst, dt);
+          for (auto const& d : found)
+            {
+              bool fresh = false; auto const& g1 = list.add (d, &fresh); lines += fresh; int hit = -1;
+              for (size_t k = 0; k < P.size (); ++k) if (P[k].msg == d.message && std::fabs (P[k].f - d.hz) < 60 && d.to > P[k].t - 0.3 && d.from < P[k].t + 10 * P[k].w + 0.3) hit = int (k);
+              if (hit < 0) {++wrong[d.message]; if (o ("vedi", 0) > 0) std::printf ("#W %.2f %.0f %.1f %d %s\n", d.from, d.hz, d.db, d.frames, d.message.c_str ());}
+              else {P[hit].n = true; if (o ("vedi", 0) > 0) std::printf ("#N %.2f-%.2f vero %.2f w %.2f; %.0f vero %.0f; dB %.1f vero %.0f; trame %d %s\n", g1.from, g1.to, P[hit].t, P[hit].w, d.hz, P[hit].f, d.db, P[hit].snr, d.frames, d.message.c_str ());}
+            }
+        }
+      double const s = blocks * double (e.hopSize ()) / fs; int nw = 0; for (auto const& i : wrong) nw += i.second; int got = 0; for (auto const& p : P) got += p.n;
+      std::printf ("#N n=%d canali=%d cpu %.2f%% di un core (%.4f per canale), blocco peggiore %.0f ms su %.0f; ping %d/%zu, righe %ld, inventate %d (%zu diverse) in %.0f s\n", doN, e.channels (),
+                   100 * busy / s, 100 * busy / s / e.channels (), 1000 * worst, 1000.0 * e.hopSize () / fs, got, P.size (), lines, nw, wrong.size (), s);
+      for (auto const& i : wrong) std::printf ("#F %s\n", i.first.c_str ());
+      if (o ("solo", 0) > 0) return 0;
     }
 
   // --- canali
@@ -222,7 +248,7 @@ int main (int argc, char ** argv)
                   std::sort (cand.rbegin (), cand.rend ()); int tried = 0; std::vector<int> done;
                   for (auto const& cc : cand)
                     {
-                      bool near = false; for (int d : done) near |= std::abs (d - cc.second) < 12; if (near) continue;
+                      bool close = false; for (int d : done) close |= std::abs (d - cc.second) < 12; if (close) continue;
                       done.push_back (cc.second); if (++tried > 2) break;
                       if (deep (float (1500 + cc.second * df / 2), 4, msgA, festA)) {okC = true; break;}
                     }
@@ -281,6 +307,6 @@ int main (int argc, char ** argv)
   for (size_t i = 0; i < P.size (); ++i)
     {
       auto const& p = P[i]; double const off = p.f - std::round ((p.f + half) / step) * step + half;
-      std::printf ("P,%d,%.2f,%.0f,%.0f,%.2f,%.0f,%d,%d,%d,%d,%.1f,%.1f,%.1f\n", p.group, p.t, p.f, p.snr, p.w, off, p.b, p.c, p.aDone ? int (p.a) : -1, doV > 0 && i % size_t (doV) == 0 ? int (p.v) : -1, p.eB, p.eA, p.mA);
+      std::printf ("P,%d,%.2f,%.0f,%.0f,%.2f,%.0f,%d,%d,%d,%d,%.1f,%.1f,%.1f,%d\n", p.group, p.t, p.f, p.snr, p.w, off, p.b, p.c, p.aDone ? int (p.a) : -1, doV > 0 && i % size_t (doV) == 0 ? int (p.v) : -1, p.eB, p.eA, p.mA, int (p.n));
     }
 }

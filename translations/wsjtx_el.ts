@@ -39830,6 +39830,10 @@ Locator 4 χαρακτήρων = %G4   Locator 6 χαρακτήρων = %G6
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Αυτός ο δέκτης είναι πολύ στενός για MAP65 και QMAP: επιλέξτε άλλον.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Άνοιγμα MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

@@ -101,6 +101,7 @@ jobs:
           # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
           [ -x "$D$PREFIX/bin/map65" ] || { echo "::error::manca map65 nel pacchetto"; exit 1; }
           [ -x "$D$PREFIX/bin/qmap" ] || echo "::warning::pacchetto senza QMAP"
+          [ -x "$D$PREFIX/bin/mskmap" ] || { echo "::error::manca mskmap nel pacchetto"; exit 1; }   # voce 820
           # Hamlib dentro /opt/nbmodes-ic8tem/lib, senza intestazioni ne' librerie statiche
           mkdir -p "$D$PREFIX/lib"
           cp -a "$PREFIX"/lib/libhamlib.so* "$D$PREFIX/lib/"

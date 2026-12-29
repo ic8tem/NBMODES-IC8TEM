@@ -39836,6 +39836,10 @@ Cifră de separare + sufixul meu = %SO   cifră de separare + sufixul lui = %SH<
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Acest receptor este prea îngust pentru MAP65 și QMAP: alege altul.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Deschide MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::StationWindow</name>

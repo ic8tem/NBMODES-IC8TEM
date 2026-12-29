@@ -43178,6 +43178,10 @@ Importarlo: sus QSO se copian una sola vez en el log de NBMODES, sin duplicados.
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Este receptor es demasiado estrecho para MAP65 y QMAP: elija otro.</translation>
     </message>
+    <message>
+        <source>Open MSKMAP</source>
+        <translation>Abrir MSKMAP</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
