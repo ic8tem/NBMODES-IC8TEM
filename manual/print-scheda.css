@@ -9,3 +9,5 @@ p, ul, ol { margin-top: 4pt; margin-bottom: 4pt; }
 table { margin: 5pt 0; }
 th, td { padding: 2.5pt 5pt; }
 code { font-size: 8.7pt; }
+/* il logo del programma in testa alla scheda */
+header#title-block-header { background: url("../icons/Darwin/wsjtx.iconset/icon_128x128@2x.png") no-repeat right top; background-size: 42pt 42pt; min-height: 44pt; padding-right: 50pt; }
