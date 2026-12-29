@@ -17,6 +17,7 @@
 #include "runtime_paths.h"
 #include "sample_rates.h"
 #include "Network/NbmIqLaunch.hpp"
+#include "widgets/NbmIqSource.hpp"
 
 #include <cstdio>
 
@@ -58,6 +59,10 @@ int main(int argc, char *argv[])
   
   QString appDir = QApplication::applicationDirPath();
   QString dataDir = writableMap65DataDir();
+  // IC8TEM-Claude (29/12, voce 813, IC8TEM: «sia in map65, sia in qmap deve partire un popup con la fonte scelta e
+  // l'assegnazione della polarizzazione»): prima di leggere il campionamento e le impostazioni, che dipendono dalla scelta
+  nbm::IqSource iqSource {map65SettingsFile(appDir, dataDir), nbm::IqProgram::Map65, appDir, NbmIqLaunch::current ().testMode};
+  iqSource.start ();
   QSettings settings(map65SettingsFile(appDir, dataDir), QSettings::IniFormat);
   settings.beginGroup("Common");
   int srFlag = readFSam96000(settings, 1);
@@ -91,6 +96,7 @@ id.resize(4 * 60 * g_sampleRate);
   MainWindow w;
   
   w.show ();
+  iqSource.attach (&w);
   QObject::connect (&a, &QApplication::lastWindowClosed, &a, &QApplication::quit);
   auto result = a.exec ();
 

@@ -3427,6 +3427,16 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO-urile sunt semnate de TQSL și trimise împreună, cel mult o dată la 30 de minute. Dacă nu reușește, apare un avertisment, iar QSO-urile rămân în coadă</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avertizează dacă Hound este pe frecvența de apel FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound sau SuperHound pornit cu radioul pe frecvența normală de apel FT8 (de exemplu 14.074 MHz): un mesaj o spune, o singură dată. Nu schimbă nimic de la sine.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22812,6 +22822,83 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Niciun program de e-mail: trimite pachetul la ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avertizează dacă Hound este pe frecvența de apel FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound sau SuperHound pornit cu radioul pe frecvența normală de apel FT8 (de exemplu 14.074 MHz): un mesaj o spune, o singură dată. Nu schimbă nimic de la sine.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 pe frecvența de apel FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 este pornit și radioul este pe %2 MHz, frecvența normală de apel FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedițiile în modul Fox/Hound lucrează de obicei pe alte frecvențe: verificați-o pe cea anunțată.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Mergi la %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Oprește %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Nu mai avertiza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Se repornește din meniul DXpediție (Fox/Hound) sau din Setări</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>Contor de QSO-uri și careuri…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 careu</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · careuri: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Toate modurile: %1 QSO, careuri: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Din %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Tot jurnalul</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Careurile se numără după primele 4 caractere: JO32cg și JO32 sunt același careu.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Clic: data de început, pornit sau oprit</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29330,6 +29417,14 @@ Clic dreapta pentru opțiunile de inserare și ștergere.</translation>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Fraze de text liber (ca azi, meniul liniilor Tx)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Trimite stațiile pe care le decodezi în Q65 (toate benzile) și JT65 (de la 50 MHz în sus) la livecq.n6nu.org, pagina publică a lui N6NU cu activitatea EME în direct.&lt;/p&gt;&lt;p&gt;Cu fiecare decodare se trimit indicativul și locatorul tău, indicativul și locatorul recepționate, stația chemată, frecvența, modul, ora, dB și DT. Pe site le poate vedea oricine.&lt;/p&gt;&lt;p&gt;Din înregistrări nu se trimite nimic, nici cât timp radioul nu și-a comunicat frecvența. Trimiterile așteaptă sfârșitul decodării și al transmisiei.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Trimite decodările Q65 și JT65 la LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -36762,6 +36857,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Restaurează setările, logul și listele dintr-o copie completă la următoarea pornire.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Câte QSO-uri și careuri diferite în modul folosit, de la o dată aleasă de tine.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41710,6 +41809,37 @@ Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplic
     <message>
         <source>the settings cannot be written</source>
         <translation>setările nu pot fi scrise</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Tot jurnalul</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Careurile se numără după primele 4 caractere: JO32cg și JO32 sunt același careu.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Arată contorul</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Din (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>Contor de QSO-uri și careuri</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>De acum</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Începe să numere din acest minut, de exemplu la începutul unui concurs</translation>
     </message>
 </context>
 </TS>

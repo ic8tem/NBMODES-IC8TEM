@@ -172,13 +172,15 @@ namespace nbm
     // passband_direction (int8), poi 174 coppie I/Q float. Intel little-endian come Linrad, QMAP e MAP65.
     constexpr int Pairs = 174;
     constexpr int Bytes = 24 + Pairs * 8;   // 1416
+    // IC8TEM-Claude (29/12, voce 813, IC8TEM: «devi mantenere la compatibilità con linrad»): due canali sono lo stesso pacchetto,
+    // coi numeri di Linrad: userx_no -2 e 87 volte I/Q del primo e I/Q del secondo canale, sempre float
+    constexpr int DualPairs = Pairs / 2;
 
-    inline void pack (char * dst, double centerMHz, int msOfDay, std::uint16_t block, std::complex<float> const * s,
-                      float scale)
+    inline void header (char * dst, double centerMHz, int msOfDay, std::uint16_t block, std::int8_t nrx)
     {
       float const rate = 96000.0f;
       std::int32_t const ms = msOfDay, ptr = 0;
-      std::int8_t const nrx = -1, dir = 1;
+      std::int8_t const dir = 1;
       std::memcpy (dst + 0, &centerMHz, 8);
       std::memcpy (dst + 8, &ms, 4);
       std::memcpy (dst + 12, &rate, 4);
@@ -186,6 +188,12 @@ namespace nbm
       std::memcpy (dst + 20, &block, 2);
       std::memcpy (dst + 22, &nrx, 1);
       std::memcpy (dst + 23, &dir, 1);
+    }
+
+    inline void pack (char * dst, double centerMHz, int msOfDay, std::uint16_t block, std::complex<float> const * s,
+                      float scale)
+    {
+      header (dst, centerMHz, msOfDay, block, -1);
       for (int i = 0; i < Pairs; ++i)
         {
           // quello che QMAP si aspetta: coniugato, e un campione si' e uno no col segno cambiato (Pairs e' pari, la
@@ -194,6 +202,19 @@ namespace nbm
           if ((i & 1) == 0) {re = -re; im = -im;}
           std::memcpy (dst + 24 + 8 * i, &re, 4);
           std::memcpy (dst + 28 + 8 * i, &im, 4);
+        }
+    }
+
+    // DualPairs e' dispari: il segno alternato lo decide il posto del campione nel flusso, dato dal numero di blocco
+    inline void packDual (char * dst, double centerMHz, int msOfDay, std::uint16_t block, std::complex<float> const * a,
+                          std::complex<float> const * b, float scale)
+    {
+      header (dst, centerMHz, msOfDay, block, -2);
+      for (int i = 0; i < DualPairs; ++i)
+        {
+          float const s = ((block + i) & 1) == 0 ? -scale : scale;   // 87 e' dispari: block * 87 ha la parita' di block
+          float const v[4] {a[i].real () * s, -a[i].imag () * s, b[i].real () * s, -b[i].imag () * s};
+          std::memcpy (dst + 24 + 16 * i, v, sizeof v);
         }
     }
   }
@@ -340,16 +361,36 @@ namespace nbm
 
     void setCenter (double rfHz) {center_ = roundCenter (rfHz);}
     double center () const {return center_;}
-    void setHold (bool on) {level_.setHold (on);}
-    double gain () const {return level_.gain ();}
-    double noise () const {return level_.noise ();}
+    void setHold (bool on)
+    {
+      level_.setHold (on);
+      levelB_.setHold (on);
+    }
+    // voce 813: due canali (due polarizzazioni)
+    void setDual (bool on)
+    {
+      if (on == dual_) return;
+      dual_ = on;
+      restart ();
+    }
+    bool dual () const {return dual_;}
+    // uno solo per i due canali, se no l'angolo di polarizzazione di MAP65 sarebbe falso: quello del canale col rumore piu' alto.
+    // Un canale muto (antenna staccata) non conta
+    double gain () const
+    {
+      if (!dual_ || !(levelB_.noise () > 0)) return level_.gain ();
+      return level_.noise () > 0 ? std::min (level_.gain (), levelB_.gain ()) : levelB_.gain ();
+    }
+    double noise () const {return dual_ ? std::max (level_.noise (), levelB_.noise ()) : level_.noise ();}
     std::uint16_t block () const {return block_;}
     bool running () const {return running_;}
     // sorgente riaperta o frequenza cambiata: via quello che resta e la misura del livello
     void restart ()
     {
       rest_.clear ();
+      restB_.clear ();
       level_.reset ();
+      levelB_.reset ();
       running_ = stalled_ = false;
       longest_ = longestBefore_ = lateUntilMs_ = 0;
     }
@@ -359,6 +400,14 @@ namespace nbm
     template <typename Send>
     int feed (std::complex<float> const * x, std::size_t n, std::int64_t utcMs, bool mute, Send&& send)
     {
+      return feed (x, nullptr, n, utcMs, mute, std::forward<Send> (send));
+    }
+
+    // y: gli stessi istanti dal secondo canale (con setDual); senza, il secondo canale e' silenzio
+    template <typename Send>
+    int feed (std::complex<float> const * x, std::complex<float> const * y, std::size_t n, std::int64_t utcMs, bool mute, Send&& send)
+    {
+      std::size_t const pairs = dual_ ? linrad::DualPairs : linrad::Pairs;
       if (n > 0) dataMs_ = utcMs;
       else if (!running_ || utcMs - dataMs_ > Silence)
         {
@@ -377,6 +426,7 @@ namespace nbm
       if (n > inMinute + 250 * PerMs)
         {
           x += n - inMinute;
+          if (y) y += n - inMinute;
           n = inMinute;
         }
       std::int64_t const have = std::int64_t (n);
@@ -385,7 +435,11 @@ namespace nbm
           // al cambio di minuto MAP65 e QMAP ripartono da zero, e il conto con loro. Partendo a meta' di un minuto, o se si
           // sposta l'orologio, si conta da questo blocco
           bool const next = running_ && minute > minute_ && utcMs - nowMs_ <= 60000;
-          if (minute != minute_) rest_.clear ();   // un resto del minuto prima
+          if (minute != minute_)                   // un resto del minuto prima
+            {
+              rest_.clear ();
+              restB_.clear ();
+            }
           running_ = true;
           minute_ = minute;
           anchorMs_ = next ? minute * 60000 : utcMs;
@@ -402,17 +456,19 @@ namespace nbm
           count_ += miss;
           if (miss > std::int64_t (Keep))      // buco lungo: solo il numero di blocco, il silenzio lo mettono loro
             {
-              std::int64_t const jump = (miss - std::int64_t (Keep)) / linrad::Pairs + 1;
+              std::int64_t const jump = (miss - std::int64_t (Keep)) / std::int64_t (pairs) + 1;
               block_ = std::uint16_t (block_ + jump);
-              miss = std::max<std::int64_t> (0, miss - jump * linrad::Pairs);
+              miss = std::max<std::int64_t> (0, miss - jump * std::int64_t (pairs));
             }
           rest_.insert (rest_.end (), std::size_t (miss), std::complex<float> {0, 0});
+          if (dual_) restB_.resize (rest_.size ());
           stalled_ = n == 0;
         }
       else if (n > 0 && -miss > (late ? Jitter : Slack))
         {
           std::size_t const old = std::min (n, std::size_t (-miss));
           x += old;
+          if (y) y += old;
           n -= old;
         }
       else moved = false;
@@ -426,16 +482,21 @@ namespace nbm
           else
             {
               level_.feed (x, n, minute);
-              // un solo valore non finito cancellerebbe tutto il minuto nei due programmi
-              for (std::size_t i = 0; i < n; ++i)
-                rest_.push_back (std::isfinite (x[i].real ()) && std::isfinite (x[i].imag ()) ? x[i] : std::complex<float> {0, 0});
+              addFinite (rest_, x, n);
+              if (dual_ && y)
+                {
+                  levelB_.feed (y, n, minute);
+                  addFinite (restB_, y, n);
+                }
             }
+          if (dual_) restB_.resize (rest_.size ());
         }
       if (blocked_ && rest_.size () > 2 * Keep)
         {
           // la rete non sta al passo: via i pacchetti piu' vecchi, contati nel numero di blocco
-          std::size_t const lost = (rest_.size () - Keep) / linrad::Pairs;
-          rest_.erase (rest_.begin (), rest_.begin () + std::ptrdiff_t (lost * linrad::Pairs));
+          std::size_t const lost = (rest_.size () - Keep) / pairs;
+          rest_.erase (rest_.begin (), rest_.begin () + std::ptrdiff_t (lost * pairs));
+          if (dual_) restB_.erase (restB_.begin (), restB_.begin () + std::ptrdiff_t (lost * pairs));
           block_ = std::uint16_t (block_ + lost);
         }
       int sent = 0;
@@ -443,10 +504,11 @@ namespace nbm
       blocked_ = false;
       float const scale = float (gain ());
       int const msOfDay = int (utcMs % 86400000);
-      for (; pos + linrad::Pairs <= rest_.size (); pos += linrad::Pairs)
+      for (; pos + pairs <= rest_.size (); pos += pairs)
         {
           char bytes[linrad::Bytes];
-          linrad::pack (bytes, center_ / 1e6, msOfDay, block_, rest_.data () + pos, scale);
+          if (dual_) linrad::packDual (bytes, center_ / 1e6, msOfDay, block_, rest_.data () + pos, restB_.data () + pos, scale);
+          else linrad::pack (bytes, center_ / 1e6, msOfDay, block_, rest_.data () + pos, scale);
           if (!send (static_cast<char const *> (bytes), int (linrad::Bytes)))
             {
               blocked_ = true;
@@ -456,18 +518,27 @@ namespace nbm
           ++sent;
         }
       rest_.erase (rest_.begin (), rest_.begin () + std::ptrdiff_t (pos));
+      if (dual_) restB_.erase (restB_.begin (), restB_.begin () + std::ptrdiff_t (pos));
       return sent;
     }
 
   private:
+    // un solo valore non finito cancellerebbe tutto il minuto nei due programmi
+    static void addFinite (std::vector<std::complex<float>>& to, std::complex<float> const * x, std::size_t n)
+    {
+      for (std::size_t i = 0; i < n; ++i)
+        to.push_back (std::isfinite (x[i].real ()) && std::isfinite (x[i].imag ()) ? x[i] : std::complex<float> {0, 0});
+    }
+
     static constexpr std::int64_t PerMs = 96;                        // campioni per millisecondo
     static constexpr std::int64_t Slack = 48000;                     // mezzo secondo di tolleranza sui tempi della sorgente
     static constexpr std::int64_t Jitter = 9600;                     // un decimo, subito dopo un buco
     static constexpr std::int64_t Silence = 300000;                  // silenzio al posto della sorgente: al massimo 5 minuti
     static constexpr std::size_t Keep = 96000;                       // un secondo
 
-    std::vector<std::complex<float>> rest_;
-    IqLevel level_;
+    std::vector<std::complex<float>> rest_, restB_;                  // restB_ e levelB_: secondo canale, lunghi uguali
+    IqLevel level_, levelB_;
+    bool dual_ {false};
     double center_ {0};
     std::uint16_t block_ {0};
     std::int64_t anchorMs_ {0}, nowMs_ {0}, dataMs_ {0}, minute_ {-1}, count_ {0};

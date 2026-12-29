@@ -3425,6 +3425,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO는 TQSL이 서명해 모아서 보냅니다. 최대 30분에 한 번입니다. 실패하면 경고가 나타나고 QSO는 대기열에 남습니다</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound가 FT8 호출 주파수에 있으면 경고</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound 또는 SuperHound가 켜져 있고 무전기가 일반 FT8 호출 주파수(예: 14.074 MHz)에 있으면 메시지로 한 번 알려 줍니다. 스스로 아무것도 바꾸지 않습니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22806,6 +22816,83 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>이메일 프로그램이 없습니다: 패키지를 ic8tem@gmail.com으로 보내십시오</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound가 FT8 호출 주파수에 있으면 경고</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound 또는 SuperHound가 켜져 있고 무전기가 일반 FT8 호출 주파수(예: 14.074 MHz)에 있으면 메시지로 한 번 알려 줍니다. 스스로 아무것도 바꾸지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1: FT8 호출 주파수에 있음</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 켜짐, 무전기는 일반 FT8 호출 주파수인 %2 MHz에 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound 모드의 DXpedition은 보통 다른 주파수에서 운용합니다: 발표된 주파수를 확인하세요.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>%1 MHz로 이동</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 끄기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>다시 경고하지 않기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>DXpedition(Fox/Hound) 메뉴나 설정에서 다시 켤 수 있습니다</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO 및 그리드 카운터…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 그리드</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 그리드</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>모든 모드: %1 QSO, %2 그리드</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>%1 UTC부터</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>전체 로그</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>그리드는 처음 4자로 셉니다. JO32cg와 JO32는 같은 그리드입니다.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>클릭: 시작 날짜, 켜기 또는 끄기</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29324,6 +29411,14 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>자유 텍스트 문구(현재처럼, Tx 줄 메뉴)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65(모든 밴드)와 JT65(50 MHz 이상)로 디코드한 무선국을 실시간 EME 활동을 보여 주는 N6NU의 공개 페이지 livecq.n6nu.org로 보냅니다.&lt;/p&gt;&lt;p&gt;디코드마다 내 호출부호와 로케이터, 수신한 호출부호와 로케이터, 호출 대상 무선국, 주파수, 모드, 시각, dB, DT를 보냅니다. 사이트에서는 누구나 볼 수 있습니다.&lt;/p&gt;&lt;p&gt;녹음 파일에서는 아무것도 보내지 않으며, 무전기가 주파수를 알려 주기 전에도 보내지 않습니다. 업로드는 디코딩과 송신이 끝날 때까지 기다립니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 및 JT65 디코드를 LiveCQ (N6NU)로 보내기</translation>
     </message>
 </context>
 <context>
@@ -36750,6 +36845,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>다음 시작 때 전체 사본에서 설정, 로그, 목록을 되돌립니다.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>선택한 날짜부터 사용 중인 모드의 QSO 수와 서로 다른 그리드 수.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41621,6 +41720,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>설정을 쓸 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>전체 로그</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>그리드는 처음 4자로 셉니다. JO32cg와 JO32는 같은 그리드입니다.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>카운터 표시</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>시작 (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO 및 그리드 카운터</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>지금부터</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>이 분부터 세기 시작합니다. 예: 콘테스트 시작 시</translation>
     </message>
 </context>
 </TS>

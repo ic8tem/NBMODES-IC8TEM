@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// IC8TEM-Claude (22/12, voce 565): versione e manifesto di nbm-extio32.exe. CMake/NbmExtIoBridge.cmake mette la versione.
+// IC8TEM-Claude (22/12, voce 565): versione e manifesto di nbm-extio32.exe e nbm-extio64.exe. CMake/NbmExtIoBridge.cmake mette la versione.
 // Un eseguibile piccolo senza informazioni di versione insospettisce gli antivirus.
 1 VERSIONINFO
 FILEVERSION @NBM_EXTIO32_VERSION@
@@ -12,11 +12,11 @@ BEGIN
     BLOCK "040904b0"
     BEGIN
       VALUE "CompanyName", "IC8TEM"
-      VALUE "FileDescription", "NBMODES bridge for 32-bit ExtIO DLLs"
+      VALUE "FileDescription", "NBMODES bridge for @NBM_EXTIO_BITS@-bit ExtIO DLLs"
       VALUE "FileVersion", "@NBM_VERSION@"
-      VALUE "InternalName", "nbm-extio32"
+      VALUE "InternalName", "nbm-extio@NBM_EXTIO_BITS@"
       VALUE "LegalCopyright", "GNU GPL v3 or later"
-      VALUE "OriginalFilename", "nbm-extio32.exe"
+      VALUE "OriginalFilename", "nbm-extio@NBM_EXTIO_BITS@.exe"
       VALUE "ProductName", "NBMODES-IC8TEM"
       VALUE "ProductVersion", "@NBM_VERSION@"
     END
@@ -33,9 +33,9 @@ END
 BEGIN
   "<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?>\n"
   "<assembly xmlns=""urn:schemas-microsoft-com:asm.v1"" manifestVersion=""1.0"">\n"
-  "<assemblyIdentity type=""win32"" name=""NBMODES.ExtIO32"" version=""1.0.0.0"" processorArchitecture=""x86""/>\n"
+  "<assemblyIdentity type=""win32"" name=""NBMODES.ExtIO@NBM_EXTIO_BITS@"" version=""1.0.0.0"" processorArchitecture=""@NBM_EXTIO_ARCH@""/>\n"
   "<dependency><dependentAssembly><assemblyIdentity type=""win32"" name=""Microsoft.Windows.Common-Controls"" "
-  "version=""6.0.0.0"" processorArchitecture=""x86"" publicKeyToken=""6595b64144ccf1df"" language=""*""/>"
+  "version=""6.0.0.0"" processorArchitecture=""@NBM_EXTIO_ARCH@"" publicKeyToken=""6595b64144ccf1df"" language=""*""/>"
   "</dependentAssembly></dependency>\n"
   "</assembly>\n"
 END

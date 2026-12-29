@@ -3390,6 +3390,16 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO&apos;lar TQSL tarafından imzalanır ve en fazla 30 dakikada bir toplu gönderilir. Başarısız olursa uyarı görünür ve QSO&apos;lar kuyrukta kalır</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound FT8 çağrı frekansındaysa uyar</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound veya SuperHound açık ve telsiz normal FT8 çağrı frekansında (örneğin 14.074 MHz): bir ileti bunu bir kez söyler. Kendiliğinden hiçbir şeyi değiştirmez.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22932,6 +22942,83 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>E-posta programı yok: paketi ic8tem@gmail.com adresine gönderin</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound FT8 çağrı frekansındaysa uyar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound veya SuperHound açık ve telsiz normal FT8 çağrı frekansında (örneğin 14.074 MHz): bir ileti bunu bir kez söyler. Kendiliğinden hiçbir şeyi değiştirmez.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 FT8 çağrı frekansında</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 açık ve telsiz %2 MHz&apos;de, normal FT8 çağrı frekansında.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound kipindeki DXpedition&apos;lar genellikle başka frekanslarda çalışır: duyurdukları frekansı kontrol edin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>%1 MHz&apos;e git</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 kapat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Bir daha uyarma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>DXpedition (Fox/Hound) menüsünden veya Ayarlar&apos;dan yeniden açılır</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>QSO ve kare sayacı…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 kare</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · %3 kare</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>Tüm modlar: %1 QSO, %2 kare</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>Başlangıç: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>Tüm kayıt defteri</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kareler ilk 4 karaktere göre sayılır: JO32cg ve JO32 aynı karedir.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>Tıklama: başlangıç tarihi, açık veya kapalı</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29686,6 +29773,14 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
     <message>
         <source>Log the dial frequency (without audio)</source>
         <translation>Ayar frekansını logla (sessiz)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65 (tüm bantlar) ve JT65 (50 MHz ve üstü) ile çözdüğünüz istasyonları, canlı EME etkinliğini gösteren N6NU’nun herkese açık sayfası livecq.n6nu.org adresine gönderir.&lt;/p&gt;&lt;p&gt;Her çözümle birlikte çağrı işaretiniz ve lokatörünüz, alınan çağrı işareti ve lokatör, çağrılan istasyon, frekans, mod, saat, dB ve DT gönderilir. Sitede bunları herkes görebilir.&lt;/p&gt;&lt;p&gt;Kayıtlardan hiçbir şey gönderilmez; telsiz frekansını bildirmediği sürece de gönderilmez. Gönderim, çözme ve yayının bitmesini bekler.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 ve JT65 çözümlerini LiveCQ’ya (N6NU) gönder</translation>
     </message>
 </context>
 <context>
@@ -40071,6 +40166,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>Bir sonraki açılışta ayarları, logu ve listeleri tam kopyadan geri yükler.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>Seçtiğiniz tarihten itibaren kullanılan modda kaç QSO ve farklı kare olduğu.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41968,6 +42067,37 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
     <message>
         <source>the settings cannot be written</source>
         <translation>ayarlar yazılamıyor</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>Tüm kayıt defteri</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>Kareler ilk 4 karaktere göre sayılır: JO32cg ve JO32 aynı karedir.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>Sayacı göster</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>Başlangıç (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>QSO ve kare sayacı</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>Şu andan itibaren</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>Bu dakikadan itibaren saymaya başlar, örneğin bir yarışmanın başında</translation>
     </message>
 </context>
 </TS>

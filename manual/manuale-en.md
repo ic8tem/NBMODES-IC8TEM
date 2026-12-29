@@ -2794,7 +2794,7 @@ The **Advanced** tab holds the WSJT-X options for experts and some NBMODES optio
 
 **Special operating activity.** At the bottom of the box:
 
-- **Automatic Hound when a Fox is heard** (on by default) and **Recognize SuperFox in normal FT8** (on by default when the PC has at least 4 processor threads): the same choices as in *☰ › Automation › DXpedition (Fox/Hound)*. See «Automatic Hound and SuperFox» in the chapter «Making a QSO».
+- **Automatic Hound when a Fox is heard** (on by default), **Warn when Hound is on the FT8 calling frequency** (on by default, since 1.18.0) and **Recognize SuperFox in normal FT8** (on by default when the PC has at least 4 processor threads): the same choices as in *☰ › Automation › DXpedition (Fox/Hound)*. See «Automatic Hound and SuperFox» in the chapter «Making a QSO».
 
 > **Old PCs:** on a PC with 2 cores and 4 GB you can turn off **Decode › FT8/FT4 late phase** and choose a limit in **JT65: maximum decodes per period:**.
 
@@ -3646,6 +3646,22 @@ Where they are:
 - **Leaving FT8** (for example switching to FT4 or MSK144) Fox, SuperFox, Hound and SuperHound switch off by themselves,
   the Fox queue is emptied and Enable Tx switches off. The status bar says so.
 - With Fox or SuperFox the Multi Answer switches off (see the «Multi Answer» chapter).
+
+**The warning on the calling frequency (since 1.18.0).** In FT8, turning on Hound or SuperHound does not move the radio. If it stays on
+the normal FT8 calling frequency of the band (for example 14.074 MHz, within 3 kHz), a message appears: DXpeditions in
+Fox/Hound mode usually work on other frequencies. It also appears when you get there with Hound already on, once the radio has
+stopped. It changes nothing by itself. The buttons:
+
+- **OK**: closes it and everything stays as it is;
+- **Turn Hound off** (or **Turn SuperHound off**): like the **Off** entry of the menu;
+- **Go to … MHz**: moves the radio to the DXpedition frequency of the band (3.567, 7.056, 10.131, 14.090, 18.095, 21.091,
+  24.911 or 28.091 MHz). On the other bands the button is not there. If the DXpedition announced another one, use that;
+- **Do not warn again**: the warning does not come back. Turn it on again with **Warn when Hound is on the FT8 calling
+  frequency**, in the **DXpedition (Fox/Hound)** menu or in **Settings › Advanced › Special operating activity**.
+
+It appears only once, until you turn Hound off or change frequency; if you do, it closes by itself. During a transmission it
+waits for the end, and it does not open over **Halt TX**. It does not appear when Hound turns on because a Fox is heard right
+there: with the automatic Hound, or by double-clicking a «SuperFox» line.
 
 **What it is for.** In normal FT8, when the **Fox** of a DXpedition is decoded (compound messages with «RR73;» in two different periods), NBMODES switches to **Hound** by itself:
 
@@ -4884,6 +4900,9 @@ In the **Source** drop-down list you find:
 | **SpyServer (Airspy, HF+, RTL-SDR via network, receive only…)** (1.11.0) | address and options, for example `192.168.1.20:5555 rate=48000 gain=10` | empty = 127.0.0.1:5555; the sample rate is set by `rate=` (48000 by default), not by the drop-down; `gain=` applies only if the server allows control |
 | **KiwiSDR I/Q (HF receiver via network…)** (1.11.0) | address and options, for example `kiwi.example.org:8073 pwd=secret ritardo=0.8` | 0-30 MHz; follows the radio's frequency; DT is corrected with the KiwiSDR's GPS time |
 | **KiwiSDR audio (USB demodulated by the receiver…)** (1.11.0) | as above, for example `kiwi.example.org:8073 ritardo=1 comp=0` | the lightest on the network; the second channel only on the radio's frequency, no wideband |
+| **RTL-SDR, Airspy R2 and Mini, Airspy HF+, HackRF on USB** | the serial number | empty = the first one found; needs the library of the receiver, 64-bit or 32-bit like NBMODES |
+| **SoapySDR (Lime, Pluto, USRP, bladeRF…)** | for example `driver=lime` | empty = the first one found; needs SoapySDR with the module of the receiver |
+| **HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya)** | the IP address | empty = automatic search; NBMODES only receives |
 
 NBMODES controls the SDRs in this list directly. **All other SDRs are controlled through SDRangel**, which is a separate
 program and is not included. The SDRplay API and the ExtIO DLLs are not included either: you install them from the makers'
@@ -4902,7 +4921,7 @@ listening these sources always count as a **remote receiver** (see «Dual listen
 IC8TEM how it goes.
 
 **32-bit and 64-bit ExtIO DLLs (1.13.0).** Almost all the ExtIO DLLs made for HDSDR are 32-bit. The 64-bit NBMODES opens them with
-a small program of its own, `extio32\nbm-extio32.exe`, which starts and closes by itself; it loads the 64-bit ones directly. You
+a small program of its own, `extio32\nbm-extio32.exe`, which starts and closes by itself; it opens the 64-bit ones with `nbm-extio64.exe`. You
 do not have to choose anything: type the DLL in **File or DLL** and NBMODES looks at its type. The 32-bit NBMODES opens only 32-bit
 DLLs. Leave the DLL in its folder: it often needs the files next to it. If the DLL hangs or crashes, NBMODES stays open and says so
 in the status bar; if it does not answer, after 30 seconds. It has not yet been tested with a real DLL: tell IC8TEM how it goes.
@@ -5325,12 +5344,54 @@ channels, or go from FT8+FT4 to a single mode.
 
 **MAP65** and **QMAP** are the two WSJT-X programs for wideband EME: they decode all the stations in 90 kHz at once. MAP65
 reads JT65 and Q65, QMAP reads Q65. NBMODES receives the I/Q from your SDR and passes it to them, without Linrad. The
-receiver can be an **SDRplay**, one with an **ExtIO DLL**, an **IC-7610** ([USB 2]) or a **TCI** radio; rtl_tcp, SpyServer
-and a stereo sound card of at least 96 kS/s work too. The idea comes from **JTSkimmer** by VE3NEA, the network format is
+receivers are in the table below. **Linrad** keeps working as before. The idea comes from **JTSkimmer** by VE3NEA, the network format is
 the one of **Linrad** (SM5BSZ).
 
 MAP65 and QMAP are in all the NBMODES installers: 64-bit and 32-bit Windows, Linux and Mac. On 32-bit Windows, Linux and Mac
 QMAP is new in this version: if you use it, let us know how it went.
+
+### Which receivers
+
+| Receiver | What it needs | Two antennas |
+|---|---|---|
+| **SDRplay** (all the RSPs) | SDRplay API 3.x | yes, with the RSPduo |
+| **RTL-SDR** on USB | rtlsdr library and WinUSB driver (Zadig) | no |
+| **Airspy R2, Mini, HF+** | airspy or airspyhf library | no |
+| **HackRF** (receive only) | hackrf library | no |
+| **SoapySDR**: Lime, Pluto, USRP, bladeRF and others | SoapySDR with the module of the receiver | yes, if it has two inputs |
+| **Hermes-Lite 2, ANAN, Red Pitaya** (HPSDR protocol 1) | only the network | yes, with the models that have two inputs |
+| **ExtIO DLL** (Windows only) | the DLL of the maker, 32-bit or 64-bit | no |
+| **IC-7610** ([USB 2]) | Icom USB I/Q package | no |
+| **TCI** (SunSDR), **rtl_tcp**, **SpyServer** | only the network | no |
+| **Sound card** of at least 96 kS/s | nothing | yes, with 4 inputs |
+| **Linrad** or another program | the network, as before | yes |
+
+The libraries are installed with the software of the receiver: NBMODES does not include or download them. They must be 64-bit with the
+64-bit NBMODES, 32-bit with the 32-bit one. The new receivers have been tested only with simulated ones: if you use them, let us know how
+it went.
+
+### Source and polarization at the start
+
+When they open, MAP65 and QMAP show a small window with two choices.
+
+- **Source**: Linrad (the default), the sound card (MAP65 only) or one of the receivers of the table. If you opened the program from
+  NBMODES the source is already written and cannot be changed.
+- **Polarization**. In MAP65: one antenna, two antennas horizontal and vertical (+), two at 45° and 135° (×), and which one is on the first
+  channel. In QMAP, when two channels arrive: the first, the second, or their sum or difference, that is 45° and 135°. For sum and
+  difference the two cables must have the same length.
+
+If you press **Start** and touch nothing, everything stays as last time; the first time it is Linrad, with the usual ports. To stop showing
+it clear **Show at every start**: it opens again from *File › Source and polarization…*, where you also see the state and the gains of the
+receiver. After changing the source or the number of antennas, close and open the program again.
+
+This way MAP65 and QMAP work with your SDR also when NBMODES is closed. Both can use the receiver chosen there at the same time. Not the
+IC-7610: only NBMODES knows its frequency, so open it from here.
+
+### Two antennas
+
+If the receiver has two inputs, the NBMODES window shows **Two antennas, one for each polarization**. MAP65 decodes both together and finds
+the polarization of every station by itself; QMAP uses the one chosen at the start. If in MAP65 the two cables are different, *Tools › Find
+Delta Phi* finds the phase.
 
 ### Where it is
 
@@ -5369,7 +5430,9 @@ send nothing at all, clear the **Send the I/Q** box.
    its folder: it often needs the files next to it.
 2. **Both 32-bit and 64-bit DLLs** work. Almost all are 32-bit: the 64-bit NBMODES opens them with a small program of its
    own, `nbm-extio32.exe`, and you do not have to do anything.
-3. **DLL window** opens the window of the DLL, where you set the gain and the antenna.
+3. **DLL window** opens the window of the DLL, where you set the gain and the antenna. If the DLL allows it, attenuator and AGC can also be
+   set in the NBMODES window.
+4. NBMODES keeps the settings of the DLL and gives them back the next time it opens.
 
 ### IC-7610
 
@@ -5457,6 +5520,28 @@ log (without duplicates)…**, **Add from QLog / Log4OM / CQRLOG / KLog…**, th
 
 > **Protection.** If in an export you choose the log file name by mistake, NBMODES refuses: «This is the log file itself:
 > choose another file name.»
+
+### How many QSOs and grids in the mode in use
+
+From 1.18.0 a small text says how many QSOs and how many different grids you have made in the mode in use, for example
+**«FT8: 36 QSO · 21 grids»** (an idea by PA1HD). It follows the mode by itself, and is updated when you log, correct, import or
+delete a QSO.
+
+- **Where it is.** In space that was already empty: the bottom row in the compact view, the status bar in the JTDX view, the
+  colour legend or the menu bar in the normal view, the top strip in the MSHV and 1024 views. It covers no button and does not
+  widen the window. If there is little room it becomes **«36 · 21»**, and if that does not fit it disappears. At 1024x768 the
+  compact view shows it in full, the normal and 1024 views usually in the short form, the JTDX view in full but not always, the
+  MSHV view hardly ever. The numbers can always be read in the counter window.
+- **With the mouse over it** you see the total of all modes and the starting date. **A click** opens the window with the choices.
+- **File › Log › QSO and grid counter…** opens the same window: on or off (on by default), **Whole log** or **Since (UTC)** with
+  date and time. **From now** starts counting from this minute, for example at the start of a contest. The choices are kept at
+  the next start.
+- **Grids** are counted by the first 4 characters of the locator: JO32cg and JO32 are the same grid. A QSO without a locator
+  counts as a QSO and not as a grid.
+
+It counts only the NBMODES log (including the Multi Answer one, if you keep it apart), not the log of another program used for
+«worked before». The fictitious log reset does not change it: the counter has its own date. QSOs without a date count only with
+**Whole log**. In WSPR, FST4W, Echo and FreqCal the text is not shown.
 
 ### Log copies and checks
 
@@ -5656,6 +5741,22 @@ messages.
 - **Accessories › Windows › Who hears me (PSK Reporter)…**: the table of the countries that received you in the last half
   hour; it is explained in «Who hears me and tropo/Es alert».
 - Wideband listening can also report its own decodes (see «HF wideband listening»).
+
+### N6NU LiveCQ: EME decodes on the web
+
+[N6NU LiveCQ](https://livecq.n6nu.org) is a public page that shows live who is being heard on EME. Turn on *Settings ›
+Reporting*, **Send Q65 and JT65 decodes to LiveCQ (N6NU)** (off by default; no registration needed).
+
+- **What is sent**: decodes in **Q65** on every band and in **JT65** from 50 MHz up. FT8, FT4 and the other modes are not
+  sent: the site is not made for them. At most one line per station in each period, plus the end of the QSO.
+- **Which data**: your callsign and locator, the callsign and locator received, the station it was calling, frequency,
+  mode, time, dB and DT. **Anyone can see them on the site.**
+- **When not**: never from recordings, never doubtful lines (with «?»), never with `--test-mode`, and with CAT control only
+  after the radio has given its frequency.
+- **Without getting in the way**: uploads wait for the end of decoding and of transmission. With no network there is no
+  warning: NBMODES tries again by itself, less and less often (from 30 seconds to 5 minutes), and drops spots older than 15
+  minutes. The first error is written in the log.
+- **MAP65 and QMAP** send their own decodes by themselves, with their own settings: this box does not change them.
 
 ## CALL3.TXT, locators and LoTW users
 
@@ -7032,6 +7133,6 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX.
 
-**Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
+**Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window, QSO and grid counter by mode; ideas rewritten for NBMODES).
 
 And to all the radio amateurs who try the test versions and send their logs.

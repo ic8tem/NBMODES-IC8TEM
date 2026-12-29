@@ -1,7 +1,11 @@
 # IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): nbm-extio32.exe, il ponte per
-# le DLL ExtIO a 32 bit (Audio/extio32/nbm-extio32.c). Serve solo a NBMODES per Windows a 64 bit.
+# le DLL ExtIO a 32 bit (Audio/extio32/nbm-extio32.c).
+# IC8TEM-Claude (29/12, voce 813, IC8TEM: «Sì, preparale»): e nbm-extio64.exe, dallo stesso sorgente, per quelle a 64 bit: una DLL
+# che si pianta o chiude il programma (ExtIO_sddc per l'RX888) non deve chiudere NBMODES. NBMODES a 64 bit li ha tutti e due,
+# quello a 32 bit solo nbm-extio32.exe, fatto dal suo compilatore. Senza ponte la DLL della stessa architettura gira dentro
+# NBMODES, come prima.
 #
-# Lo compila il gcc della build: sa fare codice a 32 bit, ma senza la libreria C. CMake non cambia compilatore da un programma
+# Quello a 32 bit lo compila il gcc a 64 della build: sa fare codice a 32 bit, ma senza la libreria C. CMake non cambia compilatore da un programma
 # all'altro, percio' qui ci sono comandi scritti a mano al posto di add_executable; le funzioni di kernel32 e user32 vengono da
 # due elenchi (.def). Se il compilatore non sa fare i 32 bit la configurazione si ferma subito, invece di lasciar uscire un
 # NBMODES che non apre quasi nessuna DLL ExtIO.
@@ -11,26 +15,31 @@ if (NOT WIN32 OR NOT CMAKE_C_COMPILER_ID STREQUAL "GNU")
   return ()
 endif ()
 # le DLL fatte con gcc vogliono la pila allineata a 16 byte, ma a 32 bit senza SSE gcc la tiene a 4: cosi' ogni funzione la
-# riallinea da se'. Vale anche per NBMODES a 32 bit, che carica le DLL direttamente
+# riallinea da se'. Vale anche per NBMODES a 32 bit, quando carica le DLL direttamente
 set (NBM_EXTIO32_STACK -mpreferred-stack-boundary=4 -mincoming-stack-boundary=2)
 if (NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
   set_property (SOURCE "${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp" APPEND PROPERTY COMPILE_OPTIONS ${NBM_EXTIO32_STACK})
-  return ()
 endif ()
-option (NBM_EXTIO_BRIDGE "Ponte a 32 bit per le DLL ExtIO (nbm-extio32.exe)" ON)
+option (NBM_EXTIO_BRIDGE "Programmi ponte per le DLL ExtIO (nbm-extio32.exe, nbm-extio64.exe)" ON)
 if (NOT NBM_EXTIO_BRIDGE)
   return ()
 endif ()
 
 set (NBM_EXTIO32_SOURCE_DIR "${CMAKE_SOURCE_DIR}/Audio/extio32")
 set (NBM_EXTIO32_WORK_DIR "${CMAKE_BINARY_DIR}/CMakeFiles/nbm-extio32")
-set (NBM_EXTIO32_CFLAGS -m32 -march=i686 -mno-sse ${NBM_EXTIO32_STACK} -O2 -ffreestanding -fno-builtin
-  -fno-stack-protector -fno-asynchronous-unwind-tables -fno-ident -Wall -Wextra)
+set (_nbm_cflags -O2 -ffreestanding -fno-builtin -fno-stack-protector -fno-ident -Wall -Wextra)
+set (NBM_EXTIO32_CFLAGS -m32 -march=i686 -mno-sse ${NBM_EXTIO32_STACK} ${_nbm_cflags} -fno-asynchronous-unwind-tables)
+# a 64 bit le tabelle per risalire la pila servono: senza, Windows non arriva al nostro gestore degli errori della DLL
+set (NBM_EXTIO64_CFLAGS -m64 ${_nbm_cflags})
 get_filename_component (_nbm_cc_dir "${CMAKE_C_COMPILER}" DIRECTORY)
 find_program (NBM_DLLTOOL NAMES dlltool HINTS "${_nbm_cc_dir}")
 find_program (NBM_WINDRES NAMES windres HINTS "${_nbm_cc_dir}")
+if (CMAKE_CROSSCOMPILING OR NOT NBM_WINDRES)                    # in incrocio (MXE) ha il nome del bersaglio davanti: CMakeLists.txt lo sa gia'
+  set (NBM_WINDRES "${CMAKE_RC_COMPILER}")
+endif ()
 mark_as_advanced (NBM_DLLTOOL NBM_WINDRES)
 
+if (CMAKE_SIZEOF_VOID_P EQUAL 8)
 # prova in configurazione: elenco di funzioni, compilazione e collegamento a 32 bit
 if (NOT NBM_EXTIO32_CHECKED STREQUAL "${CMAKE_C_COMPILER} ${CMAKE_C_COMPILER_VERSION} ${NBM_DLLTOOL}")
   set (_nbm_check "${NBM_EXTIO32_WORK_DIR}/prova")
@@ -66,7 +75,8 @@ foreach (_nbm_lib kernel32 user32)
 endforeach ()
 
 # nbm_extio32_build (<uscita> <sorgente.c> [RC <file.rc>] [CFLAGS …] LINK … [DEPENDS …]): un exe o una DLL a 32 bit senza
-# libreria C. Il target che ne usa l'uscita da un'altra cartella deve dipendere da nbm-extio32 (le librerie le fa lui)
+# libreria C, solo da NBMODES a 64 bit. Il target che ne usa l'uscita da un'altra cartella deve dipendere da nbm-extio32 (le
+# librerie le fa lui)
 function (nbm_extio32_build output source)
   cmake_parse_arguments (PARSE_ARGV 2 arg "" "RC" "CFLAGS;LINK;DEPENDS")
   get_filename_component (name "${output}" NAME_WE)
@@ -87,15 +97,51 @@ function (nbm_extio32_build output source)
     COMMENT "Compilo ${name} a 32 bit"
     VERBATIM)
 endfunction ()
+endif ()   # NBMODES a 64 bit
 
-# In una cartella sua accanto a nbmodes.exe, nella build e nell'installazione: una DLL ExtIO che ne carica un'altra per nome
-# (libusb-1.0.dll) la cerca per prima accanto all'eseguibile, e in quella di NBMODES c'e' la copia a 64 bit
+# Ognuno in una cartella sua accanto a nbmodes.exe, nella build e nell'installazione: una DLL ExtIO che ne carica un'altra per
+# nome (libusb-1.0.dll) la cerca per prima accanto all'eseguibile, e in quella di NBMODES c'e' la copia di NBMODES
 string (REPLACE "." "," NBM_EXTIO32_VERSION "${NBM_VERSION_NUMERIC}.0")
-configure_file ("${NBM_EXTIO32_SOURCE_DIR}/nbm-extio32.rc.in" "${NBM_EXTIO32_WORK_DIR}/nbm-extio32.rc" @ONLY)
 set (NBM_EXTIO32_EXE "${CMAKE_BINARY_DIR}/extio32/nbm-extio32.exe")
-nbm_extio32_build ("${NBM_EXTIO32_EXE}" "${NBM_EXTIO32_SOURCE_DIR}/nbm-extio32.c"
-  RC "${NBM_EXTIO32_WORK_DIR}/nbm-extio32.rc"
-  LINK -Wl,--subsystem,windows -Wl,-e,_start@0 -Wl,--stack,1048576
-  DEPENDS "${NBM_EXTIO32_SOURCE_DIR}/nbm-extio-host.h" "${CMAKE_SOURCE_DIR}/Audio/NbmExtIoBridge.h")
+set (NBM_EXTIO64_EXE "${CMAKE_BINARY_DIR}/extio64/nbm-extio64.exe")
+set (_nbm_headers "${NBM_EXTIO32_SOURCE_DIR}/nbm-extio-host.h" "${CMAKE_SOURCE_DIR}/Audio/NbmExtIoBridge.h")
+set (_nbm_link -Wl,--subsystem,windows)
+
+macro (nbm_extio_resource bits arch)
+  set (NBM_EXTIO_BITS ${bits})
+  set (NBM_EXTIO_ARCH ${arch})
+  configure_file ("${NBM_EXTIO32_SOURCE_DIR}/nbm-extio32.rc.in" "${NBM_EXTIO32_WORK_DIR}/nbm-extio${bits}.rc" @ONLY)
+endmacro ()
+
+# Il ponte della stessa architettura di NBMODES: senza libreria C anche lui, cosi' non gli serve nessuna DLL di MinGW, ma con le
+# librerie di importazione del compilatore
+function (nbm_extio_own_bridge bits format entry)
+  set (exe "${NBM_EXTIO${bits}_EXE}")
+  get_filename_component (folder "${exe}" DIRECTORY)
+  add_custom_command (OUTPUT "${exe}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${folder}"
+    COMMAND "${CMAKE_C_COMPILER}" ${NBM_EXTIO${bits}_CFLAGS} -c "${NBM_EXTIO32_SOURCE_DIR}/nbm-extio32.c" -o nbm-extio${bits}.o
+    COMMAND "${NBM_WINDRES}" -F ${format} nbm-extio${bits}.rc -o nbm-extio${bits}.res.o
+    COMMAND "${CMAKE_C_COMPILER}" -m${bits} -nostdlib -s nbm-extio${bits}.o nbm-extio${bits}.res.o ${_nbm_link} -Wl,-e,${entry}
+      -lkernel32 -luser32 -o "${exe}"
+    DEPENDS "${NBM_EXTIO32_SOURCE_DIR}/nbm-extio32.c" "${NBM_EXTIO32_WORK_DIR}/nbm-extio${bits}.rc" ${_nbm_headers}
+    WORKING_DIRECTORY "${NBM_EXTIO32_WORK_DIR}"
+    COMMENT "Compilo nbm-extio${bits} a ${bits} bit"
+    VERBATIM)
+endfunction ()
+
+nbm_extio_resource (32 x86)
+if (CMAKE_SIZEOF_VOID_P EQUAL 8)
+  nbm_extio32_build ("${NBM_EXTIO32_EXE}" "${NBM_EXTIO32_SOURCE_DIR}/nbm-extio32.c"
+    RC "${NBM_EXTIO32_WORK_DIR}/nbm-extio32.rc"
+    LINK ${_nbm_link} -Wl,-e,_start@0 -Wl,--stack,1048576
+    DEPENDS ${_nbm_headers})
+  nbm_extio_resource (64 amd64)
+  nbm_extio_own_bridge (64 pe-x86-64 start)
+  add_custom_target (nbm-extio64 ALL DEPENDS "${NBM_EXTIO64_EXE}")
+  install (PROGRAMS "${NBM_EXTIO64_EXE}" DESTINATION ${CMAKE_INSTALL_BINDIR}/extio64)
+else ()
+  nbm_extio_own_bridge (32 pe-i386 _start@0)
+endif ()
 add_custom_target (nbm-extio32 ALL DEPENDS "${NBM_EXTIO32_EXE}")
 install (PROGRAMS "${NBM_EXTIO32_EXE}" DESTINATION ${CMAKE_INSTALL_BINDIR}/extio32)

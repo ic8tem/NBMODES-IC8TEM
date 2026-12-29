@@ -90,6 +90,7 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmDxccAlert.cpp
   widgets/NbmListenBlock.cpp
   widgets/NbmNotices.cpp
+  widgets/NbmQsoCounter.cpp   # voce 818
   logbook/logbook.cpp
   logbook/AdifQso.cpp
   logbook/EmeCabrillo.cpp
@@ -191,6 +192,8 @@ set (wsjtx_CXXSRCS
   Network/PSKReporter.cpp
   Network/PSKReporterConfiguration.cpp
   Network/PSKReporterIPFIX.cpp
+  Network/LiveCQUpload.cpp
+  Network/NbmLiveCq.cpp
   Audio/WavLoadCoordinator.cpp
   Audio/WavInputLoader.cpp
   Modulator/Modulator.cpp
@@ -221,6 +224,14 @@ set (wsjtx_CXXSRCS
   Audio/NbmKiwiAudio.cpp
   Audio/NbmSdrKiwiAudio.cpp
   Audio/NbmIcomLanAudio.cpp
+  # voce 813: ricevitori nuovi, e il processo che li tiene aperti per MAP65 e QMAP
+  Audio/NbmIqSourceServer.cpp
+  Audio/NbmSdrRtlSdr.cpp
+  Audio/NbmSdrAirspy.cpp
+  Audio/NbmSdrAirspyHf.cpp
+  Audio/NbmSdrHackRf.cpp
+  Audio/NbmSdrSoapy.cpp
+  Audio/NbmSdrHpsdr.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
   widgets/TxDriveSlider.cpp
@@ -406,7 +417,9 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v768.cpp   # voce 768: Q65, chi mi chiama con «CQ: nessuno»; prova dei QSO in Q65
   widgets/mainwindow_v769.cpp   # voce 769: Q65, a QSO finito si vuotano le caselle del DX
   widgets/mainwindow_v789.cpp   # voce 789: QSO di altri programmi via UDP, uscita ADIF con la somma
+  widgets/mainwindow_v818.cpp   # voce 818: contatore dei QSO e dei quadrati
   widgets/mainwindow_v810.cpp   # voce 810: paracadute, la radio che si sposta da sola
+  widgets/mainwindow_v817.cpp   # voce 817: avviso con l'Hound sulla frequenza di chiamata FT8
   widgets/mainwindow_v805.cpp   # voce 805: i miei QSO nuovi anche nel log dell'altro programma
   widgets/mainwindow_v796.cpp   # voci 796-798: token di Club Log, LoTW automatico, copia completa
   widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)

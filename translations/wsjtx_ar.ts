@@ -3430,6 +3430,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>يوقّع TQSL ‏QSO وتُرسل معًا، مرة كل 30 دقيقة على الأكثر. يظهر تحذير إذا فشل الإرسال، وتبقى QSO في قائمة الانتظار</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>التنبيه إذا كان Hound على تردد نداء FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound أو SuperHound مفعّل والراديو على تردد نداء FT8 المعتاد (مثلاً 14.074 MHz): تظهر رسالة بذلك مرة واحدة. لا تغيّر شيئًا من تلقاء نفسها.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22821,6 +22831,83 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>لا يوجد برنامج بريد إلكتروني: أرسل الحزمة إلى ic8tem@gmail.com</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>التنبيه إذا كان Hound على تردد نداء FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound أو SuperHound مفعّل والراديو على تردد نداء FT8 المعتاد (مثلاً 14.074 MHz): تظهر رسالة بذلك مرة واحدة. لا تغيّر شيئًا من تلقاء نفسها.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>‎%1 على تردد نداء FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>‎%1 مفعّل والراديو على ‎%2 MHz، وهو تردد نداء FT8 المعتاد.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>تعمل بعثات DXpedition بوضع Fox/Hound عادةً على ترددات أخرى: تحقّق من التردد الذي أعلنته.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>الانتقال إلى ‎%1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>إيقاف ‎%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>عدم التنبيه مرة أخرى</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>يُعاد تفعيله من قائمة DXpedition (Fox/Hound) أو من الإعدادات</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter…</source>
+        <translation>عداد الاتصالات والمربعات…</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · 1 grid</source>
+        <translation>%1: %2 QSO · 1 مربع</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 grids</source>
+        <translation>%1: %2 QSO · المربعات: %3</translation>
+    </message>
+    <message>
+        <source>All modes: %1 QSO, %2 grids</source>
+        <translation>كل الأنماط: %1 QSO، المربعات: %2</translation>
+    </message>
+    <message>
+        <source>Since %1 UTC</source>
+        <translation>منذ %1 UTC</translation>
+    </message>
+    <message>
+        <source>Whole log</source>
+        <translation>السجل كله</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>تُحسب المربعات من أول 4 أحرف: JO32cg وJO32 هما المربع نفسه.</translation>
+    </message>
+    <message>
+        <source>Click: starting date, on or off</source>
+        <translation>نقرة: تاريخ البدء، تشغيل أو إيقاف</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29339,6 +29426,14 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>عبارات النص الحر (مثل اليوم، قائمة أسطر Tx)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يرسل المحطات التي تفك ترميزها في Q65 (كل النطاقات) وJT65 (من 50 MHz فما فوق) إلى livecq.n6nu.org، صفحة N6NU العامة التي تعرض نشاط EME المباشر.&lt;/p&gt;&lt;p&gt;مع كل فك ترميز يُرسل نداؤك ومحدد موقعك، والنداء ومحدد الموقع المستقبَلان، والمحطة المنادى عليها، والتردد، والنمط، والوقت، وdB وDT. يمكن لأي شخص رؤيتها على الموقع.&lt;/p&gt;&lt;p&gt;لا يُرسل شيء من التسجيلات، ولا ما دام الراديو لم يعطِ تردده. ينتظر الإرسال إلى الموقع انتهاء فك الترميز والبث.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>إرسال فك ترميز Q65 وJT65 إلى LiveCQ (N6NU)</translation>
     </message>
 </context>
 <context>
@@ -36780,6 +36875,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Puts back settings, log and lists from a full copy, at the next start.</source>
         <translation>يستعيد الإعدادات والسجل والقوائم من نسخة كاملة عند بدء التشغيل التالي.</translation>
     </message>
+    <message>
+        <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
+        <translation>عدد الاتصالات والمربعات المختلفة في النمط المستخدم، منذ تاريخ تختاره.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41656,6 +41755,37 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>the settings cannot be written</source>
         <translation>تتعذّر كتابة الإعدادات</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::qsocount::Window</name>
+    <message>
+        <source>Whole log</source>
+        <translation>السجل كله</translation>
+    </message>
+    <message>
+        <source>Grids are counted by their first 4 characters: JO32cg and JO32 are the same grid.</source>
+        <translation>تُحسب المربعات من أول 4 أحرف: JO32cg وJO32 هما المربع نفسه.</translation>
+    </message>
+    <message>
+        <source>Show the counter</source>
+        <translation>إظهار العداد</translation>
+    </message>
+    <message>
+        <source>Since (UTC):</source>
+        <translation>منذ (UTC):</translation>
+    </message>
+    <message>
+        <source>QSO and grid counter</source>
+        <translation>عداد الاتصالات والمربعات</translation>
+    </message>
+    <message>
+        <source>From now</source>
+        <translation>من الآن</translation>
+    </message>
+    <message>
+        <source>Starts counting from this minute, for example at the start of a contest</source>
+        <translation>يبدأ العد من هذه الدقيقة، مثلاً عند بداية مسابقة</translation>
     </message>
 </context>
 </TS>

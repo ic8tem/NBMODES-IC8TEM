@@ -6,6 +6,7 @@
 // Voce 707: il ricevitore si apre e si chiude in un thread suo, anche con un'API lenta o piantata (test_nbm_sdr_no_gap: quanto
 // si ferma l'audio).
 #include "Audio/AudioDevice.hpp"
+#include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "Network/LinradPacket.hpp"
 #include "Network/LinradSequence.hpp"
@@ -22,12 +23,70 @@
 #include <cmath>
 #include <complex>
 #include <cstring>
+#include <atomic>
+#include <memory>
+#include <mutex>
 #include <vector>
 
 #include <windows.h>
 
+namespace nbm
+{
+  std::unique_ptr<IqBackend> makeSdrplayBackend ();
+  int soundIqPairs (char const * data, int bytes, int bits, std::vector<std::complex<float>>& a, std::vector<std::complex<float>>& b);
+}
+
 namespace
 {
+  double constexpr DuoPhase = 1.0;               // B e' avanti di tanto, e a meta' ampiezza (nbm_fake_sdrplay)
+
+  // il motore da solo, coi due canali come li da'
+  struct Engine
+  {
+    std::unique_ptr<nbm::IqBackend> motor {nbm::makeSdrplayBackend ()};
+    nbm::IqControls controls;
+    QStringList opened, warnings;
+    std::mutex mutex;                            // i campioni arrivano dal thread dell'API
+    std::vector<std::complex<float>> a, b;
+    std::atomic<int> single {0};
+
+    ~Engine () {close ();}
+    void close ()                                // fino in fondo: la chiusura e' in un thread suo
+    {
+      motor->close ();
+      nbm::SdrClosings::wait (nbm::SdrClosings::last (), nbm::SdrClosings::WaitMs);
+    }
+    void open (QVariantMap config)
+    {
+      if (!config.contains ("rate")) config["rate"] = 96000;
+      if (!config.contains ("centerHz")) config["centerHz"] = 144125000.0;
+      motor->onOpened = [this] (QString const& e) {opened << e;};
+      motor->onControls = [this] (nbm::IqControls const& list) {controls = list;};
+      motor->onWarning = [this] (QString const& w) {warnings << w;};
+      motor->onSamples = [this] (std::complex<float> const *, int n) {single += n;};
+      motor->onPair = [this] (std::complex<float> const * x, std::complex<float> const * y, int n) {
+          std::lock_guard<std::mutex> l {mutex};
+          a.insert (a.end (), x, x + n);
+          b.insert (b.end (), y, y + n);
+        };
+      motor->open (config, nullptr);
+    }
+    int got ()
+    {
+      std::lock_guard<std::mutex> l {mutex};
+      return int (a.size ());
+    }
+    QString now (QString const& id) const
+    {
+      for (auto const& c : controls) if (c.id == id) return c.options.value (c.current);
+      return "niente";
+    }
+    void set (QString const& id, QString const& option)
+    {
+      for (auto const& c : controls) if (c.id == id) motor->setControl (id, c.options.indexOf (option));
+    }
+  };
+
   using Sdr = nbm::SdrAudioInput;
   double constexpr ToneRf = 144146000.0;        // la portante dell'RSP finto
 
@@ -314,6 +373,200 @@ private Q_SLOTS:
     set_ ("failInit", 0);
     s.sdr.setConfig (s.config);
     QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+  }
+
+  // ---- voce 813: due polarizzazioni, scelta del ricevitore, regolazioni ----
+
+  void dualTuner_data ()
+  {
+    QTest::addColumn<int> ("rate");
+    QTest::addColumn<bool> ("messy");
+    QTest::addColumn<bool> ("rawUnits");
+    QTest::addColumn<double> ("out");
+    QTest::newRow ("in ordine, 96 k") << 96000 << false << false << 125000.0;
+    QTest::newRow ("in disordine, 96 k") << 96000 << true << false << 125000.0;
+    QTest::newRow ("in disordine, conteggio non decimato") << 192000 << true << true << 250000.0;
+    QTest::newRow ("in disordine, 2 M") << 2000000 << true << false << 2000000.0;
+  }
+
+  // Lo sfasamento fra i due canali resta quello dell'antenna in ogni campione, anche coi blocchi in disordine, persi in un canale
+  // solo e col conteggio che riparte
+  void dualTuner ()
+  {
+    QFETCH (int, rate);
+    QFETCH (bool, messy);
+    QFETCH (bool, rawUnits);
+    QFETCH (double, out);
+    reset_ (3);
+    set_ ("messy", messy);
+    set_ ("rawUnits", rawUnits);
+    Engine e;
+    e.open ({{"dualPol", true}, {"rate", rate}});
+    QTRY_COMPARE_WITH_TIMEOUT (e.opened.size (), 1, 10000);
+    QVERIFY2 (e.opened[0].isEmpty (), qPrintable (e.opened[0]));
+    QCOMPARE (e.motor->channels (), 2);
+    QCOMPARE (e.motor->sampleRate (), out);
+    QCOMPARE (get_ ("ifType"), 1620.0);
+    QCOMPARE (get_ ("bwType"), out > 1.0e6 ? 1536.0 : 200.0);
+    QCOMPARE (get_ ("decimationFactor"), 2.0e6 / out);
+    int const wanted = int (out * 1.5);
+    QTRY_VERIFY_WITH_TIMEOUT (e.got () > wanted, 20000);
+    double const lost = get_ ("lostSamples");
+    e.close ();
+    QCOMPARE (get_ ("Close"), 1.0);
+    QCOMPARE (int (e.single), 0);
+    QVERIFY2 (e.warnings.isEmpty (), qPrintable (e.warnings.join ('\n')));
+
+    size_t both = 0, holes = 0, wrong = 0;
+    std::complex<double> turn {0, 0};
+    for (size_t i = 0; i < e.a.size (); ++i)
+      {
+        std::complex<double> const x = e.a[i], y = e.b[i];
+        if (std::abs (x) == 0 || std::abs (y) == 0) {++holes; continue;}
+        ++both;
+        if (std::abs (y - 0.5 * x * std::polar (1.0, DuoPhase)) > 2.5 / 32768) ++wrong;
+        if (i && std::abs (e.a[i - 1]) > 0) turn += x * std::conj (std::complex<double> {e.a[i - 1]});
+      }
+    QCOMPARE (wrong, size_t (0));
+    QVERIFY2 (both > e.a.size () * 9 / 10, qPrintable (QString::number (both)));
+    double const hz = std::arg (turn) * out / 6.283185307179586;
+    QVERIFY2 (std::abs (hz - 21000) < 2, qPrintable (QString::number (hz)));
+    if (messy) QVERIFY2 (lost > 0 && holes > 0 && holes <= size_t (lost) + size_t (out / 100), qPrintable (QString {"%1 %2"}.arg (holes).arg (lost)));
+    else QCOMPARE (holes, size_t (0));
+  }
+
+  // i due sintonizzatori si spostano insieme, e la guida del guadagno vale per tutti e due (l'API finta li confronta)
+  void dualTunerMoves ()
+  {
+    reset_ (3);
+    Engine e;
+    e.open ({{"dualPol", true}});
+    QTRY_VERIFY_WITH_TIMEOUT (e.got () > 10000, 10000);
+    QCOMPARE (e.now ("ant"), QString {"niente"});
+    QVERIFY (e.motor->setCenterHz (144135000.0));
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("tunedHz"), 144135000.0, 5000);
+    e.set ("gain", "25 dB");
+    e.set ("lna", "7");
+    e.set ("agc", "On");
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("agc"), 3.0, 5000);
+    QCOMPARE (get_ ("gRdB"), 25.0);
+    QCOMPARE (get_ ("LNAstate"), 7.0);
+    QTRY_COMPARE (e.now ("agc"), QString {"On"});
+  }
+
+  void dualNeedsTheDuo ()
+  {
+    Engine e;
+    e.open ({{"dualPol", true}});
+    QTRY_COMPARE_WITH_TIMEOUT (e.opened.size (), 1, 10000);
+    QVERIFY2 (e.opened[0].contains ("RSPduo"), qPrintable (e.opened[0]));
+    QCOMPARE (get_ ("SelectDevice"), 0.0);
+    // la sua meta' e' di un altro programma
+    e.close ();
+    QCOMPARE (get_ ("Close"), 1.0);
+    reset_ (3);
+    set_ ("duoTaken", 1);
+    Engine taken;
+    taken.open ({{"dualPol", true}});
+    QTRY_COMPARE_WITH_TIMEOUT (taken.opened.size (), 1, 10000);
+    QVERIFY2 (taken.opened[0].contains ("busy"), qPrintable (taken.opened[0]));
+  }
+
+  void choosesTheReceiver_data ()
+  {
+    QTest::addColumn<QString> ("device");
+    QTest::addColumn<bool> ("dual");
+    QTest::addColumn<double> ("serial");         // 0 = non c'e'
+    QTest::newRow ("vuoto: il primo") << "" << false << 1.0;
+    QTest::newRow ("il secondo") << " finto00002 " << false << 2.0;
+    QTest::newRow ("rimasto da un'altra sorgente") << "C:\\sdr\\ExtIO_1.dll" << false << 1.0;
+    QTest::newRow ("due polarizzazioni: l'RSPduo") << "" << true << 2.0;
+    QTest::newRow ("non collegato") << "FINTO00009" << false << 0.0;
+  }
+
+  void choosesTheReceiver ()
+  {
+    QFETCH (QString, device);
+    QFETCH (bool, dual);
+    QFETCH (double, serial);
+    set_ ("second", 3);
+    Engine e;
+    e.open ({{"device", device}, {"dualPol", dual}});
+    QTRY_COMPARE_WITH_TIMEOUT (e.opened.size (), 1, 10000);
+    if (serial > 0)
+      {
+        QVERIFY2 (e.opened[0].isEmpty (), qPrintable (e.opened[0]));
+        QCOMPARE (get_ ("serial"), serial);
+      }
+    else QVERIFY2 (e.opened[0].contains ("FINTO00009") && e.opened[0].contains ("FINTO00001, FINTO00002"), qPrintable (e.opened[0]));
+  }
+
+  void controls ()
+  {
+    reset_ (2);                                  // RSP2
+    set_ ("maxLna", 5);                          // la banda ne ha meno di quelli dell'elenco
+    Engine e;
+    e.open ({{"sdrplayGr", 35}, {"sdrplayLna", 4}, {"controls", QVariantMap {{"gain", "30 dB"}, {"agc", "On"}, {"ant", "Antenna B"}}}});
+    QTRY_COMPARE_WITH_TIMEOUT (e.opened.size (), 1, 10000);
+    QVERIFY2 (e.opened[0].isEmpty (), qPrintable (e.opened[0]));
+    QCOMPARE (get_ ("gRdB"), 30.0);              // quella salvata vince sulla chiave vecchia
+    QCOMPARE (get_ ("LNAstate"), 4.0);
+    QCOMPARE (get_ ("agc"), 3.0);
+    QCOMPARE (e.controls.size (), 4);
+    QCOMPARE (e.controls[1].options.size (), 9);
+    QCOMPARE (e.now ("ant"), QString {"Antenna B"});
+    e.set ("ant", "Hi-Z");
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("rsp2AmPort"), 1.0, 5000);
+    QCOMPARE (get_ ("why"), double (0x100));
+    e.set ("ant", "Antenna A");
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("rsp2AmPort"), 0.0, 5000);
+    QCOMPARE (get_ ("rsp2Antenna"), 5.0);
+    e.set ("agc", "Off");
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("agc"), 0.0, 5000);
+    e.set ("lna", "8");                          // rifiutato: si vede ancora quello vero
+    e.set ("gain", "59 dB");
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("gRdB"), 59.0, 5000);
+    QTRY_COMPARE (e.now ("gain"), QString {"59 dB"});
+    QCOMPARE (e.now ("lna"), QString {"4"});
+    QCOMPARE (get_ ("LNAstate"), 4.0);
+    QVERIFY (e.single > 0);
+  }
+
+  // lo stadio dell'LNA salvato per un'altra banda non impedisce di aprire
+  void savedLnaOutOfBand ()
+  {
+    reset_ (4);
+    set_ ("maxLna", 5);
+    Engine e;
+    e.open ({{"controls", QVariantMap {{"lna", "20"}}}});
+    QTRY_COMPARE_WITH_TIMEOUT (e.opened.size (), 1, 10000);
+    QVERIFY2 (e.opened[0].isEmpty (), qPrintable (e.opened[0]));
+    QCOMPARE (get_ ("LNAstate"), 2.0);
+    QTRY_COMPARE (e.now ("lna"), QString {"2"});
+    e.set ("ant", "Antenna C");
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("dxAntenna"), 2.0, 5000);
+    QCOMPARE (get_ ("whyDx"), 4.0);
+    QCOMPARE (get_ ("why"), 0.0);
+  }
+
+  // scheda audio a quattro canali: I1 Q1 I2 Q2 nei tre formati, coi blocchi tagliati a meta'
+  void soundCardPairs ()
+  {
+    std::vector<std::complex<float>> a, b;
+    for (int bits : {16, 24, 32})
+      {
+        QByteArray data;
+        for (int value : {16384, -16384, 8192, -32768, 1, 2, 3, 4})
+          {
+            auto const v = quint32 (value) << 16;
+            for (int shift = 32 - bits; shift < 32; shift += 8) data.append (char (v >> shift & 0xff));
+          }
+        QCOMPARE (nbm::soundIqPairs (data.constData (), data.size () - 1, bits, a, b), 1);
+        QCOMPARE (nbm::soundIqPairs (data.constData (), data.size (), bits, a, b), 2);
+        QCOMPARE (a[0], (std::complex<float> {0.5f, -0.5f}));
+        QCOMPARE (b[0], (std::complex<float> {0.25f, -1.f}));
+        QCOMPARE (b[1], (std::complex<float> {3 / 32768.f, 4 / 32768.f}));
+      }
   }
 
   // ---- voce 707: in un thread suo ----

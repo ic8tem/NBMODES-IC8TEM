@@ -226,6 +226,7 @@ public:
   bool spot_to_psk_reporter () const;
   bool psk_reporter_open () const;
   bool psk_reporter_tcpip () const;
+  bool livecq_upload () const;   // voce 811: solo la casella; la frequenza vera la guarda chi manda
   bool send_to_eqsl () const;
   QString eqsl_username () const;
   QString eqsl_passwd () const;
