@@ -25640,18 +25640,18 @@ NBMODESを再インストールしてください: パッケージをダウン�
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: ユーザーが多すぎて全チャンネルが使用中です。30 秒後に再試行</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: ユーザーが多すぎて全チャンネルが使用中です</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: パスワードが拒否されたか、パスワードなしの空きチャンネルがありません(「ファイルまたは DLL」に pwd=)。30 秒後に再試行</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: パスワードが拒否されたか、パスワードなしの空きチャンネルがありません(「ファイルまたは DLL」に pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: 受信機が停止中または更新中です。30 秒後に再試行</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: 受信機が停止中または更新中です</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -25660,8 +25660,28 @@ NBMODESを再インストールしてください: パッケージをダウン�
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: 受信機の時間制限に達しました(%1)。30 秒後に再試行</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: 受信機の時間制限に達しました(%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: 受信機がデータを送らずに接続を閉じました。アドレスが拒否されている可能性があります</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1 回試しても接続できません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: 受信機の 1 日の制限に達しました(%1 分)。NBMODES は停止します。明日試してください。試行が多すぎるとアドレスが拒否されることがあります。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES は自動では再試行しません。ファイル › SDR 受信ソース で OK を押してください。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>

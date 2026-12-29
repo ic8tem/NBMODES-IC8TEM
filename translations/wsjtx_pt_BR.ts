@@ -24598,18 +24598,18 @@ Até o arquivo voltar, a decodificação não começa.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: usuários demais, todos os canais estão ocupados; nova tentativa em 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: usuários demais, todos os canais estão ocupados</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: senha recusada, ou nenhum canal livre sem senha (pwd= em Arquivo ou DLL); nova tentativa em 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: senha recusada, ou nenhum canal livre sem senha (pwd= em Arquivo ou DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: o receptor está fora do ar ou sendo atualizado; nova tentativa em 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: o receptor está fora do ar ou sendo atualizado</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24618,8 +24618,28 @@ Até o arquivo voltar, a decodificação não começa.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: limite de tempo do receptor atingido (%1); nova tentativa em 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: limite de tempo do receptor atingido (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: o receptor fechou a conexão sem enviar dados, seu endereço pode estar bloqueado</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: sem conexão após %1 tentativas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: limite diário do receptor atingido (%1 min). O NBMODES para: tente amanhã, tentativas demais podem bloquear seu endereço.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>O NBMODES não tenta de novo sozinho: pressione OK em Arquivo › Fonte de recepção SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>

@@ -121,6 +121,7 @@ namespace nbm
     // IC-7610: openMs (30000)
     // voce 813: dualPol (bool, due canali per le due polarizzazioni, solo uscita I/Q), controls (mappa id -> opzione da rimettere),
     // extioSettings (file dove tenere le regolazioni della DLL; vuoto = non si tengono)
+    // voce 830: operatorRetry (bool, vale una volta): l'operatore ha confermato la sorgente, un KiwiSDR che ha rifiutato si riprova
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void holdCenter ();                         // voce 810: il centro muove la radio, non chiederlo piu'

@@ -24453,18 +24453,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: πάρα πολλοί χρήστες, όλα τα κανάλια είναι κατειλημμένα· νέα προσπάθεια σε 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: πάρα πολλοί χρήστες, όλα τα κανάλια είναι κατειλημμένα</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: ο κωδικός απορρίφθηκε ή δεν υπάρχει ελεύθερο κανάλι χωρίς κωδικό (pwd= στο Αρχείο ή DLL)· νέα προσπάθεια σε 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: ο κωδικός απορρίφθηκε ή δεν υπάρχει ελεύθερο κανάλι χωρίς κωδικό (pwd= στο Αρχείο ή DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: ο δέκτης είναι εκτός ή ενημερώνεται· νέα προσπάθεια σε 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: ο δέκτης είναι εκτός ή ενημερώνεται</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24473,8 +24473,28 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: συμπληρώθηκε το όριο χρόνου του δέκτη (%1)· νέα προσπάθεια σε 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: συμπληρώθηκε το όριο χρόνου του δέκτη (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: ο δέκτης έκλεισε τη σύνδεση χωρίς να στείλει δεδομένα, ίσως η διεύθυνσή σας έχει αποκλειστεί</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: καμία σύνδεση μετά από %1 προσπάθειες</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: συμπληρώθηκε το ημερήσιο όριο του δέκτη (%1 λεπτά). Το NBMODES σταματά: δοκιμάστε αύριο, πολλές προσπάθειες μπορεί να αποκλείσουν τη διεύθυνσή σας.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>Το NBMODES δεν ξαναδοκιμάζει μόνο του: πατήστε OK στο Αρχείο › Πηγή λήψης SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>

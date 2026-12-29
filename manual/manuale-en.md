@@ -4914,8 +4914,11 @@ from outside.
 
 **Network receivers (1.11.0): KiwiSDR and SpyServer.** They are for receiving only: transmission always stays on the
 radio and the frequency follows the radio's. `ritardo=` (in seconds; the word is Italian for «delay») compensates the
-network delay; above 2 seconds a warning appears. Errors (for example «KiwiSDR: too many users, all channels are busy;
-new attempt in 30 s») appear in red in the status bar, without windows, and NBMODES tries again every 30 seconds. In dual
+network delay; above 2 seconds a warning appears. Errors (for example «KiwiSDR: too many users, all channels are
+busy») appear in red in the status bar, without windows. If the KiwiSDR owner closes the connection (all channels busy, password,
+daily minutes used up, inactivity, excluded address) NBMODES stops and does not try again by itself: press **OK** in **File › SDR
+receive source** when you want to try again. If the network drops it tries again by itself, less and less often and at most four
+times, then it stops and says so. In dual
 listening these sources always count as a **remote receiver** (see «Dual listening»). With the KiwiSDR the
 **Calibrate…** button does not use the ppm correction. None of the three has been tested with a real server yet: tell
 IC8TEM how it goes.

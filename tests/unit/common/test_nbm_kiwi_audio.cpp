@@ -235,6 +235,8 @@ class TestNbmKiwiAudio : public QObject
   Q_OBJECT
 
 private:
+  Q_SLOT void init () {kiwi::operatorRetry ();}       // voce 830: i tentativi valgono per host:porta
+
   Q_SLOT void parseDevice ()
   {
     auto o = kiwi::parseDevice ("kiwi.example.org:8074 pwd=Segreto ritardo=1,2 comp=0 agc=0 gain=40");
@@ -437,33 +439,22 @@ private:
     QCOMPARE (server.countStarting ("SET mod"), 2);
   }
 
+  // voce 830: server pieno, un avviso e nessun altro tentativo
   Q_SLOT void serverFull ()
   {
-    int const retry = 3000;                           // margine largo: PC carico durante le compilazioni
     FakeKiwi server;
     server.mode = FakeKiwi::Busy;
     QVERIFY (server.listen ());
     KiwiIqClient kiwi;
     QStringList notices;
     kiwi.onNotice = [&] (QString const& t) {notices << t;};
-    kiwi.start (audioOptions (server.port (), {}, retry), 14074000.0);
+    kiwi.start (audioOptions (server.port (), {}, 100), 14074000.0);
     QTRY_VERIFY_WITH_TIMEOUT (!notices.isEmpty (), 5000);
     QVERIFY2 (notices.first ().contains ("busy"), qPrintable (notices.first ()));
+    QTest::qWait (1500);
+    QVERIFY (kiwi.gaveUp ());
     QCOMPARE (server.connections, 1);
-    QTest::qWait (1500);                              // prima dell'intervallo: nessun nuovo tentativo
-    QCOMPARE (server.connections, 1);
-    QTRY_COMPARE_WITH_TIMEOUT (server.connections, 2, 5000);
-    QVERIFY (!kiwi.gaveUp ());
-    QCOMPARE (notices.size (), 1);                    // stesso rifiuto: un avviso solo
-    // al massimo un tentativo per intervallo
-    QElapsedTimer t;
-    t.start ();
-    QTest::qWait (4000);
-    QVERIFY2 (server.connections <= 2 + int (t.elapsed () / retry) + 1, qPrintable (QString::number (server.connections)));
-    kiwi.stop ();
-    int const after = server.connections;
-    QTest::qWait (2000);
-    QCOMPARE (server.connections, after);             // fermato: niente piu' tentativi
+    QCOMPARE (notices.size (), 1);
   }
 
   // il server chiude dopo qualche frame: si riconnette e l'audio torna pulito (decodificatore azzerato come il

@@ -24453,18 +24453,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: बहुत अधिक उपयोगकर्ता, सभी चैनल व्यस्त; 30 s में नया प्रयास</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: बहुत अधिक उपयोगकर्ता, सभी चैनल व्यस्त</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: पासवर्ड अस्वीकृत, या बिना पासवर्ड कोई खाली चैनल नहीं (File या DLL में pwd=); 30 s में नया प्रयास</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: पासवर्ड अस्वीकृत, या बिना पासवर्ड कोई खाली चैनल नहीं (File या DLL में pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: रिसीवर बंद है या अपडेट हो रहा; 30 s में नया प्रयास</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: रिसीवर बंद है या अपडेट हो रहा</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24473,8 +24473,28 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: रिसीवर की समय सीमा पूरी (%1); 30 s में नया प्रयास</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: रिसीवर की समय सीमा पूरी (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: रिसीवर ने बिना डेटा भेजे कनेक्शन बंद किया, आपका पता शायद प्रतिबंधित है</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1 प्रयासों के बाद भी कनेक्शन नहीं</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: रिसीवर की दैनिक सीमा पूरी (%1 मिनट)। NBMODES रुकता है: कल प्रयास करें, बहुत अधिक प्रयासों से आपका पता प्रतिबंधित हो सकता है।</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES अपने आप फिर प्रयास नहीं करता: फ़ाइल › SDR रिसीव स्रोत में OK दबाएँ।</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>

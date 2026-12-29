@@ -124,6 +124,9 @@ Con un browser la causa si vedrebbe male: un WebSDR muto può voler dire tempo s
 `inactivity_ack`, toccare la sintonia per finta, ricaricare la pagina a tempo scaduto, cambiare indirizzo. A tempo scaduto si ferma e lo dice;
 riparte solo con un clic dell'operatore.
 
+**I punti 1 e 2 qui sotto hanno la correzione scritta il 29/12, da finire con la voce 832**: se chiude il gestore NBMODES si ferma e aspetta l'operatore; se cade la
+rete fa al massimo quattro collegamenti. I numeri di riga sono quelli di prima della correzione. Il testo resta com'era nello studio.
+
 **Da correggere in quello che c'è già** (visto leggendo il codice, non provato con un server vero):
 
 1. **`ip_limit` (minuti del giorno finiti) non è riconosciuto come rifiuto** (`Audio/NbmKiwiIq.cpp:216-223` e `589-596`): si resta senza dati e si riprova
@@ -201,7 +204,8 @@ browser**: il risparmio vale solo per i KiwiSDR. Il manuale deve dire di spegner
 
 Che cosa rifinire, se IC8TEM dice sì, in quest'ordine:
 
-1. **non riprovare più da soli** dopo `ip_limit` e dopo il limite d'inattività: avviso nella barra di stato e un clic per ripartire;
+1. **non riprovare più da soli** dopo `ip_limit` e dopo il limite d'inattività: avviso nella barra di stato e un clic per ripartire
+   (**scritto il 29/12, da finire con la voce 832**);
 2. dire nella barra di stato anche rete caduta e dati fermi;
 3. provare il KiwiSDR diretto con un ricevitore vero (non è mai stato fatto), **solo dopo il punto 1**;
 4. scrivere nel manuale quanto costa la compressione e lasciare la scelta all'operatore (`comp=0` pesa sulla rete del gestore);
