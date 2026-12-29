@@ -6356,6 +6356,23 @@ chiave non compare mai nei messaggi.
   è spiegata in «Chi mi sente e avviso tropo/Es».
 - La banda larga può segnalare anche le sue decodifiche (vedi «Ascolto a banda larga HF»).
 
+### LiveCQ di N6NU: le decodifiche EME sul sito
+
+[LiveCQ di N6NU](https://livecq.n6nu.org) è una pagina pubblica che mostra dal vivo chi si sta sentendo in EME.
+Accendi *Impostazioni › Segnalazione*, **Manda le decodifiche Q65 e JT65 a LiveCQ (N6NU)** (spenta di serie; non serve
+registrarsi).
+
+- **Che cosa parte**: le decodifiche in **Q65** su ogni banda e in **JT65** da 50 MHz in su. FT8, FT4 e gli altri modi non
+  partono: il sito non è fatto per quelli. Al massimo una riga per stazione in ogni periodo, più la fine del QSO.
+- **Quali dati**: il tuo nominativo e il tuo locatore, il nominativo e il locatore ricevuti, la stazione chiamata,
+  frequenza, modo, ora, dB e DT. **Sul sito li vede chiunque.**
+- **Quando no**: mai dalle registrazioni, mai le righe dubbie (con «?»), mai con `--test-mode`, e con il CAT solo dopo che
+  la radio ha dato la sua frequenza.
+- **Senza disturbare**: gli invii aspettano la fine della decodifica e della trasmissione. Senza rete non esce nessun
+  avviso: NBMODES riprova da solo sempre più di rado (da 30 secondi a 5 minuti) e lascia perdere gli spot più vecchi di 15
+  minuti. Il primo errore è scritto nel registro.
+- **MAP65 e QMAP** mandano le loro decodifiche per conto proprio, con le loro impostazioni: questa casella non le cambia.
+
 ## CALL3.TXT, locatori e utenti LoTW
 
 **File › Liste e database** contiene:

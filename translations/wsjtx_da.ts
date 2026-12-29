@@ -30961,6 +30961,14 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
         <source>Log the dial frequency (without audio)</source>
         <translation>Log dialfrekvensen (uden lyd)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sender de stationer, du dekoder i Q65 (alle bånd) og JT65 (fra 50 MHz og op), til livecq.n6nu.org, N6NU’s offentlige side med live EME-aktivitet.&lt;/p&gt;&lt;p&gt;Med hver dekodning sendes dit kaldesignal og din lokator, det modtagne kaldesignal og den modtagne lokator, den kaldte station, frekvens, mode, tid, dB og DT. Alle kan se dem på siden.&lt;/p&gt;&lt;p&gt;Intet sendes fra optagelser, eller så længe radioen ikke har oplyst sin frekvens. Afsendelsen venter, til dekodning og udsendelse er slut.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Send Q65- og JT65-dekodninger til LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

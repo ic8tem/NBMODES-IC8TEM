@@ -29406,6 +29406,14 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
         <source>Log the dial frequency (without audio)</source>
         <translation>Reģistrēt noskaņojuma frekvenci (bez audio)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sūta stacijas, ko dekodējat Q65 (visi diapazoni) un JT65 (no 50 MHz), uz livecq.n6nu.org, N6NU publisko lapu ar EME aktivitāti tiešraidē.&lt;/p&gt;&lt;p&gt;Ar katru dekodējumu tiek nosūtīts jūsu izsaukuma signāls un lokators, uztvertais izsaukuma signāls un lokators, izsauktā stacija, frekvence, režīms, laiks, dB un DT. Vietnē tos var redzēt ikviens.&lt;/p&gt;&lt;p&gt;No ierakstiem netiek sūtīts nekas, tāpat arī, kamēr radio nav paziņojis savu frekvenci. Sūtīšana gaida dekodēšanas un raidīšanas beigas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Sūtīt Q65 un JT65 dekodējumus uz LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

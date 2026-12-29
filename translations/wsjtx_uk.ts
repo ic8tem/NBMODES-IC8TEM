@@ -29576,6 +29576,14 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <source>Log the dial frequency (without audio)</source>
         <translation>Записувати частоту налаштування (без звукової)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Надсилає станції, декодовані в Q65 (усі діапазони) та JT65 (від 50 МГц і вище), на livecq.n6nu.org — відкриту сторінку N6NU з поточною активністю EME.&lt;/p&gt;&lt;p&gt;З кожним декодуванням надсилаються ваш позивний і локатор, прийняті позивний і локатор, станція, яку викликали, частота, вид зв’язку, час, dB і DT. На сайті їх бачать усі.&lt;/p&gt;&lt;p&gt;Із записів нічого не надсилається, як і доти, доки трансивер не повідомив свою частоту. Надсилання чекає завершення декодування та передачі.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Надсилати декодування Q65 і JT65 до LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -31577,6 +31577,14 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Frasi libere (come oggi, menu delle righe Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Manda le stazioni che decodifichi in Q65 (tutte le bande) e in JT65 (da 50 MHz in su) a livecq.n6nu.org, la pagina pubblica di N6NU con l’attività EME dal vivo.&lt;/p&gt;&lt;p&gt;Con ogni decodifica partono il tuo nominativo e locatore, il nominativo e il locatore ricevuti, la stazione chiamata, frequenza, modo, ora, dB e DT. Sul sito li vede chiunque.&lt;/p&gt;&lt;p&gt;Non parte nulla dalle registrazioni, né finché la radio non ha dato la sua frequenza. Gli invii aspettano la fine della decodifica e della trasmissione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Manda le decodifiche Q65 e JT65 a LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

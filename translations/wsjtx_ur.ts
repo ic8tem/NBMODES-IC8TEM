@@ -29328,6 +29328,14 @@ Right click for insert and delete options.</source>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>آزاد متن فقرے (آج کی طرح، TX لائنوں کا مینو)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپ Q65 (تمام بینڈ) اور JT65 (50 MHz اور اوپر) میں جو اسٹیشن ڈیکوڈ کرتے ہیں انہیں livecq.n6nu.org پر بھیجتا ہے، جو براہ راست EME سرگرمی دکھانے والا N6NU کا عوامی صفحہ ہے۔&lt;/p&gt;&lt;p&gt;ہر ڈیکوڈ کے ساتھ آپ کا کال سائن اور لوکیٹر، موصولہ کال سائن اور لوکیٹر، بلایا گیا اسٹیشن، فریکوئنسی، موڈ، وقت، dB اور DT بھیجے جاتے ہیں۔ سائٹ پر انہیں کوئی بھی دیکھ سکتا ہے۔&lt;/p&gt;&lt;p&gt;ریکارڈنگ سے کچھ نہیں بھیجا جاتا، اور نہ اس وقت تک جب تک ریڈیو نے اپنی فریکوئنسی نہ بتائی ہو۔ بھیجنا ڈیکوڈنگ اور ٹرانسمیشن کے ختم ہونے کا انتظار کرتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 اور JT65 ڈیکوڈ LiveCQ (N6NU) کو بھیجیں</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

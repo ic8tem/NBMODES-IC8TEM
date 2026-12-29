@@ -30977,6 +30977,14 @@ Clic derecho para opciones de insertar y borrar.</translation>
         <source>Log the dial frequency (without audio)</source>
         <translation>Registrar la frecuencia del dial (sin audio)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Envía las estaciones que decodificas en Q65 (todas las bandas) y JT65 (desde 50 MHz) a livecq.n6nu.org, la página pública de N6NU con la actividad EME en directo.&lt;/p&gt;&lt;p&gt;Con cada decodificación se envían tu indicativo y localizador, el indicativo y el localizador recibidos, la estación llamada, la frecuencia, el modo, la hora, los dB y el DT. Cualquiera puede verlos en el sitio.&lt;/p&gt;&lt;p&gt;No se envía nada de las grabaciones, ni mientras la radio no haya dado su frecuencia. Los envíos esperan al final de la decodificación y de la transmisión.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Enviar las decodificaciones Q65 y JT65 a LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

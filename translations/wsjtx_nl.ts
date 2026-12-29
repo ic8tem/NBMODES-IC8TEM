@@ -29328,6 +29328,14 @@ Rechtsklik voor opties om in te voegen en te verwijderen.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Vrije-tekstzinnen (zoals nu, menu van de Tx-regels)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stuurt de stations die u in Q65 (alle banden) en JT65 (vanaf 50 MHz) decodeert naar livecq.n6nu.org, de openbare pagina van N6NU met live EME-activiteit.&lt;/p&gt;&lt;p&gt;Bij elke decodering gaan uw roepnaam en locator, de ontvangen roepnaam en locator, het aangeroepen station, frequentie, mode, tijd, dB en DT mee. Iedereen kan ze op de site zien.&lt;/p&gt;&lt;p&gt;Uit opnamen wordt niets verstuurd, en ook niet zolang de radio zijn frequentie niet heeft doorgegeven. Het versturen wacht op het einde van het decoderen en het uitzenden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65- en JT65-decoderingen naar LiveCQ (N6NU) sturen</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

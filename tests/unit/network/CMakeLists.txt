@@ -78,6 +78,15 @@ add_executable (test_livecq_upload
 target_link_libraries (test_livecq_upload Qt5::Test Qt5::Network)
 add_test (NAME test_livecq_upload COMMAND test_livecq_upload)
 
+# voce 811: decodifiche a LiveCQ di N6NU, con un server finto su questo PC
+add_executable (test_nbm_livecq
+  test_nbm_livecq.cpp
+  ${CMAKE_SOURCE_DIR}/Network/NbmLiveCq.cpp
+  ${CMAKE_SOURCE_DIR}/Network/LiveCQUpload.cpp
+  )
+target_link_libraries (test_nbm_livecq wsjt_qt wsjt_fort_common Qt5::Test Qt5::Network)
+add_test (NAME test_nbm_livecq COMMAND test_nbm_livecq)
+
 add_executable (test_eqsl_upload test_eqsl_upload.cpp)
 target_link_libraries (test_eqsl_upload wsjt_qt Qt5::Test Qt5::Network)
 add_test (NAME test_eqsl_upload COMMAND test_eqsl_upload)

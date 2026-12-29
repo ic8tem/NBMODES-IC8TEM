@@ -29687,6 +29687,14 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
         <source>Log the dial frequency (without audio)</source>
         <translation>Ayar frekansını logla (sessiz)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65 (tüm bantlar) ve JT65 (50 MHz ve üstü) ile çözdüğünüz istasyonları, canlı EME etkinliğini gösteren N6NU’nun herkese açık sayfası livecq.n6nu.org adresine gönderir.&lt;/p&gt;&lt;p&gt;Her çözümle birlikte çağrı işaretiniz ve lokatörünüz, alınan çağrı işareti ve lokatör, çağrılan istasyon, frekans, mod, saat, dB ve DT gönderilir. Sitede bunları herkes görebilir.&lt;/p&gt;&lt;p&gt;Kayıtlardan hiçbir şey gönderilmez; telsiz frekansını bildirmediği sürece de gönderilmez. Gönderim, çözme ve yayının bitmesini bekler.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 ve JT65 çözümlerini LiveCQ’ya (N6NU) gönder</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

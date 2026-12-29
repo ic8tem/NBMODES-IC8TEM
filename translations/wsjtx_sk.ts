@@ -29331,6 +29331,14 @@ Pravým kliknutím získate možnosti vloženia a zmazania.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Frázy voľného textu (ako dnes, menu riadkov TX)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odosiela stanice, ktoré dekódujete v Q65 (všetky pásma) a JT65 (od 50 MHz vyššie), na livecq.n6nu.org, verejnú stránku N6NU so živou aktivitou EME.&lt;/p&gt;&lt;p&gt;S každým dekódovaním sa odošle vaša značka a lokátor, prijatá značka a lokátor, volaná stanica, frekvencia, mód, čas, dB a DT. Na stránke ich vidí každý.&lt;/p&gt;&lt;p&gt;Z nahrávok sa nič neodosiela, ani kým rádio neoznámi svoju frekvenciu. Odosielanie čaká na koniec dekódovania a vysielania.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Odosielať dekódovania Q65 a JT65 na LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

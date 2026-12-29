@@ -197,6 +197,7 @@
 #include "validators/LiveFrequencyValidator.hpp"
 #include "Network/MessageClient.hpp"
 #include "Network/NbmUdpId.hpp"
+#include "Network/NbmLiveCq.hpp"
 #include "Network/FoxVerifier.hpp"
 #include "Network/wsprnet.h"
 #include "signalmeter.h"
@@ -5524,6 +5525,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       {
         m_psk_Reporter.sendReport (true);
       }
+    if (m_nbmLiveCq && !m_config.livecq_upload ()) m_nbmLiveCq->clear ();   // voce 811: casella spenta, niente piu' in partenza
 
     bool const next_tci_audio = m_config.tci_audio () && m_config.is_tci ();
     bool const next_tci_tx_audio = m_config.tci_tx_audio () && m_config.is_tci ();
@@ -10697,6 +10699,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             pskPost(FST4W_post, decodeContext);
           } else {
             pskPost(decodedtext, decodeContext);
+            nbmLiveCqPost (decodedtext, decodeContext);   // voce 811
           }
         }
         if((m_mode=="JT4" or m_mode=="JT65" or m_mode=="Q65")
@@ -10911,6 +10914,26 @@ void MainWindow::pskPost (DecodedText const& decodedtext,
         showStatusMessage (tr ("PSK Reporter spot queue full; oldest spot dropped"));
       }
   }
+}
+
+// IC8TEM-Claude (29/12, voce 811, IC8TEM: «deve poter scaricare le decodifiche sul sito livecq n6nu»): Q65 e JT65 a LiveCQ, con le
+// stesse guardie degli spot di PSK Reporter: mai dai file, mai con una frequenza non vera (voce 579)
+void MainWindow::nbmLiveCqPost (DecodedText const& decodedtext, DecodeOperatingContext const& context)
+{
+  if (!m_config.livecq_upload () || context.diskData || !nbm::livecq::modeWanted (context.mode, context.periodFrequency)
+      || !nbmLineDialTrue (context)) return;
+  auto const query = nbm::livecq::spot (decodedtext, {context.mode, context.submode, context.trPeriod, context.periodFrequency,
+                                                      context.myCall, m_config.my_grid ()}, QDateTime::currentDateTimeUtc ());
+  if (query.isEmpty ()) return;
+  if (!m_nbmLiveCq)
+    {
+      m_nbmLiveCq = new nbm::livecq::Sender {http_user_agent ().toUtf8 (), [this] {return decoderBusy () || m_transmitting;}, this};
+      connect (m_nbmLiveCq, &nbm::livecq::Sender::failed, this, [] (QString const& reason, int pending) {
+          LOG_INFO ("LiveCQ: invio non riuscito (" << reason.toStdString () << "), riprovo da solo; in coda " << pending);
+        });
+      connect (m_nbmLiveCq, &nbm::livecq::Sender::recovered, this, [] {LOG_INFO ("LiveCQ: invio di nuovo a posto");});
+    }
+  m_nbmLiveCq->add (query, context.trPeriod);
 }
 
 void MainWindow::killWaveFile ()

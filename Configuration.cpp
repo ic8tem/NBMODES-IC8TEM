@@ -1517,6 +1517,7 @@ private:
   bool progressBar_red_;
   bool spot_to_psk_reporter_;
   bool psk_reporter_tcpip_;
+  bool livecq_upload_ {false};   // voce 811
   bool monitor_off_at_startup_;
   bool monitor_last_used_;
   bool log_as_RTTY_;
@@ -1772,6 +1773,7 @@ bool Configuration::psk_reporter_open () const
   return is_transceiver_online () && m_->spot_to_psk_reporter_;
 }
 bool Configuration::psk_reporter_tcpip () const {return m_->psk_reporter_tcpip_;}
+bool Configuration::livecq_upload () const {return m_->livecq_upload_;}
 bool Configuration::send_to_eqsl () const {return m_->send_to_eqsl_;}
 QString Configuration::eqsl_username () const {return m_->eqsl_username_;}
 QString Configuration::eqsl_passwd () const {return m_->eqsl_passwd_;}
@@ -3926,6 +3928,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->specOp_in_comments_check_box,
     ui_->psk_reporter_check_box,
     ui_->psk_reporter_tcpip_check_box,
+    ui_->livecq_check_box,                 // voce 811
     ui_->udp_server_line_edit,
     ui_->udp_server_port_spin_box,
     ui_->udp_interfaces_combo_box,
@@ -5255,6 +5258,7 @@ void Configuration::impl::initialize_models ()
   ui_->progress_bar_check_box->setChecked (progressBar_red_);
   ui_->psk_reporter_check_box->setChecked (spot_to_psk_reporter_);
   ui_->psk_reporter_tcpip_check_box->setChecked (psk_reporter_tcpip_);
+  ui_->livecq_check_box->setChecked (livecq_upload_);
   ui_->monitor_off_check_box->setChecked (monitor_off_at_startup_);
   ui_->monitor_last_used_check_box->setChecked (monitor_last_used_);
   ui_->log_as_RTTY_check_box->setChecked (log_as_RTTY_);
@@ -5754,6 +5758,7 @@ void Configuration::impl::read_settings ()
   monitor_last_used_ = settings_->value ("MonitorLastUsed", false).toBool ();
   spot_to_psk_reporter_ = settings_->value ("PSKReporter", false).toBool ();
   psk_reporter_tcpip_ = settings_->value ("PSKReporterTCPIP", false).toBool ();
+  livecq_upload_ = settings_->value ("LiveCQN6NU", false).toBool ();
   eqsl_username_ = settings_->value ("EQSLUser", "").toString ();
   eqsl_passwd_ = settings_->value ("EQSLPasswd", "").toString ();
   eqsl_nickname_ = settings_->value ("EQSLNick", "").toString ();
@@ -6265,6 +6270,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("MonitorLastUsed", monitor_last_used_);
   settings_->setValue ("PSKReporter", spot_to_psk_reporter_);
   settings_->setValue ("PSKReporterTCPIP", psk_reporter_tcpip_);
+  settings_->setValue ("LiveCQN6NU", livecq_upload_);
   settings_->setValue ("EQSLSend", send_to_eqsl_);
   settings_->setValue ("EQSLUser", eqsl_username_);
   settings_->setValue ("EQSLPasswd", eqsl_passwd_);
@@ -7994,6 +8000,7 @@ void Configuration::impl::accept ()
 
   spot_to_psk_reporter_ = ui_->psk_reporter_check_box->isChecked ();
   psk_reporter_tcpip_ = ui_->psk_reporter_tcpip_check_box->isChecked ();
+  livecq_upload_ = ui_->livecq_check_box->isChecked ();
   eqsl_username_ = ui_->eqsluser_edit->text ();
   eqsl_passwd_ = ui_->eqslpasswd_edit->text ();
   eqsl_nickname_ = ui_->eqslnick_edit->text ();

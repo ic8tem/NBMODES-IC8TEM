@@ -30123,6 +30123,14 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
         <source>Log the dial frequency (without audio)</source>
         <translation>Registra la freqüència del dial (sense àudio)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Envia les estacions que descodifiques en Q65 (totes les bandes) i JT65 (a partir de 50 MHz) a livecq.n6nu.org, la pàgina pública de N6NU amb l’activitat EME en directe.&lt;/p&gt;&lt;p&gt;Amb cada descodificació s’envien el teu indicatiu i locator, l’indicatiu i el locator rebuts, l’estació cridada, la freqüència, el mode, l’hora, els dB i el DT. Qualsevol els pot veure al lloc web.&lt;/p&gt;&lt;p&gt;No s’envia res dels enregistraments, ni mentre la ràdio no hagi donat la seva freqüència. Els enviaments esperen el final de la descodificació i de la transmissió.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Envia les descodificacions Q65 i JT65 a LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

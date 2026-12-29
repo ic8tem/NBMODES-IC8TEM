@@ -29718,6 +29718,14 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
         <source>Log the dial frequency (without audio)</source>
         <translation>Logi häälestussagedus (ilma helita)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Saadab jaamad, mida dekodeerid Q65-s (kõik lained) ja JT65-s (alates 50 MHz), aadressile livecq.n6nu.org, N6NU avalikule lehele, kus on näha reaalajas EME-tegevus.&lt;/p&gt;&lt;p&gt;Iga dekodeeringuga saadetakse sinu kutsung ja lokaator, vastu võetud kutsung ja lokaator, kutsutud jaam, sagedus, mood, kellaaeg, dB ja DT. Lehel näevad neid kõik.&lt;/p&gt;&lt;p&gt;Salvestistest ei saadeta midagi, samuti mitte siis, kui raadio ei ole oma sagedust andnud. Saatmine ootab dekodeerimise ja edastuse lõppu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Saada Q65 ja JT65 dekodeeringud LiveCQ-sse (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

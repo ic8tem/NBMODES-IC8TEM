@@ -29331,6 +29331,14 @@ Clic dreapta pentru opțiunile de inserare și ștergere.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Fraze de text liber (ca azi, meniul liniilor Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Trimite stațiile pe care le decodezi în Q65 (toate benzile) și JT65 (de la 50 MHz în sus) la livecq.n6nu.org, pagina publică a lui N6NU cu activitatea EME în direct.&lt;/p&gt;&lt;p&gt;Cu fiecare decodare se trimit indicativul și locatorul tău, indicativul și locatorul recepționate, stația chemată, frecvența, modul, ora, dB și DT. Pe site le poate vedea oricine.&lt;/p&gt;&lt;p&gt;Din înregistrări nu se trimite nimic, nici cât timp radioul nu și-a comunicat frecvența. Trimiterile așteaptă sfârșitul decodării și al transmisiei.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Trimite decodările Q65 și JT65 la LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

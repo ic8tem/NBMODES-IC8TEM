@@ -225,42 +225,61 @@ void MainWindow::nbmRadioGuardCheck (QString const& file)
     };
   auto buttons = [this] {return m_nbmRadioGuardBox ? m_nbmRadioGuardBox->buttons ().size () : 0;};
   constexpr Frequency good = 7074000, bad = 7044000;
+  // IC8TEM-Claude (29/12): su un PC carico la radio finta ci mette piu' di 5 s a collegarsi e i passi partivano prima. Si
+  // comincia quando sta su 7,074 da 2 secondi di fila; dopo 30 s si comincia lo stesso e la prova dice che cosa manca
+  auto const steps = [=] {
+    QTimer::singleShot (0, this, [=] {
+        check (QStringLiteral ("un cambio chiesto da NBMODES non fa scattare niente"), !m_nbmRadioGuardBox && m_operatingFrequency.rx () == good);
+        m_nbmSdrDevice = QStringLiteral ("C:/prova/ExtIO_PROVA.dll");
+        requestNominalFrequencyChange (bad, FrequencyRequestOrigin::User);   // la DLL sposta la radio
+      });
+    QTimer::singleShot (2000, this, [=] {
+        m_auto = true;
+        nbmRadioGuardAct ({nbm::RadioGuard::Kind::SdrMoved, qint64 (good), qint64 (bad)}, good);
+        check (QStringLiteral ("SDR: avviso aperto"), m_nbmRadioGuardBox && m_nbmRadioGuardBox->isVisible () && !m_nbmRadioGuardBox->isModal () && buttons () == 2);
+        check (QStringLiteral ("SDR: DLL ricordata"), m_settings->value ("NBM/Sdr/HoldCenterDlls").toStringList ().contains (QStringLiteral ("ExtIO_PROVA")));
+        check (QStringLiteral ("SDR: TX ferma"), !m_auto && !m_transmitting);
+      });
+    QTimer::singleShot (10000, this, [=] {
+        check (QStringLiteral ("SDR: radio di nuovo su 7,074"), m_operatingFrequency.rx () == good);
+        if (m_nbmRadioGuardBox) m_nbmRadioGuardBox->close ();
+      });
+    QTimer::singleShot (12000, this, [=] {
+        m_auto = true;
+        requestNominalFrequencyChange (bad, FrequencyRequestOrigin::User);
+        nbmRadioGuardAct ({nbm::RadioGuard::Kind::Alone, qint64 (good), qint64 (bad)}, good);
+        check (QStringLiteral ("da sola: avviso con le sue scelte e TX ferma"), buttons () == 4 && !m_auto);
+      });
+    QTimer::singleShot (16000, this, [=] {
+        check (QStringLiteral ("da sola: la radio non si tocca"), m_operatingFrequency.rx () == bad);
+        if (m_nbmRadioGuardBox)
+          for (auto * b : m_nbmRadioGuardBox->buttons ()) if (b->text () == tr ("Do not stop me again")) b->click ();
+      });
+    QTimer::singleShot (18000, this, [=] {
+        nbmRadioGuardAct ({nbm::RadioGuard::Kind::Alone, qint64 (good), qint64 (bad)}, good);
+        check (QStringLiteral ("da sola: scelto di non fermarsi, niente avviso"), !m_nbmRadioGuardBox);
+        check (QStringLiteral ("pacchetto scritto"), QFileInfo {m_nbmGuardZip}.size () > 0);
+        m_settings->remove ("NBM/Sdr/HoldCenterDlls");
+        QFile::remove (m_nbmGuardZip);
+        QFile out {file};
+        if (out.open (QIODevice::WriteOnly | QIODevice::Text)) out.write ((lines->join ('\n') + '\n').toUtf8 ());
+        QCoreApplication::exit (*errors ? 1 : 0);
+      });
+  };
   requestNominalFrequencyChange (good, FrequencyRequestOrigin::User);
-  QTimer::singleShot (2000, this, [=] {
-      check (QStringLiteral ("un cambio chiesto da NBMODES non fa scattare niente"), !m_nbmRadioGuardBox && m_operatingFrequency.rx () == good);
-      m_nbmSdrDevice = QStringLiteral ("C:/prova/ExtIO_PROVA.dll");
-      requestNominalFrequencyChange (bad, FrequencyRequestOrigin::User);   // la DLL sposta la radio
+  auto * poll = new QTimer {this};
+  auto ticks = std::make_shared<int> (0);
+  auto still = std::make_shared<int> (0);
+  connect (poll, &QTimer::timeout, this, [=] {
+      ++*ticks;
+      *still = m_config.is_transceiver_online () && m_operatingFrequency.rx () == good ? *still + 1 : 0;
+      if (*still < 8 && *ticks < 120)
+        {
+          if (!*still && !(*ticks % 8)) requestNominalFrequencyChange (good, FrequencyRequestOrigin::User);
+          return;
+        }
+      poll->stop ();
+      steps ();
     });
-  QTimer::singleShot (4000, this, [=] {
-      m_auto = true;
-      nbmRadioGuardAct ({nbm::RadioGuard::Kind::SdrMoved, qint64 (good), qint64 (bad)}, good);
-      check (QStringLiteral ("SDR: avviso aperto"), m_nbmRadioGuardBox && m_nbmRadioGuardBox->isVisible () && !m_nbmRadioGuardBox->isModal () && buttons () == 2);
-      check (QStringLiteral ("SDR: DLL ricordata"), m_settings->value ("NBM/Sdr/HoldCenterDlls").toStringList ().contains (QStringLiteral ("ExtIO_PROVA")));
-      check (QStringLiteral ("SDR: TX ferma"), !m_auto && !m_transmitting);
-    });
-  QTimer::singleShot (12000, this, [=] {
-      check (QStringLiteral ("SDR: radio di nuovo su 7,074"), m_operatingFrequency.rx () == good);
-      if (m_nbmRadioGuardBox) m_nbmRadioGuardBox->close ();
-    });
-  QTimer::singleShot (14000, this, [=] {
-      m_auto = true;
-      requestNominalFrequencyChange (bad, FrequencyRequestOrigin::User);
-      nbmRadioGuardAct ({nbm::RadioGuard::Kind::Alone, qint64 (good), qint64 (bad)}, good);
-      check (QStringLiteral ("da sola: avviso con le sue scelte e TX ferma"), buttons () == 4 && !m_auto);
-    });
-  QTimer::singleShot (18000, this, [=] {
-      check (QStringLiteral ("da sola: la radio non si tocca"), m_operatingFrequency.rx () == bad);
-      if (m_nbmRadioGuardBox)
-        for (auto * b : m_nbmRadioGuardBox->buttons ()) if (b->text () == tr ("Do not stop me again")) b->click ();
-    });
-  QTimer::singleShot (20000, this, [=] {
-      nbmRadioGuardAct ({nbm::RadioGuard::Kind::Alone, qint64 (good), qint64 (bad)}, good);
-      check (QStringLiteral ("da sola: scelto di non fermarsi, niente avviso"), !m_nbmRadioGuardBox);
-      check (QStringLiteral ("pacchetto scritto"), QFileInfo {m_nbmGuardZip}.size () > 0);
-      m_settings->remove ("NBM/Sdr/HoldCenterDlls");
-      QFile::remove (m_nbmGuardZip);
-      QFile out {file};
-      if (out.open (QIODevice::WriteOnly | QIODevice::Text)) out.write ((lines->join ('\n') + '\n').toUtf8 ());
-      QCoreApplication::exit (*errors ? 1 : 0);
-    });
+  poll->start (250);
 }

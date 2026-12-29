@@ -5657,6 +5657,22 @@ messages.
   hour; it is explained in «Who hears me and tropo/Es alert».
 - Wideband listening can also report its own decodes (see «HF wideband listening»).
 
+### N6NU LiveCQ: EME decodes on the web
+
+[N6NU LiveCQ](https://livecq.n6nu.org) is a public page that shows live who is being heard on EME. Turn on *Settings ›
+Reporting*, **Send Q65 and JT65 decodes to LiveCQ (N6NU)** (off by default; no registration needed).
+
+- **What is sent**: decodes in **Q65** on every band and in **JT65** from 50 MHz up. FT8, FT4 and the other modes are not
+  sent: the site is not made for them. At most one line per station in each period, plus the end of the QSO.
+- **Which data**: your callsign and locator, the callsign and locator received, the station it was calling, frequency,
+  mode, time, dB and DT. **Anyone can see them on the site.**
+- **When not**: never from recordings, never doubtful lines (with «?»), never with `--test-mode`, and with CAT control only
+  after the radio has given its frequency.
+- **Without getting in the way**: uploads wait for the end of decoding and of transmission. With no network there is no
+  warning: NBMODES tries again by itself, less and less often (from 30 seconds to 5 minutes), and drops spots older than 15
+  minutes. The first error is written in the log.
+- **MAP65 and QMAP** send their own decodes by themselves, with their own settings: this box does not change them.
+
 ## CALL3.TXT, locators and LoTW users
 
 **File › Lists and databases** contains:

@@ -28908,6 +28908,14 @@ Desni klik za vstavljanje in brisanje.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Prosta besedila (kot doslej, meni vrstic Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pošilja postaje, ki jih dekodirate v Q65 (vsi pasovi) in JT65 (od 50 MHz navzgor), na livecq.n6nu.org, javno stran N6NU z aktivnostjo EME v živo.&lt;/p&gt;&lt;p&gt;Z vsakim dekodiranjem se pošljejo vaš klicni znak in lokator, sprejeti klicni znak in lokator, klicana postaja, frekvenca, način, čas, dB in DT. Na strani jih lahko vidi vsak.&lt;/p&gt;&lt;p&gt;Iz posnetkov se ne pošlje nič, prav tako ne, dokler radio ne sporoči svoje frekvence. Pošiljanje počaka na konec dekodiranja in oddajanja.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Pošlji dekodiranja Q65 in JT65 na LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
