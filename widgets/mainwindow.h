@@ -218,6 +218,7 @@ struct QMapDecodeRecord;
 class QFocusFrame;
 class QFrame;
 class QBoxLayout;
+class QGridLayout;
 class QButtonGroup;
 
 class QProcessEnvironment;
@@ -2740,6 +2741,16 @@ private:
   void nbmV741WatchdogMenu ();
   void nbmV827Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_lotw_rimandi_*)
   void nbmV741Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_comandi_viste)
+  // IC8TEM-Claude (29/12, voce 815): i comandi di una o due viste sole, in tutte (widgets/mainwindow_v815.cpp)
+  QWidget * nbmV815Panel (QWidget * parent, int where, char const * name);
+  void nbmV815Commands (QWidget * in, QGridLayout * pairs, std::function<QWidget * (QWidget *)> const& take);
+  void nbmV815Jtdx (std::function<QWidget * (QWidget *)> const& borrow);
+  int nbmV815Extra () const;
+  bool nbmV815Forced () const;                     // «Comandi» riaperto con Fox, Pile-up o Multi Answer
+  bool nbmV815Want (bool g19, bool rule);
+  QPushButton * nbmV815CommandsButton (QWidget * parent);
+  void nbmOpenSpotMap ();
+  void nbmV815Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_comandi_ovunque)
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);

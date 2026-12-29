@@ -1597,6 +1597,16 @@ if (WSJT_ENABLE_TESTS)
       set_property (TEST test_wsjtx_lotw_rimandi_${_nbm_lang} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
   endforeach ()
+  # IC8TEM-Claude (29/12, voce 815): tutti i comandi in tutte le viste, quelli di un modo (Q65, JT65, FT4, FSK441, WSPR) solo li'
+  add_test (NAME test_wsjtx_comandi_ovunque COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-OVUNQUE)
+  set_tests_properties (test_wsjtx_comandi_ovunque PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V815_CHECK=${CMAKE_BINARY_DIR}/comandi-ovunque.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_comandi_ovunque"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 600)
+  if (WIN32)
+    set_property (TEST test_wsjtx_comandi_ovunque APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (24/12, voce 765): spot FT4 preso in FT8 e il contrario (tabella del cluster, POTA, Telnet), mai la TX nel modo sbagliato
   add_test (NAME test_wsjtx_spot_mode COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-SPOT)
   set_tests_properties (test_wsjtx_spot_mode PROPERTIES
