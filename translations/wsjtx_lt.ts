@@ -22907,6 +22907,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>QRZ Logbook API key…</source>
         <translation>QRZ Logbook API raktas…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatiškai: NBMODES pati randa tvarkyklę; Failas arba DLL gali likti tuščias)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33875,8 +33879,20 @@ Atskirai: jie patenka tik į atskirą ADIF failą, po vieną kiekvienam Multi An
         <translation>Windows nemato IC-7610 [USB 2] prievade: įjunkite radiją ir jo [USB 2] prievadą junkite tiesiogiai prie kompiuterio USB 3 prievado, be šakotuvo.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows mato IC-7610 [USB 2] prievade, bet neturi jam tvarkyklės. Išjunkite radiją, atjunkite [USB 2] kabelį, įdiekite Icom USB I/Q paketą (setup64.exe arba setup32.exe 32 bitų Windows, NBMODES aplanke drivers\icom-ic7610-usb-iq), vėl prijunkite kabelį ir įjunkite radiją.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>trūksta IC-7610 tvarkyklės: išjunkite radiją, atjunkite [USB 2] kabelį, paleiskite %1 NBMODES aplanke drivers\icom-ic7610-usb-iq ir vėl prijunkite kabelį.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>trūksta ExtIO_IC7610.dll: išjunkite radiją, paleiskite %1 NBMODES aplanke drivers\icom-ic7610-usb-iq ir įjunkite radiją.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 prijungtas, bet neduoda I/Q: uždarykite HDSDR ir visas kitas jį naudojančias programas, tada išjunkite ir įjunkite radiją.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>radijas neatsako (CAT), o nežinant jo dažnio ExtIO DLL jį perstumtų: patikrinkite radijo ryšį ir vėl atidarykite SDR šaltinį.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39955,6 +39971,10 @@ Skiriamasis skaitmuo + mano priesaga = %SO   Skiriamasis skaitmuo + jo priesaga 
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Šis imtuvas MAP65 ir QMAP per siauras: pasirinkite kitą.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatiškai)</translation>
     </message>
 </context>
 <context>

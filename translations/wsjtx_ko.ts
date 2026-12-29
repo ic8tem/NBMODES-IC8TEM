@@ -22901,6 +22901,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>QRZ Logbook API key…</source>
         <translation>QRZ Logbook API 키…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (자동: NBMODES가 드라이버를 스스로 찾습니다. 파일 또는 DLL은 비워 두어도 됩니다)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33867,8 +33871,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows가 [USB 2] 포트의 IC-7610을 인식하지 못합니다: 무전기를 켜고 [USB 2] 포트를 허브 없이 PC의 USB 3 포트에 직접 연결하십시오.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows가 [USB 2] 포트의 IC-7610을 인식하지만 드라이버가 없습니다. 무전기를 끄고 [USB 2] 케이블을 뽑은 뒤 Icom USB I/Q 패키지(NBMODES의 drivers\icom-ic7610-usb-iq 폴더의 setup64.exe, 32비트 Windows는 setup32.exe)를 설치하고, 케이블을 다시 꽂고 무전기를 켜십시오.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 드라이버가 없습니다: 무전기를 끄고 [USB 2] 케이블을 뽑은 뒤 NBMODES의 drivers\icom-ic7610-usb-iq 폴더에 있는 %1을(를) 실행하고 케이블을 다시 연결하세요.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll이 없습니다: 무전기를 끄고 NBMODES의 drivers\icom-ic7610-usb-iq 폴더에 있는 %1을(를) 실행한 뒤 무전기를 켜세요.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610이 연결되어 있지만 I/Q를 보내지 않습니다: HDSDR과 이 무전기를 쓰는 다른 프로그램을 모두 닫은 뒤 무전기를 껐다가 켜세요.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>무전기가 응답하지 않습니다(CAT). 주파수를 모르면 ExtIO DLL이 무전기의 주파수를 바꾸게 됩니다. 무전기 연결을 확인한 뒤 SDR 소스를 다시 여세요.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39868,6 +39884,10 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>이 수신기는 MAP65와 QMAP에 너무 좁습니다: 다른 것을 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (자동)</translation>
     </message>
 </context>
 <context>

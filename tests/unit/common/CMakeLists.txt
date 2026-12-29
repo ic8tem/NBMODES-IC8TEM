@@ -1079,6 +1079,7 @@ set (NBM_SDR_INPUT_SOURCES
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIoBridge.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrPlay.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrTci.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmTciIq.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAngel.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIcomD3xx.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIc7610Auto.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSoundIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrRtlTcp.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSpyServer.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSpyServer.cpp
@@ -1170,6 +1171,15 @@ if (TARGET nbm-extio64)
   add_dependencies (test_nbm_iq_out_sdr extio_finte32 extio_finta64)
   target_compile_definitions (test_nbm_iq_out_sdr PRIVATE NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
     FINTA32_DLL="${_nbm_finta}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
+  # IC8TEM-Claude (29/12, voce 833, IK0XBX): IC-7610 automatico, con la FTD3XX.dll e le DLL ExtIO finte: scelta della strada, foto
+  add_executable (test_nbm_ic7610_auto test_nbm_ic7610_auto.cpp ${NBM_SDR_INPUT_SOURCES})
+  add_dependencies (test_nbm_ic7610_auto ftd3xx_finta extio_finte32 extio_finta64 nbm-extio64)
+  target_compile_definitions (test_nbm_ic7610_auto PRIVATE FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>"
+    NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}" FINTA32_DLL="${_nbm_finta}")
+  target_include_directories (test_nbm_ic7610_auto PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries (test_nbm_ic7610_auto wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
+  add_test (NAME test_nbm_ic7610_auto COMMAND test_nbm_ic7610_auto)
+  set_tests_properties (test_nbm_ic7610_auto PROPERTIES TIMEOUT 300)
   # IC8TEM-Claude (22/12, voce 707): aprire e chiudere un ricevitore lento non ferma il thread dell'audio. Misura dei tempi: da sola
   add_executable (test_nbm_sdr_no_gap test_nbm_sdr_no_gap.cpp ${NBM_SDR_INPUT_SOURCES})
   add_dependencies (test_nbm_sdr_no_gap sdrplay_finta ftd3xx_finta extio_finte32 extio_finta64)

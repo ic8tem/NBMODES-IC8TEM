@@ -15,6 +15,7 @@
 #include <QList>
 #include <QString>
 #include <QStringList>
+#include <QSysInfo>
 #include <QtGlobal>
 #include <functional>
 
@@ -141,14 +142,15 @@ namespace nbm
 
     // cartelle sotto root (fino a depth livelli) che contengono FTD3XX.dll; nameFilters limita il primo livello
     // (es. «Icom*», «FTDI*», «ftdibus3*»): il DriverStore ha centinaia di cartelle e non si scende in tutte
-    inline QStringList dirsWithDll (QString const& root, QStringList const& nameFilters, int depth)
+    inline QStringList dirsWithDll (QString const& root, QStringList const& nameFilters, int depth,
+                                    QString const& dll = QStringLiteral ("FTD3XX.dll"))
     {
       QStringList out;
       QDir const base {root};
       if (root.trimmed ().isEmpty () || !base.exists ()) return out;
       auto const first = base.entryList (nameFilters, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
       std::function<void (QString const&, int)> walk = [&] (QString const& dir, int left) {
-          if (QFileInfo::exists (dir + QStringLiteral ("/FTD3XX.dll"))) out << dir;
+          if (QFileInfo::exists (dir + QLatin1Char ('/') + dll)) out << dir;
           if (left <= 0) return;
           for (auto const& s : QDir {dir}.entryList (QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
             walk (dir + QLatin1Char ('/') + s, left - 1);
@@ -230,13 +232,21 @@ namespace nbm
       return QStringLiteral ("IC-7610 diretto: porta [USB 2] (USB 0c26:0029): %1%2").arg (e, services.isEmpty () ? QString {} : QStringLiteral (" [%1]").arg (services));
     }
 
+    // il programma di Icom adatto a questo Windows, non a NBMODES: quello a 32 bit gira anche su Windows a 64
+    inline QString icomSetup ()
+    {
+      return QSysInfo::currentCpuArchitecture () == QLatin1String ("i386") ? QStringLiteral ("setup32.exe") : QStringLiteral ("setup64.exe");
+    }
+
     // messaggio per l'operatore quando la DLL c'e' ma non elenca nessun dispositivo
+    // IC8TEM-Claude (29/12, voce 833, foto di IK0XBX): quello del driver mancante era lungo e nel riquadro usciva tagliato
     inline QString noDeviceMessage (UsbDriver d)
     {
       if (d == UsbDriver::NotSeen)
         return QCoreApplication::translate ("nbm::SdrAudioInput", "Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.");
       if (d == UsbDriver::NoDriver)
-        return QCoreApplication::translate ("nbm::SdrAudioInput", "Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.");
+        return QCoreApplication::translate ("nbm::SdrAudioInput", "the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.")
+          .arg (icomSetup ());
       return QCoreApplication::translate ("nbm::SdrAudioInput", "no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?");
     }
 

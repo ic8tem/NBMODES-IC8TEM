@@ -131,7 +131,12 @@ private Q_SLOTS:
     QCOMPARE (antennas->count (), 5);
     pick (antennas, int (IqChoice::Second));
     QVERIFY (d.choice ().sdrConfig (s)["dualPol"].toBool ());
-    pick (source, "ic7610");                  // solo da NBMODES, che ne legge la frequenza
+#if defined (Q_OS_WIN)
+    pick (source, "ic7610auto");              // voce 833
+#else
+    pick (source, "ic7610");
+#endif
+                  // solo da NBMODES, che ne legge la frequenza
     QVERIFY (!part<QPushButton> (d, "nbmStart")->isEnabled ());
   }
 

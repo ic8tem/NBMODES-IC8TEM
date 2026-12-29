@@ -22901,6 +22901,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>QRZ Logbook API key…</source>
         <translation>คีย์ API ของ QRZ Logbook…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (อัตโนมัติ: NBMODES หาไดรเวอร์เอง ช่องไฟล์หรือ DLL เว้นว่างได้)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33867,8 +33871,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows ไม่เห็น IC-7610 ที่พอร์ต [USB 2]: เปิดวิทยุและต่อพอร์ต [USB 2] ตรงเข้าพอร์ต USB 3 ของ PC ไม่ผ่านฮับ</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows เห็น IC-7610 ที่พอร์ต [USB 2] แต่ไม่มีไดรเวอร์ ปิดวิทยุ ถอดสาย [USB 2] ติดตั้งแพ็กเกจ Icom USB I/Q (setup64.exe หรือ setup32.exe บน Windows 32 บิต ในโฟลเดอร์ drivers\icom-ic7610-usb-iq ของ NBMODES) เสียบสายใหม่แล้วเปิดวิทยุ</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>ไม่มีไดรเวอร์ของ IC-7610: ปิดวิทยุ ถอดสาย [USB 2] เรียกใช้ %1 ในโฟลเดอร์ drivers\icom-ic7610-usb-iq ของ NBMODES แล้วต่อสายอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ไม่มี ExtIO_IC7610.dll: ปิดวิทยุ เรียกใช้ %1 ในโฟลเดอร์ drivers\icom-ic7610-usb-iq ของ NBMODES แล้วเปิดวิทยุ</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 ต่ออยู่แต่ไม่ส่ง I/Q: ปิด HDSDR และโปรแกรมอื่นทุกตัวที่ใช้วิทยุนี้ แล้วปิดและเปิดวิทยุใหม่</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>วิทยุไม่ตอบ (CAT) และหากไม่ทราบความถี่ DLL ExtIO จะทำให้ความถี่เลื่อน: ตรวจการเชื่อมต่อของวิทยุ แล้วเปิดแหล่ง SDR อีกครั้ง</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39943,6 +39959,10 @@ QRG สุ่ม = %QRG   เลขลำดับ = %N
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>ตัวรับนี้แคบเกินไปสำหรับ MAP65 และ QMAP: เลือกตัวอื่น</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (อัตโนมัติ)</translation>
     </message>
 </context>
 <context>

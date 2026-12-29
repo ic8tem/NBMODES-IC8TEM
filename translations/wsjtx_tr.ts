@@ -23027,6 +23027,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>QRZ Logbook API key…</source>
         <translation>QRZ Logbook API anahtarı…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (otomatik: NBMODES sürücüyü kendisi bulur; Dosya veya DLL boş kalabilir)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -34160,8 +34164,20 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
         <translation>Windows, IC-7610&apos;u [USB 2] portunda görmüyor: telsizi açın ve [USB 2] portunu, çoklayıcı kullanmadan doğrudan PC&apos;nin bir USB 3 portuna bağlayın.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows, IC-7610&apos;u [USB 2] portunda görüyor ancak sürücüsü yok. Telsizi kapatın, [USB 2] kablosunu çıkarın, Icom USB I/Q paketini kurun (NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki setup64.exe veya 32 bit Windows&apos;ta setup32.exe), kabloyu yeniden takın ve telsizi açın.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 sürücüsü eksik: telsizi kapatın, [USB 2] kablosunu çıkarın, NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki %1 dosyasını çalıştırın, sonra kabloyu yeniden takın.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll eksik: telsizi kapatın, NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki %1 dosyasını çalıştırın, sonra telsizi açın.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 bağlı ama I/Q vermiyor: HDSDR&apos;yi ve onu kullanan diğer programları kapatın, sonra telsizi kapatıp açın.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>telsiz yanıt vermiyor (CAT) ve frekansı bilinmeden ExtIO DLL onu kaydırırdı: telsizin bağlantısını kontrol edin, sonra SDR kaynağını yeniden açın.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -41940,6 +41956,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Bu alıcı MAP65 ve QMAP için çok dar: başkasını seçin.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (otomatik)</translation>
     </message>
 </context>
 <context>

@@ -22904,6 +22904,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>QRZ Logbook API key…</source>
         <translation>מפתח API של QRZ Logbook…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (אוטומטי: NBMODES מוצא לבד את מנהל ההתקן; אפשר להשאיר את «קובץ או DLL» ריק)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33871,8 +33875,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows לא רואה את IC-7610 ביציאת [USB 2]: הדלק את הרדיו וחבר את יציאת [USB 2] שלו ישירות ליציאת USB 3 במחשב, בלי רכזת.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows רואה את IC-7610 ביציאת [USB 2] אך אין לו מנהל התקן עבורו. כבה את הרדיו, נתק את כבל [USB 2], התקן את חבילת Icom USB I/Q (‏setup64.exe, או setup32.exe ב-Windows 32 סיביות, בתיקייה drivers\icom-ic7610-usb-iq של NBMODES), חבר את הכבל שוב והדלק את הרדיו.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>מנהל ההתקן של IC-7610 חסר: כבה את הרדיו, נתק את כבל [USB 2], הפעל את %1 מהתיקייה drivers\icom-ic7610-usb-iq של NBMODES, ואז חבר את הכבל שוב.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>הקובץ ExtIO_IC7610.dll חסר: כבה את הרדיו, הפעל את %1 מהתיקייה drivers\icom-ic7610-usb-iq של NBMODES, ואז הדלק את הרדיו.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>ה-IC-7610 מחובר אך אינו נותן I/Q: סגור את HDSDR וכל תוכנה אחרת שמשתמשת בו, ואז כבה והדלק את הרדיו.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>הרדיו אינו עונה (CAT), ובלי התדר שלו ה-DLL של ExtIO היה מזיז אותו: בדוק את חיבור הרדיו, ואז פתח שוב את מקור ה-SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39874,6 +39890,10 @@ QRG אקראי = %QRG   מספר סידורי = %N
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>מקלט זה צר מדי ל-MAP65 ול-QMAP: בחר אחר.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (אוטומטי)</translation>
     </message>
 </context>
 <context>

@@ -8,6 +8,7 @@
 #include "ui_mainwindow.h"
 #include "Configuration.hpp"
 #include "Logger.hpp"
+#include "Audio/NbmIc7610Auto.hpp"
 #include "Audio/NbmIqSources.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "NbmIqReceivers.hpp"
@@ -76,7 +77,9 @@ void MainWindow::nbmWideSdrConfig (QVariantMap& c)
   s.reception = (c["enabled"].toBool () && !m_tci_audio) || c["ch2Enabled"].toBool ();
   if (s.reception) s.sourceLoHz = c["loOffsetHz"].toDouble ();   // quello che usa davvero, anche con l'LNB del QO-100
   s.map65 = c["iqOut"].toBool () && c["iqOutCenterHz"].toDouble () > 0;
-  auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
+  // con la voce 833 «IC-7610 diretto» col file della DLL ExtIO diventa automatico, e c lo dice gia'
+  auto const backend = nbm::ic7610::effectiveBackend (m_settings->value ("NBM/Sdr/Backend", "file").toString (),
+                                                      m_settings->value ("NBM/Sdr/Device").toString ());
   auto const device = nbm::iqreceivers::deviceFor (backend, m_settings->value ("NBM/Sdr/Device").toString (), c["rate"].toInt ());
   // i percorsi delle DLL si scrivono anche a mano: C:/x.dll e c:/X.DLL sono la stessa
   auto const plain = [] (QString const& d) {return QDir::cleanPath (QDir::fromNativeSeparators (d.trimmed ())).toLower ();};
@@ -87,7 +90,7 @@ void MainWindow::nbmWideSdrConfig (QVariantMap& c)
   if (nbm::SdrAudioInput::iqOutOnTheIf (c)) s.map65SameReceiver = false;
   s.map65LoHz = c.value ("iqOutLoHz", c["loOffsetHz"]).toDouble ();
   m_nbmWideNow = s;
-  m_nbmWideNow.dialCentred = m_nbmSdrBackend == QLatin1String ("ic7610");
+  m_nbmWideNow.dialCentred = m_nbmSdrBackend.startsWith (QLatin1String ("ic7610"));   // anche l'automatica (voce 833)
   m_nbmWideNow.radioCentred = nbmWideCentre () == CentreByIc7610;
   m_nbmWideNow.radioHz = nbmRigDialTrue () ? double (m_operatingFrequency.rx ()) : 0.0;
   if (!s.map65) m_nbmWideIqSending = false;

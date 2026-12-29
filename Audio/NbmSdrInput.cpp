@@ -3,6 +3,7 @@
 #include "Audio/NbmSdrCal.hpp"
 #include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmIqOut.hpp"
+#include "Audio/NbmIc7610Auto.hpp"
 #include "Audio/NbmIqSources.hpp"
 #include "Audio/NbmKiwiIq.hpp"
 #include "Audio/NbmRadioCenter.hpp"
@@ -150,6 +151,7 @@ namespace nbm
   std::unique_ptr<IqBackend> makeSdrplayBackend ();
   std::unique_ptr<IqBackend> makeTciIqBackend ();
   std::unique_ptr<IqBackend> makeIcomD3xxBackend ();
+  std::unique_ptr<IqBackend> makeIc7610AutoBackend ();   // voce 833
   std::unique_ptr<IqBackend> makeSoundIqBackend ();
   std::unique_ptr<IqBackend> makeRtlTcpBackend ();      // IC8TEM-Claude (5/12, S4)
   std::unique_ptr<IqBackend> makeSpyServerBackend ();   // IC8TEM-Claude (16/12, voce 44b S7)
@@ -174,6 +176,7 @@ namespace nbm
     if (name == "sdrplay") return makeSdrplayBackend ();
     if (name == "tci") return makeTciIqBackend ();
     if (name == "ic7610") return makeIcomD3xxBackend ();
+    if (name == "ic7610auto") return makeIc7610AutoBackend ();
     if (name == "soundiq") return makeSoundIqBackend ();
     if (name == "sdrangel") return makeSdrAngelBackend ();
     if (name == "rtl_tcp") return makeRtlTcpBackend ();
@@ -225,7 +228,7 @@ namespace nbm
   bool SdrAudioInput::iqOutOnTheIf (QVariantMap const& c)
   {
     auto const name = c.value ("backend").toString ();
-    return c.value ("iqOut").toBool () && c.value ("iqOutIfHz").toDouble () > 0 && name != QLatin1String ("ic7610") && name != QLatin1String ("tci")
+    return c.value ("iqOut").toBool () && c.value ("iqOutIfHz").toDouble () > 0 && !name.startsWith (QLatin1String ("ic7610")) && name != QLatin1String ("tci")
       && !(name == QLatin1String ("extio") && (c.value ("extioHoldCenter").toBool ()
                                                || extioCenterIsRadio (QFileInfo {c.value ("device").toString ()}.completeBaseName ())));
   }
@@ -249,6 +252,7 @@ namespace nbm
   void SdrAudioInput::setConfig (QVariantMap config)
   {
     if (config.take ("operatorRetry").toBool ()) kiwi::operatorRetry ();   // voce 830
+    config["backend"] = ic7610::effectiveBackend (config.value ("backend").toString (), config.value ("device").toString ());   // voce 833
     onlyTheIf (config);
     auto const key = [] (QVariantMap const& c) {
         return QStringList {c.value ("enabled").toString (), c.value ("backend").toString (),
@@ -272,6 +276,7 @@ namespace nbm
                             c.value ("tciControl").toString (), c.value ("tciControlRx").toString ()}.join ('|');
       };
     bool const engineChanged = engine (config) != engine (config_);
+    if (config.take ("retry").toBool () || changed || engineChanged) gaveUp_ = false;   // voce 833
     // IC8TEM-Claude (22/12, voce 565): quello che un motore legge solo quando si apre: il campionamento chiesto alla DLL ExtIO, il
     // centro della scheda audio I/Q (non si sintonizza da qui), il guadagno dell'SDRplay. La finestra della DLL invece si apre e
     // si chiude mentre va
@@ -302,7 +307,7 @@ namespace nbm
     // voce 565: un motore fermo da solo (la DLL ExtIO e' andata in errore, tentativi finiti) si riapre anche con la sorgente
     // audio partita. Se la ricezione principale viene dalla scheda audio si riapre solo l'SDR
     bool const again = backend_ && (openAgain || backend_->stopped ());
-    bool const missing = !backend_ && iqOnlyNeeded (); // non si era aperto: una configurazione, anche uguale, lo riprova
+    bool const missing = !backend_ && !gaveUp_ && iqOnlyNeeded (); // non si era aperto: una configurazione, anche uguale, lo riprova
     if (changed || engineChanged || openAgain) failMs_ = 0;      // un ricevitore o un uso diverso si prova subito
     bool const wasSuspended = suspended_;              // voce 565: a Monitor spento non si riaccende la ricezione
     // la sorgente audio e' gia' partita (scheda o SDR): se cambia il motore la si riavvia
@@ -345,7 +350,7 @@ namespace nbm
     // IC8TEM-Claude (11/12, revisione voce 13): setConfig ha appena provato ad aprire lo stesso motore e non c'e'
     // riuscito: un secondo tentativo subito darebbe solo un secondo messaggio d'errore
     if (!backend_ && QDateTime::currentMSecsSinceEpoch () - failMs_ < 2000) return;
-    if (sdrMain_ || backend_ || !iqOnlyNeeded ()) return;
+    if (sdrMain_ || backend_ || gaveUp_ || !iqOnlyNeeded ()) return;
     startSdr (nullptr, false);
   }
 
@@ -356,6 +361,21 @@ namespace nbm
     if (tx_ && !on) txEndMs_ = QDateTime::currentMSecsSinceEpoch ();   // voce 392: coda della pausa in TX
     tx_ = on;
     if (backend_) backend_->setTransmitting (on);
+  }
+
+  // IC8TEM-Claude (29/12, voce 833): un CAT che va e viene non deve riaprire l'SDR ogni volta
+  void SdrAudioInput::setRadioKnown (bool on)
+  {
+    config_["radioKnown"] = on;
+    if (!on || !waitsCat_ || backend_ || sdrMain_ || !iqOnlyNeeded ()) return;
+    LOG_INFO ("SDR: la radio adesso risponde, riprovo l'IC-7610");
+    bool const wasSuspended = suspended_;
+    startSdr (nullptr, false);
+    if (lastSink_ && wasSuspended)
+      {
+        QMutexLocker lock {&mutex_};
+        suspended_ = true;
+      }
   }
 
   void SdrAudioInput::setRadioShift (double hz, double stationHz)
@@ -672,7 +692,7 @@ namespace nbm
         }
         // popup 7: ricezione principale dalla radio, l'SDR solo per il secondo canale. Voce 565: se non si e' aperto non ci si
         // riprova a ogni giro della scheda; l'operatore lo riprova dalla sua finestra (setConfig)
-        if (!goesOn && iqOnlyNeeded () && QDateTime::currentMSecsSinceEpoch () - failMs_ > 60000) startSdr (nullptr, false);
+        if (!goesOn && !gaveUp_ && iqOnlyNeeded () && QDateTime::currentMSecsSinceEpoch () - failMs_ > 60000) startSdr (nullptr, false);
         return;
       }
     card_->stop ();
@@ -695,8 +715,11 @@ namespace nbm
   {
     sink_ = nullptr;
     failMs_ = QDateTime::currentMSecsSinceEpoch ();
+    gaveUp_ = name == ic7610::autoKey ();
+    waitsCat_ = gaveUp_ && !config_.value ("radioKnown").toBool ();
     LOG_ERROR ("SDR: apertura " << name << " non riuscita: " << why);
-    Q_EMIT sdrError (tr ("SDR source \"%1\": %2").arg (name, why));   // voce 381: non e' la scheda audio
+    // voce 381: non e' la scheda audio
+    Q_EMIT sdrError (tr ("SDR source \"%1\": %2").arg (name == ic7610::autoKey () ? QStringLiteral ("IC-7610") : name, why));
   }
 
   // nel thread del motore; y = secondo canale, preso negli stessi istanti (voce 813)
@@ -749,6 +772,7 @@ namespace nbm
   {
     stopSdr ();
     sdrMain_ = main;
+    gaveUp_ = waitsCat_ = false;
     quint64 const opening = ++openings_;
     auto const name = config_.value ("backend", "file").toString ();
     backend_ = makeIqBackend (name);
@@ -796,6 +820,9 @@ namespace nbm
     backend_->onRateChanged = [this] (double) {rebuildForRate ();};
     // voce 810. Anche sulla IF (voce 821): se la radio ci va davvero, quella DLL comanda la radio
     backend_->onCenterAsked = [this] (double hz) {Q_EMIT centerAsked (hz);};
+    if (name == ic7610::autoKey ()) backend_->radioCentre = [this] {   // voce 833
+        return config_.value ("radioKnown").toBool () ? radioStartCenter (0, dialRf_, radioShift_, startLo ()) : 0;
+      };
     backend_->onControls = [this] (IqControls const& list) {   // voce 813
         controls_ = list;
         tellControls ();
@@ -842,8 +869,7 @@ namespace nbm
                                             || extioCenterIsRadio (QFileInfo {config.value ("device").toString ()}.completeBaseName ())))
       // voce 829: aperta solo per la banda larga vale l'oscillatore della sua linguetta
       config["centerHz"] = radioStartCenter (config.value ("centerHz").toDouble (), dialRf_, radioShift_,
-                                             config.value (!main && !config.value ("ch2Enabled").toBool () && config.contains ("wideLoHz")
-                                                           ? "wideLoHz" : "loOffsetHz").toDouble ());
+                                             startLo ());
     if (!backend_->open (config, &err))
       {
         stopSide ();
@@ -1195,7 +1221,7 @@ namespace nbm
         if (perSec > 0 || tx_) iqSeenMs_ = now;        // in TX il SunSDR puo' fermare l'I/Q: non e' un guasto
       }
     Q_EMIT sdrStats (backend_->label (), backend_->sampleRate (), backend_->centerHz () + lo (), backend_->centerKnown (),
-                     perSec, health_, healthDetail_, backend_->opening () ? 0 : now - openMs_, sdrMain_, tx_);
+                     perSec, health_, healthDetail_, backend_->opening () && !health_ ? 0 : now - openMs_, sdrMain_, tx_);
     // voce 565: stato dell'uscita I/Q; un ricevitore aperto che non manda niente non e' «in funzione»
     if (dt >= 500 || iqOutSent_ == IqOutOff)
       {
@@ -1463,6 +1489,12 @@ namespace nbm
     return config_.value ("loOffsetHz").toDouble () + (qoOn_ ? qoDrift_ : 0.0);
   }
 
+  // Oscillatore con cui si apre una DLL che porta la radio dove le si dice (voci 806, 829 e 833): sbagliato, la sposterebbe
+  double SdrAudioInput::startLo () const
+  {
+    return config_.value (!sdrMain_ && !config_.value ("ch2Enabled").toBool () && config_.contains ("wideLoHz") ? "wideLoHz" : "loOffsetHz").toDouble ();
+  }
+
   // IC8TEM-Claude (29/12, voce 829, IK0NHT: «non deve poter confondere eventuale ascolto con transverter»): la linguetta HF ha
   // sempre 0, quella VHF il suo. Con quello della ricezione i canali HF finivano 116 MHz piu' in la' e non si sentiva niente
   double SdrAudioInput::wideLo () const
@@ -1514,7 +1546,7 @@ namespace nbm
     double const p = config_.value ("ppm", 0.0).toDouble ();
     if (p == 0.0 || qoOn_) return 0.0;
     auto const b = config_.value ("backend").toString ();
-    if (b == "ic7610" || b == "tci") return 0.0;
+    if (b == "tci" || b.startsWith ("ic7610")) return 0.0;
     if (b.startsWith ("kiwisdr")) return 0.0;  // voce 44b: il KiwiSDR e' tenuto in passo dal GPS (si corregge da se')
     if (b == "rtl_tcp" && config_.value ("device").toString ().contains ("ppm=", Qt::CaseInsensitive)) return 0.0;
     return qBound (-500.0, p, 500.0);

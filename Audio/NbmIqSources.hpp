@@ -26,7 +26,15 @@ namespace nbm
 #if defined (Q_OS_WIN)
       n << "extio";
 #endif
-      n << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel" << "rtl_tcp" << "spyserver" << "kiwisdr" << "kiwisdr-audio"
+      n << "sdrplay" << "tci"
+        // IC8TEM-Claude (29/12, voce 833, IK0XBX: «crea un ibrido di funzionamento»): su Windows una scelta sola per l'IC-7610. Chi
+        // ha salvato «ic7610» se lo ritrova: lo aggiungono le finestre
+#if defined (Q_OS_WIN)
+        << "ic7610auto"
+#else
+        << "ic7610"
+#endif
+        << "soundiq" << "sdrangel" << "rtl_tcp" << "spyserver" << "kiwisdr" << "kiwisdr-audio"
         << "rtlsdr" << "airspy" << "airspyhf" << "hackrf" << "soapy" << "hpsdr";   // voce 813: in fondo
       return n;
     }
@@ -39,6 +47,7 @@ namespace nbm
       static Source const sources[] {
         {"file", QT_TRANSLATE_NOOP ("MainWindow", "I/Q WAV file (I left, Q right)")},
         {"extio", QT_TRANSLATE_NOOP ("MainWindow", "ExtIO DLL (32 or 64 bit)")},
+        {"ic7610auto", QT_TRANSLATE_NOOP ("MainWindow", "IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)")},
         // IC8TEM-Claude (19/12, voce 537, IK0NHT): la DLL va della stessa larghezza del programma; File o DLL = file o cartella
         {"ic7610", QT_TRANSLATE_NOOP ("MainWindow", "IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)")},
         {"soundiq", QT_TRANSLATE_NOOP ("MainWindow", "I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)")},

@@ -25,6 +25,7 @@
 #include <QVBoxLayout>
 #include <algorithm>
 #include <utility>
+#include "Audio/NbmIc7610Auto.hpp"
 #include "Audio/NbmIqNeeds.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmIfTapRow.hpp"
@@ -78,8 +79,11 @@ namespace nbm
     auto const backend = s.value ("NBM/Map65/Backend").toString ();
     // l'I/Q dell'IC-7610 e' centrato dov'e' la radio, e lo dice solo il CAT. Finche' non risponde non si manda niente: MAP65
     // segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (regola della voce 579)
+    // voce 833: anche con la scelta automatica, e col file dell'altra strada
+    auto const inUse = backend.isEmpty () ? s.value ("NBM/Sdr/Backend").toString () : backend;
     c["iqOutWait"] = on && !radioKnown
-      && (backend.isEmpty () ? s.value ("NBM/Sdr/Backend").toString () : backend) == QLatin1String ("ic7610");
+      && ic7610::effectiveBackend (inUse, s.value (backend.isEmpty () ? QStringLiteral ("NBM/Sdr/Device") : "NBM/Map65/Device/" + backend).toString ())
+           .startsWith (QLatin1String ("ic7610"));
     if (!on || backend.isEmpty ()) return c;             // vuoto: uscita accesa nella 1.12, col ricevitore di NBM/Sdr/*
     double const lo = s.value ("NBM/Map65/LoMHz").toDouble () * 1e6;
     int const rate = s.value ("NBM/Map65/Rate", 192000).toInt ();
@@ -569,7 +573,8 @@ namespace nbm
     device_->setPlaceholderText (QCoreApplication::translate ("nbm::Map65Window", r.hint));
     for (auto * w : {static_cast<QWidget *> (deviceLabel_), static_cast<QWidget *> (device_)}) w->setVisible (r.device != Device::None);
     browse_->setVisible (file);
-    dllWindow_->setVisible (backend_ == QLatin1String ("extio"));
+    bool const dll = backend_ == QLatin1String ("extio") || backend_ == ic7610::autoKey ();   // voce 833
+    dllWindow_->setVisible (dll);
     host_->setVisible (computer_->currentIndex ());
     // voce 821: con la IF il centro e' dov'e' la radio
     auto const tap = tap_->choice ();
@@ -685,7 +690,7 @@ namespace nbm
     if (last_.state == SdrAudioInput::IqOutOff && env_.transmitting && env_.transmitting ())
       return say (wait, tr ("NBMODES is transmitting: the receiver opens as soon as it ends."));
     double const lo = lo_->value () * 1e6;
-    bool const icom = backend_ == QLatin1String ("ic7610"), follows = icom || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
+    bool const icom = ic7610::effectiveBackend (backend_, device_->text ()).startsWith (QLatin1String ("ic7610")), follows = icom || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
     if (icom && env_.radioKnown && !env_.radioKnown ())   // iqOutWait in sdrConfig
       return say (bad, tr ("The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP."));
     // radio «None»: l'I/Q dell'IC-7610 parte, ma il centro e' solo la frequenza scritta in NBMODES

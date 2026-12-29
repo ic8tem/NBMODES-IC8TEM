@@ -23033,6 +23033,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>QRZ Logbook API key…</source>
         <translation>QRZ Logbooki API-võti…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automaatne: NBMODES leiab draiveri ise; Fail või DLL võib jääda tühjaks)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -34192,8 +34196,20 @@ Eraldi: need lähevad ainult oma ADIF-faili, üks iga Multi Answeri seansi kohta
         <translation>Windows ei näe IC-7610 pordis [USB 2]: lülita raadio sisse ja ühenda selle port [USB 2] otse PC USB 3 porti, ilma jaoturita.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows näeb IC-7610 pordis [USB 2], kuid sellel pole draiverit. Lülita raadio välja, ühenda [USB 2] kaabel lahti, paigalda Icomi USB I/Q pakett (setup64.exe või 32-bitises Windowsis setup32.exe, NBMODES-i kaustas drivers\icom-ic7610-usb-iq), ühenda kaabel uuesti ja lülita raadio sisse.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 draiver puudub: lülitage raadio välja, ühendage [USB 2] kaabel lahti, käivitage %1 NBMODES-i kaustas drivers\icom-ic7610-usb-iq ja ühendage kaabel uuesti.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll puudub: lülitage raadio välja, käivitage %1 NBMODES-i kaustas drivers\icom-ic7610-usb-iq ja lülitage raadio sisse.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 on ühendatud, kuid ei anna I/Q-d: sulgege HDSDR ja kõik teised programmid, mis seda kasutavad, seejärel lülitage raadio välja ja uuesti sisse.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>raadio ei vasta (CAT) ja ilma selle sageduseta nihutaks ExtIO DLL seda: kontrollige raadio ühendust ja avage SDR-allikas uuesti.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -41975,6 +41991,10 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>See vastuvõtja on MAP65 ja QMAP-i jaoks liiga kitsas: vali teine.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automaatne)</translation>
     </message>
 </context>
 <context>

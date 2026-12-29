@@ -23468,6 +23468,10 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>QRZ Logbook API key…</source>
         <translation>QRZ-Logbook-API-Schlüssel…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatisch: NBMODES findet den Treiber selbst; Datei oder DLL kann leer bleiben)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -34634,8 +34638,20 @@ Getrennt: Sie gehen nur in eine eigene ADIF-Datei, eine pro Multi-Answer-Sitzung
         <translation>Windows sieht den IC-7610 am Port [USB 2] nicht: das Funkgerät einschalten und seinen Port [USB 2] direkt mit einem USB-3-Port des PC verbinden, ohne Hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows sieht den IC-7610 am Port [USB 2], hat aber keinen Treiber dafür. Das Funkgerät ausschalten, das Kabel [USB 2] abziehen, das USB-I/Q-Paket von Icom installieren (setup64.exe, oder setup32.exe bei 32-Bit-Windows, im Ordner drivers\icom-ic7610-usb-iq von NBMODES), das Kabel wieder anschließen und das Funkgerät einschalten.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>der Treiber des IC-7610 fehlt: Funkgerät ausschalten, das Kabel [USB 2] abziehen, %1 im Ordner drivers\icom-ic7610-usb-iq von NBMODES starten, dann das Kabel wieder anschließen.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll fehlt: Funkgerät ausschalten, %1 im Ordner drivers\icom-ic7610-usb-iq von NBMODES starten, dann das Funkgerät einschalten.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>der IC-7610 ist angeschlossen, liefert aber kein I/Q: HDSDR und jedes andere Programm schließen, das ihn benutzt, dann das Funkgerät aus- und wieder einschalten.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>das Funkgerät antwortet nicht (CAT), und ohne seine Frequenz würde die ExtIO-DLL es verstellen: Verbindung des Funkgeräts prüfen, dann die SDR-Quelle erneut öffnen.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -42416,6 +42432,10 @@ Importieren: Ihre QSOs werden einmalig ohne Duplikate ins NBMODES-Log kopiert.</
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Dieser Empfänger ist zu schmal für MAP65 und QMAP: Wählen Sie einen anderen.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatisch)</translation>
     </message>
 </context>
 <context>

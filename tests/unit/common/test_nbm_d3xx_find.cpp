@@ -272,8 +272,8 @@ private slots:
     QVERIFY (noDeviceMessage (UsbDriver::NotSeen).startsWith ("Windows does not see"));
     auto const noDriver = noDeviceMessage (UsbDriver::NoDriver);
     // guida Icom: radio spenta e cavo staccato finche' il driver non e' installato
-    QVERIFY (noDriver.contains ("icom-ic7610-usb-iq") && noDriver.contains ("setup64.exe"));
-    QVERIFY (noDriver.indexOf ("unplug") < noDriver.indexOf ("install the Icom"));
+    QVERIFY (noDriver.contains ("icom-ic7610-usb-iq") && noDriver.contains (icomSetup ()) && !noDriver.contains ('\n') && noDriver.size () < 200);
+    QVERIFY (noDriver.indexOf ("unplug") < noDriver.indexOf ("run setup"));
     QVERIFY (noDeviceMessage (UsbDriver::D3xx).startsWith ("no D3XX device"));
     QVERIFY (usbDriverLine (UsbDriver::WinUsb, "WINUSB").endsWith ("[WINUSB]"));
   }

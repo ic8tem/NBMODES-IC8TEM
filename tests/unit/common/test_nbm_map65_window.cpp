@@ -23,7 +23,7 @@ namespace nbm
   // al posto di Audio/NbmSdrInput.cpp: gli stessi nomi, su ogni sistema
   QStringList iqBackendNames ()
   {
-    return {"file", "extio", "sdrplay", "tci", "ic7610", "soundiq", "sdrangel", "rtl_tcp", "spyserver", "kiwisdr", "kiwisdr-audio"};
+    return {"file", "extio", "sdrplay", "tci", "ic7610auto", "ic7610", "soundiq", "sdrangel", "rtl_tcp", "spyserver", "kiwisdr", "kiwisdr-audio"};
   }
 }
 
@@ -159,6 +159,12 @@ class TestNbmMap65Window final : public QObject
 {
   Q_OBJECT
 
+#if defined (Q_OS_WIN)
+  static constexpr char const * icom {"ic7610auto"};   // voce 833: la scelta proposta
+#else
+  static constexpr char const * icom {"ic7610"};
+#endif
+
 private Q_SLOTS:
   void initTestCase () {QLocale::setDefault (QLocale::c ());}
 
@@ -170,12 +176,12 @@ private Q_SLOTS:
     QStringList keys;
     for (int i = 0; i < r->count (); ++i) keys << r->itemData (i).toString ();
     // senza KiwiSDR e SDRangel (troppo stretti) e senza il file
-    QCOMPARE (keys, (QStringList {"sdrplay", "extio", "ic7610", "tci", "rtl_tcp", "spyserver", "soundiq"}));
+    QCOMPARE (keys, (QStringList {"sdrplay", "extio", icom, "tci", "rtl_tcp", "spyserver", "soundiq"}));
     QCOMPARE (r->currentData ().toString (), QString {"sdrplay"});
 
     struct {char const * key; int rate; bool choice, device, file, dll;} const rows[] {
       {"sdrplay", 192000, true, true, false, false}, {"extio", 192000, true, true, true, true},
-      {"ic7610", 1920000, false, true, true, false}, {"tci", 192000, true, true, false, false},
+      {icom, 1920000, false, true, true, QString {icom} == "ic7610auto"}, {"tci", 192000, true, true, false, false},
       {"rtl_tcp", 240000, true, true, false, false}, {"spyserver", 192000, true, true, false, false},
       {"soundiq", 192000, true, true, false, false}};
     for (auto const& x : rows)
@@ -803,7 +809,7 @@ private Q_SLOTS:
     status (Sdr::IqOutSending, -72, 552);
     QVERIFY (has ({"Running"}, ok));
     // IC-7610 col CAT che non risponde: dove sta la radio non si sa e non si manda niente
-    b.choose ("nbmMap65Receiver", "ic7610");
+    b.choose ("nbmMap65Receiver", icom);
     status (Sdr::IqOutOff);
     QVERIFY (has ({"The radio does not answer (CAT)", "sends nothing"}, bad));
     b.radio = b.byHand = true;               // radio «None»: la frequenza la mette l'operatore
@@ -838,8 +844,11 @@ private Q_SLOTS:
         QVERIFY2 (!waits (true, false), other);
       }
     s.setValue ("NBM/Sdr/Backend", "sdrplay");
-    s.setValue ("NBM/Map65/Backend", "ic7610");
-    QVERIFY (waits (true, false) && !waits (true, true));
+    for (auto const * k : {"ic7610auto", "ic7610"})
+      {
+        s.setValue ("NBM/Map65/Backend", k);
+        QVERIFY (waits (true, false) && !waits (true, true));
+      }
     QVERIFY (!waits (false, false));             // ne' MAP65 ne' QMAP aperti: non c'e' niente da mandare
     s.setValue ("NBM/Sdr/IqOutHost", "192.168.1.20");
     QVERIFY (waits (false, false));              // su un altro PC non si sa se ascoltano: si manda sempre, ma non alla cieca
@@ -905,6 +914,13 @@ private Q_SLOTS:
     QVERIFY (is (need ("extio", io), Level::Missing, "not a DLL"));
 
     QVERIFY (is (need ("ic7610"), Level::Missing, "install the Icom USB I/Q package"));
+    // voce 833: con la scelta automatica basta la DLL ExtIO di Icom
+    QVERIFY (is (need ("ic7610auto"), Level::Missing, "install the Icom USB I/Q package"));
+    writeFile (t.filePath ("pf/HDSDR/ExtIO_IC7610.dll"), dll (0x014c));
+    writeFile (p.appDir + "/extio32/nbm-extio32.exe");
+    QVERIFY (is (need ("ic7610auto"), Level::Ok, "32-bit DLL"));
+    QVERIFY (is (need ("ic7610"), Level::Missing, "FTD3XX.dll not found"));
+    QVERIFY (is (need ("ic7610", t.filePath ("pf/HDSDR/ExtIO_IC7610.dll")), Level::Ok, "32-bit DLL"));   // la foto di IK0XBX
     writeFile (t.filePath ("pf/Icom/IC-7610/FTD3XX.dll"), dll (mine));
     QVERIFY (is (need ("ic7610", {}, 28.125e6, 914e3), Level::Ok, "Main of the radio within 914 kHz of 28.125 MHz"));
 #endif

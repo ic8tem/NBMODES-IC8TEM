@@ -10861,7 +10861,7 @@ bool MainWindow::nbmRigDialTrue () const
 // Il ricevitore e' quello in uso: con MAP65 o QMAP aperti puo' non essere quello delle Impostazioni (voce 565)
 bool MainWindow::nbmWideDialTrue (bool wholePeriod) const
 {
-  return nbm::spotgate::wideDialTrue (m_nbmSdrBackend == QLatin1String ("ic7610"),
+  return nbm::spotgate::wideDialTrue (m_nbmSdrBackend.startsWith (QLatin1String ("ic7610")),   // voce 833: anche l'automatico
                                       nbmRigDialTrue (),
                                       !wholePeriod || m_nbmSpotWatch.capture (nbm::power::uptimeMs (), 60000));
 }

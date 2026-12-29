@@ -22904,6 +22904,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>QRZ Logbook API key…</source>
         <translation>QRZ Logbook API कुंजी…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (स्वचालित: NBMODES ड्राइवर खुद ढूँढता है; फ़ाइल या DLL खाली रह सकता है)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33871,8 +33875,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows को [USB 2] पोर्ट पर IC-7610 नहीं दिखता: रेडियो चालू करें और उसका [USB 2] पोर्ट PC के USB 3 पोर्ट से सीधे, बिना hub के, जोड़ें।</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows को [USB 2] पोर्ट पर IC-7610 दिखता है पर उसका ड्राइवर नहीं है। रेडियो बंद करें, [USB 2] केबल निकालें, Icom USB I/Q पैकेज इंस्टॉल करें (setup64.exe, या 32-bit Windows पर setup32.exe, NBMODES के drivers\icom-ic7610-usb-iq फ़ोल्डर में), केबल फिर लगाएँ और रेडियो चालू करें।</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 का ड्राइवर नहीं है: रेडियो बंद करें, [USB 2] केबल निकालें, NBMODES के फ़ोल्डर drivers\icom-ic7610-usb-iq से %1 चलाएँ, फिर केबल दोबारा लगाएँ।</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll नहीं है: रेडियो बंद करें, NBMODES के फ़ोल्डर drivers\icom-ic7610-usb-iq से %1 चलाएँ, फिर रेडियो चालू करें।</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 जुड़ा है पर अपना I/Q नहीं दे रहा: HDSDR और इसे इस्तेमाल करने वाला हर दूसरा प्रोग्राम बंद करें, फिर रेडियो बंद करके चालू करें।</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>रेडियो जवाब नहीं दे रहा (CAT), और उसकी आवृत्ति के बिना ExtIO DLL उसे खिसका देगी: रेडियो का कनेक्शन जाँचें, फिर SDR स्रोत दोबारा खोलें।</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39949,6 +39965,10 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>यह रिसीवर MAP65 और QMAP के लिए बहुत संकरा है: दूसरा चुनें।</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (स्वचालित)</translation>
     </message>
 </context>
 <context>

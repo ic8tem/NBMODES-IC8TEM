@@ -24596,6 +24596,10 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>QRZ Logbook API key…</source>
         <translation>Chiave API di QRZ Logbook…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatico: NBMODES trova da solo il driver; File o DLL può restare vuoto)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -36356,8 +36360,20 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <translation>Windows non vede l&apos;IC-7610 sulla porta [USB 2]: accendi la radio e collega la sua porta [USB 2] direttamente a una porta USB 3 del PC, senza hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows vede l&apos;IC-7610 sulla porta [USB 2] ma non ha il driver. Spegni la radio, stacca il cavo [USB 2], installa il pacchetto USB I/Q di Icom (setup64.exe, o setup32.exe con Windows a 32 bit, nella cartella drivers\icom-ic7610-usb-iq di NBMODES), ricollega il cavo e accendi la radio.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>manca il driver dell&apos;IC-7610: spegni la radio, stacca il cavo [USB 2], avvia %1 nella cartella drivers\icom-ic7610-usb-iq di NBMODES, poi ricollega il cavo.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>manca ExtIO_IC7610.dll: spegni la radio, avvia %1 nella cartella drivers\icom-ic7610-usb-iq di NBMODES, poi accendi la radio.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>l&apos;IC-7610 è collegato ma non dà il suo I/Q: chiudi HDSDR e ogni altro programma che lo usa, poi spegni e riaccendi la radio.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>la radio non risponde (CAT) e senza la sua frequenza la DLL ExtIO la sposterebbe: controlla il collegamento della radio, poi riapri la sorgente SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -37832,6 +37848,10 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
         <translation>Protocollo 1 sulla rete locale. NBMODES riceve soltanto e non manda mai in trasmissione. Chiudi gli altri programmi che lo usano.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatico)</translation>
     </message>
 </context>
 <context>

@@ -247,7 +247,7 @@ namespace nbm
     inline int centreBy (QString const& backend, QString const& device = {}, bool map65 = false, bool reception = false)
     {
       if (backend == QLatin1String ("tci")) return CentreByTci;
-      if (backend == QLatin1String ("ic7610")
+      if (backend.startsWith (QLatin1String ("ic7610"))
           || (backend == QLatin1String ("extio") && extioCenterIsRadio (QFileInfo {device}.completeBaseName ()))) return CentreByIc7610;
       return map65 ? CentreByMap65 : reception ? CentreByReception : CentreByProgram;
     }

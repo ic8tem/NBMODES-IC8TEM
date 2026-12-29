@@ -40,7 +40,7 @@ namespace nbm
     // l'I/Q dell'IC-7610 (anche con la DLL ExtIO) e del SunSDR sta dove sta la radio: non c'e' una IF da dichiarare
     static bool possible (QString const& backend, QString const& device)
     {
-      return !backend.isEmpty () && backend != QLatin1String ("ic7610") && backend != QLatin1String ("tci")
+      return !backend.isEmpty () && !backend.startsWith (QLatin1String ("ic7610")) && backend != QLatin1String ("tci")
         && !(backend == QLatin1String ("extio") && extioCenterIsRadio (fileOf (device)));
     }
 

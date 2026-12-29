@@ -215,6 +215,8 @@ set (wsjtx_CXXSRCS
   Audio/NbmTciIq.cpp
   Audio/NbmSdrAngel.cpp
   Audio/NbmSdrIcomD3xx.cpp
+  Audio/NbmSdrIc7610Auto.cpp
+  Audio/NbmIc7610Auto.hpp   # voce 833: ha frasi da tradurre; qui perche' lupdate le trovi
   Audio/NbmSdrSoundIq.cpp
   Audio/NbmSdrRtlTcp.cpp
   Audio/NbmRtlTcp.cpp

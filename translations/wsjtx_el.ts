@@ -22904,6 +22904,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>QRZ Logbook API key…</source>
         <translation>Κλειδί API QRZ Logbook…</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (αυτόματα: το NBMODES βρίσκει μόνο του το πρόγραμμα οδήγησης, το Αρχείο ή DLL μπορεί να μείνει κενό)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33871,8 +33875,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Τα Windows δεν βλέπουν το IC-7610 στη θύρα [USB 2]: ανοίξτε το ραδιόφωνο και συνδέστε τη θύρα [USB 2] απευθείας σε θύρα USB 3 του PC, χωρίς hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Τα Windows βλέπουν το IC-7610 στη θύρα [USB 2] αλλά δεν έχουν οδηγό γι&apos; αυτό. Σβήστε το ραδιόφωνο, βγάλτε το καλώδιο [USB 2], εγκαταστήστε το πακέτο Icom USB I/Q (setup64.exe ή setup32.exe σε Windows 32 bit, στον φάκελο drivers\icom-ic7610-usb-iq του NBMODES), ξανασυνδέστε το καλώδιο και ανοίξτε το ραδιόφωνο.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>λείπει το πρόγραμμα οδήγησης του IC-7610: κλείστε τον πομποδέκτη, αποσυνδέστε το καλώδιο [USB 2], εκτελέστε το %1 στον φάκελο drivers\icom-ic7610-usb-iq του NBMODES και συνδέστε ξανά το καλώδιο.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>λείπει το ExtIO_IC7610.dll: κλείστε τον πομποδέκτη, εκτελέστε το %1 στον φάκελο drivers\icom-ic7610-usb-iq του NBMODES και ανοίξτε τον πομποδέκτη.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>το IC-7610 είναι συνδεδεμένο αλλά δεν δίνει το I/Q: κλείστε το HDSDR και κάθε άλλο πρόγραμμα που το χρησιμοποιεί και μετά κλείστε και ανοίξτε τον πομποδέκτη.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>ο πομποδέκτης δεν απαντά (CAT) και χωρίς τη συχνότητά του το ExtIO DLL θα τον μετακινούσε: ελέγξτε τη σύνδεση του πομποδέκτη και ανοίξτε ξανά την πηγή SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39949,6 +39965,10 @@ Locator 4 χαρακτήρων = %G4   Locator 6 χαρακτήρων = %G6
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Αυτός ο δέκτης είναι πολύ στενός για MAP65 και QMAP: επιλέξτε άλλον.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (αυτόματα)</translation>
     </message>
 </context>
 <context>

@@ -629,7 +629,7 @@ namespace nbm
         double const ifHz = tap.on ? tap.ifHz () : double (qRound64 ((center_->value () - lo_->value ()) * 1e6));
         ok = ifHz > 0;
         if_->setText (ok ? tr ("receiver on %1").arg (mhz (ifHz)) : tr ("too high for this band"));
-        if (backend_ == QLatin1String ("ic7610"))
+        if (backend_.startsWith (QLatin1String ("ic7610")))
           {
             // la sua I/Q e' centrata dov'e' la radio, e lo sa solo chi le parla col CAT: senza, spot sulla frequenza sbagliata
             ok = false;
