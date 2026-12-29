@@ -13,6 +13,9 @@
 //  - qsoToLogIsKept: con la finestra Log QSO aperta non si cambia; il QSO confermato e' nel log, una volta sola, e poi si cambia.
 //  - everyView: in ogni vista ☰ › Profili ha i profili completi, e su un portatile 1366x768 li ha anche un pulsante o la tendina a video.
 //  - newRenameDelete: la finestra «Nuovo, rinomina, elimina…» come la usa l'operatore, e che cosa resta nel .ini dopo ogni passo.
+//  - ic9700AndFtdx10 (voce 825, DK5EW): il profilo per una seconda radio come lo crea l'operatore, a radio spente (porte che non ci
+//    sono): copia, scelta della radio nelle Impostazioni, andata e ritorno, riavvio. Niente passa da una radio all'altra.
+//  - plusLeadsToTheRadioProfile (voce 825): «+» crea solo nominativo e locatore; per un'altra radio porta al profilo completo.
 //  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
 //  - blockedRadioRestarts e stuckCloseRestarts: la chiusura del cambio si ferma (radio che non risponde piu', o altro oltre i 60 s
 //    della voce 652). NBMODES esce e riparte da solo, una volta sola, col profilo scelto e senza perdere niente. Solo su Windows.
@@ -584,6 +587,16 @@ namespace
       QSettings const s {ini_, QSettings::IniFormat};
       return s.value (key).toString ();
     }
+    // lo split e' un tipo del programma (@Variant): qui si guarda il testo del file. profile vuoto = quello in uso
+    bool savedSplit (QString const& profile, char const * mode) const
+    {
+      QFile file {ini_};
+      if (!file.open (QIODevice::ReadOnly)) return false;
+      auto const key = (profile.isEmpty () ? QByteArray {} : profile.toLatin1 () + "\\Configuration\\") + "SplitMode=";
+      for (auto const& line : file.readAll ().split ('\n'))
+        if (line.startsWith (key)) return line.contains (mode);
+      return false;
+    }
     QVariantMap savedProfile (QString const& name) const
     {
       QSettings const s {ini_, QSettings::IniFormat};
@@ -1125,6 +1138,126 @@ private Q_SLOTS:
     SAME (s.saved (current), stored);
     SAME (s.saved (Station::groupOf (home) + call), QStringLiteral ("IU8TST"));
     SAME (s.saved (Station::groupOf (home) + kUnknown), QStringLiteral ("IU8TST"));
+  }
+
+  // IC8TEM-Claude (29/12, voce 825, DK5EW: «errori nella creazione profili per ic9700 e ftdx10»)
+  void ic9700AndFtdx10 ()
+  {
+    QString const icom = QStringLiteral ("IC-9700"), yaesu = QStringLiteral ("FTDX-10");
+    auto const configuration = [] (char const * key) {return QStringLiteral ("Configuration/") + QLatin1String (key);};
+    auto a = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 144174000);
+    a.insert (QStringLiteral ("MultiSettings/CurrentName"), icom);
+    a.insert (configuration ("Rig"), QStringLiteral ("Icom IC-9700"));
+    a.insert (configuration ("CATSerialPort"), QStringLiteral ("COM251"));   // non esiste: nessuna porta vera si apre
+    a.insert (configuration ("CATSerialRate"), 115200);
+    a.insert (configuration ("PTTMethod"), QStringLiteral ("PTT_method_CAT"));
+    a.insert (configuration ("SplitMode"), QStringLiteral ("split_mode_emulate"));
+    Station s {QStringLiteral ("PROFICOMYAESU")};
+    CHECK (s.start (a, {}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+
+    // nuovo, con la spunta «passa subito»
+    auto const position = s.verboseEnd ();
+    CHECK (s.shows (QStringLiteral ("azione nbmActProfManage"), QStringLiteral ("[nbmFullProfilesDialog]")));
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfNew"), QStringLiteral ("[nbmFullProfName]")));
+    CHECK (s.done (QStringLiteral ("scrivi nbmFullProfNameEdit ") + yaesu));
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + yaesu + QStringLiteral (" pronto in ")).isEmpty ();}, 120));
+    SAME (s.profiles (), (QStringList {yaesu + QLatin1Char ('*'), icom}));
+
+    // la sua radio e la sua scheda
+    int const settings = s.log ().size ();
+    s.command (QStringLiteral ("azione actionSettings"));
+    CHECK (s.done (QStringLiteral ("tendina rig_combo_box Yaesu FTDX-10")));
+    CHECK (s.done (QStringLiteral ("tendina CAT_port_combo_box COM252")));
+    CHECK (s.done (QStringLiteral ("tendina CAT_serial_baud_combo_box 38400")));
+    CHECK (s.done (QStringLiteral ("clic split_rig_radio_button")));
+    CHECK (s.done (QStringLiteral ("scegli ") + kInputB.mid (2)));
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 60, settings));
+    CHECK (s.wait (kListening + kInputB, 60, settings));
+
+    auto const isIcom = [&] (QString const& name) {
+        auto const group = name.isEmpty () ? name : Station::groupOf (name);
+        return s.saved (group + configuration ("Rig")) == QLatin1String ("Icom IC-9700")
+          && s.saved (group + configuration ("CATSerialPort")) == QLatin1String ("COM251")
+          && s.saved (group + configuration ("CATSerialRate")) == QLatin1String ("115200")
+          && s.savedSplit (name, "split_mode_emulate")
+          && s.saved (group + configuration ("SoundInName")) == kCardA;
+      };
+    auto const isYaesu = [&] (QString const& name) {
+        auto const group = name.isEmpty () ? name : Station::groupOf (name);
+        return s.saved (group + configuration ("Rig")) == QLatin1String ("Yaesu FTDX-10")
+          && s.saved (group + configuration ("CATSerialPort")) == QLatin1String ("COM252")
+          && s.saved (group + configuration ("CATSerialRate")) == QLatin1String ("38400")
+          && s.savedSplit (name, "split_mode_rig")
+          && s.saved (group + configuration ("SoundInName")) == kCardB;
+      };
+    CHECK (s.waitFor ([&] {return isYaesu ({});}, 30));
+    CHECK (isIcom (icom));
+
+    // andata e ritorno, con le due radio che non rispondono
+    CHECK (!s.switchTo (icom).isEmpty ());
+    CHECK (isIcom ({}));
+    CHECK (isYaesu (yaesu));
+    CHECK (!s.switchTo (yaesu).isEmpty ());
+    CHECK (isYaesu ({}));
+    CHECK (isIcom (icom));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+
+    // e dopo un riavvio
+    s.forget ();
+    int const again = s.log ().size ();
+    CHECK (s.launch ());
+    CHECK (s.wait (kListening + kInputB, 120, again));
+    CHECK (s.ready ());
+    SAME (s.profiles (), (QStringList {yaesu + QLatin1Char ('*'), icom}));
+    CHECK (isYaesu ({}));
+    CHECK (isIcom (icom));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+
+  void plusLeadsToTheRadioProfile ()
+  {
+    QString const light = QStringLiteral ("[nbmLightProfDialog]"), nameWindow = QStringLiteral ("[nbmFullProfName]");
+    QString const yaesu = QStringLiteral ("FTDX-10");
+    auto a = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    Station s {QStringLiteral ("PROFPIU")};
+    CHECK (s.start (a, {}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    QString const size = QStringLiteral ("NbmMultiSettingsShared/SubProfiles/List/size");
+    SAME (s.saved (size), QStringLiteral ("1"));
+
+    // solo il nome di una radio: nominativo e locatore sono gia' quelli in uso, e un secondo profilo uguale non cambierebbe niente
+    CHECK (s.shows (QStringLiteral ("clic nbmProfHeaderPlus"), light));
+    CHECK (s.done (QStringLiteral ("scrivi nbmLightProfName ") + yaesu));
+    int const refused = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("ok")));
+    s.listen (2);
+    SAME (s.count (QStringLiteral ("FINESTRA"), refused), 0);
+    SAME (s.saved (size), QStringLiteral ("1"));
+
+    // da qui al profilo con la sua radio, col nome gia' scritto
+    CHECK (s.shows (QStringLiteral ("clic nbmLightProfRadio"), nameWindow));
+    auto const position = s.verboseEnd ();
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + yaesu + QStringLiteral (" pronto in ")).isEmpty ();}, 120));
+    SAME (s.profiles (), (QStringList {kHome, yaesu + QLatin1Char ('*')}));
+
+    // un nominativo diverso si aggiunge come sempre
+    CHECK (s.shows (QStringLiteral ("clic nbmProfHeaderPlus"), light));
+    CHECK (s.done (QStringLiteral ("scrivi nbmLightProfName Portatile")));
+    CHECK (s.done (QStringLiteral ("scrivi nbmLightProfCall IU8TST/P")));
+    int const added = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 30, added));
+    SAME (s.saved (size), QStringLiteral ("2"));
+    CHECK (s.silent ());
+    CHECK (s.close ());
   }
 
   void tenSwitches ()

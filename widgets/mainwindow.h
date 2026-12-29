@@ -2396,7 +2396,8 @@ private:
   void nbmProfFillMenu (QMenu * menu);   // le voci dei due gruppi: pulsante «▾» e ☰ › Profili
   nbm::fullprof::Busy nbmFullBusy (bool byProgram) const;
   void nbmFullSwitch (QString const& name, bool byProgram = false);   // byProgram: chiesto via UDP, nessuna finestra
-  void nbmFullDialog ();                 // nuovo, rinomina, elimina, passa a
+  // nuovo, rinomina, elimina, passa a; create_now = si apre subito «Nuovo» col nome proposto (voce 825)
+  void nbmFullDialog (bool create_now = false, QString const& proposed = {});
   void nbmFullTake ();                   // in closeEvent: righe dei pannelli, radio, modo e frequenza alla finestra che nasce
   void nbmFullOpen ();                   // prima di readSettings: stessa radio e stesso modo, resta la frequenza di adesso
   void nbmFullPut ();                    // a finestra nuova pronta: righe rimesse, avviso tolto

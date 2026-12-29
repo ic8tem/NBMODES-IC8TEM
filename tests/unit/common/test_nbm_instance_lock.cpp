@@ -282,6 +282,40 @@ private Q_SLOTS:
     QCOMPARE (again.value (QStringLiteral ("Configuration/Rig")).toString (), QStringLiteral ("Icom IC-9700"));
   }
 
+  // voce 825 (DK5EW, IC-9700 e FTDX-10)
+  void secondInstanceNames ()
+  {
+    for (auto const * good : {"IC9700", "IC-9700", "FTDX10", "FTDX-10", "FT DX 10", " ic9700 ", "IC9700 & FTDX10", "QO-100 (2)"})
+      QVERIFY2 (secondInstanceNameProblem (QString::fromUtf8 (good)).isEmpty (), good);
+    for (auto const * bad : {"IC9700/FTDX10", "IC9700\\1", "IC9700, FTDX10", "IC9700:1", "FTDX10?", "FT*", "<IC9700>", "a|b", "\"IC9700\"", "IC9700."})
+      QCOMPARE (secondInstanceNameProblem (QString::fromUtf8 (bad)), QStringLiteral ("chars"));
+    QCOMPARE (secondInstanceNameProblem (QStringLiteral ("  ")), QStringLiteral ("name"));
+    QCOMPARE (secondInstanceNameProblem (QStringLiteral ("IC9700"), true), QStringLiteral ("used"));
+  }
+
+  // voce 825: i QSO che la principale deve ancora mandare a Wavelog, QRZ o Club Log restano solo suoi
+  void secondInstanceDoesNotRepeatWaitingQsos ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    auto const base = dir.filePath (QStringLiteral ("a.ini")), mine = dir.filePath (QStringLiteral ("b/b.ini"));
+    QStringList const held {QStringLiteral ("NBM/Held/Wavelog"), QStringLiteral ("MultiSettings/FTDX-10/NBM/Held/Uploads")};
+    {
+      QSettings s {base, QSettings::IniFormat};
+      for (auto const& k : held) s.setValue (k, QByteArray {"<CALL:6>IK0LYL<EOR>"});
+      s.setValue (QStringLiteral ("MultiSettings/FTDX-10/Configuration/Rig"), QStringLiteral ("Yaesu FTDX-10"));
+      s.sync ();
+    }
+    QVERIFY (prepareSecondInstanceIni (base, mine));
+    QSettings const n {mine, QSettings::IniFormat}, b {base, QSettings::IniFormat};
+    for (auto const& k : held)
+      {
+        QVERIFY2 (!n.contains (k), qPrintable (k));
+        QVERIFY2 (b.contains (k), qPrintable (k));
+      }
+    QCOMPARE (n.value (QStringLiteral ("MultiSettings/FTDX-10/Configuration/Rig")).toString (), QStringLiteral ("Yaesu FTDX-10"));
+  }
+
   void secondInstanceWithoutMainSettings ()
   {
     QTemporaryDir dir;
