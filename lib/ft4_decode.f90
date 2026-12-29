@@ -87,6 +87,11 @@ contains
       logical, intent(in) :: lapcqonly
       integer, external :: nbm_sens   ! IC8TEM-Claude (12/12, voce 391)
       logical lnbmsens,lnbmskip
+      logical lnbmlate                ! IC8TEM-Claude (29/12, voce 814)
+      integer iseg1,iseg2,nnbmsub,inbm
+      integer nbmtone(103,100)
+      real nbmf(100),nbmt(100)
+      real, allocatable, save :: dd0(:)
 
       data first/.true./
       data     mcq/0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0/
@@ -228,17 +233,39 @@ contains
       ! anticipa mai una riga che il decoder normale troverebbe. A motore spento il ciclo fa esattamente
       ! quello di prima (le uscite anticipate diventano giri saltati fino alla fine).
       lnbmskip=.false.
-      do isp = 1,nsp+1
-         lnbmsens=isp.gt.nsp
-         if(lnbmsens .and. (nbm_sens().eq.0 .or. .not.doosd)) exit
-         if(lnbmskip .and. .not.lnbmsens) cycle
+      ! IC8TEM-Claude (29/12, voce 814): un ultimo giro dopo tutti gli altri. Le righe di prima escono uguali e
+      ! nello stesso ordine, le sue si aggiungono. Fa due cose:
+      ! - cerca anche i segnali in ritardo, con DT da +1,02 a +1,4 s (come fa WS 3.2.1);
+      ! - se c'e' gia' qualche riga, riparte dall'audio originale e toglie i segnali letti col tempo preciso al
+      !   campione (i giri normali lo arrotondano a 1,5 ms e lasciano un resto): sotto si leggono i deboli.
+      if(.not.allocated(dd0)) allocate(dd0(NMAX))
+      dd0=dd
+      nnbmsub=0
+      do isp = 1,nsp+2
+         lnbmsens=isp.eq.nsp+1
+         lnbmlate=isp.eq.nsp+2
+         if(lnbmsens .and. (nbm_sens().eq.0 .or. .not.doosd)) cycle
+         if(lnbmskip .and. .not.lnbmsens .and. .not.lnbmlate) cycle
+         iseg1=1
+         iseg2=3
+         if(lnbmlate) then
+            iseg1=4
+            iseg2=4
+            if(dosubtract .and. nnbmsub.gt.0) then
+               iseg1=1
+               dd=dd0
+               do inbm=1,nnbmsub
+                  call nbm_subtractft4_fine(dd,nbmtone(1,inbm),nbmf(inbm),nbmt(inbm))
+               enddo
+            endif
+         endif
          if(isp.eq.2 .and. .not.lnbmsens) then
             if(ndecodes.eq.0) then
                lnbmskip=.true.
                cycle
             endif
             nd1=ndecodes
-         elseif(isp.eq.3 .and. .not.lnbmsens) then
+         elseif(isp.eq.3 .and. .not.lnbmsens .and. .not.lnbmlate) then
             nd2=ndecodes-nd1
             if(nd2.eq.0) then
                lnbmskip=.true.
@@ -263,7 +290,7 @@ contains
             sum2=sum(cd2*conjg(cd2))/(real(NMAX)/real(NDOWN))
             if(sum2.gt.0.0) cd2=cd2/sqrt(sum2)
 ! Sample rate is now 12000/18 = 666.67 samples/second
-            do iseg=1,3                ! DT search is done over 3 segments
+            do iseg=iseg1,iseg2        ! DT search is done over 3 segments (piu' il quarto, voce 814)
                do isync=1,2          
                   if(isync.eq.1) then
                      idfmin=-12
@@ -281,6 +308,9 @@ contains
                      elseif(iseg.eq.3) then
                         ibmin=-344
                         ibmax=108
+                     elseif(iseg.eq.4) then
+                        ibmin=1012
+                        ibmax=1268
                      endif
                      ibstp=4
                   else
@@ -309,7 +339,7 @@ contains
                enddo
                if(iseg.eq.1) smax1=smax
                if(smax.lt.1.2) cycle
-               if(iseg.gt.1 .and. smax.lt.smax1) cycle 
+               if(iseg.gt.1 .and. iseg.lt.4 .and. smax.lt.smax1) cycle 
                f1=f0+real(idfbest)
                if( f1.le.10.0 .or. f1.ge.4990.0 ) cycle
                call timer('ft4down ',0)
@@ -337,6 +367,7 @@ contains
                ns4=count(hbits(199:206).eq.(/1,0,1,1,0,0,0,1/))
                nsync_qual=ns1+ns2+ns3+ns4
                if(nsync_qual.lt. 20) cycle
+               if(lnbmlate .and. iseg.lt.4 .and. nsync_qual.lt.22) cycle   ! voce 814: contro le righe inventate
 
                scalefac=2.83
                llra(  1: 58)=bitmetrics(  9: 66, 1)
@@ -497,6 +528,12 @@ contains
                      if(ndecodes.ge.size(decodes)) cycle
                      ndecodes=ndecodes+1
                      decodes(ndecodes)=message
+                     if(nnbmsub.lt.100) then     ! voce 814
+                        nnbmsub=nnbmsub+1
+                        nbmtone(:,nnbmsub)=i4tone
+                        nbmf(nnbmsub)=f1
+                        nbmt(nnbmsub)=real(ibest)/666.67
+                     endif
                      if(snr.gt.0.0) then
                         xsnr=10*log10(snr)-14.8
                      else
@@ -516,6 +553,79 @@ contains
       end associate
       return
    end subroutine decode
+
+   ! IC8TEM-Claude (29/12, voce 814): come subtractft4, ma prima cerca l'inizio al campione (12 kHz), entro
+   ! +/-14 campioni da dt: vince lo spostamento col segnale piu' forte, sommato a blocchi di due simboli.
+   subroutine nbm_subtractft4_fine(dd,itone,f0,dt)
+      implicit none
+      integer, parameter :: NMAX=21*3456,NSPS=576,NFILT=1400,NFRAME=(103+2)*NSPS,NBLK=2*NSPS
+      real, intent(inout) :: dd(NMAX)
+      integer, intent(in) :: itone(103)
+      real, intent(in) :: f0,dt
+      complex, allocatable, save :: cref(:),cfilt(:),cw(:)
+      real, allocatable, save :: xjunk(:)
+      real :: window(-NFILT/2:NFILT/2),pi,s,sbest
+      complex :: z
+      integer :: i,j,k,kbest,k1,k2,kstep,n0,nstart,jstep
+
+      if(.not.allocated(cw)) then
+         allocate(cref(NFRAME),cfilt(NMAX),cw(NMAX),xjunk(NFRAME))
+         pi=4.0*atan(1.0)
+         do j=-NFILT/2,NFILT/2
+            window(j)=cos(pi*j/NFILT)**2
+         enddo
+         cw=0.
+         cw(1:NFILT+1)=window/sum(window)
+         cw=cshift(cw,NFILT/2+1)
+         call four2a(cw,NMAX,1,-1,1)
+         cw=cw/real(NMAX)
+      endif
+      call gen_ft4wave(itone,103,NSPS,12000.0,f0,cref,xjunk,1,NFRAME)
+      n0=nint(dt*12000.0)+1-NSPS
+
+      kbest=0
+      do jstep=1,2
+         if(jstep.eq.1) then
+            k1=-12
+            k2=12
+            kstep=3
+         else
+            k1=kbest-2
+            k2=kbest+2
+            kstep=1
+         endif
+         sbest=-1.0
+         do k=k1,k2,kstep
+            s=0.0
+            do i=1,NFRAME-NBLK+1,NBLK
+               if(n0+k-1+i.lt.1 .or. n0+k-1+i+NBLK-1.gt.NMAX) cycle
+               z=0.
+               do j=i,i+NBLK-1
+                  z=z+dd(n0+k-1+j)*conjg(cref(j))
+               enddo
+               s=s+real(z)**2+aimag(z)**2
+            enddo
+            if(s.gt.sbest) then
+               sbest=s
+               kbest=k
+            endif
+         enddo
+      enddo
+
+      nstart=n0+kbest
+      cfilt=0.
+      do i=1,NFRAME
+         j=nstart+i-1
+         if(j.ge.1 .and. j.le.NMAX) cfilt(i)=dd(j)*conjg(cref(i))
+      enddo
+      call four2a(cfilt,NMAX,1,-1,1)
+      cfilt=cfilt*cw
+      call four2a(cfilt,NMAX,1,1,1)
+      do i=1,NFRAME
+         j=nstart+i-1
+         if(j.ge.1 .and. j.le.NMAX) dd(j)=dd(j)-2*real(cfilt(i)*cref(i))
+      enddo
+   end subroutine nbm_subtractft4_fine
 
    ! IC8TEM-Claude (12/12, voce 391): solo la terza passata OSD di decode174_91 (lib/ft8/decode174_91.f90),
    ! per un candidato su cui decode174_91 con maxosd=2 ha gia' fallito: stesse 3 iterazioni BP iniziali
