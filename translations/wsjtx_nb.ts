@@ -3426,6 +3426,16 @@ Aldri under en sending, etter en CAT-feil eller et krasj, eller mens NBMODES del
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO-ene signeres av TQSL og sendes samlet, høyst én gang hvert 30. minutt. Det vises et varsel hvis det mislykkes, og QSO-ene blir stående i køen</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Varsle hvis Hound er på FT8-anropsfrekvensen</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound eller SuperHound er på med radioen på den vanlige FT8-anropsfrekvensen (for eksempel 14.074 MHz): en melding sier det, én gang. Den endrer ingenting av seg selv.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22808,6 +22818,51 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Ingen e-postprogram: send pakken til ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Varsle hvis Hound er på FT8-anropsfrekvensen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound eller SuperHound er på med radioen på den vanlige FT8-anropsfrekvensen (for eksempel 14.074 MHz): en melding sier det, én gang. Den endrer ingenting av seg selv.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 på FT8-anropsfrekvensen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 er på og radioen er på %2 MHz, den vanlige FT8-anropsfrekvensen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedisjoner i Fox/Hound-modus arbeider vanligvis på andre frekvenser: sjekk den de har annonsert.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Gå til %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Slå av %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Ikke varsle igjen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Slås på igjen i menyen DXpedisjon (Fox/Hound) eller i Innstillinger</translation>
     </message>
 </context>
 <context>

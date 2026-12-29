@@ -3425,6 +3425,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>TQSL ลงนาม QSO แล้วส่งพร้อมกัน ไม่เกินหนึ่งครั้งทุก 30 นาที หากไม่สำเร็จจะมีคำเตือน และ QSO จะยังอยู่ในคิว</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>เตือนเมื่อ Hound อยู่ที่ความถี่เรียก FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>เปิด Hound หรือ SuperHound โดยวิทยุอยู่ที่ความถี่เรียก FT8 ปกติ (เช่น 14.074 MHz): ข้อความจะแจ้งหนึ่งครั้ง และไม่เปลี่ยนอะไรเอง</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22805,6 +22815,51 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>ไม่มีโปรแกรมอีเมล: ส่งแพ็กเกจไปที่ ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>เตือนเมื่อ Hound อยู่ที่ความถี่เรียก FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>เปิด Hound หรือ SuperHound โดยวิทยุอยู่ที่ความถี่เรียก FT8 ปกติ (เช่น 14.074 MHz): ข้อความจะแจ้งหนึ่งครั้ง และไม่เปลี่ยนอะไรเอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 อยู่ที่ความถี่เรียก FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>เปิด %1 อยู่ และวิทยุอยู่ที่ %2 MHz ซึ่งเป็นความถี่เรียก FT8 ปกติ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedition ในโหมด Fox/Hound มักทำงานที่ความถี่อื่น: ตรวจสอบความถี่ที่ประกาศไว้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>ไปที่ %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>ปิด %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>ไม่ต้องเตือนอีก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>เปิดใหม่ได้ในเมนู DXpedition (Fox/Hound) หรือในการตั้งค่า</translation>
     </message>
 </context>
 <context>

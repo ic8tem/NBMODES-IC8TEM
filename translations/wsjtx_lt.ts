@@ -3427,6 +3427,16 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO pasirašo TQSL ir jie išsiunčiami kartu, ne dažniau kaip kartą per 30 minučių. Nepavykus rodomas įspėjimas, o QSO lieka eilėje</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Įspėti, jei Hound yra FT8 šaukimo dažnyje</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound arba SuperHound įjungtas, o radijas yra įprastame FT8 šaukimo dažnyje (pavyzdžiui, 14.074 MHz): pranešimas tai pasako vieną kartą. Pats jis nieko nekeičia.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22811,6 +22821,51 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Nėra el. pašto programos: siųskite paketą adresu ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Įspėti, jei Hound yra FT8 šaukimo dažnyje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound arba SuperHound įjungtas, o radijas yra įprastame FT8 šaukimo dažnyje (pavyzdžiui, 14.074 MHz): pranešimas tai pasako vieną kartą. Pats jis nieko nekeičia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 FT8 šaukimo dažnyje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 įjungtas, o radijas yra %2 MHz, įprastame FT8 šaukimo dažnyje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DX ekspedicijos Fox/Hound režimu paprastai dirba kituose dažniuose: patikrinkite tą, kurį jos paskelbė.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Eiti į %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Išjungti %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Daugiau neįspėti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Vėl įjungiama meniu DX ekspedicija (Fox/Hound) arba Nustatymuose</translation>
     </message>
 </context>
 <context>

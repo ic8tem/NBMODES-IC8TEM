@@ -3407,6 +3407,16 @@ Nigdy podczas nadawania, po błędzie CAT lub awarii, ani gdy NBMODES dzieli rad
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO są podpisywane przez TQSL i wysyłane razem, najwyżej raz na 30 minut. W razie niepowodzenia pojawia się ostrzeżenie, a QSO zostają w kolejce</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Ostrzegaj, gdy Hound jest na częstotliwości wywoławczej FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound lub SuperHound włączony, a radio na zwykłej częstotliwości wywoławczej FT8 (na przykład 14.074 MHz): komunikat mówi o tym jeden raz. Sam niczego nie zmienia.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23468,6 +23478,51 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Brak programu pocztowego: wyślij pakiet na ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Ostrzegaj, gdy Hound jest na częstotliwości wywoławczej FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound lub SuperHound włączony, a radio na zwykłej częstotliwości wywoławczej FT8 (na przykład 14.074 MHz): komunikat mówi o tym jeden raz. Sam niczego nie zmienia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 na częstotliwości wywoławczej FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 jest włączony, a radio jest na %2 MHz, zwykłej częstotliwości wywoławczej FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedycje w trybie Fox/Hound pracują zwykle na innych częstotliwościach: sprawdź tę, którą ogłosiły.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Przejdź na %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Wyłącz %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Nie ostrzegaj więcej</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Ponowne włączenie w menu DXpedycja (Fox/Hound) lub w Ustawieniach</translation>
     </message>
 </context>
 <context>

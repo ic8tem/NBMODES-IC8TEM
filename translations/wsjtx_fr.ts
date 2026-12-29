@@ -3394,6 +3394,16 @@ Jamais pendant une émission, après une erreur CAT ou un plantage, ni quand NBM
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>Les QSO sont signés par TQSL et envoyés ensemble, au plus une fois toutes les 30 minutes. Un avertissement apparaît en cas d’échec, et les QSO restent dans la file d’attente</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avertir si Hound est sur la fréquence d&apos;appel FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound ou SuperHound activé avec la radio sur la fréquence d&apos;appel FT8 habituelle (par exemple 14.074 MHz) : un message le signale, une seule fois. Rien n&apos;est changé automatiquement.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22930,6 +22940,51 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Aucun programme de messagerie : envoyez le paquet à ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Avertir si Hound est sur la fréquence d&apos;appel FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound ou SuperHound activé avec la radio sur la fréquence d&apos;appel FT8 habituelle (par exemple 14.074 MHz) : un message le signale, une seule fois. Rien n&apos;est changé automatiquement.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 sur la fréquence d&apos;appel FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 est activé et la radio est sur %2 MHz, la fréquence d&apos;appel FT8 habituelle.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Les DXpéditions en mode Fox/Hound travaillent en général sur d&apos;autres fréquences : vérifiez celle qu&apos;elles ont annoncée.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Aller à %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Désactiver %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Ne plus avertir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Se réactive dans le menu DXpédition (Fox/Hound) ou dans les Paramètres</translation>
     </message>
 </context>
 <context>

@@ -1869,6 +1869,12 @@ target_include_directories (test_nbm_radio_guard PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_radio_guard Qt5::Test)
 add_test (NAME test_nbm_radio_guard COMMAND test_nbm_radio_guard)
 set_tests_properties (test_nbm_radio_guard PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (29/12, voce 817): quando avvisare con l'Hound sulla frequenza di chiamata FT8 (widgets/NbmHoundFreq.hpp)
+add_executable (test_nbm_hound_freq test_nbm_hound_freq.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmHoundFreq.hpp)
+target_include_directories (test_nbm_hound_freq PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_hound_freq wsjt_qt wsjt_cxx Qt5::Test Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_hound_freq COMMAND test_nbm_hound_freq)
+set_tests_properties (test_nbm_hound_freq PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # IC8TEM-Claude (28/12, voce 802, DK5EW): la rotella sulla frequenza non torna indietro con la radio lenta
 # (widgets/NbmWheelDial.hpp)
 add_executable (test_nbm_wheel_dial test_nbm_wheel_dial.cpp
