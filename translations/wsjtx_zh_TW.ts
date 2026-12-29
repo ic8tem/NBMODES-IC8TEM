@@ -23657,6 +23657,10 @@ Until the file is back, decoding does not start.</source>
         <source>Click: starting date, on or off</source>
         <translation>按一下：起始日期、開啟或關閉</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40920,6 +40924,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>從您選擇的日期起，目前模式的 QSO 數與不同網格數。</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>來自 N6NU 的 LiveCQ 網站：您的波段上 Q65 和 JT65 中被聽到的電台。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42848,6 +42856,65 @@ NBMODES 現在會關閉:重新開啟後即可看到這些設定。目前的設�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>從這一分鐘開始計數，例如在競賽開始時</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>每分鐘從網站讀取一次</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>向 livecq.n6nu.org 查詢目前波段最近一小時內被聽到的電台。僅在此視窗開啟時進行，解碼或發射期間絕不進行。不會傳送您的呼號。</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>呼號</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>網格</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>訊息</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>接收者</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>程式</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>按兩下：DX 呼號、網格定位和頻率。模式和週期保持不變，絕不會啟動發射。</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>讀取已關閉。</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>該網站不包含此波段。</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>正在等待網站…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>更新於 %1 UTC，波段 %2 MHz：最近一小時 %3 筆報告。</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>網站沒有回應。下次嘗試時間 %1 UTC。</translation>
     </message>
 </context>
 </TS>

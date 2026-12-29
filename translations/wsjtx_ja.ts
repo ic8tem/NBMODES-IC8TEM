@@ -24061,6 +24061,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Click: starting date, on or off</source>
         <translation>クリック: 開始日時、オン/オフ</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41336,6 +41340,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>使用中のモードでの QSO 数と異なるグリッド数（選んだ日時から）。</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU の LiveCQ サイトから、使用中のバンドで Q65 と JT65 で聞こえている局。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -43264,6 +43272,65 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>この分から数え始めます。コンテストの開始時などに</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>1分に1回サイトから読み込む</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>使用中のバンドで過去1時間に聞こえた局を livecq.n6nu.org に問い合わせます。このウィンドウが開いている間だけで、デコード中や送信中には行いません。自局のコールサインは送信されません。</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>ロケーター</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>受信局</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>ダブルクリック: DXのコール、ロケーター、周波数。モードと周期はそのままで、送信は始まりません。</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>読み込みはオフです。</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>このバンドはサイトの対象外です。</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>サイトを待っています…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC に更新、バンド %2 MHz: 過去1時間のレポート %3 件。</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>サイトが応答しません。次の試行は %1 UTC です。</translation>
     </message>
 </context>
 </TS>

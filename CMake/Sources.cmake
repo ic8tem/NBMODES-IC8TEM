@@ -194,6 +194,7 @@ set (wsjtx_CXXSRCS
   Network/PSKReporterIPFIX.cpp
   Network/LiveCQUpload.cpp
   Network/NbmLiveCq.cpp
+  Network/NbmLiveCqRead.cpp        # voce 824
   Audio/WavLoadCoordinator.cpp
   Audio/WavInputLoader.cpp
   Modulator/Modulator.cpp
@@ -311,6 +312,8 @@ set (wsjtx_CXXSRCS
   widgets/NbmTelnetWindow.cpp
   widgets/NbmIniCopiesDialog.cpp   # IC8TEM-Claude (23/12, voce 739): impostazioni dei giorni scorsi
   widgets/mainwindow_nbm409.cpp
+  widgets/NbmLiveCqWindow.cpp      # voce 824: finestra LiveCQ di N6NU
+  widgets/mainwindow_v824.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp

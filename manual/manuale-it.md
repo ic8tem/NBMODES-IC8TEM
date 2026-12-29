@@ -6459,6 +6459,18 @@ registrarsi).
   minuti. Il primo errore è scritto nel registro.
 - **MAP65 e QMAP** mandano le loro decodifiche per conto proprio, con le loro impostazioni: questa casella non le cambia.
 
+**Leggere chi si sta sentendo.** **☰ › Accessori › Chat & Cluster › LiveCQ (N6NU)…** apre una finestra con le decodifiche
+dell'ultima ora di tutte le stazioni che le mandano al sito, sulla banda in uso (al massimo le 100 più recenti): ora,
+nominativo, locatore, modo, messaggio, dB, DT, frequenza, chi ha ricevuto e con quale programma.
+
+- La lettura è **spenta di serie**: accendi **Leggi dal sito una volta al minuto** in alto nella finestra.
+- Legge solo con la finestra aperta, al massimo una volta al minuto, mai durante la decodifica o la trasmissione. Il tuo
+  nominativo non viene mandato.
+- **Doppio clic** su una riga: nominativo, locatore e frequenza del DX. Modo e periodo restano i tuoi: guarda la colonna
+  *Modo* e cambiali se serve. **La TX non parte mai**; se *Abilita TX* era acceso si spegne, come con il cluster.
+- Se il sito non risponde lo dice la riga in alto, e NBMODES riprova sempre più di rado (fino a 15 minuti).
+- Mandare e leggere sono due scelte separate: puoi accendere solo l'una o solo l'altra.
+
 ## CALL3.TXT, locatori e utenti LoTW
 
 **File › Liste e database** contiene:

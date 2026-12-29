@@ -22893,6 +22893,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>클릭: 시작 날짜, 켜기 또는 끄기</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36849,6 +36853,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>선택한 날짜부터 사용 중인 모드의 QSO 수와 서로 다른 그리드 수.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU의 LiveCQ 사이트에서 본, 내 밴드에서 Q65와 JT65로 들리는 국.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41751,6 +41759,65 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>이 분부터 세기 시작합니다. 예: 콘테스트 시작 시</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>1분에 한 번 사이트에서 읽기</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>사용 중인 밴드에서 지난 한 시간 동안 들린 국을 livecq.n6nu.org에 묻습니다. 이 창이 열려 있을 때만 하며, 디코딩이나 송신 중에는 하지 않습니다. 내 호출부호는 보내지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>호출부호</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>로케이터</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>모드</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>메시지</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>수신국</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>두 번 클릭: DX 호출부호, 로케이터, 주파수. 모드와 주기는 그대로이고 송신은 절대 시작되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>읽기가 꺼져 있습니다.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>사이트가 이 밴드를 다루지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>사이트를 기다리는 중…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC에 업데이트, 밴드 %2 MHz: 지난 한 시간 보고 %3건.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>사이트가 응답하지 않습니다. 다음 시도는 %1 UTC입니다.</translation>
     </message>
 </context>
 </TS>

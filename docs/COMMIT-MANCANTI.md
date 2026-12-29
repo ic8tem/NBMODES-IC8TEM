@@ -3,7 +3,7 @@
 ## Dopo la 1.17.0
 
 - **[FATTA il 29/12, da provare in aria] 811**, decodifiche Q65 e JT65 al sito LiveCQ di N6NU (IC8TEM: «deve poter scaricare le decodifiche sul sito livecq n6nu»). Casella spenta di serie. Prova: test_nbm_livecq (server finto, niente mandato al sito vero). Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare). Da vedere in aria: che il sito accetti e mostri il nome «NBMODES» nella colonna del programma.
-- **[DA FARE, numero dalla sessione generale] LiveCQ, seconda parte**: leggere in NBMODES le decodifiche degli altri dal sito (IC8TEM, 29/12: «Tutte e due»). La lettura non è documentata: prima chiedere a N6NU se va bene.
+- **[FATTA il 29/12, da guardare a video e provare in aria] 824**, finestra «LiveCQ (N6NU)…» in Accessori › Chat & Cluster: chi si sta sentendo sulla banda in uso (IC8TEM: «Tutte e due», poi «esplora il sito, ma direi di procedere comunque»). Lettura spenta di serie, solo a finestra aperta, una volta al minuto, mai durante decodifica o TX; il doppio clic non accende mai la TX. Prova: test_nbm_livecq_read (server finto). Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare). La lettura del sito non è documentata: se N6NU la cambia, la finestra dice che il sito non risponde.
 - **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
 ## Per la 1.18.0
 

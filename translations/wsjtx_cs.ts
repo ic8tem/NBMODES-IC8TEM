@@ -22899,6 +22899,10 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>Click: starting date, on or off</source>
         <translation>Kliknutí: počáteční datum, zapnout nebo vypnout</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36861,6 +36865,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Kolik QSO a různých čtverců v používaném módu od data, které zvolíte.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Kdo je slyšet v Q65 a JT65 na vašem pásmu, ze stránky LiveCQ od N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41765,6 +41773,65 @@ Importovat: jeho QSO se jednou zkopírují do logu NBMODES, bez duplicit.</trans
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Začne počítat od této minuty, například na začátku závodu</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Číst ze stránky jednou za minutu</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Zeptá se livecq.n6nu.org, kdo byl za poslední hodinu slyšet na používaném pásmu. Jen když je toto okno otevřené, nikdy během dekódování nebo vysílání. Vaše značka se neodesílá.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokátor</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mód</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Zpráva</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Slyšel</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dvojklik: značka, lokátor a kmitočet DX. Režim a perioda zůstanou vaše, vysílání se nikdy nespustí.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Čtení je vypnuté.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Stránka toto pásmo nepokrývá.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Čeká se na stránku…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Aktualizováno v %1 UTC, pásmo %2 MHz: %3 hlášení za poslední hodinu.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Stránka neodpovídá. Další pokus v %1 UTC.</translation>
     </message>
 </context>
 </TS>

@@ -22896,6 +22896,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>לחיצה: תאריך התחלה, פעיל או כבוי</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36855,6 +36859,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>כמה קשרים ומשבצות שונות באופן שבשימוש, מתאריך שתבחר.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>מי נשמע ב-Q65 וב-JT65 בתחום שלך, מאתר LiveCQ של N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41758,6 +41766,65 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>מתחיל לספור מהדקה הזאת, למשל בתחילת תחרות</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>קריאה מהאתר פעם בדקה</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>שואל את livecq.n6nu.org מי נשמע בשעה האחרונה בתחום שבשימוש. רק כשהחלון הזה פתוח, אף פעם לא בזמן פענוח או שידור. אות הקריאה שלך לא נשלח.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>אות קריאה</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>לוקטור</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>מצב</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>הודעה</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>נשמע על ידי</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>תוכנה</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>לחיצה כפולה: אות קריאה, לוקטור ותדר של ה-DX. המצב והמחזור נשארים שלך, השידור לעולם לא מתחיל.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>הקריאה כבויה.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>האתר אינו מכסה את התחום הזה.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>ממתין לאתר…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>עודכן ב-%1 UTC, תחום %2 MHz: %3 דיווחים בשעה האחרונה.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>האתר אינו עונה. הניסיון הבא ב-%1 UTC.</translation>
     </message>
 </context>
 </TS>

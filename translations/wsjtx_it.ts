@@ -24573,6 +24573,10 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>Click: starting date, on or off</source>
         <translation>Clic: data di partenza, acceso o spento</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -43256,6 +43260,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Quanti QSO e quanti quadrati diversi nel modo in uso, da una data scelta da te.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Chi si sta sentendo in Q65 e JT65 sulla tua banda, dal sito LiveCQ di N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -44726,6 +44734,65 @@ NBMODES adesso si chiude: riaprilo e le ritrovi. Quelle di adesso si conservano 
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Comincia a contare da questo minuto, per esempio all’inizio di un contest</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Leggi dal sito una volta al minuto</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Chiede a livecq.n6nu.org chi è stato sentito nell’ultima ora sulla banda in uso. Solo con questa finestra aperta, mai durante la decodifica o la trasmissione. Il tuo nominativo non viene mandato.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Messaggio</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Sentito da</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programma</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Doppio clic: nominativo, locatore e frequenza del DX. Modo e periodo restano i tuoi, la TX non parte mai.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Lettura spenta.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Il sito non tiene questa banda.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>In attesa del sito…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Aggiornato alle %1 UTC, banda %2 MHz: %3 righe nell’ultima ora.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Il sito non risponde. Prossima prova alle %1 UTC.</translation>
     </message>
 </context>
 </TS>

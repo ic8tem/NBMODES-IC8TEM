@@ -23402,6 +23402,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Clic: data d’inici, activat o desactivat</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40621,6 +40625,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Quants QSO i quantes quadrícules diferents en el mode en ús, des d’una data que tries.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Qui s’està sentint en Q65 i JT65 a la teva banda, del lloc LiveCQ de N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42549,6 +42557,65 @@ NBMODES es tanca ara: torneu-lo a obrir i la trobareu. La configuració actual e
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Comença a comptar des d’aquest minut, per exemple a l’inici d’un concurs</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Llegeix del lloc web un cop per minut</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Demana a livecq.n6nu.org qui s’ha sentit l’última hora a la banda en ús. Només amb aquesta finestra oberta, mai durant la descodificació o la transmissió. El teu indicatiu no s’envia.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Missatge</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Sentit per</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Doble clic: indicatiu, locator i freqüència del DX. El mode i el període queden com els tens, la TX no comença mai.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>La lectura està desactivada.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>El lloc web no cobreix aquesta banda.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Esperant el lloc web…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Actualitzat a les %1 UTC, banda %2 MHz: %3 informes l’última hora.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>El lloc web no respon. Pròxim intent a les %1 UTC.</translation>
     </message>
 </context>
 </TS>

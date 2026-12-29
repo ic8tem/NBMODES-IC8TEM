@@ -23019,6 +23019,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Tıklama: başlangıç tarihi, açık veya kapalı</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40170,6 +40174,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Seçtiğiniz tarihten itibaren kullanılan modda kaç QSO ve farklı kare olduğu.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>N6NU’nun LiveCQ sitesinden, bandınızda Q65 ve JT65’te kimin duyulduğu.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42098,6 +42106,65 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Bu dakikadan itibaren saymaya başlar, örneğin bir yarışmanın başında</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Siteden dakikada bir oku</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>livecq.n6nu.org sitesine, kullanılan bantta son bir saatte kimin duyulduğunu sorar. Yalnızca bu pencere açıkken, kod çözme veya gönderme sırasında asla. Çağrı işaretiniz gönderilmez.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Çağrı İşareti</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokatör</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Duyan</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Çift tıklama: DX çağrı işareti, lokatör ve frekans. Mod ve periyot sizinki kalır, TX asla başlamaz.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Okuma kapalı.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Site bu bandı kapsamıyor.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Site bekleniyor…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC’de güncellendi, bant %2 MHz: son bir saatte %3 rapor.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Site yanıt vermiyor. Sonraki deneme %1 UTC.</translation>
     </message>
 </context>
 </TS>
