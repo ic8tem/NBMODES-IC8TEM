@@ -66,6 +66,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 #include "NbmSensAuto.hpp"   // voce 746
 #include "NbmRadioGuard.hpp"   // voce 810
+#include "NbmHoundFreq.hpp"   // voce 817
 #include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
 #include "widgets/NbmFt8Light.hpp"   // voce 742
 
@@ -2664,6 +2665,17 @@ private:
   QString nbmRadioGuardZip ();
   void nbmRadioGuardMail (QString const& what);
   void nbmRadioGuardCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_radio_guard)
+  // voce 817 (widgets/mainwindow_v817.cpp): avviso con l'Hound sulla frequenza di chiamata FT8
+  nbm::houndfreq::Watch m_nbmHoundFreq;
+  QVector<qint64> m_nbmFt8Calling;
+  QPointer<QMessageBox> m_nbmHoundFreqBox;
+  QAction * m_nbmHoundFreqAct {nullptr};
+  void nbmHoundFreqSetup ();
+  void nbmHoundFreqFoxHere ();
+  void nbmHoundFreqTick ();
+  void nbmHoundFreqOpen ();
+  void nbmHoundFreqRefresh (bool onAir);
+  void nbmHoundFreqCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_hound_freq)
   // voce 805 (IZ8ESX, widgets/mainwindow_v805.cpp): i miei QSO nuovi anche in fondo all'ADIF dell'altro programma
   struct NbmOtherAdif;
   std::shared_ptr<NbmOtherAdif> m_nbmOtherAdif;   // vuoto finche' non serve

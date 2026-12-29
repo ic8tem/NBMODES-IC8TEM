@@ -3427,6 +3427,16 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO podepíše TQSL a odešlou se najednou, nejvýše jednou za 30 minut. Při neúspěchu se zobrazí varování a QSO zůstanou ve frontě</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Varovat, když je Hound na volací frekvenci FT8</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound nebo SuperHound je zapnutý a rádio je na běžné volací frekvenci FT8 (například 14.074 MHz): zpráva to jednou oznámí. Sama nic nemění.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22811,6 +22821,51 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Žádný e-mailový program: pošlete balíček na ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Varovat, když je Hound na volací frekvenci FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound nebo SuperHound je zapnutý a rádio je na běžné volací frekvenci FT8 (například 14.074 MHz): zpráva to jednou oznámí. Sama nic nemění.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 na volací frekvenci FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 je zapnutý a rádio je na %2 MHz, běžné volací frekvenci FT8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpedice v režimu Fox/Hound obvykle pracují na jiných frekvencích: ověřte tu, kterou oznámily.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Přejít na %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>Vypnout %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Už nevarovat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Znovu se zapíná v nabídce DXpedice (Fox/Hound) nebo v Nastavení</translation>
     </message>
 </context>
 <context>

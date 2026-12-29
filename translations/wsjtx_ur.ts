@@ -3426,6 +3426,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>QSO پر TQSL دستخط کرتا ہے اور وہ اکٹھے بھیجے جاتے ہیں، ہر 30 منٹ میں زیادہ سے زیادہ ایک بار۔ ناکامی پر انتباہ ظاہر ہوتا ہے اور QSO قطار میں رہتے ہیں</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound کے FT8 کالنگ فریکوئنسی پر ہونے پر خبردار کریں</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound یا SuperHound آن ہو اور ریڈیو معمول کی FT8 کالنگ فریکوئنسی پر ہو (مثلاً 14.074 MHz): ایک پیغام ایک بار بتاتا ہے۔ یہ خود کچھ نہیں بدلتا۔</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22808,6 +22818,51 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>کوئی ای میل پروگرام نہیں: پیکج ic8tem@gmail.com پر بھیجیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Hound کے FT8 کالنگ فریکوئنسی پر ہونے پر خبردار کریں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound یا SuperHound آن ہو اور ریڈیو معمول کی FT8 کالنگ فریکوئنسی پر ہو (مثلاً 14.074 MHz): ایک پیغام ایک بار بتاتا ہے۔ یہ خود کچھ نہیں بدلتا۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>‎%1 FT8 کالنگ فریکوئنسی پر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>‎%1 آن ہے اور ریڈیو ‎%2 MHz پر ہے، جو معمول کی FT8 کالنگ فریکوئنسی ہے۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>Fox/Hound موڈ والی DXpedition عموماً دوسری فریکوئنسیوں پر کام کرتی ہیں: ان کی اعلان کردہ فریکوئنسی دیکھیں۔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>‎%1 MHz پر جائیں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>‎%1 بند کریں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>دوبارہ خبردار نہ کریں</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>DXpedition (Fox/Hound) مینو یا ترتیبات سے دوبارہ آن کریں</translation>
     </message>
 </context>
 <context>

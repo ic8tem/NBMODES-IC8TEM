@@ -2794,7 +2794,7 @@ The **Advanced** tab holds the WSJT-X options for experts and some NBMODES optio
 
 **Special operating activity.** At the bottom of the box:
 
-- **Automatic Hound when a Fox is heard** (on by default) and **Recognize SuperFox in normal FT8** (on by default when the PC has at least 4 processor threads): the same choices as in *☰ › Automation › DXpedition (Fox/Hound)*. See «Automatic Hound and SuperFox» in the chapter «Making a QSO».
+- **Automatic Hound when a Fox is heard** (on by default), **Warn when Hound is on the FT8 calling frequency** (on by default, since 1.18.0) and **Recognize SuperFox in normal FT8** (on by default when the PC has at least 4 processor threads): the same choices as in *☰ › Automation › DXpedition (Fox/Hound)*. See «Automatic Hound and SuperFox» in the chapter «Making a QSO».
 
 > **Old PCs:** on a PC with 2 cores and 4 GB you can turn off **Decode › FT8/FT4 late phase** and choose a limit in **JT65: maximum decodes per period:**.
 
@@ -3646,6 +3646,22 @@ Where they are:
 - **Leaving FT8** (for example switching to FT4 or MSK144) Fox, SuperFox, Hound and SuperHound switch off by themselves,
   the Fox queue is emptied and Enable Tx switches off. The status bar says so.
 - With Fox or SuperFox the Multi Answer switches off (see the «Multi Answer» chapter).
+
+**The warning on the calling frequency (since 1.18.0).** In FT8, turning on Hound or SuperHound does not move the radio. If it stays on
+the normal FT8 calling frequency of the band (for example 14.074 MHz, within 3 kHz), a message appears: DXpeditions in
+Fox/Hound mode usually work on other frequencies. It also appears when you get there with Hound already on, once the radio has
+stopped. It changes nothing by itself. The buttons:
+
+- **OK**: closes it and everything stays as it is;
+- **Turn Hound off** (or **Turn SuperHound off**): like the **Off** entry of the menu;
+- **Go to … MHz**: moves the radio to the DXpedition frequency of the band (3.567, 7.056, 10.131, 14.090, 18.095, 21.091,
+  24.911 or 28.091 MHz). On the other bands the button is not there. If the DXpedition announced another one, use that;
+- **Do not warn again**: the warning does not come back. Turn it on again with **Warn when Hound is on the FT8 calling
+  frequency**, in the **DXpedition (Fox/Hound)** menu or in **Settings › Advanced › Special operating activity**.
+
+It appears only once, until you turn Hound off or change frequency; if you do, it closes by itself. During a transmission it
+waits for the end, and it does not open over **Halt TX**. It does not appear when Hound turns on because a Fox is heard right
+there: with the automatic Hound, or by double-clicking a «SuperFox» line.
 
 **What it is for.** In normal FT8, when the **Fox** of a DXpedition is decoded (compound messages with «RR73;» in two different periods), NBMODES switches to **Hound** by itself:
 

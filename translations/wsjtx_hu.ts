@@ -3368,6 +3368,16 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>A QSO-kat a TQSL írja alá, és együtt mennek el, legfeljebb 30 percenként egyszer. Hiba esetén figyelmeztetés jelenik meg, és a QSO-k a sorban maradnak</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Figyelmeztetés, ha a Hound az FT8 hívófrekvencián van</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>A Hound vagy a SuperHound be van kapcsolva, és a rádió a szokásos FT8 hívófrekvencián áll (például 14.074 MHz): egy üzenet egyszer jelzi. Magától semmit sem változtat.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23131,6 +23141,51 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Nincs levelezőprogram: küldje el a csomagot ide: ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Figyelmeztetés, ha a Hound az FT8 hívófrekvencián van</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>A Hound vagy a SuperHound be van kapcsolva, és a rádió a szokásos FT8 hívófrekvencián áll (például 14.074 MHz): egy üzenet egyszer jelzi. Magától semmit sem változtat.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 az FT8 hívófrekvencián</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 be van kapcsolva, és a rádió itt áll: %2 MHz, a szokásos FT8 hívófrekvencia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>A Fox/Hound módú DXpedíciók általában más frekvenciákon dolgoznak: ellenőrizd a bejelentett frekvenciát.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Ugrás: %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 kikapcsolása</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Ne figyelmeztess többé</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Újra bekapcsolható a DXpedíció (Fox/Hound) menüben vagy a Beállításokban</translation>
     </message>
 </context>
 <context>

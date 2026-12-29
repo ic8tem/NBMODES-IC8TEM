@@ -5,6 +5,9 @@
 - **[FATTA il 29/12, da provare in aria] 811**, decodifiche Q65 e JT65 al sito LiveCQ di N6NU (IC8TEM: «deve poter scaricare le decodifiche sul sito livecq n6nu»). Casella spenta di serie. Prova: test_nbm_livecq (server finto, niente mandato al sito vero). Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare). Da vedere in aria: che il sito accetti e mostri il nome «NBMODES» nella colonna del programma.
 - **[DA FARE, numero dalla sessione generale] LiveCQ, seconda parte**: leggere in NBMODES le decodifiche degli altri dal sito (IC8TEM, 29/12: «Tutte e due»). La lettura non è documentata: prima chiedere a N6NU se va bene.
 - **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
+## Per la 1.18.0
+
+- **[FATTA il 29/12, da guardare a video anche a 1024x768] 817**, avviso con Hound o SuperHound sulla frequenza di chiamata FT8 (IC8TEM: «nella 1.18 inserisci un popup per avviso hound o superhound sulla freq di chiamata»). Prove: test_nbm_hound_freq, test_wsjtx_hound_freq. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 
 ## Per la 1.17.0
 

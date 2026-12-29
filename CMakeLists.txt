@@ -1489,6 +1489,17 @@ if (WSJT_ENABLE_TESTS)
   if (WIN32)
     set_property (TEST test_wsjtx_radio_guard APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
+  # IC8TEM-Claude (29/12, voce 817): avviso con l'Hound sulla frequenza di chiamata, nel programma vero con la radio finta
+  add_test (NAME test_wsjtx_hound_freq
+    COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-HOUNDFREQ)
+  set_tests_properties (test_wsjtx_hound_freq PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_HOUNDFREQ_CHECK=${CMAKE_BINARY_DIR}/hound-freq.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_hound_freq"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 180)
+  if (WIN32)
+    set_property (TEST test_wsjtx_hound_freq APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato resta saltato (Esc, Hound, modi, Multi Answer, ogni vista e tema) e
   # c'e' ancora al riavvio, con le stesse impostazioni
   foreach (_nbm_tx1 IN ITEMS tx1 riavvio)

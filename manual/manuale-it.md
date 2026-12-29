@@ -3213,7 +3213,7 @@ La scheda **Avanzate** raccoglie le opzioni che servono di rado. Oltre a quelle 
   - **FSK441: 2° decoder (N)** (spento di serie): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».
   - **Fase tardiva: motore MSHV** (accesa di serie): si usa solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Spegnerla fa risparmiare CPU sui PC vecchi.
 - **Parametri di decodifica JT65 VHF/UHF/Microonde › JT65: massimo di decodifiche per periodo:** **Tutte** (di serie), 4, 8, 16 o 32. Il JT65 si ferma dopo tante decodifiche in un periodo, come «Max decoded signals» di MSHV: sui PC lenti il decoder finisce in tempo.
-- **Attività operativa speciale**, in fondo: **Hound automatico quando si sente una Fox** (accesa di serie) e **Riconosci SuperFox in FT8 normale** (accesa di serie solo sui PC con almeno 4 processori logici). Sono le stesse voci del menu DXpedition: vedi «Hound automatico e SuperFox».
+- **Attività operativa speciale**, in fondo: **Hound automatico quando si sente una Fox** (accesa di serie), **Avvisa se l'Hound è sulla frequenza di chiamata FT8** (accesa di serie, dalla 1.18.0) e **Riconosci SuperFox in FT8 normale** (accesa di serie solo sui PC con almeno 4 processori logici). Sono le stesse voci del menu DXpedition: vedi «Hound automatico e SuperFox».
 
 > **PC vecchi:** se le decodifiche arrivano tardi, prova a spegnere la **Fase tardiva FT8/FT4** e **Riconosci SuperFox in FT8 normale**. Tutte le opzioni pesanti sono anche nella scheda **CPU LOAD**.
 
@@ -4069,6 +4069,22 @@ restano in vista, spenti: un clic porta in FT8. Durante la trasmissione sono gri
 - **Uscendo dall'FT8** (per esempio passando a FT4 o MSK144) Fox, SuperFox, Hound e SuperHound si spengono da soli, la
   coda del Fox si svuota e Abilita TX si spegne. La barra di stato lo dice.
 - Col Fox o col SuperFox la Multi Answer si spegne (vedi il capitolo «Multi Answer»).
+
+**L'avviso sulla frequenza di chiamata (dalla 1.18.0).** In FT8, accendere Hound o SuperHound non sposta la radio. Se resta sulla
+normale frequenza di chiamata FT8 della banda (per esempio 14.074 MHz, a meno di 3 kHz), compare un messaggio: le DXpedition
+in modo Fox/Hound lavorano di solito su altre frequenze. Compare anche quando ci arrivi con l'Hound già acceso, a radio
+ferma. Da solo non cambia niente. I pulsanti:
+
+- **OK**: lo chiude e tutto resta com'è;
+- **Spegni Hound** (o **Spegni SuperHound**): come la voce **Spento** del menu;
+- **Vai a … MHz**: porta la radio sulla frequenza per DXpedition della banda (3.567, 7.056, 10.131, 14.090, 18.095, 21.091,
+  24.911 o 28.091 MHz). Nelle altre bande il pulsante non c'è. Se la DXpedition ne ha annunciata un'altra, vale la sua;
+- **Non avvisare più**: l'avviso non torna. Si riaccende con **Avvisa se l'Hound è sulla frequenza di chiamata FT8**, nel menu
+  **DXpedition (Fox/Hound)** o in **Impostazioni › Avanzate › Attività operativa speciale**.
+
+Compare una volta sola, finché non spegni l'Hound o non cambi frequenza; se lo fai, si chiude da solo. Durante la trasmissione
+aspetta la fine, e non si apre sopra **Halt TX**. Non compare quando l'Hound si accende perché un Fox si sente proprio lì:
+con l'Hound automatico, o col doppio clic su una riga «SuperFox».
 
 **A cosa serve.** In FT8 normale, quando si decodifica il **Fox** di una DXpedition (i messaggi composti con «RR73;» in due periodi diversi), NBMODES passa da solo in **Hound**:
 

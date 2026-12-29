@@ -7124,6 +7124,8 @@ void Configuration::impl::nbm_more_build ()
   {
     full_row (ui_->gridLayout_15, m->check ("NBM/HoundAuto", true, tr ("Automatic Hound when a Fox is heard"),
                                             tr ("In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.")));
+    full_row (ui_->gridLayout_15, m->check ("NBM/HoundFreqWarn", true, tr ("Warn when Hound is on the FT8 calling frequency"),   // voce 817
+                                            tr ("Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.")));
     full_row (ui_->gridLayout_15, m->check ("NBM/SuperFoxProbe", QThread::idealThreadCount () >= 4,   // = nbm::cpuCount (), che sta fuori dalla libreria
                                             tr ("Recognize SuperFox in normal FT8"),
                                             tr ("In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.")));

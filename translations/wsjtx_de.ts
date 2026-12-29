@@ -3406,6 +3406,16 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
         <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
         <translation>Die QSOs werden von TQSL signiert und gesammelt gesendet, höchstens alle 30 Minuten. Bei Fehlschlag erscheint eine Warnung, und die QSOs bleiben in der Warteschlange</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Warnen, wenn Hound auf der FT8-Anruffrequenz ist</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound oder SuperHound ist an und das Funkgerät steht auf der normalen FT8-Anruffrequenz (zum Beispiel 14.074 MHz): Eine Meldung weist einmal darauf hin. Von selbst ändert sie nichts.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23372,6 +23382,51 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <location filename="../widgets/mainwindow_v810.cpp"/>
         <source>No e-mail program: send the package to ic8tem@gmail.com</source>
         <translation>Kein E-Mail-Programm: Senden Sie das Paket an ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Warn when Hound is on the FT8 calling frequency</source>
+        <translation>Warnen, wenn Hound auf der FT8-Anruffrequenz ist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Hound or SuperHound on with the radio on the normal FT8 calling frequency (for example 14.074 MHz): a message says so, once. It changes nothing by itself.</source>
+        <translation>Hound oder SuperHound ist an und das Funkgerät steht auf der normalen FT8-Anruffrequenz (zum Beispiel 14.074 MHz): Eine Meldung weist einmal darauf hin. Von selbst ändert sie nichts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 on the FT8 calling frequency</source>
+        <translation>%1 auf der FT8-Anruffrequenz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>%1 is on and the radio is on %2 MHz, the normal FT8 calling frequency.</source>
+        <translation>%1 ist an und das Funkgerät steht auf %2 MHz, der normalen FT8-Anruffrequenz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>DXpeditions in Fox/Hound mode usually work on other frequencies: check the one they announced.</source>
+        <translation>DXpeditionen im Fox/Hound-Betrieb arbeiten meist auf anderen Frequenzen: Prüfen Sie die angekündigte Frequenz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Go to %1 MHz</source>
+        <translation>Auf %1 MHz gehen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Turn %1 off</source>
+        <translation>%1 ausschalten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Do not warn again</source>
+        <translation>Nicht mehr warnen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v817.cpp"/>
+        <source>Back on in the DXpedition (Fox/Hound) menu or in the Settings</source>
+        <translation>Wieder einschalten im Menü DXpedition (Fox/Hound) oder in den Einstellungen</translation>
     </message>
 </context>
 <context>
