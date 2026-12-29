@@ -22896,6 +22896,10 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>Click: starting date, on or off</source>
         <translation>Klikk: startdato, på eller av</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36855,6 +36859,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hvor mange QSO-er og ulike ruter i modusen som er i bruk, fra en dato du velger.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Hvem som høres i Q65 og JT65 på ditt bånd, fra LiveCQ-siden til N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41833,6 +41841,65 @@ Importer den: QSO-ene kopieres én gang inn i NBMODES-loggen, uten duplikater.</
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Begynner å telle fra dette minuttet, for eksempel ved starten av en contest</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Les fra siden én gang i minuttet</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Spør livecq.n6nu.org hvem som er hørt den siste timen på båndet i bruk. Bare mens dette vinduet er åpent, aldri under dekoding eller sending. Kallesignalet ditt sendes ikke.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Kallesignal</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modus</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Melding</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Hørt av</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dobbeltklikk: DX-kallesignal, lokator og frekvens. Modus og periode forblir dine, TX starter aldri.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Lesing er av.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Siden dekker ikke dette båndet.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Venter på siden…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Oppdatert kl. %1 UTC, bånd %2 MHz: %3 rapporter den siste timen.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Siden svarer ikke. Neste forsøk kl. %1 UTC.</translation>
     </message>
 </context>
 </TS>

@@ -22900,6 +22900,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Klikšķis: sākuma datums, ieslēgts vai izslēgts</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39897,6 +39901,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Cik QSO un dažādu kvadrātu izmantotajā režīmā kopš jūsu izvēlētā datuma.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Kas dzirdams Q65 un JT65 jūsu joslā, no N6NU vietnes LiveCQ.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41825,6 +41833,65 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Sāk skaitīt no šīs minūtes, piemēram, sacensību sākumā</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Lasīt no vietnes reizi minūtē</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Jautā livecq.n6nu.org, kas pēdējā stundā dzirdēts izmantotajā joslā. Tikai kamēr šis logs ir atvērts, nekad dekodēšanas vai raidīšanas laikā. Jūsu izsaukuma signāls netiek sūtīts.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Izsaukuma signāls</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokators</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Režīms</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Ziņojums</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Dzirdēja</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programma</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dubultklikšķis: DX izsaukuma signāls, lokators un frekvence. Režīms un periods paliek jūsu, TX nekad nesākas.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Lasīšana ir izslēgta.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Vietne neaptver šo joslu.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Gaida vietni…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Atjaunināts %1 UTC, josla %2 MHz: %3 ziņojumi pēdējā stundā.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Vietne neatbild. Nākamais mēģinājums %1 UTC.</translation>
     </message>
 </context>
 </TS>

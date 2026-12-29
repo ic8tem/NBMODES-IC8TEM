@@ -5895,6 +5895,18 @@ Reporting*, **Send Q65 and JT65 decodes to LiveCQ (N6NU)** (off by default; no r
   minutes. The first error is written in the log.
 - **MAP65 and QMAP** send their own decodes by themselves, with their own settings: this box does not change them.
 
+**Reading who is being heard.** **☰ › Accessories › Chat & Cluster › LiveCQ (N6NU)…** opens a window with the decodes of
+the last hour from all stations that send them to the site, on the band in use (the latest 100 at most): time, callsign,
+locator, mode, message, dB, DT, frequency, who heard it and with which program.
+
+- Reading is **off by default**: turn on **Read from the site once a minute** at the top of the window.
+- It reads only while the window is open, at most once a minute, never during decoding or transmission. Your callsign is
+  not sent.
+- **Double click** on a row: DX call, locator and frequency. Mode and period stay yours: look at the *Mode* column and
+  change them if needed. **TX never starts**; if *Enable Tx* was on it is turned off, as with the cluster.
+- If the site does not answer, the line at the top says so and NBMODES tries again less and less often (up to 15 minutes).
+- Sending and reading are two separate choices: you can turn on only one of them.
+
 ## CALL3.TXT, locators and LoTW users
 
 **File › Lists and databases** contains:

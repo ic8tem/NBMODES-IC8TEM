@@ -22899,6 +22899,10 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>Click: starting date, on or off</source>
         <translation>Clic: data de început, pornit sau oprit</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36861,6 +36865,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Câte QSO-uri și careuri diferite în modul folosit, de la o dată aleasă de tine.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Cine se aude în Q65 și JT65 în banda dvs., de pe site-ul LiveCQ al N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41840,6 +41848,65 @@ Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplic
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Începe să numere din acest minut, de exemplu la începutul unui concurs</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Citește de pe site o dată pe minut</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Întreabă livecq.n6nu.org cine a fost auzit în ultima oră în banda folosită. Doar cât timp această fereastră este deschisă, niciodată în timpul decodării sau al emisiei. Indicativul dvs. nu este trimis.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Auzit de</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dublu clic: indicativul, locatorul și frecvența DX. Modul și perioada rămân ale dvs., emisia nu pornește niciodată.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Citirea este oprită.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Site-ul nu acoperă această bandă.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Se așteaptă site-ul…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Actualizat la %1 UTC, banda %2 MHz: %3 rapoarte în ultima oră.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Site-ul nu răspunde. Următoarea încercare la %1 UTC.</translation>
     </message>
 </context>
 </TS>

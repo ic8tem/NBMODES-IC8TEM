@@ -22896,6 +22896,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>کلک: آغاز کی تاریخ، آن یا آف</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36855,6 +36859,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>استعمال ہونے والے موڈ میں کتنے QSO اور مختلف گرڈز، آپ کی منتخب کردہ تاریخ سے۔</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>آپ کے بینڈ پر Q65 اور JT65 میں کون سنا جا رہا ہے، N6NU کی LiveCQ سائٹ سے۔</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41833,6 +41841,65 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>اسی منٹ سے گننا شروع کرتا ہے، مثلاً مقابلے کے آغاز پر</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>سائٹ سے منٹ میں ایک بار پڑھیں</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>livecq.n6nu.org سے پوچھتا ہے کہ زیر استعمال بینڈ پر پچھلے ایک گھنٹے میں کون سنا گیا۔ صرف جب یہ ونڈو کھلی ہو، ڈی کوڈنگ یا ترسیل کے دوران کبھی نہیں۔ آپ کا کال سائن نہیں بھیجا جاتا۔</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>کال</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>لوکیٹر</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>موڈ</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>پیغام</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>کس نے سنا</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>پروگرام</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>ڈبل کلک: DX کال، لوکیٹر اور فریکوئنسی۔ موڈ اور دورانیہ آپ ہی کے رہتے ہیں، TX کبھی شروع نہیں ہوتا۔</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>پڑھنا بند ہے۔</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>سائٹ اس بینڈ کا احاطہ نہیں کرتی۔</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>سائٹ کا انتظار…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>%1 UTC پر تازہ، بینڈ %2 MHz: پچھلے ایک گھنٹے میں %3 رپورٹیں۔</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>سائٹ جواب نہیں دے رہی۔ اگلی کوشش %1 UTC پر۔</translation>
     </message>
 </context>
 </TS>

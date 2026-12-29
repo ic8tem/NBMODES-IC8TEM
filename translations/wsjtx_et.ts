@@ -23025,6 +23025,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Click: starting date, on or off</source>
         <translation>Klõps: alguskuupäev, sees või väljas</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40205,6 +40209,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Mitu QSO-d ja erinevat ruutu kasutatavas režiimis alates valitud kuupäevast.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Keda sinu lainealal Q65-s ja JT65-s kuuldakse, N6NU LiveCQ saidilt.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42208,6 +42216,65 @@ NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded s�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Hakkab lugema sellest minutist, näiteks võistluse alguses</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Loe saidilt kord minutis</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Küsib saidilt livecq.n6nu.org, keda on viimase tunni jooksul kasutataval lainealal kuuldud. Ainult siis, kui see aken on avatud, mitte kunagi dekodeerimise või saatmise ajal. Sinu kutsungit ei saadeta.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Kutsung</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokaator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Režiim</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Sõnum</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Kuulis</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Topeltklõps: DX-i kutsung, lokaator ja sagedus. Režiim ja periood jäävad sinu omaks, saatmine ei käivitu kunagi.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Lugemine on väljas.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Sait ei kata seda laineala.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Saidi ootamine…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Uuendatud kell %1 UTC, laineala %2 MHz: %3 teadet viimase tunni jooksul.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Sait ei vasta. Järgmine katse kell %1 UTC.</translation>
     </message>
 </context>
 </TS>

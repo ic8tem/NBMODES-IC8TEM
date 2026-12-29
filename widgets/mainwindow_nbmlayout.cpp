@@ -18553,6 +18553,10 @@ void MainWindow::nbmSetupCluster ()
   telnet->setObjectName (QStringLiteral ("nbmActTelnet"));
   connect (telnet, &QAction::triggered, this, [this] {nbmTelnetWindow ();});
   m_nbmChatMenu->addAction (telnet);
+  auto * livecq = new QAction {tr ("LiveCQ (N6NU)…"), this};   // voce 824
+  livecq->setObjectName (QStringLiteral ("nbmActLiveCq"));
+  connect (livecq, &QAction::triggered, this, [this] {nbmLiveCqWindow ();});
+  m_nbmChatMenu->addAction (livecq);
   nbmFt4Setup ();   // voce 748
   // G4 popup 5: tasto destro sulle decodifiche = spot al DX cluster
   auto hook = [this] (QMenu * menu, QString const& text) {

@@ -22893,6 +22893,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>Click: starting date, on or off</source>
         <translation>Klik: tanggal mulai, aktif atau nonaktif</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36849,6 +36853,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Berapa QSO dan grid berbeda dalam mode yang dipakai, sejak tanggal yang Anda pilih.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Siapa yang terdengar di Q65 dan JT65 pada band Anda, dari situs LiveCQ N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41826,6 +41834,65 @@ Impor: QSO-nya disalin sekali ke log NBMODES, tanpa duplikat.</translation>
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Mulai menghitung dari menit ini, misalnya pada awal kontes</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Baca dari situs sekali per menit</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Menanyakan livecq.n6nu.org siapa yang terdengar dalam satu jam terakhir di band yang dipakai. Hanya saat jendela ini terbuka, tidak pernah saat dekode atau transmisi. Tanda panggil Anda tidak dikirim.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Tanda panggil</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Pesan</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Didengar oleh</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Klik ganda: tanda panggil, lokator, dan frekuensi DX. Mode dan periode tetap milik Anda, TX tidak pernah dimulai.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Pembacaan mati.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Situs tidak mencakup band ini.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Menunggu situs…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Diperbarui pukul %1 UTC, band %2 MHz: %3 laporan dalam satu jam terakhir.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Situs tidak menjawab. Percobaan berikutnya pukul %1 UTC.</translation>
     </message>
 </context>
 </TS>

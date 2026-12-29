@@ -22896,6 +22896,10 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>Click: starting date, on or off</source>
         <translation>Smellur: upphafsdagur, kveikt eða slökkt</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36855,6 +36859,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hversu mörg QSO og ólíkir reitir í þeim hætti sem er í notkun, frá degi sem þú velur.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Hverjir heyrast í Q65 og JT65 á þínu bandi, af LiveCQ-vef N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41833,6 +41841,65 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Byrjar að telja frá þessari mínútu, til dæmis við upphaf keppni</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Lesa af vefnum einu sinni á mínútu</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Spyr livecq.n6nu.org hverjir hafa heyrst síðustu klukkustund á bandinu sem er í notkun. Aðeins þegar þessi gluggi er opinn, aldrei við afkóðun eða sendingu. Kallmerkið þitt er ekki sent.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Kallmerki</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Staðsetning</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Hamur</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Skilaboð</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Heyrt af</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Forrit</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Tvísmellur: kallmerki, staðsetning og tíðni DX. Hamur og lota haldast þín, sending fer aldrei af stað.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Slökkt er á lestri.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Vefurinn nær ekki yfir þetta band.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Beðið eftir vefnum…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Uppfært kl. %1 UTC, band %2 MHz: %3 skýrslur síðustu klukkustund.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Vefurinn svarar ekki. Næsta tilraun kl. %1 UTC.</translation>
     </message>
 </context>
 </TS>

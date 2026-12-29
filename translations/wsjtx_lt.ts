@@ -22899,6 +22899,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>Spustelėjimas: pradžios data, įjungta arba išjungta</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36861,6 +36865,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Kiek QSO ir skirtingų kvadratų naudojamu režimu nuo jūsų pasirinktos datos.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Kas girdimas Q65 ir JT65 jūsų ruože, iš N6NU svetainės LiveCQ.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41840,6 +41848,65 @@ Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikarto
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Pradeda skaičiuoti nuo šios minutės, pavyzdžiui, varžybų pradžioje</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Skaityti iš svetainės kartą per minutę</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Klausia livecq.n6nu.org, kas per pastarąją valandą girdėta naudojamame ruože. Tik kol šis langas atidarytas, niekada dekoduojant ar perduodant. Jūsų šaukinys nesiunčiamas.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Šaukinys</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokatorius</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Režimas</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Pranešimas</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Girdėjo</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dukart spustelėkite: DX šaukinys, lokatorius ir dažnis. Režimas ir periodas lieka jūsų, TX niekada neįsijungia.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Skaitymas išjungtas.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Svetainė neapima šio ruožo.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Laukiama svetainės…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Atnaujinta %1 UTC, ruožas %2 MHz: %3 pranešimai per pastarąją valandą.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Svetainė neatsako. Kitas bandymas %1 UTC.</translation>
     </message>
 </context>
 </TS>

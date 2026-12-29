@@ -22320,6 +22320,10 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>Click: starting date, on or off</source>
         <translation>Klik: začetni datum, vklop ali izklop</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -40145,6 +40149,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Koliko zvez in različnih polj v uporabljenem načinu od datuma, ki ga izberete.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Koga se sliši v Q65 in JT65 na vašem pasu, s strani LiveCQ postaje N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -41690,6 +41698,65 @@ NBMODES se zdaj zapre: znova ga odprite in nastavitve bodo tam. Trenutne nastavi
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Začne šteti od te minute, na primer ob začetku tekmovanja</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Beri s strani enkrat na minuto</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Vpraša livecq.n6nu.org, koga so v zadnji uri slišali na uporabljenem pasu. Samo ko je to okno odprto, nikoli med dekodiranjem ali oddajanjem. Vaš klicni znak se ne pošlje.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Znak</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Način</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Sporočilo</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Slišal</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dvojni klik: klicni znak, lokator in frekvenca DX. Način in perioda ostaneta vaša, oddaja se nikoli ne začne.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Branje je izklopljeno.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Stran ne pokriva tega pasu.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Čakanje na stran…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Posodobljeno ob %1 UTC, pas %2 MHz: %3 poročil v zadnji uri.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Stran se ne odziva. Naslednji poskus ob %1 UTC.</translation>
     </message>
 </context>
 </TS>

@@ -22896,6 +22896,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>Κλικ: ημερομηνία έναρξης, ενεργό ή ανενεργό</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36855,6 +36859,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Πόσα QSO και διαφορετικά τετράγωνα στον τρόπο που χρησιμοποιείται, από ημερομηνία που επιλέγετε.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Ποιοι ακούγονται σε Q65 και JT65 στην μπάντα σας, από τον ιστότοπο LiveCQ του N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41833,6 +41841,65 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Αρχίζει να μετρά από αυτό το λεπτό, για παράδειγμα στην αρχή ενός διαγωνισμού</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Ανάγνωση από τον ιστότοπο μία φορά το λεπτό</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Ρωτά το livecq.n6nu.org ποιοι ακούστηκαν την τελευταία ώρα στην μπάντα που χρησιμοποιείτε. Μόνο όσο αυτό το παράθυρο είναι ανοιχτό, ποτέ κατά την αποκωδικοποίηση ή την εκπομπή. Το διακριτικό σας δεν αποστέλλεται.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Σήμα κλήσης</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Λειτουργία</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Μήνυμα</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Ακούστηκε από</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Πρόγραμμα</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Διπλό κλικ: διακριτικό, locator και συχνότητα του DX. Ο τρόπος και η περίοδος μένουν δικά σας, η εκπομπή δεν ξεκινά ποτέ.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Η ανάγνωση είναι κλειστή.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Ο ιστότοπος δεν καλύπτει αυτή την μπάντα.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Αναμονή για τον ιστότοπο…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Ενημερώθηκε στις %1 UTC, μπάντα %2 MHz: %3 αναφορές την τελευταία ώρα.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Ο ιστότοπος δεν απαντά. Επόμενη προσπάθεια στις %1 UTC.</translation>
     </message>
 </context>
 </TS>

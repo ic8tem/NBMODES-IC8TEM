@@ -23219,6 +23219,10 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>Click: starting date, on or off</source>
         <translation>Kattintás: kezdő dátum, be vagy ki</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40337,6 +40341,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hány QSO és különböző négyzet a használt üzemmódban, az Ön által választott dátumtól.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Kit hallanak Q65-ben és JT65-ben az Ön sávján, az N6NU LiveCQ oldaláról.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42265,6 +42273,65 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Ettől a perctől kezd számolni, például egy verseny kezdetén</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Olvasás az oldalról percenként egyszer</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Megkérdezi a livecq.n6nu.org oldalt, kit hallottak az elmúlt órában a használt sávon. Csak amíg ez az ablak nyitva van, dekódolás vagy adás közben soha. Az Ön hívójelét nem küldi el.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokátor</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mód</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Üzenet</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Hallotta</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dupla kattintás: a DX hívójele, lokátora és frekvenciája. Az üzemmód és a periódus az Öné marad, az adás soha nem indul el.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Az olvasás ki van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Az oldal nem fedi le ezt a sávot.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Várakozás az oldalra…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Frissítve %1 UTC-kor, %2 MHz-es sáv: %3 jelentés az elmúlt órában.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Az oldal nem válaszol. Következő próba %1 UTC-kor.</translation>
     </message>
 </context>
 </TS>

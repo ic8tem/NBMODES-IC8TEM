@@ -22908,6 +22908,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Click: starting date, on or off</source>
         <translation>نقرة: تاريخ البدء، تشغيل أو إيقاف</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36879,6 +36883,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>عدد الاتصالات والمربعات المختلفة في النمط المستخدم، منذ تاريخ تختاره.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>من يُسمع في Q65 و JT65 على نطاقك، من موقع LiveCQ الخاص بـ N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41786,6 +41794,65 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>يبدأ العد من هذه الدقيقة، مثلاً عند بداية مسابقة</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>القراءة من الموقع مرة كل دقيقة</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>يسأل livecq.n6nu.org عمن سُمع في الساعة الأخيرة على النطاق المستخدم. فقط أثناء فتح هذه النافذة، وليس أبدًا أثناء فك الترميز أو الإرسال. لا يُرسل نداؤك.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>النداء</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>المحدد</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>النمط</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>الرسالة</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>سمعه</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>البرنامج</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>نقر مزدوج: نداء DX والمحدد والتردد. يبقى النمط والفترة كما اخترتهما، ولا يبدأ الإرسال أبدًا.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>القراءة متوقفة.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>الموقع لا يغطي هذا النطاق.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>في انتظار الموقع…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>حُدّث في %1 UTC، النطاق %2 MHz: %3 تقارير في الساعة الأخيرة.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>الموقع لا يستجيب. المحاولة التالية في %1 UTC.</translation>
     </message>
 </context>
 </TS>

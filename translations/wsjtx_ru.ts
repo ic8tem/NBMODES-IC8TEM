@@ -23240,6 +23240,10 @@ Until the file is back, decoding does not start.</source>
         <source>Click: starting date, on or off</source>
         <translation>Щелчок: дата начала, вкл. или выкл.</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40384,6 +40388,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Сколько QSO и разных квадратов в текущем виде связи, начиная с выбранной вами даты.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Кого слышно в Q65 и JT65 на вашем диапазоне, с сайта LiveCQ от N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42312,6 +42320,65 @@ NBMODES сейчас закроется: откройте программу с�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Начинает считать с этой минуты, например в начале соревнований</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Читать с сайта раз в минуту</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Спрашивает у livecq.n6nu.org, кого слышали за последний час на текущем диапазоне. Только пока это окно открыто, никогда во время декодирования или передачи. Ваш позывной не отправляется.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Позывной</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Локатор</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Режим</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Сообщение</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Кто слышал</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Программа</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Двойной щелчок: позывной, локатор и частота DX. Режим и период остаются вашими, передача никогда не включается.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Чтение выключено.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Сайт не охватывает этот диапазон.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Ожидание сайта…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Обновлено в %1 UTC, диапазон %2 МГц: %3 сообщений за последний час.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Сайт не отвечает. Следующая попытка в %1 UTC.</translation>
     </message>
 </context>
 </TS>

@@ -22896,6 +22896,10 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>Click: starting date, on or off</source>
         <translation>Klik: begindatum, aan of uit</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36855,6 +36859,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Hoeveel QSO’s en verschillende vakken in de gebruikte mode, vanaf een datum die je kiest.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Wie er in Q65 en JT65 op uw band wordt gehoord, van de LiveCQ-site van N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -41758,6 +41766,65 @@ Importeren: de QSO&apos;s worden eenmaal in het NBMODES-log gekopieerd, zonder d
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Begint te tellen vanaf deze minuut, bijvoorbeeld bij het begin van een contest</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Eén keer per minuut van de site lezen</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Vraagt livecq.n6nu.org wie het laatste uur is gehoord op de gebruikte band. Alleen zolang dit venster open is, nooit tijdens decoderen of zenden. Uw roepnaam wordt niet verzonden.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Call</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modus</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Bericht</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Gehoord door</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programma</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Dubbelklik: DX-call, locator en frequentie. Modus en periode blijven van u, TX start nooit.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>Lezen staat uit.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>De site dekt deze band niet.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>Wachten op de site…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Bijgewerkt om %1 UTC, band %2 MHz: %3 rapporten in het laatste uur.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>De site antwoordt niet. Volgende poging om %1 UTC.</translation>
     </message>
 </context>
 </TS>

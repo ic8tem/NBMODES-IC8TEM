@@ -23018,6 +23018,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>Click: starting date, on or off</source>
         <translation>Clic : date de départ, activé ou désactivé</translation>
     </message>
+    <message>
+        <source>LiveCQ (N6NU)…</source>
+        <translation>LiveCQ (N6NU)…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40191,6 +40195,10 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
         <source>How many QSOs and different grids in the mode in use, from a date you choose.</source>
         <translation>Combien de QSO et de carrés différents dans le mode utilisé, depuis une date choisie.</translation>
     </message>
+    <message>
+        <source>Who is being heard in Q65 and JT65 on your band, from the N6NU LiveCQ site.</source>
+        <translation>Qui est entendu en Q65 et JT65 sur votre bande, d’après le site LiveCQ de N6NU.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42119,6 +42127,65 @@ NBMODES se ferme maintenant : rouvrez-le et vous les retrouverez. Les paramètre
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Commence à compter à partir de cette minute, par exemple au début d’un contest</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LiveCqWindow</name>
+    <message>
+        <source>Read from the site once a minute</source>
+        <translation>Lire le site une fois par minute</translation>
+    </message>
+    <message>
+        <source>Asks livecq.n6nu.org who was heard in the last hour on the band in use. Only while this window is open, never during decoding or transmission. Your callsign is not sent.</source>
+        <translation>Demande à livecq.n6nu.org qui a été entendu dans la dernière heure sur la bande en cours. Seulement quand cette fenêtre est ouverte, jamais pendant le décodage ou l’émission. Votre indicatif n’est pas envoyé.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Indicatif</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Message</translation>
+    </message>
+    <message>
+        <source>Heard by</source>
+        <translation>Entendu par</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programme</translation>
+    </message>
+    <message>
+        <source>Double click: DX call, locator and frequency. Mode and period stay yours, TX never starts.</source>
+        <translation>Double clic : indicatif, locator et fréquence du DX. Le mode et la période restent les vôtres, l’émission ne démarre jamais.</translation>
+    </message>
+    <message>
+        <source>Reading is off.</source>
+        <translation>La lecture est désactivée.</translation>
+    </message>
+    <message>
+        <source>The site does not cover this band.</source>
+        <translation>Le site ne couvre pas cette bande.</translation>
+    </message>
+    <message>
+        <source>Waiting for the site…</source>
+        <translation>En attente du site…</translation>
+    </message>
+    <message>
+        <source>Updated at %1 UTC, band %2 MHz: %3 reports in the last hour.</source>
+        <translation>Mis à jour à %1 UTC, bande %2 MHz : %3 rapports dans la dernière heure.</translation>
+    </message>
+    <message>
+        <source>The site is not answering. Next try at %1 UTC.</source>
+        <translation>Le site ne répond pas. Prochain essai à %1 UTC.</translation>
     </message>
 </context>
 </TS>
