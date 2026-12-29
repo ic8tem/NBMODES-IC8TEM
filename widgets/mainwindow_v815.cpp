@@ -484,16 +484,22 @@ void MainWindow::nbmV815Commands (QWidget * in, QGridLayout * pairs, std::functi
   v->addWidget (nbmV815Panel (in, 1, "nbm815Box"));
 }
 
-// Le righe in piu' del riquadro Comandi non si prendono posto a Frequenza RX: con la finestra bassa ci si arriva scorrendo. Sopra
-// gli 860 px di altezza va al riquadro ogni pixel in piu', senza salti (revisione)
+// Quanto del riquadro Comandi non si prende posto a Frequenza RX: ci si arriva scorrendo. Sono le righe di questa voce e, nella
+// compatta, quelle oltre la decima: e' l'altezza che il riquadro aveva nella 1.17.0 in tutti i modi (216-220 px; misurato a
+// 1024x768 e 1600x900), e senza il tetto in Q65 e MSK144 Frequenza RX perdeva due o tre righe. Sopra i 900 px di finestra va
+// al riquadro ogni pixel in piu', senza salti
 int MainWindow::nbmV815Extra () const
 {
   auto * in = findChild<QWidget *> (QStringLiteral ("nbmG19CommandsInner"));
   auto * p = in ? panelOf (in, "nbm815Box") : nullptr;
-  int extra = p && !p->isHidden () && p->sizeHint ().height () > 0 ? p->sizeHint ().height () + 4 : 0;
-  if (auto * row = in ? in->findChild<QHBoxLayout *> (QStringLiteral ("nbm815Real")) : nullptr)   // Tx6, Cancella media, Best S+P...
-    if (!row->isEmpty ()) extra += row->sizeHint ().height () + 4;
-  return std::max (0, extra - std::max (0, height () - 860));
+  if (!p) return 0;
+  int const whole = in->sizeHint ().height ();
+  int base = whole;
+  if (!p->isHidden () && p->sizeHint ().height () > 0) base -= p->sizeHint ().height () + 4;
+  if (auto * row = in->findChild<QHBoxLayout *> (QStringLiteral ("nbm815Real")))   // Tx6, Cancella media, Best S+P...
+    if (!row->isEmpty ()) base -= row->sizeHint ().height () + 4;
+  if (!nbm1024On ()) base = std::min (base, 10 * (fontMetrics ().height () + 8));   // la 1024 ha il suo conto (nbm1024Arrange)
+  return std::max (0, whole - base - std::max (0, height () - 900));
 }
 
 // Vista JTDX: ⚙, Sottomodo, Best S+P (FT4) e Multi Answer (FT8, FT4) nella riga di F Tol e T/R; sotto, una riga che c'e' solo nei
@@ -784,7 +790,7 @@ void MainWindow::nbmV815Check (QString const& file)
       for (auto const& m : modes)
         {
           *steps << mode (m);
-          if (m == QLatin1String ("WSPR") && v == V1024) *steps << [] {};   // l'uscita dalla colonna 1024 si assesta dopo
+          if (m == QLatin1String ("WSPR")) *steps << [] {};   // la scheda di WSPR si assesta dopo
           *steps << [=] {look (v, m);};
         }
       if (v == Compact)

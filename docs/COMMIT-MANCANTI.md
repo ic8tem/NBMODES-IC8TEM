@@ -2,7 +2,7 @@
 
 ## Dopo la 1.17.0
 
-- **[FATTA il 29/12, da guardare a video anche a 1024x768] 815**, tutti i comandi in tutte le viste, quelli di un modo solo in quel modo (IC8TEM: «serve aggiungerli ovunque», «chiaro che solo i comandi per q65 vanno visti nel modo q65, ma in tutte le viste»). Prova: test_wsjtx_comandi_ovunque. Nessuna scritta nuova da tradurre; resta un paragrafo nei manuali italiano e inglese.
+- **[FATTA il 29/12, da guardare a video anche a 1024x768] 815**, tutti i comandi in tutte le viste, quelli di un modo solo in quel modo (IC8TEM: «serve aggiungerli ovunque», «chiaro che solo i comandi per q65 vanno visti nel modo q65, ma in tutte le viste»). Prova: test_wsjtx_comandi_ovunque. Nessuna scritta nuova da tradurre; resta un paragrafo nei manuali italiano e inglese. Trovato misurando, c'era già nella 1.17.0 e non è toccato: MSHV in MSK144 a 1024x768, la disposizione automatica è al limite d'altezza e a parità di tutto esce a volte con 23 righe di Attività di banda e 4 di Frequenza RX, a volte con 13 e 13.
 - **[FATTA il 29/12, da provare in aria] 811**, decodifiche Q65 e JT65 al sito LiveCQ di N6NU (IC8TEM: «deve poter scaricare le decodifiche sul sito livecq n6nu»). Casella spenta di serie. Prova: test_nbm_livecq (server finto, niente mandato al sito vero). Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare). Da vedere in aria: che il sito accetti e mostri il nome «NBMODES» nella colonna del programma.
 - **[DA FARE, numero dalla sessione generale] LiveCQ, seconda parte**: leggere in NBMODES le decodifiche degli altri dal sito (IC8TEM, 29/12: «Tutte e due»). La lettura non è documentata: prima chiedere a N6NU se va bene.
 
