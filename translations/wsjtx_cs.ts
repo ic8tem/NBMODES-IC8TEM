@@ -24456,18 +24456,18 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: příliš mnoho uživatelů, všechny kanály jsou obsazeny; nový pokus za 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: příliš mnoho uživatelů, všechny kanály jsou obsazeny</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: heslo odmítnuto, nebo není volný kanál bez hesla (pwd= v Soubor nebo DLL); nový pokus za 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: heslo odmítnuto, nebo není volný kanál bez hesla (pwd= v Soubor nebo DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: přijímač nefunguje nebo se aktualizuje; nový pokus za 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: přijímač nefunguje nebo se aktualizuje</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24476,8 +24476,28 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: dosažen časový limit přijímače (%1); nový pokus za 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: dosažen časový limit přijímače (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: přijímač ukončil spojení bez odeslání dat, vaše adresa je možná vyloučena</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: bez spojení, počet pokusů: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: dosažen denní limit přijímače (%1 min). NBMODES končí: zkuste to zítra, příliš mnoho pokusů může vést k vyloučení vaší adresy.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES to sám znovu nezkouší: stiskněte OK v Soubor › Zdroj příjmu SDR.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>

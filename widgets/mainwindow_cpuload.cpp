@@ -202,7 +202,7 @@ void MainWindow::nbmCpuLoadSetup ()
 
   // ricevitori e server
   action ("dual_sdr", QStringLiteral ("nbmActDualSdr"));
-  key ("sdr_ch2", QStringLiteral ("NBM/Sdr/Ch2Enabled"), false, [this] (bool) {nbmApplySdrConfig (true);});
+  key ("sdr_ch2", QStringLiteral ("NBM/Sdr/Ch2Enabled"), false, [this] (bool on) {nbmApplySdrConfig (true, on);});
   // ascolto a banda larga: solo lo stato (si apre e si chiude dalla sua finestra: chiuderla non ferma sempre i canali)
   page->bind (QStringLiteral ("wide"), Binding {[this] {return int (m_nbmWide && m_nbmWide->isVisible ());}, {}});
   // voce 669: mai durante la TX, come ogni apertura e chiusura del ricevitore (voce 634)

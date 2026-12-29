@@ -143,6 +143,7 @@ namespace nbm
       }
     error_ = {};
     applied_ = c;
+    if (again) c["operatorRetry"] = true;      // voce 830: lo ha chiesto MAP65 o QMAP
     sdr_->setConfig (c);
     sdr_->startSecondOnly ();
     tell ({{"what", "running"}, {"config", QJsonObject::fromVariantMap (applied_)}});

@@ -5605,8 +5605,11 @@ fuori.
 
 **Ricevitori in rete (1.11.0): KiwiSDR e SpyServer.** Servono solo a ricevere: la trasmissione resta sempre sulla
 radio e la frequenza segue quella della radio. `ritardo=` (in secondi) compensa il ritardo della rete; sopra 2 secondi
-compare un avviso. Gli errori (per esempio «KiwiSDR: too many users, all channels are busy; new attempt in 30 s»)
-compaiono in rosso nella barra di stato, senza finestre, e NBMODES riprova ogni 30 secondi. Nel doppio ascolto queste
+compare un avviso. Gli errori (per esempio «KiwiSDR: troppi utenti, tutti i canali sono occupati»)
+compaiono in rosso nella barra di stato, senza finestre. Se è il gestore del KiwiSDR a chiudere (posti pieni, password, minuti
+del giorno finiti, inattività, indirizzo escluso) NBMODES si ferma e non riprova da solo: premi **OK** in **File › Sorgente SDR
+in ricezione** quando vuoi riprovare. Se cade la rete riprova da solo, sempre più di rado e al massimo quattro volte, poi si
+ferma e lo dice. Nel doppio ascolto queste
 sorgenti contano sempre come **ricevitore remoto** (vedi «Doppio ascolto»). Con il KiwiSDR il pulsante **Calibra…** non
 usa la correzione ppm. Nessuna delle tre è ancora stata provata con un server vero: segnala a IC8TEM come va.
 

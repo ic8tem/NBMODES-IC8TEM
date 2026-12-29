@@ -118,7 +118,7 @@ void MainWindow::nbmListenSetup ()
         }
       m_settings->setValue ("NBM/Sdr/SameFreq", on);
       LOG_INFO ("Ascolto: doppio ascolto SDR + radio " << (on ? "acceso" : "spento"));
-      nbmApplySdrConfig (true);
+      nbmApplySdrConfig (true, on);
     });
   auto cleaning = [this] (char const * key, bool on) {
       m_settings->setValue (QLatin1String {key}, on);

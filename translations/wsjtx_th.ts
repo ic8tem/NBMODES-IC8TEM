@@ -24450,18 +24450,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: ผู้ใช้มากเกิน ทุกช่องเต็ม; ลองใหม่ใน 30 วิ</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: ผู้ใช้มากเกิน ทุกช่องเต็ม</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: รหัสผ่านถูกปฏิเสธ หรือไม่มีช่องว่างที่ไม่ใช้รหัสผ่าน (pwd= ใน File หรือ DLL); ลองใหม่ใน 30 วิ</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: รหัสผ่านถูกปฏิเสธ หรือไม่มีช่องว่างที่ไม่ใช้รหัสผ่าน (pwd= ใน File หรือ DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: ตัวรับล่มหรือกำลังอัปเดต; ลองใหม่ใน 30 วิ</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: ตัวรับล่มหรือกำลังอัปเดต</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24470,8 +24470,28 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: ถึงเวลาจำกัดของตัวรับ (%1); ลองใหม่ใน 30 วิ</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: ถึงเวลาจำกัดของตัวรับ (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: ตัวรับปิดการเชื่อมต่อโดยไม่ส่งข้อมูล ที่อยู่ของคุณอาจถูกปิดกั้น</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: ไม่มีการเชื่อมต่อหลังลอง %1 ครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: ถึงขีดจำกัดรายวันของตัวรับ (%1 นาที) NBMODES หยุด: ลองใหม่พรุ่งนี้ การลองมากเกินไปอาจทำให้ที่อยู่ของคุณถูกปิดกั้น</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES จะไม่ลองใหม่เอง: กด OK ใน ไฟล์ › แหล่งรับ SDR</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>

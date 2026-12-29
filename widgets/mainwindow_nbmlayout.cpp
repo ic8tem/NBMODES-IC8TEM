@@ -21030,7 +21030,7 @@ void MainWindow::nbmRefreshSdrStatusRow ()
 }
 
 // S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio
-void MainWindow::nbmApplySdrConfig (bool restart)
+void MainWindow::nbmApplySdrConfig (bool restart, bool operatorRetry)
 {
   auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
   if (!sdr) return;
@@ -21112,6 +21112,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
       c["tciMaxReconnects"] = 3;
     }
   nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
+  if (operatorRetry) c["operatorRetry"] = true;
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   // IC8TEM-Claude (13/12, voce 381, revisione): con una configurazione che non usa piu' l'SDR l'errore di apertura di
   // prima non vale (la riga rossa restava fino al riavvio). Con l'SDR ancora in uso resta finche' si apre davvero
@@ -21442,7 +21443,7 @@ void MainWindow::nbmSdrDialog ()
     {
       m_settings->setValue ("NBM/Sdr/SameFreq", false);
       nbmListenRefresh ();
-      nbmApplySdrConfig (true);
+      nbmApplySdrConfig (true, true);
     }
   if (m_nbmMap65) m_nbmMap65->load ();   // voce 565: mai usata, propone il ricevitore di adesso
   if (toMap65) nbmShowMap65Window ();
@@ -21943,7 +21944,7 @@ void MainWindow::nbmDualSameFreqPopup ()
   m_settings->setValue ("NBM/Sdr/SameFreq", yes);
   nbmListenRefresh ();
   LOG_INFO ("Popup 7: doppio ascolto SDR + radio " << (yes ? "attivato" : "una fonte sola"));
-  nbmApplySdrConfig (true);
+  nbmApplySdrConfig (true, true);
 }
 
 // T2: finestra dell'ascolto a banda larga in HF

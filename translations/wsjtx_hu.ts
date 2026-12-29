@@ -24786,18 +24786,18 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: túl sok felhasználó, minden csatorna foglalt; új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: túl sok felhasználó, minden csatorna foglalt</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: a jelszó elutasítva, vagy nincs szabad csatorna jelszó nélkül (pwd= a Fájl vagy DLL mezőben); új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: a jelszó elutasítva, vagy nincs szabad csatorna jelszó nélkül (pwd= a Fájl vagy DLL mezőben)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: a vevő nem működik vagy frissítés alatt áll; új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: a vevő nem működik vagy frissítés alatt áll</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24806,8 +24806,28 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: elérte a vevő időkorlátját (%1); új próbálkozás 30 s múlva</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: elérte a vevő időkorlátját (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: a vevő adatküldés nélkül bontotta a kapcsolatot, lehet, hogy a címe ki van tiltva</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: nincs kapcsolat %1 próbálkozás után</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: elérte a vevő napi korlátját (%1 perc). Az NBMODES leáll: próbálja holnap, a túl sok próbálkozás a címe kitiltásához vezethet.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>Az NBMODES magától nem próbálja újra: nyomja meg az OK gombot itt: Fájl › SDR vételi forrás.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>

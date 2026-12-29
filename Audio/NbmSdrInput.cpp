@@ -4,6 +4,7 @@
 #include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmIqOut.hpp"
 #include "Audio/NbmIqSources.hpp"
+#include "Audio/NbmKiwiIq.hpp"
 #include "Audio/NbmRadioCenter.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "Audio/NbmSmartBlanker.hpp"
@@ -222,6 +223,7 @@ namespace nbm
 
   void SdrAudioInput::setConfig (QVariantMap config)
   {
+    if (config.take ("operatorRetry").toBool ()) kiwi::operatorRetry ();   // voce 830
     auto const key = [] (QVariantMap const& c) {
         return QStringList {c.value ("enabled").toString (), c.value ("backend").toString (),
                             c.value ("device").toString (), c.value ("rate").toString (),

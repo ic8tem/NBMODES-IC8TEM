@@ -23,7 +23,10 @@ namespace nbm
       QString label () const override {return label_;}
       double sampleRate () const override {return client_.rate ();}
       double centerHz () const override {return client_.center ();}
-      bool stopped () const override {return client_.gaveUp ();}
+      // voce 830: fermo dopo un rifiuto non e' «da riaprire»: lo diventa quando l'operatore conferma la sorgente. Riprova da solo
+      // finche' puo': riaperto insieme alla scheda, si ricollegherebbe subito
+      bool stopped () const override {return client_.mayReopen ();}
+      bool keepsTrying () const override {return true;}
 
       bool setCenterHz (double hz) override
       {

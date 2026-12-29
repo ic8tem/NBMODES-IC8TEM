@@ -1045,7 +1045,7 @@ add_executable (test_nbm_kiwi_iq test_nbm_kiwi_iq.cpp
 target_include_directories (test_nbm_kiwi_iq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_kiwi_iq Qt5::Network Qt5::WebSockets Qt5::Test)
 add_test (NAME test_nbm_kiwi_iq COMMAND test_nbm_kiwi_iq)
-set_tests_properties (test_nbm_kiwi_iq PROPERTIES TIMEOUT 90)
+set_tests_properties (test_nbm_kiwi_iq PROPERTIES TIMEOUT 200)
 
 # IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in audio USB (ADPCM contro un tono noto, nuova frequenza, server pieno,
 # riconnessione) con un finto server websocket, e il trucco (2x, 0) attraverso il canalizzatore
