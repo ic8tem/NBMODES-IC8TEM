@@ -173,7 +173,7 @@ void MainWindow::nbmTxSwitchMaSlot (QString const& call)
   if (m < 0) return;   // non e' nell'onda di questo periodo
   auto& sl = m_nbmMaSlots[s];
   auto const old = m_nbmMaTxMsgs[m].first;
-  auto const next = nbm::ma::calls77 (sl.call, m_config.my_callsign (), true) + QStringLiteral (" RR73");
+  auto const next = nbm::ma::finalMessage (sl, m_config.my_callsign ());   // voce 831: 73 a chi ha gia' chiuso
   int a[103] {}, b[103] {};
   if (!nbmTxTones (old, a) || !nbmTxTones (next, b)) return;
   double const t = nbmTxSwitchNowS ();
@@ -182,7 +182,7 @@ void MainWindow::nbmTxSwitchMaSlot (QString const& call)
   LOG_INFO ("CAMBIO TX IN ARIA (Multi Answer, slot " << (s + 1) << "): «" << old.toStdString () << "» -> «"
             << next.toStdString () << "» a " << QString::number (t, 'f', 2).toStdString () << " s, primo simbolo diverso "
             << d.diff << (smsg ? ", SMSG per questa stazione" : "") << ": "
-            << (now ? "cambiato subito" : "RR73 al prossimo periodo"));
+            << (now ? "cambiato subito" : "al prossimo periodo"));
   if (!now) return;
   m_nbmMaTxMsgs[m].first = next;
   sl.state = 2;                  // come composeTx: RR73 deciso (e in aria) per il periodo della MA
@@ -433,17 +433,13 @@ qint64 MainWindow::nbmPeriodStartMs (qint64 nowMs, double trPeriod)
   return per > 0 ? nowMs / per * per : nowMs;
 }
 
-// l'RR73 per call e' in quello che sta andando in aria? (onda della MA, anche composta SMSG, o messaggio singolo)
+// l'RR73 (o il 73, voce 831) per call e' in quello che sta andando in aria? (onda della MA, anche composta SMSG, o messaggio singolo)
 bool MainWindow::nbmTxSwitchRr73InWave (QString const& call) const
 {
-  auto const base = Radio::base_callsign (call);
   auto onAir = QStringList {m_currentMessage};
   if (m_mode == "FT8") for (auto const& m : m_nbmMaWaveMsgs) onAir << m.first;
   for (auto const& msg : onAir)
-    {
-      auto const w = bare (msg.section (';', 0, 0)).split (' ', Qt::SkipEmptyParts);   // SMSG: «X RR73; Y <io> -08»
-      if (w.size () >= 2 && Radio::base_callsign (w.first ()) == base && w.last () == QLatin1String ("RR73")) return true;
-    }
+    if (nbm::ma::isFinalFor (msg, call)) return true;
   return false;
 }
 
@@ -877,7 +873,7 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
         nbmMaLogSlot (sl);
       else
         {
-          LOG_INFO ("CAMBIO TX IN CORSA: l'RR73 a " << sl.call.toStdString () << " non e' rimasto in aria, non si registra");
+          LOG_INFO ("CAMBIO TX IN CORSA: l'ultimo messaggio a " << sl.call.toStdString () << " non e' rimasto in aria, non si registra");
           undo (sl);
         }
     }

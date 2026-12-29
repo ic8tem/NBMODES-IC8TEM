@@ -1885,6 +1885,7 @@ private:
     QString since;         // 18/12 (voce 499): periodo in cui l'ho preso dalla coda
     bool answered {false}; // 18/12 (voce 499): mi ha risposto almeno una volta (se no lo lascio dopo 3 prove)
     bool clicked {false};  // voce 694: scelto dall'operatore
+    bool bye {false};      // voce 831: ha gia' chiuso lui (RR73 o 73): l'ultimo messaggio e' il 73, non l'RR73
     NbmMaEntry entry;      // voce 695: com'era in coda, per rimettercelo se un clic gli toglie lo slot
   };
   QList<NbmMaSlot> m_nbmMaSlots;

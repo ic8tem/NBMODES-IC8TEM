@@ -3853,7 +3853,8 @@ With Multi Answer the double-click also queues stations you have already worked:
 - the signals are summed into a single waveform, like the Fox: **the power is shared** among the slots. The status line shows it: 2 slots −6.0 dB per slot, 3 slots −9.5 dB, 4 slots −12.0 dB, 5 slots −14.0 dB;
 - with **Compound message SMSG (RR73 + report, like the Fox)** (on by default) two stations are answered in a single message: `K1ABC RR73; W9XYZ <IK0NHT> -10`. SMSG carries only standard callsigns and even reports; a nonstandard callsign goes on its own;
 - with **CQ in a free slot (like MSHV)** (off by default), if there are fewer QSOs than slots, a free slot calls CQ;
-- **the QSO is logged when its RR73 goes out**, as with the Fox. The **Log QSO** window opens, unless **Log automatically** is on with **Contesting only** off (*Settings › Reporting*).
+- **the last message** is `RR73` (Tx4) to a station that sends you `R-12` and waits for your confirmation, and `73` (Tx5) to one that has already closed with `RR73` or `73` (since 1.18). The 73 goes on its own, never inside an SMSG, which can only carry the RR73;
+- **the QSO is logged when its RR73 (or the 73) goes out**, as with the Fox. The **Log QSO** window opens, unless **Log automatically** is on with **Contesting only** off (*Settings › Reporting*).
 
 ### Example with three slots
 
@@ -7381,7 +7382,7 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Special thanks** to Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX.
+**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX; Andrea, IW0QOX.
 
 **Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window, QSO and grid counter by mode; ideas rewritten for NBMODES).
 

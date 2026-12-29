@@ -205,7 +205,7 @@ void MainWindow::nbmMaCollect (DecodedText const& line, bool stale)
             {
               bool const repeat = step == nbm::ma::LateStep::RepeatRr73;
               LOG_INFO ("MULTI ANSWER fase tardiva: " << sender.toStdString () << " " << w2.toStdString ()
-                        << (repeat ? ", ripeto l'RR73" : ", al prossimo periodo RR73"));
+                        << (repeat ? ", ripeto l'RR73" : ", al prossimo periodo " + nbm::ma::finalWord (sl).toStdString ()));
               nbmMaRefresh ();
               rr73Now = !repeat;   // un RR73 da ripetere non e' nell'onda in aria: si aggiunge al periodo dopo
             }
@@ -1263,12 +1263,12 @@ void MainWindow::nbmMaRefresh ()
       QVector<CPlotter::NbmMark> marks;
       if (m_nbmMaOn && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp))   // voce 196: tacche anche nel Q65 Pile-up
         {
-          auto mark = [this] (int k, QString const& call, int state, int tries, int maxTries, int hz, bool tx1 = false) {
+          auto mark = [this] (int k, QString const& call, int state, int tries, int maxTries, int hz, bool tx1 = false, bool bye = false) {
               CPlotter::NbmMark m;
               m.hz = hz;
               QColor const blue {0x1F, 0x6F, 0xD1}, green {0x13, 0x96, 0x50}, orange {0xd9, 0x8a, 0x00}, grey {0x8a, 0x94, 0xa6};
               m.color = state == 2 ? grey : state == 1 ? green : tries > 0 ? orange : blue;
-              QString const step = state == 2 ? tr ("wait") : state == 1 ? QStringLiteral ("RR73")
+              QString const step = state == 2 ? tr ("wait") : state == 1 ? (bye ? QStringLiteral ("73") : QStringLiteral ("RR73"))
                 : tx1 ? QStringLiteral ("Tx1") : tr ("report");
               m.text = QStringLiteral ("%1 %2 · %3 · %4/%5").arg (k).arg (call, step).arg (tries + 1).arg (maxTries);
               m.key = QStringLiteral ("slot:") + call;
@@ -1297,7 +1297,7 @@ void MainWindow::nbmMaRefresh ()
                           || tm.startsWith (Radio::base_callsign (sl.call) + ' '))
                         {hz = t.second + m_operatingFrequency.audioOffset (); break;}
                     }
-                  marks << mark (k, sl.call, sl.state, sl.tries, nbmMaSlotLimit (sl), hz, sl.tx1);
+                  marks << mark (k, sl.call, sl.state, sl.tries, nbmMaSlotLimit (sl), hz, sl.tx1, sl.bye);
                 }
             }
           else if (!m_nbmMaTarget.isEmpty ())
@@ -1334,7 +1334,7 @@ void MainWindow::nbmMaRefresh ()
             {
               rows << tr ("▶ slot %1 %2 %3 · try %4/%5").arg (++k).arg (sl.call, -10)
                         .arg (sl.state == 0 ? (sl.tx1 ? QStringLiteral ("Tx1") : tr ("report"))
-                             : sl.state == 1 ? QStringLiteral ("RR73") : tr ("closing"))
+                             : sl.state == 1 ? nbm::ma::finalWord (sl) : tr ("closing"))
                         .arg (sl.tries + 1).arg (nbmMaSlotLimit (sl));
               keys << QStringLiteral ("slot:") + sl.call;
             }
@@ -1471,7 +1471,7 @@ bool MainWindow::nbmMaMultiStep ()
         {
         case nbm::ma::SlotStep::Keep: break;
         case nbm::ma::SlotStep::RogerLaterPass:
-          LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " " << w.toStdString () << " in una passata successiva: RR73");
+          LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " " << w.toStdString () << " in una passata successiva: " << nbm::ma::finalWord (sl).toStdString ());
           break;
         case nbm::ma::SlotStep::Closed:
           LOG_INFO ("MULTI ANSWER chiuso " << sl.call.toStdString ());
@@ -1600,11 +1600,11 @@ bool MainWindow::nbmMaMultiStep ()
             LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " ha gia' chiuso (" << rx.toStdString () << ") ed e' registrato: non entra in uno slot");
             continue;
           case nbm::ma::SlotStart::ClosedNotLogged:   // revisione 4/12: ha chiuso ma il QSO non e' registrato: un RR73 e lo si registra
-            LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " ha chiuso (" << rx.toStdString () << ") senza registrazione: RR73 e registro");
+            LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " ha chiuso (" << rx.toStdString () << ") senza registrazione: 73 e registro");
             break;
           case nbm::ma::SlotStart::FromRoger:
             LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " mi ha gia' mandato " << rx.toStdString ()
-                      << ": lo slot parte dall'RR73" << (sl.logged ? " (QSO gia' registrato)" : ""));
+                      << ": lo slot parte dal " << nbm::ma::finalWord (sl).toStdString () << (sl.logged ? " (QSO gia' registrato)" : ""));
             break;
           case nbm::ma::SlotStart::Normal: break;
           }

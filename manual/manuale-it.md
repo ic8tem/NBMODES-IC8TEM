@@ -4276,7 +4276,8 @@ Con la Multi Answer il doppio clic mette in coda anche chi hai già lavorato: la
 - i segnali sono sommati in un'onda sola, come il Fox: **la potenza si divide** fra gli slot. La riga di stato la mostra: 2 slot −6,0 dB per slot, 3 slot −9,5 dB, 4 slot −12,0 dB, 5 slot −14,0 dB;
 - con **Messaggio composto SMSG (RR73 + rapporto, come il Fox)** (acceso di serie) a due stazioni si risponde in un messaggio solo: `K1ABC RR73; W9XYZ <IK0NHT> -10`. L'SMSG porta solo nominativi standard e rapporti pari; un nominativo non standard va da solo;
 - con **CQ in uno slot libero (come MSHV)** (spento di serie), se ci sono meno QSO che slot uno slot libero chiama CQ;
-- **il QSO si registra quando parte il suo RR73**, come nel Fox. Si apre la finestra **Log QSO**, salvo che sia acceso **Registra automaticamente** con **Solo in Contest** spento (*Impostazioni › Segnalazione*).
+- **l'ultimo messaggio** è `RR73` (Tx4) a chi ti manda `R-12`, che aspetta la tua conferma, e `73` (Tx5) a chi ha già chiuso lui con `RR73` o `73` (dalla 1.18). Il 73 parte da solo, mai dentro un SMSG, che porta soltanto l'RR73;
+- **il QSO si registra quando parte il suo RR73 (o il 73)**, come nel Fox. Si apre la finestra **Log QSO**, salvo che sia acceso **Registra automaticamente** con **Solo in Contest** spento (*Impostazioni › Segnalazione*).
 
 ### Esempio con tre slot
 
@@ -8130,7 +8131,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX; Francesco, IK0XBX; Andrea, IW0QOX.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO, contatore dei QSO e dei quadrati per modo; idee riscritte per NBMODES).
 

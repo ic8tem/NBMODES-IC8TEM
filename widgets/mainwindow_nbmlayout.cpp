@@ -12450,7 +12450,7 @@ void MainWindow::nbmRefreshCompactMa ()
                   {hz = t.second + m_operatingFrequency.audioOffset (); break;}
               }
             QString const step = sl.state == 0 ? (sl.tx1 ? QStringLiteral ("Tx1") : tr ("report"))
-              : sl.state == 1 ? (sl.rcvd.isEmpty () ? QStringLiteral ("RR73") : sl.rcvd + QStringLiteral (" → RR73")) : tr ("closing");
+              : sl.state == 1 ? (sl.rcvd.isEmpty () ? nbm::ma::finalWord (sl) : sl.rcvd + QStringLiteral (" → ") + nbm::ma::finalWord (sl)) : tr ("closing");
             rows << Row {sl.call, hz, step, sl.tries, QStringLiteral ("slot:") + sl.call,
                          nbmMaSlotLimit (sl)};   // voce 694
           }
