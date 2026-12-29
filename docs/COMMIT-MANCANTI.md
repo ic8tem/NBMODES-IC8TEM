@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Per la 1.18
+
+- **[STUDIO FATTO il 29/12, decide IC8TEM] 822**, la metrica di Bessel in QMAP (IC8TEM: «valuta per l'inserimento in qmap della metrica di bessel»). Da sola non conviene: aggiunge righe solo in 60C-60E (e 30C-30D) con segnali quasi fermi, niente nelle prove come EME a 1296 MHz e 10 GHz. Rende di più provare anche le larghezze strette in C, D ed E: voce a parte, se IC8TEM la vuole. Nessun programma cambiato. Vedi `docs/STUDIO-822-BESSEL-QMAP.md`.
+
 ## Per la 1.17.0
 
 - **[FATTA il 29/12, da provare su un PC vero da 4 GB e sul Mac] 809**, ottimizzazione prima della 1.17.0 (IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»). ctest completo: un solo rosso, quello noto (`test_wsjtx_space_linux_1600x900`). Resta: copiare `docs/bozze/ottimizzazioni-1.17.0.html` e `.en.html` nel sito alla pubblicazione; la FFTW con NEON (`docs/STUDIO-MAC-809.md`) è fuori dalla 1.17.0 finché manca il confronto sul Mac.
