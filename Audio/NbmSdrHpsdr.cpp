@@ -222,7 +222,7 @@ namespace nbm
         if (dual_ && board_.adcs () < 2)
           return QCoreApplication::translate ("nbm::SdrAudioInput", "%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)").arg (board_.name ());
         if (board_.busy)
-          return QCoreApplication::translate ("nbm::SdrAudioInput", "the HPSDR receiver at %1 is already in use by another program").arg (host_.toString ());
+          return QCoreApplication::translate ("nbm::SdrAudioInput", "the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)").arg (host_.toString ());
         double const hz = center_;
         if (!(hz >= 0 && hz <= board_.maxHz ()))
           return QCoreApplication::translate ("nbm::SdrAudioInput", "%1 receives from 0 to %2 MHz: with a transverter write its local oscillator").arg (board_.name ()).arg (board_.maxHz () / 1e6);
@@ -331,7 +331,7 @@ namespace nbm
           opened_ = true;
           answer_.notify_all ();                               // open () torna
         }
-        if (!error.isEmpty () || stop_) return;
+        if (!error.isEmpty ()) return;                         // anche se si chiude gia': la scheda e' partita e va fermata
         LOG_INFO ("HPSDR: " << board_.name () << " a " << host_.toString () << ", " << rate_ << " S/s, centro " << double (center_) << " Hz"
                   << (dual_ ? ", due ricevitori" : ""));
         receive (s);
@@ -353,11 +353,14 @@ namespace nbm
             bool got = false;
             for (int i = 0; i < 512 && s.hasPendingDatagrams (); ++i)
               {
-                auto const n = s.readDatagram (data, sizeof data);
+                QHostAddress from;
+                quint16 port = 0;
+                auto const n = s.readDatagram (data, sizeof data, &from, &port);
                 if (n < 0) break;
+                bool const ours = from.isEqual (host_, QHostAddress::ConvertV4MappedToIPv4);
                 qint64 const now = clock.elapsed ();
                 hpsdr::Board b;
-                if (hpsdr::isSamples (data, n))
+                if (ours && hpsdr::isSamples (data, n))         // un altro apparecchio in rete non entra nel flusso
                   {
                     got = true;
                     lastData = now;
@@ -375,12 +378,20 @@ namespace nbm
                   }
                 else if (silent_ && hpsdr::parseReply (data, n, &b) && b.mac == board_.mac)
                   {
+                    if (!ours)
+                      {
+                        // la rete le ha dato un altro indirizzo: vale solo se l'operatore non ne aveva scritto uno
+                        if (!address_.host.isNull ()) continue;
+                        host_ = QHostAddress {from.toIPv4Address ()};
+                        port_ = port;
+                        LOG_INFO ("HPSDR: la scheda e' tornata con l'indirizzo " << host_.toString ());
+                      }
                     // e' tornata in rete. Se manda gia' a qualcuno non si tocca: a noi non arriva niente, quindi e' di un altro
                     if (!b.busy) start (s);
                     else if (!toldBusy)
                       {
                         toldBusy = true;
-                        if (onWarning) onWarning (QCoreApplication::translate ("nbm::SdrAudioInput", "the HPSDR receiver at %1 is already in use by another program").arg (host_.toString ()));
+                        if (onWarning) onWarning (QCoreApplication::translate ("nbm::SdrAudioInput", "the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)").arg (host_.toString ()));
                       }
                   }
               }
@@ -398,6 +409,7 @@ namespace nbm
                 if (now >= retryAt)
                   {
                     s.writeDatagram (hpsdr::discovery (), host_, port_);
+                    if (address_.host.isNull ()) ask (s, hpsdr::discovery (), true);
                     retryAt = now + retryMs;
                     retryMs = std::min (retryMs * 2, int (RetryMaxMs));
                   }

@@ -11,6 +11,7 @@
 #include "Audio/NbmSdrInput.hpp"
 
 #include <QElapsedTimer>
+#include <QThread>
 #include <QUdpSocket>
 #include <QtTest>
 
@@ -536,6 +537,20 @@ private Q_SLOTS:
 
   // la scheda sparisce e torna: lo si dice una volta, si riprova, e i campioni ripartono giusti. Se intanto l'ha presa un altro
   // programma non gliela si toglie
+  // chiusa appena aperta, o mentre si apre: la scheda non resta a mandare campioni in rete
+  void closedWhileOpening ()
+  {
+    QVERIFY (board_->start ());
+    for (int i = 0; i < 12; ++i)
+      {
+        Engine e;
+        e.open (*board_);
+        QThread::msleep (ulong (i));
+        e.motor->close ();
+      }
+    QTRY_VERIFY (board_->stops >= board_->starts);
+  }
+
   void goesAndComesBack ()
   {
     QVERIFY (board_->start ());

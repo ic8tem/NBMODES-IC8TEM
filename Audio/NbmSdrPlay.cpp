@@ -25,6 +25,12 @@
 #include <memory>
 #include <mutex>
 #include <vector>
+#if defined (_WIN32)
+#if !defined (NOMINMAX)
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
 
@@ -606,7 +612,17 @@ namespace nbm
         for (auto const& n : names)
           {
             lib_.setFileName (n);
+#if defined (Q_OS_WIN)
+            // IC8TEM-Claude (29/12, voce 813, revisione): per nome Windows guarda anche nella cartella corrente, che puo' essere di chiunque: qui no
+            wchar_t before[2048] {};
+            GetDllDirectoryW (DWORD (sizeof before / sizeof *before), before);
+            SetDllDirectoryW (L"");
+            bool const loaded = lib_.load ();
+            SetDllDirectoryW (before[0] ? before : nullptr);
+            if (loaded) break;
+#else
             if (lib_.load ()) break;
+#endif
           }
         if (!lib_.isLoaded ()) return false;
         auto r = [&] (char const * s) {return lib_.resolve (s);};

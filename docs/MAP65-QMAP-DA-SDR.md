@@ -41,7 +41,10 @@ l'assegnazione della polarizzazione», «devi mantenere la compatibilità con li
    oscillatore, e NBMODES non può saperlo: sulla Red Pitaya può cambiare a ogni cambio di frequenza.
 4. **RTL-SDR Blog V4**: può volere la librtlsdr del suo produttore.
 5. PC con 2 core: togliere campioni costa sul PC di prova (i7-7700) il 3 % di un core a 2,5 MS/s e il 13,5 % a 10 MS/s.
-6. Compilazione su Linux, Mac e Windows a 32 bit prima di pubblicare: il popup è in comune fra MAP65 e QMAP, quindi se non si compila si
+6. **Bias-tee**: NBMODES non lo accende mai. Rifiuta gli argomenti SoapySDR che lo nominano, e delle DLL ExtIO non conserva né rimette le
+   regolazioni la cui descrizione parla di «bias» o di alimentazione dell'antenna. Se una DLL lo riaccende da sé, o se un altro programma
+   lo ha lasciato acceso su una RTL-SDR, NBMODES non lo tocca.
+7. Compilazione su Linux, Mac e Windows a 32 bit prima di pubblicare: il popup è in comune fra MAP65 e QMAP, quindi se non si compila si
    ferma il pacchetto, e saltare QMAP non basta.
 
 ## La tabella vera

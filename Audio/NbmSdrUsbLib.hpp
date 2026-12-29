@@ -112,10 +112,11 @@ namespace nbm
                 if (root.isEmpty ()) continue;
                 dirs << root + "/PothosSDR/bin" << root + "/SDR-Radio.com (V3)";
               }
-            dirs << "C:/SDRSharp" << qEnvironmentVariable ("USERPROFILE") + "/radioconda/Library/bin"
+            dirs << qEnvironmentVariable ("USERPROFILE") + "/radioconda/Library/bin"
                  << qEnvironmentVariable ("ProgramData") + "/radioconda/Library/bin"
                  << qEnvironmentVariable ("SystemRoot", "C:/Windows") + "/System32";
             for (auto dir : qEnvironmentVariable ("PATH").split (';', Qt::SkipEmptyParts)) dirs << dir.remove ('"');
+            dirs << "C:/SDRSharp";     // per ultima: una cartella in C: la puo' creare chiunque usi il PC
 #else
             for (auto const& n : names) files << n;   // prima quella del sistema
             dirs << "/usr/local/lib" << "/opt/homebrew/lib" << "/opt/local/lib";
@@ -455,10 +456,21 @@ namespace nbm
         return QCoreApplication::translate ("nbm::SdrAudioInput", "the receiver cannot tune to %1 MHz").arg (hz / 1e6, 0, 'f', 3);
       }
 
+      // IC8TEM-Claude (29/12, voce 813, revisione): in NBMODES il campo e' uno solo per tutte le sorgenti. Un percorso (DLL ExtIO, file WAV) o un
+      // indirizzo rimasti li' valgono come vuoto; «chiave=valore» invece e' per SoapySDR, e puo' contenere / e :
+      static QString deviceText (QString const& text)
+      {
+        auto const t = text.trimmed ();
+        int const equals = t.indexOf ('=');
+        auto const head = equals < 0 ? t : t.left (equals);
+        for (auto const c : {'/', '\\', ':'}) if (head.contains (c)) return {};
+        return t;
+      }
+
       // Quale: vuoto = il primo; se no il numero di serie, o la posizione (0, 1...). -1 = non c'e'
       static int pick (QString const& wanted, QStringList const& serials, bool hex)
       {
-        auto const text = wanted.trimmed ();
+        auto const text = deviceText (wanted);
         if (text.isEmpty ()) return serials.isEmpty () ? -1 : 0;
         auto const plain = [hex] (QString s) {
             if (!hex) return s;

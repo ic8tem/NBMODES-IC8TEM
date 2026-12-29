@@ -92,10 +92,11 @@ namespace nbm
           });
         if (!loaded) return fail (lib_.failure ("https://github.com/pothosware/PothosSDR/wiki"));
         auto const abi = QString::fromLatin1 (abi_ ());
-        if (abi != "0.7" && abi != "0.8")
-          return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "SoapySDR version %1 is not supported (0.7 or 0.8 needed)").arg (abi));
+        // 0.9 (10/10/2026): le funzioni C usate qui sono identiche a quelle della 0.8.1, confrontate una per una
+        if (abi != "0.7" && abi != "0.8" && abi != "0.9")
+          return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)").arg (abi));
 
-        if (!make (config.value ("device").toString ().trimmed (), &why_)) return fail (why_);
+        if (!make (deviceText (config.value ("device").toString ()), &why_)) return fail (why_);
         size_t const inputs = numChannels_ (dev_, soapy::Rx);
         channels_ = config.value ("dualPol").toBool () ? 2 : 1;
         if (inputs < channels_) return fail (channels_ == 2 ? oneChannel () : nothingConnected ("SoapySDR"));
@@ -184,6 +185,13 @@ namespace nbm
       // il driver
       bool make (QString const& wanted, QString * error)
       {
+        // IC8TEM-Claude (29/12, voce 813, revisione): gli argomenti sconosciuti i moduli li prendono come regolazioni, bias-tee compreso
+        // (SoapySDRPlay3: «biasT_ctrl=true»). L'alimentazione dell'antenna NBMODES non l'accende mai
+        if (wanted.contains ("bias", Qt::CaseInsensitive))
+          {
+            *error = QCoreApplication::translate ("nbm::SdrAudioInput", "SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»").arg (wanted);
+            return false;
+          }
 #if defined (Q_OS_WIN)
         ModuleFolder const folder {lib_.folder ()};
 #endif
@@ -247,6 +255,16 @@ namespace nbm
         for (size_t c = 0; c < channels_; ++c)
           if (setFrequency_ (dev_, soapy::Rx, c, hz, nullptr)) return false;
         double const real = frequency_ (dev_, soapy::Rx, 0);
+        // due antenne su frequenze diverse non hanno piu' una fase fra loro
+        if (channels_ == 2 && real > 0)
+          {
+            double const other = frequency_ (dev_, soapy::Rx, 1);
+            if (other > 0 && std::abs (other - real) >= 1)
+              {
+                LOG_ERROR ("SoapySDR: i due ingressi sono a " << real << " e " << other << " Hz");
+                return false;
+              }
+          }
         // un modulo che non lo sa dice 0
         center_ = real > 0 ? real : hz;
         if (std::abs (center_ - hz) >= 1) LOG_WARN ("SoapySDR: chiesti " << hz << " Hz, il ricevitore e' a " << center_);

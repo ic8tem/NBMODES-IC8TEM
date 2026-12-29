@@ -384,7 +384,7 @@ API (int) ExtIoGetSetting (int i, char * description, char * value)
   int k;
   CHECK_STACK ();
   if (!i) regole = number ("NBM_FINTA_REGOLE", 0);
-  if (!regole || (regole != 2 && i > 3)) return 1;
+  if (!regole || (regole != 2 && i > (regole == 4 ? 4 : 3))) return 1;
   if (regole == 3 && i == 2) crash ();
   description[0] = 'd';
   description[1] = 0;
@@ -403,6 +403,12 @@ API (int) ExtIoGetSetting (int i, char * description, char * value)
       break;
     case 2: value[0] = (char) 0xff; value[1] = 0; break;
     case 3: value[0] = 0; break;
+    case 4:                                                      // l'alimentazione dell'antenna, accesa
+      for (k = 0; "Bias-T enable"[k]; ++k) description[k] = "Bias-T enable"[k];
+      description[k] = 0;
+      value[0] = '1';
+      value[1] = 0;
+      break;
     }
   return 0;
 }

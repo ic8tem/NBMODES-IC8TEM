@@ -416,7 +416,7 @@ namespace
 #if FAKE_SOAPY == 7
 API char const * SoapySDR_getABIVersion () {return value ("abi") > 0 ? "0.6" : "0.7";}
 #else
-API char const * SoapySDR_getABIVersion () {return value ("abi") > 0 ? "0.9" : "0.8";}
+API char const * SoapySDR_getABIVersion () {return value ("abi") > 1 ? "0.9" : value ("abi") > 0 ? "1.0" : "0.8";}
 #endif
 API void SoapySDRStrings_clear (char *** list, size_t n)
 {

@@ -36326,8 +36326,12 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <translation>Antenna</translation>
     </message>
     <message>
-        <source>SoapySDR version %1 is not supported (0.7 or 0.8 needed)</source>
-        <translation>la versione %1 di SoapySDR non va bene (serve la 0.7 o la 0.8)</translation>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>la versione %1 di SoapySDR non va bene (serve la 0.7, la 0.8 o la 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES non alimenta mai l'antenna: togli l'opzione del bias-tee da «%1»</translation>
     </message>
     <message>
         <source>no usable sampling rate</source>
@@ -36362,8 +36366,8 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <translation>%1 ha un ingresso d&apos;antenna solo: per due polarizzazioni ne serve uno con due (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
     </message>
     <message>
-        <source>the HPSDR receiver at %1 is already in use by another program</source>
-        <translation>il ricevitore HPSDR a %1 è già usato da un altro programma</translation>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>il ricevitore HPSDR a %1 è già usato da un altro programma (se non ce n'è nessuno, spegni e riaccendi il ricevitore)</translation>
     </message>
     <message>
         <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>

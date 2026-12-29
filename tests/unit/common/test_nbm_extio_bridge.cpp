@@ -1036,6 +1036,20 @@ private slots:
         QCOMPARE (content (file), before);
         finta ("GUASTO", 0);
       }
+    // il bias-tee acceso nella finestra della DLL: ne' conservato ne' rimesso
+    finta ("REGOLE", 4);
+    good << QString {QChar {1}};
+    for (int i = 0; i < 2; ++i)
+      {
+        Receiver r;
+        QVERIFY2 (r.open (dll, 7050000, config), qPrintable (r.error));
+        QTRY_COMPARE (r.warnings.size (), 1);
+        QVERIFY2 (r.warnings[0].contains (" 3=") && !r.warnings[0].contains (" 4="), qPrintable (r.warnings[0]));
+        r.b->close ();
+        QVERIFY (closed (10000));
+        QCOMPARE (saved (file, dll).size (), 5);
+        QCOMPARE (saved (file, dll)[4], good[4]);
+      }
     // spazzatura: ne' memoria rovinata ne' attese; e quelle di un'altra DLL restano
     QString const other = temp.filePath ("ExtIO_Altra.dll");
     QVERIFY (QFile::copy (dll, other));

@@ -21,6 +21,7 @@
 #define NBM_EXTIO_MAX_SIZE (32u << 20)     // dati piu' lunghi di cosi': flusso rovinato
 #define NBM_EXTIO_MAX_SETTINGS 1000        // regolazioni di una DLL: quante, e quanto lunga una (byte, senza lo zero)
 #define NBM_EXTIO_MAX_SETTING 1024
+#define NBM_EXTIO_SKIPPED '\1'               // al posto di una regolazione che NBMODES non rimette (bias-tee)
 #define NBM_EXTIO_MAX_SAVED (1u << 20)     // tutte insieme, ognuna col suo zero: ci stanno anche al massimo
 #define NBM_EXTIO_MAX_TEXT 1024            // messaggio della DLL
 #define NBM_EXTIO_PAD(n) (((uint32_t) (n) + 15u) & ~15u)

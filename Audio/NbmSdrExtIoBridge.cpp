@@ -126,10 +126,12 @@ namespace nbm
       // avvia il ponte e gli dice che cosa aprire; 0 = fatto, se no l'errore di Windows
       DWORD connect (extio::Params const& p, QString const& exe)
       {
+        QByteArray const saved = keeper_ ? keeper_->load () : QByteArray {};
         {
           Handle commandRead, dataWrite;
           dataReady_.reset (CreateEventW (nullptr, FALSE, FALSE, nullptr));
-          if (!wake_ || !dataReady_ || !makePipe (commandRead, command_, 64 << 10) || !makePipe (data_, dataWrite, 1 << 20)
+          // le regolazioni ci stanno tutte: scriverle non aspetta mai un ponte fermo, che bloccherebbe la chiusura
+          if (!wake_ || !dataReady_ || !makePipe (commandRead, command_, DWORD (64 << 10) + DWORD (saved.size ())) || !makePipe (data_, dataWrite, 1 << 20)
               || !launch (exe, {commandRead.get (), dataWrite.get (), dataReady_.get ()}))
             {
               DWORD const code = GetLastError ();
@@ -138,7 +140,6 @@ namespace nbm
         }
         if (p.showGui) AllowSetForegroundWindow (GetProcessId (process_.get ()));   // la finestra della DLL puo' venire davanti
         auto const dll = QDir::toNativeSeparators (p.dll).toStdWString ();
-        QByteArray const saved = keeper_ ? keeper_->load () : QByteArray {};
         NbmExtIoOpen open {};
         open.protocol = NBM_EXTIO_PROTOCOL;
         open.flags = (p.showGui ? NbmExtIoOpenShow : 0) | (p.setRate ? NbmExtIoOpenSetRate : 0)

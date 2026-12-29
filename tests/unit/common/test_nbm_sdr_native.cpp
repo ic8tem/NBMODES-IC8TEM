@@ -360,6 +360,8 @@ private Q_SLOTS:
     for (int k = 0; k < 6; ++k)
       {
         QTest::addRow ("%s, il primo", kinds[k].name) << k << "" << 0;
+        QTest::addRow ("%s, DLL di un'altra sorgente", kinds[k].name) << k << "C:\\HDSDR\\ExtIO_RTL.dll" << 0;
+        QTest::addRow ("%s, indirizzo di un'altra sorgente", kinds[k].name) << k << "192.168.1.20:1234 gain=30" << 0;
         QTest::addRow ("%s, posizione", kinds[k].name) << k << "1" << 1;
         QTest::addRow ("%s, che non c'e'", kinds[k].name) << k << "driver=pippo" << -1;
         QTest::addRow ("%s, posizione che non c'e'", kinds[k].name) << k << "7" << -1;
@@ -369,6 +371,7 @@ private Q_SLOTS:
     QTest::newRow ("airspyhf, numero di serie") << int (AirHf) << "00AB12CD00000001" << 1;
     QTest::newRow ("hackrf, numero di serie") << int (Hack) << "457863c82f1a2b3d" << 1;
     QTest::newRow ("soapy, argomenti") << int (Soapy8) << "driver=lime,serial=B2" << 1;
+    QTest::newRow ("soapy, bias-tee") << int (Soapy8) << "driver=lime,biasT_ctrl=true" << -1;
     QTest::newRow ("soapy, solo il driver") << int (Soapy7) << "lime" << 0;
   }
   void devices ()
@@ -568,9 +571,9 @@ private Q_SLOTS:
         fake.set ("abi", 1);
         {
           Receiver r {kinds[k], {}};
-          QVERIFY2 (r.error.contains (k == Soapy7 ? "0.6" : "0.9"), qPrintable (r.error));
+          QVERIFY2 (r.error.contains (k == Soapy7 ? "0.6" : "1.0"), qPrintable (r.error));
         }
-        fake.set ("abi", 0);
+        fake.set ("abi", k == Soapy8 ? 2 : 0);                 // la 0.9 va come la 0.8
         // sintonia non precisa: il centro vero arriva alla sorgente
         {
           Receiver r {kinds[k], {}};

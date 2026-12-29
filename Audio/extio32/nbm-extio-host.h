@@ -411,6 +411,26 @@ static void nbmExtIoSetControl (NbmExtIoHost * h, int kind, int index)
   if (h->setIndex[kind] && index >= 0 && h->setIndex[kind] (index) == 0) h->chosen[kind] = index + 1;
 }
 
+// IC8TEM-Claude (29/12, voce 813, revisione): l'alimentazione dell'antenna (bias-tee) non la rimette mai NBMODES. Accesa per un preamplificatore e
+// rimessa settimane dopo su un'altra antenna farebbe danni. Al suo posto si conserva un segnaposto, e quell'indice si salta
+static int nbmExtIoPowersAntenna (char const * text)
+{
+  static char const * const words[] = {"bias", "phantom", "antenna power", "ant power", "antpower", "dc on ant"};
+  unsigned w;
+  int i, j;
+  for (i = 0; i < NBM_EXTIO_MAX_TEXT && text[i]; ++i)
+    for (w = 0; w < sizeof words / sizeof *words; ++w)
+      {
+        for (j = 0; words[w][j]; ++j)
+          {
+            char const c = text[i + j];
+            if ((c >= 'A' && c <= 'Z' ? c + 32 : c) != words[w][j]) break;
+          }
+        if (!words[w][j]) return 1;
+      }
+  return 0;
+}
+
 // Le regolazioni passano una per volta, e l'ultimo messaggio dice che ci sono tutte: se la DLL si pianta a meta' non vale niente
 static void nbmExtIoReadSettings (NbmExtIoHost * h)
 {
@@ -421,6 +441,11 @@ static void nbmExtIoReadSettings (NbmExtIoHost * h)
     {
       h->text[0] = h->value[0] = 0;
       if (h->getSetting (i, h->text, h->value) != 0) break;
+      if (nbmExtIoPowersAntenna (h->text))
+        {
+          h->value[0] = NBM_EXTIO_SKIPPED;
+          h->value[1] = 0;
+        }
       for (n = 0; n < NBM_EXTIO_MAX_SETTING && h->value[n]; ++n) ;
       nbmExtIoSay (h, NbmExtIoMsgSetting, (uint32_t) i, 0, h->value, (uint32_t) n);
     }
@@ -436,10 +461,10 @@ static void nbmExtIoGiveSettings (NbmExtIoHost * h)
   char const * const end = p + h->settingsSize;
   int i;
   if (!p || !h->settingsSize || end[-1] || !h->setSetting) return;
-  h->setSetting (-1, p);               // il primo valore, per convenzione, e' l'identificativo che la DLL riconosce
+  h->setSetting (-1, *p == NBM_EXTIO_SKIPPED ? "" : p);               // il primo valore, per convenzione, e' l'identificativo che la DLL riconosce
   for (i = 0; p < end && i < NBM_EXTIO_MAX_SETTINGS; ++i)
     {
-      h->setSetting (i, p);
+      if (*p != NBM_EXTIO_SKIPPED) h->setSetting (i, p);
       while (*p) ++p;
       ++p;
     }
