@@ -40787,6 +40787,14 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Dopo due tentativi falliti sul primo server si usa quello di riserva. Il primo si riprova ogni 15 minuti, mai in trasmissione.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automatico di ogni QSO messo a log</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Quando un QSO va a log, la stazione collegata viene segnalata sul DX cluster col tuo nominativo: lo vedono tutti. Solo a cluster collegato, e una volta sola per la stessa stazione e banda.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Abilita gli spot su DXSummit</translation>
     </message>

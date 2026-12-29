@@ -41274,6 +41274,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>بعد محاولتين فاشلتين على الخادم الأول يُستخدم الاحتياطي. يعاد تجربة الخادم الأول كل 15 دقيقة، أبدًا أثناء الإرسال.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>إرسال سبوت تلقائي لكل QSO مسجَّل</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>عند تسجيل QSO يُعلَن عن المحطة التي اتصلت بها على DX cluster بإشارة ندائك: يراها الجميع. فقط أثناء اتصال الـ cluster، ومرة واحدة فقط للمحطة والنطاق نفسيهما.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>تفعيل إرسال البلاغات إلى DXSummit</translation>
     </message>

@@ -39022,6 +39022,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>第一个服务器两次尝试失败后使用备用服务器。每 15 分钟重试第一个服务器，发射时绝不重试。</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>自动为每个已记录的 QSO 发送 spot</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>QSO 记入日志时，会以您的呼号在 DX 集群上发布所通联的电台：所有人都能看到。仅在集群已连接时发送，同一电台同一波段只发一次。</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>启用 DXSummit spot</translation>
     </message>

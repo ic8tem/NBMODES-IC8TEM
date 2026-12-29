@@ -41246,6 +41246,14 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
         <translation>Na twee mislukte pogingen op de eerste server wordt de reserveserver gebruikt. De eerste server wordt elke 15 minuten opnieuw geprobeerd, nooit tijdens zenden.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>elk gelogd QSO automatisch spotten</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Als een QSO wordt gelogd, wordt het gewerkte station met uw roepnaam op het DX-cluster gespot: iedereen ziet het. Alleen als het cluster verbonden is, en slechts één keer voor hetzelfde station en dezelfde band.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>DXSummit-spotting inschakelen</translation>
     </message>

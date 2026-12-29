@@ -41321,6 +41321,14 @@ Mitt suffiks = %O   Hans suffiks = %H   Skilletegn (tall) + mitt suffiks = %SO  
         <translation>Etter to mislykkede forsøk på første server brukes reserveserveren. Første server prøves igjen hvert 15. minutt, aldri under sending.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot hver loggede QSO automatisk</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Når en QSO logges, spottes stasjonen du kjørte på DX-clusteret med ditt kallesignal: alle ser det. Bare mens clusteret er tilkoblet, og bare én gang for samme stasjon og bånd.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Slå på DXSummit-spotting</translation>
     </message>

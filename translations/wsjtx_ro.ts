@@ -41328,6 +41328,14 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
         <translation>După două încercări nereușite pe primul server se folosește cel de rezervă. Primul server e reîncercat la fiecare 15 minute, niciodată în timpul transmisiei.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automat pentru fiecare QSO înregistrat</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Când un QSO este înregistrat în log, stația lucrată este anunțată pe DX cluster cu indicativul dvs.: o vede toată lumea. Numai cât timp clusterul este conectat și o singură dată pentru aceeași stație și bandă.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Activează spotarea DXSummit</translation>
     </message>

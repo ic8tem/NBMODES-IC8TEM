@@ -38050,6 +38050,14 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
         <translation>Depois de duas tentativas sem sucesso no primeiro servidor usa-se o reserva. O primeiro é tentado de novo a cada 15 minutos, nunca durante a transmissão.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automático de cada QSO registrado</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Quando um QSO é registrado, a estação trabalhada é anunciada no DX cluster com o seu indicativo: todos veem. Somente com o cluster conectado, e uma única vez para a mesma estação e banda.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Ativar spots no DXSummit</translation>
     </message>

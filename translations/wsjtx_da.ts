@@ -39298,6 +39298,14 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <translation>Efter to mislykkede forsøg på den første server bruges reserveserveren. Den første prøves igen hvert 15. minut, aldrig under sending.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automatisk hver logget QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Når en QSO logges, spottes den kørte station på DX-clusteret med dit kaldesignal: alle kan se det. Kun mens clusteret er forbundet, og kun én gang for samme station og bånd.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Aktiver spots til DXSummit</translation>
     </message>

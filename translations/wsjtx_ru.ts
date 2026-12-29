@@ -38211,6 +38211,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>После двух неудачных попыток на первом сервере используется резервный. Первый сервер пробуется снова каждые 15 минут, но никогда во время передачи.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>автоматически отправлять спот о каждом записанном QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Когда QSO записывается в журнал, отработанная станция объявляется в DX-кластере с вашим позывным: это видят все. Только при подключённом кластере и только один раз для той же станции и диапазона.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Разрешить споты на DXSummit</translation>
     </message>

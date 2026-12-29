@@ -41321,6 +41321,14 @@ Viðskeyti mitt = %O   Viðskeyti hans = %H   Aðskilnaðartala + mitt viðskeyt
         <translation>Eftir tvær misheppnaðar tilraunir á fyrsta þjóninum er sá til vara notaður. Fyrsti þjónninn er reyndur aftur á 15 mínútna fresti, aldrei meðan sent er.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>senda sjálfvirkt spott fyrir hvert skráð QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Þegar QSO er skráð er stöðin spottuð á DX-klasanum með kallmerki þínu: allir sjá það. Aðeins þegar klasinn er tengdur, og aðeins einu sinni fyrir sömu stöð og band.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Virkja DXSummit spot</translation>
     </message>

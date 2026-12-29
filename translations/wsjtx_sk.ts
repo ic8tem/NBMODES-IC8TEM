@@ -41253,6 +41253,14 @@ Môj sufix = %O   Jeho sufix = %H   Oddeľovacia číslica + môj sufix = %SO   
         <translation>Po dvoch neúspešných pokusoch na prvom serveri sa použije záložný. Prvý server sa skúša znova každých 15 minút, nikdy počas vysielania.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automaticky spotovať každé zalogované QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Po zapísaní QSO do logu sa urobená stanica ohlási na DX clusteri s vašou značkou: vidia to všetci. Len keď je cluster pripojený, a len raz pre tú istú stanicu a pásmo.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Povoliť spotovanie DXSummit</translation>
     </message>

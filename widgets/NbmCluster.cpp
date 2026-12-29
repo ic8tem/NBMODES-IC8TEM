@@ -82,6 +82,7 @@ namespace nbm
     , silence_ {new QTimer {this}}
     , mainCheck_ {new QTimer {this}}
   {
+    clock_.start ();
     retry_->setSingleShot (true);
     connectTimer_->setSingleShot (true);
     connect (connectTimer_, &QTimer::timeout, this, [this] {
@@ -142,6 +143,7 @@ namespace nbm
     for (auto const& c : queued)
       if (on && !telnet::carriesPassword (c)) pending_ << c;
       else Q_EMIT sent (telnet::shown (c, false, tr ("(hidden)")) + ' ' + tr ("(not sent: not connected)"), false);
+    sentSpots_.clear ();   // voce 838: gli spot di prima erano di un altro nominativo
     quickDrops_ = 0;   // era il nominativo di prima a scontrarsi con un altro programma
     if (!on)
       {
@@ -516,6 +518,7 @@ namespace nbm
             return;
           }
         pending_ << command;
+        noteSpot (command);
         LOG_INFO ("DX cluster: comando in attesa del collegamento: " << shown);
         Q_EMIT sent (shown, true);
         if (!isConnected () && socket_->state () == QAbstractSocket::UnconnectedState)
@@ -534,6 +537,7 @@ namespace nbm
     if (secret) secretNext_ = false;
     if (secret || telnet::carriesPassword (command)) firstWordsDone_ = true;   // voce 506: un'eco della password mai nel registro
     LOG_INFO ("DX cluster: comando " << shown);
+    if (!secret) noteSpot (command);
     Q_EMIT sent (shown, false);
     socket_->write (command.toLatin1 () + "\r\n");
   }
@@ -553,6 +557,39 @@ namespace nbm
   void ClusterClient::sendSpot (double kHz, QString const& call, QString const& comment)
   {
     sendCommand (QString {"DX %1 %2 %3"}.arg (QString::number (kHz, 'f', 1), call, comment.left (30)));
+  }
+
+  namespace
+  {
+    // banda per i doppioni; fuori dalle bande note, il MHz
+    QString spotBand (double kHz)
+    {
+      ClusterSpot s;
+      s.kHz = kHz;
+      auto const band = s.band ();
+      return band.isEmpty () ? QString::number (qint64 (kHz / 1000.0)) : band;
+    }
+  }
+
+  // «DX 14074.0 K1ABC ...» oppure «dx K1ABC 14074.0 ...», dalla finestra dello spot o scritto nella finestra Telnet
+  void ClusterClient::noteSpot (QString const& command)
+  {
+    auto const w = command.simplified ().split (' ');
+    if (w.size () < 3 || w[0].compare (QLatin1String ("dx"), Qt::CaseInsensitive) != 0) return;
+    bool first = false, second = false;
+    double const a = w[1].toDouble (&first), b = w[2].toDouble (&second);
+    if (first == second) return;
+    sentSpots_.note (first ? w[2] : w[1], spotBand (first ? a : b));
+  }
+
+  QString ClusterClient::sendAutoSpot (double kHz, QString const& call, QString const& comment)
+  {
+    if (!isServing () || !loggedIn_ || leaving_) return QStringLiteral ("cluster non collegato");
+    // un annuncio che finisce con «password:» non deve fermare gli spot per tutto il collegamento
+    if (secretNext_ && clock_.elapsed () - secretAt_ < 2 * settings_.minuteMs) return QStringLiteral ("il cluster aspetta una password");
+    if (sentSpots_.has (call, spotBand (kHz))) return QStringLiteral ("gia' segnalato su questa banda");
+    sendSpot (kHz, call, comment);
+    return {};
   }
 
   void ClusterClient::onReadyRead ()
@@ -606,7 +643,7 @@ namespace nbm
         promptShown_ = 0;
         bool const lineNotice = checkServerNotice (text);
         bool const asks = telnet::asksPassword (telnet::clean (text));
-        if (asks) secretNext_ = true;
+        if (asks) {secretNext_ = true; secretAt_ = clock_.elapsed ();}
         ClusterSpot s;
         bool const isSpot = ClusterSpot::parse (text, s);
         if (!lineNotice) noteAnswer (text, isSpot);
@@ -636,7 +673,7 @@ namespace nbm
         auto const text = telnet::clean (QString::fromLatin1 (buffer_).remove ('\r'));   // anche colori e IAC dopo l'invito
         if (telnet::looksLikePrompt (text))
           {
-            if (telnet::asksPassword (text)) secretNext_ = true;
+            if (telnet::asksPassword (text)) {secretNext_ = true; secretAt_ = clock_.elapsed ();}
             if (!notice) noteAnswer (text, false);
             Q_EMIT fragment (text);
             promptShown_ = buffer_.size ();

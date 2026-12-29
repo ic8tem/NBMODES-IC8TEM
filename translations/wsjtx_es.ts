@@ -39354,6 +39354,14 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
         <translation>Tras dos intentos fallidos con el primer servidor se usa el de reserva. El primero se vuelve a probar cada 15 minutos, nunca mientras se transmite.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automático de cada QSO registrado</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Cuando se registra un QSO, la estación trabajada se anuncia en el DX cluster con su indicativo: lo ve todo el mundo. Solo con el cluster conectado, y una sola vez para la misma estación y banda.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Activar spots en DXSummit</translation>
     </message>

@@ -38032,6 +38032,14 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Pärast kaht ebaõnnestunud katset esimese serveriga kasutatakse varuserverit. Esimest proovitakse uuesti iga 15 minuti järel, mitte kunagi saatmise ajal.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>saada iga logitud QSO kohta spott automaatselt</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Kui QSO logitakse, saadetakse töötatud jaama kohta DX-klastrisse spott sinu kutsungiga: kõik näevad seda. Ainult siis, kui klaster on ühendatud, ja sama jaama ning laineala kohta ainult üks kord.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Luba DXSummiti spotid</translation>
     </message>

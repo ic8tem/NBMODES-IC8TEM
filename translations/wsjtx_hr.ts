@@ -38027,6 +38027,14 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Nakon dva neuspjela pokušaja na prvom poslužitelju koristi se rezervni. Prvi se ponovno pokušava svakih 15 minuta, nikada tijekom odašiljanja.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automatski spot za svaki zabilježeni QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Kad se QSO zabilježi u dnevnik, odrađena postaja objavljuje se na DX clusteru s vašom pozivnom oznakom: svi to vide. Samo dok je cluster spojen, i samo jednom za istu postaju i opseg.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Omogući spotove na DXSummit</translation>
     </message>

@@ -4672,6 +4672,16 @@ answer.
 
 Right-click on a decode: **Spot to DX cluster…** (and **Spot to DXSummit…** if you enabled it). A confirmation window always opens with editable frequency, callsign and comment (for DXSummit also the text preview) and the **«add the signal (… dB)»** box; the spot goes out only with **Send spot**. It also works with FSK441 and JT6M lines.
 
+**Automatic spot** (since 1.18.0, off by default). In the cluster settings turn on **spot every logged QSO automatically**: when a
+QSO is logged, the station you worked is spotted with your callsign, with frequency, locator, mode and signal. **Everybody sees
+it**, and there is no confirmation.
+
+- It goes out only if the cluster is already connected: if not, the spot is lost and does not wait.
+- The same station on the same band goes out only once while the program is open, counting the spots you send by hand too.
+- It does not go out for satellite and QO-100 QSOs, for those that ended more than 10 minutes ago, if the radio does not answer or
+  has already changed frequency, with decodes from a WAV file, and for QSOs imported or added by hand in the log window.
+- With the **Multi Answer** one spot goes out for every logged station (none with the split log): with many callers keep it off.
+
 > **Old PCs**: the table is redrawn at most every 1.5 s even when many spots arrive. Keep on only the bands you need.
 
 ### DM4X cluster

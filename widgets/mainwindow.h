@@ -198,6 +198,7 @@ namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (1
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck; class ClockPopup;}   // IC8TEM-Claude (9/12, voce 2; popup 17/12)
 namespace nbm {namespace udplog {struct Qso;}}    // voce 789
+namespace nbm {namespace autospot {struct Qso;}}  // voce 838
 namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
 namespace nbm {namespace fullprof {enum class Busy;}}   // IC8TEM-Claude (22/12, voce 650)
 namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
@@ -2317,6 +2318,7 @@ private:
   void nbmTelnetWindow ();     // IC8TEM-Claude (16/12, voce 409): mainwindow_nbm409.cpp
   void nbmAirDataWindow ();    // voce 409: scambio dati con adsb.fi, VHF e Superiori, OpenSky
   void nbmClusterSettings ();   // voce 839: le impostazioni stanno nella finestra Telnet (mainwindow_nbm409.cpp)
+  void nbmAutoSpot (nbm::autospot::Qso q);   // voce 838: mainwindow_v838.cpp
   // #8 chat KST (ON4KST)
   nbm::KstChat * m_nbmKst {nullptr};
   QPointer<nbm::KstDialog> m_nbmKstWin;

@@ -38448,6 +38448,14 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <translation>Després de dos intents fallits amb el primer servidor es fa servir el de reserva. El primer es torna a provar cada 15 minuts, mai mentre es transmet.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automàtic de cada QSO registrat</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Quan es registra un QSO, l&apos;estació treballada s&apos;anuncia al DX cluster amb el vostre indicatiu: ho veu tothom. Només amb el cluster connectat, i una sola vegada per a la mateixa estació i banda.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Activa els spots a DXSummit</translation>
     </message>

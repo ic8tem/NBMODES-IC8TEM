@@ -37982,6 +37982,14 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>Efter två misslyckade försök mot den första servern används reservservern. Den första provas igen var 15:e minut, aldrig under sändning.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spotta varje loggat QSO automatiskt</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>När ett QSO loggas spottas den körda stationen på DX-klustret med din anropssignal: alla ser det. Bara när klustret är anslutet, och bara en gång för samma station och band.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Aktivera spotting till DXSummit</translation>
     </message>

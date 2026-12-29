@@ -37724,6 +37724,14 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Pēc diviem neveiksmīgiem mēģinājumiem pirmajā serverī izmanto rezerves serveri. Pirmo mēģina vēlreiz ik pēc 15 minūtēm, nekad raidīšanas laikā.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automātiski nosūtīt spotu par katru žurnālā ierakstīto QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Kad QSO tiek ierakstīts žurnālā, nostrādātā stacija tiek paziņota DX klasterī ar jūsu izsaukuma signālu: to redz visi. Tikai tad, kad klasteris ir pieslēgts, un tikai vienu reizi vienai un tai pašai stacijai un joslai.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Iespējot spotus uz DXSummit</translation>
     </message>

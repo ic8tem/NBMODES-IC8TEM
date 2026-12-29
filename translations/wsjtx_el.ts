@@ -41321,6 +41321,14 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
         <translation>Μετά από δύο αποτυχημένες προσπάθειες στον πρώτο διακομιστή χρησιμοποιείται ο εφεδρικός. Ο πρώτος δοκιμάζεται ξανά κάθε 15 λεπτά, ποτέ κατά την εκπομπή.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>αυτόματο spot για κάθε QSO που καταγράφεται</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Όταν ένα QSO καταγράφεται, ο σταθμός που εργαστήκατε ανακοινώνεται στο DX cluster με το διακριτικό σας: το βλέπουν όλοι. Μόνο όταν το cluster είναι συνδεδεμένο, και μία μόνο φορά για τον ίδιο σταθμό και μπάντα.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Ενεργοποίηση spotting DXSummit</translation>
     </message>

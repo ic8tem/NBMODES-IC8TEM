@@ -41246,6 +41246,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>אחרי שני ניסיונות כושלים בשרת הראשון נעשה שימוש בשרת הגיבוי. השרת הראשון מנוסה שוב כל 15 דקות, לעולם לא בזמן שידור.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>שליחת ספוט אוטומטית לכל QSO שנרשם ביומן</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>כאשר QSO נרשם ביומן, התחנה שעבדת איתה מדווחת ב-DX cluster עם אות הקריאה שלך: כולם רואים זאת. רק כאשר ה-cluster מחובר, ופעם אחת בלבד לאותה תחנה ולאותו תחום.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>אפשר spots ב-DXSummit</translation>
     </message>

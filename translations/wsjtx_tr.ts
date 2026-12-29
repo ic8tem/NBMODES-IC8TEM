@@ -37997,6 +37997,14 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>İlk sunucuda iki başarısız denemeden sonra yedek kullanılır. İlk sunucu 15 dakikada bir yeniden denenir, gönderim sırasında asla.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>kaydedilen her QSO için otomatik spot gönder</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Bir QSO kaydedildiğinde, çalışılan istasyon çağrı işaretinizle DX cluster&apos;da duyurulur: herkes görür. Yalnızca cluster bağlıyken ve aynı istasyon ve bant için yalnızca bir kez.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>DXSummit spotlamayı etkinleştir</translation>
     </message>

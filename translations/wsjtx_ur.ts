@@ -41321,6 +41321,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>پہلے سرور پر دو ناکام کوششوں کے بعد متبادل استعمال ہوتا ہے۔ پہلا ہر 15 منٹ میں دوبارہ آزمایا جاتا ہے، ٹرانسمٹ کے دوران کبھی نہیں۔</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>لاگ ہونے والے ہر QSO کا خودکار اسپاٹ بھیجیں</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>جب کوئی QSO لاگ ہوتا ہے تو جس اسٹیشن سے رابطہ ہوا اس کا اسپاٹ آپ کے کال سائن کے ساتھ DX کلسٹر پر بھیجا جاتا ہے: سب اسے دیکھتے ہیں۔ صرف جب کلسٹر جڑا ہو، اور ایک ہی اسٹیشن اور بینڈ کے لیے صرف ایک بار۔</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>DXSummit اسپاٹنگ فعال کریں</translation>
     </message>

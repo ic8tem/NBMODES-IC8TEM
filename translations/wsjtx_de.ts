@@ -38473,6 +38473,14 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <translation>Nach zwei Fehlversuchen auf dem ersten Server wird der Ersatzserver verwendet. Der erste wird alle 15 Minuten erneut versucht, nie beim Senden.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>jedes geloggte QSO automatisch spotten</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Wenn ein QSO geloggt wird, wird die gearbeitete Station mit Ihrem Rufzeichen im DX-Cluster gespottet: Alle sehen es. Nur bei verbundenem Cluster und nur einmal für dieselbe Station und dasselbe Band.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Spots an DXSummit aktivieren</translation>
     </message>

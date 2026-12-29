@@ -41321,6 +41321,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>पहले सर्वर पर दो विफल प्रयासों के बाद बैकअप उपयोग होता है। पहला सर्वर हर 15 मिनट पर फिर आज़माया जाता है, प्रसारण के दौरान कभी नहीं।</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>लॉग किए गए हर QSO का अपने आप स्पॉट भेजें</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>QSO लॉग होने पर, जिस स्टेशन से संपर्क हुआ उसका स्पॉट आपके कॉलसाइन के साथ DX क्लस्टर पर भेजा जाता है: सब इसे देखते हैं। केवल क्लस्टर जुड़ा होने पर, और एक ही स्टेशन और बैंड के लिए केवल एक बार।</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>DXSummit स्पॉटिंग सक्षम करें</translation>
     </message>

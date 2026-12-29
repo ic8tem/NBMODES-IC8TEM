@@ -249,12 +249,14 @@ private Q_SLOTS:
     QCOMPARE (startup->toPlainText (), QStringLiteral ("set/ft8\nsh/dx 30"));
     QVERIFY (!box ("nbmClusterReconnect")->isChecked () && box ("nbmClusterUseBackup")->isChecked () && box ("nbmClusterDxSummit")->isChecked ());
     QCOMPARE (panel->findChild<QLineEdit *> ("nbmClusterBackup")->text (), QStringLiteral ("127.0.0.1:9000"));
+    QVERIFY (!box ("nbmClusterAutoSpot")->isChecked ());             // voce 838: spento di serie
 
     // Annulla: niente scritto, e alla riapertura tornano i valori salvati
     auto * save = panel->findChild<QPushButton *> ("nbmClusterSave");
     auto * cancel = panel->findChild<QPushButton *> ("nbmClusterCancel");
     QSignalSpy spy {&w, &TelnetWindow::settingsSaved};
     server->setCurrentText ("127.0.0.1:1111");
+    box ("nbmClusterAutoSpot")->setChecked (true);
     cancel->click ();
     QVERIFY (!panel->isVisible () && !button->isChecked ());
     QCOMPARE (w.width (), narrow);
@@ -262,11 +264,13 @@ private Q_SLOTS:
     QCOMPARE (spy.size (), 0);
     w.showSettings (true);
     QCOMPARE (server->currentText (), QStringLiteral ("127.0.0.1:7300"));
+    QVERIFY (!box ("nbmClusterAutoSpot")->isChecked ());
 
     // Salva senza toccare niente: gli stessi valori di prima (in piu' solo lo spot automatico, spento)
     save->click ();
     QCOMPARE (spy.size (), 1);
     auto same = snapshot ();
+    QCOMPARE (same.take ("NBM/Cluster/AutoSpot").toBool (), false);
     for (auto const& k : before.keys ()) QCOMPARE (same.value (k).toString () + same.value (k).toStringList ().join (','),
                                                    before.value (k).toString () + before.value (k).toStringList ().join (','));
     QCOMPARE (same.size (), before.size ());
@@ -274,8 +278,10 @@ private Q_SLOTS:
     // Salva con le modifiche
     w.showSettings (true);
     server->setCurrentText ("127.0.0.1:1111");
+    box ("nbmClusterAutoSpot")->setChecked (true);
     save->click ();
     QCOMPARE (settings.value ("NBM/Cluster/Server").toString (), QStringLiteral ("127.0.0.1:1111"));
+    QVERIFY (settings.value ("NBM/Cluster/AutoSpot").toBool ());
 
     // profilo cambiato mentre si scrive: niente salvato a nome di un altro
     w.showSettings (true);

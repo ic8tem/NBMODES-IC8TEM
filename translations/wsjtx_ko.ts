@@ -41239,6 +41239,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>첫 번째 서버에 두 번 실패하면 백업 서버를 사용합니다. 첫 번째 서버는 15분마다 다시 시도하며 송신 중에는 절대 하지 않습니다.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>로그에 기록된 QSO를 자동으로 스폿</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>QSO가 로그에 기록되면 교신한 무선국이 내 호출부호로 DX 클러스터에 스폿되며 모두가 볼 수 있습니다. 클러스터가 연결된 동안에만, 같은 무선국과 밴드는 한 번만 보냅니다.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>DXSummit 스팟 사용</translation>
     </message>

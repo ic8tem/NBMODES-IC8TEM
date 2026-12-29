@@ -38018,6 +38018,14 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
         <translation>Après deux tentatives ratées sur le premier serveur, celui de secours est utilisé. Le premier est réessayé toutes les 15 minutes, jamais pendant l&apos;émission.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot automatique de chaque QSO enregistré</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Quand un QSO est enregistré, la station contactée est annoncée sur le DX cluster avec votre indicatif : tout le monde le voit. Seulement si le cluster est connecté, et une seule fois pour la même station et la même bande.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Activer les spots sur DXSummit</translation>
     </message>

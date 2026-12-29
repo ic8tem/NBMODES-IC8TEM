@@ -37618,6 +37618,14 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>Po dveh neuspelih poskusih na prvem strežniku se uporabi nadomestni. Prvi strežnik se znova preizkusi vsakih 15 minut, nikoli med oddajo.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>samodejni spot za vsak zabeležen QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Ko se QSO zabeleži v dnevnik, se delana postaja objavi v DX clustru z vašim klicnim znakom: vidijo ga vsi. Samo ko je cluster povezan, in samo enkrat za isto postajo in pas.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Omogoči spote v DXSummit</translation>
     </message>

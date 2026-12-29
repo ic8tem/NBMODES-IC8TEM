@@ -5272,6 +5272,16 @@ Tasto destro su una decodifica: **Spot al DX cluster…** (e **Spot su DXSummit�
 finestra di conferma con frequenza, nominativo e commento modificabili (per DXSummit anche l'anteprima del testo) e la
 casella **«aggiungi il segnale (… dB)»**; parte solo con **Invia spot**. Funziona anche con le righe FSK441 e JT6M.
 
+**Spot automatico** (dalla 1.18.0, spento di serie). Nelle impostazioni del cluster accendi **spot automatico di ogni QSO messo
+a log**: quando un QSO va a log, la stazione collegata viene segnalata col tuo nominativo, con frequenza, locatore, modo e
+segnale. **Lo vedono tutti**, e non c'è conferma.
+
+- Parte solo se il cluster è già collegato: se non lo è, lo spot si perde e non resta in attesa.
+- La stessa stazione sulla stessa banda va una volta sola finché il programma resta aperto, contando anche gli spot fatti a mano.
+- Non parte per i QSO via satellite e QO-100, per quelli finiti da più di 10 minuti, se la radio non risponde o ha già cambiato
+  frequenza, con le decodifiche da un file WAV e per i QSO importati o aggiunti a mano nella finestra Log.
+- Con la **Multi Answer** parte uno spot per ogni stazione registrata (nessuno col log diviso): con molte chiamate tienilo spento.
+
 > **PC vecchi**: la tabella si ridisegna al massimo ogni 1,5 s anche se arrivano molti spot. Tieni accese solo le bande
 > che ti servono.
 

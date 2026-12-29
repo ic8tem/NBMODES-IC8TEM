@@ -39163,6 +39163,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>最初のサーバーで2回失敗すると予備を使います。最初のサーバーは15分ごとに再試行しますが、送信中は行いません。</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>ログした QSO を自動でスポットする</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>QSO をログに記録すると、交信した局があなたのコールサインで DX クラスターにスポットされ、全員に見えます。クラスター接続中のみ、同じ局・同じバンドは 1 回だけです。</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>DXSummit へのスポットを有効にする</translation>
     </message>

@@ -41314,6 +41314,14 @@ Sufiks saya = %O   Sufiks dia = %H   Angka pemisah + sufiks saya = %SO   Angka p
         <translation>Setelah dua percobaan gagal pada server pertama, dipakai server cadangan. Server pertama dicoba lagi setiap 15 menit, tidak pernah saat memancar.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>spot otomatis untuk setiap QSO yang dicatat</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Saat QSO dicatat ke log, stasiun yang dihubungi diumumkan di DX cluster dengan tanda panggilan Anda: semua orang melihatnya. Hanya saat cluster terhubung, dan hanya sekali untuk stasiun dan band yang sama.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Aktifkan spotting DXSummit</translation>
     </message>

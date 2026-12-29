@@ -17,6 +17,7 @@
 
 #include "Logger.hpp"
 #include "NbmAddressLabel.hpp"
+#include "NbmAutoSpot.hpp"
 #include "NbmCluster.hpp"
 #include "NbmClusterCall.hpp"
 #include "NbmClusterRetry.hpp"
@@ -116,6 +117,12 @@ namespace nbm
     v->addWidget (useBackup_);
     v->addWidget (backup_);
     v->addWidget (addressLabel (this, backup_, address::Field::Cluster));   // voce 105
+    // IC8TEM-Claude (29/12, voce 838, IC8FAX): spento di serie, e' una pubblicazione a nome dell'operatore
+    autoSpot_ = new QCheckBox {tr ("spot every logged QSO automatically"), this};
+    autoSpot_->setObjectName (QStringLiteral ("nbmClusterAutoSpot"));
+    autoSpot_->setToolTip (tr ("When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. "
+                               "Only while the cluster is connected, and only once for the same station and band."));
+    v->addWidget (autoSpot_);
     // IC8TEM-Claude (4/12, JTDX-2): abilita la voce "Spot to DXSummit…" sulle decodifiche (spenta di base, come in JTDX)
     dxSummit_ = new QCheckBox {tr ("Enable DXSummit spotting"), this};
     dxSummit_->setObjectName (QStringLiteral ("nbmClusterDxSummit"));
@@ -166,6 +173,7 @@ namespace nbm
     auto const backup = clusterretry::savedBackup (*settings_);   // voce 506: riserva di serie
     useBackup_->setChecked (backup.on);
     backup_->setText (backup.server);
+    autoSpot_->setChecked (settings_->value (autospot::kKey, false).toBool ());
     dxSummit_->setChecked (settings_->value ("NBM/DxSummit/Enabled", false).toBool ());
     result_->clear ();
   }
@@ -210,6 +218,7 @@ namespace nbm
     settings_->setValue ("NBM/Cluster/UseBackup", useBackup_->isChecked ());
     settings_->setValue ("NBM/Cluster/Backup", backup_->text ().trimmed ());
     settings_->setValue ("NBM/Cluster/BackupChosen", true);   // voce 506: da qui vale la scelta dell'operatore, anche vuota
+    settings_->setValue (autospot::kKey, autoSpot_->isChecked ());
     settings_->setValue ("NBM/DxSummit/Enabled", dxSummit_->isChecked ());   // IC8TEM-Claude (4/12, JTDX-2)
     auto const account = clustercall::login (loadedCall_, ssid_->text ());
     client_->keepPassword (account, password_->text ());
@@ -225,7 +234,7 @@ namespace nbm
         LOG_INFO ("DX cluster: password " << (password_->text ().isEmpty () ? "tolta dal" : (stored ? "salvata nel" : "NON salvata nel"))
                   << " portachiavi del sistema");
       }
-    LOG_INFO ("DX cluster: impostazioni salvate, server " << server);
+    LOG_INFO ("DX cluster: impostazioni salvate, server " << server << ", spot automatico " << (autoSpot_->isChecked () ? "acceso" : "spento"));
     Q_EMIT saved ();
   }
 }

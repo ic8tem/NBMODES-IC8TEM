@@ -38572,6 +38572,14 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
         <translation>Po dwóch nieudanych próbach na pierwszym serwerze używany jest zapasowy. Pierwszy serwer jest sprawdzany ponownie co 15 minut, nigdy podczas nadawania.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automatyczny spot każdego QSO zapisanego w logu</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Gdy QSO trafia do logu, zrobiona stacja jest zgłaszana w DX clusterze z Twoim znakiem: widzą to wszyscy. Tylko przy połączonym clusterze i tylko raz dla tej samej stacji i pasma.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Włącz spotowanie na DXSummit</translation>
     </message>

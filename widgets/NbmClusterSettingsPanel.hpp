@@ -51,6 +51,7 @@ namespace nbm
     QCheckBox * reconnect_;
     QCheckBox * useBackup_;
     QLineEdit * backup_;
+    QCheckBox * autoSpot_;
     QCheckBox * dxSummit_;
     QLabel * result_;
   };

@@ -38164,6 +38164,14 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Az első kiszolgáló két sikertelen próbálkozása után a tartalékot használja. Az elsőt 15 percenként újra próbálja, adás közben soha.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>minden naplózott QSO automatikus spotolása</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Amikor egy QSO a naplóba kerül, a ledolgozott állomás az Ön hívójelével megjelenik a DX clusteren: mindenki látja. Csak csatlakozott cluster mellett, és ugyanarra az állomásra és sávra csak egyszer.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>DXSummit spotolás engedélyezése</translation>
     </message>

@@ -41328,6 +41328,14 @@ Mano priesaga = %O   Jo priesaga = %H   Skiriamasis skaitmuo + mano priesaga = %
         <translation>Po dviejų nesėkmingų bandymų pirmame serveryje naudojamas atsarginis. Pirmasis bandomas vėl kas 15 minučių, niekada siunčiant.</translation>
     </message>
     <message>
+        <source>spot every logged QSO automatically</source>
+        <translation>automatiškai siųsti spotą apie kiekvieną užregistruotą QSO</translation>
+    </message>
+    <message>
+        <source>When a QSO is logged, the station you worked is spotted on the DX cluster with your callsign: everybody sees it. Only while the cluster is connected, and only once for the same station and band.</source>
+        <translation>Užregistravus QSO, dirbta stotis paskelbiama DX klasteryje su jūsų šaukiniu: tai mato visi. Tik kai klasteris prijungtas, ir tik vieną kartą tai pačiai stočiai ir juostai.</translation>
+    </message>
+    <message>
         <source>Enable DXSummit spotting</source>
         <translation>Įjungti DXSummit spotinimą</translation>
     </message>
