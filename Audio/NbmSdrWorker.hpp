@@ -55,6 +55,8 @@ namespace nbm
     bool stopped () const override {return stopped_;}
     bool keepsTrying () const override {return keepsTrying_;}
     void setRadioCenterHz (double hz) override {center_ = hz;}
+    int channels () const override {return channels_;}
+    void setControl (QString const& id, int option) override {if (state_ && !stopped_) state_->order ([id, option] (State& s) {s.settings.emplace_back (id, option);});}
     void setTransmitting (bool on) override {if (state_) state_->engine->setTransmitting (on);}   // un atomico: va da ogni thread
 
     bool open (QVariantMap const& config, QString *) override
@@ -68,6 +70,13 @@ namespace nbm
       s->engine->onSamples = [s] (std::complex<float> const * x, int n) {
           std::lock_guard<std::mutex> lock {s->feed};
           if (s->ready && s->owner->onSamples) s->owner->onSamples (x, n);
+        };
+      s->engine->onPair = [s] (std::complex<float> const * a, std::complex<float> const * b, int n) {   // voce 813
+          std::lock_guard<std::mutex> lock {s->feed};
+          if (s->ready && s->owner->onPair) s->owner->onPair (a, b, n);
+        };
+      s->engine->onControls = [s] (IqControls const& list) {
+          s->tell ([list] (WorkerBackend& b) {if (b.onControls) b.onControls (list);});
         };
       s->engine->onHealth = [s] (int code, int detail) {
           s->tell ([code, detail, stopped = s->engine->stopped ()] (WorkerBackend& b) {
@@ -123,6 +132,7 @@ namespace nbm
       std::condition_variable wake;
       bool close {false};
       std::optional<Centre> centre;    // da chiedere: vale l'ultimo
+      std::vector<std::pair<QString, int>> settings;   // voce 813: regolazioni da fare, in fila
       std::mutex feed;                 // owner e ready. Prima dei lucchetti della sorgente, mai dopo; e mai con mutex
       WorkerBackend * owner {nullptr};
       bool ready {false};              // la sorgente ha fatto i canali
@@ -162,7 +172,10 @@ namespace nbm
           }
         tune ();                       // il centro chiesto mentre si apriva
         LOG_INFO ("SDR: " << engine->name () << " aperto in " << t.elapsed () << " ms");
-        tell ([rate = engine->sampleRate ()] (WorkerBackend& b) {b.opened (rate, {});});
+        tell ([rate = engine->sampleRate (), n = engine->channels ()] (WorkerBackend& b) {
+            b.channels_ = n;
+            b.opened (rate, {});
+          });
         while (next ()) tune ();
         t.start ();
         engine->close ();
@@ -173,17 +186,20 @@ namespace nbm
       bool next ()
       {
         std::unique_lock<std::mutex> lock {mutex};
-        wake.wait (lock, [this] {return close || centre;});
+        wake.wait (lock, [this] {return close || centre || !settings.empty ();});
         return !close;
       }
 
       void tune ()
       {
         std::optional<Centre> to;
+        std::vector<std::pair<QString, int>> set;
         {
           std::lock_guard<std::mutex> lock {mutex};
           std::swap (to, centre);
+          set.swap (settings);
         }
+        for (auto const& s : set) engine->setControl (s.first, s.second);
         if (to && !engine->setCenterHz (to->hz))
           tell ([to = *to, real = engine->centerHz ()] (WorkerBackend& b) {b.refused (to, real);});
       }
@@ -225,6 +241,7 @@ namespace nbm
     std::thread worker_;
     std::unique_ptr<QObject> ctx_;     // vive nel thread della sorgente
     std::atomic<double> rate_ {0}, center_ {0};
+    std::atomic<int> channels_ {1};
     // solo nel thread della sorgente
     bool opening_ {false}, stopped_ {false}, answering_ {false};
     quint64 asked_ {0};

@@ -180,6 +180,7 @@ namespace nbm
     , card_ {new SoundInput {this}}
     , timer_ {new QTimer {this}}
   {
+    qRegisterMetaType<nbm::IqControls> ("nbm::IqControls");   // voce 813: il segnale passa da un thread all'altro
     connect (card_, &AudioInputSource::error, this, &AudioInputSource::error);
     connect (card_, &AudioInputSource::status, this, &AudioInputSource::status);
     connect (card_, &AudioInputSource::streamDescriptorChanged, this, [this] (AudioStreamDescriptor d) {
@@ -331,6 +332,11 @@ namespace nbm
   {
     config_["extioHoldCenter"] = true;
     if (backend_) backend_->holdCenter ();
+  }
+
+  void SdrAudioInput::setControl (QString id, int option)
+  {
+    if (backend_) backend_->setControl (id, option);
   }
 
   void SdrAudioInput::applyDial ()
@@ -494,17 +500,21 @@ namespace nbm
       // dds del server; tutti gli altri lo decidono loro
       bool const on = config_.value ("iqOut").toBool () && !config_.value ("iqOutWait").toBool ()
         && backend_->centerKnown () && rf > 0;
-      QString const key = on ? QString::number (qRound64 (backend_->sampleRate ())) : QString {};
+      QString const key = on ? QString::number (qRound64 (backend_->sampleRate ())) + (backend_->channels () > 1 ? "x2" : "") : QString {};
       if (key != iqOutKey_ || rf != iqOutRf_)
         {
           if (key != iqOutKey_)
-            iqOut_.reset (on ? new IqOut {backend_->sampleRate (), iqCenterHz (), iqIfOf (rf)} : nullptr);
+            {
+              iqOut_.reset (on ? new IqOut {backend_->sampleRate (), iqCenterHz (), iqIfOf (rf)} : nullptr);
+              iqOutB_.reset (on && backend_->channels () > 1 ? new IqOut {backend_->sampleRate (), iqCenterHz (), iqIfOf (rf)} : nullptr);
+            }
           iqOutKey_ = key;
           iqOutRf_ = rf;
           iqOutWarnAt_ = -1;
           {
             QMutexLocker o {&outMutex_};
             pendingIq_.clear ();
+            pendingIqB_.clear ();
           }
           if (iqStream_) iqStream_->restart ();
           // revisione: il canalizzatore costa circa 0,1 G cicli/s a 2,4 MS/s e quasi mezzo core a 10 MS/s
@@ -518,9 +528,15 @@ namespace nbm
         {
           if (!iqStream_) iqStream_.reset (new LinradStream);
           iqStream_->setCenter (rf);
+          iqStream_->setDual (bool (iqOutB_));
           iqStream_->setHold (config_.value ("iqOutHold").toBool ());
           iqOut_->setOut (iqIfOf (rf));
           iqOut_->setCenter (iqCenterHz ());
+          if (iqOutB_)
+            {
+              iqOutB_->setOut (iqIfOf (rf));
+              iqOutB_->setCenter (iqCenterHz ());
+            }
           setIqDests ();
           if (!iqOut_->inBand () && iqCenterHz () != iqOutWarnAt_)
             {
@@ -611,6 +627,52 @@ namespace nbm
     Q_EMIT sdrError (tr ("SDR source \"%1\": %2").arg (name, why));   // voce 381: non e' la scheda audio
   }
 
+  // nel thread del motore; y = secondo canale, preso negli stessi istanti (voce 813)
+  void SdrAudioInput::gotSamples (std::complex<float> const * x, std::complex<float> const * y, int n)
+  {
+    QElapsedTimer pt;
+    pt.start ();
+    qint64 const arrived = QDateTime::currentMSecsSinceEpoch ();   // voce 380: prima del mutex e della canalizzazione
+    QMutexLocker lock {&mutex_};
+    iqIn_ += n;                                // voce 13: si contano anche senza canale principale
+    iqTotal_ += n;                             // voce 381: per la riga SDR del riquadro Stato
+    if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
+      {
+        if (qoRing_.size () != (size_t (1) << 17)) {qoRing_.assign (size_t (1) << 17, {}); qoPos_ = qoFill_ = 0;}
+        for (int i = 0; i < n; ++i)
+          {
+            qoRing_[qoPos_] = x[i];
+            qoPos_ = (qoPos_ + 1) & (qoRing_.size () - 1);
+          }
+        qoFill_ = std::min (qoRing_.size (), qoFill_ + size_t (n));
+      }
+    // voce 565: a Monitor spento e in trasmissione continua solo l'uscita I/Q: MAP65 e QMAP contano i campioni
+    // dall'inizio del minuto, un buco spostava tutto il resto
+    bool const onlyIqOut = suspended_;
+    if (onlyIqOut ? !iqOut_ : !channel_ && !channel2_ && wide_.empty () && !iqOut_) return;
+    if (nb_ && !y)                             // voce 50: impulsi tolti prima di ogni canale. Voce 813: con due canali no, la fase fra i due deve restare quella vera
+      {
+        nbOut_.clear ();
+        nb_->process (x, n, nbOut_);
+        x = nbOut_.data ();
+        n = int (nbOut_.size ());
+        if (n <= 0) return;
+      }
+    // voce 380, punto 3: secondo canale, canali larghi e uscita I/Q nel thread a priorita' normale (dopo il blanker:
+    // stessi campioni di prima). Qui resta solo il canale principale.
+    if (channel2_ || !wide_.empty () || iqOut_) pushSide (x, y, n, arrived, backend_ ? backend_->sampleRate () : 0.0, onlyIqOut);
+    size_t const before = pending_.size ();
+    if (channel_ && !onlyIqOut) channel_->process (x, n, pending_);
+    static int slow = 0;
+    if (pt.elapsed () > 15 && ++slow % 50 == 1) LOG_WARN ("SDR: canalizzazione lenta, " << pt.elapsed () << " ms per " << n << " campioni");
+    size_t const keep = std::max<size_t> (48000, pending_.size () - before);   // voce 565: il blocco appena arrivato intero
+    if (pending_.size () > keep * 2)           // oltre 2 s non consumati: si perde il piu' vecchio
+      {
+        pending_.erase (pending_.begin (), pending_.end () - keep);
+        ++overflows_;
+      }
+  }
+
   void SdrAudioInput::startSdr (AudioDevice * sink, bool main)
   {
     stopSdr ();
@@ -631,49 +693,8 @@ namespace nbm
         return;
       }
     sink_ = main ? sink : nullptr;
-    backend_->onSamples = [this] (std::complex<float> const * x, int n) {
-        QElapsedTimer pt;
-        pt.start ();
-        qint64 const arrived = QDateTime::currentMSecsSinceEpoch ();   // voce 380: prima del mutex e della canalizzazione
-        QMutexLocker lock {&mutex_};
-        iqIn_ += n;                                // voce 13: si contano anche senza canale principale
-        iqTotal_ += n;                             // voce 381: per la riga SDR del riquadro Stato
-        if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
-          {
-            if (qoRing_.size () != (size_t (1) << 17)) {qoRing_.assign (size_t (1) << 17, {}); qoPos_ = qoFill_ = 0;}
-            for (int i = 0; i < n; ++i)
-              {
-                qoRing_[qoPos_] = x[i];
-                qoPos_ = (qoPos_ + 1) & (qoRing_.size () - 1);
-              }
-            qoFill_ = std::min (qoRing_.size (), qoFill_ + size_t (n));
-          }
-        // voce 565: a Monitor spento e in trasmissione continua solo l'uscita I/Q: MAP65 e QMAP contano i campioni
-        // dall'inizio del minuto, un buco spostava tutto il resto
-        bool const onlyIqOut = suspended_;
-        if (onlyIqOut ? !iqOut_ : !channel_ && !channel2_ && wide_.empty () && !iqOut_) return;
-        if (nb_)                                   // voce 50: impulsi tolti prima di ogni canale
-          {
-            nbOut_.clear ();
-            nb_->process (x, n, nbOut_);
-            x = nbOut_.data ();
-            n = int (nbOut_.size ());
-            if (n <= 0) return;
-          }
-        // voce 380, punto 3: secondo canale, canali larghi e uscita I/Q nel thread a priorita' normale (dopo il blanker:
-        // stessi campioni di prima). Qui resta solo il canale principale.
-        if (channel2_ || !wide_.empty () || iqOut_) pushSide (x, n, arrived, backend_ ? backend_->sampleRate () : 0.0, onlyIqOut);
-        size_t const before = pending_.size ();
-        if (channel_ && !onlyIqOut) channel_->process (x, n, pending_);
-        static int slow = 0;
-        if (pt.elapsed () > 15 && ++slow % 50 == 1) LOG_WARN ("SDR: canalizzazione lenta, " << pt.elapsed () << " ms per " << n << " campioni");
-        size_t const keep = std::max<size_t> (48000, pending_.size () - before);   // voce 565: il blocco appena arrivato intero
-        if (pending_.size () > keep * 2)           // oltre 2 s non consumati: si perde il piu' vecchio
-          {
-            pending_.erase (pending_.begin (), pending_.end () - keep);
-            ++overflows_;
-          }
-      };
+    backend_->onSamples = [this] (std::complex<float> const * x, int n) {gotSamples (x, nullptr, n);};
+    backend_->onPair = [this] (std::complex<float> const * a, std::complex<float> const * b, int n) {gotSamples (a, b, n);};   // voce 813
     backend_->onCenterChanged = [this] (double hz) {
         {
           QMutexLocker chanLock {&chanMutex_};   // voce 380, revisione: prima di mutex_
@@ -702,6 +723,7 @@ namespace nbm
     // stato del flusso -> finestra a banda larga. Il motore TCI chiama dal thread di questa sorgente.
     backend_->onRateChanged = [this] (double) {rebuildForRate ();};
     backend_->onCenterAsked = [this] (double hz) {Q_EMIT centerAsked (hz);};   // voce 810
+    backend_->onControls = [this] (IqControls const& list) {Q_EMIT controls (list);};   // voce 813
     health_ = 0;                                   // voce 381: stato della correzione per la riga SDR
     healthDetail_ = -1;
     centerLogged_ = false;
@@ -843,7 +865,7 @@ namespace nbm
   }
 
   // dal thread del motore, con mutex_ preso (ordine: mutex_ e poi sideMutex_)
-  void SdrAudioInput::pushSide (std::complex<float> const * x, int n, qint64 arrivedMs, double fs, bool onlyIqOut)
+  void SdrAudioInput::pushSide (std::complex<float> const * x, std::complex<float> const * y, int n, qint64 arrivedMs, double fs, bool onlyIqOut)
   {
     if (n <= 0 || !side_.joinable ()) return;
     size_t const limit = std::min (size_t (std::max (fs, 48000.0) / 2), size_t (1) << 20);
@@ -856,6 +878,7 @@ namespace nbm
           sidePool_.pop_back ();
         }
       b.iq.assign (x, x + n);
+      if (y) b.iqB.assign (y, y + n);  // voce 813
       b.ms = arrivedMs;
       b.fs = fs;
       b.gen = sideGen_.load ();
@@ -885,7 +908,7 @@ namespace nbm
     // buffer del solo thread secondario: si canalizza qui, poi si aggiunge ai campioni pronti con un giro breve
     std::vector<short> loc2;
     std::vector<std::vector<short>> locWide;
-    std::vector<std::complex<float>> locIq;
+    std::vector<std::complex<float>> locIq, locIqB;
     double carry12 = 0, carry96 = 0;                   // frazioni di campione del silenzio (blocchi scartati)
     auto put = [] (auto& dst, auto const& src, size_t zeros, size_t keep) {
       typename std::decay_t<decltype (dst)>::value_type const z {};
@@ -934,6 +957,7 @@ namespace nbm
             }
             loc2.clear ();
             locIq.clear ();
+            locIqB.clear ();
             locWide.resize (nWide);
             for (auto& v : locWide) v.clear ();
             if (live)
@@ -952,6 +976,11 @@ namespace nbm
                   QElapsedTimer t;
                   t.start ();
                   if (iqOut_ && iqOut_->inBand ()) iqOut_->process (x, n, locIq);   // voce 394 (dopo il blanker)
+                  if (iqOutB_ && iqOut_ && iqOut_->inBand ())   // voce 813: stesso blocco, stesso giro del primo canale
+                    {
+                      if (b.iqB.size () != b.iq.size ()) b.iqB.assign (b.iq.size (), {});
+                      iqOutB_->process (b.iqB.data (), n, locIqB);
+                    }
                   busy += t.nsecsElapsed ();
                 }
                 {
@@ -977,7 +1006,12 @@ namespace nbm
               if (wideVer_ == wver)
                 for (size_t w = 0; w < nWide && w < wide_.size () && w < pendingWide_.size (); ++w)
                   if (wide_[w]->inBand () && !wideBlocked_) put (pendingWide_[w], locWide[w], z12, 12000);
-              if (iqOut_ && iqOut_->inBand ()) put (pendingIq_, locIq, z96, 96000);
+              // voce 813: i due canali restano lunghi uguali anche se fra il calcolo e qui l'uscita e' stata rifatta
+              if (iqOut_ && iqOut_->inBand () && (!iqOutB_ || locIqB.size () == locIq.size ()))
+                {
+                  put (pendingIq_, locIq, z96, 96000);
+                  if (iqOutB_) put (pendingIqB_, locIqB, z96, 96000);
+                }
               if (channel2_ && channel2_->inBand () && !b.onlyIqOut) put (pending2_, loc2, z12, 12000);
               // voce 380, punto 5: l'ora dei canali secondari e' quella d'arrivo dell'ultimo blocco canalizzato
               iqArrivalMs_ = std::max (iqArrivalMs_, b.ms);
@@ -1103,6 +1137,7 @@ namespace nbm
         backend_->close ();
         backend_.reset ();
         LOG_INFO ("SDR: chiuso");
+        Q_EMIT controls ({});          // voce 813
         Q_EMIT streamHealth (0, -1);   // voce 13: la finestra non resta con l'avviso del flusso di prima
       }
     stopSide ();                       // voce 380, punto 3: dopo il motore (niente piu' blocchi), senza lucchetti presi
@@ -1122,6 +1157,8 @@ namespace nbm
     wideDecK_ = 0;
     iqOut_.reset ();                  // voce 394
     pendingIq_.clear ();
+    iqOutB_.reset ();                 // voce 813
+    pendingIqB_.clear ();
     iqOutKey_.clear ();
     iqOutRf_ = 0;
     iqOutTuned_ = 0;
@@ -1155,6 +1192,8 @@ namespace nbm
       qoPos_ = qoFill_ = 0;
       iqOut_.reset ();                // voce 394: si rifa' in applyDial con la frequenza nuova
       pendingIq_.clear ();
+      iqOutB_.reset ();               // voce 813
+      pendingIqB_.clear ();
       iqOutKey_.clear ();
     }
     LOG_INFO ("SDR: canali rifatti per " << qint64 (fs) << " S/s");
@@ -1173,10 +1212,10 @@ namespace nbm
   // Durante la propria TX sulla stessa banda (pausa in TX della voce 392) i campioni sono zeri: i tempi restano giusti.
   // IC8TEM-Claude (22/12, voce 565): livello automatico, tempi e silenzio in LinradStream (Audio/NbmIqOut.hpp), una o due
   // porte (MAP65 e QMAP insieme: con la porta in comune i pacchetti arrivano a uno solo).
-  void SdrAudioInput::sendIqOut (std::vector<std::complex<float>> const& iq, bool mute)
+  void SdrAudioInput::sendIqOut (std::vector<std::complex<float>> const& iq, std::vector<std::complex<float>> const& iqB, bool mute)
   {
     if (!iqOut_ || !iqStream_ || !iqOut_->inBand () || iqDests_.empty ()) return;
-    iqPackets_ += iqStream_->feed (iq.data (), iq.size (), QDateTime::currentMSecsSinceEpoch (), mute,
+    iqPackets_ += iqStream_->feed (iq.data (), iqB.size () == iq.size () ? iqB.data () : nullptr, iq.size (), QDateTime::currentMSecsSinceEpoch (), mute,
                                    [this] (char const * bytes, int size) {
         bool sent = false, full = false;
         for (auto& d : iqDests_)
@@ -1478,13 +1517,14 @@ namespace nbm
           LOG_WARN ("SDR: canali secondari indietro, " << drop << " campioni I/Q scartati in 30 s (PC lento o troppi canali)");
       }
     {
-      std::vector<std::complex<float>> iq;
+      std::vector<std::complex<float>> iq, iqB;
       {
         QMutexLocker lock {&outMutex_};
         iq.swap (pendingIq_);
+        iqB.swap (pendingIqB_);
       }
       // voce 565: a ogni giro, anche senza campioni (il silenzio lo mette LinradStream) e a Monitor spento
-      sendIqOut (iq, txMute && nbm::sdrcal::txInOutput (iqOutRf_, iqLo (), dialRf_, dialRf_ + radioShift_));
+      sendIqOut (iq, iqB, txMute && nbm::sdrcal::txInOutput (iqOutRf_, iqLo (), dialRf_, dialRf_ + radioShift_));
     }
     // IC8TEM-Claude (11/12, voce 13): senza canale principale (secondo canale, banda larga) nel registro non c'era
     // niente sul flusso: ora si contano i campioni I/Q ogni minuto e si scrive subito un minuto vuoto (flusso fermo),

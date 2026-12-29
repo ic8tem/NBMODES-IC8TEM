@@ -33,6 +33,19 @@ class QUdpSocket;
 
 namespace nbm
 {
+  // IC8TEM-Claude (29/12, voce 813, IC8TEM: «Sì, preparale» e «voglio implementare quanti più sdr in map65 e qmap»): una
+  // regolazione del ricevitore che la finestra mostra come tendina (attenuatore, guadagno, AGC, antenna). Il motore le elenca
+  // con onControls appena le sa e ogni volta che cambiano; la finestra ne chiede una con setControl
+  struct IqControl
+  {
+    QString id;                  // chiave fissa, per salvarla: "att", "gain", "agc", "ant"...
+    QString label;               // gia' tradotto
+    QStringList options;         // come si leggono, per esempio "-10 dB"
+    int current {-1};            // indice in options; -1 = non si sa
+    bool operator == (IqControl const& o) const {return id == o.id && label == o.label && options == o.options && current == o.current;}
+  };
+  using IqControls = QVector<IqControl>;
+
   // un motore I/Q: chiama onSamples (anche da un altro thread) con blocchi complessi, ampiezza piena 1.0
   class IqBackend
   {
@@ -55,6 +68,15 @@ namespace nbm
     // Main). Il centro si dice qui, dalla sintonia letta dalla radio; setCenterHz resta false per tutti gli altri scopi
     virtual void setRadioCenterHz (double) {}
     std::function<void (std::complex<float> const *, int)> onSamples;
+    // IC8TEM-Claude (29/12, voce 813, IC8TEM: «l'assegnazione della polarizzazione»): con config dualPol un ricevitore a due
+    // canali sullo stesso orologio chiama solo questa, coi campioni dei due canali presi negli stessi istanti. channels () = 2
+    // da quando e' aperto; un ricevitore che non ne ha due rifiuta di aprirsi, con il motivo
+    std::function<void (std::complex<float> const * a, std::complex<float> const * b, int n)> onPair;
+    virtual int channels () const {return 1;}
+    // voce 813: regolazioni (IqControl). onControls da qualsiasi thread solo dentro WorkerBackend, se no da quello della sorgente.
+    // Quelle salvate arrivano in open () con config controls (mappa id -> testo dell'opzione), e le applica il motore
+    std::function<void (IqControls const&)> onControls;
+    virtual void setControl (QString const& /*id*/, int /*option*/) {}   // non aspetta
     std::function<void (double)> onCenterChanged;                       // il centro cambia da solo (TCI)
     // IC8TEM-Claude (11/12, voce 13): il motore si corregge da solo (TCI). onRateChanged: il server manda a un'altra
     // frequenza di campionamento (chiamata nel thread della sorgente, prima dei campioni nuovi); onHealth: stato del
@@ -109,9 +131,14 @@ namespace nbm
     // voce 565, DLL ExtIO: extioShowGui (finestra della DLL aperta), extioSetRate (campionamento piu' basso della DLL che basti
     // per rate; se no la DLL tiene il suo), extioOpenMs (30000) ed extioCloseMs (2500), attese massime; voce 707, SDRplay e
     // IC-7610: openMs (30000)
+    // voce 813: dualPol (bool, due canali per le due polarizzazioni, solo uscita I/Q), controls (mappa id -> opzione da rimettere),
+    // extioSettings (file dove tenere le regolazioni della DLL; vuoto = non si tengono)
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void holdCenter ();                         // voce 810: il centro muove la radio, non chiederlo piu'
+    // voce 813: regolazioni del ricevitore aperto; elenco vuoto = non ne ha, o e' chiuso
+    Q_SLOT void setControl (QString id, int option);
+    Q_SIGNAL void controls (nbm::IqControls list) const;
     Q_SIGNAL void centerAsked (double hz) const;       // voce 810: centro mandato alla DLL ExtIO
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
     // voce 565: frequenza vera della radio meno quella mostrata (transverter delle Impostazioni e correzione Doppler).
@@ -182,7 +209,7 @@ namespace nbm
     // QO-100 (corregge gia' il beacon), con IC-7610 e TCI (I/Q della radio) e con rtl_tcp se l'indirizzo ha gia' ppm=
     double ppmEff () const;
     bool iqOnlyNeeded () const;                         // voce 394: secondo canale, banda larga o uscita I/Q
-    void sendIqOut (std::vector<std::complex<float>> const& iq, bool mute);
+    void sendIqOut (std::vector<std::complex<float>> const& iq, std::vector<std::complex<float>> const& iqB, bool mute);
     bool iqOutFits () const;                            // voce 565: i 96 kHz stanno nella banda dell'SDR
     void tuneForIqOut (double ifMain, double if2);      // sposta l'SDR per l'uscita I/Q, se puo' (da applyDial)
     void setIqDests ();                                 // indirizzo e porte di MAP65 e QMAP
@@ -199,7 +226,8 @@ namespace nbm
     void startSide ();
     void stopSide ();
     void sideLoop ();
-    void pushSide (std::complex<float> const * x, int n, qint64 arrivedMs, double fs, bool onlyIqOut);
+    void gotSamples (std::complex<float> const * x, std::complex<float> const * y, int n);   // y: secondo canale, o niente
+    void pushSide (std::complex<float> const * x, std::complex<float> const * y, int n, qint64 arrivedMs, double fs, bool onlyIqOut);
     QString statusText () const;                       // voce 381: riga «SDR …: kS/s, centro …» del registro
 
     SoundInput * card_;
@@ -248,6 +276,7 @@ namespace nbm
     struct SideBlock
     {
       std::vector<std::complex<float>> iq;
+      std::vector<std::complex<float>> iqB;            // voce 813: secondo canale, vuoto se non c'e'
       qint64 ms {0};                                   // arrivo del blocco (voce 380, punto 5)
       double fs {0};
       quint64 gen {0};
@@ -302,6 +331,10 @@ namespace nbm
     // IC8TEM-Claude (12/12, voce 394, F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65 (Linrad UDP)
     std::unique_ptr<IqOut> iqOut_;                     // voce 380: si cambia con chanMutex_ e mutex_ presi
     std::vector<std::complex<float>> pendingIq_;       // protetto da outMutex_
+    // voce 813: secondo canale (altra polarizzazione). Nasce, si sposta e lavora sempre insieme al primo: filtri e oscillatori
+    // restano in passo, e fra i due canali la fase e' quella delle antenne
+    std::unique_ptr<IqOut> iqOutB_;
+    std::vector<std::complex<float>> pendingIqB_;      // lungo quanto pendingIq_ quando c'e' iqOutB_
     QString iqOutKey_;                                 // FI|frequenza di campionamento con cui e' fatto iqOut_
     double iqOutRf_ {0};
     double iqOutWarnAt_ {-1};                          // centro dell'SDR per cui si e' gia' avvisato (fuori banda)
@@ -330,5 +363,7 @@ namespace nbm
     bool qoWasOn_ {false};
   };
 }
+
+Q_DECLARE_METATYPE (nbm::IqControls)
 
 #endif
