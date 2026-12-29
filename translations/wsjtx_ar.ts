@@ -35070,6 +35070,77 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>مع IC-7610 المركز هو النطاق الرئيسي للراديو ومعدل العينات ثابت: اضبط الراديو قربها، أو أزلها من القائمة.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 أو QMAP يستخدم المستقبِل ويحتفظ بمركزه: أغلقهما أو أزل هذه القنوات من القائمة.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>المركز يتبع الاستقبال: اضبطه بالقرب منها أو أزلها من القائمة.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>المستقبِل مشغول بواسطة MAP65 أو QMAP: لا يُستقبل شيء هنا. للاستماع هنا، أغلقهما.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>المستقبِل خلف محوّل (إزاحة المبدّل %1 MHz): ستكون ترددات HF خاطئة، لذلك لا يُستقبل شيء هنا. مع هوائي HF، اجعل الإزاحة 0 في File › SDR receive source وأوقف QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>المستقبِل نفسه مستخدم للاستقبال بإزاحة مبدّل قدرها %1 MHz، وهنا هي %2 MHz: لا يُستقبل شيء هنا. اجعلهما متساويتين أو أوقف الاستقبال من SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>إشارة I/Q تتبع الراديو، وهو على %1 MHz: لا يُستقبل شيء هنا. اضبط الراديو على نطاق هذا التبويب؛ ويُدخل المبدّل في الإعدادات › الترددات.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>للتبويب الآخر: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>الراديو خلف مبدّل: أدخل إزاحته هنا ثم اضغط تطبيق.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>المستقبِل مخصّص لـ MAP65 أو QMAP، لكن لا يصل إليهما شيء: نافذتهما توضح السبب.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF و50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF وما فوق، مع مبدّل</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>التبويب المفتوح فقط هو الذي يستمع. لكل تبويب قنواته وأنماطه الخاصة</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>لهذا التبويب فقط، مثلاً 116 MHz من 144 إلى 28 MHz. القيمة 0 = بلا مبدّل. ثم اضغط تطبيق</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 أو QMAP يستقبل من %1، المركز %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 وQMAP لا يستقبلان من NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>إزاحة المبدّل (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP من SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

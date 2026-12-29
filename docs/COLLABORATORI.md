@@ -10,7 +10,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 
 | Nominativo | Nome | Ruolo | Voci |
 |---|---|---|---|
-| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore, cambio di banda con la ExtIO dell'IC-7610 | 156, 405, 806 |
+| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore, cambio di banda con la ExtIO dell'IC-7610, ascolto a banda larga a linguette | 156, 405, 806, 829 |
 | IK7FPV | Giuseppe | prove delle versioni di collaudo | — |
 | IW2DNI | Johan | prove con SunSDR e TCI, sorgente SDR TCI | 381 |
 | IZ7NLJ | Fabio | vista JTDX su schermi piccoli, grafica, colori delle decodifiche | 98, 335 |

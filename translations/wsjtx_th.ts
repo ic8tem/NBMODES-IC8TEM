@@ -35040,6 +35040,77 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>กับ IC-7610 ศูนย์คือย่าน Main ของวิทยุและอัตราสุ่มคงที่: จูนวิทยุใกล้พวกมัน หรือลบออกจากรายการ</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 หรือ QMAP กำลังใช้เครื่องรับและคงศูนย์กลางไว้: ปิดโปรแกรมเหล่านั้น หรือลบช่องเหล่านี้ออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>ศูนย์กลางตามการรับ: ปรับให้ใกล้ช่องเหล่านี้ หรือลบออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>เครื่องรับถูกใช้โดย MAP65 หรือ QMAP: ที่นี่ไม่มีการรับ หากต้องการฟังที่นี่ ให้ปิดโปรแกรมเหล่านั้น</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>เครื่องรับอยู่หลังตัวแปลง (ออฟเซ็ต Transverter %1 MHz): ความถี่ HF จะผิด จึงไม่มีการรับที่นี่ หากใช้สายอากาศ HF ให้ตั้งออฟเซ็ตเป็น 0 ใน ไฟล์ › แหล่งรับ SDR และปิด QO-100</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>เครื่องรับเดียวกันใช้รับด้วยออฟเซ็ต Transverter %1 MHz แต่ที่นี่เป็น %2 MHz: ที่นี่ไม่มีการรับ ตั้งให้เท่ากัน หรือหยุดรับจาก SDR</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q ตามวิทยุ ซึ่งอยู่ที่ %1 MHz: ที่นี่ไม่มีการรับ ปรับวิทยุไปยังแบนด์ของแท็บนี้ และใส่ Transverter ใน การตั้งค่า › ความถี่</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>สำหรับแท็บอื่น: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>วิทยุอยู่หลัง Transverter: ใส่ออฟเซ็ตที่นี่ แล้วกด นำไปใช้</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>เครื่องรับถูกกำหนดให้ MAP65 หรือ QMAP แต่ไม่มีสัญญาณไปถึง: หน้าต่างของโปรแกรมจะบอกสาเหตุ</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF และ 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ขึ้นไป พร้อม Transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>เฉพาะแท็บที่เปิดอยู่เท่านั้นที่รับฟัง แต่ละแท็บเก็บช่องและโหมดของตัวเอง</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>เฉพาะแท็บนี้ เช่น 116 MHz จาก 144 เป็น 28 MHz ค่า 0 = ไม่มี Transverter แล้วกด นำไปใช้</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 หรือ QMAP กำลังรับจาก %1 ศูนย์กลาง %2 MHz</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 และ QMAP ไม่ได้รับจาก NBMODES</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>ออฟเซ็ต Transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP จาก SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

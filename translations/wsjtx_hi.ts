@@ -35046,6 +35046,77 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>IC-7610 के साथ केंद्र रेडियो का Main बैंड है और सैंपल दर स्थिर है: रेडियो को उनके पास ट्यून करें, या उन्हें सूची से हटाएँ।</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 या QMAP रिसीवर का उपयोग कर रहा है और उसका केंद्र बनाए रखता है: उन्हें बंद करें, या ये चैनल सूची से हटाएँ।</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>केंद्र रिसेप्शन के साथ चलता है: उसे इनके पास ट्यून करें, या इन्हें सूची से हटाएँ।</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>रिसीवर MAP65 या QMAP में व्यस्त है: यहाँ कुछ रिसीव नहीं हो रहा। यहाँ सुनने के लिए उन्हें बंद करें।</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>रिसीवर कन्वर्टर के पीछे है (ट्रांसवर्टर ऑफ़सेट %1 MHz): HF आवृत्तियाँ गलत होंगी, इसलिए यहाँ कुछ रिसीव नहीं हो रहा। HF एंटीना पर फ़ाइल › SDR रिसीव स्रोत में ऑफ़सेट 0 करें और QO-100 बंद करें।</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>यही रिसीवर %1 MHz ट्रांसवर्टर ऑफ़सेट के साथ रिसेप्शन में लगा है, यहाँ यह %2 MHz है: यहाँ कुछ रिसीव नहीं हो रहा। दोनों को बराबर करें, या SDR से रिसीव करना बंद करें।</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q रेडियो के साथ चलता है, जो %1 MHz पर है: यहाँ कुछ रिसीव नहीं हो रहा। रेडियो को इस टैब के बैंड पर ट्यून करें; ट्रांसवर्टर सेटिंग्स › आवृत्तियाँ में दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>दूसरे टैब के लिए: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>रेडियो ट्रांसवर्टर के पीछे है: यहाँ उसका ऑफ़सेट दर्ज करें, फिर लागू करें दबाएँ।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>रिसीवर MAP65 या QMAP को दिया गया है, पर उन तक कुछ नहीं पहुँच रहा: कारण उनकी विंडो बताती है।</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF और 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF और ऊपर, ट्रांसवर्टर के साथ</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>केवल खुला टैब सुनता है। हर टैब अपने चैनल और मोड रखता है</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>केवल इस टैब के लिए, जैसे 144 से 28 MHz के लिए 116 MHz। 0 = ट्रांसवर्टर नहीं। फिर लागू करें दबाएँ</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 या QMAP %1 से रिसीव कर रहा है, केंद्र %2 MHz।</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 और QMAP, NBMODES से रिसीव नहीं कर रहे।</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>ट्रांसवर्टर ऑफ़सेट (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDR से MAP65 / QMAP…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

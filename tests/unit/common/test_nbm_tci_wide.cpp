@@ -175,6 +175,56 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
     QVERIFY (server.onlyReceiveCommands ());
   }
+
+  // IC8TEM-Claude (29/12, voce 829, IK0NHT): la banda larga ha il suo oscillatore. Transverter da 144 a 14 MHz (130 MHz): il tono
+  // e' a 144,0755; quello scritto per la ricezione non conta. Passando all'altra linguetta lo stesso I/Q vale 14 MHz
+  void wideOwnOscillator ()
+  {
+    FakeTciServer server {192000, 15500.0};      // dds 14,060 MHz
+    QVERIFY (server.listen ());
+    nbm::SdrAudioInput sdr;
+    QVector<short> audio;
+    QList<int> out {-1};
+    double low = 0;
+    int gen = -1;
+    connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x, qint64) {audio += x;});
+    connect (&sdr, &nbm::SdrAudioInput::wideBand, this, [&] (QList<int> o, double lo, double, int g) {out = o; low = lo; gen = g;});
+    QVariantMap c;
+    c["enabled"] = false;
+    c["backend"] = "tci";
+    c["tciControl"] = server.address ();
+    c["tciControlRx"] = 0;
+    c["rate"] = 192000;
+    c["centerHz"] = 14060000.0;
+    c["loOffsetHz"] = 9750000000.0;
+    c["wideDials"] = QVariantList {144074000.0};
+    c["wideLoHz"] = 130000000.0;
+    sdr.setConfig (c);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (audio.size () >= 30000, 10000);
+    QVERIFY (dbAt (audio.mid (6000), 1500) > dbAt (audio.mid (6000), 1000) + 40);
+    QVERIFY (out.isEmpty ());
+    QCOMPARE (low, 143964000.0);
+    // stesso canale, transverter tolto: non si sente piu', e si dice
+    c["wideLoHz"] = 0.0;
+    sdr.setConfig (c);
+    QCOMPARE (out, QList<int> {0});
+    QCOMPARE (low, 13964000.0);
+    c["wideDials"] = QVariantList {14074000.0};
+    sdr.setConfig (c);
+    QVERIFY (out.isEmpty ());
+    QTest::qWait (300);
+    audio.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (audio.size () >= 24000, 8000);
+    QVERIFY (dbAt (audio.mid (6000), 1500) > dbAt (audio.mid (6000), 1000) + 40);
+    // stesso elenco con un numero nuovo (HF, VHF e di nuovo HF durante la TX): la conferma torna lo stesso
+    out = {-1};
+    c["wideGen"] = 7;
+    sdr.setConfig (c);
+    QVERIFY (out.isEmpty ());
+    QCOMPARE (gen, 7);
+    QCOMPARE (server.accepted, 1);               // il ricevitore non si e' mai riaperto
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmTciWide)

@@ -36120,6 +36120,77 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>將所選 FT2 頻率以 FT2 模式加入清單；再按「套用」</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 或 QMAP 正在使用接收機並保持其中心頻率：請關閉它們，或從清單中移除這些頻道。</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>中心頻率跟隨接收：請調諧到它們附近，或從清單中移除它們。</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>接收機正被 MAP65 或 QMAP 佔用：此處不接收任何訊號。要在此處接收，請關閉它們。</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>接收機位於轉頻器之後（轉頻器偏移 %1 MHz）：HF 頻率會出錯，因此此處不接收任何訊號。接 HF 天線時，請在 檔案 › SDR 接收來源 中將偏移設為 0 並關閉 QO-100。</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>同一接收機正以 %1 MHz 的轉頻器偏移用於接收，而此處為 %2 MHz：此處不接收任何訊號。請使兩者相同，或停止從 SDR 接收。</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q 跟隨電台，電台位於 %1 MHz：此處不接收任何訊號。請將電台調到此分頁的波段；轉頻器在 設定 › 頻率 中填寫。</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>用於另一個分頁：%1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>電台位於轉頻器之後：請在此輸入其偏移，然後按「套用」。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>接收機已分配給 MAP65 或 QMAP，但沒有訊號到達：其視窗會說明原因。</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF 和 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF 及以上，使用轉頻器</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>只有開啟的分頁在接收。每個分頁保留自己的頻道和模式</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>僅用於此分頁，例如從 144 到 28 MHz 為 116 MHz。0 = 無轉頻器。然後按「套用」</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 或 QMAP 正在從 %1 接收，中心 %2 MHz。</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 和 QMAP 沒有從 NBMODES 接收。</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>轉頻器偏移 (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>由 SDR 開啟 MAP65 / QMAP…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

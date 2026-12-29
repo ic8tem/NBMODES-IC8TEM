@@ -35040,6 +35040,77 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Dengan IC-7610 pusatnya adalah band Main radio dan laju sampelnya tetap: tune radio di dekatnya, atau hapus dari daftar.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 atau QMAP sedang memakai penerima dan mempertahankan pusatnya: tutup keduanya, atau hapus kanal ini dari daftar.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Pusat mengikuti penerimaan: setel di dekatnya, atau hapus dari daftar.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Penerima sedang dipakai MAP65 atau QMAP: tidak ada yang diterima di sini. Untuk mendengarkan di sini, tutup keduanya.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Penerima berada di belakang konverter (offset transverter %1 MHz): frekuensi HF akan salah, jadi tidak ada yang diterima di sini. Pada antena HF, setel offset ke 0 di File › Sumber penerimaan SDR dan matikan QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Penerima yang sama dipakai untuk penerimaan dengan offset transverter %1 MHz, di sini %2 MHz: tidak ada yang diterima di sini. Samakan keduanya, atau hentikan penerimaan dari SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q mengikuti radio, yang berada di %1 MHz: tidak ada yang diterima di sini. Setel radio ke band tab ini; transverter diisi di Pengaturan › Frekuensi.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>untuk tab lain: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radio berada di belakang transverter: isi offsetnya di sini, lalu tekan Terapkan.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Penerima ditetapkan untuk MAP65 atau QMAP, tetapi tidak ada yang sampai: jendelanya menjelaskan sebabnya.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF dan 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ke atas, dengan transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Hanya tab yang terbuka yang mendengarkan. Masing-masing menyimpan kanal dan modenya sendiri</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Hanya untuk tab ini, misalnya 116 MHz dari 144 ke 28 MHz. 0 = tanpa transverter. Lalu tekan Terapkan</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 atau QMAP sedang menerima dari %1, pusat %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 dan QMAP tidak sedang menerima dari NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Offset transverter (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP dari SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

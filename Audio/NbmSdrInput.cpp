@@ -226,9 +226,10 @@ namespace nbm
         return QStringList {c.value ("enabled").toString (), c.value ("backend").toString (),
                             c.value ("device").toString (), c.value ("rate").toString (),
                             c.value ("ch2Enabled").toString (),
-                            QString::number (c.value ("wideDials").toList ().size ()),
                             // revisione: l'uscita I/Q apre l'SDR solo se non e' gia' aperto per la ricezione
                             // (con «Ricevi dall'SDR» la casella non riapre il flusso: ci pensa applyDial)
+                            // voce 829: lo stesso per la banda larga, se no ogni cambio di linguetta bucava la ricezione
+                            c.value ("enabled").toBool () || c.value ("wideDials").toList ().isEmpty () ? QString {} : QString {"w"},
                             c.value ("enabled").toBool () ? QString {} : c.value ("iqOut").toString ()}.join ('|');
       };
     bool const changed = key (config) != key (config_);
@@ -456,8 +457,10 @@ namespace nbm
     // larga darebbero immagini: restano tutti «fuori banda» (avviso gia' esistente) e il centro non si sposta per loro
     wideBlocked_ = backend_->tracksDial ();
     // voce 392: anche quando cambia la correzione in ppm (i canali si rifanno con la FI nuova)
-    if (wd != wideDials_ || wide_.size () != size_t (wd.size ()) || widePpm_ != ppmEff ())
+    double const wideLoNow = config_.value ("wideLoHz", config_.value ("loOffsetHz")).toDouble ();   // voce 829
+    if (wd != wideDials_ || wide_.size () != size_t (wd.size ()) || widePpm_ != ppmEff () || wideLoSet_ != wideLoNow)
       {
+        wideLoSet_ = wideLoNow;
         wideDials_ = wd;
         widePpm_ = ppmEff ();
         ++wideVer_;                    // voce 380: il thread secondario non mescola blocchi dei canali vecchi e nuovi
@@ -472,32 +475,36 @@ namespace nbm
         wideDec_.reset ();
         wideDecK_ = 0;
         for (auto const& v : wd)
-          wide_.emplace_back (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
-                                             ifOf (v.toDouble ()), IqChannel::OutRate12});   // voce 380, punto 1
+          wide_.emplace_back (new IqChannel {backend_->sampleRate (), wideCenterHz (),
+                                             wideIfOf (v.toDouble ()), IqChannel::OutRate12});   // voce 380, punto 1
         int out = 0;
         for (auto const& w : wide_) if (!w->inBand ()) ++out;
         if (!wd.isEmpty ()) LOG_INFO ("SDR: " << wd.size () << " canali a banda larga, fuori banda " << out);
       }
+    // voce 829: elenco tornato quello di prima (HF, VHF, HF mentre si trasmetteva): i canali sono gia' giusti, ma chi li ha chiesti
+    // aspetta la conferma, e senza scarterebbe l'audio per sempre
+    if (int const gen = config_.value ("wideGen").toInt (); gen != wideGen_)
+      {
+        wideGen_ = gen;
+        wideOutSent_ = QList<int> {-1};
+      }
     // IC8TEM-Claude (10/12, voce 115): SDR solo per i canali a banda larga (nessun canale principale ne' secondo):
     // il centro va dove ci stanno tutti, se la loro distesa ci sta (prima restava quello delle impostazioni e i canali
     // fuori si saltavano senza dirlo). L'IC-7610 no: il suo I/Q e' centrato sul Main della radio.
-    if (!channel_ && !channel2_ && !wide_.empty () && backend_->name () != "ic7610" && !wideBlocked_)
+    // Voce 829: con MAP65 o QMAP che ricevono il centro lo sceglie solo tuneForIqOut, qui sotto. Prima aprendo la banda larga ci si
+    // spostava, e a loro restava un buco nel minuto senza che nessuno lo dicesse
+    bool const iqOutOn = config_.value ("iqOut").toBool () && config_.value ("iqOutCenterHz").toDouble () > 0 && !qoOn_;
+    if (!channel_ && !channel2_ && !wide_.empty () && !iqOutOn && backend_->name () != "ic7610" && !wideBlocked_)
       {
         QList<double> ifs;
-        for (auto const& v : wideDials_) ifs << ifOf (v.toDouble ());
-        // voce 394, revisione: anche i 96 kHz dell'uscita I/Q devono starci
-        if (config_.value ("iqOut").toBool () && config_.value ("iqOutCenterHz").toDouble () > 0)
-          {
-            double const f = iqIfOf (config_.value ("iqOutCenterHz").toDouble ());
-            ifs << f - 48000.0 << f + 48000.0;
-          }
+        for (auto const& v : wideDials_) ifs << wideIfOf (v.toDouble ());
         double c = 0;
         if (!nbm::wide::outOfBand (ifs, backend_->centerHz (), backend_->sampleRate ()).isEmpty ()
             && nbm::wide::wideCenter (ifs, backend_->sampleRate (), c) && backend_->setCenterHz (c))
           LOG_INFO ("SDR: centro " << qint64 (backend_->centerHz ()) << " Hz per i canali a banda larga");
       }
     tuneForIqOut (ifHz, if2);          // voce 565: per ultimo, quando si sa quali altri canali devono restare dentro
-    for (auto& w : wide_) w->setCenter (backend_->centerHz ());
+    for (auto& w : wide_) w->setCenter (wideCenterHz ());
     applyWideDecimation ();            // voce 380, punto 4: dopo il centro (decide su dove stanno ora i canali)
     // voce 380, revisione: i blocchi gia' in coda col centro di prima non si canalizzano col centro nuovo (audio di
     // un'altra frequenza RF): diventano silenzio (i tempi del periodo restano giusti)
@@ -573,7 +580,7 @@ namespace nbm
       QList<int> out;
       for (size_t i = 0; i < wide_.size (); ++i) if (wideBlocked_ || !wide_[i]->inBand ()) out << int (i);   // voce 44b
       double const half = 0.5 * backend_->sampleRate ();
-      double const c = backend_->centerHz () + lo ();
+      double const c = wideCenterHz () + wideLo ();
       if (!wide_.empty () && (out != wideOutSent_ || (!out.isEmpty () && std::abs (c - wideBandSent_) > 1.0)))
         {
           wideOutSent_ = out;
@@ -585,7 +592,7 @@ namespace nbm
               LOG_WARN ("SDR: canali a banda larga fuori dalla banda dell'SDR (" << qint64 (c - half) << "-" << qint64 (c + half)
                         << " Hz), non decodificati: " << f.join (", ").toStdString ());
             }
-          Q_EMIT wideBand (out, c - half, c + half);
+          Q_EMIT wideBand (out, c - half, c + half, wideGen_);
         }
     }
     if (channel_)
@@ -783,8 +790,10 @@ namespace nbm
     // voce 810: e cosi' una DLL che il paracadute ha gia' visto muovere la radio
     if (name == QLatin1String ("extio") && (config.value ("extioHoldCenter").toBool ()
                                             || extioCenterIsRadio (QFileInfo {config.value ("device").toString ()}.completeBaseName ())))
+      // voce 829: aperta solo per la banda larga vale l'oscillatore della sua linguetta
       config["centerHz"] = radioStartCenter (config.value ("centerHz").toDouble (), dialRf_, radioShift_,
-                                             config.value ("loOffsetHz").toDouble ());
+                                             config.value (!main && !config.value ("ch2Enabled").toBool () && config.contains ("wideLoHz")
+                                                           ? "wideLoHz" : "loOffsetHz").toDouble ());
     if (!backend_->open (config, &err))
       {
         stopSide ();
@@ -1063,7 +1072,7 @@ namespace nbm
         double const half = IqDecimator::usableHalf (fs, t) - (t > wideDecK_ ? WideDecMarginHz : 0.0);
         bool fits = true;
         for (auto const& v : wideDials_)
-          if (std::abs (ifOf (v.toDouble ()) + 2500.0 - center) + 2450.0 > half) {fits = false; break;}
+          if (std::abs (wideIfOf (v.toDouble ()) + 2500.0 - center) + 2450.0 > half) {fits = false; break;}
         if (!fits) break;
         k = t;
       }
@@ -1074,7 +1083,7 @@ namespace nbm
   {
     if (!backend_) return;
     double const fs = backend_->sampleRate ();
-    int const k = wide_.empty () ? 0 : wideDecSteps (fs, backend_->centerHz ());
+    int const k = wide_.empty () ? 0 : wideDecSteps (fs, wideCenterHz ());
     if (k == wideDecK_) return;
     wideDecK_ = k;
     ++wideVer_;
@@ -1082,7 +1091,7 @@ namespace nbm
     double const fsW = fs / double (1 << k);
     wide_.clear ();
     for (auto const& v : wideDials_)
-      wide_.emplace_back (new IqChannel {fsW, backend_->centerHz (), ifOf (v.toDouble ()), IqChannel::OutRate12});
+      wide_.emplace_back (new IqChannel {fsW, wideCenterHz (), wideIfOf (v.toDouble ()), IqChannel::OutRate12});
     {
       QMutexLocker o {&outMutex_};
       pendingWide_.assign (size_t (wideDials_.size ()), {});
@@ -1299,12 +1308,14 @@ namespace nbm
     if (!config_.value ("iqOut").toBool () || rf <= 0 || qoOn_) return;
     if (backend_->name () == "ic7610" || backend_->name () == "tci" || backend_->tracksDial ()) return;
     std::vector<std::pair<double, double>> others;
-    auto const add = [&others] (double dialIf) {others.emplace_back (dialIf + 50.0, dialIf + 4950.0);};
+    auto add = [&others] (double dialIf) {others.emplace_back (dialIf + 50.0, dialIf + 4950.0);};
     if (channel_ && dialRf_ > 0) add (ifMain);
     if (channel2_) add (if2);
-    for (auto const& v : wideDials_) add (ifOf (v.toDouble ()));
+    auto const needed = others;        // voce 829: la banda larga ci sta se puo', ma MAP65 e QMAP vengono prima di lei
+    for (auto const& v : wideDials_) add (wideIfOf (v.toDouble ()));
     double center = 0;
-    if (!iqOutCenter (iqIfOf (rf), backend_->sampleRate (), others, center)) return;
+    if (!iqOutCenter (iqIfOf (rf), backend_->sampleRate (), others, center)
+        && !iqOutCenter (iqIfOf (rf), backend_->sampleRate (), needed, center)) return;
     // il ppm e il LO possono ritoccare il centro di pochi Hz: non si risintonizza per cosi' poco
     if (others.empty () ? iqOutFits () && std::abs (center - iqOutTuned_) < 500.0 : iqOutFits ()) return;
     if (!backend_->setCenterHz (center)) return;
@@ -1339,6 +1350,25 @@ namespace nbm
   double SdrAudioInput::lo () const
   {
     return config_.value ("loOffsetHz").toDouble () + (qoOn_ ? qoDrift_ : 0.0);
+  }
+
+  // IC8TEM-Claude (29/12, voce 829, IK0NHT: «non deve poter confondere eventuale ascolto con transverter»): la linguetta HF ha
+  // sempre 0, quella VHF il suo. Con quello della ricezione i canali HF finivano 116 MHz piu' in la' e non si sentiva niente
+  double SdrAudioInput::wideLo () const
+  {
+    return config_.value ("wideLoHz", config_.value ("loOffsetHz")).toDouble () + (qoOn_ ? qoDrift_ : 0.0);
+  }
+
+  double SdrAudioInput::wideIfOf (double rfHz) const
+  {
+    return nbm::sdrcal::correctIf (rfHz - wideLo (), ppmEff ());
+  }
+
+  // L'IC-7610 e' centrata sulla frequenza della radio: quella mostrata, meno lo stesso oscillatore dei canali
+  double SdrAudioInput::wideCenterHz () const
+  {
+    if (backend_->name () != "ic7610" || dialRf_ <= 0) return backend_->centerHz ();
+    return dialRf_ - config_.value ("wideLoHz", config_.value ("loOffsetHz")).toDouble ();
   }
 
   // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): l'uscita I/Q ha il suo

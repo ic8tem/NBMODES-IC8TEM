@@ -35046,6 +35046,77 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Met de IC-7610 is het centrum de Main-band van de radio en ligt de samplefrequentie vast: stem de radio in de buurt ervan af, of haal ze uit de lijst.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 of QMAP gebruikt de ontvanger en houdt het midden vast: sluit ze, of verwijder deze kanalen uit de lijst.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Het midden volgt de ontvangst: stem die in hun buurt af, of verwijder ze uit de lijst.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>De ontvanger is bezet door MAP65 of QMAP: hier wordt niets ontvangen. Sluit ze om hier te luisteren.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>De ontvanger zit achter een converter (transverter-offset %1 MHz): HF-frequenties zouden fout zijn, dus hier wordt niets ontvangen. Zet op de HF-antenne de offset op 0 in Bestand › SDR-ontvangstbron en schakel QO-100 uit.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Dezelfde ontvanger wordt voor de ontvangst gebruikt met een transverter-offset van %1 MHz, hier is het %2 MHz: hier wordt niets ontvangen. Maak ze gelijk, of stop met ontvangen van de SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>De I/Q volgt de radio, die op %1 MHz staat: hier wordt niets ontvangen. Stem de radio af op de band van dit tabblad; een transverter vult u in bij Instellingen › Frequenties.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>voor het andere tabblad: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>De radio zit achter een transverter: vul hier de offset in en druk op Toepassen.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>De ontvanger is toegewezen aan MAP65 of QMAP, maar er komt niets aan: hun venster zegt waarom.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF en 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF en hoger, met transverter</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Alleen het geopende tabblad luistert. Elk tabblad bewaart zijn eigen kanalen en modes</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Alleen voor dit tabblad, bijvoorbeeld 116 MHz van 144 naar 28 MHz. 0 = geen transverter. Druk daarna op Toepassen</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 of QMAP ontvangt van %1, midden %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 en QMAP ontvangen niet van NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transverter-offset (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP van de SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

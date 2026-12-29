@@ -35052,6 +35052,77 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Su IC-7610 centras yra radijo pagrindinis diapazonas, diskretizavimo dažnis fiksuotas: nustatykite radiją netoli jų arba pašalinkite iš sąrašo.</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 arba QMAP naudoja imtuvą ir laiko jo centrą: uždarykite juos arba pašalinkite šiuos kanalus iš sąrašo.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>Centras seka priėmimą: suderinkite jį arti jų arba pašalinkite juos iš sąrašo.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>Imtuvą užėmė MAP65 arba QMAP: čia nieko nepriimama. Norėdami klausytis čia, juos uždarykite.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>Imtuvas yra už konverterio (transverterio poslinkis %1 MHz): HF dažniai būtų klaidingi, todėl čia nieko nepriimama. Su HF antena nustatykite poslinkį 0 ties Failas › SDR priėmimo šaltinis ir išjunkite QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>Tas pats imtuvas naudojamas priėmimui su %1 MHz transverterio poslinkiu, čia jis yra %2 MHz: čia nieko nepriimama. Suvienodinkite juos arba nustokite priimti iš SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>I/Q seka radiją, kuris yra ties %1 MHz: čia nieko nepriimama. Suderinkite radiją į šios kortelės juostą; transverteris įrašomas ties Nustatymai › Dažniai.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>kitai kortelei: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>Radijas yra už transverterio: įrašykite čia jo poslinkį ir spauskite Taikyti.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>Imtuvas priskirtas MAP65 arba QMAP, bet jų niekas nepasiekia: priežastį rodo jų langas.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF ir 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF ir aukščiau, su transverteriu</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Klauso tik atidaryta kortelė. Kiekviena išlaiko savo kanalus ir režimus</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Tik šiai kortelei, pavyzdžiui, 116 MHz iš 144 į 28 MHz. 0 = be transverterio. Tada spauskite Taikyti</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 arba QMAP priima iš %1, centras %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 ir QMAP nepriima iš NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Transverterio poslinkis (RF − IF)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP iš SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

@@ -35820,6 +35820,77 @@ Fitxer › Configuració › Freqüències (fes clic aquí per obrir-la).</trans
         <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
         <translation>Afegeix a la llista la freqüència FT2 triada, amb el mode FT2; després premeu Aplica</translation>
     </message>
+    <message>
+        <source>MAP65 or QMAP is using the receiver and keeps its centre: close them, or remove these channels from the list.</source>
+        <translation>MAP65 o QMAP està fent servir el receptor i en manté el centre: tanca&apos;ls o treu aquests canals de la llista.</translation>
+    </message>
+    <message>
+        <source>The centre follows the reception: tune it near them, or remove them from the list.</source>
+        <translation>El centre segueix la recepció: sintonitza-la a prop d&apos;ells o treu-los de la llista.</translation>
+    </message>
+    <message>
+        <source>The receiver is busy with MAP65 or QMAP: nothing is received here. To listen here, close them.</source>
+        <translation>El receptor està ocupat per MAP65 o QMAP: aquí no es rep res. Per escoltar aquí, tanca&apos;ls.</translation>
+    </message>
+    <message>
+        <source>The receiver is behind a converter (transverter offset %1 MHz): HF frequencies would be wrong, so nothing is received here. On the HF antenna, set the offset to 0 in File › SDR receive source and turn off QO-100.</source>
+        <translation>El receptor és darrere d&apos;un convertidor (desplaçament del transvertidor %1 MHz): les freqüències d&apos;HF serien errònies, així que aquí no es rep res. A l&apos;antena d&apos;HF, posa el desplaçament a 0 a Fitxer › Font SDR de recepció i apaga QO-100.</translation>
+    </message>
+    <message>
+        <source>The same receiver is used for reception with a transverter offset of %1 MHz, here it is %2 MHz: nothing is received here. Make them equal, or stop receiving from the SDR.</source>
+        <translation>El mateix receptor s&apos;usa per a la recepció amb un desplaçament del transvertidor de %1 MHz, aquí és de %2 MHz: aquí no es rep res. Iguala&apos;ls o deixa de rebre de l&apos;SDR.</translation>
+    </message>
+    <message>
+        <source>The I/Q follows the radio, which is on %1 MHz: nothing is received here. Tune the radio to the band of this tab; enter a transverter in Settings › Frequencies.</source>
+        <translation>L&apos;I/Q segueix la ràdio, que és a %1 MHz: aquí no es rep res. Sintonitza la ràdio a la banda d&apos;aquesta pestanya; el transvertidor s&apos;indica a Configuració › Freqüències.</translation>
+    </message>
+    <message>
+        <source>for the other tab: %1</source>
+        <translation>per a l&apos;altra pestanya: %1</translation>
+    </message>
+    <message>
+        <source>The radio is behind a transverter: enter its offset here, then press Apply.</source>
+        <translation>La ràdio és darrere d&apos;un transvertidor: escriu aquí el seu desplaçament i prem Aplica.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideTabs</name>
+    <message>
+        <source>The receiver is assigned to MAP65 or QMAP, but nothing is reaching them: their window tells why.</source>
+        <translation>El receptor està assignat a MAP65 o QMAP, però no els arriba res: la seva finestra diu per què.</translation>
+    </message>
+    <message>
+        <source>HF and 50 MHz</source>
+        <translation>HF i 50 MHz</translation>
+    </message>
+    <message>
+        <source>VHF and up, with transverter</source>
+        <translation>VHF i superiors, amb transvertidor</translation>
+    </message>
+    <message>
+        <source>Only the open tab listens. Each one keeps its own channels and modes</source>
+        <translation>Només escolta la pestanya oberta. Cadascuna guarda els seus canals i modes</translation>
+    </message>
+    <message>
+        <source>Only for this tab, for example 116 MHz from 144 to 28 MHz. 0 = no transverter. Then press Apply</source>
+        <translation>Només per a aquesta pestanya, per exemple 116 MHz de 144 a 28 MHz. 0 = sense transvertidor. Després prem Aplica</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is receiving from %1, centre %2 MHz.</source>
+        <translation>MAP65 o QMAP està rebent de %1, centre %2 MHz.</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP are not receiving from NBMODES.</source>
+        <translation>MAP65 i QMAP no estan rebent de NBMODES.</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Desplaçament del transvertidor (RF − FI)</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP des de l&apos;SDR…</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

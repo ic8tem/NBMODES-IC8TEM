@@ -4,6 +4,7 @@
 
 #include <vector>
 #include "widgets/NbmHunt.hpp"
+#include "widgets/NbmWideUse.hpp"   // voce 829
 #include "widgets/NbmLiveTropo.hpp"
 #include <QMainWindow>
 #include <QCoreApplication>   // voce 396: blocco TX per ROS tenuto nell'applicazione
@@ -2348,6 +2349,23 @@ private:
   void nbmDualSameFreqPopup ();                 // G4 popup 7
   void nbmWideWatch ();                         // T2 ascolto a banda larga
   QPointer<nbm::WideWatch> m_nbmWide;
+  // IC8TEM-Claude (29/12, voce 829, IK0NHT: linguette nell'ascolto a banda larga): widgets/mainwindow_v829.cpp
+  void nbmWideMigrate ();
+  double nbmWideSourceLo (qint64 rxDial) const;
+  void nbmWideConnect ();
+  void nbmWideStart ();
+  void nbmWideSdrConfig (QVariantMap& c);       // canali della linguetta aperta, o il motivo per cui non puo' ascoltare
+  void nbmWideTick ();
+  int nbmWideCentre () const;                   // nbm::wide::CentreBy
+  nbm::wide::Situation m_nbmWideNow;
+  nbm::wide::Clash m_nbmWideClash {nbm::wide::Clash::None};
+  bool m_nbmWideApply {false};                  // configurazione da rifare appena non si trasmette
+  bool m_nbmWideRetry {false};                  // l'operatore ha premuto Applica: un ricevitore chiuso si riprova
+  bool m_nbmWideIqSending {false};              // MAP65 e QMAP ricevono davvero
+  QString m_nbmWideMap65Name;
+  double m_nbmWideMap65Hz {0};
+  QVariantMap m_nbmWideSent;                    // canali in uso: durante la TX restano questi
+  QString m_nbmWideRadioDll;                    // DLL ExtIO che, aperta, ha detto di essere una IC-7610 (il nome del file non lo dice)
   // IC8TEM-Claude (12/12, voce 393): UDP, ALL_WIDE e server cluster per gli altri programmi (NBM/Feeds/*)
   QPointer<nbm::WideFeeds> m_nbmFeeds;
   void nbmApplyFeeds ();
