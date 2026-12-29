@@ -127,6 +127,7 @@ namespace nbm
     // IC-7610: openMs (30000)
     // voce 813: dualPol (bool, due canali per le due polarizzazioni, solo uscita I/Q), controls (mappa id -> opzione da rimettere),
     // extioSettings (file dove tenere le regolazioni della DLL; vuoto = non si tengono)
+    // voce 830: operatorRetry (bool, vale una volta): l'operatore ha confermato la sorgente, un KiwiSDR che ha rifiutato si riprova
     // IC8TEM-Claude (29/12, voce 821, IC8TEM: «dove usi una EXTIO che si collega ad un SDR che viene dichiarato come sintonizzato
     // sulla IF della radio»): iqOutIfHz (0 = l'SDR e' sull'antenna), iqOutIfInverted. Il ricevitore resta sulla IF e l'uscita segue
     // la radio (setDial, setRadioShift); senza una radio, cioe' da nbmodes --iq-source, vale iqOutCenterHz scritto a mano

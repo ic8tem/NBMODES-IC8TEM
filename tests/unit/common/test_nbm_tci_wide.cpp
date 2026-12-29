@@ -9,6 +9,8 @@
 #include "nbm_fake_tci.hpp"
 
 #include <QDateTime>
+#include <QWebSocket>
+#include <QWebSocketServer>
 #include <QtTest>
 #include <cmath>
 
@@ -117,6 +119,67 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
     QVERIFY (!sdr.sideRunning ());                               // chiuso con l'SDR
     QVERIFY (server.onlyReceiveCommands ());
+  }
+
+  // voce 830: un KiwiSDR (finto) che rifiuta non si riprova quando NBMODES rifa' la configurazione da solo, solo quando
+  // l'operatore conferma la sorgente
+  void kiwiRefusedWaitsForOperator ()
+  {
+    QWebSocketServer server {QStringLiteral ("finto KiwiSDR"), QWebSocketServer::NonSecureMode};
+    int accepted = 0;
+    connect (&server, &QWebSocketServer::newConnection, this, [&] {
+        while (auto * s = server.nextPendingConnection ())
+          {
+            ++accepted;
+            s->setParent (&server);
+            connect (s, &QWebSocket::textMessageReceived, s, [s] (QString const& t) {
+                if (t.startsWith ("SET auth")) s->sendBinaryMessage ("MSG ip_limit=30%2C1.2.3.4");
+              });
+          }
+      });
+    QVERIFY (server.listen (QHostAddress::LocalHost, 0));
+    for (auto const * backend : {"kiwisdr", "kiwisdr-audio"})
+      {
+        accepted = 0;
+        nbm::SdrAudioInput sdr;
+        QStringList warnings;
+        connect (&sdr, &nbm::SdrAudioInput::sdrWarning, this, [&] (QString t) {warnings << t;});
+        QVariantMap c;
+        c["enabled"] = false;
+        c["backend"] = backend;
+        c["device"] = QStringLiteral ("ws://127.0.0.1:%1").arg (server.serverPort ());
+        c["rate"] = 12000;
+        c["centerHz"] = 14076500.0;
+        c["ch2Enabled"] = true;
+        c["ch2DialHz"] = 14074000.0;
+        c["operatorRetry"] = true;
+        sdr.setConfig (c);
+        sdr.startSecondOnly ();
+        QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 1, 5000);
+        QVERIFY2 (warnings[0].contains ("30 min"), qPrintable (warnings[0]));
+
+        c.remove ("operatorRetry");
+        sdr.setConfig (c);                       // la stessa
+        sdr.startSecondOnly ();
+        QTest::qWait (300);
+        QCOMPARE (warnings.size (), 1);          // il motore resta quello, fermo
+        c["ch2DialHz"] = 7074000.0;
+        sdr.setConfig (c);
+        c["wideDials"] = QVariantList {14074000.0};   // qui il motore si riapre
+        sdr.setConfig (c);
+        c.remove ("wideDials");
+        sdr.setConfig (c);
+        sdr.startSecondOnly ();
+        QTest::qWait (1000);
+        QCOMPARE (accepted, 1);
+
+        c["operatorRetry"] = true;
+        sdr.setConfig (c);
+        sdr.startSecondOnly ();
+        QTRY_COMPARE_WITH_TIMEOUT (accepted, 2, 5000);
+        QTest::qWait (300);
+        QCOMPARE (accepted, 2);
+      }
   }
 
   // IC8TEM-Claude (16/12, voce 380, punto 4): decimazione comune prima dei canali larghi. A 192 kHz con 5 canali entro

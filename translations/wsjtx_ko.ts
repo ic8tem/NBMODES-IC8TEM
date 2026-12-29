@@ -24454,18 +24454,18 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: 사용자가 너무 많고 모든 채널이 사용 중; 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: 사용자가 너무 많고 모든 채널이 사용 중</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: 비밀번호가 거부되었거나 비밀번호 없는 빈 채널이 없음(File 또는 DLL의 pwd=); 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: 비밀번호가 거부되었거나 비밀번호 없는 빈 채널이 없음(File 또는 DLL의 pwd=)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: 수신기가 꺼져 있거나 업데이트 중; 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: 수신기가 꺼져 있거나 업데이트 중</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24474,8 +24474,33 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: 수신기의 시간 제한에 도달함(%1); 30 s 후 다시 시도</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: 수신기의 시간 제한에 도달함(%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: 수신기가 데이터를 보내지 않고 연결을 닫음, 주소가 차단되었을 수 있음</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: 수신기가 연결을 닫았습니다</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: %1회 시도 후에도 연결되지 않음</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: 수신기의 일일 제한에 도달함(%1분). NBMODES가 중지합니다: 내일 시도하십시오. 시도가 너무 많으면 주소가 차단될 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES는 스스로 다시 시도하지 않습니다: File › SDR receive source에서 OK를 누르십시오.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -41975,6 +42000,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Frequency of the radio</source>
         <translation>무전기 주파수</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>수신기 주소 (파일 또는 DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>즐겨찾기: 목록 맨 위에 남습니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>이 수신기를 목록에서 제거합니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>공개 목록…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>브라우저에서 KiwiSDR 수신기의 공개 목록을 엽니다. 하나를 골라 해당 페이지의 주소를 복사하고, 페이지를 닫은 다음(자리를 하나 차지합니다) 주소를 여기에 붙여 넣으십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR 웹 페이지의 주소를 그대로 붙여 넣으십시오. 주파수는 NBMODES의 주파수입니다. 무전기가 없으면 메인 창에서 밴드를 선택하십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>사용한 수신기 및 즐겨찾기</translation>
     </message>
 </context>
 </TS>

@@ -24457,18 +24457,18 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: te veel gebruikers, alle kanalen zijn bezet; nieuwe poging over 30 s</translation>
+        <source>KiwiSDR: too many users, all channels are busy</source>
+        <translation>KiwiSDR: te veel gebruikers, alle kanalen zijn bezet</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: wachtwoord geweigerd, of geen vrij kanaal zonder wachtwoord (pwd= in Bestand of DLL); nieuwe poging over 30 s</translation>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL)</source>
+        <translation>KiwiSDR: wachtwoord geweigerd, of geen vrij kanaal zonder wachtwoord (pwd= in Bestand of DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: de ontvanger ligt plat of wordt bijgewerkt; nieuwe poging over 30 s</translation>
+        <source>KiwiSDR: the receiver is down or being updated</source>
+        <translation>KiwiSDR: de ontvanger ligt plat of wordt bijgewerkt</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -24477,8 +24477,33 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
-        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: tijdslimiet van de ontvanger bereikt (%1); nieuwe poging over 30 s</translation>
+        <source>KiwiSDR: time limit of the receiver reached (%1)</source>
+        <translation>KiwiSDR: tijdslimiet van de ontvanger bereikt (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection without sending data, your address may be excluded</source>
+        <translation>KiwiSDR: de ontvanger sloot de verbinding zonder gegevens te sturen, uw adres is mogelijk uitgesloten</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: de ontvanger heeft de verbinding verbroken</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: no connection after %1 attempts</source>
+        <translation>KiwiSDR: geen verbinding na %1 pogingen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: daily limit of the receiver reached (%1 min). NBMODES stops: try tomorrow, too many attempts can exclude your address.</source>
+        <translation>KiwiSDR: daglimiet van de ontvanger bereikt (%1 min). NBMODES stopt: probeer het morgen, te veel pogingen kunnen uw adres laten uitsluiten.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>NBMODES does not try again by itself: press OK in File › SDR receive source.</source>
+        <translation>NBMODES probeert het niet vanzelf opnieuw: druk op OK in Bestand › SDR-ontvangstbron.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -41982,6 +42007,44 @@ Importeren: de QSO&apos;s worden eenmaal in het NBMODES-log gekopieerd, zonder d
     <message>
         <source>Frequency of the radio</source>
         <translation>Frequentie van de radio</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Adres van de ontvanger (Bestand of DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favoriet: blijft bovenaan de lijst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Verwijdert deze ontvanger uit de lijst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Openbare lijst…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Opent in je browser de openbare lijst met KiwiSDR-ontvangers. Kies er een, kopieer het adres van de pagina, sluit de pagina (die houdt een plaats bezet) en plak het adres hier.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Plak het adres van de webpagina van de KiwiSDR zoals het is. De frequentie is die van NBMODES: kies zonder radio de band in het hoofdvenster.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Gebruikte ontvangers en favorieten</translation>
     </message>
 </context>
 </TS>

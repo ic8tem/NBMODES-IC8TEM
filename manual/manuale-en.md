@@ -4914,11 +4914,39 @@ from outside.
 
 **Network receivers (1.11.0): KiwiSDR and SpyServer.** They are for receiving only: transmission always stays on the
 radio and the frequency follows the radio's. `ritardo=` (in seconds; the word is Italian for «delay») compensates the
-network delay; above 2 seconds a warning appears. Errors (for example «KiwiSDR: too many users, all channels are busy;
-new attempt in 30 s») appear in red in the status bar, without windows, and NBMODES tries again every 30 seconds. In dual
+network delay; above 2 seconds a warning appears. Errors (for example «KiwiSDR: too many users, all channels are
+busy») appear in red in the status bar, without windows. If the KiwiSDR owner closes the connection (all channels busy, password,
+daily minutes used up, inactivity, excluded address) NBMODES stops, says so in a box and does not try again by itself, not even if you
+close and reopen it with the daily minutes used up: press **OK** in **File › SDR
+receive source** when you want to try again. If the network drops it tries again by itself, less and less often and at most four
+times, then it stops and says so. In dual
 listening these sources always count as a **remote receiver** (see «Dual listening»). With the KiwiSDR the
 **Calibrate…** button does not use the ppm correction. None of the three has been tested with a real server yet: tell
 IC8TEM how it goes.
+
+**Listening to an online KiwiSDR and decoding FT8, step by step (1.18.0).**
+
+1. Mode **FT8**, and choose the band, for example 20 m. **The frequency of the KiwiSDR is the one of NBMODES**: with the radio connected it
+   follows the radio; without a radio set **None** as the rig in **File › Settings › Radio** and choose the band in the main window.
+2. **File › SDR receive source…**, tick **Receive from the SDR instead of the sound card** and choose the source **KiwiSDR I/Q**. It
+   corrects the network delay by itself, if the receiver has GPS time.
+3. **Public list…** opens the list of KiwiSDR receivers in your browser. Choose one with a free place, copy the address of its page and
+   **close the page**, because it takes up a place.
+4. Paste the address as it is, even with `http://`, frequency and mode: NBMODES keeps only what it needs and shows next to ✓ the address
+   it has read. The frequency in the address does not count. After a space you can add `pwd=secret` or `ritardo=1`.
+5. The **Transverter offset** must be 0. Press **OK**. If you have the radio, when asked about dual listening **One source only** decodes
+   only the KiwiSDR.
+6. **Monitor** on and **Enable Tx** off: the decodes arrive at the end of the period.
+
+The receivers you have used stay in the **Receivers used and favorites** list: ★ keeps a receiver at the top, ✕ removes it. The password of a
+receiver is stored in clear in the settings, like the address. When you have finished, remove the tick of step 2: many receivers have few
+places and a limit of minutes per day. You are listening with someone else's antenna: if you do not want the stations to appear as received
+at your locator, turn off PSK Reporter in **File › Settings › Reporting**.
+
+**Other online receivers (WebSDR, OpenWebRX).** NBMODES does not connect to them: you need your browser and a virtual audio cable, for
+example VB-CABLE. Send the sound of the browser to **CABLE Input**, and in NBMODES choose **CABLE Output** as the input in **File ›
+Settings › Audio**. In the page choose USB and a wide filter, and in NBMODES the same band. If the **DT** is high for all the stations, it is the
+delay of the page: above one and a half seconds decodes are lost. Turn off the waterfall of the page, which loads the processor.
 
 **32-bit and 64-bit ExtIO DLLs (1.13.0).** Almost all the ExtIO DLLs made for HDSDR are 32-bit. The 64-bit NBMODES opens them with
 a small program of its own, `extio32\nbm-extio32.exe`, which starts and closes by itself; it opens the 64-bit ones with `nbm-extio64.exe`. You

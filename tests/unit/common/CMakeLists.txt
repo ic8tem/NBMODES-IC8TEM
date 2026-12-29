@@ -1045,7 +1045,7 @@ add_executable (test_nbm_kiwi_iq test_nbm_kiwi_iq.cpp
 target_include_directories (test_nbm_kiwi_iq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_kiwi_iq Qt5::Network Qt5::WebSockets Qt5::Test)
 add_test (NAME test_nbm_kiwi_iq COMMAND test_nbm_kiwi_iq)
-set_tests_properties (test_nbm_kiwi_iq PROPERTIES TIMEOUT 90)
+set_tests_properties (test_nbm_kiwi_iq PROPERTIES TIMEOUT 200)
 
 # IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in audio USB (ADPCM contro un tono noto, nuova frequenza, server pieno,
 # riconnessione) con un finto server websocket, e il trucco (2x, 0) attraverso il canalizzatore
@@ -1055,6 +1055,14 @@ target_include_directories (test_nbm_kiwi_audio PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_kiwi_audio Qt5::Network Qt5::WebSockets Qt5::Test)
 add_test (NAME test_nbm_kiwi_audio COMMAND test_nbm_kiwi_audio)
 set_tests_properties (test_nbm_kiwi_audio PROPERTIES TIMEOUT 90)
+
+# IC8TEM-Claude (29/12, voce 832): indirizzo della pagina incollato, ricevitori usati e preferiti, elenco pubblico nel browser
+add_executable (test_nbm_kiwi_panel test_nbm_kiwi_panel.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKiwiPanel.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKiwiPanel.hpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiAudio.cpp)
+target_include_directories (test_nbm_kiwi_panel PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_kiwi_panel Qt5::Widgets Qt5::Network Qt5::WebSockets Qt5::Test)
+add_test (NAME test_nbm_kiwi_panel COMMAND test_nbm_kiwi_panel)
+set_tests_properties (test_nbm_kiwi_panel PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # IC8TEM-Claude (11/12, voce 13): flusso I/Q TCI che si corregge da solo (riavvio del flusso, riconnessione, cambio
 # sorgente, resa dopo il limite) contro un finto server TCI su 127.0.0.1 (nbm_fake_tci.hpp), senza radio ne' TX
