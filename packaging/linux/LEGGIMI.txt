@@ -1,0 +1,40 @@
+NBMODES-IC8TEM per Linux, senza installazione
+[English below]
+
+  tar xzf NBMODES-IC8TEM-<versione>-linux-<x64 o arm64>.tar.gz
+  cd nbmodes-ic8tem
+  ./nbmodes.sh
+
+Qt, Hamlib e le altre librerie sono gia' dentro. Serve una distribuzione con glibc 2.35 o piu' nuova: Ubuntu 22.04,
+Mint 21, Debian 12, Raspberry Pi OS Bookworm (64 bit), Fedora 36, openSUSE Leap 16, Slackware-current, o successive.
+Su Slackware 15.0 (glibc 2.33) non parte.
+
+Impostazioni e log vanno nella tua cartella personale (~/.config e ~/.local/share), come per la versione installata.
+Per togliere il programma basta cancellare la cartella.
+
+Porta seriale (CAT): l'utente deve stare nel gruppo dialout (uucp su openSUSE vecchie, Arch e simili):
+  sudo usermod -aG dialout $USER      poi esci e rientra
+
+Raspberry Pi: consigliati Pi 4 o Pi 5. Sui modelli piu' lenti tieni la decodifica su «Veloce».
+
+------------------------------------------------------------------------------------------------------------------------
+
+NBMODES-IC8TEM for Linux, no installation
+
+  tar xzf NBMODES-IC8TEM-<version>-linux-<x64 or arm64>.tar.gz
+  cd nbmodes-ic8tem
+  ./nbmodes.sh
+
+Qt, Hamlib and the other libraries are included. You need a distribution with glibc 2.35 or later: Ubuntu 22.04, Mint 21,
+Debian 12, Raspberry Pi OS Bookworm (64-bit), Fedora 36, openSUSE Leap 16, Slackware-current, or later.
+It does not start on Slackware 15.0 (glibc 2.33).
+
+Settings and log are in your home folder (~/.config and ~/.local/share), as with the installed version.
+To remove the program just delete the folder.
+
+Serial port (CAT): your user must be in the dialout group (uucp on older openSUSE, Arch and similar):
+  sudo usermod -aG dialout $USER      then log out and in again
+
+Raspberry Pi: Pi 4 or Pi 5 recommended. On slower models keep decoding on "Fast".
+
+https://github.com/ic8tem/NBMODES-IC8TEM

@@ -16,7 +16,8 @@ name: NBMODES-IC8TEM Arch Linux
 on:
   # IC8TEM 10/12: «fuori dai collaudi mi serve una versione -x86_64.pkg.tar.zst»: parte anche col push sul ramo linux-arch
   push:
-    branches: [linux-arch]
+    # prova-distribuzioni (29/12, voce 816): ramo di prova dei pacchetti nuovi, con la versione 1.18.0-prova
+    branches: [linux-arch, prova-distribuzioni]
   workflow_dispatch:
     inputs:
       version:
@@ -55,7 +56,8 @@ jobs:
     steps:
       - id: m
         env:
-          ARCH: ${{ inputs.arch || 'x86_64' }}
+          # voce 816 (29/12): IC8TEM ha rimesso Arch Linux ARM nell'elenco della 1.18; col push si fanno tutte e due
+          ARCH: ${{ inputs.arch || 'entrambe' }}
           QEMU: ${{ inputs.aarch64_qemu && 'true' || 'false' }}
         run: |
           set -euo pipefail
@@ -106,8 +108,14 @@ jobs:
       - name: Sorgente per makepkg
         env:
           DIR: ${{ matrix.dir }}
+          NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.17.0' }}
         run: |
           set -euo pipefail
+          # voce 816: il pkgver segue la versione da sola quando e' intera (1.18.0): dimenticarlo lasciava pacman fermo alla
+          # versione di prima (lezione della 1.11.0), e quello ARM era rimasto alla 1.6.0. Le versioni di prova non lo toccano
+          if printf '%s' "$NBM_VERSION" | grep -qE '^[0-9]+(\.[0-9]+)+$'; then
+            sed -i "s/^pkgver=.*/pkgver=$NBM_VERSION/" "packaging/$DIR/PKGBUILD"
+          fi
           pkgver=$(sed -n 's/^pkgver=//p' "packaging/$DIR/PKGBUILD")
           mkdir -p pkg qtcache
           # PKGBUILD dell'architettura; file comuni (Qt 5.15, avvio portatile, istruzioni) da packaging/archlinux
@@ -142,7 +150,7 @@ jobs:
           key: ${{ steps.qtcache.outputs.cache-primary-key }}
       - name: makepkg
         env:
-          NBM_VERSION: ${{ inputs.version || '1.17.0' }}
+          NBM_VERSION: ${{ inputs.version || (github.ref_name == 'prova-distribuzioni' && '1.18.0-prova') || '1.17.0' }}
           IMAGE: ${{ matrix.image }}
           PLATFORM: ${{ matrix.platform }}
           KEYRING: ${{ matrix.keyring }}
@@ -170,3 +178,15 @@ jobs:
           name: nbmodes-ic8tem-arch-${{ matrix.arch }}
           path: out/*
           if-no-files-found: error
+      # voce 816: in un contenitore pulito, come lo installa l'utente. Dopo il caricamento: se fallisce il pacchetto resta
+      - name: Installa, avvia e decodifica (voce 816)
+        timeout-minutes: 30
+        env:
+          IMAGE: ${{ matrix.arch == 'x86_64' && 'archlinux:base' || matrix.image }}
+          PLATFORM: ${{ matrix.platform }}
+          MINIME: ${{ matrix.arch == 'x86_64' && 14 || 12 }}
+        run: |
+          set -euo pipefail
+          file=$(find out -type f -name '*.pkg.tar.zst')
+          docker run --rm --platform "$PLATFORM" --shm-size=1g -v "$PWD:/w:ro" -w /w "$IMAGE" \
+            bash packaging/linux/prova-installa.sh "$file" "$MINIME"
