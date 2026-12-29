@@ -62,7 +62,10 @@ namespace nbm
             else LOG_INFO (line);
           };
         client_.onNotice = [this] (QString const& text) {if (onWarning) onWarning (text);};
-        client_.start (opt, config.value ("centerHz").toDouble ());
+        // voce 832: il centro della finestra col KiwiSDR non si vede; se e' di un altro SDR (per esempio 144 MHz) si aspetta
+        // la frequenza della radio, senza l'avviso «fuori gamma»
+        double const c = config.value ("centerHz").toDouble ();
+        client_.start (opt, c > kiwi::MaxCenterHz ? 0.0 : c);
         return true;
       }
 

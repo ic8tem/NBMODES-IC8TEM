@@ -23709,6 +23709,11 @@ Ločilna števka + moja pripona = %SO   Ločilna števka + njegova pripona = %SH
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: sprejemnik je zaprl povezavo</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: ni povezave, število poskusov: %1</translation>
     </message>
@@ -41710,6 +41715,44 @@ NBMODES se zdaj zapre: znova ga odprite in nastavitve bodo tam. Trenutne nastavi
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Začne šteti od te minute, na primer ob začetku tekmovanja</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Naslov sprejemnika (Datoteka ali DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Priljubljen: ostane na vrhu seznama</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Odstrani ta sprejemnik s seznama</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Javni seznam…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>V brskalniku odpre javni seznam sprejemnikov KiwiSDR. Izberite enega, kopirajte naslov njegove strani, zaprite stran (zaseda mesto) in naslov prilepite sem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Prilepite naslov spletne strani KiwiSDR tak, kot je. Frekvenca je tista iz programa NBMODES: brez radia izberite pas v glavnem oknu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Uporabljeni in priljubljeni sprejemniki</translation>
     </message>
 </context>
 </TS>

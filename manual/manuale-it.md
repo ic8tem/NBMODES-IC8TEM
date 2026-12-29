@@ -5607,11 +5607,36 @@ fuori.
 radio e la frequenza segue quella della radio. `ritardo=` (in secondi) compensa il ritardo della rete; sopra 2 secondi
 compare un avviso. Gli errori (per esempio «KiwiSDR: troppi utenti, tutti i canali sono occupati»)
 compaiono in rosso nella barra di stato, senza finestre. Se è il gestore del KiwiSDR a chiudere (posti pieni, password, minuti
-del giorno finiti, inattività, indirizzo escluso) NBMODES si ferma e non riprova da solo: premi **OK** in **File › Sorgente SDR
+del giorno finiti, inattività, indirizzo escluso) NBMODES si ferma, lo dice in un riquadro e non riprova da solo, nemmeno se
+lo chiudi e lo riapri coi minuti del giorno finiti: premi **OK** in **File › Sorgente SDR
 in ricezione** quando vuoi riprovare. Se cade la rete riprova da solo, sempre più di rado e al massimo quattro volte, poi si
 ferma e lo dice. Nel doppio ascolto queste
 sorgenti contano sempre come **ricevitore remoto** (vedi «Doppio ascolto»). Con il KiwiSDR il pulsante **Calibra…** non
 usa la correzione ppm. Nessuna delle tre è ancora stata provata con un server vero: segnala a IC8TEM come va.
+
+**Ascoltare un KiwiSDR online e decodificare l'FT8, passo per passo (1.18.0).**
+
+1. Modo **FT8**, e scegli la banda, per esempio 20 m. **La frequenza del KiwiSDR è quella di NBMODES**: con la radio collegata segue la
+   radio; senza radio metti **None** come radio in **File › Impostazioni › Radio** e scegli la banda nella finestra principale.
+2. **File › Sorgente SDR in ricezione…**, spunta **Ricevi dall'SDR al posto della scheda audio** e scegli la sorgente **KiwiSDR I/Q**.
+   Corregge da sola il ritardo della rete, se il ricevitore ha l'ora GPS.
+3. **Elenco pubblico…** apre nel tuo browser l'elenco dei KiwiSDR. Scegline uno con un posto libero, copia l'indirizzo della sua
+   pagina e **chiudi la pagina**, perché occupa un posto.
+4. Incolla l'indirizzo così com'è, anche con `http://`, frequenza e modo: NBMODES tiene solo quello che serve e mostra accanto a ✓
+   l'indirizzo capito. La frequenza scritta nell'indirizzo non conta. Dopo uno spazio puoi aggiungere `pwd=segreto` o `ritardo=1`.
+5. L'**Offset del transverter** deve essere 0. Premi **OK**. Se hai la radio, alla domanda sul doppio ascolto **Una fonte sola** decodifica solo
+   il KiwiSDR.
+6. **Monitor** acceso e **Abilita TX** spento: le decodifiche arrivano alla fine del periodo.
+
+I ricevitori usati restano nella tendina **Ricevitori usati e preferiti**: ★ tiene un ricevitore in cima, ✕ lo toglie. La password di un
+ricevitore resta scritta in chiaro nelle impostazioni, come l'indirizzo. Quando hai finito togli la spunta del punto 2: molti ricevitori
+hanno pochi posti e un limite di minuti al giorno. Senti con l'antenna di un altro: se non vuoi che le stazioni risultino ricevute dal
+tuo locatore, togli l'invio a PSK Reporter in **File › Impostazioni › Segnalazione**.
+
+**Altri ricevitori online (WebSDR, OpenWebRX).** NBMODES non ci si collega: servono il tuo browser e un cavo audio virtuale, per esempio
+VB-CABLE. Manda il suono del browser a **CABLE Input**, e in NBMODES scegli **CABLE Output** come ingresso in **File › Impostazioni ›
+Audio**. Nella pagina scegli USB e un filtro largo, e in NBMODES la stessa banda. Se il **DT** è alto per tutte le stazioni, è il ritardo della
+pagina: oltre 1 secondo e mezzo le decodifiche si perdono. Spegni la cascata della pagina, che pesa sul processore.
 
 **DLL ExtIO a 32 e a 64 bit (1.13.0).** Quasi tutte le ExtIO fatte per HDSDR sono a 32 bit. NBMODES a 64 bit le apre con un suo
 piccolo programma, `extio32\nbm-extio32.exe`, che parte e si chiude da solo; quelle a 64 bit con `nbm-extio64.exe`. Non devi

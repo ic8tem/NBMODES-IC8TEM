@@ -24816,6 +24816,11 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: a vevő lezárta a kapcsolatot</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: nincs kapcsolat %1 próbálkozás után</translation>
     </message>
@@ -42285,6 +42290,44 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Ettől a perctől kezd számolni, például egy verseny kezdetén</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>A vevő címe (Fájl vagy DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Kedvenc: a lista elején marad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Eltávolítja ezt a vevőt a listáról</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Nyilvános lista…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Megnyitja a böngészőben a KiwiSDR-vevők nyilvános listáját. Válasszon egyet, másolja ki az oldala címét, zárja be az oldalt (helyet foglal), és illessze be ide a címet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Illessze be a KiwiSDR weboldalának címét úgy, ahogy van. A frekvencia az NBMODES-é: rádió nélkül a sávot a főablakban válassza ki.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Használt és kedvenc vevők</translation>
     </message>
 </context>
 </TS>

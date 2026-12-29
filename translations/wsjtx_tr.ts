@@ -24619,6 +24619,11 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: alıcı bağlantıyı kapattı</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: %1 denemeden sonra bağlantı yok</translation>
     </message>
@@ -42118,6 +42123,44 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Bu dakikadan itibaren saymaya başlar, örneğin bir yarışmanın başında</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Alıcı adresi (Dosya veya DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favori: listenin başında kalır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Bu alıcıyı listeden kaldırır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Herkese açık liste…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>KiwiSDR alıcılarının herkese açık listesini tarayıcınızda açar. Birini seçin, sayfasının adresini kopyalayın, sayfayı kapatın (bir yer kaplar) ve adresi buraya yapıştırın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR web sayfasının adresini olduğu gibi yapıştırın. Frekans NBMODES&apos;inkidir: telsiz yoksa bandı ana pencerede seçin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Kullanılan ve favori alıcılar</translation>
     </message>
 </context>
 </TS>

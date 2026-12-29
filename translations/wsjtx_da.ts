@@ -25793,6 +25793,11 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: modtageren lukkede forbindelsen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: ingen forbindelse efter %1 forsøg</translation>
     </message>
@@ -43419,6 +43424,44 @@ NBMODES lukker nu: åbn det igen, så finder du dem. De nuværende indstillinger
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Begynder at tælle fra dette minut, for eksempel ved starten af en contest</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Modtagerens adresse (Fil eller DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Favorit: bliver øverst på listen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Fjerner denne modtager fra listen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Offentlig liste…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Åbner den offentlige liste over KiwiSDR-modtagere i din browser. Vælg en, kopier adressen på dens side, luk siden (den optager en plads), og indsæt adressen her.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Indsæt adressen på KiwiSDR&apos;ens webside, som den er. Frekvensen er den i NBMODES: uden radio vælges båndet i hovedvinduet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Brugte modtagere og favoritter</translation>
     </message>
 </context>
 </TS>

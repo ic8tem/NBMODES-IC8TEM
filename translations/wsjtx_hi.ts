@@ -24483,6 +24483,11 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: रिसीवर ने कनेक्शन बंद कर दिया</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: %1 प्रयासों के बाद भी कनेक्शन नहीं</translation>
     </message>
@@ -41853,6 +41858,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>इसी मिनट से गिनना शुरू करता है, जैसे किसी प्रतियोगिता की शुरुआत में</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>रिसीवर का पता (फ़ाइल या DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>पसंदीदा: सूची में सबसे ऊपर रहता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>इस रिसीवर को सूची से हटाता है</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>सार्वजनिक सूची…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>आपके ब्राउज़र में KiwiSDR रिसीवरों की सार्वजनिक सूची खोलता है। एक चुनें, उसके पेज का पता कॉपी करें, पेज बंद करें (वह एक जगह घेरता है) और पता यहाँ चिपकाएँ।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR के वेब पेज का पता जैसा है वैसा ही चिपकाएँ। आवृत्ति NBMODES की ही रहती है: रेडियो न हो तो मुख्य विंडो में बैंड चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>इस्तेमाल किए गए और पसंदीदा रिसीवर</translation>
     </message>
 </context>
 </TS>

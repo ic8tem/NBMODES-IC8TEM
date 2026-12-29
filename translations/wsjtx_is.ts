@@ -24483,6 +24483,11 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: viðtækið lokaði tengingunni</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: engin tenging, fjöldi tilrauna: %1</translation>
     </message>
@@ -41853,6 +41858,44 @@ Flytja hana inn: QSO-in eru afrituð einu sinni í NBMODES loggið, án tvítekn
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Byrjar að telja frá þessari mínútu, til dæmis við upphaf keppni</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Vistfang viðtækis (Skrá eða DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Uppáhald: helst efst á listanum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Fjarlægir þetta viðtæki af listanum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Opinber listi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Opnar opinbera listann yfir KiwiSDR-viðtæki í vafranum þínum. Veldu eitt, afritaðu vistfang síðunnar, lokaðu síðunni (hún tekur upp pláss) og límdu vistfangið hér.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Límdu vistfang vefsíðu KiwiSDR eins og það er. Tíðnin er sú sem er í NBMODES: án talstöðvar skaltu velja bandið í aðalglugganum.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Notuð viðtæki og uppáhald</translation>
     </message>
 </context>
 </TS>

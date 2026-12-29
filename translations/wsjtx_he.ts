@@ -24483,6 +24483,11 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: המקלט סגר את החיבור</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: אין חיבור לאחר %1 ניסיונות</translation>
     </message>
@@ -41778,6 +41783,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>מתחיל לספור מהדקה הזאת, למשל בתחילת תחרות</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>כתובת המקלט (קובץ או DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>מועדף: נשאר בראש הרשימה</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>מסיר את המקלט הזה מהרשימה</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>רשימה ציבורית…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>פותח בדפדפן שלך את הרשימה הציבורית של מקלטי KiwiSDR. בחר אחד, העתק את כתובת הדף שלו, סגור את הדף (הוא תופס מקום) והדבק את הכתובת כאן.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>הדבק את כתובת דף האינטרנט של ה-KiwiSDR כפי שהיא. התדר הוא זה של NBMODES: ללא מכשיר קשר, בחר את התחום בחלון הראשי.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>מקלטים שהיו בשימוש ומועדפים</translation>
     </message>
 </context>
 </TS>

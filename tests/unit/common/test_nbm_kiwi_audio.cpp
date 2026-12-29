@@ -187,7 +187,7 @@ namespace
       if (mode == CloseAfter && frames_ >= closeAfterFrames)
         {
           audio_.stop ();
-          current_->close ();
+          current_->abort ();
           return;
         }
       int const n = 512;                           // ~43 ms a 12 kHz, un frame ogni 30 ms: meglio in anticipo

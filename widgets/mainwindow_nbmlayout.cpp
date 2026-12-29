@@ -87,6 +87,7 @@
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
 #include "Audio/NbmSpyServer.hpp"                    // IC8TEM-Claude (16/12, voce 44b S7): spyserver::sourceLabel
 #include "Audio/NbmKiwiIq.hpp"                        // IC8TEM-Claude (16/12, voce 44b S7): kiwi::sourceLabel
+#include "widgets/NbmKiwiPanel.hpp"                   // IC8TEM-Claude (29/12, voce 832)
 #include "Audio/NbmIcomLan.hpp"                      // voce 608: audioRouted
 #include "Audio/NbmTciIq.hpp"                        // IC8TEM-Claude (11/12, voce 13): tciiq::startIqBeside
 #include "logbook/NbmNotify.hpp"
@@ -5800,6 +5801,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (sdr, &nbm::SdrAudioInput::sdrWarning, this, [this] (QString text) {
             showStatusWarning (text);
             if (m_nbmMap65) m_nbmMap65->setSdrWarning (text);   // voce 632
+            // IC8TEM-Claude (29/12, voce 832): il KiwiSDR fermo aspetta l'operatore: la barra di stato dura 8 s, il riquadro resta
+            if (m_nbmSdrBackend.startsWith (QLatin1String ("kiwisdr")) && nbm::kiwi::isStopped (m_nbmSdrDevice))
+              {
+                m_settings->setValue ("NBM/Sdr/KiwiStopped", nbm::kiwi::stoppedReceivers ());
+                if (!m_automated_test)
+                  nbmShowAlert (QStringLiteral ("sdrkiwi"), nbm::alerts::Rank::Sdr, nbm::alerts::Kind::State, tr ("SDR source error"), text);
+              }
           }, Qt::QueuedConnection);
       }
     // IC8TEM-Claude (13/12, voce 381): Vista › Display MS, secondo canale (chiuso non si riapriva fino al riavvio)
@@ -5814,6 +5822,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setObjectName (QStringLiteral ("nbmActSdrSource"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
+    nbm::kiwi::restoreStopped (m_settings->value ("NBM/Sdr/KiwiStopped").toStringList (), QDateTime::currentMSecsSinceEpoch ());   // voce 832
     nbmApplySdrConfig (false);
     nbmApplyFeeds ();   // voce 393: server cluster e uscite della banda larga (spenti di serie)
     // voce 393, revisione: il client UDP della banda larga segue le Impostazioni › Segnalazione come quello principale
@@ -21112,7 +21121,12 @@ void MainWindow::nbmApplySdrConfig (bool restart, bool operatorRetry)
       c["tciMaxReconnects"] = 3;
     }
   nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
-  if (operatorRetry) c["operatorRetry"] = true;
+  if (operatorRetry)
+    {
+      c["operatorRetry"] = true;
+      m_settings->remove ("NBM/Sdr/KiwiStopped");   // voce 832
+    }
+  if (operatorRetry || !c["backend"].toString ().startsWith (QLatin1String ("kiwisdr"))) nbmClearAlert (QStringLiteral ("sdrkiwi"));
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   // IC8TEM-Claude (13/12, voce 381, revisione): con una configurazione che non usa piu' l'SDR l'errore di apertura di
   // prima non vale (la riga rossa restava fino al riavvio). Con l'SDR ancora in uso resta finche' si apre davvero
@@ -21206,7 +21220,11 @@ void MainWindow::nbmSdrDialog ()
   auto * row = new QHBoxLayout;
   row->addWidget (device, 1);
   row->addWidget (browse);
-  form->addRow (tr ("File or DLL"), row);
+  auto * deviceTitle = new QLabel {tr ("File or DLL")};
+  form->addRow (deviceTitle, row);
+  // IC8TEM-Claude (29/12, voce 832, IC8TEM: «come si fa? a me serve per gli sdr online»)
+  auto * kiwi = new nbm::KiwiPanel {device, m_settings->value ("NBM/Sdr/KiwiList").toStringList ()};
+  form->addRow (kiwi);
   connect (browse, &QPushButton::clicked, &d, [&] {
       auto const f = QFileDialog::getOpenFileName (&d, tr ("SDR source"), device->text (),
                                                    backend->currentData () == "file" ? tr ("WAV (*.wav)") : tr ("DLL (*.dll)"));
@@ -21222,6 +21240,20 @@ void MainWindow::nbmSdrDialog ()
   for (int r : {48000, 96000, 192000, 384000, 768000, 2000000, 2048000}) rate->addItem (QString::number (r), r);
   rate->setCurrentIndex (qMax (0, rate->findData (m_settings->value ("NBM/Sdr/Rate", 192000.0).toInt ())));
   form->addRow (tr ("Sample rate (S/s)"), rate);
+  // voce 832: col KiwiSDR «Sfoglia», centro e campionamento non servono
+  auto const kiwiRows = [this, form, backend, device, deviceTitle, kiwi, browse, center, rate] {
+      bool const on = backend->currentData ().toString ().startsWith (QLatin1String ("kiwisdr"));
+      deviceTitle->setText (on ? nbm::KiwiPanel::addressTitle () : tr ("File or DLL"));
+      device->setPlaceholderText (on ? QStringLiteral ("http://kiwi.example.org:8073") : QString {});
+      kiwi->setVisible (on);
+      browse->setVisible (!on);
+      for (QWidget * w : {static_cast<QWidget *> (center), static_cast<QWidget *> (rate)})
+        {
+          w->setVisible (!on);
+          form->labelForField (w)->setVisible (!on);
+        }
+    };
+  connect (backend, QOverload<int>::of (&QComboBox::currentIndexChanged), &d, kiwiRows);
   // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): col TCI I/Q la frequenza vera
   // (768000 e 2000000 diventano 384000) e la banda utile attorno al DDS, che NBMODES non sposta (+-45,5 kHz a 96000)
   auto * tciNote = new QLabel;
@@ -21403,6 +21435,7 @@ void MainWindow::nbmSdrDialog ()
   auto * v = new QVBoxLayout {&d};
   v->addLayout (form);
   v->addWidget (buttons);
+  kiwiRows ();   // voce 832: solo ora le righe hanno la finestra; prima, mostrate, ne aprirebbero una loro
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
     {
       QTimer::singleShot (25000, &d, &QDialog::reject);
@@ -21418,6 +21451,8 @@ void MainWindow::nbmSdrDialog ()
   if (d.exec () != QDialog::Accepted) return;
   m_settings->setValue ("NBM/Sdr/Enabled", enabled->isChecked ());
   m_settings->setValue ("NBM/Sdr/Backend", backend->currentData ());
+  if (backend->currentData ().toString ().startsWith (QLatin1String ("kiwisdr")))
+    m_settings->setValue ("NBM/Sdr/KiwiList", kiwi->accept ());   // voce 832: prima di leggere il campo, che qui si ripulisce
   m_settings->setValue ("NBM/Sdr/Device", device->text ());
   // voce 810: scelta confermata dall'operatore, il centro si riprova a chiedere. Se la DLL muove ancora la radio si ferma al primo colpo
   m_settings->remove ("NBM/Sdr/HoldCenterDlls");

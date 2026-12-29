@@ -272,6 +272,7 @@ set (wsjtx_CXXSRCS
   widgets/SpecOpLabel.cpp
   widgets/mainwindow.cpp
   widgets/NbmHostDialogs.cpp
+  widgets/NbmKiwiPanel.cpp         # IC8TEM-Claude (29/12, voce 832): righe del KiwiSDR nella finestra della sorgente SDR
   widgets/NbmCores.cpp   # voce 742
   widgets/NbmGpu.cpp
   widgets/NbmStrips.cpp

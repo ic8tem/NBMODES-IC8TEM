@@ -25670,6 +25670,11 @@ NBMODESを再インストールしてください: パッケージをダウン�
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: 受信機が接続を閉じました</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: %1 回試しても接続できません</translation>
     </message>
@@ -43284,6 +43289,44 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>この分から数え始めます。コンテストの開始時などに</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>受信機のアドレス (ファイルまたは DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>お気に入り: 一覧の先頭に残ります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>この受信機を一覧から削除します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>公開リスト…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>KiwiSDR 受信機の公開リストをブラウザーで開きます。1 つ選んでそのページのアドレスをコピーし、ページを閉じて(接続枠を 1 つ使うため)、アドレスをここに貼り付けてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>KiwiSDR のウェブページのアドレスをそのまま貼り付けてください。周波数は NBMODES のものを使います。無線機がないときは、メインウィンドウでバンドを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>使用した受信機とお気に入り</translation>
     </message>
 </context>
 </TS>

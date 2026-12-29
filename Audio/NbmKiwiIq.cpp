@@ -43,17 +43,46 @@ namespace nbm
       }
     }
 
+    QString withoutPage (QString const& text)
+    {
+      QStringList out;
+      for (auto const& token : text.split (QRegularExpression {"\\s+"}, Qt::SkipEmptyParts))
+        {
+          int const cut = token.indexOf (QRegularExpression {"[?#]"});
+          if (cut <= 0 || token.left (cut).contains ('=')) {out << token; continue;}   // non e' un indirizzo
+          out << token.left (cut);
+          for (auto const& part : token.mid (cut + 1).split (QRegularExpression {"[&?#]"}, Qt::SkipEmptyParts))
+            {
+              auto const key = part.section ('=', 0, 0).toLower ();
+              if (key == "pwd" || key == "password")
+                {
+                  // com'e' nella pagina: %40 vale @. Uno spazio o un separatore spezzerebbe il campo: si lascia codificato
+                  auto const raw = part.section ('=', 1), plain = QUrl::fromPercentEncoding (raw.toUtf8 ());
+                  out << "pwd=" + (plain.contains (QRegularExpression {"[\\s;&?#]"}) ? raw : plain);
+                }
+              else if (key == "ritardo" || key == "delay"
+                       || ((key == "agc" || key == "gain" || key == "comp" || key == "compression")   // opzioni nostre scritte dopo «?»
+                           && part.contains (QRegularExpression {"=\\d{1,3}$"})))
+                out << part;
+            }
+        }
+      return out.join (' ');
+    }
+
     Options parseDevice (QString const& text)
     {
       Options o;
-      auto t = text.trimmed ();
+      auto t = withoutPage (text);
       auto fail = [&o] (QString const& token) {
           o.ok = false;
-          o.error = QObject::tr ("KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)").arg (token);
+          // voce 832: una password con uno spazio si spezza, e il pezzo che avanza non deve finire nel registro
+          o.error = QObject::tr ("KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)")
+            .arg (o.password.isEmpty () ? token : QStringLiteral ("…"));
           return o;
         };
       struct Scheme {char const * prefix; bool tls; bool given;};
       bool hadScheme = false;
+      bool const webPage = t.startsWith (QLatin1String ("http://"), Qt::CaseInsensitive);
       for (auto const& s : {Scheme {"kiwi://", false, false}, Scheme {"kiwisdr://", false, false}, Scheme {"ws://", false, true},
                             Scheme {"wss://", true, true}, Scheme {"http://", false, true}, Scheme {"https://", true, true}})
         if (t.startsWith (QLatin1String (s.prefix), Qt::CaseInsensitive))
@@ -161,6 +190,7 @@ namespace nbm
         }
       if (!haveAddress) return fail (t);
       if (!havePort && o.tls && o.schemeGiven) o.port = 443;
+      if (!havePort && webPage) o.port = 80;            // voce 832: come il browser da cui l'indirizzo arriva
       if (o.port == 443 && !o.schemeGiven) o.tls = true;
       return o;
     }
@@ -220,8 +250,11 @@ namespace nbm
     {
       if (key == "too_busy") return Refusal::TooBusy;
       if ((key == "badp" && value == "1") || key == "password_timeout") return Refusal::BadPassword;
+      if (key == "badp" && (value == "2" || value == "6")) return Refusal::Down;   // voce 832: server in avvio o in aggiornamento
       if (key == "badp" && value != "0") return Refusal::Excluded;   // voce 830: per esempio un solo collegamento per indirizzo
       if (key == "down") return Refusal::Down;
+      if (key == "exclusive_use" || key == "wb_only") return Refusal::TooBusy;     // voce 832 (sorgenti del server, 29/12)
+      if (key == "kiwi_kick") return Refusal::Closed;
       if (key == "ip_limit") return Refusal::DailyLimit;             // voce 830: «minuti,indirizzo»
       if (key == "redirect") return Refusal::Redirect;
       return Refusal::None;
@@ -252,6 +285,9 @@ namespace nbm
         case Refusal::Excluded:
           why = QObject::tr ("KiwiSDR: the receiver closed the connection without sending data, your address may be excluded");
           break;
+        case Refusal::Closed:
+          why = QObject::tr ("KiwiSDR: the receiver closed the connection");
+          break;
         case Refusal::NoNetwork:
           why = QObject::tr ("KiwiSDR: no connection after %1 attempts").arg (value);
           break;
@@ -264,7 +300,7 @@ namespace nbm
     Next afterClose (Refusal why, int attempts, int unitMs)
     {
       if (why != Refusal::None || attempts >= MaxAttempts) return {};
-      if (attempts <= 0) return {true, unitMs / 6};       // cadeva un flusso buono: si riprende presto
+      if (attempts <= 0) return {true, unitMs / 2};       // cadeva un flusso buono (il posto di prima puo' essere ancora occupato)
       return {true, unitMs << (attempts - 1)};
     }
 
@@ -276,6 +312,7 @@ namespace nbm
         qint64 notBefore {0};                             // ora del prossimo tentativo
         Refusal stopped {Refusal::None};
         QString value;
+        qint64 stoppedAt {0};
       };
       QMutex tallyMutex;
       QHash<QString, Tally> tallies;                      // un posto per ricevitore provato: pochi
@@ -287,6 +324,41 @@ namespace nbm
         return f (tallies[QString {"%1:%2"}.arg (o.host.toLower ()).arg (o.port)]);
       }
       int attemptsOf (Options const& o) {return withTally (o, [] (Tally& t) {return t.attempts;});}
+    }
+
+    QStringList stoppedReceivers ()
+    {
+      QMutexLocker lock {&tallyMutex};
+      QStringList out;
+      for (auto i = tallies.cbegin (); i != tallies.cend (); ++i)
+        if (i->stopped == Refusal::DailyLimit || i->stopped == Refusal::Excluded)
+          out << QString {"%1|%2|%3|%4"}.arg (i.key ()).arg (int (i->stopped))
+            .arg (i->value.section (',', 0, 0)).arg (i->stoppedAt);      // senza l'indirizzo IP dell'operatore
+      return out;
+    }
+
+    void restoreStopped (QStringList const& stored, qint64 nowMs)
+    {
+      QMutexLocker lock {&tallyMutex};
+      for (auto const& s : stored)
+        {
+          auto const p = s.split ('|');
+          if (p.size () != 4) continue;
+          auto const why = Refusal (p[1].toInt ());
+          qint64 const at = p[3].toLongLong ();
+          if ((why != Refusal::DailyLimit && why != Refusal::Excluded) || at > nowMs || nowMs - at > KeepStoppedMs) continue;
+          auto& t = tallies[p[0]];
+          if (t.stopped != Refusal::None) continue;
+          t.stopped = why;
+          t.value = p[2];
+          t.stoppedAt = at;
+        }
+    }
+
+    bool isStopped (QString const& deviceText)
+    {
+      auto const o = parseDevice (deviceText);
+      return o.ok && withTally (o, [] (Tally& t) {return t.stopped != Refusal::None;});
     }
 
     void operatorRetry ()
@@ -424,7 +496,7 @@ namespace nbm
         connected_ = true;
         everConnected_ = true;
         ++connects_;
-        configured_ = streaming_ = haveSeq_ = false;
+        configured_ = streaming_ = haveSeq_ = closeFrame_ = false;
         sentCenter_ = -1;
         framesNoGps_ = 0;
         limitInfo_.clear ();
@@ -436,6 +508,8 @@ namespace nbm
           log (QString {"KiwiSDR: connesso a %1:%2%3"}.arg (opt_.host).arg (opt_.port).arg (tls_ ? " (wss)" : ""));
         sendText (authCommand (opt_.password));     // voce 44b, revisione: t=prot con la password
       });
+    // voce 832: Qt lo segnala anche quando arriva la richiesta di chiusura del server; se cade la linea no
+    QObject::connect (ws_, &QWebSocket::aboutToClose, ctx_, [this] {closeFrame_ = true;});
     QObject::connect (ws_, &QWebSocket::disconnected, ctx_, [this] {
         if (connected_) closed ();
         else if (attempting_) failure (QString {"KiwiSDR: %1:%2 ha chiuso la connessione durante l'apertura"}.arg (opt_.host).arg (opt_.port));
@@ -457,7 +531,7 @@ namespace nbm
     watch_->start ();
     if (opt_.delayMs > WarnDelayMs)
       notice (QObject::tr ("KiwiSDR: delay %1 s is too much for FT8 (above 2 s)").arg (opt_.delayMs / 1000.0, 0, 'f', 1));
-    outOfRange_ = hostMissing_ = false;
+    outOfRange_ = hostMissing_ = counted_ = closedByUs_ = closeFrame_ = false;
     center_ = 0;
     auto const before = withTally (opt_, [] (Tally& t) {return t;});
     if (before.stopped != Refusal::None)
@@ -477,6 +551,9 @@ namespace nbm
   {
     if (!ctx_) return;
     forgetGoodAttempt ();
+    // voce 832: riaprendo nello stesso istante il server vedrebbe due collegamenti dallo stesso indirizzo, e rifiuterebbe
+    if (connected_)
+      withTally (opt_, [this] (Tally& t) {t.notBefore = std::max (t.notBefore, nowMs () + opt_.reopenMs);});
     running_ = false;
     connected_ = attempting_ = false;
     if (ws_) ws_->abort ();
@@ -505,6 +582,7 @@ namespace nbm
           {
             forgetGoodAttempt ();
             attempting_ = false;
+            closedByUs_ = connected_;
             if (connected_) ws_->close ();
             else ws_->abort ();
           }
@@ -516,8 +594,15 @@ namespace nbm
     center_ = hz;
     if (connected_ && configured_ && hz != sentCenter_) sendTune ();
     else if (wasOut && running_ && !connected_ && !attempting_)   // non prima dei 30 s
-      retryIn (int (std::max<qint64> (0, opt_.retryMs - (nowMs () - lastAttempt_))));
+      retryWhenAllowed ();
     return true;
+  }
+
+  // dopo una chiusura nostra: non prima dei 30 s dall'ultimo collegamento, ne' dell'attesa gia' decisa (voce 832)
+  void KiwiIqClient::retryWhenAllowed ()
+  {
+    qint64 const now = nowMs (), decided = withTally (opt_, [] (Tally& t) {return t.notBefore;});
+    retryIn (int (std::max ({qint64 (0), opt_.retryMs - (now - lastAttempt_), decided - now})));
   }
 
   void KiwiIqClient::connectNow ()
@@ -529,6 +614,8 @@ namespace nbm
     int const done = attemptsOf (opt_);
     if (!afterClose (Refusal::None, done).retry) return giveUp (Refusal::NoNetwork, QString::number (done));
     withTally (opt_, [] (Tally& t) {++t.attempts; t.notBefore = 0;});
+    counted_ = true;
+    closedByUs_ = false;
     attempting_ = true;
     lastAttempt_ = connectStarted_ = nowMs ();
     quint32 const stamp = quint32 (QDateTime::currentSecsSinceEpoch ()) ^ (QRandomGenerator::global ()->generate () & 0xffff);
@@ -539,8 +626,11 @@ namespace nbm
   // tentativo fallito
   void KiwiIqClient::forgetGoodAttempt ()
   {
-    if (!gaveUp_ && (attempting_ || (connected_ && streaming_)))
+    // voce 832: una volta sola per collegamento, e non per un server che non risponde
+    if (gaveUp_ || !counted_) return;
+    if ((attempting_ && nowMs () - connectStarted_ < OpenGraceMs) || (connected_ && streaming_))
       withTally (opt_, [] (Tally& t) {t.attempts = std::max (0, t.attempts - 1);});
+    counted_ = false;
   }
 
   bool KiwiIqClient::mayReopen () const
@@ -579,7 +669,11 @@ namespace nbm
     gaveUp_ = true;
     refusal_ = why;
     streaming_ = false;
-    withTally (opt_, [&] (Tally& t) {t.stopped = why; t.value = value;});
+    withTally (opt_, [&] (Tally& t) {
+        if (t.stopped == Refusal::None) t.stoppedAt = nowMs ();
+        t.stopped = why;
+        t.value = value;
+      });
     if (retry_) retry_->stop ();
     log (QString {"KiwiSDR: fermo, nessun nuovo tentativo finche' l'operatore non conferma la sorgente: %1"}.arg (refusalText (why, value)), true);
     notice (refusalText (why, value));
@@ -625,11 +719,18 @@ namespace nbm
       log ("KiwiSDR: connessione chiusa (radio fuori dalla gamma del ricevitore)");
     else if (gaveUp_)
       log (QString {"KiwiSDR: connessione chiusa%1"}.arg (extra));
+    else if (closedByUs_)                           // voce 832: la radio e' gia' tornata in gamma
+      {
+        streaming_ = false;
+        retryWhenAllowed ();
+      }
     else if (streaming_)
       {
         // revisione: «tempo scaduto» solo se la sessione e' durata quanto il limite annunciato (meno un minuto);
         // prima ogni chiusura (rete caduta, server riavviato) diventava «tempo massimo finito»
         if (limitMs_ > 0 && nowMs () - connectedAt_ >= limitMs_ - 60000) giveUp (Refusal::TimeLimit, limitInfo_);
+        // voce 832: i KiwiSDR a volte chiudono senza dire perche' (inattivita', posto ripreso dal gestore)
+        else if (closeFrame_) giveUp (Refusal::Closed, {});
         else retryOrStop (QString {"KiwiSDR: connessione chiusa%1"}.arg (extra));
       }
     else

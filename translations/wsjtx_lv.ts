@@ -24494,6 +24494,11 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: uztvērējs aizvēra savienojumu</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: nav savienojuma, mēģinājumi: %1</translation>
     </message>
@@ -41845,6 +41850,44 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Sāk skaitīt no šīs minūtes, piemēram, sacensību sākumā</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Uztvērēja adrese (Fails vai DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Izlase: paliek saraksta augšā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Noņem šo uztvērēju no saraksta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Publiskais saraksts…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Atver pārlūkā publisko KiwiSDR uztvērēju sarakstu. Izvēlieties vienu, nokopējiet tā lapas adresi, aizveriet lapu (tā aizņem vietu) un ielīmējiet adresi šeit.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Ielīmējiet KiwiSDR tīmekļa lapas adresi tādu, kāda tā ir. Frekvence ir NBMODES frekvence: bez radio izvēlieties diapazonu galvenajā logā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Lietotie un iecienītie uztvērēji</translation>
     </message>
 </context>
 </TS>

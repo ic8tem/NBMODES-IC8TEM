@@ -23,6 +23,7 @@
 #include <QList>
 #include <QPair>
 #include <QString>
+#include <QStringList>
 #include <QUrl>
 #include <complex>
 #include <functional>
@@ -48,12 +49,14 @@ namespace nbm
     // IC8TEM-Claude (29/12, voce 830): un KiwiSDR col limite giornaliero mette l'indirizzo nella lista nera (tutto il
     // ricevitore, anche la pagina web) al quinto collegamento rifiutato. Dopo un rifiuto non si riprova da soli; dopo una
     // caduta di rete al massimo quattro volte, contando anche il primo collegamento e la prova dell'altro fra ws e wss
-    int constexpr RetryMs = 30000;                // unita' delle attese: 5 s, 30 s, 60 s, 120 s
+    int constexpr RetryMs = 30000;                // unita' delle attese: 15 s, 30 s, 60 s, 120 s
     int constexpr MaxAttempts = 4;                // sempre meno di 5
     int constexpr StableMs = 60000;               // dati per un minuto: i tentativi si ricontano da zero
     int constexpr KeepaliveMs = 1000;             // come kiwiclient
     int constexpr StallMs = 15000;
     int constexpr LastWordsMs = 100;
+    int constexpr ReopenMs = 3000;                // chiuso da noi: il server deve liberare il posto prima che si torni
+    int constexpr OpenGraceMs = 1000;             // un'apertura interrotta da noi entro un secondo non e' un tentativo
     int constexpr ConnectTimeoutMs = 10000;
 
     struct Options
@@ -68,6 +71,7 @@ namespace nbm
       int gain {50};                // guadagno manuale (0-120 dB, solo con agc=0)
       int retryMs {RetryMs};        // non letti dal campo: li cambia solo la prova
       int stableMs {StableMs};
+      int reopenMs {ReopenMs};
       // IC8TEM-Claude (16/12, voce 44b, modo audio): non letto dal campo, lo mette il motore «kiwisdr-audio».
       // compression: solo in audio (comp=0 nel campo: PCM a 16 bit, quattro volte la banda di rete)
       bool audio {false};
@@ -79,6 +83,9 @@ namespace nbm
     // campo «File o DLL»: "host:porta pwd=segreto ritardo=0,8 agc=1" (kiwi://, ws://, wss://, http://, https://
     // ammessi davanti; ritardo in secondi, anche «800ms»)
     Options parseDevice (QString const& text);
+    // IC8TEM-Claude (29/12, voce 832): l'indirizzo della pagina web incollato com'e' (http://host:8073/?f=14074usbz10&…) senza
+    // la parte della pagina: restano indirizzo, password e ritardo. La frequenza resta quella di NBMODES
+    QString withoutPage (QString const& text);
     // "KiwiSDR I/Q host:porta" per tendine, finestre e registro (mai la password)
     // voce 44b: audio=true per il motore audio USB ("KiwiSDR audio host:porta")
     QString sourceLabel (QString const& deviceText, bool audio = false);
@@ -95,8 +102,8 @@ namespace nbm
     QList<QPair<QString, QString>> parseMsg (QByteArray const& body);
 
     // voce 830. TimeLimit: inattivita'; DailyLimit: ip_limit; Excluded: collegamento aperto e chiuso senza dati, o rifiutato
-    // con un altro badp; NoNetwork: finiti i tentativi (anche un indirizzo gia' nella lista nera: li' il server non risponde)
-    enum class Refusal {None, TooBusy, BadPassword, Down, Redirect, TimeLimit, DailyLimit, Excluded, NoNetwork};
+    // con un altro badp; Closed (voce 832): chiuso o cacciato dal gestore mentre si riceveva; NoNetwork: finiti i tentativi (anche un indirizzo gia' nella lista nera: li' il server non risponde)
+    enum class Refusal {None, TooBusy, BadPassword, Down, Redirect, TimeLimit, DailyLimit, Excluded, NoNetwork, Closed};
     Refusal refusalOf (QString const& key, QString const& value);
     QString refusalText (Refusal r, QString const& value);   // tradotto: per l'avviso all'operatore
 
@@ -112,6 +119,12 @@ namespace nbm
     // i tentativi e la resa valgono per il ricevitore (host:porta), non per il client: la sorgente SDR ne crea uno nuovo a
     // ogni riavvio della scheda, cambio di modo o di finestra. Li azzera solo l'operatore, quando conferma la sorgente
     void operatorRetry ();
+    // IC8TEM-Claude (29/12, voce 832, revisione): riaprire NBMODES non e' una conferma. Il limite giornaliero e l'indirizzo
+    // escluso si tengono nelle impostazioni per un giorno: "host:porta|motivo|valore|ora"
+    qint64 constexpr KeepStoppedMs = 24 * 3600 * 1000;
+    QStringList stoppedReceivers ();
+    void restoreStopped (QStringList const& stored, qint64 nowMs);
+    bool isStopped (QString const& deviceText);
 
     enum SndFlag : quint8 {FlagIq = 0x08, FlagCompressed = 0x10, FlagLittleEndian = 0x80};
     struct SndFrame
@@ -189,6 +202,7 @@ namespace nbm
   private:
     void connectNow ();
     void retryIn (int ms);
+    void retryWhenAllowed ();
     void retryOrStop (QString const& line);
     void giveUp (kiwi::Refusal why, QString const& value);
     void forgetGoodAttempt ();
@@ -217,6 +231,9 @@ namespace nbm
     double sentCenter_ {-1};
     bool tls_ {false};
     bool running_ {false};
+    bool counted_ {false};                  // questo collegamento e' nel conto dei tentativi
+    bool closedByUs_ {false};               // chiuso perche' la radio e' uscita dalla gamma
+    bool closeFrame_ {false};               // il server ha chiuso con ordine (non e' caduta la linea)
     bool attempting_ {false};               // apertura in corso (non ancora connesso)
     bool everConnected_ {false};            // dopo una connessione riuscita ws/wss non si cambia piu'
     bool tlsTried_ {false};                 // in questo giro si e' gia' provato l'altro fra ws e wss

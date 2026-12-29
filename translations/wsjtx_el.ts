@@ -24483,6 +24483,11 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: ο δέκτης έκλεισε τη σύνδεση</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: καμία σύνδεση μετά από %1 προσπάθειες</translation>
     </message>
@@ -41853,6 +41858,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Αρχίζει να μετρά από αυτό το λεπτό, για παράδειγμα στην αρχή ενός διαγωνισμού</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Διεύθυνση δέκτη (Αρχείο ή DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Αγαπημένος: μένει στην κορυφή της λίστας</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Αφαιρεί αυτόν τον δέκτη από τη λίστα</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Δημόσια λίστα…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Ανοίγει στον περιηγητή σας τη δημόσια λίστα των δεκτών KiwiSDR. Διαλέξτε έναν, αντιγράψτε τη διεύθυνση της σελίδας του, κλείστε τη σελίδα (πιάνει μία θέση) και επικολλήστε τη διεύθυνση εδώ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Επικολλήστε τη διεύθυνση της ιστοσελίδας του KiwiSDR όπως είναι. Η συχνότητα είναι αυτή του NBMODES: χωρίς πομποδέκτη, διαλέξτε την μπάντα στο κύριο παράθυρο.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Χρησιμοποιημένοι και αγαπημένοι δέκτες</translation>
     </message>
 </context>
 </TS>

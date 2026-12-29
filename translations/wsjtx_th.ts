@@ -24480,6 +24480,11 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: เครื่องรับปิดการเชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: ไม่มีการเชื่อมต่อหลังลอง %1 ครั้ง</translation>
     </message>
@@ -41846,6 +41851,44 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>เริ่มนับตั้งแต่นาทีนี้ เช่น ตอนเริ่มการแข่งขัน</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>ที่อยู่ตัวรับ (ไฟล์หรือ DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>รายการโปรด: อยู่บนสุดของรายการเสมอ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>ลบตัวรับนี้ออกจากรายการ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>รายการสาธารณะ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>เปิดรายการสาธารณะของตัวรับ KiwiSDR ในเบราว์เซอร์ของคุณ เลือกหนึ่งตัว คัดลอกที่อยู่ของหน้านั้น ปิดหน้า (เพราะใช้ที่ว่างหนึ่งที่) แล้ววางที่อยู่ที่นี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>วางที่อยู่หน้าเว็บของ KiwiSDR ตามที่เป็นอยู่ ความถี่เป็นของ NBMODES: หากไม่มีวิทยุ ให้เลือกแบนด์ในหน้าต่างหลัก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>ตัวรับที่เคยใช้และรายการโปรด</translation>
     </message>
 </context>
 </TS>

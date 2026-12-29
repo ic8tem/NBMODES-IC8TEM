@@ -24486,6 +24486,11 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver closed the connection</source>
+        <translation>KiwiSDR: imtuvas nutraukė ryšį</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: no connection after %1 attempts</source>
         <translation>KiwiSDR: nėra ryšio, bandymų: %1</translation>
     </message>
@@ -41860,6 +41865,44 @@ Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikarto
     <message>
         <source>Starts counting from this minute, for example at the start of a contest</source>
         <translation>Pradeda skaičiuoti nuo šios minutės, pavyzdžiui, varžybų pradžioje</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::KiwiPanel</name>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receiver address (File or DLL)</source>
+        <translation>Imtuvo adresas (Failas arba DLL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Favorite: stays at the top of the list</source>
+        <translation>Mėgstamas: lieka sąrašo viršuje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Removes this receiver from the list</source>
+        <translation>Pašalina šį imtuvą iš sąrašo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Public list…</source>
+        <translation>Viešas sąrašas…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Opens the public list of KiwiSDR receivers in your browser. Choose one, copy the address of its page, close the page (it takes up a place) and paste the address here.</source>
+        <translation>Naršyklėje atveria viešą KiwiSDR imtuvų sąrašą. Pasirinkite vieną, nukopijuokite jo puslapio adresą, uždarykite puslapį (jis užima vietą) ir įklijuokite adresą čia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Paste the address of the KiwiSDR web page as it is. The frequency is the one of NBMODES: without a radio, choose the band in the main window.</source>
+        <translation>Įklijuokite KiwiSDR tinklalapio adresą tokį, koks jis yra. Dažnis yra NBMODES dažnis: be radijo stoties diapazoną pasirinkite pagrindiniame lange.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmKiwiPanel.cpp" line="1"/>
+        <source>Receivers used and favorites</source>
+        <translation>Naudoti ir mėgstami imtuvai</translation>
     </message>
 </context>
 </TS>
