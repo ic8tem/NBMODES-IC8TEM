@@ -9771,8 +9771,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           int const gap = height () < 640 ? 1 : 3;
           if (l && l->verticalSpacing () != gap) l->setVerticalSpacing (gap);
         };
-      rowGap ();
-      mk.jtdxSyncs << rowGap;
+      rowGap ();   // poi la tiene il giro della larghezza, piu' sotto (voce 819)
       // riga 4: Cerca, Aggiungi, [Tx/Rx split, Ricercati: fase 2]
       // IC8TEM-Claude (17/12, voce 445, bozzetti approvati: «resta AutoTX, come in JTDX»): Auto Seq e AutoTX erano lo
       // stesso comando due volte nella vista. Resta AutoTX (riga 3), che lo segue nei due versi anche quando e' grigio;
@@ -10609,14 +10608,24 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               if (auto * w = findChild<QWidget *> (QStringLiteral ("nbmJtdxHideFilters"))) w->setVisible (!narrow);
               // finestra stretta e bassa: le opzioni di ascolto (due righe) restano nel menu Decodifica, e Tx1-Tx6 entrano
               // (basta che la finestra sia al suo minimo con le due righe dentro: con una soglia fissa erano loro a tenerla alta)
-              if (auto * w = mk0 ? mk0->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly) : nullptr)
+              // Un conto solo per tutte e due le cose (le righe della griglia in alto si avvicinano, da 3 px a 1, e le opzioni si nascondono):
+              // con due conti si rincorrevano. 40 px di anticipo: stringendo in un colpo la finestra resta ferma al minimo di prima. «full» è il minimo con tutto dentro, qualunque sia lo stato di adesso
+              auto * w = mk0 ? mk0->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly) : nullptr;
+              auto * g = m_nbmMock && m_nbmMock->jtdxTop ? qobject_cast<QGridLayout *> (m_nbmMock->jtdxTop->layout ()) : nullptr;
+              // da nascoste vale l'altezza che avevano nella finestra stretta (due righe), se no andavano e venivano
+              auto * in = w && w->parentWidget () ? w->parentWidget ()->layout () : nullptr;
+              if (w && !w->isHidden () && narrow) w->setProperty ("nbmJtdxTall", std::max (w->minimumHeight (), w->minimumSizeHint ().height ()) + (in ? std::max (0, in->spacing ()) : 6));
+              int gain = 0;
+              if (g)
                 {
-                  // da nascoste vale l'altezza che avevano nella finestra stretta (due righe), se no andavano e venivano
-                  auto * in = w->parentWidget () ? w->parentWidget ()->layout () : nullptr;
-                  if (!w->isHidden () && narrow) w->setProperty ("nbmJtdxTall", std::max (w->minimumHeight (), w->minimumSizeHint ().height ()) + (in ? std::max (0, in->spacing ()) : 6));
-                  int const full = minimumSizeHint ().height () + (w->isHidden () ? w->property ("nbmJtdxTall").toInt () : 0);
-                  if (bool const want = !(narrow && height () < std::max (700, full + 8)); w->isHidden () == want) w->setVisible (want);
+                  QSet<int> rows;
+                  for (int i = 0; i < g->count (); ++i)
+                    if (!g->itemAt (i)->isEmpty ()) {int r = 0, c = 0, rs = 1, cs = 1; g->getItemPosition (i, &r, &c, &rs, &cs); rows << r;}
+                  gain = 2 * std::max (0, rows.size () - 1);
                 }
+              int const full = minimumSizeHint ().height () + (w && w->isHidden () ? w->property ("nbmJtdxTall").toInt () : 0) + (g && g->verticalSpacing () == 1 ? gain : 0);
+              if (int const gap = height () < 640 || (narrow && height () < std::max (700, full + 40)) ? 1 : 3; g && g->verticalSpacing () != gap) g->setVerticalSpacing (gap);
+              if (bool const want = !(narrow && height () < std::max (700, full + 40)); w && w->isHidden () == want) w->setVisible (want);
             };
           // il divisore deve dare al pannello proprio quella larghezza (niente striscia vuota accanto)
           auto fitBand = [this] {
@@ -13495,7 +13504,14 @@ void MainWindow::nbmFitMainArrangement ()
             mk.volsCard->layout ()->activate ();
             return mk.volsCard->hasHeightForWidth () ? mk.volsCard->heightForWidth (aw) : mk.volsCard->sizeHint ().height ();
           };
-        if (inside) {mk.volsAsideH = cardH (wdMoved); mk.volsAsideKey = k;}
+        if (inside)
+          {
+            mk.volsAsideH = cardH (wdMoved);
+            // IC8TEM-Claude (29/12, voce 819): larghezza rimasta da prima che Watchdog TX andasse a capo (443 px invece di 269 in una
+            // colonna di 414): i volumi tornavano nella scheda e la stessa finestra aveva 16 px in meno di decodifiche. Si rimisura
+            if (!wdMoved && mk.volsAsideW > roomW) mk.volsAsideH = cardH (true);
+            mk.volsAsideKey = k;
+          }
         else if (mk.volsAsideKey != k)
           {
             left->setUpdatesEnabled (false);
