@@ -22899,6 +22899,10 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <source>Click: starting date, on or off</source>
         <translation>Kliknutie: počiatočný dátum, zapnúť alebo vypnúť</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automaticky: NBMODES nájde ovládač sám; Súbor alebo DLL môže zostať prázdne)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33834,8 +33838,20 @@ Samostatne: idú len do vlastného súboru ADIF, jeden na reláciu Multi Answer 
         <translation>Windows nevidí IC-7610 na porte [USB 2]: zapnite rádio a jeho port [USB 2] pripojte priamo do portu USB 3 v PC, bez rozbočovača.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows vidí IC-7610 na porte [USB 2], ale nemá preň ovládač. Vypnite rádio, odpojte kábel [USB 2], nainštalujte balík Icom USB I/Q (setup64.exe, alebo setup32.exe na 32-bitovom Windows, v priečinku drivers\icom-ic7610-usb-iq v NBMODES), znova zapojte kábel a zapnite rádio.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>chýba ovládač IC-7610: vypnite rádio, odpojte kábel [USB 2], spustite %1 v priečinku drivers\icom-ic7610-usb-iq programu NBMODES a kábel znova pripojte.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>chýba ExtIO_IC7610.dll: vypnite rádio, spustite %1 v priečinku drivers\icom-ic7610-usb-iq programu NBMODES a rádio zapnite.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 je pripojený, ale nedáva I/Q: zatvorte HDSDR a každý iný program, ktorý ho používa, potom rádio vypnite a zapnite.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>rádio neodpovedá (CAT) a bez jeho frekvencie by ho knižnica ExtIO preladila: skontrolujte pripojenie rádia a potom znova otvorte zdroj SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39760,6 +39776,10 @@ Oddeľovacia číslica + môj sufix = %SO   Oddeľovacia číslica + jeho sufix 
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Tento prijímač je pre MAP65 a QMAP príliš úzky: zvoľte iný.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automaticky)</translation>
     </message>
 </context>
 <context>

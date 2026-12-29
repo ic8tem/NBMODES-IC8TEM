@@ -22899,6 +22899,10 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>Click: starting date, on or off</source>
         <translation>Clic: data de început, pornit sau oprit</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automat: NBMODES găsește singur driverul; Fișier sau DLL poate rămâne gol)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33834,8 +33838,20 @@ Separat: merg doar într-un fișier ADIF propriu, unul pe sesiune Multi Answer (
         <translation>Windows nu vede IC-7610 pe portul [USB 2]: pornește radioul și conectează portul lui [USB 2] direct la un port USB 3 al PC-ului, fără hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows vede IC-7610 pe portul [USB 2], dar nu are driver pentru el. Oprește radioul, scoate cablul [USB 2], instalează pachetul Icom USB I/Q (setup64.exe sau setup32.exe pe Windows 32 de biți, în folderul drivers\icom-ic7610-usb-iq al NBMODES), conectează din nou cablul și pornește radioul.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>lipsește driverul pentru IC-7610: opriți radioul, deconectați cablul [USB 2], rulați %1 din dosarul drivers\icom-ic7610-usb-iq al NBMODES, apoi reconectați cablul.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>lipsește ExtIO_IC7610.dll: opriți radioul, rulați %1 din dosarul drivers\icom-ic7610-usb-iq al NBMODES, apoi porniți radioul.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 este conectat, dar nu dă semnalul I/Q: închideți HDSDR și orice alt program care îl folosește, apoi opriți și porniți radioul.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>radioul nu răspunde (CAT), iar fără frecvența lui DLL-ul ExtIO l-ar muta: verificați conexiunea radioului, apoi redeschideți sursa SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39835,6 +39851,10 @@ Cifră de separare + sufixul meu = %SO   cifră de separare + sufixul lui = %SH<
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Acest receptor este prea îngust pentru MAP65 și QMAP: alege altul.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automat)</translation>
     </message>
 </context>
 <context>

@@ -23967,6 +23967,10 @@ Until the file is back, decoding does not start.</source>
         <source>Click: starting date, on or off</source>
         <translation>单击：起始日期、开启或关闭</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (自动:NBMODES 自行查找驱动程序;“文件或 DLL”可以留空)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35145,8 +35149,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows 在 [USB 2] 端口上看不到 IC-7610：请打开电台，并将其 [USB 2] 端口直接连接到 PC 的 USB 3 端口，不要经过集线器。</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows 在 [USB 2] 端口上看到了 IC-7610，但没有它的驱动。请关闭电台，拔下 [USB 2] 线缆，安装 Icom USB I/Q 软件包（setup64.exe，32 位 Windows 用 setup32.exe，位于 NBMODES 的 drivers\icom-ic7610-usb-iq 文件夹中），然后重新插上线缆并打开电台。</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>缺少 IC-7610 的驱动程序:请关闭电台,拔下 [USB 2] 电缆,运行 NBMODES 的 drivers\icom-ic7610-usb-iq 文件夹中的 %1,然后重新插上电缆。</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>缺少 ExtIO_IC7610.dll:请关闭电台,运行 NBMODES 的 drivers\icom-ic7610-usb-iq 文件夹中的 %1,然后打开电台。</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 已连接,但没有输出 I/Q:请关闭 HDSDR 和其他使用它的程序,然后将电台关闭再打开。</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>电台没有响应 (CAT),在不知道其频率时 ExtIO DLL 会改变电台频率:请检查电台连接,然后重新打开 SDR 信号源。</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -42845,6 +42861,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>此接收机带宽对 MAP65 和 QMAP 太窄：请换一台。</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (自动)</translation>
     </message>
 </context>
 <context>

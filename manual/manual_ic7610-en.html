@@ -40,16 +40,20 @@ class="toc-section-number">5</span> Installing Icom’s package (once
 only)</a></li>
 <li><a href="#the-steps-in-nbmodes" id="toc-the-steps-in-nbmodes"><span
 class="toc-section-number">6</span> The steps in NBMODES</a></li>
+<li><a href="#what-ic-7610-automatic-does"
+id="toc-what-ic-7610-automatic-does"><span
+class="toc-section-number">7</span> What «IC-7610 (automatic)»
+does</a></li>
 <li><a href="#checking-that-it-works"
 id="toc-checking-that-it-works"><span
-class="toc-section-number">7</span> Checking that it works</a></li>
+class="toc-section-number">8</span> Checking that it works</a></li>
 <li><a href="#if-something-is-wrong"
-id="toc-if-something-is-wrong"><span class="toc-section-number">8</span>
+id="toc-if-something-is-wrong"><span class="toc-section-number">9</span>
 If something is wrong</a></li>
-<li><a href="#the-other-way-ic-7610-direct"
-id="toc-the-other-way-ic-7610-direct"><span
-class="toc-section-number">9</span> The other way: «IC-7610
-direct»</a></li>
+<li><a href="#the-other-way-the-ftd3xx.dll"
+id="toc-the-other-way-the-ftd3xx.dll"><span
+class="toc-section-number">10</span> The other way: the
+FTD3XX.dll</a></li>
 </ul>
 </div>
 <p>Suggested by Francesco, IK0XBX.</p>
@@ -176,9 +180,9 @@ DLL.</li>
 </tr>
 </tbody>
 </table>
-<p>In all three cases choose <strong>ExtIO DLL (32 or 64 bit)</strong>
-in <strong>Source</strong> and put <code>ExtIO_IC7610.dll</code> in
-<strong>File or DLL</strong>.</p>
+<p>In all three cases choose <strong>IC-7610 (automatic)</strong> in
+<strong>Source</strong> and leave <strong>File or DLL</strong> empty:
+NBMODES finds the DLL by itself.</p>
 <p>To find out whether Windows is 64-bit: <em>Windows Settings › System
 › About</em>, <strong>System type</strong> line; in Windows 7
 right-click <em>Computer › Properties</em>.</p>
@@ -192,8 +196,9 @@ went.</p>
 <h1 id="before-you-start"><a name="before-you-start"></a><span class="header-section-number">4</span>
 Before you start</h1>
 <ol style="list-style-type: decimal">
-<li>Use <strong>NBMODES 1.17.0 or later</strong>. Versions before 1.13.0
-do not open the 32-bit DLL; from 1.13.0 to 1.16.0, when changing band,
+<li>Use <strong>NBMODES 1.18.0 or later</strong>, which has the
+<strong>IC-7610 (automatic)</strong> entry. Versions before 1.13.0 do
+not open the 32-bit DLL; from 1.13.0 to 1.16.0, when changing band,
 NBMODES could move the radio by 30 kHz.</li>
 <li>The radio must have <strong>firmware 1.20 or later</strong>.</li>
 <li>CAT and audio from [USB 1] must already work: in <em>Settings ›
@@ -247,17 +252,12 @@ this:</p>
 <tbody>
 <tr>
 <td><strong>Source</strong></td>
-<td><strong>ExtIO DLL (32 or 64 bit)</strong></td>
+<td><strong>IC-7610 (automatic)</strong></td>
 </tr>
 <tr>
 <td><strong>File or DLL</strong></td>
-<td>press <strong>Browse…</strong> and choose
-<code>ExtIO_IC7610.dll</code></td>
-</tr>
-<tr>
-<td><strong>Center frequency (IF)</strong> and <strong>Sample rate
-(S/s)</strong></td>
-<td>leave them as they are: the radio decides them</td>
+<td>leave it empty. If the DLL is in an unusual folder, press
+<strong>Browse…</strong> and choose <code>ExtIO_IC7610.dll</code></td>
 </tr>
 <tr>
 <td><strong>Transverter offset (RF − IF)</strong></td>
@@ -270,8 +270,9 @@ this:</p>
 </tr>
 </tbody>
 </table>
-<p>Press <strong>OK</strong>, keep <strong>Monitor</strong> on, and
-then:</p>
+<p>Center frequency, sample rate and gain are not shown: the radio
+decides them. Press <strong>OK</strong>, keep <strong>Monitor</strong>
+on, and then:</p>
 <ul>
 <li><strong>wide listening</strong> (unticked): open <em>Tools › HF wide
 listening (SDR)…</em> and keep that window open. The channels must be
@@ -282,8 +283,30 @@ listening available». Choose <strong>One source only</strong> (advised
 on old PCs) or <strong>Enable dual listening</strong> to hear radio and
 I/Q together in FT8, FT4 and MSK144.</li>
 </ul>
+<h1 id="what-ic-7610-automatic-does"><a name="what-ic-7610-automatic-does"></a><span
+class="header-section-number">7</span> What «IC-7610 (automatic)»
+does</h1>
+<p>There are two ways to get the I/Q: Icom’s DLL
+(<code>ExtIO_IC7610.dll</code>) and FTDI’s <code>FTD3XX.dll</code>.
+NBMODES first tries the file you chose, then Icom’s DLL in the folders
+where it usually is, then the <code>FTD3XX.dll</code> with the right
+bits. If one way does not open it moves to the other by itself,
+<strong>one at a time</strong>; if neither works it stops and tells you
+the first thing to do. The <strong>SDR</strong> line of the
+<strong>Status</strong> box says which one is in use: «IC-7610 (ExtIO)»
+or «IC-7610 (FTD3XX)».</p>
+<ul>
+<li>NBMODES <strong>does not move the radio</strong>: Icom’s DLL is
+opened where the Main band is already tuned. This is why the CAT is
+needed: if the radio does not answer, that DLL is not opened.</li>
+<li>Nothing is opened while transmitting; if you switch the radio on
+after NBMODES, reception starts by itself.</li>
+<li>If you had already saved <strong>ExtIO DLL</strong> or
+<strong>IC-7610 direct</strong> and it works, you do not have to change
+anything.</li>
+</ul>
 <h1 id="checking-that-it-works"><a name="checking-that-it-works"></a><span
-class="header-section-number">7</span> Checking that it works</h1>
+class="header-section-number">8</span> Checking that it works</h1>
 <ul>
 <li>While receiving, after a few seconds, the <strong>SDR</strong> line
 of the <strong>Status</strong> box has a <strong>green</strong> dot and
@@ -296,7 +319,7 @@ the <code>NBMODES-verbose.log</code> file writes the samples received
 every 10 minutes; they must be about 115 million in 60 seconds.</li>
 </ul>
 <h1 id="if-something-is-wrong"><a name="if-something-is-wrong"></a><span
-class="header-section-number">8</span> If something is wrong</h1>
+class="header-section-number">9</span> If something is wrong</h1>
 <table>
 <colgroup>
 <col width="50%" />
@@ -324,9 +347,27 @@ install NBMODES again</td>
 is using the I/Q</td>
 </tr>
 <tr>
-<td>«Found FTD3XX.dll (32-bit)…»</td>
-<td>in <strong>Source</strong> you chose «IC-7610 direct»: choose
-<strong>ExtIO DLL</strong></td>
+<td>«Found FTD3XX.dll (32-bit)…» with <strong>IC-7610 direct</strong>
+and the file <code>ExtIO_IC7610.dll</code></td>
+<td>two ways mixed together. Since 1.18.0 NBMODES uses the right one by
+itself; with an older version update, or choose <strong>ExtIO
+DLL</strong></td>
+</tr>
+<tr>
+<td>«the driver of the IC-7610 is missing»</td>
+<td>switch the radio off, unplug the [USB 2] cable, run the
+<code>setup</code> named in the message from the
+<code>drivers\icom-ic7610-usb-iq</code> folder, plug it in again</td>
+</tr>
+<tr>
+<td>«the IC-7610 is connected but does not give its I/Q»</td>
+<td>another program is using it: close it, then switch the radio off and
+on</td>
+</tr>
+<tr>
+<td>«the radio does not answer (CAT)…»</td>
+<td>check <em>Settings › Radio</em> and the [USB 1] cable, then open the
+SDR source again</td>
 </tr>
 <tr>
 <td>«InitHW: device not found» or «OpenHW: opening failed»</td>
@@ -340,8 +381,7 @@ package again</td>
 </tr>
 <tr>
 <td>you do not find <code>ExtIO_IC7610.dll</code></td>
-<td>run Icom’s package again; if it is still missing, use «IC-7610
-direct» (below), which does not need it</td>
+<td>run Icom’s package again</td>
 </tr>
 <tr>
 <td><strong>IC-7610 I/Q OUT Port</strong> does not appear</td>
@@ -360,18 +400,19 @@ if the SDR moves the radio, puts it back</td>
 </tr>
 </tbody>
 </table>
-<h1 id="the-other-way-ic-7610-direct"><a name="the-other-way-ic-7610-direct"></a><span
-class="header-section-number">9</span> The other way: «IC-7610
-direct»</h1>
-<p>In <strong>Source</strong> there is also <strong>IC-7610 direct, [USB
-2] I/Q port</strong>, which does not use Icom’s DLL but FTDI’s
-<code>FTD3XX.dll</code>. This one must have <strong>the same bits as
+<h1 id="the-other-way-the-ftd3xx.dll"><a name="the-other-way-the-ftd3xx.dll"></a><span
+class="header-section-number">10</span> The other way: the
+FTD3XX.dll</h1>
+<p>The second way does not use Icom’s DLL but FTDI’s
+<code>FTD3XX.dll</code>, which must have <strong>the same bits as
 NBMODES</strong>: with 64-bit NBMODES the 32-bit one installed by Icom
-is not enough and you have to get it from the FTDI website. It is the
-only way on <strong>Linux</strong> and <strong>macOS</strong>. So far it
-has been tested only with a fake radio. The details are in the NBMODES
-manual, <strong>SDR and wideband listening</strong> chapter, <strong>SDR
-sources</strong> section; for <strong>MAP65 and QMAP</strong> see
-<strong>MAP65 and QMAP from the SDR</strong>.</p>
+is not enough. On <strong>Linux</strong> and <strong>macOS</strong> it
+is the only one, and in <strong>Source</strong> it is called
+<strong>IC-7610 direct, [USB 2] I/Q port</strong>. So far this way, and
+the automatic move from one to the other, have been tested only with a
+fake radio. The details are in the NBMODES manual, <strong>SDR and
+wideband listening</strong> chapter, <strong>SDR sources</strong>
+section; for <strong>MAP65 and QMAP</strong> see <strong>MAP65 and QMAP
+from the SDR</strong>.</p>
 </body>
 </html>

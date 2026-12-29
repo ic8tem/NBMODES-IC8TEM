@@ -52,6 +52,8 @@ namespace nbm
     // voce 810: il centro muove la radio, da adesso non si chiede piu' (DLL ExtIO)
     virtual void holdCenter () {}
     std::function<void (double)> onCenterAsked;                          // voce 810: centro mandato alla DLL ExtIO
+    // voce 833: dove sta la radio adesso (Hz, senza transverter), 0 = non si sa. Per chi aprendosi la porterebbe altrove
+    std::function<double ()> radioCentre;
     // IC8TEM-Claude (22/12, voce 557, IK0NHT): motori col centro fisso sulla frequenza della radio (IC-7610: I/Q del
     // Main). Il centro si dice qui, dalla sintonia letta dalla radio; setCenterHz resta false per tutti gli altri scopi
     virtual void setRadioCenterHz (double) {}
@@ -120,7 +122,8 @@ namespace nbm
     // per rate; se no la DLL tiene il suo), extioOpenMs (30000) ed extioCloseMs (2500), attese massime; voce 707, SDRplay e
     // IC-7610: openMs (30000)
     // voce 813: dualPol (bool, due canali per le due polarizzazioni, solo uscita I/Q), controls (mappa id -> opzione da rimettere),
-    // extioSettings (file dove tenere le regolazioni della DLL; vuoto = non si tengono)
+    // extioSettings (file dove tenere le regolazioni della DLL; vuoto = non si tengono);
+    // voce 833: radioKnown (bool, la frequenza data con setDial l'ha detta la radio: senza, ic7610auto non apre la DLL ExtIO)
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void holdCenter ();                         // voce 810: il centro muove la radio, non chiederlo piu'
@@ -129,6 +132,7 @@ namespace nbm
     Q_SIGNAL void controls (nbm::IqControls list) const;
     Q_SLOT void tellControls ();                       // ripete l'ultimo elenco, per una finestra nata dopo
     Q_SIGNAL void centerAsked (double hz) const;       // voce 810: centro mandato alla DLL ExtIO
+    Q_SLOT void setRadioKnown (bool on);               // voce 833: come radioKnown di setConfig, senza riaprire niente
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
     // voce 565: frequenza vera della radio meno quella mostrata (transverter delle Impostazioni e correzione Doppler).
     // L'I/Q dell'IC-7610 e' centrato sulla frequenza vera: senza questo MAP65 e QMAP mostravano tutto spostato
@@ -339,6 +343,9 @@ namespace nbm
     std::vector<IqDest> iqDests_;
     QString iqDestKey_;
     double iqOutTuned_ {0};                            // centro chiesto all'SDR per la sola uscita I/Q
+    // voce 833: ic7610auto ha provato tutto e si e' fermato; lo riprova l'operatore (retry di setConfig) o un uso diverso
+    bool gaveUp_ {false};
+    bool waitsCat_ {false};                            // si era fermato senza la frequenza della radio: quando arriva, una volta
     double radioShift_ {0};                            // radio meno frequenza mostrata (setRadioShift)
     qint64 iqPackets_ {0}, iqStatusMs_ {0};            // pacchetti spediti dall'ultimo iqOutStatus, e quando
     int iqOutSent_ {0};                                // ultimo stato mandato

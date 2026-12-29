@@ -242,7 +242,7 @@ namespace nbm
     enum CentreBy {CentreByProgram = 0, CentreByTci = 1, CentreByIc7610 = 2};
     inline int centreBy (QString const& backend)
     {
-      return backend == QLatin1String ("tci") ? CentreByTci : backend == QLatin1String ("ic7610") ? CentreByIc7610 : CentreByProgram;
+      return backend == QLatin1String ("tci") ? CentreByTci : backend.startsWith (QLatin1String ("ic7610")) ? CentreByIc7610 : CentreByProgram;
     }
 
     inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz,

@@ -22893,6 +22893,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>Click: starting date, on or off</source>
         <translation>Klik: tanggal mulai, aktif atau nonaktif</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (otomatis: NBMODES menemukan sendiri drivernya; File atau DLL boleh kosong)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -33826,8 +33830,20 @@ Terpisah: hanya masuk ke file ADIF sendiri, satu per sesi Multi Answer (folder M
         <translation>Windows tidak melihat IC-7610 pada port [USB 2]: nyalakan radio dan sambungkan port [USB 2]-nya langsung ke port USB 3 PC, tanpa hub.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows melihat IC-7610 pada port [USB 2] tetapi tidak punya drivernya. Matikan radio, cabut kabel [USB 2], instal paket Icom USB I/Q (setup64.exe, atau setup32.exe pada Windows 32 bit, di folder drivers\icom-ic7610-usb-iq milik NBMODES), pasang lagi kabel dan nyalakan radio.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>driver IC-7610 tidak ada: matikan radio, lepaskan kabel [USB 2], jalankan %1 di folder drivers\icom-ic7610-usb-iq milik NBMODES, lalu pasang lagi kabelnya.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll tidak ada: matikan radio, jalankan %1 di folder drivers\icom-ic7610-usb-iq milik NBMODES, lalu nyalakan radio.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 terhubung tetapi tidak memberikan I/Q: tutup HDSDR dan semua program lain yang memakainya, lalu matikan dan nyalakan radio.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>radio tidak menjawab (CAT), dan tanpa frekuensinya DLL ExtIO akan menggesernya: periksa sambungan radio, lalu buka lagi sumber SDR.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -39823,6 +39839,10 @@ Angka pemisah + sufiks saya = %SO   Angka pemisah + sufiks dia = %SH</translatio
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Penerima ini terlalu sempit untuk MAP65 dan QMAP: pilih yang lain.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (otomatis)</translation>
     </message>
 </context>
 <context>

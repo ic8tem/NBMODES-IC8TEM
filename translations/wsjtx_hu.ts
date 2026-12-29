@@ -23219,6 +23219,10 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>Click: starting date, on or off</source>
         <translation>Kattintás: kezdő dátum, be vagy ki</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (automatikus: az NBMODES maga találja meg az illesztőprogramot; a Fájl vagy DLL üresen maradhat)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -34287,8 +34291,20 @@ Külön: csak a saját ADIF-fájljukba kerülnek, Multi Answer munkamenetenként
         <translation>A Windows nem látja az IC-7610-et az [USB 2] porton: kapcsolja be a rádiót, és csatlakoztassa az [USB 2] portját közvetlenül a PC egyik USB 3 portjához, elosztó nélkül.</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>A Windows látja az IC-7610-et az [USB 2] porton, de nincs hozzá meghajtója. Kapcsolja ki a rádiót, húzza ki az [USB 2] kábelt, telepítse az Icom USB I/Q csomagot (setup64.exe, 32 bites Windowson setup32.exe, az NBMODES drivers\icom-ic7610-usb-iq mappájában), dugja vissza a kábelt, és kapcsolja be a rádiót.</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>hiányzik az IC-7610 illesztőprogramja: kapcsolja ki a rádiót, húzza ki a [USB 2] kábelt, futtassa a(z) %1 programot az NBMODES drivers\icom-ic7610-usb-iq mappájából, majd csatlakoztassa újra a kábelt.</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>hiányzik az ExtIO_IC7610.dll: kapcsolja ki a rádiót, futtassa a(z) %1 programot az NBMODES drivers\icom-ic7610-usb-iq mappájából, majd kapcsolja be a rádiót.</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>az IC-7610 csatlakoztatva van, de nem ad I/Q jelet: zárja be a HDSDR-t és minden más programot, amely használja, majd kapcsolja ki és be a rádiót.</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>a rádió nem válaszol (CAT), és a frekvenciája nélkül az ExtIO DLL elhangolná: ellenőrizze a rádió kapcsolatát, majd nyissa meg újra az SDR-forrást.</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -41987,6 +42003,10 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>Ez a vevő túl keskeny a MAP65-höz és a QMAP-hoz: válasszon másikat.</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (automatikus)</translation>
     </message>
 </context>
 <context>

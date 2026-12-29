@@ -57,7 +57,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IK4ICZ | — | cambio del modo accanto alla banda nella vista JTDX; Ricercati in grassetto e copiati in Frequenza RX | 793, 794 |
 | DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato | 803 |
 | IZ8ESX | Davide | Caccia W&P+ su stati USA e quadrati nuovi, con l'elenco di quelli cercati | 804 |
-| IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR | 826 |
+| IK0XBX | Francesco | capitolo del manuale e scheda PDF su come collegare l'IC-7610 come SDR; scelta automatica del driver dell'IC-7610 | 826, 833 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

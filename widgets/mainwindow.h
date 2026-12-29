@@ -1715,6 +1715,7 @@ private:
   void nbmSpotWatchTick ();                                    // una volta al secondo
   bool nbmRigDialTrue () const;                                // la radio e' davvero sulla frequenza a video
   bool nbmLineDialTrue (DecodeOperatingContext const&) const;   // voce 596: la frequenza di una riga decodificata e' vera?
+  bool nbmSdrRadioKnown () const;                               // voce 833
   bool nbmWideDialTrue (bool wholePeriod = true) const;         // voce 596: righe dell'ascolto a banda larga
   bool nbmDialKnown () const;                                  // la dial presa adesso vale per questo periodo
   bool nbmSpotAllowed (DecodeOperatingContext const&) const;   // PSK Reporter
@@ -2423,6 +2424,7 @@ private:
   int m_nbmIqQuiet {IqQuietEnough};    // giri di nbmIqOutWatch senza MAP65 ne' QMAP in ascolto
   int m_nbmIqTick {0};
   bool m_nbmIqOutHere {true};          // l'I/Q va a questo PC
+  bool m_nbmSdrRadioKnown {false};     // voce 833: detto alla sorgente SDR, la frequenza e' quella vera della radio
   bool m_nbmIqOutWait {false};         // l'I/Q dell'IC-7610 aspetta che la radio dica dov'e'
   void nbmLogResources ();
   // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni

@@ -13,6 +13,7 @@
 #include <QStringList>
 #include <utility>
 #include "Audio/NbmD3xxFind.hpp"
+#include "Audio/NbmIc7610Auto.hpp"
 
 namespace nbm
 {
@@ -127,12 +128,20 @@ namespace nbm
           return {Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.")
                     .arg (QStringLiteral ("<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a>"))};
         }
-      if (backend == QLatin1String ("extio")) return extio (device, p);
+      auto const engine = ic7610::effectiveBackend (backend, device);   // voce 833
+      if (engine == QLatin1String ("extio")) return extio (device, p);
       auto const within = QString::number (qRound (halfHz / 1e3));
-      if (backend == QLatin1String ("ic7610"))
+      if (engine.startsWith (QLatin1String ("ic7610")))
         {
-          bool const found = haveD3xx (device, p);
+          bool found = haveD3xx (device, p);
           Need n {found ? Level::Ok : Level::Missing, QCoreApplication::translate ("nbm::Map65Window", "I/Q driver found (FTD3XX).")};
+          if (engine == ic7610::autoKey () && !found)      // voce 833: va bene anche la DLL ExtIO di Icom, come nel motore
+            for (auto const& f : ic7610::userFiles (device) + ic7610::knownExtIo (p.appDir, p.programFiles))
+              if (f.kind == ic7610::Kind::ExtIo && !found)
+                {
+                  auto const e = extio (f.path, p);
+                  if ((found = e.level == Level::Ok)) n = e;
+                }
 #if defined (Q_OS_WIN)
           if (!found) n.text = QCoreApplication::translate ("nbm::Map65Window", "FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\\icom-ic7610-usb-iq of NBMODES).");
 #elif defined (Q_OS_MACOS)

@@ -41,15 +41,19 @@ class="toc-section-number">5</span> Installare il pacchetto di Icom (una
 volta sola)</a></li>
 <li><a href="#i-passi-in-nbmodes" id="toc-i-passi-in-nbmodes"><span
 class="toc-section-number">6</span> I passi in NBMODES</a></li>
+<li><a href="#che-cosa-fa-ic-7610-automatico"
+id="toc-che-cosa-fa-ic-7610-automatico"><span
+class="toc-section-number">7</span> Che cosa fa «IC-7610
+(automatico)»</a></li>
 <li><a href="#controllare-che-funzioni"
 id="toc-controllare-che-funzioni"><span
-class="toc-section-number">7</span> Controllare che funzioni</a></li>
+class="toc-section-number">8</span> Controllare che funzioni</a></li>
 <li><a href="#se-qualcosa-non-va" id="toc-se-qualcosa-non-va"><span
-class="toc-section-number">8</span> Se qualcosa non va</a></li>
-<li><a href="#laltra-strada-ic-7610-diretto"
-id="toc-laltra-strada-ic-7610-diretto"><span
-class="toc-section-number">9</span> L’altra strada: «IC-7610
-diretto»</a></li>
+class="toc-section-number">9</span> Se qualcosa non va</a></li>
+<li><a href="#laltra-strada-la-ftd3xx.dll"
+id="toc-laltra-strada-la-ftd3xx.dll"><span
+class="toc-section-number">10</span> L’altra strada: la
+FTD3XX.dll</a></li>
 </ul>
 </div>
 <p>Suggerita da Francesco, IK0XBX.</p>
@@ -175,9 +179,9 @@ così</strong>: NBMODES a 64 bit la apre da solo con il suo programma
 </tr>
 </tbody>
 </table>
-<p>In tutti e tre i casi in <strong>Sorgente</strong> scegli <strong>DLL
-ExtIO (a 32 o a 64 bit)</strong> e in <strong>File o DLL</strong> metti
-<code>ExtIO_IC7610.dll</code>.</p>
+<p>In tutti e tre i casi in <strong>Sorgente</strong> scegli
+<strong>IC-7610 (automatico)</strong> e lascia vuoto <strong>File o
+DLL</strong>: NBMODES trova la DLL da solo.</p>
 <p>Per sapere se Windows è a 64 bit: <em>Impostazioni di Windows ›
 Sistema › Informazioni sul sistema</em>, riga <strong>Tipo
 sistema</strong>; in Windows 7 tasto destro su <em>Computer ›
@@ -192,9 +196,10 @@ com’è andata.</p>
 <h1 id="prima-di-cominciare"><a name="prima-di-cominciare"></a><span
 class="header-section-number">4</span> Prima di cominciare</h1>
 <ol style="list-style-type: decimal">
-<li>Usa <strong>NBMODES 1.17.0 o successivo</strong>. Le versioni prima
-della 1.13.0 non aprono la DLL a 32 bit; dalla 1.13.0 alla 1.16.0,
-cambiando banda, NBMODES poteva spostare la radio di 30 kHz.</li>
+<li>Usa <strong>NBMODES 1.18.0 o successivo</strong>, che ha la voce
+<strong>IC-7610 (automatico)</strong>. Le versioni prima della 1.13.0
+non aprono la DLL a 32 bit; dalla 1.13.0 alla 1.16.0, cambiando banda,
+NBMODES poteva spostare la radio di 30 kHz.</li>
 <li>La radio deve avere il <strong>firmware 1.20 o
 successivo</strong>.</li>
 <li>Il CAT e l’audio dalla [USB 1] devono già funzionare: in
@@ -247,17 +252,12 @@ così:</p>
 <tbody>
 <tr>
 <td><strong>Sorgente</strong></td>
-<td><strong>DLL ExtIO (a 32 o a 64 bit)</strong></td>
+<td><strong>IC-7610 (automatico)</strong></td>
 </tr>
 <tr>
 <td><strong>File o DLL</strong></td>
-<td>premi <strong>Sfoglia…</strong> e scegli
-<code>ExtIO_IC7610.dll</code></td>
-</tr>
-<tr>
-<td><strong>Frequenza centrale (FI)</strong> e <strong>Campionamento
-(S/s)</strong></td>
-<td>lasciali come sono: li decide la radio</td>
+<td>lascialo vuoto. Se la DLL è in una cartella insolita, premi
+<strong>Sfoglia…</strong> e scegli <code>ExtIO_IC7610.dll</code></td>
 </tr>
 <tr>
 <td><strong>Offset del transverter (RF − FI)</strong></td>
@@ -270,8 +270,9 @@ spunta</strong> per ricevere dall’I/Q</td>
 </tr>
 </tbody>
 </table>
-<p>Premi <strong>OK</strong>, tieni acceso <strong>Monitor</strong>, e
-poi:</p>
+<p>Frequenza centrale, campionamento e guadagno non compaiono: li decide
+la radio. Premi <strong>OK</strong>, tieni acceso
+<strong>Monitor</strong>, e poi:</p>
 <ul>
 <li><strong>banda larga</strong> (senza spunta): apri <em>Strumenti ›
 Ascolto a banda larga HF (SDR)…</em> e tieni aperta quella finestra. I
@@ -283,8 +284,29 @@ oltre, i segnali possono mancare senza avviso;</li>
 ascolto</strong> per sentire insieme radio e I/Q in FT8, FT4 e
 MSK144.</li>
 </ul>
+<h1 id="che-cosa-fa-ic-7610-automatico"><a name="che-cosa-fa-ic-7610-automatico"></a><span
+class="header-section-number">7</span> Che cosa fa «IC-7610
+(automatico)»</h1>
+<p>Le strade per l’I/Q sono due: la DLL di Icom
+(<code>ExtIO_IC7610.dll</code>) e la <code>FTD3XX.dll</code> di FTDI.
+NBMODES prova prima il file che hai indicato, poi la DLL di Icom nelle
+cartelle dove si trova di solito, poi la <code>FTD3XX.dll</code> con i
+bit giusti. Se una strada non si apre passa da solo all’altra,
+<strong>una per volta</strong>; se non va nessuna delle due si ferma e
+ti dice la prima cosa da fare. La riga <strong>SDR</strong> del riquadro
+<strong>Stato</strong> dice quale usa: «IC-7610 (ExtIO)» o «IC-7610
+(FTD3XX)».</p>
+<ul>
+<li>NBMODES <strong>non sposta la radio</strong>: la DLL di Icom si apre
+dov’è già sintonizzata la banda Main. Per questo serve il CAT: se la
+radio non risponde, quella DLL non viene aperta.</li>
+<li>In trasmissione non si apre niente; se accendi la radio dopo
+NBMODES, la ricezione parte da sola.</li>
+<li>Se avevi già salvato <strong>DLL ExtIO</strong> o <strong>IC-7610
+diretto</strong> e funziona, non devi cambiare niente.</li>
+</ul>
 <h1 id="controllare-che-funzioni"><a name="controllare-che-funzioni"></a><span
-class="header-section-number">7</span> Controllare che funzioni</h1>
+class="header-section-number">8</span> Controllare che funzioni</h1>
 <ul>
 <li>In ricezione, dopo qualche secondo, la riga <strong>SDR</strong> del
 riquadro <strong>Stato</strong> ha il pallino <strong>verde</strong> e
@@ -296,7 +318,7 @@ dice «arrivano 1920 kS/s».</li>
 il registro <code>NBMODES-verbose.log</code> scrive ogni 10 minuti i
 campioni ricevuti; devono essere circa 115 milioni in 60 secondi.</li>
 </ul>
-<h1 id="se-qualcosa-non-va"><a name="se-qualcosa-non-va"></a><span class="header-section-number">8</span>
+<h1 id="se-qualcosa-non-va"><a name="se-qualcosa-non-va"></a><span class="header-section-number">9</span>
 Se qualcosa non va</h1>
 <table>
 <colgroup>
@@ -325,9 +347,27 @@ reinstalla NBMODES</td>
 altro programma stia usando l’I/Q</td>
 </tr>
 <tr>
-<td>«Trovata FTD3XX.dll a 32 bit…»</td>
-<td>in <strong>Sorgente</strong> hai scelto «IC-7610 diretto»: scegli
-<strong>DLL ExtIO</strong></td>
+<td>«Trovata FTD3XX.dll a 32 bit…» con <strong>IC-7610 diretto</strong>
+e il file <code>ExtIO_IC7610.dll</code></td>
+<td>sono due strade mescolate. Dalla 1.18.0 NBMODES usa da solo quella
+giusta; con una versione più vecchia aggiorna, o scegli <strong>DLL
+ExtIO</strong></td>
+</tr>
+<tr>
+<td>«manca il driver dell’IC-7610»</td>
+<td>spegni la radio, stacca il cavo [USB 2], avvia il <code>setup</code>
+che il messaggio indica nella cartella
+<code>drivers\icom-ic7610-usb-iq</code>, ricollega</td>
+</tr>
+<tr>
+<td>«l’IC-7610 è collegato ma non dà il suo I/Q»</td>
+<td>un altro programma lo sta usando: chiudilo, poi spegni e riaccendi
+la radio</td>
+</tr>
+<tr>
+<td>«la radio non risponde (CAT)…»</td>
+<td>controlla <em>Impostazioni › Radio</em> e il cavo della [USB 1], poi
+riapri la sorgente SDR</td>
 </tr>
 <tr>
 <td>«InitHW: dispositivo non trovato» o «OpenHW: apertura non
@@ -342,8 +382,7 @@ pacchetto di Icom</td>
 </tr>
 <tr>
 <td>non trovi <code>ExtIO_IC7610.dll</code></td>
-<td>ripeti il pacchetto di Icom; se manca ancora, usa «IC-7610 diretto»
-(qui sotto), che non ne ha bisogno</td>
+<td>ripeti il pacchetto di Icom</td>
 </tr>
 <tr>
 <td><strong>IC-7610 I/Q OUT Port</strong> non compare</td>
@@ -362,18 +401,19 @@ e, se la sposta l’SDR, riporta la radio dov’era</td>
 </tr>
 </tbody>
 </table>
-<h1 id="laltra-strada-ic-7610-diretto"><a name="laltra-strada-ic-7610-diretto"></a><span
-class="header-section-number">9</span> L’altra strada: «IC-7610
-diretto»</h1>
-<p>In <strong>Sorgente</strong> c’è anche <strong>IC-7610 diretto, porta
-I/Q [USB 2]</strong>, che non usa la DLL di Icom ma la
-<code>FTD3XX.dll</code> di FTDI. Questa deve avere <strong>gli stessi
-bit di NBMODES</strong>: con NBMODES a 64 bit quella a 32 bit messa da
-Icom non basta e va presa dal sito di FTDI. È l’unica strada su
-<strong>Linux</strong> e <strong>macOS</strong>. Finora è stata provata
-solo con una radio finta. I dettagli sono nel manuale di NBMODES,
-capitolo <strong>SDR e ascolto a banda larga</strong>, paragrafo
-<strong>Sorgenti SDR</strong>; per <strong>MAP65 e QMAP</strong> vedi
-<strong>MAP65 e QMAP dall’SDR</strong>.</p>
+<h1 id="laltra-strada-la-ftd3xx.dll"><a name="laltra-strada-la-ftd3xx.dll"></a><span
+class="header-section-number">10</span> L’altra strada: la
+FTD3XX.dll</h1>
+<p>La seconda strada non usa la DLL di Icom ma la
+<code>FTD3XX.dll</code> di FTDI, che deve avere <strong>gli stessi bit
+di NBMODES</strong>: con NBMODES a 64 bit quella a 32 bit messa da Icom
+non basta. Su <strong>Linux</strong> e <strong>macOS</strong> è l’unica,
+e in <strong>Sorgente</strong> si chiama <strong>IC-7610 diretto, porta
+I/Q [USB 2]</strong>. Finora questa strada, e il passaggio automatico
+dall’una all’altra, sono stati provati solo con una radio finta. I
+dettagli sono nel manuale di NBMODES, capitolo <strong>SDR e ascolto a
+banda larga</strong>, paragrafo <strong>Sorgenti SDR</strong>; per
+<strong>MAP65 e QMAP</strong> vedi <strong>MAP65 e QMAP
+dall’SDR</strong>.</p>
 </body>
 </html>

@@ -24061,6 +24061,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Click: starting date, on or off</source>
         <translation>クリック: 開始日時、オン/オフ</translation>
     </message>
+    <message>
+        <source>IC-7610 (automatic: NBMODES finds the driver by itself; File or DLL can stay empty)</source>
+        <translation>IC-7610 (自動: NBMODES がドライバーを自分で探します。ファイルまたは DLL は空欄でかまいません)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35286,8 +35290,20 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <translation>Windows が [USB 2] ポートの IC-7610 を認識していません: 無線機の電源を入れ、その [USB 2] ポートをハブを使わずに PC の USB 3 ポートへ直接接続してください。</translation>
     </message>
     <message>
-        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
-        <translation>Windows は [USB 2] ポートの IC-7610 を認識していますが、ドライバーがありません。無線機の電源を切り、[USB 2] ケーブルを抜いて、Icom の USB I/Q パッケージ (NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある setup64.exe、32 ビット版 Windows では setup32.exe) をインストールし、ケーブルを接続し直してから無線機の電源を入れてください。</translation>
+        <source>the driver of the IC-7610 is missing: turn the radio off, unplug the [USB 2] cable, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then plug the cable in again.</source>
+        <translation>IC-7610 のドライバーがありません: 無線機の電源を切り、[USB 2] ケーブルを抜き、NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある %1 を実行してから、ケーブルを接続し直してください。</translation>
+    </message>
+    <message>
+        <source>ExtIO_IC7610.dll is missing: turn the radio off, run %1 in the folder drivers\icom-ic7610-usb-iq of NBMODES, then turn the radio on.</source>
+        <translation>ExtIO_IC7610.dll がありません: 無線機の電源を切り、NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある %1 を実行してから、無線機の電源を入れてください。</translation>
+    </message>
+    <message>
+        <source>the IC-7610 is connected but does not give its I/Q: close HDSDR and any other program that uses it, then turn the radio off and on.</source>
+        <translation>IC-7610 は接続されていますが I/Q が届きません: HDSDR など、この無線機を使うほかのプログラムを閉じてから、無線機の電源を入れ直してください。</translation>
+    </message>
+    <message>
+        <source>the radio does not answer (CAT), and without its frequency the ExtIO DLL would move it: check the connection of the radio, then open the SDR source again.</source>
+        <translation>無線機が応答しません (CAT)。周波数が分からないまま ExtIO DLL を開くと周波数が動いてしまいます。無線機の接続を確認してから、SDR ソースを開き直してください。</translation>
     </message>
     <message>
         <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
@@ -42986,6 +43002,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
         <translation>この受信機はMAP65とQMAPには帯域が狭すぎます: 別の受信機を選んでください。</translation>
+    </message>
+    <message>
+        <source>IC-7610 (automatic)</source>
+        <translation>IC-7610 (自動)</translation>
     </message>
 </context>
 <context>

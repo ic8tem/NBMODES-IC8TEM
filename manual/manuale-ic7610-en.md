@@ -50,7 +50,7 @@ There are two things to look at, and they must not be confused:
 | 64-bit, but you want 32-bit NBMODES | `…-windows-x86-setup.exe` | `setup64.exe` |
 | **32-bit** | `…-windows-x86-setup.exe` | `setup32.exe` |
 
-In all three cases choose **ExtIO DLL (32 or 64 bit)** in **Source** and put `ExtIO_IC7610.dll` in **File or DLL**.
+In all three cases choose **IC-7610 (automatic)** in **Source** and leave **File or DLL** empty: NBMODES finds the DLL by itself.
 
 To find out whether Windows is 64-bit: *Windows Settings › System › About*, **System type** line; in Windows 7 right-click
 *Computer › Properties*.
@@ -61,7 +61,7 @@ To find out whether Windows is 64-bit: *Windows Settings › System › About*, 
 
 # Before you start
 
-1. Use **NBMODES 1.17.0 or later**. Versions before 1.13.0 do not open the 32-bit DLL; from 1.13.0 to 1.16.0, when changing band, NBMODES could move
+1. Use **NBMODES 1.18.0 or later**, which has the **IC-7610 (automatic)** entry. Versions before 1.13.0 do not open the 32-bit DLL; from 1.13.0 to 1.16.0, when changing band, NBMODES could move
    the radio by 30 kHz.
 2. The radio must have **firmware 1.20 or later**.
 3. CAT and audio from [USB 1] must already work: in *Settings › Radio* choose the IC-7610 and its COM port. If the COM port does
@@ -87,18 +87,29 @@ On the radio select the **Main** band and close the other programs that use the 
 
 | In the NBMODES window | Put |
 |---|---|
-| **Source** | **ExtIO DLL (32 or 64 bit)** |
-| **File or DLL** | press **Browse…** and choose `ExtIO_IC7610.dll` |
-| **Center frequency (IF)** and **Sample rate (S/s)** | leave them as they are: the radio decides them |
+| **Source** | **IC-7610 (automatic)** |
+| **File or DLL** | leave it empty. If the DLL is in an unusual folder, press **Browse…** and choose `ExtIO_IC7610.dll` |
 | **Transverter offset (RF − IF)** | 0 on HF and 50 MHz |
 | **Receive from the SDR instead of the sound card** | **unticked** for wide listening; **ticked** to receive from the I/Q |
 
-Press **OK**, keep **Monitor** on, and then:
+Center frequency, sample rate and gain are not shown: the radio decides them. Press **OK**, keep **Monitor** on, and then:
 
 - **wide listening** (unticked): open *Tools › HF wide listening (SDR)…* and keep that window open. The channels must be within about
   830 kHz of the radio's frequency: beyond that, signals may be missing without a warning;
 - **receiving from the I/Q** (ticked): NBMODES asks «Dual listening available». Choose **One source only** (advised on old PCs) or
   **Enable dual listening** to hear radio and I/Q together in FT8, FT4 and MSK144.
+
+# What «IC-7610 (automatic)» does
+
+There are two ways to get the I/Q: Icom's DLL (`ExtIO_IC7610.dll`) and FTDI's `FTD3XX.dll`. NBMODES first tries the file you chose,
+then Icom's DLL in the folders where it usually is, then the `FTD3XX.dll` with the right bits. If one way does not open it moves to
+the other by itself, **one at a time**; if neither works it stops and tells you the first thing to do. The **SDR** line of the
+**Status** box says which one is in use: «IC-7610 (ExtIO)» or «IC-7610 (FTD3XX)».
+
+- NBMODES **does not move the radio**: Icom's DLL is opened where the Main band is already tuned. This is why the CAT is needed: if
+  the radio does not answer, that DLL is not opened.
+- Nothing is opened while transmitting; if you switch the radio on after NBMODES, reception starts by itself.
+- If you had already saved **ExtIO DLL** or **IC-7610 direct** and it works, you do not have to change anything.
 
 # Checking that it works
 
@@ -115,18 +126,21 @@ Press **OK**, keep **Monitor** on, and then:
 | «this ExtIO DLL is 32-bit and NBMODES is 64-bit» | NBMODES is older than 1.13.0: update it |
 | «the 32-bit bridge for ExtIO DLLs is missing» or did not start | check whether the antivirus blocked `nbm-extio32.exe`; install NBMODES again |
 | «the ExtIO DLL does not answer» | check that the radio is on, the cable connected and no other program is using the I/Q |
-| «Found FTD3XX.dll (32-bit)…» | in **Source** you chose «IC-7610 direct»: choose **ExtIO DLL** |
+| «Found FTD3XX.dll (32-bit)…» with **IC-7610 direct** and the file `ExtIO_IC7610.dll` | two ways mixed together. Since 1.18.0 NBMODES uses the right one by itself; with an older version update, or choose **ExtIO DLL** |
+| «the driver of the IC-7610 is missing» | switch the radio off, unplug the [USB 2] cable, run the `setup` named in the message from the `drivers\icom-ic7610-usb-iq` folder, plug it in again |
+| «the IC-7610 is connected but does not give its I/Q» | another program is using it: close it, then switch the radio off and on |
+| «the radio does not answer (CAT)…» | check *Settings › Radio* and the [USB 1] cable, then open the SDR source again |
 | «InitHW: device not found» or «OpenHW: opening failed» | radio on? cable in [USB 2] and in a USB 3 port? is another program using the I/Q? |
 | «ExtIO DLL not loaded» | the DLL was moved, or a file next to it is missing: run Icom's package again |
-| you do not find `ExtIO_IC7610.dll` | run Icom's package again; if it is still missing, use «IC-7610 direct» (below), which does not need it |
+| you do not find `ExtIO_IC7610.dll` | run Icom's package again |
 | **IC-7610 I/Q OUT Port** does not appear | unplug the cable, run the right package for Windows again, plug it in |
 | it receives but the frequency is wrong | **Main** band selected on the radio, transverter offset at 0, CAT connected |
 | the radio moves by itself | update to 1.17.0 or later: it stops the transmission, warns you and, if the SDR moves the radio, puts it back |
 
-# The other way: «IC-7610 direct»
+# The other way: the FTD3XX.dll
 
-In **Source** there is also **IC-7610 direct, [USB 2] I/Q port**, which does not use Icom's DLL but FTDI's `FTD3XX.dll`. This one
-must have **the same bits as NBMODES**: with 64-bit NBMODES the 32-bit one installed by Icom is not enough and you have to get it
-from the FTDI website. It is the only way on **Linux** and **macOS**. So far it has been tested only with a fake radio. The
+The second way does not use Icom's DLL but FTDI's `FTD3XX.dll`, which must have **the same bits as NBMODES**: with 64-bit NBMODES
+the 32-bit one installed by Icom is not enough. On **Linux** and **macOS** it is the only one, and in **Source** it is called **IC-7610
+direct, [USB 2] I/Q port**. So far this way, and the automatic move from one to the other, have been tested only with a fake radio. The
 details are in the NBMODES manual, **SDR and wideband listening** chapter, **SDR sources** section; for **MAP65 and QMAP** see
 **MAP65 and QMAP from the SDR**.
