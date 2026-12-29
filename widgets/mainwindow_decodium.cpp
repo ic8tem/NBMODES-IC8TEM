@@ -113,6 +113,7 @@ void MainWindow::nbmDecodiumApply ()
   for (auto const& d : nbm::udpx::parse (m_settings->value ("NBM/UdpExtra").toString (), 3, &bad))
     dests << qMakePair (d.host, d.port);
   m_messageClient->set_extra_destinations (dests);
+  nbmUdpLogApply ();   // voce 789
   // 237
   m_nbmWeakRr73Params.enabled = m_settings->value ("NBM/WeakRr73", false).toBool ();
   m_nbmWeakRr73Params.snrDb = qBound (-24, m_settings->value ("NBM/WeakRr73Snr", -17).toInt (), -10);

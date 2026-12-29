@@ -191,7 +191,63 @@ namespace nbm
     return false;
   }
 
-  // righe che nessun filtro delle decodifiche puo' nascondere: quelle per me e quelle del DX in corso
+  // IC8TEM-Claude (28/12, voce 803, DD0VF: «country filter [...] not more working for this local stns calling the DX I wkd
+  // before»): dopo il QSO T77RN resta nella casella DX, e «T77RN DL4DWA R-11» passava dai paesi esclusi perche' contiene il DX.
+  // Qui: il DX nella riga e' soltanto il destinatario, cioe' un altro che lo chiama. Destinatario = la prima parola, o quella
+  // dopo «;» («K1ABC RR73; T77RN <DL4DWA> -10», «TU; T77RN DL4DWA 579 001»)
+  inline bool onlyCallsCurrentDx (QString const& message, QStringList const& dxBaseCalls,
+                                  QString (*baseOf) (QString const&))
+  {
+    static QRegularExpression const brackets {"[<>]"};
+    auto const words = message.split (' ', Qt::SkipEmptyParts);
+    if (words.size () < 2) return false;
+    bool addressee {true}, found {false};
+    for (auto word : words)
+      {
+        word.remove (brackets);
+        bool const last = word.endsWith (';');
+        if (last) word.chop (1);
+        auto const base = baseOf (word);
+        for (auto const& dx : dxBaseCalls)
+          if (!dx.isEmpty () && base == dx)
+            {
+              if (!addressee) return false;   // parla lui: «DL4DWA T77RN RR73», «CQ T77RN JN63»
+              found = true;
+            }
+        addressee = last;
+      }
+    return found;
+  }
+
+  // voce 803: il QSO col DX della casella e' in corso? Abilita TX accesa, oltre il CQ (o bersaglio della Multi Answer), e non
+  // ancora registrato. Un DX rimasto nella casella dopo il QSO, o solo scelto, non e' un QSO
+  struct DxQso
+  {
+    bool hasDx {false};
+    bool txOn {false};
+    bool pastCq {false};
+    bool logged {false};
+    bool open () const {return hasDx && txOn && pastCq && !logged;}
+  };
+
+  // voce 803 (restringe l'osservazione O5 dell'8/12, «il DX in corso sparisce da Attivita' di banda»): le righe che il DX
+  // trasmette si vedono sempre; quelle di chi lo chiama passano dai filtri solo finche' il QSO e' in corso
+  inline bool dxInView (QString const& message, QStringList const& dxBaseCalls,
+                        QString (*baseOf) (QString const&), bool qsoOpen)
+  {
+    return involvesCurrentDx (message, dxBaseCalls, baseOf)
+      && (qsoOpen || !onlyCallsCurrentDx (message, dxBaseCalls, baseOf));
+  }
+
+  // righe che la vista non nasconde mai: per me, e del DX secondo dxInView
+  inline bool alwaysInView (QString const& message, QString const& myCall, QStringList const& dxBaseCalls,
+                            QString (*baseOf) (QString const&), bool qsoOpen)
+  {
+    return addressedToMe (message, myCall, baseOf) || dxInView (message, dxBaseCalls, baseOf, qsoOpen);
+  }
+
+  // righe per me e tutte quelle che contengono il DX in corso: arrivano sempre a sequenza, Multi Answer e scelta di chi
+  // chiamare. Per la vista vale alwaysInView (voce 803)
   inline bool alwaysShown (QString const& message, QString const& myCall, QStringList const& dxBaseCalls,
                            QString (*baseOf) (QString const&))
   {
@@ -202,7 +258,7 @@ namespace nbm
   struct RxFrequencyLine
   {
     bool averaged {false};             // media di piu' periodi: si vede solo in quella finestra
-    bool alwaysShown {false};          // per me o del DX in corso (alwaysShown)
+    bool alwaysShown {false};          // per me o del DX (alwaysInView, voce 803)
     bool freeTextInQso {false};        // testo libero con un DX in corso: «TNX 73 GL» non porta nominativi, puo' essere suo
     bool hiddenByVisibility {false};   // gia' nascosta in Attivita' di banda: gia' lavorati, LoTW, territori...
     bool hiddenByCqOnly {false};       // «CQ/73» acceso e la riga non e' ne' un CQ ne' un 73
@@ -238,7 +294,7 @@ namespace nbm
   {
     bool keywordRejected {false};      // parole chiave: la riga si scarta (mai le righe alwaysShown, voce 616)
     bool hiddenByVisibility {false};   // scelte «Nascondi»: gia' lavorati, LoTW, territori...
-    bool hiddenByFilters {false};      // finestra Filtri: DXCC, quadrati, continenti (mai le righe alwaysShown)
+    bool hiddenByFilters {false};      // finestra Filtri: DXCC, quadrati, continenti (mai le righe alwaysInView)
     bool onlyForPounce {false};        // «solo per W&P e CQ: il primo (si vede tutto)»
     bool alwaysShown {false};          // per me o del DX in corso
     bool mineOnlyLeft {false};         // per me, ma Frequenza RX non la scrive (mineOnlyLeft)
@@ -247,7 +303,8 @@ namespace nbm
   {
     if (line.keywordRejected) return LineView::Nowhere;
     if (line.onlyForPounce) return LineView::Everywhere;
-    if (line.hiddenByFilters) return LineView::Nowhere;
+    // voce 803: chi chiama il DX a QSO finito esce da Attivita' di banda; in Frequenza RX come le righe normali
+    if (line.hiddenByFilters) return line.alwaysShown ? LineView::RxFrequencyOnly : LineView::Nowhere;
     if (!line.hiddenByVisibility || line.mineOnlyLeft) return LineView::Everywhere;
     return line.alwaysShown ? LineView::RxFrequencyOnly : LineView::Nowhere;
   }

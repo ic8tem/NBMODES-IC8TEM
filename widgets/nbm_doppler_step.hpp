@@ -42,6 +42,14 @@ namespace nbm
       return res < 0;
     }
 
+    // IC8TEM-Claude (25/12, voce 790, IC8TEM: «È lo sked»): frequenza scritta a mano -> frequenza nominale. Col Doppler della
+    // Luna il numero scritto e' lo sked e la correzione la aggiunge NBMODES (prima lo sked si spostava del Doppler). Con una
+    // coppia crossband la correzione e' la deriva dell'LNB: li' si scrive, come prima, la frequenza che si vede
+    inline long long nominalFromTyped (long long typed, long long shownMinusNominal, bool pair)
+    {
+      return pair ? typed - shownMinusNominal : typed;
+    }
+
     inline long long roundToStep (long long x, int step, bool truncate)
     {
       if (step <= 1) return x;

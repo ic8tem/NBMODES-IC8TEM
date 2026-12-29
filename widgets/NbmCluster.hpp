@@ -8,6 +8,7 @@
 
 #include <QDateTime>
 #include <QElapsedTimer>
+#include <QHash>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -54,7 +55,11 @@ namespace nbm
     Q_OBJECT
   public:
     explicit ClusterClient (QObject * parent = nullptr);
+    // voce 792: con un nominativo diverso da prima un collegamento in corso si chiude e si rifa' con quello nuovo
     void setSettings (ClusterSettings const&);
+    // voce 792: la password e' del nominativo con cui e' stata salvata; per un altro nominativo qui non c'e' niente
+    void keepPassword (QString const& callsign, QString const& password);
+    QString keptPassword (QString const& callsign) const;
     ClusterSettings const& settings () const {return settings_;}
     void connectToCluster ();
     void disconnectFromCluster ();
@@ -66,6 +71,8 @@ namespace nbm
     // voce 506: mentre e' vero (trasmissione in corso) nessun nuovo tentativo e nessun ritorno al principale
     void setBusy (std::function<bool ()> busy) {busy_ = std::move (busy);}
     QString currentServer () const {return current_;}
+    // voce 807: l'ultimo collegamento e' finito perche' un altro programma usa lo stesso nominativo: riprovare non basta
+    bool nameClash () const {return nameClash_;}
     // riga di comando (es. "sh/dx 20"); secret = riga che risponde a un «password:» (voce 409: mai a schermo ne' in coda)
     void sendCommand (QString const& command, bool secret = false);
     bool expectsSecret () const {return secretNext_;}   // voce 409: il server ha appena chiesto una password
@@ -103,6 +110,7 @@ namespace nbm
     bool wanted_ {false};
     qint64 bannedUntilMs_ {0};  // 1/12: «banned for N seconds» / «login delayed for N secs» del server
     QString bannedServer_;      // voce 506: il blocco vale per il server che l'ha detto, non per la riserva
+    bool nameClash_ {false};
     int quickDrops_ {0};        // chiusure entro 20 s dopo il nominativo (altro programma con lo stesso nominativo?)
     // IC8TEM-Claude (22/12, voce 506): tentativi per server, silenzio, riserva (decisioni in NbmClusterRetry.hpp)
     bool haveBackup () const;
@@ -110,6 +118,11 @@ namespace nbm
     void openNext (bool backup);
     void noteAnswer (QString const& text, bool isSpot);
     bool bannedNow () const;
+    qint64 afterBan (QString const& server, qint64 waitMs) const;
+    void startRetry (bool backup, qint64 waitMs);
+    void changeCallsign ();
+    bool leaving_ {false};                // voce 792: collegamento del nominativo di prima, in chiusura
+    QHash<QString, QString> passwords_;   // voce 792: per nominativo, solo in memoria
     void sendQueued (QString const& command);
     void onSilence ();
     void checkMainLater ();

@@ -61,6 +61,7 @@ QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QDateTimeEdit, QTextEdit, QPlain
   background-color: @panel@; color: @fore@; border: 1px solid @pillborder@; border-radius: 4px;
   selection-background-color: @accent@; selection-color: @accentfore@; }
 QComboBox QAbstractItemView { background-color: @panel@; color: @fore@; }
+QHeaderView { background-color: @head@; }
 QHeaderView::section { background-color: @head@; color: @fore2@; border: 0; border-right: 1px solid @border@; padding: 3px 6px; }
 QPushButton { background-color: @pill@; color: @fore@; border: 1px solid @pillborder@; border-radius: 5px; padding: 3px 9px; }
 QPushButton:hover { border-color: @accent@; }

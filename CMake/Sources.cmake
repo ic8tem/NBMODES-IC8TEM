@@ -123,6 +123,7 @@ set (wsjt_qt_CXXSRCS
   logbook/AD1CCty.cpp
   logbook/WorkedBefore.cpp
   logbook/NbmOtherAdif.cpp   # IC8TEM-Claude (22/12, voce 560): ADIF di un altro programma per il «gia' lavorato»
+  logbook/NbmOtherAdifAppend.cpp   # voce 805: QSO nuovi aggiunti in fondo all'ADIF dell'altro programma
   logbook/Multiplier.cpp
   Network/NetworkAccessManager.cpp
   widgets/LazyFillComboBox.cpp
@@ -316,6 +317,8 @@ set (wsjtx_CXXSRCS
   widgets/NbmDxccOnline.cpp
   widgets/NbmLogWindow.cpp
   widgets/NbmLogBatchUpload.cpp
+  widgets/NbmLotwAuto.cpp   # voce 797: invio automatico a LoTW
+  widgets/NbmFullCopy.cpp   # voce 798: copia completa in un file
   widgets/NbmWhoHearsMe.cpp
   widgets/mainwindow_nbmnew.cpp
   widgets/mainwindow_nbmhot.cpp
@@ -402,6 +405,10 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v765.cpp   # voce 765: spot FT4 preso in FT8 (o il contrario)
   widgets/mainwindow_v768.cpp   # voce 768: Q65, chi mi chiama con «CQ: nessuno»; prova dei QSO in Q65
   widgets/mainwindow_v769.cpp   # voce 769: Q65, a QSO finito si vuotano le caselle del DX
+  widgets/mainwindow_v789.cpp   # voce 789: QSO di altri programmi via UDP, uscita ADIF con la somma
+  widgets/mainwindow_v810.cpp   # voce 810: paracadute, la radio che si sposta da sola
+  widgets/mainwindow_v805.cpp   # voce 805: i miei QSO nuovi anche nel log dell'altro programma
+  widgets/mainwindow_v796.cpp   # voci 796-798: token di Club Log, LoTW automatico, copia completa
   widgets/mainwindow_v770.cpp   # voce 770: Q65, dopo il QSO si torna al CQ (a scelta)
   widgets/mainwindow_v741.cpp   # voce 741: comandi portati nelle viste compatta, 1024 e JTDX
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo

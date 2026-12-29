@@ -3373,8 +3373,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65 एक अवधि में इतने डिकोड के बाद रुकता है (MSHV के «Max decoded signals» की तरह): धीमे कंप्यूटर पर डिकोडर समय पर खत्म होता है। सभी = कोई सीमा नहीं</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>किसी अन्य प्रोग्राम का ADIF भी उपयोग करें (केवल पढ़ें)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>किसी अन्य प्रोग्राम का ADIF भी उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>मेरे नए QSO वहाँ भी जोड़ें</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>NBMODES से किया गया हर नया QSO उस फ़ाइल (WSJT-X, JTDX या MSHV का लॉग) के अंत में भी जोड़ा जाता है। जो वहाँ पहले से है वह कभी नहीं बदला जाता, और पहले फ़ाइल की एक प्रति रखी जाती है। दूसरा प्रोग्राम पुनः आरंभ करने पर ये QSO दिखाता है।</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3409,6 +3417,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>जब FT4 डिकोड आपकी Tx अवधि शुरू होने के बाद आए। बिना चिह्न (डिफ़ॉल्ट): Tx अवधि के 1.8 s तक शुरू होता है, उसके बाद 15 s बाद की आपकी अगली Tx अवधि की प्रतीक्षा करता है। चिह्नित: Tx लगभग 2.3 s तक शुरू होता है (लंबे Tx विलंब पर थोड़ा कम)। संदेश की शुरुआत छूट जाती है: आपको अच्छी तरह सुनने वाला DX उसे फिर भी डिकोड कर सकता है, कमज़ोर शायद नहीं। इस तरह भेजा RR73 या 73 अगली Tx अवधि में पूरा दोहराया जाता है।</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>QSO अपने आप LoTW पर भेजें</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO पर TQSL हस्ताक्षर करता है और वे एक साथ भेजे जाते हैं, हर 30 मिनट में अधिकतम एक बार। विफल होने पर चेतावनी आती है और QSO कतार में रहते हैं</translation>
     </message>
 </context>
 <context>
@@ -3871,6 +3887,14 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ शंकास्पद पंक्ति: meteor scatter text मोड (बिना त्रुटि जाँच) में दो से कम कॉलसाइन वाली पंक्ति अक्सर noise होती है। केवल चिह्नित होती है, कभी हटाई नहीं जाती: उत्तर देने से पहले जाँचें।</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; एक लंबा कॉलसाइन है जो अभी पूरा नहीं सुना गया। आवृत्ति से यह नहीं कहा जा सकता कि वह कौन है।</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; शायद %1 है, जिसे %2 Hz पर %3 बजे पूरा सुना गया था। यह आवृत्ति से केवल एक संकेत है: इसका उपयोग कभी कॉल करने या लॉग करने के लिए नहीं होता।</translation>
     </message>
 </context>
 <context>
@@ -7047,6 +7071,208 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>sked की आवृत्ति MHz में, डॉप्लर NBMODES जोड़ता है (जैसे 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>प्रतीक्षारत प्रति हटाई नहीं जा सकती: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log टोकन…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log टोकन</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>सिस्टम कीचेन नहीं है: Club Log टोकन रखा नहीं जा सकता</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>clublog.org पर, Settings › API में टोकन बनाएँ और उसे यहाँ चिपकाएँ (यह cl_ से शुरू होता है)। यह ई-मेल, पासवर्ड और API कुंजी की जगह लेता है, और यही टोकन DXCC स्थिति के लिए भी उपयोग होता है।</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>एक टोकन पहले से सहेजा है। उसे हटाने और ई-मेल, पासवर्ड व API कुंजी पर लौटने के लिए बॉक्स खाली छोड़ें।</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>पहले की तरह ई-मेल, पासवर्ड और API कुंजी उपयोग करने के लिए बॉक्स खाली छोड़ें।</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log टोकन हटाया गया</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>यह Club Log टोकन जैसा नहीं लगता: इसे cl_ से शुरू होना चाहिए और इसमें रिक्त स्थान नहीं होने चाहिए।</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log टोकन सिस्टम कीचेन में सहेजा गया</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Log टोकन सहेजा नहीं जा सका</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: अपलोड विफल</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>LoTW पर स्वचालित अपलोड विफल रहा।</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>QSO अपने आप LoTW पर भेजें (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>एक फ़ाइल में पूरी प्रति…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>पूरी प्रति वापस रखें…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>पूरी प्रति</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>एक फ़ाइल में पूरी प्रति</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>पूरी प्रति वापस रखें</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>पूरी प्रति (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>पूरी प्रति वापस नहीं रखी गई: %1।
+
+सेटिंग और लॉग पहले वाले ही हैं।</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>पूरी प्रति की सेटिंग, लॉग और सूचियाँ वापस आ गई हैं (%1 फ़ाइलें)।
+
+प्रसारण से पहले सेटिंग में रेडियो, पोर्ट और साउंड कार्ड जाँचें: दूसरे PC पर इनके नाम अलग हो सकते हैं। पासवर्ड, कुंजियाँ और टोकन प्रति में नहीं हैं: उन्हें फिर से दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>केवल इसी PC पर मौजूद %1 QSO लॉग में रखे गए।</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>पहले वाली फ़ाइलें %1 में हैं</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>पूरी प्रति लिखी जा रही है…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>पूरी प्रति नहीं बनाई गई: %1।</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>पूरी प्रति तैयार है:
+%1
+
+दूसरे PC पर NBMODES इंस्टॉल करें, फिर फ़ाइल › पूरी प्रति वापस रखें।
+
+इसमें निजी डेटा है (कॉलसाइन, लोकेटर, संपर्क, लॉग, सेटिंग): इसे साझा न करें। पासवर्ड, कुंजियाँ और टोकन इसमें नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>कुछ QSO अभी ऑनलाइन लॉग में भेजे जाने की प्रतीक्षा में हैं: वे इसी PC पर रहते हैं, इसे छोड़ने से पहले उन्हें भेज लेने दें।</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>एक पूरी प्रति पहले से अगली शुरुआत की प्रतीक्षा में है। उसे भूलकर मौजूदा सेटिंग और लॉग रखें?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>पूरी प्रति जाँची जा रही है…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>यह फ़ाइल उपयोग नहीं हो सकती: %1।</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>%1 की पूरी प्रति (%2 फ़ाइलें) वापस रखें?
+
+इस PC की सेटिंग और सूचियाँ बदल दी जाएँगी। जो QSO केवल इस PC के लॉग में हैं वे रखे जाएँगे, और पहले वाली फ़ाइलें अपने अलग फ़ोल्डर में जाएँगी।
+
+NBMODES अब बंद होगा: इसे फिर खोलें और सब कुछ मिल जाएगा।</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>NBMODES बंद करें और वापस रखें</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>प्रति डेटा फ़ोल्डर में लिखी नहीं जा सकती: कुछ नहीं बदला।</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>तारांकन किसी भी अक्षर-समूह के बदले है: K1* उन सभी कॉलसाइन को छिपाता है जो K1 से शुरू होते हैं, *XYZ उन्हें जो XYZ पर खत्म होते हैं। कम से कम दो अक्षर या अंक चाहिए।</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: बहुत व्यापक, यह लगभग सभी को छिपा देगा। तारांकन के साथ कम से कम दो अक्षर या अंक लिखें।</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>यह PC साथ नहीं दे पा रहा: पिछले %2 पीरियड में से %1 में डिकोडिंग अगला पीरियड शुरू होने के बाद खत्म हुई, इसलिए आपका जवाब देर से जा सकता है। ऐसा होता रहे तो डिकोड मेनू में यह विकल्प बंद करें।</translation>
+    </message>
+    <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>पोर्ट %1 पर NBMODES खुद भेजता है: सेटिंग्स › रिपोर्टिंग में दूसरा चुनें</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>पोर्ट %1 दूसरा प्रोग्राम इस्तेमाल कर रहा है (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>%1 के साथ QSO लॉग में नहीं है: &quot;%2&quot; में लिखा नहीं जा सका</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>%1 के साथ QSO UDP से मिला और लॉग हुआ (%2 %3)</translation>
+    </message>
     <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>मोड के कमांड: Tx/Rx Hz, रिपोर्ट, F Tol, T/R, CQ</translation>
@@ -15738,6 +15964,14 @@ NBMODES लॉग में आयात किए गए: %3
         <translation>केवल इस सत्र के लिए (सहेजा नहीं)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>उपयोग में प्रोफ़ाइल का कॉलसाइन</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>कॉलसाइन के बाद की संख्या, जैसे %1 के लिए 2। केवल तब ज़रूरी है जब कोई दूसरा प्रोग्राम इस क्लस्टर पर यही कॉलसाइन उपयोग करता हो।</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
@@ -19868,6 +20102,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1; पीला रेखांकन केवल PSK Reporter से</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (आपको कौन सुन रहा है, PSK Reporter से)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>कनेक्ट नहीं है, NBMODES अपने आप फिर कोशिश करता है; तब तक पीला रेखांकन केवल PSK Reporter से आता है</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>पहले सर्वर पर दो विफल प्रयासों के बाद बैकअप उपयोग होता है। पहला सर्वर हर 15 मिनट पर फिर आज़माया जाता है, प्रसारण के दौरान कभी नहीं।</translation>
     </message>
@@ -21894,9 +22136,9 @@ HOT A %5° · HOT B %6° · offset %7° · elevation %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>PSK Reporter के अनुसार पिछले %2 मिनट में %1 पर आपको रिसीव करने वाले स्टेशन (%3 UTC पर अपडेट)।
-कॉलसाइन, dB में SNR, दूरी या देश, कितने मिनट पहले। ⧉ पूरी सूची खोलता है।</translation>
+कॉलसाइन, dB में SNR, दूरी या देश, दिगंश, कितने मिनट पहले। ⧉ पूरी सूची खोलता है।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22013,6 +22255,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>%1 पढ़ा नहीं जा सकता। NBMODES अपने लॉग के साथ चलता है और अपने आप फिर कोशिश करता है।</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 पूरे QSO पर समाप्त नहीं होती: वहाँ कुछ नहीं लिखा जाता।</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>%1 की प्रति नहीं बन सकी: वहाँ कुछ नहीं लिखा जाता।</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>%1 में अभी नहीं लिखा जा सकता।</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>आपके नए QSO NBMODES के लॉग में सुरक्षित हैं: वे बाद में उस फ़ाइल में जोड़े जाएँगे।</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22470,6 +22728,86 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Doppler (Hz)</source>
         <translation>डॉप्लर (Hz)</translation>
+    </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>वांछित स्टेशनों को Rx आवृत्ति विंडो में भी दिखाएँ (केवल प्रदर्शन)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>क्लिक: चालू; फिर क्लिक: बंद। राइट-क्लिक: SuperFox चालू या बंद।</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>नया अमेरिकी राज्य</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>केवल %1 में</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>रेडियो की आवृत्ति अपने आप बदल गई</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>रेडियो की आवृत्ति अपने आप बदल गई</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>रेडियो की आवृत्ति अपने आप %1 से %2 MHz हो गई।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>इसे SDR का ड्राइवर बदल रहा था। NBMODES ने प्रसारण रोक दिया है, अब SDR को नहीं बदलता और रेडियो को %1 MHz पर वापस ला रहा है। यदि दूसरा चैनल मौन रहे, तो दोहरा श्रवण बंद करें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>इसे SDR का ड्राइवर बदल रहा था। NBMODES ने प्रसारण रोक दिया है और अब SDR को नहीं बदलता।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES ने यह नहीं माँगा था और प्रसारण रोक दिया है। जाँचें कि कोई दूसरा प्रोग्राम रेडियो को नियंत्रित तो नहीं कर रहा।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>support पैकेज यहाँ सहेजा जा रहा है:
+%1
+«रिपोर्ट करें…» IC8TEM के लिए ई-मेल खोलता है: पैकेज संलग्न करें और भेजें।</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>रिपोर्ट करें…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>मुझे फिर न रोकें</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>NBMODES बंद होने तक</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>यह फ़ाइल संलग्न करें: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>कोई ई-मेल प्रोग्राम नहीं: पैकेज ic8tem@gmail.com पर भेजें</translation>
     </message>
 </context>
 <context>
@@ -24093,6 +24431,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC की LoTW पर पुष्टि नहीं</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>नया अमेरिकी राज्य %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>नया ग्रिड %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>बैंड पर नया अमेरिकी राज्य: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>मेरी सूची में: %1</translation>
     </message>
 </context>
 <context>
@@ -30308,6 +30662,34 @@ The damaged file is kept as:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>जो तेज़ होता जा रहा है उसे छोटा बोनस, कमज़ोर होते को दंड (SNR रुझान)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>अमेरिकी राज्य</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>ग्रिड</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>कभी काम नहीं किया</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>केवल ये (खाली = सभी)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>पहचाना नहीं गया: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>राज्य लोकेटर से लिया जाता है, जैसे लॉग में। यदि ग्रिड एक से अधिक राज्यों में है, तो इस कारण से स्टेशन को नहीं बुलाया जाता।</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>इन्हें अल्पविराम से अलग करें। यहाँ कुछ लिखा हो तो केवल इन राज्यों या ग्रिडों के स्टेशन बुलाए जाते हैं; प्राथमिकता कतार और मुझे बुलाने वाले नहीं बदलते।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31071,6 +31453,22 @@ PTT CAT के माध्यम से जाता है।</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL त्रुटि %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>फ़ाइल स्वीकार हुई, Club Log इसे कुछ मिनटों में संसाधित करेगा</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>वही QSO पिछले कुछ दिनों में पहले ही भेजे जा चुके हैं</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>बहुत अधिक अपलोड: %1 मिनट रुकें और फिर प्रयास करें</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>कॉलसाइन नहीं है</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31118,6 +31516,18 @@ PTT CAT के माध्यम से जाता है।</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log ने %1 के QSO अस्वीकृत किए: जाँचें कि कॉलसाइन आपके खाते में है, या credentials (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>सेटिंग में आपका कॉलसाइन नहीं है</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>टोकन अस्वीकृत, ई-मेल और पासवर्ड उपयोग हो रहे हैं: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>यह «Test mode» टोकन है, कुछ दर्ज नहीं होता: एक सामान्य टोकन बनाएँ</translation>
     </message>
 </context>
 <context>
@@ -36307,8 +36717,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Multi Answer कार्ड दिखाता या छिपाता है। Multi Answer चालू या बंद वैसा ही रहता है।</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>worked before के लिए दूसरे प्रोग्राम का लॉग उपयोग करता है: फ़ाइल केवल पढ़ी जाती है, कुछ कॉपी नहीं होता।</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>worked before के लिए दूसरे प्रोग्राम का लॉग उपयोग करता है।</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36329,6 +36739,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>हर विमान के गुज़रने पर सिग्नल कितनी तेज़ी से खिसकता है और Q65 को कितना Max Drift चाहिए।</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Club Log में आपका बनाया टोकन: यह ई-मेल, पासवर्ड और API कुंजी की जगह लेता है।</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL QSO पर हस्ताक्षर कर उन्हें एक साथ LoTW पर भेजता है, हर 30 मिनट में अधिकतम एक बार। विफल होने पर चेतावनी।</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>सेटिंग, लॉग और सूचियाँ एक फ़ाइल में रखता है, दूसरे PC पर ले जाने के लिए। पासवर्ड शामिल नहीं होते।</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>अगली शुरुआत पर पूरी प्रति से सेटिंग, लॉग और सूचियाँ वापस रखता है।</translation>
     </message>
 </context>
 <context>
@@ -38204,6 +38630,30 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>इन्हें QRZ, Club Log, Cloudlog और eQSL पर भी भेजें</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;केवल उन सेवाओं पर जो आपने अपने QSO के लिए चालू की हैं। अगर QSO करने वाला प्रोग्राम उन्हें पहले से भेजता है तो इसे बंद रखें, नहीं तो वे दो बार पहुँचेंगे।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>दूसरे प्रोग्राम यहाँ जो QSO भेजें उन्हें लॉग करें, पोर्ट</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;दूसरा प्रोग्राम अपने QSO इस पोर्ट पर भेजता है, सादे ADIF में या WSJT-X के «logged ADIF» संदेश से: वे लॉग में जाते हैं और पहले से किए गए माने जाते हैं। जो QSO लॉग में पहले से है वह दो बार नहीं लिखा जाता।&lt;/p&gt;&lt;p&gt;ADIF आउटपुट का पोर्ट (आमतौर पर 2333) इस्तेमाल न करें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>नेटवर्क के दूसरे PC से भी</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>इन्हें मेरे QSO के साथ ADIF आउटपुट (UDP) पर भी भेजें</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>मेन्यू प्रविष्टियाँ एक पंक्ति में (यदि जगह हो)</translation>
@@ -41121,6 +41571,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 आयात करें: इसके QSO एक बार NBMODES लॉग में कॉपी होते हैं, बिना दोहराव के।</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>आपके नए QSO इस फ़ाइल के अंत में भी जोड़े जाते हैं।</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>यह प्रश्न एक ही बार पूछा जाता है। फिर यह फ़ाइल › लॉग और सेटिंग्स › लॉग और LoTW में मिलता है।</translation>
     </message>
@@ -41167,6 +41621,88 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>In use now.</source>
         <translation>अभी उपयोग में।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>TQSL की station location नहीं है</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL ने प्रमाणपत्र की तारीखों से बाहर के QSO छोड़ दिए: %1। वे %2 में रखे हैं: प्रमाणपत्र नवीनीकरण के बाद उन्हें हाथ से भेजें।</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL 5 मिनट में पूरा नहीं हुआ: शायद प्रमाणपत्र पासवर्ड माँग रहा है</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>%1 का QSO LoTW पर नहीं भेजा गया: TQSL की station location %2 के लिए है</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL नहीं मिला</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>अस्थायी फ़ाइल लिखी नहीं जा सकती</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL त्रुटि %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO पर हस्ताक्षर कर LoTW पर भेजे गए</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL ने कुछ QSO छोड़ दिए (पहले ही भेजे गए, या प्रमाणपत्र की तारीखों से बाहर)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1। QSO कतार में रहते हैं और NBMODES अपने आप फिर प्रयास करता है।</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1। QSO कतार में रहते हैं: विकल्प बंद करके फिर चालू करने पर या अगली शुरुआत पर वे दोबारा भेजे जाएँगे।</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>सेटिंग फ़ाइल पढ़ी नहीं जा सकती</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 पढ़ा नहीं जा सकता</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>फ़ाइल लिखी नहीं जा सकती</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>यह NBMODES की बनाई पूरी प्रति नहीं है, या यह क्षतिग्रस्त है</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>फ़ाइल पढ़ी नहीं जा सकती</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 की प्रति नहीं बन सकती</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 लिखा नहीं जा सकता</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>सेटिंग लिखी नहीं जा सकतीं</translation>
     </message>
 </context>
 </TS>

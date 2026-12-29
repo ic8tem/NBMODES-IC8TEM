@@ -1,0 +1,70 @@
+<h1>A lighter NBMODES: less CPU, GPU and RAM</h1>
+<p><em>29 December 2026</em></p>
+<p>NBMODES-IC8TEM has to run well on a PC with Windows 7, 4 GB of RAM and a 2-core processor too. So with every version I look for useless work to remove, measuring before and after. This is what changed from 1.9.0 to 1.17.0.</p>
+<p>There is one rule: <strong>never lose decodes to save resources</strong>. Where a few lines are lost, the table says so.</p>
+<h2>CPU: do each calculation once</h2>
+<p>The meteor scatter display kept repeating calculations it had already done and redrew the whole panel. It now computes the columns once and draws only the new strip. In JT6M the MSK144 decoder, which was of no use there, no longer runs in the background.</p>
+<p>In 1.13.0 I removed repeated calculations and useless copies from the MSHV engine: on 40 FT8 recordings it finds the same 916 lines with 31% less CPU.</p>
+<p>In 1.17.0 the MSHV engine gets ready without freezing the window: before, at the first late decode, it stayed blocked for 0.4 seconds. FT8 and FT4 error correction does fewer calculations too, with the same lines.</p>
+<table>
+<tr><th>Version</th><th>What</th><th>Before → after</th></tr>
+<tr><td>1.9.0</td><td>MSK144 idle with the MS display</td><td>20.8 → 7.9% of one core</td></tr>
+<tr><td>1.9.0</td><td>JT6M with real audio</td><td>111 → 9.7% of one core</td></tr>
+<tr><td>1.10.0</td><td>Window idle</td><td>1.9 → 1.65% of one core</td></tr>
+<tr><td>1.10.0</td><td>Window in FT8 with audio</td><td>8.3 → 8.0% of one core</td></tr>
+<tr><td>1.11.0</td><td>Start-up with a CALL3.TXT of 1.3 million lines</td><td>18.4 → 5.2 s of CPU</td></tr>
+<tr><td>1.12.0</td><td>Decoder files, rewritten only when they change</td><td>−88% of the time</td></tr>
+<tr><td>1.12.0</td><td>Decoder timer</td><td>−93% per call</td></tr>
+<tr><td>1.13.0</td><td>MSHV engine in FT8, same lines found</td><td>55.0 → 38.2 s (−31%)</td></tr>
+<tr><td>1.13.0</td><td>Decodium turned off by itself when it adds nothing (removed in 1.14.0)</td><td>−95% of its time, 0.2% of lines lost</td></tr>
+<tr><td>1.13.0</td><td>New line with a full Band Activity panel</td><td>8.8 → 0.9 ms</td></tr>
+<tr><td>1.13.0</td><td>Program start-up</td><td>20.4 → 15.6 s of CPU</td></tr>
+<tr><td>1.14.0</td><td>FT8 decoder with 2 threads, same lines found</td><td>4.78 → 1.88 s (−61%)</td></tr>
+<tr><td>1.17.0</td><td>Preparing the MSHV engine, with the window frozen</td><td>405 → 9 ms</td></tr>
+<tr><td>1.17.0</td><td>MSHV engine in FT8, same lines found</td><td>−3.7% CPU</td></tr>
+<tr><td>1.17.0</td><td>FT8 decoder with one thread, same lines found</td><td>−1.4% CPU</td></tr>
+</table>
+<h2>GPU: use it only when it helps</h2>
+<p>The graphics card is used for the waterfall, not for decoding. On PCs with little memory it costs more than it gives, so there the processor draws the waterfall. That drawing is lighter too: when you move the mouse, only the lines that change are redrawn.</p>
+<p>Since 1.17.0, when the processor draws the waterfall, each new line costs half as much: no new image is prepared for every line, and only the marks that are there get redrawn.</p>
+<table>
+<tr><th>Version</th><th>What</th><th>Before → after</th></tr>
+<tr><td>1.9.0</td><td>Below 6 GB of RAM the processor draws the waterfall</td><td>the graphics card is no longer needed</td></tr>
+<tr><td>1.11.0</td><td>Graphics card detected at start-up</td><td>0.7-0.9 s → 12-14 ms</td></tr>
+<tr><td>1.11.0</td><td>Graphics driver that leaks memory (case study)</td><td>the processor takes over the waterfall by itself</td></tr>
+<tr><td>1.12.0</td><td>Mouse over a waterfall drawn by the processor</td><td>about 1.5 → 0.04 ms (−97%)</td></tr>
+<tr><td>1.13.0</td><td>Full redraw of the waterfall</td><td>440-960 → 63 ms</td></tr>
+<tr><td>1.17.0</td><td>New line of a waterfall drawn by the processor</td><td>1.00 → 0.48 ms (−52%)</td></tr>
+</table>
+<p><strong>Case study.</strong> Windows PC with a 4-core processor, 8 GB of RAM and Intel UHD Graphics, running FT8. With the waterfall drawn by the graphics card, the driver leaked about 35 MB of memory per period, up to 5.8 GB committed. The same drawing stays stable on a PC with Intel HD 630. Since 1.11.0 NBMODES measures how fast memory grows: if it grows too fast, the processor takes over the waterfall and, in Automatic, NBMODES remembers it for 7 days.</p>
+<h2>RAM: ask for it only when needed</h2>
+<p>At start-up the program prepared room for half an hour of audio, even in FT8, where a period lasts 15 seconds. On Windows that room is now only reserved, and it is taken piece by piece when audio really arrives.</p>
+<p>The callsigns of the late decode pass are kept in a compact form. Station information reads a small index of the log instead of keeping the whole log in memory.</p>
+<p>In 1.17.0 the late-pass decoder reserves only the memory for the period it has to read, and the MSHV engine creates the copies of the audio only when it uses more threads.</p>
+<table>
+<tr><th>Version</th><th>What</th><th>Before → after</th></tr>
+<tr><td>1.9.0</td><td>MSK144 and JT6M</td><td>about −63 MB</td></tr>
+<tr><td>1.10.0</td><td>Callsigns of the late decode pass</td><td>about −120 MB</td></tr>
+<tr><td>1.10.0</td><td>Callsign information with 50,000 QSOs</td><td>26 → less than 1 MB</td></tr>
+<tr><td>1.11.0</td><td>Window in FT8 (committed)</td><td>336 → 257 MB</td></tr>
+<tr><td>1.11.0</td><td>Lines in the panels on 4 GB PCs</td><td>5000 → 2000 lines</td></tr>
+<tr><td>1.13.0</td><td>Decoder waiting (committed)</td><td>139 → 47 MB</td></tr>
+<tr><td>1.13.0</td><td>Decoder working in FT8 (committed)</td><td>257 → 163 MB</td></tr>
+<tr><td>1.13.0</td><td>Window after the first TX (committed)</td><td>221.7 → 170.4 MB</td></tr>
+<tr><td>1.13.0</td><td>CALL3.TXT update, peak</td><td>611 → 187 MB</td></tr>
+<tr><td>1.17.0</td><td>Late-pass decoder in FT8 (committed)</td><td>101 → 60 MB</td></tr>
+<tr><td>1.17.0</td><td>MSHV engine in FT8 (committed)</td><td>166 → 158 MB</td></tr>
+</table>
+<h2>How to read the figures</h2>
+<ul>
+<li><strong>In 1.17.0 the single part gains, not the total.</strong> The whole program, on 20 FT8 periods read from files, runs as before: 33 s of decoding and 139 MB committed by the window, with the same 479 lines. The gains in the table are for the waterfall and the late pass, measured on their own.</li>
+<li><strong>The rows do not add up.</strong> Each one is a separate test, in different conditions.</li>
+<li><strong>Committed memory</strong> is what the system reserves for the program. Where the table says "committed", the RAM actually in use stayed almost the same.</li>
+<li><strong>Test PC.</strong> Measured on an Intel i7-7700, often limited to 2 cores and busy with other work: the ratio between before and after matters, not the number itself. They have not yet been repeated on a real Windows 7 PC with 4 GB.</li>
+<li><strong>One extra cost.</strong> Since 1.11.0 decoding goes up to 4000 Hz, with about 11% more CPU in FT8. If the PC cannot keep up, NBMODES goes back to 3000 Hz by itself.</li>
+<li><strong>Decodium</strong>: no longer used in FT8 and FT4 since 1.14.0.</li>
+</ul>
+<h2>Try it on your PC</h2>
+<p>If you run NBMODES on an old PC, your figures are worth more than mine. Look at <strong>Help › Resources (RAM and CPU)</strong> and tell me your processor, RAM and operating system at <a href="mailto:ic8tem@gmail.com">ic8tem@gmail.com</a>.</p>
+<p>The full table is also on <a href="https://github.com/ic8tem/NBMODES-IC8TEM/blob/collaudo/docs/OPTIMIZATIONS.md">GitHub</a>. NBMODES-IC8TEM is a modified version of WSJT-X 3.3, not the official WSJT-X.</p>
+<p>73 de IC8TEM</p>

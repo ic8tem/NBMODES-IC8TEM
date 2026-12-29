@@ -3,7 +3,7 @@
 // tardiva FT8 di MSHV (DecoderMs, modo 11), come nbm::MshvEngine nell'app: sotto-decoder pigri, un periodo intero
 // a 12000 Hz per file. Serve a confrontare le righe prima e dopo un cambio del decoder (devono essere identiche) e a
 // misurare tempo e page fault per periodo.
-// Uso: nbm_ft8_late_bench file1.wav file2.wav ...
+// Uso: nbm_ft8_late_bench [--ft4] file1.wav file2.wav ...   (--ft4: voce 809, modo 13)
 // Righe: L<TAB>file<TAB>colonne di MSHV separate da |
 //        T<TAB>file<TAB>ms del periodo<TAB>page fault del periodo
 //        S<TAB>periodi<TAB>righe<TAB>ms in tutto<TAB>page fault in tutto<TAB>picco del working set (MB)
@@ -22,6 +22,8 @@
 #ifdef _WIN32
 #include <windows.h>
 #include <psapi.h>
+#else
+#include <sys/resource.h>   // voce 809: anche sul Mac
 #endif
 
 namespace
@@ -60,6 +62,17 @@ namespace
         m.faults = c.PageFaultCount;
         m.peakMB = c.PeakWorkingSetSize / 1048576.0;
       }
+#else
+    struct rusage u {};
+    if (!getrusage (RUSAGE_SELF, &u))
+      {
+        m.faults = u.ru_minflt + u.ru_majflt;
+#ifdef __APPLE__
+        m.peakMB = u.ru_maxrss / 1048576.0;   // byte sul Mac, kB su Linux
+#else
+        m.peakMB = u.ru_maxrss / 1024.0;
+#endif
+      }
 #endif
     return m;
   }
@@ -68,10 +81,11 @@ namespace
 int main (int argc, char ** argv)
 {
   QCoreApplication app (argc, argv);
-  if (argc < 2) {std::fprintf (stderr, "uso: nbm_ft8_late_bench file.wav ...\n"); return 2;}
+  bool const ft4 = argc > 1 && !std::strcmp (argv[1], "--ft4");
+  if (argc < 2 + ft4) {std::fprintf (stderr, "uso: nbm_ft8_late_bench [--ft4] file.wav ...\n"); return 2;}
   DecoderMs::nbm_lazy_subdecoders = true;   // come nbm::MshvEngine::ensure
   auto * d = new DecoderMs {""};
-  d->setMode (11);   // FT8 di MSHV, come MshvEngine::setMode ("FT8")
+  d->setMode (ft4 ? 13 : 11);   // FT4 o FT8 di MSHV, come MshvEngine::setMode
   QStringList lines;
   QObject::connect (d, &DecoderMs::EmitDecodetText, &app, [&] (QStringList l, bool, bool) {
       if (l.size () < 5 || l.value (4).trimmed ().isEmpty ()) return;
@@ -80,10 +94,10 @@ int main (int argc, char ** argv)
     }, Qt::QueuedConnection);
   int periods = 0, total = 0;
   qint64 msAll = 0, pfAll = 0;
-  for (int a = 1; a < argc; ++a)
+  for (int a = 1 + ft4; a < argc; ++a)
     {
       auto x = readWav (argv[a]);
-      if (x.size () < 12000 * 6) continue;
+      if (x.size () < size_t (12000 * (ft4 ? 4 : 6))) continue;
       std::vector<int> raw (x.begin (), x.end ());
       lines.clear ();
       QString const utc = QString::asprintf ("%06d", 120000 + a * 15);   // un periodo diverso per file

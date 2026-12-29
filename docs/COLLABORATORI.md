@@ -10,7 +10,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 
 | Nominativo | Nome | Ruolo | Voci |
 |---|---|---|---|
-| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore | 156, 405 |
+| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore, cambio di banda con la ExtIO dell'IC-7610 | 156, 405, 806 |
 | IK7FPV | Giuseppe | prove delle versioni di collaudo | — |
 | IW2DNI | Johan | prove con SunSDR e TCI, sorgente SDR TCI | 381 |
 | IZ7NLJ | Fabio | vista JTDX su schermi piccoli, grafica, colori delle decodifiche | 98, 335 |
@@ -20,17 +20,17 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | Nominativo | Nome | Ruolo | Voci |
 |---|---|---|---|
 | IU2SLB | Davide | prove delle versioni di collaudo | — |
-| DK5EW | Erwin | richieste per MSHV, prove, registro della 1.11.0 (voce 538: MA ferma dopo il QSO, RIG failure con IC-9700) | — |
+| DK5EW | Erwin | richieste per MSHV, prove, registro della 1.11.0 (voce 538: MA ferma dopo il QSO, RIG failure con IC-9700); rotella sulla frequenza che saltava avanti e indietro | 802 |
 | IW1DQS | Davide | righe dei pannelli, invio UDP al log (EasyLog), cambio profilo in compatta, evidenziazione di nominativi e locatori, chiamanti in rosso | 109, 300, 440-442 |
-| IU1TKT | Tamara | righe dei pannelli | 109 |
+| IU1TKT | Tamara | righe dei pannelli | 109, 801 |
 | IZ0JNY | Ivan | guadagno di ricezione col TCI, ExpertSDR in TCI, rotori e amplificatore in una finestra, schede delle Impostazioni tagliate | 91, 428, 429 |
 | IU6PPX | Cristian | prove delle versioni di collaudo; registro con l'FTDX-10 e il CAT muto, col nominativo del suo club IQ6TC (4/12, «Cerca CAT») | — |
 | IT9FTP | Giuseppe | QO-100 con up-converter, split libero, log del satellite | 300, 432 |
 | IZ8DSX | Luigi | registro con l'IC-9700 in split (12/12) | — |
 | IU5HIU | Simona | **prove e programmi su Linux**, parametri da riga di comando | 147 |
-| IC8FAX | Giacobbe | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12) | 415 |
+| IC8FAX | Giacobbe | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12), DX cluster col nominativo del profilo | 415, 792 |
 | IU8RYQ | Claudio | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
-| IU1DOF | Mario | registro sul motore sensibile e sul doppio NB | — |
+| IU1DOF | Mario | registro sul motore sensibile e sul doppio NB, «Chi mi riceve» in tabella | 808 |
 | IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
 | IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
 | IK5AEQ | Luca | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
@@ -42,7 +42,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio; RS-44 in FT4: campi del satellite già compilati nel log (frequenze TX e RX, nome e modo SAT) | 450, 660 |
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
 | IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
-| IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande; chiusure improvvise su macOS 10.15 con l'FTDX-3000 (registro vuoto nella segnalazione, ALLCALL7 non trovato) | 479, 481, 543 |
+| IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande; chiusure improvvise su macOS 10.15 con l'FTDX-3000 (registro vuoto nella segnalazione, ALLCALL7 non trovato); avviso DM4X poco chiaro | 479, 481, 543, 807 |
 | IU8MHG | Gianni | prove delle versioni di collaudo; segnalazione e registro verboso: spettro e decodifica fermi sotto 500 Hz dopo l'import da WSJT-X | 483 |
 | IK2JUG | Stefano | server TCI per gli altri programmi con parametri cambiabili (porta, indirizzo, audio, CAT) | 525 |
 | IT9SVJ | Salvo | audio TX che cala in FT8 (guardia ALC); barra dei secondi con conto alla rovescia in tutte le viste; pulsanti più stretti; linguetta CPU LOAD | 527, 530, 531 |
@@ -53,7 +53,10 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ1KGY | Carlo | prova del CAT: «Test CAT» lento rispetto ad altri programmi, prova PTT riuscita | 556 |
 | I5MZY | Massimo | riflessione sugli aerei (aircraft scatter) in 2 QSO, con il segnale passato da -21 a -15 quando NBMODES segnalava l'aereo sulla tratta; MSK144 su un PC con Q8200 e Windows 7 a 64 bit, dove gira bene; con Windows a 32 bit non andava bene | 556 |
 | CE3SX | Felipe | pulsante «Pulisci DX» in tutte le viste, pillole delle bande tolte che restavano (QO-100), linee e ora della cascata a scelta, Tx1 saltato che tornava dopo Esc | 655-658 |
-| IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione | 782 |
+| IK6BFH | Paolino | elenco di chi ci riceve in tabella, con distanza, puntamento e livello di ricezione; azimut anche nel riquadro piccolo | 782, 808 |
+| IK4ICZ | — | cambio del modo accanto alla banda nella vista JTDX; Ricercati in grassetto e copiati in Frequenza RX | 793, 794 |
+| DD0VF | Steffen | filtro dei paesi: dopo il QSO si vedevano le stazioni escluse che chiamavano il DX appena lavorato | 803 |
+| IZ8ESX | Davide | Caccia W&P+ su stati USA e quadrati nuovi, con l'elenco di quelli cercati | 804 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

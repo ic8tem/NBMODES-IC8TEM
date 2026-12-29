@@ -12,14 +12,19 @@
 
 #include <QBoxLayout>
 #include <QDir>
+#include <QEvent>
 #include <QFile>
 #include <QMenu>
 #include <QMenuBar>
 #include <QStandardPaths>
+#include <QPushButton>
 #include <QTimer>
+#include <functional>
 #include <QToolButton>
 
 extern qint32 g_iptt;
+
+extern bool not_erase;   // mainwindow.cpp: la decodifica in corso non cancella le righe
 
 namespace
 {
@@ -37,6 +42,21 @@ bool MainWindow::nbmDxpedOtherActivity () const
 {
   auto const op = m_config.special_op_id ();
   return op != SpecOp::NONE && op != SpecOp::FOX && op != SpecOp::HOUND;
+}
+
+namespace
+{
+  // la barra blu si mostra e si nasconde da piu' strade (cambio di modo, di vista, «Menu'»): la coppia giusta si sceglie dopo
+  struct BarWatch final : QObject
+  {
+    std::function<void ()> changed;
+    BarWatch (QObject * bar, std::function<void ()> f) : QObject {bar}, changed {std::move (f)} {bar->installEventFilter (this);}
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      if (e->type () == QEvent::ShowToParent || e->type () == QEvent::HideToParent) QTimer::singleShot (0, this, changed);
+      return false;
+    }
+  };
 }
 
 void MainWindow::nbmDxpedSetup ()
@@ -92,14 +112,20 @@ void MainWindow::nbmDxpedPlaceButtons (QWidget * header, QWidget * compactBar, Q
     if (auto * l = qobject_cast<QBoxLayout *> (header->layout ()))
       {
         m_nbmDxpedHeaderBtn = make ("nbmDxpedHeader", header);
-        // largo sempre quanto la scritta piu' lunga in grassetto: l'angolo della barra dei menu non si ridispone da solo
-        // e «SuperHound» tagliava «Apri display MS»
-        QFont bold = m_nbmDxpedHeaderBtn->font ();
-        bold.setBold (true);
-        m_nbmDxpedHeaderBtn->setMinimumWidth (QFontMetrics {bold}.horizontalAdvance (QStringLiteral ("SuperHound")) + 40);
+        // la larghezza (quella di «SuperHound», che se no tagliava «Apri display MS») la mette nbm::dxped::setHeaderChoice
         // voce 478: dopo la pillola del profilo e le tendine Modo e Banda (IC8TEM: «prima di Fox/Hound»)
         auto * const tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
         l->insertWidget (tb ? tb->headerFirstButtonIndex () : 0, m_nbmDxpedHeaderBtn);
+        // voce 801: H e SH subito prima; se la barra e' piena cede il pulsante Fox/Hound, che si accorcia in «Fox»
+        m_nbmDxpedHeaderPair = nbmDxpedMakePair (header, "nbmDxpedPairHeader");
+        l->insertWidget (l->indexOf (m_nbmDxpedHeaderBtn), m_nbmDxpedHeaderPair);
+        if (tb)
+          tb->setDxpedButton (m_nbmDxpedHeaderBtn
+                              , [this] (bool small) {return m_nbmDxpedHeaderBtn ? nbm::dxped::headerWidth (m_nbmDxpedHeaderBtn, small) : 0;}
+                              , [this] (bool small) {
+                                  m_nbmDxpedShort = small;
+                                  nbm::dxped::setHeaderChoice (m_nbmDxpedHeaderBtn, nbmDxpedCurrent (), small);
+                                });
       }
   if (compactBar)
     if (auto * l = qobject_cast<QBoxLayout *> (compactBar->layout ()))
@@ -111,6 +137,82 @@ void MainWindow::nbmDxpedPlaceButtons (QWidget * header, QWidget * compactBar, Q
         m_nbmDxpedBarBtn->hide ();
       }
   nbmDxpedSync ();
+  new BarWatch {menuBar (), [this] {if (!m_closing) nbmDxpedPairsPlace ();}};
+  nbmDxpedPairsPlace ();
+}
+
+// IC8TEM-Claude (28/12, voce 801, IU1TKT; IC8TEM: «il pulsante hound e super hound sempre visibile in tutte le GUI»): H si
+// vedeva solo nella vista JTDX e il SuperHound si prendeva solo dal menu o col tasto destro. Il clic e' una scelta del menu
+// (nbmDxpedRequest: stesse domande, mai durante la TX)
+QWidget * MainWindow::nbmDxpedMakePair (QWidget * parent, char const * name)
+{
+  // al giro dopo: il cambio puo' rifare la vista, e con lei il pulsante che sta mandando il segnale
+  auto * pair = new nbm::dxped::Pair {parent
+      , [this] (Choice c) {QTimer::singleShot (0, this, [this, c] {nbmDxpedRequest (c);});}
+      , [this] {QTimer::singleShot (0, this, [this] {nbmDxpedRightClick ();});}};
+  pair->setObjectName (QString::fromLatin1 (name));
+  QString const how = '\n' + tr ("Click: on; click again: off. Right-click: SuperFox on or off.")
+    + '\n' + tr ("Only in FT8 (switches to FT8). Turns Enable Tx off.");
+  pair->hound ()->setToolTip (QStringLiteral ("Hound: ") + tr ("I call a DXpedition that uses Fox mode") + how);
+  pair->superHound ()->setToolTip (QStringLiteral ("SuperHound: ") + tr ("I call a DXpedition that uses the SuperFox waveform") + how);
+  m_nbmDxpedPairs.removeAll (QPointer<QWidget> {});   // quelle della vista JTDX di prima
+  m_nbmDxpedPairs << pair;
+  nbmDxpedPairsSync ();
+  return pair;
+}
+
+void MainWindow::nbmDxpedPairsSync ()
+{
+  if (m_nbmDxpedPairs.isEmpty ()) return;
+  auto const current = nbmDxpedCurrent ();
+  // grigi quando lo e' il pulsante H di sempre (TX in corso, modo bloccato: updateModeControlLock)
+  bool const enabled = ui->houndButton->isEnabledTo (ui->houndButton->parentWidget ());
+  bool const colour = !m_config.button_coloring_disabled ();
+  for (auto const& p : m_nbmDxpedPairs)
+    if (p) static_cast<nbm::dxped::Pair *> (p.data ())->setState (current, enabled, colour);
+}
+
+// La coppia della JTDX si vede con la sua griglia. Le altre due: nella barra blu (tranne che nella JTDX) e nella riga dei
+// secondi, che c'e' con la fascia (compatta, 1024, MSHV) e, senza la barra dei secondi, quando la barra blu non si vede: «Menu'»
+// senza spunta, o i menu del Mac fuori dalla finestra. Vale in ogni modo, anche in WSPR, dove la scheda dei comandi sparisce
+void MainWindow::nbmDxpedPairsPlace ()
+{
+  auto * row = findChild<QWidget *> (QStringLiteral ("nbmPeriodRowTop"));
+  auto * per = findChild<QWidget *> (QStringLiteral ("nbmPeriodBarTop"));
+  auto * strip = findChild<QWidget *> (QStringLiteral ("nbmCompactBar"));
+  bool const jtdx = nbmJtdxViewOn ();
+  bool const compact = strip && !strip->isHidden ();
+  bool const header = !menuBar ()->isHidden () && !menuBar ()->isNativeMenuBar ();
+  if (m_nbmDxpedHeaderPair && m_nbmDxpedHeaderPair->isHidden () != jtdx)
+    {
+      m_nbmDxpedHeaderPair->setVisible (!jtdx);
+      if (auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) tb->refitHeader ();
+    }
+  if (!row || !per) return;
+  if (per->isHidden () == compact) per->setVisible (compact);
+  bool const want = compact || (!jtdx && !header);
+  // 29/12, foto di notte: con «Menu'» spuntata la barra blu torna anche in compatta, 1024 e MSHV, con la sua coppia: una basta
+  if (auto * top = row->findChild<QWidget *> (QStringLiteral ("nbmDxpedPairTop")))
+    if (top->isHidden () == (jtdx || !header)) top->setVisible (jtdx || !header);
+  if (row->isHidden () == want) row->setVisible (want);
+}
+
+// il tasto destro sul pulsante H (era in mousePressEvent, che lo chiama ancora per il pulsante di WSJT-X)
+void MainWindow::nbmDxpedRightClick ()
+{
+  not_erase = true;         // prevent erasing the decodedTextBrowser
+  QTimer::singleShot (250, this, [this] {not_erase = false;});
+  // IC8TEM-Claude (16/12, voce 402): con Hound o Fox accesi e' un cambio di scelta come dal menu (stesse domande,
+  // mai durante la TX); spenti, come prima: si cambia la casella SuperFox e si va in FT8
+  auto const choice = nbmDxpedCurrent ();
+  bool const sf = m_config.superFox ();
+  if (nbm::dxped::isHound (choice)) nbmDxpedRequest (sf ? Choice::Hound : Choice::SuperHound);
+  else if (nbm::dxped::isFox (choice)) nbmDxpedRequest (sf ? Choice::Fox : Choice::SuperFox);
+  else if (!m_transmitting && !m_tune)
+    {
+      m_config.toggle_SF ();
+      set_mode ("FT8", ModeEntry::RetunePolicy::Preserve);
+    }
 }
 
 void MainWindow::nbmDxpedSync ()
@@ -163,8 +265,9 @@ void MainWindow::nbmDxpedSync ()
       else m_settings->setValue ("NBM/MultiAnswer/On", m_nbmMaOn);
     }
   nbm::dxped::setMenuChoice (m_nbmDxpedMenu, current, other);
-  nbm::dxped::setButtonChoice (m_nbmDxpedHeaderBtn, current, false);
+  nbm::dxped::setHeaderChoice (m_nbmDxpedHeaderBtn, current, m_nbmDxpedShort);
   nbm::dxped::setButtonChoice (m_nbmDxpedBarBtn, current, true);
+  nbmDxpedPairsSync ();   // voce 801
   if (changed)
     {
       LOG_INFO ("Fox/Hound: " << (current == Choice::Off ? std::string {"spento"}
@@ -371,11 +474,18 @@ void MainWindow::nbmDxpedDemo ()
         if (a->property ("nbmDxped").isValid () && a->isChecked ()) checked << a->property ("nbmDxped").toString ();
       bool const menuOk = checked == QStringList {QString::number (static_cast<int> (expected))};
       bool const hOk = ui->houndButton->isChecked () == nbm::dxped::isHound (expected);
-      auto const wantedText = expected == Choice::Off ? QStringLiteral ("Fox/Hound") : nbm::dxped::name (expected);
+      auto const wantedText = m_nbmDxpedShort ? nbm::dxped::shortName (expected)
+        : expected == Choice::Off ? QStringLiteral ("Fox/Hound") : nbm::dxped::name (expected);
       bool const headerOk = !m_nbmDxpedHeaderBtn || m_nbmDxpedHeaderBtn->text () == wantedText;
       bool const barOk = !m_nbmDxpedBarBtn || m_nbmDxpedBarBtn->isHidden () == (expected == Choice::Off);
+      // voce 801: H e SH dicono la stessa cosa in ogni posto
+      bool pairsOk = true;
+      for (auto const& p : m_nbmDxpedPairs)
+        if (auto * pair = static_cast<nbm::dxped::Pair *> (p.data ()))
+          pairsOk = pairsOk && pair->hound ()->isChecked () == (expected == Choice::Hound)
+            && pair->superHound ()->isChecked () == (expected == Choice::SuperHound);
       // sempre in FT8, Abilita TX spento e Multi Answer e Caccia fermi fino a quando li riabilita l'operatore
-      bool const ok = got == expected && menuOk && hOk && headerOk && barOk && !m_auto && !m_transmitting
+      bool const ok = got == expected && menuOk && hOk && pairsOk && headerOk && barOk && !m_auto && !m_transmitting
         && m_mode == "FT8" && m_nbmMaHalt && m_nbmHuntTxBlocked;
       bool const fox = nbm::dxped::isFox (expected);
       bool const maOk = !ma || (m_nbmMaOn == !fox && m_nbmMaOffByFox == fox
@@ -383,7 +493,7 @@ void MainWindow::nbmDxpedDemo ()
       LOG_INFO ("Prova Fox/Hound " << step.toStdString () << ": " << (ok && maOk ? "ESITO OK" : "ESITO NON OK")
                 << " multianswer=" << m_nbmMaOn << " daFox=" << m_nbmMaOffByFox
                 << " impostazioni=" << static_cast<int> (got) << " menu=" << checked.join (',').toStdString ()
-                << " H=" << ui->houndButton->isChecked () << " alto=" << headerOk << " riga=" << barOk
+                << " H=" << ui->houndButton->isChecked () << " HeSH=" << pairsOk << " alto=" << headerOk << " riga=" << barOk
                 << " modo=" << m_mode.toStdString () << " tx=" << m_auto
                 << " finestra " << width () << "x" << height ());
       this->grab ().save (QDir {dir}.filePath (step + ".png"));

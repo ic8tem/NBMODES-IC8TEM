@@ -3374,8 +3374,16 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <translation>JT65 se oprește după atâtea decodări într-o perioadă (ca «Max decoded signals» din MSHV): pe calculatoare lente decodorul termină la timp. Toate = fără limită</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Folosește și ADIF-ul altui program (doar citire)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Folosește și ADIF-ul altui program</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Adaugă și acolo QSO-urile mele noi</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Fiecare QSO nou făcut cu NBMODES este adăugat și la sfârșitul acelui fișier (jurnalul WSJT-X, JTDX sau MSHV). Ce există deja acolo nu se schimbă niciodată, iar înainte se păstrează o copie a fișierului. Celălalt program arată aceste QSO-uri când îl repornești.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3410,6 +3418,14 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Când o decodare FT4 sosește după ce perioada ta de Tx a început. Nebifat (implicit): Tx pornește până la 1,8 s în perioadă, mai târziu așteaptă următoarea ta perioadă de Tx, peste 15 s. Bifat: Tx pornește până la circa 2,3 s (puțin mai puțin cu o întârziere Tx mai mare). Lipsește începutul mesajului: un DX care te aude bine îl poate decoda totuși, unul slab poate nu. Un RR73 sau 73 trimis așa se repetă întreg în următoarea perioadă de Tx.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Trimite QSO-urile la LoTW automat</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO-urile sunt semnate de TQSL și trimise împreună, cel mult o dată la 30 de minute. Dacă nu reușește, apare un avertisment, iar QSO-urile rămân în coadă</translation>
     </message>
 </context>
 <context>
@@ -3872,6 +3888,14 @@ Eroare: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Linie suspectă: în modurile text meteor scatter (fără control de erori) o linie cu mai puțin de două indicative e adesea zgomot. Este doar marcată, niciodată eliminată: verific-o înainte de a răspunde.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; este un indicativ lung care nu a fost încă recepționat în întregime. După frecvență nu se poate spune cine este.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; ar putea fi %1, recepționat în întregime pe %2 Hz la %3. Doar un indiciu după frecvență: nu se folosește niciodată pentru apel sau pentru log.</translation>
     </message>
 </context>
 <context>
@@ -7048,6 +7072,208 @@ Eroare: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Frecvența sked-ului în MHz, NBMODES adaugă Doppler (ex. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Copia în așteptare nu poate fi eliminată: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Token Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Token Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Lipsește inelul de chei al sistemului: tokenul Club Log nu poate fi păstrat</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Creați tokenul pe clublog.org, Settings › API, apoi lipiți-l aici (începe cu cl_). Înlocuiește e-mailul, parola și cheia API și este același token folosit pentru starea DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Există deja un token salvat. Lăsați caseta goală ca să îl eliminați și să reveniți la e-mail, parolă și cheie API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Lăsați caseta goală ca să folosiți e-mailul, parola și cheia API ca înainte.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Tokenul Club Log a fost eliminat</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Nu pare un token Club Log: trebuie să înceapă cu cl_ și să nu aibă spații.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Token Club Log salvat în inelul de chei al sistemului</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Tokenul Club Log nu a putut fi salvat</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: trimiterea a eșuat</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Trimiterea automată către LoTW a eșuat.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Trimite QSO-urile la LoTW automat (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Copie completă într-un singur fișier…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Restaurează o copie completă…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Copie completă</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Copie completă într-un singur fișier</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Restaurează o copie completă</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Copie completă (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Copia completă nu a fost restaurată: %1.
+
+Setările și logul sunt cele de dinainte.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Setările, logul și listele din copia completă au revenit (%1 fișiere).
+
+Înainte de a emite, verificați în Setări radioul, porturile și placa de sunet: pe alt PC pot avea alte nume. Parolele, cheile și tokenurile nu sunt în copie: introduceți-le din nou.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO-uri care erau doar pe acest PC au fost păstrate în log.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Fișierele de dinainte sunt în %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Se scrie copia completă…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Copia completă nu a fost făcută: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Copia completă este gata:
+%1
+
+Pe celălalt PC instalați NBMODES, apoi Fișier › Restaurează o copie completă.
+
+Conține date personale (indicativ, locator, contacte, log, setări): nu o distribuiți. Parolele, cheile și tokenurile nu sunt incluse.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Unele QSO-uri încă așteaptă să fie trimise la logurile online: rămân pe acest PC, lăsați-l să le trimită înainte de a-l părăsi.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>O copie completă așteaptă deja următoarea pornire. O uităm și păstrăm setările și logul actuale?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Se verifică copia completă…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Acest fișier nu poate fi folosit: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Restaurați copia completă din %1 (%2 fișiere)?
+
+Setările și listele acestui PC sunt înlocuite. QSO-urile care sunt doar în logul acestui PC se păstrează, iar fișierele de dinainte merg într-un dosar separat.
+
+NBMODES se închide acum: deschideți-l din nou și veți găsi totul.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Închide NBMODES și restaurează</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Copia nu poate fi scrisă în dosarul de date: nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Un asterisc ține locul oricăror caractere: K1* ascunde toate indicativele care încep cu K1, *XYZ pe cele care se termină cu XYZ. Sunt necesare cel puțin două litere sau cifre.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: prea larg, ar ascunde aproape pe toți. Scrieți cel puțin două litere sau cifre alături de asterisc.</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Acest PC nu ține pasul: în %1 din ultimele %2 perioade decodarea s-a terminat după începutul perioadei următoare, deci răspunsul dvs. poate pleca târziu. Dacă se repetă, dezactivați această opțiune din meniul de decodare.</translation>
+    </message>
+    <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>la portul %1 trimite chiar NBMODES: alegeți altul în Setări › Raportare</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>portul %1 este folosit de alt program (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO-ul cu %1 NU este în log: nu se poate scrie în &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO cu %1 primit prin UDP și înregistrat (%2 %3)</translation>
+    </message>
     <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Comenzile modului: Tx/Rx Hz, raport, F Tol, T/R, CQ</translation>
@@ -15739,6 +15965,14 @@ Sursa a fost deschisă doar pentru citire.</translation>
         <translation>doar această sesiune (nesalvat)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>indicativul profilului folosit</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Numărul de după indicativ, de ex. 2 pentru %1. Este necesar numai dacă alt program folosește același indicativ pe acest cluster.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
@@ -19870,6 +20104,14 @@ Stațiile care te cheamă, DX-ul curent, coada de vânătoare, apelul automat al
         <translation>%1; sublinieri galbene doar de la PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (cine vă recepționează, de la PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>neconectat, NBMODES reîncearcă singur; între timp sublinierile galbene vin doar de la PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>După două încercări nereușite pe primul server se folosește cel de rezervă. Primul server e reîncercat la fiecare 15 minute, niciodată în timpul transmisiei.</translation>
     </message>
@@ -21896,9 +22138,9 @@ Cea mai bună acum pentru meteori sporadici: partea %9 = HOT %10. Trimis la roto
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stațiile care te-au recepționat pe %1 în ultimele %2 minute, după PSK Reporter (actualizat %3 UTC).
-Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide lista completă.</translation>
+Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ deschide lista completă.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22016,6 +22258,22 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>%1 nu poate fi citit. NBMODES continuă cu propriul jurnal și reîncearcă singur.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nu se termină cu un QSO complet: nu se scrie nimic acolo.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Copia fișierului %1 nu a putut fi făcută: nu se scrie nimic acolo.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Acum nu se poate scrie în %1.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>QSO-urile tale noi sunt în siguranță în jurnalul NBMODES: vor fi adăugate în acel fișier mai târziu.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22473,6 +22731,86 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
     <message>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
+    </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Afișează stațiile Căutate și în fereastra Frecvență Rx (doar afișare)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Clic: pornit; încă un clic: oprit. Clic dreapta: pornește sau oprește SuperFox.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>stat SUA nou</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>doar în %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>radioul și-a schimbat singur frecvența</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Radioul și-a schimbat singur frecvența</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Radioul a trecut singur de pe %1 pe %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Îl muta driverul SDR-ului. NBMODES a oprit transmisia, nu mai mută SDR-ul și readuce radioul pe %1 MHz. Dacă al doilea canal rămâne mut, oprește ascultarea dublă.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Îl muta driverul SDR-ului. NBMODES a oprit transmisia și nu mai mută SDR-ul.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES nu a cerut acest lucru și a oprit transmisia. Verifică dacă alt program controlează radioul.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Pachetul de asistență se salvează în:
+%1
+«Raportează…» deschide un e-mail către IC8TEM: atașează pachetul și trimite-l.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Raportează…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Nu mă mai opri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Până la închiderea NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Atașează acest fișier: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Niciun program de e-mail: trimite pachetul la ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24096,6 +24434,22 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC neconfirmat pe LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>stat SUA nou %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>grilă nouă %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>stat SUA nou pe bandă: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>în lista mea: %1</translation>
     </message>
 </context>
 <context>
@@ -30311,6 +30665,34 @@ Fișierul deteriorat este păstrat ca:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Mic bonus celui care se întărește, malus celui care slăbește (tendința SNR)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>Stat SUA</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grilă</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>niciodată lucrat</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>doar acestea (gol = toate)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nerecunoscut: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Statul rezultă din locator, ca în log. Dacă grila se află în mai multe state, stația nu este chemată din acest motiv.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Separați-le prin virgule. Dacă este scris ceva aici, sunt chemate doar stațiile din aceste state sau grile; coada prioritară și cine mă strigă nu se schimbă.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31074,6 +31456,22 @@ PTT-ul trece prin CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>Eroare TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>fișier acceptat, Club Log îl prelucrează în câteva minute</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>aceleași QSO-uri au fost deja trimise în ultimele zile</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>prea multe trimiteri: așteptați %1 minute și încercați din nou</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>lipsește indicativul</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31121,6 +31519,18 @@ PTT-ul trece prin CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log a refuzat QSO-urile lui %1: verifică dacă indicativul e în contul tău sau datele de autentificare (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>indicativul dumneavoastră lipsește din Setări</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>token respins, se folosesc e-mailul și parola: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>acesta este un token «Test mode», nu se înregistrează nimic: creați unul normal</translation>
     </message>
 </context>
 <context>
@@ -36313,8 +36723,8 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <translation>Arată sau ascunde cardul Multi Answer. Multi Answer rămâne pornit sau oprit cum este.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Folosește jurnalul altui program pentru lucrat-înainte: fișierul este doar citit, nu se copiază nimic.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Folosește jurnalul altui program pentru lucrat-înainte.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36335,6 +36745,22 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Cât de repede se deplasează semnalul la fiecare trecere a unui avion și ce Max Drift îi trebuie lui Q65.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Tokenul pe care îl creați în Club Log: înlocuiește e-mailul, parola și cheia API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL semnează QSO-urile și le trimite împreună la LoTW, cel mult o dată la 30 de minute. Un avertisment dacă nu reușește.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Pune setările, logul și listele într-un singur fișier, pentru mutarea pe alt PC. Parolele sunt lăsate deoparte.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Restaurează setările, logul și listele dintr-o copie completă la următoarea pornire.</translation>
     </message>
 </context>
 <context>
@@ -38210,6 +38636,30 @@ Schimbarea se salvează când apeși OK în Setări; Anulează lasă totul cum e
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Trimite-le și la QRZ, Club Log, Cloudlog și eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doar la serviciile pe care le-ați activat pentru QSO-urile dvs. Lăsați dezactivat dacă programul care a făcut QSO-urile le trimite deja, altfel ajung de două ori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Înregistrează QSO-urile trimise aici de alte programe, port</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alt program își trimite QSO-urile la acest port, ca ADIF simplu sau cu mesajul «logged ADIF» din WSJT-X: intră în log și se consideră deja lucrate. Un QSO aflat deja în log nu se scrie de două ori.&lt;/p&gt;&lt;p&gt;Nu folosiți portul ieșirii ADIF (de obicei 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Și de la celelalte PC-uri din rețea</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Trimite-le și la ieșirea ADIF (UDP), împreună cu QSO-urile mele</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>Meniuri unul lângă altul (dacă este loc)</translation>
@@ -41128,6 +41578,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplicate.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>QSO-urile tale noi sunt adăugate și la sfârșitul acestui fișier.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Această întrebare se pune o singură dată. O găsești din nou în Fișier › Jurnal și în Setări › Jurnal și LoTW.</translation>
     </message>
@@ -41174,6 +41628,88 @@ Importă: QSO-urile lui sunt copiate o dată în jurnalul NBMODES, fără duplic
     <message>
         <source>In use now.</source>
         <translation>În uz acum.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>lipsește locația stației din TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL a sărit peste QSO-uri din afara perioadei certificatului: %1. Sunt păstrate în %2: trimiteți-le manual după reînnoire.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL nu a terminat în 5 minute: poate certificatul cere o parolă</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO cu %1 netrimis la LoTW: locația stației din TQSL este pentru %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL nu a fost găsit</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>nu pot scrie fișierul temporar</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>eroare TQSL %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO-uri semnate și trimise la LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: unele QSO-uri sărite de TQSL (deja trimise sau în afara perioadei certificatului)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO-urile rămân în coadă și NBMODES încearcă din nou singur.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO-urile rămân în coadă: se trimit din nou când opriți și reporniți opțiunea sau la următoarea pornire.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>fișierul de setări nu poate fi citit</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 nu poate fi citit</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>fișierul nu poate fi scris</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>aceasta nu este o copie completă făcută de NBMODES sau este deteriorată</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>fișierul nu poate fi citit</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 nu poate fi copiat</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 nu poate fi scris</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>setările nu pot fi scrise</translation>
     </message>
 </context>
 </TS>

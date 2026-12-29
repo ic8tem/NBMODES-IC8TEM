@@ -48,6 +48,9 @@ namespace nbm
     // centro e' quello vero del flusso? Il TCI lo sa solo quando il server manda il dds; prima e' quello della finestra
     virtual bool centerKnown () const {return true;}
     virtual bool setCenterHz (double) {return false;}                     // se il motore puo' risintonizzare
+    // voce 810: il centro muove la radio, da adesso non si chiede piu' (DLL ExtIO)
+    virtual void holdCenter () {}
+    std::function<void (double)> onCenterAsked;                          // voce 810: centro mandato alla DLL ExtIO
     // IC8TEM-Claude (22/12, voce 557, IK0NHT): motori col centro fisso sulla frequenza della radio (IC-7610: I/Q del
     // Main). Il centro si dice qui, dalla sintonia letta dalla radio; setCenterHz resta false per tutti gli altri scopi
     virtual void setRadioCenterHz (double) {}
@@ -108,6 +111,8 @@ namespace nbm
     // IC-7610: openMs (30000)
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
+    Q_SLOT void holdCenter ();                         // voce 810: il centro muove la radio, non chiederlo piu'
+    Q_SIGNAL void centerAsked (double hz) const;       // voce 810: centro mandato alla DLL ExtIO
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
     // voce 565: frequenza vera della radio meno quella mostrata (transverter delle Impostazioni e correzione Doppler).
     // L'I/Q dell'IC-7610 e' centrato sulla frequenza vera: senza questo MAP65 e QMAP mostravano tutto spostato

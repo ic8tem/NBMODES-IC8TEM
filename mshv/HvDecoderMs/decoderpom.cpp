@@ -5,6 +5,8 @@
 //#include "decoderms.h"
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 #include <atomic>//IC8TEM-Claude (20/12, voce 551)
+#include <cfloat>//IC8TEM-Claude (28/12, voce 809): DBL_MAX
+#include <cstdint>
 #include <mutex>
 #include <new>
 #include "decoderpom.h"
@@ -220,7 +222,7 @@ template <typename T> static T * hvWorkBuf (T *& p)
         char * raw = static_cast<char *> (calloc ((NPAMAX+NPAMA_) * sizeof (T) + ALIGN, 1));
         // IC8TEM-Claude (22/12, voce 551, revisione avversaria): prima tornava nullptr e la FFT ci scriveva sopra (il
         // programma cadeva). Nel thread di decodifica l'eccezione la prende DecoderMs::ThreadDecode: si perde quel periodo.
-        // Alla creazione del decoder FT8, nel thread della finestra, il programma si chiude ancora
+        // Dalla voce 809 anche la prima FFT di FT8 sta li', non piu' nel thread della finestra
         if (!raw) throw std::bad_alloc ();
         p = reinterpret_cast<T *> (raw + (ALIGN - reinterpret_cast<uintptr_t> (raw) % ALIGN));
     }
@@ -1007,6 +1009,7 @@ void PomFt::initPomFt()
     inext_ft8_2 = -1;//0;
     first_osd174_91 = true;
     first_enc174_91_nocrc = true;
+    first_gen_packed = true;//voce 809
     twopi=8.0*atan(1.0);
     pi=4.0*atan(1.0);
 }
@@ -1720,7 +1723,7 @@ void PomFt::get_crc14(bool *mc,int len,int &ncrc)
         r[14]=mc[i+14];//r(15)=mc(i+15)
         bool r0 = r[0];  //qDebug()<<i+14;
         for (int j = 0; j<15; ++j)
-            r[j]=fmod(r[j]+r0*p[j],2);//r=mod(r+r(1)*p,2)
+            r[j]=(r[j] ^ (r0 & p[j]));//r=mod(r+r(1)*p,2)   (voce 809: interi, niente fmod)
         //for (int j = 0; j<15; ++j)
         bshift1(r,15,1);//r=cshift(r,1)
     }
@@ -1859,6 +1862,61 @@ void PomFt::bpdecode174_91var(double *llr,bool *apmask,bool *message77,bool *cw,
     }   //! bp iterations
     nharderror=-1;
 }
+namespace
+{
+// IC8TEM-Claude (28/12, voce 809, IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»): dove sta ogni
+// messaggio della BP, calcolato una volta sola. Prima decode174_91 lo cercava a ogni giro, per ogni bit e controllo.
+struct BpEdges
+{
+    int bit[83][7];   // bit del controllo j, posizione i
+    int slot[83][7];  // quale dei 3 controlli di quel bit e' j
+    BpEdges()
+    {
+        for (int j = 0; j < 83; ++j)
+        {
+            for (int i = 0; i < nrw_ft8_174_91[j]; ++i)
+            {
+                bit[j][i]=Nm_ft8_174_91_[j][i]-1;
+                slot[j][i]=0;
+                for (int kk = 0; kk < 3; ++kk) if (Mn_ft8_174_91_[bit[j][i]][kk]-1 == j) slot[j][i]=kk;
+            }
+        }
+    }
+};
+BpEdges const &bpEdges()
+{
+    static BpEdges const e;
+    return e;
+}
+// voce 809: bit a 1, senza contare sull'istruzione popcnt (i PC vecchi non l'hanno)
+inline int bits64(uint64_t v)
+{
+    v=v-((v>>1) & 0x5555555555555555ULL);
+    v=(v & 0x3333333333333333ULL)+((v>>2) & 0x3333333333333333ULL);
+    v=(v+(v>>4)) & 0x0F0F0F0F0F0F0F0FULL;
+    return (int)((v*0x0101010101010101ULL)>>56);
+}
+struct Row174   // una parola di codice: bit i nella parola i/64
+{
+    uint64_t w[3];
+    bool at(int i) const {return (w[i>>6]>>(i&63)) & 1;}
+    void flip(int i) {w[i>>6]^=(uint64_t)1<<(i&63);}
+    void add(Row174 const &o) {w[0]^=o.w[0]; w[1]^=o.w[1]; w[2]^=o.w[2];}
+    int count() const {return bits64(w[0])+bits64(w[1])+bits64(w[2]);}
+};
+// somma di a[i] sui bit a 1 da «from» in su, in ordine crescente: gli zeri che il codice di prima sommava non cambiano niente
+inline double sumBits(Row174 const &r,double const *a,int from)
+{
+    double sum=0.0;
+    for (int k = from>>6; k < 3; ++k)
+    {
+        uint64_t v=r.w[k];
+        if (k==(from>>6)) v&=~(uint64_t)0<<(from&63);
+        for (; v; v&=v-1) sum+=a[64*k+__builtin_ctzll(v)];
+    }
+    return sum;
+}
+}
 void PomFt::decode174_91(double *llr,int maxosd,int norder,bool *apmask,bool *message91,bool *cw,int &nharderror,double &dmin)
 {	//int Keff=91,
     const int N=174;
@@ -1875,6 +1933,7 @@ void PomFt::decode174_91(double *llr,int maxosd,int norder,bool *apmask,bool *me
     bool hdec[N+2];
     bool nxor[N+2];
     int synd[M+5];
+    BpEdges const &edges=bpEdges();//voce 809
     //bool decoded[K+20];//91 need 96 for check14a integer*1 decoded(K)
 
     //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
@@ -2036,45 +2095,28 @@ void PomFt::decode174_91(double *llr,int maxosd,int norder,bool *apmask,bool *me
         }
         nclast=ncheck;
 
-        //! Send messages from bits to check nodes
+        //! Send messages from bits to check nodes, then from check nodes to variable nodes
+        // voce 809: gli stessi conti di prima controllo per controllo. Tmn e' il prodotto degli altri tanh nello stesso ordine:
+        // la parte prima della posizione si porta avanti (before) invece di rifarla ogni volta. Stessi bit.
         for (int j = 0; j < M; ++j)
-        {//do j=1,M
-            for (int i = 0; i < nrw_ft8_174_91[j]; ++i)
-            {//do i=1,nrw
-                int ibj=Nm_ft8_174_91_[j][i]-1;//ibj=Nm(i,j)
-                toc_[j][i]=zn[ibj];//toc(i,j)=zn(ibj)
-                for (int kk = 0; kk < ncw; kk++)
-                {//do kk=1,ncw //! subtract off what the bit had received from the check
-                    if ( Mn_ft8_174_91_[ibj][kk]-1 == j )//hv-1 if( Mn(kk,ibj) .eq. j ) then   //! Mn(3,128)
-                        toc_[j][i]=toc_[j][i]-tov_[ibj][kk]; //hv-1 toc(i,j)=toc(i,j)-tov(kk,ibj)
-                }
-                //tanhtoc_[j][i]=tanh(-toc_[j][i]/2.0);//tanhtoc(1:nrw,i)=tanh(-toc(1:nrw,i)/2)
+        {
+            int const n=nrw_ft8_174_91[j];
+            for (int i = 0; i < n; ++i)
+            {
+                int const ibj=edges.bit[j][i];
+                toc_[j][i]=zn[ibj]-tov_[ibj][edges.slot[j][i]]; //! subtract off what the bit had received from the check
+                tanhtoc_[j][i]=tanh(-toc_[j][i]/2.0);
             }
-        }
-
-        //! send messages from check nodes to variable nodes
-        for (int i = 0; i < M; ++i)
-        {//do i=1,M
-            for (int x = 0; x < nrw_ft8_174_91[i]; ++x)////tanhtoc(1:nrw,i)=tanh(-toc(1:nrw,i)/2)   (voce 566, punto 6: il settimo si legge solo se c'e')
-                tanhtoc_[i][x]=tanh(-toc_[i][x]/2.0);
-        }
-
-        for (int j = 0; j < N; ++j)
-        {//do j=1,N
-            for (int i = 0; i < ncw; ++i)
-            {//do i=1,ncw
-                int ichk=Mn_ft8_174_91_[j][i]-1; //ichk=Mn(i,j)  //! Mn(:,j) are the checks that include bit j
-                //Tmn=product(tanhtoc(1:nrw(ichk),ichk),mask=Nm(1:nrw(ichk),ichk).ne.j)
-                double Tmn = 1.0;//mulilay
-                for (int z = 0; z < nrw_ft8_174_91[ichk]; ++z)
-                {
-                    if (Nm_ft8_174_91_[ichk][z]-1 != j)
-                        Tmn = Tmn*tanhtoc_[ichk][z];
-                }
+            double before=1.0;
+            for (int i = 0; i < n; ++i)
+            {
+                double Tmn=before;
+                for (int z = i+1; z < n; ++z) Tmn=Tmn*tanhtoc_[j][z];
                 double y;
-                platanh(-Tmn,y);//call platanh(-Tmn,y)
+                platanh(-Tmn,y);
                 //!      y=atanh(-Tmn)
-                tov_[j][i]=2.0*y;
+                tov_[edges.bit[j][i]][edges.slot[j][i]]=2.0*y;
+                before=before*tanhtoc_[j][i];
             }
         }
     }   //! bp iterations
@@ -2152,7 +2194,7 @@ void PomFt::encode174_91_nocrc(bool *message910,bool *codeword)
     for (int i = 0; i < K; ++i) codeword[i]=message910[i];//91
     for (int i = 0; i < M; ++i) codeword[i+91]=pchecks[i];//174-91=83
 }
-void PomFt::osd174_91_1(double *llr,/*int Keff=91*/bool *apmask,int ndeep,bool *message91,bool *cw,int &nhardmin,double &dmin,bool var)
+void PomFt::osd174_91_slow(double *llr,/*int Keff=91*/bool *apmask,int ndeep,bool *message91,bool *cw,int &nhardmin,double &dmin,bool var)
 {
     const int N=174;
     const int K=91;
@@ -2608,6 +2650,159 @@ c998:
     if (nbadcrc!=0) nhardmin=-nhardmin;
     //if(nbadcrc==1) nhardmin=-nhardmin;
     //qDebug()<<"OSD2 nhardmin================"<<nhardmin<<dmin;
+}
+// IC8TEM-Claude (28/12, voce 809): profondita' 1 e 2 (quella di FT8, FT4 e SuperFox) a bit impacchettati, tutto il resto e i
+// valori non finiti col codice di prima, osd174_91_slow. Le uscite sono le stesse fino all'ultimo bit: test_nbm_mshv_ldpc.
+void PomFt::osd174_91_1(double *llr,/*int Keff=91*/bool *apmask,int ndeep,bool *message91,bool *cw,int &nhardmin,double &dmin,bool var)
+{
+    bool fast=(ndeep==1 || ndeep==2);
+    for (int i = 0; fast && i < 174; ++i) fast=(fabs(llr[i])<=DBL_MAX);
+    if (fast) osd174_91_fast(llr,apmask,ndeep,message91,cw,nhardmin,dmin,var);
+    else osd174_91_slow(llr,apmask,ndeep,message91,cw,nhardmin,dmin,var);
+}
+void PomFt::osd174_91_fast(double *llr,bool *apmask,int ndeep,bool *message91,bool *cw,int &nhardmin,double &dmin,bool var)
+{
+    const int N=174;
+    const int K=91;
+    const int NT=40;                   // bit di parita' guardati prima di rifare tutta la parola
+    struct Col {uint64_t w[2];};       // colonna della matrice: riga i nel bit i
+    Col cols[N];
+    double absrx[N];
+    double absr[N];
+    int indx[N];
+    int indices[N];
+    Row174 rows[K];
+    uint64_t head[K];                  // primi NT bit di parita' di ogni riga
+    bool ap[K];
+
+    if (first_gen_packed)
+    {
+        for (int i = 0; i < N; ++i) gen_packed[i][0]=gen_packed[i][1]=0;
+        for (int i = 0; i < K; ++i)
+        {
+            bool m[120];
+            bool c[N];
+            for (int j = 0; j < 120; ++j) m[j]=(j==i);
+            encode174_91_nocrc(m,c);
+            for (int j = 0; j < N; ++j) if (c[j]) gen_packed[j][i>>6]|=(uint64_t)1<<(i&63);
+        }
+        first_gen_packed=false;
+    }
+
+    for (int i = 0; i < N; ++i) absrx[i]=fabs(llr[i]);
+    pomAll.indexx_msk(absrx,N-1,indx);
+    for (int i = 0; i < N; ++i)
+    {
+        indices[i]=indx[(N-1)-i];
+        cols[i].w[0]=gen_packed[indices[i]][0];
+        cols[i].w[1]=gen_packed[indices[i]][1];
+    }
+
+    // Eliminazione di Gauss. Il perno si cerca fino a K+20 come prima (se manca si va avanti senza). Finche' non ne manca uno,
+    // le colonne prima di id sono gia' con un solo 1 e non cambiano piu': si parte da id.
+    bool unit=true;
+    for (int id = 0; id < K; ++id)
+    {
+        int const iw=id>>6;
+        int const ib=id&63;
+        int icol=id;
+        while (icol < K+20 && !((cols[icol].w[iw]>>ib) & 1)) ++icol;
+        if (icol==K+20)
+        {
+            unit=false;
+            continue;
+        }
+        if (icol!=id)
+        {
+            Col const t=cols[id]; cols[id]=cols[icol]; cols[icol]=t;
+            int const itmp=indices[id]; indices[id]=indices[icol]; indices[icol]=itmp;
+        }
+        Col s=cols[id];
+        s.w[iw]&=~((uint64_t)1<<ib);
+        uint64_t const s0=s.w[0];
+        uint64_t const s1=s.w[1];
+        for (int c = unit ? id : 0; c < N; ++c)
+        {
+            uint64_t const mk=(uint64_t)0-((cols[c].w[iw]>>ib) & 1);
+            cols[c].w[0]^=mk & s0;
+            cols[c].w[1]^=mk & s1;
+        }
+    }
+
+    // righe: la parola di codice di ogni bit del messaggio
+    for (int i = 0; i < K; ++i) rows[i].w[0]=rows[i].w[1]=rows[i].w[2]=0;
+    for (int c = 0; c < N; ++c)
+        for (int k = 0; k < 2; ++k)
+            for (uint64_t v=cols[c].w[k]; v; v&=v-1) rows[64*k+__builtin_ctzll(v)].flip(c);
+
+    Row174 hd={{0,0,0}};
+    for (int i = 0; i < N; ++i)
+    {
+        absr[i]=absrx[indices[i]];
+        if (llr[indices[i]]>=0.0) hd.flip(i);
+        if (i<K) ap[i]=apmask[indices[i]];
+    }
+    // parola di ordine 0 e la sua differenza da quella ricevuta
+    Row174 best={{0,0,0}};
+    for (int i = 0; i < K; ++i) if (hd.at(i)) best.add(rows[i]);
+    Row174 diff0=best;
+    diff0.add(hd);
+    nhardmin=diff0.count();
+    dmin=sumBits(diff0,absr,0);
+
+    uint64_t const mask=((uint64_t)1<<NT)-1;
+    auto headOf = [mask] (Row174 const &r) {return ((r.w[1]>>(K-64)) | (r.w[2]<<(128-K))) & mask;};
+    for (int i = 0; i < K; ++i) head[i]=headOf(rows[i]);
+    uint64_t const head0=headOf(diff0);
+
+    int const ntheta=(ndeep==1 || var) ? 12 : 11;
+    // Si cambia un bit del messaggio (ip) e, a profondita' 2, anche un secondo (n1). La distanza dd si somma come prima: quella
+    // di ip, piu' quella di n1, piu' la parita'. Sono tutte >= 0: se le prime da sole arrivano a dmin il tentativo non puo' vincere.
+    for (int ip = K-1; ip >= 0; --ip)
+    {
+        if (ap[ip]) continue;
+        double const d1=absr[ip];
+        if (d1>=dmin) continue;
+        uint64_t const e=head0^head[ip];
+        Row174 diff1=diff0;
+        diff1.add(rows[ip]);
+        if (bits64(e)+1 <= ntheta)
+        {
+            double const dd=d1+sumBits(diff1,absr,K);
+            if (dd<dmin)
+            {
+                dmin=dd;
+                nhardmin=diff1.count();
+                best=diff1;
+                best.add(hd);
+            }
+        }
+        if (ndeep==1) continue;
+        for (int n1 = ip-1; n1 >= 0; --n1)
+        {
+            if (bits64(e^head[n1])+2 > ntheta || ap[n1]) continue;
+            Row174 diff=diff1;
+            diff.add(rows[n1]);
+            double const d2=d1+(diff.at(n1) ? absr[n1] : 0.0);
+            if (d2>=dmin) continue;
+            double const dd=d2+sumBits(diff,absr,K);
+            if (dd<dmin)
+            {
+                dmin=dd;
+                nhardmin=diff.count();
+                best=diff;
+                best.add(hd);
+            }
+        }
+    }
+
+    bool m96[96];
+    for (int i = 0; i < N; ++i) cw[indices[i]]=best.at(i);
+    for (int i = 0; i < K; ++i) message91[i]=cw[i];
+    for (int i = 0; i < 96; ++i) m96[i]=i<77 ? cw[i] : i>81 ? cw[i-5] : false;
+    int nbadcrc;
+    get_crc14(m96,96,nbadcrc);
+    if (nbadcrc!=0) nhardmin=-nhardmin;
 }
 /*void PomFt::decode174_91_ft2(double *llr,int maxosd,int norder,bool *apmask,bool *message91,bool *cw,int &nharderror,double &dmin)
 {	//int Keff=91,

@@ -17,6 +17,7 @@ using nbm::doppler::RxTxHold;
 using nbm::doppler::StepHold;
 using nbm::doppler::kReversalHz;
 using nbm::doppler::roundToStep;
+using nbm::doppler::nominalFromTyped;
 using nbm::doppler::stepForResolution;
 
 namespace
@@ -48,6 +49,14 @@ class TestDopplerStep : public QObject
   Q_OBJECT
 
 private slots:
+  // voce 790 (IC8TEM: «È lo sked»)
+  void typed_frequency_is_the_sked ()
+  {
+    QCOMPARE (nominalFromTyped (144125000, 412, false), 144125000LL);
+    QCOMPARE (nominalFromTyped (144125000, -388, false), 144125000LL);
+    QCOMPARE (nominalFromTyped (10489540000LL, 150, true), 10489539850LL);   // coppia: deriva dell'LNB
+  }
+
   void step_from_resolution ();
   void round_is_symmetric ();
   void round_known_values ();

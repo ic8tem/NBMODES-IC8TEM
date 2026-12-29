@@ -132,7 +132,8 @@ subroutine osd174_91_fast(llr,k,apmask,ndeep,message91,cw,nhardmin,dmin)
             endif
             s=cols(:,id)
             s(iw)=ibclr(s(iw),ib)
-            do c=1,N
+            ! IC8TEM-Claude (28/12, voce 809): da id. Il perno c'e' sempre (744), quindi le colonne prima sono gia' unitarie
+            do c=id,N
                mk=-iand(ishft(cols(iw,c),-ib),1_int64)
                cols(1,c)=ieor(cols(1,c),iand(mk,s(1)))
                cols(2,c)=ieor(cols(2,c),iand(mk,s(2)))
@@ -210,14 +211,18 @@ subroutine osd174_91_fast(llr,k,apmask,ndeep,message91,cw,nhardmin,dmin)
 
 ! Test patterns: each single flip of message bit ip (ip=k down to 1) and, for
 ! ndeep=2, the pairs (ip,n1) with n1 from ip-1 down to 1.
+! IC8TEM-Claude (28/12, voce 809): la distanza e' (d1+quella di n1)+parita', tutte >=0. Se la prima parte arriva gia' a
+! dmin il tentativo non puo' vincere e non si calcola: stesse uscite.
    do ip=k,1,-1
       if(iand(int(apr(ip)),1).eq.1) cycle
       e2s=ieor(e20w,rp(ip))
       d1=absr(ip)
+      if(d1.ge.dmin) cycle
       if(pc64(e2s)+1.le.ntheta) call try(ip,0)
       if(ndeep.eq.2) then
          do n1=ip-1,1,-1
             if(iand(int(apr(n1)),1).eq.1) cycle
+            if(d1+absr(n1).ge.dmin) cycle
             if(pc64(ieor(e2s,rp(n1)))+2.le.ntheta) call try(ip,n1)
          enddo
       endif

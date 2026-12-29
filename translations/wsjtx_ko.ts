@@ -3372,8 +3372,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65는 한 주기에서 이 수만큼 디코딩하면 멈춥니다(MSHV의 «Max decoded signals»처럼): 느린 컴퓨터에서 디코더가 시간 안에 끝납니다. 전체 = 제한 없음</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>다른 프로그램의 ADIF도 사용(읽기 전용)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>다른 프로그램의 ADIF도 사용</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>내 새 QSO를 그 파일에도 추가</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>NBMODES로 한 새 QSO를 그 파일(WSJT-X, JTDX 또는 MSHV 로그)의 끝에도 추가합니다. 이미 있는 내용은 절대 바꾸지 않으며, 먼저 파일의 사본을 보관합니다. 다른 프로그램은 다시 시작하면 이 QSO를 표시합니다.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3408,6 +3416,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>FT4 디코딩이 내 Tx 주기가 시작된 뒤에 도착한 경우. 체크 안 함(기본값): 주기 시작 후 1.8초까지는 Tx를 시작하고, 더 늦으면 15초 뒤의 다음 Tx 주기를 기다립니다. 체크: 약 2.3초까지 Tx를 시작합니다(Tx 지연이 길면 조금 짧아짐). 메시지 앞부분이 빠집니다: 나를 잘 듣는 DX는 디코딩할 수 있지만 약하면 못 할 수 있습니다. 이렇게 보낸 RR73이나 73은 다음 Tx 주기에 전체를 다시 보냅니다.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>QSO를 LoTW로 자동 전송</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO는 TQSL이 서명해 모아서 보냅니다. 최대 30분에 한 번입니다. 실패하면 경고가 나타나고 QSO는 대기열에 남습니다</translation>
     </message>
 </context>
 <context>
@@ -3870,6 +3886,14 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ 수상한 줄: 유성 산란 텍스트 모드(오류 검사 없음)에서 호출부호가 두 개 미만인 줄은 잡음인 경우가 많습니다. 표시만 하고 지우지 않습니다: 응답하기 전에 확인하십시오.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt;는 아직 전체를 수신하지 못한 긴 호출부호입니다. 주파수만으로는 누구인지 알 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt;는 %1일 수 있습니다. %2 Hz에서 %3에 전체를 수신했습니다. 주파수에 따른 추정일 뿐이며, 호출이나 로그 기록에는 절대 사용하지 않습니다.</translation>
     </message>
 </context>
 <context>
@@ -7046,6 +7070,208 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>스케줄 주파수(MHz), 도플러는 NBMODES가 더합니다(예: 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>대기 중인 사본을 제거할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log 토큰…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log 토큰</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>시스템 키체인이 없습니다: Club Log 토큰을 보관할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>clublog.org의 Settings › API에서 토큰을 만든 뒤 여기에 붙여넣으세요 (cl_로 시작합니다). 이메일, 비밀번호, API 키를 대신하며 DXCC 상태에 사용하는 것과 같은 토큰입니다.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>이미 저장된 토큰이 있습니다. 토큰을 지우고 이메일, 비밀번호, API 키로 돌아가려면 칸을 비워 두세요.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>이전처럼 이메일, 비밀번호, API 키를 사용하려면 칸을 비워 두세요.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log 토큰을 제거했습니다</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Club Log 토큰이 아닌 것 같습니다: cl_로 시작해야 하고 공백이 없어야 합니다.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log 토큰을 시스템 키체인에 저장했습니다</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Log 토큰을 저장하지 못했습니다</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: 업로드 실패</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>LoTW 자동 업로드에 실패했습니다.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>QSO를 LoTW로 자동 전송 (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>전체 사본을 한 파일로…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>전체 사본 되돌리기…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>전체 사본</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>전체 사본을 한 파일로</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>전체 사본 되돌리기</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>전체 사본 (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>전체 사본을 되돌리지 않았습니다: %1.
+
+설정과 로그는 이전 그대로입니다.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>전체 사본의 설정, 로그, 목록을 되돌렸습니다 (파일 %1개).
+
+송신하기 전에 설정에서 무전기, 포트, 사운드 카드를 확인하세요: 다른 PC에서는 이름이 다를 수 있습니다. 비밀번호, 키, 토큰은 사본에 없으니 다시 입력하세요.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>이 PC에만 있던 QSO %1건은 로그에 남겼습니다.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>이전 파일은 %1에 있습니다</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>전체 사본을 쓰는 중…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>전체 사본을 만들지 못했습니다: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>전체 사본이 준비되었습니다:
+%1
+
+다른 PC에 NBMODES를 설치한 다음 파일 › 전체 사본 되돌리기를 선택하세요.
+
+개인 정보(호출부호, 로케이터, 교신 상대, 로그, 설정)가 들어 있으니 공유하지 마세요. 비밀번호, 키, 토큰은 들어 있지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>아직 온라인 로그로 전송을 기다리는 QSO가 있습니다: 이 PC에 남으므로, 이 PC를 그만 쓰기 전에 전송되도록 하세요.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>다음 시작을 기다리는 전체 사본이 이미 있습니다. 그것을 버리고 현재 설정과 로그를 유지할까요?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>전체 사본을 확인하는 중…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>이 파일은 사용할 수 없습니다: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>%1의 전체 사본(파일 %2개)을 되돌릴까요?
+
+이 PC의 설정과 목록이 교체됩니다. 이 PC의 로그에만 있는 QSO는 유지되고, 이전 파일은 별도 폴더로 옮겨집니다.
+
+NBMODES가 지금 종료됩니다: 다시 열면 모두 있습니다.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>NBMODES를 종료하고 되돌리기</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>데이터 폴더에 사본을 쓸 수 없습니다: 아무것도 바뀌지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>별표는 임의의 문자를 뜻합니다: K1*는 K1로 시작하는 모든 호출부호를, *XYZ는 XYZ로 끝나는 것을 숨깁니다. 글자나 숫자가 두 개 이상 필요합니다.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: 범위가 너무 넓어 거의 모두가 숨겨집니다. 별표와 함께 글자나 숫자를 두 개 이상 쓰세요.</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>이 PC가 따라가지 못합니다: 최근 %2개 주기 중 %1개에서 다음 주기가 시작된 뒤에 디코딩이 끝나 응답이 늦게 나갈 수 있습니다. 계속되면 디코드 메뉴에서 이 항목을 끄세요.</translation>
+    </message>
+    <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>포트 %1은(는) NBMODES가 보내는 포트입니다: 설정 › 보고에서 다른 포트를 선택하세요</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>포트 %1은(는) 다른 프로그램이 사용 중입니다 (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>%1와(과)의 QSO가 로그에 없습니다: &quot;%2&quot;에 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>%1와(과)의 QSO를 UDP로 받아 로그에 기록함 (%2 %3)</translation>
+    </message>
     <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>모드 명령: Tx/Rx Hz, 리포트, F Tol, T/R, CQ</translation>
@@ -15737,6 +15963,14 @@ NBMODES 로그로 가져옴: %3
         <translation>이 세션에서만 (저장되지 않음)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>사용 중인 프로필의 콜사인</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>콜사인 뒤의 번호, 예: %1의 경우 2. 다른 프로그램이 이 클러스터에서 같은 콜사인을 사용할 때만 필요합니다.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
@@ -19866,6 +20100,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1; 노란 밑줄은 PSK Reporter에서만</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (내 신호를 수신한 국, PSK Reporter 제공)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>연결되지 않음, NBMODES가 스스로 다시 시도합니다. 그동안 노란 밑줄은 PSK Reporter에서만 옵니다</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>첫 번째 서버에 두 번 실패하면 백업 서버를 사용합니다. 첫 번째 서버는 15분마다 다시 시도하며 송신 중에는 절대 하지 않습니다.</translation>
     </message>
@@ -21892,9 +22134,9 @@ HOT A %5° · HOT B %6° · 오프셋 %7° · 앙각 %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>PSK Reporter에 따르면 최근 %2분 동안 %1에서 나를 수신한 국(%3 UTC 업데이트).
-호출부호, SNR(dB), 거리 또는 국가, 몇 분 전. ⧉는 전체 목록을 엽니다.</translation>
+호출부호, SNR(dB), 거리 또는 국가, 방위각, 몇 분 전. ⧉는 전체 목록을 엽니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22010,6 +22252,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>%1을(를) 읽을 수 없습니다. NBMODES는 자체 로그로 계속하며 스스로 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 파일이 완전한 QSO로 끝나지 않습니다: 거기에는 아무것도 쓰지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>%1 파일의 사본을 만들 수 없습니다: 거기에는 아무것도 쓰지 않습니다.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>지금은 %1 파일에 쓸 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>새 QSO는 NBMODES 로그에 안전하게 있습니다: 나중에 그 파일에 추가됩니다.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22467,6 +22725,86 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Doppler (Hz)</source>
         <translation>도플러 (Hz)</translation>
+    </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Wanted 국을 Rx 주파수 창에도 표시 (표시만)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>클릭: 켜기, 다시 클릭: 끄기. 오른쪽 클릭: SuperFox 켜기 또는 끄기.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>새 미국 주</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>%1만</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>무전기 주파수가 저절로 바뀌었습니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>무전기 주파수가 저절로 바뀌었습니다</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>무전기 주파수가 저절로 %1에서 %2 MHz로 바뀌었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>SDR 드라이버가 주파수를 바꾸고 있었습니다. NBMODES가 송신을 중지했고, 더 이상 SDR을 움직이지 않으며, 무전기를 %1 MHz로 되돌립니다. 두 번째 채널에서 계속 소리가 없으면 이중 청취를 끄십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>SDR 드라이버가 주파수를 바꾸고 있었습니다. NBMODES가 송신을 중지했고 더 이상 SDR을 움직이지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES가 요청한 것이 아니어서 송신을 중지했습니다. 다른 프로그램이 무전기를 제어하고 있는지 확인하십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>지원 패키지를 다음에 저장하고 있습니다:
+%1
+«신고…»를 누르면 IC8TEM에게 보내는 이메일이 열립니다: 패키지를 첨부해 보내십시오.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>신고…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>다시 중지하지 않기</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>NBMODES를 닫을 때까지</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>이 파일을 첨부하십시오: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>이메일 프로그램이 없습니다: 패키지를 ic8tem@gmail.com으로 보내십시오</translation>
     </message>
 </context>
 <context>
@@ -24090,6 +24428,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>LoTW에서 확인되지 않은 DXCC</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>새 미국 주 %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>새 그리드 %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>밴드의 새 미국 주: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>내 목록에 있음: %1</translation>
     </message>
 </context>
 <context>
@@ -30305,6 +30659,34 @@ The damaged file is kept as:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>신호가 강해지는 국에는 작은 가산점, 약해지는 국에는 감점(SNR 추세)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>미국 주</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>그리드</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>교신한 적 없음</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>이것만 (비우면 전체)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>인식할 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>주는 로그와 같이 로케이터에서 구합니다. 그리드가 여러 주에 걸쳐 있으면 이 이유로는 호출하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>쉼표로 구분하세요. 여기에 입력하면 이 주 또는 그리드의 국만 호출합니다. 우선순위 대기열과 나를 호출하는 국은 그대로입니다.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31068,6 +31450,22 @@ PTT는 CAT를 통해 처리됩니다.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL 오류 %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>파일이 접수되었습니다. Club Log가 몇 분 안에 처리합니다</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>같은 QSO가 최근 며칠 사이에 이미 전송되었습니다</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>업로드가 너무 많습니다: %1분 기다렸다가 다시 시도하세요</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>호출부호가 없습니다</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31115,6 +31513,18 @@ PTT는 CAT를 통해 처리됩니다.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log가 %1의 QSO를 거부함: 호출부호가 계정에 있는지 또는 자격 증명을 확인하십시오(HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>설정에 본인 호출부호가 없습니다</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>토큰이 거부되어 이메일과 비밀번호를 사용합니다: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>「Test mode」 토큰이라 아무것도 기록되지 않습니다: 일반 토큰을 만드세요</translation>
     </message>
 </context>
 <context>
@@ -36301,8 +36711,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Multi Answer 카드를 표시하거나 숨깁니다. Multi Answer는 켜짐/꺼짐이 그대로입니다.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>다른 프로그램의 로그를 기교신 확인에 사용합니다: 파일은 읽기만 하며 복사하지 않습니다.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>다른 프로그램의 로그를 기교신 확인에 사용합니다.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36323,6 +36733,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>항공기가 통과할 때마다 신호가 얼마나 빨리 이동하는지, Q65에 필요한 Max Drift가 얼마인지 보여 줍니다.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Club Log에서 만드는 토큰: 이메일, 비밀번호, API 키를 대신합니다.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL이 QSO에 서명하고 모아서 LoTW로 보냅니다. 최대 30분에 한 번입니다. 실패하면 경고합니다.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>다른 PC로 옮길 수 있게 설정, 로그, 목록을 한 파일에 담습니다. 비밀번호는 제외됩니다.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>다음 시작 때 전체 사본에서 설정, 로그, 목록을 되돌립니다.</translation>
     </message>
 </context>
 <context>
@@ -38198,6 +38624,30 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>QRZ, Club Log, Cloudlog, eQSL에도 업로드</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;내 QSO용으로 켜 둔 서비스에만 보냅니다. QSO를 만든 프로그램이 이미 업로드한다면 꺼 두세요. 그렇지 않으면 두 번 도착합니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>다른 프로그램이 여기로 보내는 QSO를 로그에 기록, 포트</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;다른 프로그램이 이 포트로 QSO를 보냅니다. 일반 ADIF 또는 WSJT-X의 «logged ADIF» 메시지입니다. 로그에 들어가고 이미 교신한 것으로 계산됩니다. 이미 로그에 있는 QSO는 두 번 기록하지 않습니다.&lt;/p&gt;&lt;p&gt;ADIF 출력 포트(보통 2333)는 사용하지 마세요.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>네트워크의 다른 PC에서도 받기</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>내 QSO와 함께 ADIF 출력(UDP)으로도 보내기</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>메뉴 항목을 가로로 나열 (공간이 있을 때)</translation>
@@ -41039,6 +41489,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 가져오기: QSO를 중복 없이 NBMODES 로그에 한 번 복사합니다.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>새 QSO가 이 파일의 끝에도 추가됩니다.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>이 질문은 한 번만 합니다. 파일 › 로그와 설정 › 로그 및 LoTW에서 다시 찾을 수 있습니다.</translation>
     </message>
@@ -41085,6 +41539,88 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>In use now.</source>
         <translation>현재 사용 중.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>TQSL의 station location이 없습니다</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL이 인증서 기간 밖의 QSO를 건너뛰었습니다: %1. %2에 보관되어 있으니, 인증서를 갱신한 뒤 직접 보내세요.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL이 5분 안에 끝나지 않았습니다: 인증서가 비밀번호를 요구하는 것일 수 있습니다</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>%1의 QSO를 LoTW로 보내지 않았습니다: TQSL의 station location은 %2용입니다</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL을 찾을 수 없습니다</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>임시 파일을 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL 오류 %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>QSO %1건에 서명해 LoTW로 보냈습니다</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: TQSL이 일부 QSO를 건너뛰었습니다 (이미 전송했거나 인증서 기간 밖)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO는 대기열에 남으며 NBMODES가 자동으로 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO는 대기열에 남습니다: 옵션을 껐다가 켜거나 다음 시작 때 다시 전송됩니다.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>설정 파일을 읽을 수 없습니다</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1을(를) 읽을 수 없습니다</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>파일을 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>NBMODES가 만든 전체 사본이 아니거나 손상되었습니다</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>파일을 읽을 수 없습니다</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1을(를) 복사할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1을(를) 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>설정을 쓸 수 없습니다</translation>
     </message>
 </context>
 </TS>

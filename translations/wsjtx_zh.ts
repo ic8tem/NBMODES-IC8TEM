@@ -3358,8 +3358,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65 在一个周期内解码到此数量后停止（同 MSHV 的“Max decoded signals”）：在慢电脑上解码器能按时完成。全部 = 不限</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>同时使用其他程序的 ADIF（只读）</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>同时使用其他程序的 ADIF</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>也把我的新 QSO 添加到那里</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>用 NBMODES 完成的每个新 QSO 也会添加到该文件（WSJT-X、JTDX 或 MSHV 的日志）的末尾。已有内容绝不更改，并且会先保留一份文件副本。另一程序重新启动后会显示这些 QSO。</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3392,6 +3400,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>当 FT4 解码在您的发射周期开始之后才到达时。不勾选（默认）：周期开始后 1.8 秒内仍开始发射，再晚则等待 15 秒后的下一个发射周期。勾选：约 2.3 秒内仍开始发射（发射延迟较长时略短）。消息开头会缺失：能清楚听到您的 DX 仍可解码，信号弱的可能不行。这样发出的 RR73 或 73 会在下一个发射周期完整重发。</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>自动将 QSO 发送到 LoTW</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO 由 TQSL 签名后一起发送，最多每 30 分钟一次。失败时会出现警告，QSO 保留在队列中</translation>
     </message>
 </context>
 <context>
@@ -3882,6 +3898,14 @@ Error: %2 - %3</source>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>此行来自之前使用的配置文件：只取呼号，不会发射。</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; 是一个尚未完整收到的长呼号。仅凭频率无法判断是谁。</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; 可能是 %1，曾于 %3 在 %2 Hz 完整收到。这只是根据频率的提示：绝不用于呼叫或记录日志。</translation>
     </message>
 </context>
 <context>
@@ -7082,6 +7106,208 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>预约频率 (MHz),多普勒由 NBMODES 加上(例如 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>无法移除等待中的副本：%1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log 令牌…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log 令牌</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>没有系统钥匙串：无法保存 Club Log 令牌</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>在 clublog.org 的 Settings › API 中创建令牌，然后粘贴到这里（以 cl_ 开头）。它取代电子邮件、密码和 API 密钥，与用于 DXCC 状态的是同一个令牌。</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>已保存了一个令牌。将输入框留空即可删除它，并改回使用电子邮件、密码和 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>将输入框留空，像以前一样使用电子邮件、密码和 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>已删除 Club Log 令牌</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>这不像 Club Log 令牌：它必须以 cl_ 开头且不含空格。</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log 令牌已保存到系统钥匙串</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>无法保存 Club Log 令牌</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW：上传失败</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>自动上传到 LoTW 失败。</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>自动将 QSO 发送到 LoTW（TQSL）</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW：%1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>完整副本存为一个文件…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>恢复完整副本…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>完整副本</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>完整副本存为一个文件</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>恢复完整副本</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>完整副本 (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>完整副本未恢复：%1。
+
+设置和日志保持原样。</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>完整副本中的设置、日志和列表已恢复（%1 个文件）。
+
+发射前请在“设置”中检查电台、端口和声卡：在另一台电脑上它们的名称可能不同。密码、密钥和令牌不在副本中：请重新输入。</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>仅存在于本机的 %1 个 QSO 已保留在日志中。</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>以前的文件位于 %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>正在写入完整副本…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>未能生成完整副本：%1。</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>完整副本已就绪：
+%1
+
+在另一台电脑上安装 NBMODES，然后选择 文件 › 恢复完整副本。
+
+其中包含个人数据（呼号、网格定位、联系人、日志、设置）：请勿分享。其中不含密码、密钥和令牌。</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>还有一些 QSO 等待发送到在线日志：它们留在本机上，弃用本机前请让它发送完。</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>已有一个完整副本在等待下次启动。要忘掉它并保留当前的设置和日志吗？</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>正在检查完整副本…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>无法使用此文件：%1。</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>要恢复 %1 的完整副本（%2 个文件）吗？
+
+本机的设置和列表将被替换。仅存在于本机日志中的 QSO 会保留，以前的文件会移到单独的文件夹中。
+
+NBMODES 现在关闭：重新打开即可看到所有内容。</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>关闭 NBMODES 并恢复</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>无法将副本写入数据文件夹：未做任何更改。</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>星号代表任意字符：K1* 隐藏所有以 K1 开头的呼号，*XYZ 隐藏以 XYZ 结尾的呼号。至少需要两个字母或数字。</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1：范围太广，几乎会隐藏所有人。请在星号之外至少写两个字母或数字。</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>这台电脑跟不上:最近 %2 个周期中有 %1 个在下一周期开始后才完成解码,你的应答可能会发送得晚。如果持续出现,请在解码菜单中关闭此选项。</translation>
+    </message>
+    <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>端口 %1 是 NBMODES 的发送端口:请在 设置 › 报告 中选择其他端口</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>端口 %1 正被其他程序使用 (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>与 %1 的 QSO 未写入日志:无法写入 &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>已通过 UDP 收到与 %1 的 QSO 并记入日志 (%2 %3)</translation>
+    </message>
     <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>模式命令：Tx/Rx Hz、报告、F Tol、T/R、CQ</translation>
@@ -14996,6 +15222,14 @@ The source was opened read-only.</source>
         <translation>仅本次会话（不保存）</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>当前使用的配置文件的呼号</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>呼号后面的数字，例如 2 对应 %1。仅当另一个程序在此集群上使用同一呼号时才需要。</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
@@ -22548,9 +22782,9 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>根据 PSK Reporter，过去 %2 分钟内在 %1 上接收到您的电台（%3 UTC 更新）。
-呼号、以 dB 为单位的 SNR、距离或国家/地区、几分钟前。⧉ 可打开完整列表。</translation>
+呼号、以 dB 为单位的 SNR、距离或国家/地区、方位角、几分钟前。⧉ 可打开完整列表。</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
@@ -23199,6 +23433,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1；黄色下划线仅来自 PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X（谁收到了您，来自 PSK Reporter）</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>未连接，NBMODES 会自动重试；在此期间黄色下划线仅来自 PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>第一个服务器两次尝试失败后使用备用服务器。每 15 分钟重试第一个服务器，发射时绝不重试。</translation>
     </message>
@@ -23383,6 +23625,22 @@ Until the file is back, decoding does not start.</source>
         <translation>无法读取 %1。NBMODES 继续使用自己的日志，并会自动重试。</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 的末尾不是完整的 QSO：不会向其中写入任何内容。</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>无法创建 %1 的副本：不会向其中写入任何内容。</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>现在无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>你的新 QSO 已安全保存在 NBMODES 日志中：稍后会添加到该文件。</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>%1 不含可读的日志。NBMODES 继续使用自己的日志。</translation>
     </message>
@@ -23541,6 +23799,86 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>Doppler (Hz)</source>
         <translation>多普勒 (Hz)</translation>
+    </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>在接收频率窗口中也显示需求电台（仅显示）</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>单击：开启；再次单击：关闭。右键单击：开启或关闭 SuperFox。</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>新的美国州</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>仅 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>电台自行改变了频率</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>电台自行改变了频率</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>电台自行从 %1 变到了 %2 MHz。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>是 SDR 驱动程序改变了电台频率。NBMODES 已停止发射，不再移动 SDR，并将电台恢复到 %1 MHz。如果第二通道仍然无声，请关闭双路收听。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>是 SDR 驱动程序改变了电台频率。NBMODES 已停止发射，不再移动 SDR。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>这不是 NBMODES 发出的指令，NBMODES 已停止发射。请检查是否有其他程序在控制电台。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>支持包正在保存到：
+%1
+«报告…» 会打开一封发给 IC8TEM 的邮件：请附上支持包并发送。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>报告…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>不要再停止发射</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>直到 NBMODES 关闭</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>请附上此文件：%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>没有邮件程序：请将支持包发送到 ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -25164,6 +25502,22 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>由 CPU 绘制（macOS 上为自动）</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>新的美国州 %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>新网格 %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>该波段新的美国州:%1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>在我的列表中:%1</translation>
     </message>
 </context>
 <context>
@@ -31663,6 +32017,34 @@ The damaged file is kept as:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>信号正在增强的给予小幅加分，正在衰落的给予减分（SNR 趋势）</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>美国州</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>从未通联</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>仅限这些(留空 = 全部)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>无法识别:%1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>州由网格定位得出,与日志相同。如果网格跨越多个州,则不会因此呼叫该电台。</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>用逗号分隔。此处有内容时,只呼叫这些州或网格中的电台;优先队列和呼叫我的电台不受影响。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -32426,6 +32808,22 @@ PTT 通过 CAT。</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL 错误 %1:%2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>文件已接收，Club Log 将在几分钟内处理</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>相同的 QSO 在最近几天已经发送过</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>上传次数过多：请等待 %1 分钟后重试</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>缺少呼号</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -32473,6 +32871,18 @@ PTT 通过 CAT。</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log 拒绝了 %1 的 QSO：请检查该呼号是否在您的账户中，或检查凭据（HTTP %2：%3）</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>设置中缺少您的呼号</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>令牌被拒绝，改用电子邮件和密码：%1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>这是一个“Test mode”令牌，不会记录任何内容：请创建普通令牌</translation>
     </message>
 </context>
 <context>
@@ -37811,6 +38221,30 @@ Switch the radio to receive by hand (or turn it off) now.</source>
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>也上传到 QRZ、Club Log、Cloudlog 和 eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;仅上传到你为自己的 QSO 启用的服务。如果进行 QSO 的程序已经上传,请保持关闭,否则会重复到达。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>将其他程序发送到此处的 QSO 记入日志,端口</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;其他程序把 QSO 发送到此端口,使用普通 ADIF 或 WSJT-X 的 «logged ADIF» 消息:它们会写入日志并视为已通联。日志中已有的 QSO 不会重复写入。&lt;/p&gt;&lt;p&gt;不要使用 ADIF 输出的端口(通常为 2333)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>也接收网络中其他电脑发送的</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>连同我的 QSO 一起发送到 ADIF 输出 (UDP)</translation>
+    </message>
+    <message>
         <source>Main window</source>
         <translation>主窗口</translation>
     </message>
@@ -40611,8 +41045,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>一次解码整个 EME 频段：选择 SDR 和波段，MAP65 或 QMAP 即按设置打开。</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>用另一程序的日志判断是否通联过：文件只读，不复制任何内容。</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>用另一程序的日志判断是否通联过。</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -40645,6 +41079,22 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>每次飞机过境时信号移动有多快，以及 Q65 需要多大的 Max Drift。</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>您在 Club Log 中创建的令牌：取代电子邮件、密码和 API 密钥。</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL 对 QSO 签名并一起发送到 LoTW，最多每 30 分钟一次。失败时发出警告。</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>将设置、日志和列表放入一个文件，便于迁移到另一台电脑。不包含密码。</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>下次启动时从完整副本恢复设置、日志和列表。</translation>
     </message>
 </context>
 <context>
@@ -41892,6 +42342,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 导入：其 QSO 一次性复制到 NBMODES 日志，不产生重复。</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>你的新 QSO 也会添加到此文件的末尾。</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>此问题只询问一次。可在 文件 › 日志 以及 设置 › 日志和 LoTW 中再次找到。</translation>
     </message>
@@ -42457,6 +42911,88 @@ NBMODES 现在将关闭：重新打开后即可看到这些设置。当前设置
     <message>
         <source>Leave it as it is</source>
         <translation>保持不变</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>缺少 TQSL 的 station location</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL 跳过了证书日期范围之外的 QSO：%1。它们保存在 %2 中：更新证书后请手动发送。</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL 在 5 分钟内未完成：可能证书要求输入密码</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>与 %1 的 QSO 未发送到 LoTW：TQSL 的 station location 属于 %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>未找到 TQSL</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>无法写入临时文件</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL 错误 %1：%2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>已签名并发送 %1 个 QSO 到 LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW：TQSL 跳过了部分 QSO（已发送过，或超出证书日期范围）</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1。QSO 保留在队列中，NBMODES 会自动重试。</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1。QSO 保留在队列中：关闭再打开该选项时或下次启动时会重新发送。</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>无法读取设置文件</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>无法读取 %1</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>无法写入文件</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>这不是 NBMODES 生成的完整副本，或文件已损坏</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>无法读取文件</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>无法复制 %1</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>无法写入 %1</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>无法写入设置</translation>
     </message>
 </context>
 </TS>

@@ -2777,9 +2777,9 @@ static double _f02_ = 1200;
 void DecoderMs::StrtDec1()
 {
     usleep(18000); //qDebug()<<"1";
-    if      (s_mode == 11) { if (DecFt8_1) DecFt8_1->ft8_decode(static_dat1,s_static_dat_count,(_f01_-CORFT8),_f02_,s_nfqso_all,have_dec1_,id3decFt,s_f00,s_f01); }
-    else if (s_mode == 13) { if (DecFt4_1) DecFt4_1->ft4_decode(static_dat1,(_f01_-CORFT4),_f02_,s_f00,s_f01,s_nfqso_all,have_dec1_); }
-    else if (s_mode == 18) { if (DecFt2_1) DecFt2_1->ft2_decode(static_dat1,(_f01_-CORFT2),_f02_,s_f00,s_f01,s_nfqso_all,have_dec1_); }
+    if      (s_mode == 11) { if (DecFt8_1) DecFt8_1->ft8_decode(static_dat1.data(),s_static_dat_count,(_f01_-CORFT8),_f02_,s_nfqso_all,have_dec1_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_1) DecFt4_1->ft4_decode(static_dat1.data(),(_f01_-CORFT4),_f02_,s_f00,s_f01,s_nfqso_all,have_dec1_); }
+    else if (s_mode == 18) { if (DecFt2_1) DecFt2_1->ft2_decode(static_dat1.data(),(_f01_-CORFT2),_f02_,s_f00,s_f01,s_nfqso_all,have_dec1_); }
     end_dec1_ = true;
     TryEndThr();
 }
@@ -2787,9 +2787,9 @@ static double _f03_ = 1700;
 void DecoderMs::StrtDec2()
 {
     usleep(19000); //qDebug()<<"2";
-    if      (s_mode == 11) { if (DecFt8_2) DecFt8_2->ft8_decode(static_dat2,s_static_dat_count,(_f02_-CORFT8),_f03_,s_nfqso_all,have_dec2_,id3decFt,s_f00,s_f01); }
-    else if (s_mode == 13) { if (DecFt4_2) DecFt4_2->ft4_decode(static_dat2,(_f02_-CORFT4),_f03_,s_f00,s_f01,s_nfqso_all,have_dec2_); }
-    else if (s_mode == 18) { if (DecFt2_2) DecFt2_2->ft2_decode(static_dat2,(_f02_-CORFT2),_f03_,s_f00,s_f01,s_nfqso_all,have_dec2_); }
+    if      (s_mode == 11) { if (DecFt8_2) DecFt8_2->ft8_decode(static_dat2.data(),s_static_dat_count,(_f02_-CORFT8),_f03_,s_nfqso_all,have_dec2_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_2) DecFt4_2->ft4_decode(static_dat2.data(),(_f02_-CORFT4),_f03_,s_f00,s_f01,s_nfqso_all,have_dec2_); }
+    else if (s_mode == 18) { if (DecFt2_2) DecFt2_2->ft2_decode(static_dat2.data(),(_f02_-CORFT2),_f03_,s_f00,s_f01,s_nfqso_all,have_dec2_); }
     end_dec2_ = true;
     TryEndThr();
 }
@@ -2797,9 +2797,9 @@ static double _f04_ = 2200;
 void DecoderMs::StrtDec3()
 {
     usleep(20000); //qDebug()<<"3";
-    if      (s_mode == 11) { if (DecFt8_3) DecFt8_3->ft8_decode(static_dat3,s_static_dat_count,(_f03_-CORFT8),_f04_,s_nfqso_all,have_dec3_,id3decFt,s_f00,s_f01); }
-    else if (s_mode == 13) { if (DecFt4_3) DecFt4_3->ft4_decode(static_dat3,(_f03_-CORFT4),_f04_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
-    else if (s_mode == 18) { if (DecFt2_3) DecFt2_3->ft2_decode(static_dat3,(_f03_-CORFT2),_f04_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    if      (s_mode == 11) { if (DecFt8_3) DecFt8_3->ft8_decode(static_dat3.data(),s_static_dat_count,(_f03_-CORFT8),_f04_,s_nfqso_all,have_dec3_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_3) DecFt4_3->ft4_decode(static_dat3.data(),(_f03_-CORFT4),_f04_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    else if (s_mode == 18) { if (DecFt2_3) DecFt2_3->ft2_decode(static_dat3.data(),(_f03_-CORFT2),_f04_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
     end_dec3_ = true;
     TryEndThr();
 }
@@ -2807,9 +2807,9 @@ static double _f05_ = 2700;
 void DecoderMs::StrtDec4()
 {
     usleep(21000); //qDebug()<<"4";
-    if      (s_mode == 11) { if (DecFt8_4) DecFt8_4->ft8_decode(static_dat4,s_static_dat_count,(_f04_-CORFT8),_f05_,s_nfqso_all,have_dec4_,id3decFt,s_f00,s_f01); }
-    else if (s_mode == 13) { if (DecFt4_4) DecFt4_4->ft4_decode(static_dat4,(_f04_-CORFT4),_f05_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
-    else if (s_mode == 18) { if (DecFt2_4) DecFt2_4->ft2_decode(static_dat4,(_f04_-CORFT2),_f05_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    if      (s_mode == 11) { if (DecFt8_4) DecFt8_4->ft8_decode(static_dat4.data(),s_static_dat_count,(_f04_-CORFT8),_f05_,s_nfqso_all,have_dec4_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_4) DecFt4_4->ft4_decode(static_dat4.data(),(_f04_-CORFT4),_f05_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    else if (s_mode == 18) { if (DecFt2_4) DecFt2_4->ft2_decode(static_dat4.data(),(_f04_-CORFT2),_f05_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
     end_dec4_ = true;
     TryEndThr();
 }
@@ -2817,9 +2817,9 @@ static double _f06_ = 3200;
 void DecoderMs::StrtDec5()
 {
     usleep(22000); //qDebug()<<"5";
-    if      (s_mode == 11) { if (DecFt8_5) DecFt8_5->ft8_decode(static_dat5,s_static_dat_count,(_f05_-CORFT8),_f06_,s_nfqso_all,have_dec4_,id3decFt,s_f00,s_f01); }
-    else if (s_mode == 13) { if (DecFt4_5) DecFt4_5->ft4_decode(static_dat5,(_f05_-CORFT4),_f06_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
-    else if (s_mode == 18) { if (DecFt2_5) DecFt2_5->ft2_decode(static_dat5,(_f05_-CORFT2),_f06_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    if      (s_mode == 11) { if (DecFt8_5) DecFt8_5->ft8_decode(static_dat5.data(),s_static_dat_count,(_f05_-CORFT8),_f06_,s_nfqso_all,have_dec4_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_5) DecFt4_5->ft4_decode(static_dat5.data(),(_f05_-CORFT4),_f06_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    else if (s_mode == 18) { if (DecFt2_5) DecFt2_5->ft2_decode(static_dat5.data(),(_f05_-CORFT2),_f06_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
     end_dec5_ = true;
     TryEndThr();
 }
@@ -3184,6 +3184,13 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
             c_arrrs = 48000;//ft2 4s
         }
 
+        // voce 809: solo le copie che servono; restano per i periodi dopo
+        size_t const cdat = 190000;
+        if (static_dat1.empty()) static_dat1.resize(cdat);
+        if (nthr>2 && static_dat2.empty()) static_dat2.resize(cdat);
+        if (nthr>3 && static_dat3.empty()) static_dat3.resize(cdat);
+        if (nthr>4 && static_dat4.empty()) static_dat4.resize(cdat);
+        if (nthr>5 && static_dat5.empty()) static_dat5.resize(cdat);
         for (int i = 0; i < c_arrrs; ++i)
         {
             //min=2

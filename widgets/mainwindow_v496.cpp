@@ -617,6 +617,8 @@ void MainWindow::nbmV496Setup ()
           if (!nbmAdifReserveFlush (QStringLiteral ("avvio"))) nbmAdifReserveTimer ();
         });
     }
+  // voce 805: QSO rimasti da aggiungere al log dell'altro programma dalla sessione prima
+  if (QFileInfo::exists (nbmOtherAdifQueue ())) QTimer::singleShot (20000, this, [this] {if (!m_closing) nbmOtherAdifStart ();});
   // finestre fuori dallo schermo: filtro per tutta la sessione (vale anche per le finestre aperte dopo)
   qApp->installEventFilter (new ScreenFitFilter {this});
 }

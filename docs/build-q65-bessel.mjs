@@ -1,7 +1,8 @@
 // IC8TEM-Claude (23/12, voce 758, IC8TEM: «in tedesco voglio un pdf con colori e immagini se servano a spiegare»,
-// «anche in italiano pdf con immagini»): dai testi docs/Q65-BESSEL-de.md e -it.md crea i PDF con le figure a colori.
+// «anche in italiano pdf con immagini»): dai testi docs/Q65-BESSEL-de.md, -it.md e -en.md crea i PDF con le figure a colori.
 // Il testo resta solo nei .md; qui ci sono le figure. I numeri dei grafici si leggono dalle tabelle dei .md.
-// Serve: node, pandoc e Chrome/Chromium (variabile CHROME se non si trova). Uso: node docs/build-q65-bessel.mjs [de] [it]
+// Serve: node, pandoc e Chrome/Chromium (variabile CHROME se non si trova). Uso: node docs/build-q65-bessel.mjs [de] [it] [en]
+// 25/12: anche in inglese (IC8TEM: «carica i pdf bessel route su github»)
 import {execFileSync} from 'node:child_process';
 import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -18,7 +19,7 @@ const BLUE = '#2a78d6', ORANGE = '#eb6834', NAVY = '#1f4e8c', INK = '#222', SOFT
 
 const L = {
   de: {
-    lang: 'de', subtitle: 'NBMODES-IC8TEM 1.14 (in Vorbereitung) · Erklärung mit Bildern',
+    lang: 'de', subtitle: 'NBMODES-IC8TEM ab 1.14.0 · Erklärung mit Bildern',
     afterShort: '## 1. ', fig1: 'In anderen Fällen', fig2: '**Jetzt: Zuerst', fig3: '**Das Zeichen (B).**', fig4: '**Wo sie nicht',
     fig5: '- **Stabile, schmale', fig6: '- Liest die Bessel', fig7: '- Nach Entscheidung',
     old: 'Bisher', bes: 'Mit Bessel',
@@ -46,7 +47,7 @@ const L = {
     menu: ['Dekodieren', 'Q65 Pile-up (EME-DXpedition)', 'Q65 Mehrfach-FTOL (schmale Fenster)', 'Q65 Bessel metric (narrow signals)', 'Hier klicken: ein oder aus'],
   },
   it: {
-    lang: 'it', subtitle: 'NBMODES-IC8TEM 1.14 (in preparazione) · Spiegazione con immagini',
+    lang: 'it', subtitle: 'NBMODES-IC8TEM dalla 1.14.0 · Spiegazione con immagini',
     afterShort: '## 1. ', fig1: 'Altre volte il segnale', fig2: '**Adesso: prima', fig3: '**Il segno (B).**', fig4: '**Dove non si usa',
     fig5: '- **Segnali fermi', fig6: '- Se la Bessel legge', fig7: '- Per decisione',
     old: 'Prima', bes: 'Con la Bessel',
@@ -72,6 +73,34 @@ const L = {
     groups: ['Segnali fermi e stretti', 'Allargati dal Doppler'], files: 'file letti su 200',
     ms: 'millisecondi', cases: ['60A, senza nominativi', '60A, con i nominativi', '60B, senza nominativi'],
     menu: ['Decodifica', 'Q65 Pile-up (DXpedition EME)', 'Q65, FTOL multiplo (finestre strette)', 'Q65, metrica di Bessel (segnali stretti)', 'Clic qui: accesa o spenta'],
+  },
+  en: {
+    lang: 'en', subtitle: 'NBMODES-IC8TEM since 1.14.0 · Explained with pictures',
+    afterShort: '## 1. ', fig1: 'At other times', fig2: '**Now: the narrow', fig3: '**The (B) mark.**', fig4: '**Where it is not',
+    fig5: '- **Steady, narrow', fig6: '- If the Bessel', fig7: '- By IC8TEM',
+    old: 'Before', bes: 'With Bessel',
+    tiles: [['126 → 188', 'periods decoded out of 200', '60A, −27 dB, steady simulated signal'],
+            ['+28%', 'computing with nothing there', 'measured on the development PC'],
+            ['0', 'on-air tests', 'all the signals are simulated']],
+    cap: ['The path via the Moon (sketch, not to scale). The tone leaves narrow and may come back widened.',
+      'Two signals, two ways to measure them (sketch, not measured data). In colour: the bins used in the calculation.',
+      'The order of attempts in the decoder, simplified. As soon as a step reads the message, the search for that signal ends.',
+      'What a line with the (B) mark looks like (made-up example).',
+      'Files decoded out of 200 in each case, without known callsigns, simulated signals. The values are in the table above.',
+      'Average computing time for a period of noise only (development PC, one thread, "Deep" decoding).',
+      'The menu entry (drawn, not a screenshot). A tick means the Bessel metric is on.'],
+    fig: 'Figure',
+    moon: {moon: 'Moon', moonSub: 'rough surface', earthA: 'Transmitting', earthB: 'Receiving', sent: 'sent: narrow',
+      calm: 'received: still narrow', wide: 'received: widened', calmTag: 'Bessel helps here', wideTag: 'Wide models work here', freq: 'frequency'},
+    grid: {cols: ['Before: sum of several bins', 'Bessel: the central bin only'], rows: ['Narrow signal', 'Wide signal'],
+      v: [['A lot of noise is added too', false], ['Only the tone counts', true], ['All the energy is used', true], ['Energy at the sides is lost', false]],
+      noise: 'noise'},
+    flow: [['1', 'Known callsigns', 'search in the list', 'line with q3'], ['2', 'Bessel metric', 'one bin per tone', 'q0, q1, q2 with (B)'],
+      ['3', 'Wide models', 'several widths', 'q0, q1, q2 without (B)']], no: 'not read', neu: 'NEW',
+    line: ['time', 'dB', 'delay', 'tone', 'message', 'tag', 'read with Bessel'],
+    groups: ['Steady, narrow signals', 'Widened by Doppler'], files: 'files decoded out of 200',
+    ms: 'milliseconds', cases: ['60A, no callsigns', '60A, with callsigns', '60B, no callsigns'],
+    menu: ['Decode', 'Q65 Pile-up (EME DXpedition)', 'Q65 multiple FTOL (narrow windows)', 'Q65 Bessel metric (narrow signals)', 'Click here: on or off'],
   },
 };
 
@@ -173,7 +202,7 @@ function figGain (t, rows) {
     marks += text (0, y + 14, t.groups[k], {b: 1, size: 12.5, fill: NAVY});
     y += 20;
     for (const [name, db, a, b] of g) {
-      marks += text (X - 8, y + 14, `${k ? name.replace (/Doppler /, '') : name.split (',')[0]}, ${db} dB`, {a: 'end'});
+      marks += text (X - 8, y + 14, `${k ? name.replace (/ ?Doppler ?/, ' ').trim () : name.split (',')[0]}, ${db} dB`, {a: 'end'});
       marks += (a > 0 ? hbar (X, y, sc (a), 9, BLUE) : '') + text (X + sc (a) + 5, y + 8, a, {size: 10.5});
       marks += (b > 0 ? hbar (X, y + 11, sc (b), 9, ORANGE) : '') + text (X + sc (b) + 5, y + 19.5, b, {size: 10.5, b: 1});
       y += 25;
@@ -234,7 +263,7 @@ function table (md, header) {
 
 const tmp = mkdtempSync (join (tmpdir (), 'q65-bessel-'));
 try {
-  for (const lang of process.argv.slice (2).length ? process.argv.slice (2) : ['de', 'it']) {
+  for (const lang of process.argv.slice (2).length ? process.argv.slice (2) : ['de', 'it', 'en']) {
     const t = L[lang];
     let md = readFileSync (join (docs, `Q65-BESSEL-${lang}.md`), 'utf8').replace (/\r\n/g, '\n');
     const title = md.match (/^# (.*)$/m)[1];
@@ -243,6 +272,7 @@ try {
     const cpu = table (md, heads.find (r => r.includes (t.old) && !/\| dB \|/.test (r))).map (([n, a, b]) => [n, parseInt (a), parseInt (b)]);
     if (gain.length !== 11 || cpu.length !== 3 || [...gain, ...cpu].flat ().some (Number.isNaN)) throw new Error (`${lang}: tabelle non lette bene`);
     md = md.replace (/^# .*\n+/, '').replace (/^.*(English|Italiano).*·.*\n+/, '');   // titolo e riga delle lingue
+    md = md.replace (/ [^.]*\[PDF\]\([^)]*\)\./, '');   // il rimando al PDF serve solo nel .md
     const put = (anchor, html) => {
       if (md.split (`\n${anchor}`).length !== 2) throw new Error (`${lang}: punto non trovato o doppio: ${anchor}`);
       md = md.replace (`\n${anchor}`, () => `\n\`\`\`{=html}\n${html}\n\`\`\`\n\n${anchor}`);

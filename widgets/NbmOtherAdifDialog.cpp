@@ -48,9 +48,11 @@ namespace nbm
     note_ = label ({});
     note_->setObjectName (QStringLiteral ("nbmOtherAdifNote"));
 
-    label (tr ("Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are "
+    readOnly_ = label (tr ("Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are "
                "never sent to Club Log, eQSL, LoTW or other services.\n"
                "Import it: its QSOs are copied once into the NBMODES log, without duplicates."));
+    append_ = label (tr ("Your new QSOs are also added at the end of this file."));   // voce 805
+    append_->setObjectName (QStringLiteral ("nbmOtherAdifAppend"));
     if (setup_.proposal) label (tr ("This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW."));
 
     auto * buttons = new QHBoxLayout;
@@ -121,6 +123,9 @@ namespace nbm
     use_->setEnabled (any);
     import_->setEnabled (any && fi.isFile ());
     files_->setEnabled (any);
+    bool const append = any && otheradif::sameFile (file, setup_.append);   // voce 805: «solo letto» si dice solo se e' vero
+    readOnly_->setVisible (!append);
+    append_->setVisible (append);
     if (!any) note_->setText (tr ("No log of another program found on this computer: choose the ADIF file."));
     else if (!fi.isFile ()) note_->setText (tr ("The file is not there now. NBMODES reads it as soon as it comes back."));
     else

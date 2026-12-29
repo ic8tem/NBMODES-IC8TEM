@@ -327,8 +327,15 @@ rm -rf "$PROVA"
 # il primo avvio in assoluto comprende il controllo di macOS sull'app nuova, di durata non nota: limite tre volte piu' largo
 # (il tempo del solo programma e' nel riepilogo). Dopo 2,5 s si apre il
 # benvenuto, che cerca WSJT-X, JTDX e MSHV: se quella ricerca leggesse Scrivania o Download la finestra resterebbe ferma
-# sulla domanda di macOS e i battiti si fermerebbero. Con il benvenuto aperto macOS rifiuta l'uscita: per questo «colpo»
+# sulla domanda di macOS e i battiti si fermerebbero. Qui «colpo»; l'uscita col benvenuto aperto e' la prova 1b
 prova 1 "primo avvio, senza impostazioni e senza registro, come dal Finder" $((LIMITE * 3)) $((ATTESA_VIVA * 2 / 3)) finder colpo
+
+# ---- 1b. uscita col benvenuto aperto (IC8TEM, 25/12: «Cmd+Q chiude tutto») ----
+# il benvenuto si apre dopo 2,5 s: Cmd+Q deve chiudere anche lui, e al prossimo avvio deve ricomparire
+rm -rf "$PROVA"
+prova 1b "primo avvio, uscita con Cmd+Q a benvenuto aperto" "$LIMITE" 15 finder uscita
+if ! grep -q "Primo avvio: popup di benvenuto" "$REGISTRO" 2>/dev/null; then avviso "prova 1b: il benvenuto non si e' aperto, la prova non dice niente"; fi
+if grep -q "FirstRunDone=true" "$INI" 2>/dev/null; then errore "prova 1b: il benvenuto risulta gia' visto, non ricomparirebbe"; fi
 
 # ---- 2. senza registro ----
 rm -rf "$PROVA"

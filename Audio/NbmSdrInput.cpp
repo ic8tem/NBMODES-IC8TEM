@@ -4,6 +4,7 @@
 #include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmIqOut.hpp"
 #include "Audio/NbmIqSources.hpp"
+#include "Audio/NbmRadioCenter.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "Audio/NbmSmartBlanker.hpp"
 
@@ -19,6 +20,7 @@
 #include <QDataStream>
 #include <QDateTime>
 #include <QFile>
+#include <QFileInfo>
 #include <QHostAddress>
 #include <QUdpSocket>
 #include <QMutexLocker>
@@ -323,6 +325,12 @@ namespace nbm
   {
     dialRf_ = rfHz;
     applyDial ();
+  }
+
+  void SdrAudioInput::holdCenter ()
+  {
+    config_["extioHoldCenter"] = true;
+    if (backend_) backend_->holdCenter ();
   }
 
   void SdrAudioInput::applyDial ()
@@ -693,6 +701,7 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 13): correzioni del motore (TCI): nuova frequenza di campionamento -> canali rifatti;
     // stato del flusso -> finestra a banda larga. Il motore TCI chiama dal thread di questa sorgente.
     backend_->onRateChanged = [this] (double) {rebuildForRate ();};
+    backend_->onCenterAsked = [this] (double hz) {Q_EMIT centerAsked (hz);};   // voce 810
     health_ = 0;                                   // voce 381: stato della correzione per la riga SDR
     healthDetail_ = -1;
     centerLogged_ = false;
@@ -728,7 +737,14 @@ namespace nbm
     backend_->setTransmitting (tx_);
     startSide ();                                  // voce 380, punto 3: prima di open (i motori a thread mandano subito)
     QString err;
-    if (!backend_->open (config_, &err))
+    auto config = config_;
+    // IC8TEM-Claude (28/12, voce 806, IK0NHT): la DLL ExtIO dell'IC-7610 si apre dove sta la radio, se no la sposterebbe
+    // voce 810: e cosi' una DLL che il paracadute ha gia' visto muovere la radio
+    if (name == QLatin1String ("extio") && (config.value ("extioHoldCenter").toBool ()
+                                            || extioCenterIsRadio (QFileInfo {config.value ("device").toString ()}.completeBaseName ())))
+      config["centerHz"] = radioStartCenter (config.value ("centerHz").toDouble (), dialRf_, radioShift_,
+                                             config.value ("loOffsetHz").toDouble ());
+    if (!backend_->open (config, &err))
       {
         stopSide ();
         backend_.reset ();

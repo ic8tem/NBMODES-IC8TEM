@@ -3373,8 +3373,16 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
         <translation>JT65 stopt na dit aantal decoderingen in één periode (zoals MSHV «Max decoded signals»): op trage computers is de decoder dan op tijd klaar. Alles = geen limiet</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Ook de ADIF van een ander programma gebruiken (alleen lezen)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Ook de ADIF van een ander programma gebruiken</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Mijn nieuwe QSO&apos;s daar ook toevoegen</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Elk nieuw QSO met NBMODES wordt ook aan het einde van dat bestand toegevoegd (log van WSJT-X, JTDX of MSHV). Wat er al in staat wordt nooit gewijzigd, en eerst wordt een kopie van het bestand bewaard. Het andere programma toont deze QSO&apos;s als u het opnieuw start.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3409,6 +3417,14 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Als een FT4-decode binnenkomt nadat je TX-periode al begonnen is. Niet aangevinkt (standaard): de TX start tot 1,8 s in de periode, later wacht hij op je volgende TX-periode, 15 s later. Aangevinkt: de TX start tot ongeveer 2,3 s in de periode (iets minder bij een langere TX-vertraging). Het begin van het bericht ontbreekt: een DX die je goed hoort kan het toch decoderen, een zwakke misschien niet. Een zo verzonden RR73 of 73 wordt in de volgende TX-periode volledig herhaald.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>QSO&apos;s vanzelf naar LoTW sturen</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>De QSO&apos;s worden door TQSL ondertekend en samen verstuurd, hoogstens eens per 30 minuten. Als het mislukt verschijnt een waarschuwing en blijven de QSO&apos;s in de wachtrij</translation>
     </message>
 </context>
 <context>
@@ -3871,6 +3887,14 @@ Fout: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Verdachte regel: in de tekstmodi van meteor scatter (zonder foutcontrole) is een regel met minder dan twee calls vaak ruis. Hij wordt alleen gemarkeerd, nooit verwijderd: controleer hem voordat je antwoordt.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; is een lange roepnaam die nog niet volledig is gehoord. Uit de frequentie valt niet te zeggen wie het is.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; is mogelijk %1, volledig gehoord op %2 Hz om %3. Alleen een aanwijzing op basis van de frequentie: die wordt nooit gebruikt om te roepen of te loggen.</translation>
     </message>
 </context>
 <context>
@@ -7047,6 +7071,208 @@ Fout: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Sked-frequentie in MHz, NBMODES telt de Doppler erbij op (bijv. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>De wachtende kopie kan niet worden verwijderd: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log-token…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log-token</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Geen sleutelbos van het systeem: het Club Log-token kan niet worden bewaard</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Maak het token aan op clublog.org, Settings › API, en plak het hier (het begint met cl_). Het vervangt e-mail, wachtwoord en API-sleutel, en het is hetzelfde token dat voor de DXCC-status wordt gebruikt.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Er is al een token opgeslagen. Laat het vak leeg om het te verwijderen en terug te gaan naar e-mail, wachtwoord en API-sleutel.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Laat het vak leeg om e-mail, wachtwoord en API-sleutel te gebruiken zoals voorheen.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log-token verwijderd</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Dit lijkt geen Club Log-token: het moet met cl_ beginnen en geen spaties bevatten.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log-token opgeslagen in de sleutelbos van het systeem</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Het Club Log-token kon niet worden opgeslagen</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: uploaden mislukt</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Het automatisch uploaden naar LoTW is mislukt.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>QSO&apos;s vanzelf naar LoTW sturen (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Volledige kopie in één bestand…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Een volledige kopie terugzetten…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Volledige kopie</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Volledige kopie in één bestand</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Een volledige kopie terugzetten</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Volledige kopie (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>De volledige kopie is niet teruggezet: %1.
+
+Instellingen en log zijn zoals voorheen.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Instellingen, log en lijsten uit de volledige kopie zijn terug (%1 bestanden).
+
+Controleer vóór het zenden radio, poorten en geluidskaart in de Instellingen: op een andere pc kunnen ze anders heten. Wachtwoorden, sleutels en tokens zitten niet in de kopie: voer ze opnieuw in.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO&apos;s die alleen op deze pc stonden, zijn in het log behouden.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>De vorige bestanden staan in %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Volledige kopie schrijven…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>De volledige kopie is niet gemaakt: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Volledige kopie klaar:
+%1
+
+Installeer NBMODES op de andere pc en kies dan Bestand › Een volledige kopie terugzetten.
+
+Ze bevat persoonlijke gegevens (roepnaam, locator, contacten, log, instellingen): deel ze niet. Wachtwoorden, sleutels en tokens zitten er niet in.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Enkele QSO&apos;s wachten nog op verzending naar de online logs: ze blijven op deze pc, laat ze eerst versturen voordat je hem verlaat.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Er wacht al een volledige kopie op de volgende start. Deze vergeten en de huidige instellingen en het log behouden?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Volledige kopie controleren…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Dit bestand kan niet worden gebruikt: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>De volledige kopie van %1 (%2 bestanden) terugzetten?
+
+Instellingen en lijsten van deze pc worden vervangen. QSO&apos;s die alleen in het log van deze pc staan, blijven behouden en de vorige bestanden gaan naar een aparte map.
+
+NBMODES sluit nu af: open het opnieuw en alles staat er.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>NBMODES sluiten en terugzetten</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>De kopie kan niet in de gegevensmap worden geschreven: er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Een sterretje staat voor willekeurige tekens: K1* verbergt elke roepnaam die met K1 begint, *XYZ die op XYZ eindigen. Er zijn minstens twee letters of cijfers nodig.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: te ruim, het zou bijna iedereen verbergen. Schrijf minstens twee letters of cijfers bij het sterretje.</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Deze pc houdt het niet bij: in %1 van de laatste %2 perioden was het decoderen pas klaar nadat de volgende periode was begonnen, dus je antwoord kan te laat de lucht in gaan. Blijft dit zo, zet deze keuze dan uit in het decodeermenu.</translation>
+    </message>
+    <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>naar poort %1 zendt NBMODES zelf: kies een andere in Instellingen › Rapportage</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>poort %1 wordt gebruikt door een ander programma (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO met %1 staat NIET in het log: kan niet schrijven naar &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO met %1 via UDP ontvangen en gelogd (%2 %3)</translation>
+    </message>
     <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Opdrachten van de modus: Tx/Rx Hz, rapport, F Tol, T/R, CQ</translation>
@@ -15738,6 +15964,14 @@ De bron is alleen-lezen geopend.</translation>
         <translation>alleen deze sessie (niet opgeslagen)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>roepnaam van het gebruikte profiel</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Nummer na de roepnaam, bijv. 2 voor %1. Alleen nodig als een ander programma dezelfde roepnaam op dit cluster gebruikt.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
@@ -19868,6 +20102,14 @@ Stations die jou roepen, de huidige DX, de jachtwachtrij, de automatische oproep
         <translation>%1; gele onderstrepingen alleen van PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (wie u hoort, van PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>niet verbonden, NBMODES probeert het vanzelf opnieuw; intussen komen de gele onderstrepingen alleen van PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Na twee mislukte pogingen op de eerste server wordt de reserveserver gebruikt. De eerste server wordt elke 15 minuten opnieuw geprobeerd, nooit tijdens zenden.</translation>
     </message>
@@ -21894,9 +22136,9 @@ Nu het beste voor sporadische meteoren: kant %9 = HOT %10. Naar de rotor gestuur
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stations die je op %1 in de laatste %2 minuten ontvingen, volgens PSK Reporter (bijgewerkt %3 UTC).
-Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.</translation>
+Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledige lijst.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22013,6 +22255,22 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>%1 kan niet worden gelezen. NBMODES gaat door met zijn eigen log en probeert het vanzelf opnieuw.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 eindigt niet met een volledig QSO: er wordt niets in geschreven.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>De kopie van %1 kon niet worden gemaakt: er wordt niets in geschreven.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Er kan nu niet in %1 worden geschreven.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Uw nieuwe QSO&apos;s staan veilig in het log van NBMODES: ze worden later aan dat bestand toegevoegd.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22470,6 +22728,86 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
     <message>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
+    </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Stations uit Gezocht ook in het venster RX-frequentie tonen (alleen weergave)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Klik: aan; nog een klik: uit. Rechtsklik: SuperFox aan of uit.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>nieuwe Amerikaanse staat</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>alleen in %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>de radio is vanzelf van frequentie veranderd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>De radio is vanzelf van frequentie veranderd</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>De radio is vanzelf van %1 naar %2 MHz gegaan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Het SDR-stuurprogramma verplaatste hem. NBMODES heeft de uitzending gestopt, verplaatst de SDR niet meer en zet de radio terug op %1 MHz. Blijft het tweede kanaal stil, zet dan dubbel luisteren uit.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Het SDR-stuurprogramma verplaatste hem. NBMODES heeft de uitzending gestopt en verplaatst de SDR niet meer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES heeft hier niet om gevraagd en heeft de uitzending gestopt. Controleer of een ander programma de radio bestuurt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Het ondersteuningspakket wordt opgeslagen in:
+%1
+«Melden…» opent een e-mail aan IC8TEM: voeg het pakket als bijlage toe en verstuur hem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Melden…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Stop mij niet meer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Tot NBMODES wordt gesloten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Voeg dit bestand als bijlage toe: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Geen e-mailprogramma: stuur het pakket naar ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24093,6 +24431,22 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC niet bevestigd op LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nieuwe Amerikaanse staat %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>nieuwe grid %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nieuwe Amerikaanse staat op de band: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>in mijn lijst: %1</translation>
     </message>
 </context>
 <context>
@@ -30308,6 +30662,34 @@ Het beschadigde bestand is bewaard als:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Kleine bonus voor wie sterker wordt, malus voor wie wegvalt (SNR-trend)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>Amerikaanse staat</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grid</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>nooit gewerkt</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>alleen deze (leeg = alle)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Niet herkend: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>De staat komt uit de locator, net als in het log. Ligt het grid in meer dan één staat, dan wordt het station om deze reden niet geroepen.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Scheid ze met komma&apos;s. Staat hier iets, dan worden alleen stations in deze staten of grids geroepen; de prioriteitswachtrij en wie mij roept veranderen niet.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31071,6 +31453,22 @@ De PTT gaat via CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL-fout %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>bestand geaccepteerd, Club Log verwerkt het binnen enkele minuten</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>dezelfde QSO&apos;s zijn de afgelopen dagen al verstuurd</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>te veel uploads: wacht %1 minuten en probeer het opnieuw</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>roepnaam ontbreekt</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31118,6 +31516,18 @@ De PTT gaat via CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log weigerde de QSO&apos;s van %1: controleer of de call in je account staat, of de inloggegevens (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>je roepnaam ontbreekt in de Instellingen</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>token geweigerd, e-mail en wachtwoord worden gebruikt: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>dit is een «Test mode»-token, er wordt niets gelogd: maak een gewoon token</translation>
     </message>
 </context>
 <context>
@@ -36307,8 +36717,8 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <translation>Toont of verbergt de Multi Answer-kaart. Multi Answer blijft aan of uit zoals het is.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Gebruikt het log van een ander programma voor al gewerkt: het bestand wordt alleen gelezen, er wordt niets gekopieerd.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Gebruikt het log van een ander programma voor al gewerkt.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36329,6 +36739,22 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Hoe snel het signaal verschuift bij elke vliegtuigpassage en welke Max Drift Q65 nodig heeft.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Het token dat je in Club Log aanmaakt: het vervangt e-mail, wachtwoord en API-sleutel.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL ondertekent de QSO&apos;s en stuurt ze samen naar LoTW, hoogstens eens per 30 minuten. Een waarschuwing als het mislukt.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Zet instellingen, log en lijsten in één bestand, om naar een andere pc te verhuizen. Wachtwoorden blijven erbuiten.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Zet bij de volgende start instellingen, log en lijsten uit een volledige kopie terug.</translation>
     </message>
 </context>
 <context>
@@ -38204,6 +38630,30 @@ De wijziging wordt opgeslagen als je op OK drukt in de Instellingen; Annuleren l
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Upload ze ook naar QRZ, Club Log, Cloudlog en eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alleen naar de diensten die je voor je eigen QSO&apos;s hebt ingeschakeld. Laat uit als het programma dat de QSO&apos;s maakte ze al uploadt, anders komen ze dubbel aan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>QSO&apos;s loggen die andere programma&apos;s hierheen sturen, poort</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Een ander programma stuurt zijn QSO&apos;s naar deze poort, als gewone ADIF of met het WSJT-X-bericht «logged ADIF»: ze komen in het log en tellen als al gewerkt. Een QSO dat al in het log staat, wordt niet dubbel geschreven.&lt;/p&gt;&lt;p&gt;Gebruik niet de poort van de ADIF-uitvoer (meestal 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Ook van de andere pc&apos;s in het netwerk</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Stuur ze ook naar de ADIF-uitvoer (UDP), samen met mijn QSO&apos;s</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>Menu&apos;s naast elkaar (als er ruimte is)</translation>
@@ -41046,6 +41496,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Importeren: de QSO&apos;s worden eenmaal in het NBMODES-log gekopieerd, zonder duplicaten.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Uw nieuwe QSO&apos;s worden ook aan het einde van dit bestand toegevoegd.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Deze vraag wordt maar één keer gesteld. Je vindt haar terug in Bestand › Log en in Instellingen › Log en LoTW.</translation>
     </message>
@@ -41092,6 +41546,88 @@ Importeren: de QSO&apos;s worden eenmaal in het NBMODES-log gekopieerd, zonder d
     <message>
         <source>In use now.</source>
         <translation>Wordt nu gebruikt.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>de stationslocatie van TQSL ontbreekt</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL heeft QSO&apos;s buiten de datums van het certificaat overgeslagen: %1. Ze worden bewaard in %2: stuur ze met de hand nadat je het hebt vernieuwd.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL was na 5 minuten niet klaar: misschien vraagt het certificaat om een wachtwoord</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO met %1 niet naar LoTW gestuurd: de stationslocatie van TQSL is voor %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL niet gevonden</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>kan het tijdelijke bestand niet schrijven</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL-fout %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO&apos;s ondertekend en naar LoTW gestuurd</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: enkele QSO&apos;s overgeslagen door TQSL (al verstuurd, of buiten de datums van het certificaat)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. De QSO&apos;s blijven in de wachtrij en NBMODES probeert het vanzelf opnieuw.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. De QSO&apos;s blijven in de wachtrij: ze worden opnieuw verstuurd als je de optie uit- en weer aanzet, of bij de volgende start.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>het instellingenbestand kan niet worden gelezen</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 kan niet worden gelezen</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>het bestand kan niet worden geschreven</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>dit is geen volledige kopie van NBMODES, of ze is beschadigd</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>het bestand kan niet worden gelezen</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 kan niet worden gekopieerd</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 kan niet worden geschreven</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>de instellingen kunnen niet worden geschreven</translation>
     </message>
 </context>
 </TS>

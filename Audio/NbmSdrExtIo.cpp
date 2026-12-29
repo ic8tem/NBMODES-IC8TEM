@@ -19,6 +19,7 @@
 // (ctx_) al thread della sorgente, quello di open (): onOpened, onRateChanged, onCenterChanged, onHealth e onWarning.
 #include "Audio/NbmSdrInput.hpp"
 #include "Audio/NbmPeMachine.hpp"
+#include "Audio/NbmRadioCenter.hpp"
 
 #if defined (Q_OS_WIN)
 #include <QCoreApplication>
@@ -245,6 +246,8 @@ namespace nbm
         params_.showGui = config.value ("extioShowGui").toBool ();
         params_.closeMs = config.value ("extioCloseMs", 2500).toInt ();
         label_ = "ExtIO " + file.completeBaseName ();
+        radioCenter_ = config.value ("extioHoldCenter").toBool () || extioCenterIsRadio (file.completeBaseName ());
+        if (!radioCenter_ && onCenterAsked) onCenterAsked (params_.centerHz);   // voce 810: la DLL ci va appena aperta
         rate_ = params_.rate;
         center_ = askedHz_ = params_.centerHz;
         answered_ = true;
@@ -305,12 +308,18 @@ namespace nbm
 
       // La sorgente chiama coi suoi lucchetti presi: qui niente attese ne' feedMutex_, il comando parte da un altro thread.
       // Il centro vero arriva dopo, in centerAnswer
+      // Voce 806: se il centro e' la frequenza della radio (IC-7610) no, come col motore nativo: la sposta solo il CAT, e il centro
+      // nuovo lo dice la DLL
+      void holdCenter () override {radioCenter_ = true;}
+
       bool setCenterHz (double hz) override
       {
+        if (radioCenter_) return false;
         if (dead_ || (!link_ && !opening_)) return false;
         if (!link_)                    // se ne sta ancora guardando il file: partira' da qui
           {
             params_.centerHz = center_ = askedHz_ = hz;
+            if (onCenterAsked) onCenterAsked (hz);
             return true;
           }
         // onCenterChanged fa ricalcolare tutto alla sorgente, che puo' chiedere un altro centro: se la DLL non ne accetta
@@ -324,6 +333,7 @@ namespace nbm
         sinceAsk_.start ();
         center_ = hz;
         link_->setCenter (++seq_, hz);
+        if (onCenterAsked) onCenterAsked (hz);   // voce 810
         return true;
       }
 
@@ -370,6 +380,9 @@ namespace nbm
             auto const hwModel = QString::fromLocal8Bit (hello.model).simplified ();
             if (!hwName.isEmpty ()) label_ = "ExtIO " + hwName;
             if (!hwModel.isEmpty () && hwModel != hwName) label_ += " " + hwModel;
+            if (extioCenterIsRadio (hwName + ' ' + hwModel)) radioCenter_ = true;   // voce 806: DLL con un altro nome
+            if (radioCenter_) LOG_INFO ("ExtIO: il centro e' la frequenza della radio, NBMODES non lo sposta");
+            else if (onCenterAsked) onCenterAsked (askedHz_);   // voce 810: ci va adesso, l'apertura puo' durare mezzo minuto
             if (hello.rate > 0) rate_ = hello.rate;
             if (hello.center > 0 && !seq_) center_ = hello.center;   // con un centro gia' chiesto vale la sua risposta
             LOG_INFO ("ExtIO: " << hwName << " " << hwModel << ", formato " << hello.type << ", " << rate_.load ()
@@ -619,6 +632,7 @@ namespace nbm
       // solo nel thread della sorgente
       double askedHz_ {0}, told_ {0};
       bool answered_ {true}, answering_ {false};
+      bool radioCenter_ {false};       // voce 806: il centro e' la frequenza della radio
       int chain_ {0};
       quint32 seq_ {0};
       QElapsedTimer sinceAsk_, sinceOpen_;

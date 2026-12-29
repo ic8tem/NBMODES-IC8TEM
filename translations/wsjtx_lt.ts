@@ -3374,8 +3374,16 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <translation>JT65 sustoja po tiek dekodavimų per periodą (kaip MSHV „Max decoded signals“): lėtuose kompiuteriuose dekoderis spėja. Visi = be ribos</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Naudoti ir kitos programos ADIF (tik skaitymui)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Naudoti ir kitos programos ADIF</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Ten pridėti ir mano naujus QSO</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Kiekvienas naujas NBMODES QSO taip pat pridedamas to failo pabaigoje (WSJT-X, JTDX ar MSHV žurnalas). Tai, kas ten jau yra, niekada nekeičiama, o prieš tai išsaugoma failo kopija. Kita programa šiuos QSO rodo ją paleidus iš naujo.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3410,6 +3418,14 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Kai FT4 dekodavimas gaunamas jau prasidėjus jūsų Tx periodui. Nepažymėta (numatyta): Tx pradedamas iki 1,8 s nuo periodo pradžios, vėliau laukiama kito jūsų Tx periodo, po 15 s. Pažymėta: Tx pradedamas iki maždaug 2,3 s (šiek tiek mažiau, jei Tx delsa ilgesnė). Trūksta pranešimo pradžios: gerai jus girdintis DX vis tiek gali jį dekoduoti, silpnas gal ir ne. Taip išsiųstas RR73 ar 73 kitame Tx periode pakartojamas visas.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>Siųsti QSO į LoTW automatiškai</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>QSO pasirašo TQSL ir jie išsiunčiami kartu, ne dažniau kaip kartą per 30 minučių. Nepavykus rodomas įspėjimas, o QSO lieka eilėje</translation>
     </message>
 </context>
 <context>
@@ -3872,6 +3888,14 @@ Klaida: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Įtartina eilutė: meteoritinio ryšio teksto rūšyse (be klaidų tikrinimo) eilutė su mažiau nei dviem šaukiniais dažnai būna triukšmas. Ji tik pažymima, niekada nepašalinama: prieš atsakydami patikrinkite.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; yra ilgas šaukinys, dar nepriimtas visas. Pagal dažnį negalima pasakyti, kas tai.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; gali būti %1, visas priimtas %2 Hz dažniu %3. Tik užuomina pagal dažnį: ji niekada nenaudojama kviesti ar įrašyti į žurnalą.</translation>
     </message>
 </context>
 <context>
@@ -7048,6 +7072,208 @@ Klaida: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>Sked dažnis MHz, Doplerį prideda NBMODES (pvz., 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>Laukiančios kopijos pašalinti negalima: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log prieigos raktas…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log prieigos raktas</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Nėra sistemos raktų saugyklos: Club Log prieigos rakto išsaugoti negalima</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Susikurkite prieigos raktą svetainėje clublog.org, Settings › API, ir įklijuokite jį čia (prasideda cl_). Jis pakeičia el. paštą, slaptažodį ir API raktą; tai tas pats raktas, naudojamas DXCC būsenai.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Prieigos raktas jau išsaugotas. Palikite laukelį tuščią, kad jį pašalintumėte ir grįžtumėte prie el. pašto, slaptažodžio ir API rakto.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Palikite laukelį tuščią, kad kaip anksčiau naudotumėte el. paštą, slaptažodį ir API raktą.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log prieigos raktas pašalintas</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Tai nepanašu į Club Log prieigos raktą: jis turi prasidėti cl_ ir neturėti tarpų.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>Club Log prieigos raktas išsaugotas sistemos raktų saugykloje</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>Club Log prieigos rakto išsaugoti nepavyko</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: išsiųsti nepavyko</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Automatinis siuntimas į LoTW nepavyko.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>Siųsti QSO į LoTW automatiškai (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Visa kopija viename faile…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Atkurti visą kopiją…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Visa kopija</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Visa kopija viename faile</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Atkurti visą kopiją</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Visa kopija (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>Visa kopija neatkurta: %1.
+
+Nuostatos ir žurnalas liko kaip buvę.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>Visos kopijos nuostatos, žurnalas ir sąrašai grąžinti (failų: %1).
+
+Prieš siųsdami patikrinkite Nuostatose radijo stotį, prievadus ir garso plokštę: kitame kompiuteryje jų pavadinimai gali skirtis. Slaptažodžių, raktų ir prieigos raktų kopijoje nėra: įveskite juos iš naujo.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>Žurnale palikti QSO, kurie buvo tik šiame kompiuteryje: %1.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>Ankstesni failai yra %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>Rašoma visa kopija…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>Visa kopija nesukurta: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>Visa kopija paruošta:
+%1
+
+Kitame kompiuteryje įdiekite NBMODES, tada Failas › Atkurti visą kopiją.
+
+Joje yra asmens duomenų (šaukinys, lokatorius, kontaktai, žurnalas, nuostatos): nesidalykite ja. Slaptažodžių, raktų ir prieigos raktų joje nėra.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Kai kurie QSO dar laukia išsiuntimo į internetinius žurnalus: jie lieka šiame kompiuteryje, leiskite juos išsiųsti prieš jo atsisakydami.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Visa kopija jau laukia kito paleidimo. Pamiršti ją ir palikti dabartines nuostatas ir žurnalą?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>Tikrinama visa kopija…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Šio failo naudoti negalima: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Atkurti %1 visą kopiją (failų: %2)?
+
+Šio kompiuterio nuostatos ir sąrašai bus pakeisti. QSO, esantys tik šio kompiuterio žurnale, išliks, o ankstesni failai bus perkelti į atskirą aplanką.
+
+NBMODES dabar užsidarys: atverkite jį iš naujo ir viską rasite.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>Užverti NBMODES ir atkurti</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>Kopijos nepavyksta įrašyti į duomenų aplanką: niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>Žvaigždutė atstoja bet kokius ženklus: K1* slepia visus šaukinius, prasidedančius K1, *XYZ – pasibaigiančius XYZ. Reikia bent dviejų raidžių ar skaitmenų.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: per plačiai, paslėptų beveik visus. Su žvaigždute parašykite bent dvi raides ar skaitmenis.</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Šis kompiuteris nespėja: %1 iš paskutinių %2 periodų dekodavimas baigėsi jau prasidėjus kitam periodui, todėl jūsų atsakymas gali išeiti pavėluotai. Jei tai kartojasi, išjunkite šį pasirinkimą dekodavimo meniu.</translation>
+    </message>
+    <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>į prievadą %1 siunčia pats NBMODES: pasirinkite kitą: Nustatymai › Pranešimai</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>prievadą %1 naudoja kita programa (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>QSO su %1 NĖRA žurnale: nepavyksta rašyti į &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO su %1 gautas per UDP ir įrašytas (%2 %3)</translation>
+    </message>
     <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Režimo komandos: Tx/Rx Hz, raportas, F Tol, T/R, CQ</translation>
@@ -15739,6 +15965,14 @@ praleista (be šaukinio ar datos): %4
         <translation>tik ši sesija (neįrašoma)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>naudojamo profilio šaukinys</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>Skaičius po šaukinio, pvz., 2 šaukiniui %1. Reikia tik tada, jei kita programa šiame klasteryje naudoja tą patį šaukinį.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
@@ -19870,6 +20104,14 @@ Jus šaukiančios stotys, dabartinis DX, medžioklės eilė, automatinis Wanted 
         <translation>%1; geltoni pabraukimai tik iš PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (kas jus girdi, iš PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>neprisijungta, NBMODES pats bando dar kartą; tuo tarpu geltoni pabraukimai ateina tik iš PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Po dviejų nesėkmingų bandymų pirmame serveryje naudojamas atsarginis. Pirmasis bandomas vėl kas 15 minučių, niekada siunčiant.</translation>
     </message>
@@ -21896,9 +22138,9 @@ Dabar geriausia pavieniams meteorams: %9 pusė = HOT %10. Rotatoriui išsiųsta:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Stotys, pagal PSK Reporter priėmusios jus %1 diapazone per paskutines %2 minučių (atnaujinta %3 UTC).
-Šaukinys, SNR dB, atstumas ar šalis, prieš kiek minučių. ⧉ atveria visą sąrašą.</translation>
+Šaukinys, SNR dB, atstumas ar šalis, azimutas, prieš kiek minučių. ⧉ atveria visą sąrašą.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22016,6 +22258,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>%1 negalima perskaityti. NBMODES dirba su savo žurnalu ir pati bando vėl.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nesibaigia pilnu QSO: ten nieko nerašoma.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>Nepavyko padaryti %1 kopijos: ten nieko nerašoma.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>Į %1 dabar rašyti negalima.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Jūsų nauji QSO saugūs NBMODES žurnale: į tą failą jie bus pridėti vėliau.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22473,6 +22731,86 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Doppler (Hz)</source>
         <translation>Doplerio (Hz)</translation>
+    </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>Rodyti ieškomas stotis ir lange „Rx dažnis“ (tik rodymas)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Spustelėjimas: įjungta; dar kartą: išjungta. Dešinysis klavišas: įjungti arba išjungti SuperFox.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>nauja JAV valstija</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>tik %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>radijas pats pakeitė dažnį</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>Radijas pats pakeitė dažnį</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>Radijas pats pakeitė dažnį iš %1 į %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Jį perderino SDR tvarkyklė. NBMODES sustabdė siuntimą, SDR daugiau nebederina ir grąžina radiją į %1 MHz. Jei antrasis kanalas lieka nebylus, išjunkite dvigubą klausymą.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Jį perderino SDR tvarkyklė. NBMODES sustabdė siuntimą ir SDR daugiau nebederina.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES to neprašė ir sustabdė siuntimą. Patikrinkite, ar radijo nevaldo kita programa.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>Pagalbos paketas įrašomas į:
+%1
+«Pranešti…» atveria el. laišką IC8TEM: pridėkite paketą ir išsiųskite.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Pranešti…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Daugiau manęs nestabdyti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Kol NBMODES bus uždaryta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Pridėkite šį failą: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Nėra el. pašto programos: siųskite paketą adresu ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24096,6 +24434,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC nepatvirtinta LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>nauja JAV valstija %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>naujas kvadratas %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>nauja JAV valstija diapazone: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>mano sąraše: %1</translation>
     </message>
 </context>
 <context>
@@ -30311,6 +30665,34 @@ Sugadintas failas saugomas kaip:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Nedidelis priedas stiprėjantiems, nuobauda silpstantiems (SNR tendencija)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>JAV valstija</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Kvadratas</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>niekada nedirbta</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>tik šie (tuščia = visi)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Neatpažinta: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Valstija nustatoma pagal lokatorių, kaip ir žurnale. Jei kvadratas yra keliose valstijose, dėl šios priežasties stotis nekviečiama.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Atskirkite kableliais. Jei čia kas nors įrašyta, kviečiamos tik šių valstijų ar kvadratų stotys; prioritetinė eilė ir mane šaukiantys nesikeičia.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31074,6 +31456,22 @@ PTT veikia per CAT.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL klaida %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>failas priimtas, Club Log jį apdoros per kelias minutes</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>tie patys QSO jau buvo išsiųsti pastarosiomis dienomis</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>per daug siuntimų: palaukite %1 min. ir bandykite vėl</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>trūksta šaukinio</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31121,6 +31519,18 @@ PTT veikia per CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log atmetė %1 QSO: patikrinkite, ar šaukinys yra jūsų paskyroje, arba prisijungimo duomenis (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>Nuostatose trūksta jūsų šaukinio</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>prieigos raktas atmestas, naudojami el. paštas ir slaptažodis: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>tai «Test mode» prieigos raktas, niekas neįrašoma: sukurkite įprastą</translation>
     </message>
 </context>
 <context>
@@ -36313,8 +36723,8 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <translation>Rodo ar paslepia „Multi Answer“ kortelę. Multi Answer lieka įjungta ar išjungta, kaip yra.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Žymėjimui „jau dirbta“ naudoja kitos programos žurnalą: failas tik skaitomas, niekas nekopijuojama.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Žymėjimui „jau dirbta“ naudoja kitos programos žurnalą.</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36335,6 +36745,22 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Kaip greitai signalas slenka kiekvieno lėktuvo praskridimo metu ir kokio Max Drift reikia Q65.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>Club Log sukurtas prieigos raktas: pakeičia el. paštą, slaptažodį ir API raktą.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL pasirašo QSO ir išsiunčia juos kartu į LoTW, ne dažniau kaip kartą per 30 minučių. Nepavykus rodomas įspėjimas.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>Sudeda nuostatas, žurnalą ir sąrašus į vieną failą perkelti į kitą kompiuterį. Slaptažodžiai neįtraukiami.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>Kito paleidimo metu atkuria nuostatas, žurnalą ir sąrašus iš visos kopijos.</translation>
     </message>
 </context>
 <context>
@@ -38210,6 +38636,30 @@ Pakeitimas įrašomas nustatymuose paspaudus OK; „Atšaukti“ viską palieka,
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Siųsti juos ir į QRZ, Club Log, Cloudlog ir eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tik į paslaugas, kurias įjungėte savo QSO. Palikite išjungtą, jei QSO atlikusi programa juos jau siunčia, kitaip jie ateis du kartus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Įrašyti į žurnalą QSO, kuriuos čia siunčia kitos programos, prievadas</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kita programa siunčia savo QSO į šį prievadą, paprastu ADIF arba WSJT-X žinute «logged ADIF»: jie patenka į žurnalą ir laikomi jau atliktais. Žurnale jau esantis QSO dukart neįrašomas.&lt;/p&gt;&lt;p&gt;Nenaudokite ADIF išvesties prievado (paprastai 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>Taip pat iš kitų tinklo kompiuterių</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Siųsti juos ir į ADIF išvestį (UDP) kartu su mano QSO</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>Meniu punktai vienoje eilėje (jei yra vietos)</translation>
@@ -41128,6 +41578,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikartojimų.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Jūsų nauji QSO taip pat pridedami šio failo pabaigoje.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Šis klausimas užduodamas tik kartą. Jį vėl rasite: Failas › Žurnalas ir Nustatymai › Žurnalas ir LoTW.</translation>
     </message>
@@ -41174,6 +41628,88 @@ Importuoti: jo QSO vieną kartą nukopijuojami į NBMODES žurnalą be pasikarto
     <message>
         <source>In use now.</source>
         <translation>Dabar naudojama.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>trūksta TQSL stoties vietos</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL praleido QSO, nepatenkančius į sertifikato datas: %1. Jie laikomi %2: atnaujinę sertifikatą išsiųskite juos rankiniu būdu.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL nebaigė per 5 minutes: galbūt sertifikatas prašo slaptažodžio</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO su %1 neišsiųstas į LoTW: TQSL stoties vieta skirta %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL nerastas</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>nepavyksta įrašyti laikinojo failo</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL klaida %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>Pasirašyta ir išsiųsta į LoTW QSO: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: kai kuriuos QSO TQSL praleido (jau išsiųsti arba nepatenka į sertifikato datas)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. QSO lieka eilėje, o NBMODES pats bando vėl.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. QSO lieka eilėje: jie bus siunčiami iš naujo, kai išjungsite ir įjungsite parinktį, arba kito paleidimo metu.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>nuostatų failo nepavyksta perskaityti</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 nepavyksta perskaityti</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>failo nepavyksta įrašyti</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>tai nėra NBMODES sukurta visa kopija arba ji sugadinta</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>failo nepavyksta perskaityti</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 nepavyksta nukopijuoti</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 nepavyksta įrašyti</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>nuostatų nepavyksta įrašyti</translation>
     </message>
 </context>
 </TS>

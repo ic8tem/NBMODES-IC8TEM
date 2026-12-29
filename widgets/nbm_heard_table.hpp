@@ -32,6 +32,13 @@ namespace nbm
       QString country;   // vuoto = non noto
     };
 
+    // comuni alla finestra e al riquadro «Chi mi riceve» (voce 808)
+    inline QString distanceText (int km, bool miles)
+    {
+      return miles ? QStringLiteral ("%1 mi").arg (int (km / 1.609344 + 0.5)) : QStringLiteral ("%1 km").arg (km);
+    }
+    inline QString azimuthText (int az) {return QString::number (az) + QChar {0x00b0};}
+
     // il dato di questa colonna manca: la riga va in fondo, qualunque sia il verso
     inline bool missing (TableRow const& r, int column)
     {
@@ -131,9 +138,8 @@ namespace nbm
           case ColBand: return r.e.band;
           case ColMode: return r.e.mode;
           case ColSnr: return QString::number (r.e.snr);
-          case ColDistance:
-            return miles_ ? QStringLiteral ("%1 mi").arg (int (r.e.km / 1.609344 + 0.5)) : QStringLiteral ("%1 km").arg (r.e.km);
-          case ColAzimuth: return QString::number (r.e.az) + QChar {0x00b0};
+          case ColDistance: return distanceText (r.e.km, miles_);
+          case ColAzimuth: return azimuthText (r.e.az);
           case ColCountry: return r.country;
           case ColGrid: return r.e.grid;
           case ColAge: return QString::number (minutesAgo (nowS_, r.e.t));

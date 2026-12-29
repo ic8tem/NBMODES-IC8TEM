@@ -39,6 +39,33 @@ void MainWindow::nbmWantedCollect (DecodedText const& d)
   if (msg.startsWith (QStringLiteral ("CQ ")) && !d.isLowConfidence ()) m_nbmWantedCands.push_back (d);
 }
 
+// IC8TEM-Claude (28/12, voce 794, IK4ICZ: «ancora meglio farli slittare nella finestra RX»): la riga resta in Attivita' di
+// banda e si copia in Frequenza RX. Solo a video: niente suoni (gia' dati a sinistra), DX, frequenze, sequenza, log o UDP.
+// 'shown' e' la riga da scrivere, 'logic' quella che il programma interpreta (senza i segni in piu')
+void MainWindow::nbmWantedToRight (nbm::WantedCopy c, DecodedText const& shown, DecodedText const& logic
+                                   , DecodeClassification const * classification)
+{
+  c.rightClosed = nbmRightClosed ();
+  c.fox = m_specOp == SpecOp::FOX;
+  DecodeClassification own;
+  bool const copy = nbm::wantedCopyRight (c, [&] {
+      if (nbm::wantedList ().entries.isEmpty ()) return false;
+      if (!classification)
+        {
+          own = classifyDecode (logic, m_mode, nominalRxBand (), m_logBook, &m_config.lotw_users ());
+          classification = &own;
+        }
+      auto const& h = classification->highlights;
+      return std::find (h.begin (), h.end (), DecodeHighlightingModel::Highlight::Wanted) != h.end ();
+    });
+  if (!copy) return;
+  nbmRightBandSeparator (false);
+  ui->decodedTextBrowser2->displayDecodedText (shown, m_config.my_callsign (), m_mode, m_config.DXCC (), m_logBook, nominalRxBand (),
+                                               m_config.ppfx (), false, false, 0.0, false, -99, "", true, classification);
+  bool wantedSound {false}, dxSound {false};   // buttati: gli avvisi li da' la riga di sinistra
+  applyHighlighting (logic, ui->decodedTextBrowser2, false, wantedSound, dxSound, classification);
+}
+
 void MainWindow::nbmWantedComplete ()
 {
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return;   // voce 202: solo ascolto

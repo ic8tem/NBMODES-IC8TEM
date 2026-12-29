@@ -374,12 +374,13 @@ non riaccende più la TX da sola (voce 697).
 ## Il «già lavorato» anche dal log di un altro programma
 
 NBMODES può leggere l'ADIF di WSJT-X, JTDX, MSHV o del tuo log di stazione per sapere chi hai già lavorato (voce 560,
-IW1DQS). Lo legge soltanto: non lo copia e non lo cambia. È spento di serie.
+IW1DQS). Di serie è spento, e quando lo accendi lo legge soltanto. Dalla 1.17.0 può anche aggiungerci i tuoi QSO nuovi, se lo
+chiedi tu (voce 805, IZ8ESX).
 
-- Si accende in *Impostazioni › Registro e LoTW*, **Usa anche l'ADIF di un altro programma (sola lettura)**, oppure da
+- Si accende in *Impostazioni › Registro e LoTW*, **Usa anche l'ADIF di un altro programma**, oppure da
   **☰ › File › Log › ADIF di un altro programma…**, che propone i log di WSJT-X, JTDX e MSHV trovati sul PC.
-- I QSO nuovi vanno solo nel log di NBMODES; quelli dell'altro file non vanno mai ai servizi in rete. Lo stesso QSO nei
-  due file conta una volta sola.
+- I QSO nuovi vanno nel log di NBMODES, e anche nell'altro file solo con **Aggiungi anche lì i miei QSO nuovi**. Quelli
+  dell'altro file non vanno mai ai servizi in rete. Lo stesso QSO nei due file conta una volta sola.
 - Un QSO aggiunto dall'altro programma si vede in pochi secondi; prima si rileggeva tutto il file ogni volta (42-44
   secondi con 100.000 QSO su un PC occupato).
 - Chi parte con il log vuoto riceve la domanda una volta sola: usarlo, importarlo o no.
@@ -959,7 +960,8 @@ Descrizione completa nel capitolo **La finestra principale**.
 Sottomenu **DXpedition (Fox/Hound)** in **☰ › Automatismi** e in **☰ › Decodifica › Modo**, con una sola scelta
 segnata (Spento, Hound, SuperHound, Fox, SuperFox), più «Hound automatico» e «Riconosci il SuperFox»; un pulsante rosso
 mostra lo stato (voce 402). Col Fox o col SuperFox la Multi Answer si spegne e torna con l'FT8 normale (voce 445).
-Uscendo dall'FT8 Fox e Hound si spengono da soli, con Abilita TX (voce 460). Vedi «Hound automatico e SuperFox» nel
+Uscendo dall'FT8 Fox e Hound si spengono da soli, con Abilita TX (voce 460). Dalla 1.17.0 i pulsanti **H** e **SH** sono
+sempre in vista in ogni GUI (voce 801). Vedi «Hound automatico e SuperFox» nel
 capitolo **Fare un QSO**.
 
 ## Filtri, Bypass, Evidenzia e righe rosse
@@ -1662,7 +1664,7 @@ decodifiche sono giusti fin dal primo minuto. Nella finestra ci sono tre pulsant
 Il database dell'altro programma viene **solo letto**, mai modificato. Altre sorgenti (KLog, PyQSO, CQRLOG, un altro log
 SQLite) si trovano dopo in **File › Log › Importa QSO**.
 
-Sotto c'è **Usa l'ADIF di un altro programma senza copiarlo…**: NBMODES legge soltanto il log di WSJT-X, JTDX, MSHV o di
+Sotto c'è **Usa l'ADIF di un altro programma senza copiarlo…**: NBMODES legge il log di WSJT-X, JTDX, MSHV o di
 stazione e lo conta per il «già lavorato», senza portarlo nel proprio log. È una scelta: se non ti serve, non toccarlo. Vedi
 **Registro e LoTW** nel capitolo delle impostazioni.
 
@@ -1927,6 +1929,7 @@ che prende il suo posto nell'elenco (o l'ultimo).
 | Messaggi Tx | vengono rifatti con il nominativo e il locatore nuovi: con la casella Nominativo DX vuota si rifà il CQ di Tx6, con un nominativo DX si rifanno i messaggi standard Tx1-Tx6 |
 | Decodifiche in Attività di banda e Frequenza RX | restano dove sono |
 | Spot per PSK Reporter già in coda | partono prima, ancora col nominativo vecchio |
+| DX cluster | se è collegato si ricollega col nominativo nuovo, e gli spot escono con quello (dalla 1.17.0) |
 | Multi Answer | coda e slot si **azzerano**: chi chiamava il nominativo vecchio non riceve risposta dal nominativo nuovo |
 | Protezione dai doppioni nel log (log automatico e Multi Answer) | è tenuta **per nominativo**: un secondo QSO con la stessa stazione fatto col nominativo nuovo va a log normalmente |
 | Solo il locatore cambia, il nominativo no | si aggiorna il locatore; Multi Answer e protezioni dai doppioni non vengono toccate |
@@ -2275,6 +2278,14 @@ l'ordine e **⧉** apre l'elenco completo in una finestra a parte, che c'è anch
 (PSK Reporter)**. Non fa richieste nuove: usa quelle che NBMODES fa già ogni 10 minuti. Con la Multi Answer accesa
 torna la sua scheda. In prova (`--test-mode`) non legge PSK Reporter.
 
+**In tabella e in ogni vista (dalla 1.17.0, voce 808, IU1DOF e IK6BFH).** Nel riquadro **Chi mi riceve** (vista compatta, e
+colonna Stato della vista normale quando c'è posto) nominativo, dB, distanza, **azimut in gradi** e minuti stanno in colonna.
+Se il riquadro è stretto spariscono prima i minuti, poi l'azimut, poi la distanza; il nominativo resta intero. Chi non
+dichiara il locatore ha il paese al posto di distanza e azimut. Il riquadro non c'è nelle viste JTDX, MSHV e 1024, nella
+compatta con la Multi Answer accesa e nella normale con la finestra piccola: lì, e in ogni altra vista, il pulsante
+**Chi mi riceve ⧉** nella testata di **Attività di banda** (solo **⧉** quando il posto è poco) apre l'elenco completo. La
+finestra non si apre da sola e ricorda posizione e misure.
+
 **L'elenco completo in tabella (voce 782, IK6BFH).** La finestra **Stazioni che mi ricevono (PSK Reporter)** ha una riga
 per stazione, con l'ultima ricezione della mezz'ora: nominativo, banda, modo, livello in dB, distanza (km, o miglia se
 le hai scelte nelle Impostazioni), azimut in gradi verso cui puntare l'antenna, paese, locatore e minuti fa.
@@ -2336,6 +2347,9 @@ Dalla 1.12.0 la vista JTDX è una sola, sempre in questa forma: non ci sono più
 
 Cose da sapere:
 
+- **Banda e modo** stanno affiancati (dalla 1.17.0, chiesto da IK4ICZ): a destra della tendina della banda c'è quella del
+  **modo**, con gli stessi modi del menu *☰ › Decodifica › Modo*. È grigia quando il modo non si può cambiare, per esempio
+  in trasmissione; se cambi modo da un'altra parte si aggiorna da sola;
 - sopra Frequenza RX, accanto a **Ricercati**, la casella **Nascondi** toglie le tre righe dei filtri (nominativi,
   locatori, paesi) per guadagnare spazio; i filtri restano attivi e la scelta resta fra un avvio e l'altro;
 - nei modi VHF si vede anche la casella **Tx CQ** con la sua frequenza e il pulsante **Rientro CQ** accanto;
@@ -2607,6 +2621,7 @@ La frequenza grande si cambia col mouse, senza aprire menu. Vale nella scheda de
 - **Rotella**, senza cliccare, col mouse sopra la frequenza: sopra una cifra cambia quella cifra; sulla frequenza ma
   fuori dalle cifre sposta di ±1 kHz a scatto. La frequenza nuova si vede
   subito e va alla radio 150 ms dopo l'ultimo scatto, una volta sola. Durante la trasmissione la rotella non fa nulla.
+  Dalla 1.17.0, se la radio è lenta a rispondere, gli scatti non si perdono e la cifra non torna più indietro.
 - **Clic sulla metà alta** di una cifra: la alza di uno. **Clic sulla metà bassa**: la abbassa di uno. Il **clic
   destro** la alza. Funziona anche col dito su uno schermo tattile. I clic veloci contano tutti: quattro clic rapidi sulla
   cifra dei kHz = 4 kHz.
@@ -2614,6 +2629,9 @@ La frequenza grande si cambia col mouse, senza aprire menu. Vale nella scheda de
   in MHz (per esempio 14.074 o 14,074). Se scrivi per sbaglio i kHz (14074) e quel valore cade in una banda, viene capito
   come kHz. Se il numero non si capisce la frequenza non cambia; il messaggio «Frequenza non capita: …» compare nella
   barra di stato, che si vede solo nella vista JTDX.
+
+**Col Doppler acceso (EME)**, dalla 1.17.0, il numero che scrivi è lo **sked**: scrivi la frequenza concordata, per esempio
+`144.125`, e NBMODES aggiunge il Doppler. Prima si doveva scrivere la frequenza già corretta.
 
 **Esempio.** Sei su 144,174 MHz in MSK144 nella vista MSHV e il corrispondente ti chiede un QSY a 144,360. Clic accanto
 alle cifre, scrivi `144.360`, OK. Per tornare indietro di 10 kHz basta girare la rotella sopra la cifra delle decine di
@@ -3092,6 +3110,17 @@ Opzioni di NBMODES:
 
 **Destinatari UDP in più** (riquadro subito sotto quello del server UDP). Fino a 3 programmi in più che ricevono gli stessi messaggi UDP del server principale, senza multicast (per esempio JTAlert, GridTracker e un log insieme). Scrivi indirizzo numerico (o `localhost`), due punti e porta, separati da virgole: `127.0.0.1:2238, 192.168.1.20:2237`. Sotto la casella leggi quali verranno usati e quali sono scartati. Funzionano solo se il server UDP principale è impostato.
 
+**Mettere a log i QSO di altri programmi** (stesso riquadro, dalla 1.17.0, spento di serie). Se fai QSO anche con un altro programma, può mandarli a NBMODES via UDP:
+
+- accendi **Metti a log i QSO che altri programmi mandano qui, porta** e lascia la **2334**; nell'altro programma scrivi indirizzo 127.0.0.1 e la stessa porta. Va bene l'ADIF semplice o il messaggio «logged ADIF» di WSJT-X;
+- i QSO ricevuti vanno nel log di NBMODES e contano come già lavorati. Un QSO già nel log (stesso nominativo, banda e modo entro 10 minuti) non si scrive due volte;
+- **Anche dagli altri PC della rete**: accendila solo se l'altro programma sta su un altro computer;
+- **Mandali anche all'uscita ADIF (UDP), insieme ai miei QSO** (accesa di serie): se l'**Uscita ADIF (UDP)** è abilitata, di solito sulla porta 2333, il programma di log riceve la somma dei due log.
+
+Non usare per l'ingresso la porta dell'uscita ADIF. I QSO ricevuti non vanno a QRZ, Club Log,
+Cloudlog o eQSL, perché di solito li manda già il programma che li ha fatti. Se non lo fa, accendi **Mandali anche a QRZ, Club Log,
+Cloudlog ed eQSL** (spenta di serie): vanno solo ai servizi che hai acceso per i tuoi QSO.
+
 **Altre caselle della scheda Segnalazione:**
 
 - **Avvisa se chiami una stazione già collegata (banda e modo)** e **Copia giornaliera del log (ultimi 14 giorni)**, in fondo al riquadro **Registrazione**, accese di serie: sono le stesse voci del menu *File › Log* (vedi «Copie e controlli del log» nel capitolo «Log e servizi in rete»).
@@ -3137,13 +3166,20 @@ La scheda **Registro e LoTW** dice a NBMODES dove sono i tuoi QSO (per segnare i
 
 - **Fonti dello storico…** apre la finestra «Fonti dello storico dei già lavorati». In alto c'è il **Log di WSJT-X (qui si salvano i nuovi QSO):**, con **Cambia log...** e **Log predefinito**. Sotto puoi aggiungere altri file ADIF in **sola lettura** con **Aggiungi file...** o **Aggiungi cartella...** (con **Includi le sottocartelle**): servono solo a sapere chi hai già lavorato, i loro QSO non vengono copiati nel log. **Togli** toglie una fonte senza cancellare i file. Le modifiche valgono dopo **OK** nelle Impostazioni.
 - **Rileggi il registro ADIF** rilegge subito il log; sotto leggi l'esito dell'ultima lettura.
-- **Usa anche l'ADIF di un altro programma (sola lettura)**, spenta di serie: spuntala e scegli il file con **Scegli il file…**. È la strada breve per aggiungere una fonte dello storico, e la trovi anche in **File › Log › ADIF di un altro programma…**, dove NBMODES propone da solo i log di WSJT-X, JTDX e MSHV che trova sul computer.
+- **Usa anche l'ADIF di un altro programma**, spenta di serie: spuntala e scegli il file con **Scegli il file…**. È la strada breve per aggiungere una fonte dello storico, e la trovi anche in **File › Log › ADIF di un altro programma…**, dove NBMODES propone da solo i log di WSJT-X, JTDX e MSHV che trova sul computer.
   - I QSO di quel file contano per il «già lavorato», i colori, i DXCC e i locatori nuovi, i filtri, la Multi Answer e la Caccia.
-  - Il file viene **solo letto**. I QSO nuovi vanno solo nel log di NBMODES, e quelli dell'altro file non vengono mai spediti a Club Log, eQSL, LoTW o altri servizi.
+  - Il file viene **solo letto**, finché non accendi **Aggiungi anche lì i miei QSO nuovi** (qui sotto). I QSO dell'altro file non vengono mai spediti a Club Log, eQSL, LoTW o altri servizi.
   - Si leggono tutti i QSO, non solo quelli in FT8: banda e modo contano come hai scelto tu (**per banda** e **per modo** in **Notifiche «nuovo» e «già lavorato»**). Così un paese lavorato in CW non risulta nuovo, se non vuoi distinguere i modi.
   - Se l'altro programma aggiunge un QSO, NBMODES lo vede entro pochi secondi. Un QSO scritto in tutti e due i log conta una volta sola.
   - Se il file manca (per esempio la chiavetta è staccata) compare un avviso e si continua. I QSO già letti restano validi finché NBMODES è aperto, e il file si rilegge quando torna.
   - Se NBMODES parte con il log vuoto, la domanda compare da sola **una volta**: usarlo, importarlo o no.
+- **Aggiungi anche lì i miei QSO nuovi** (dalla 1.17.0, spenta di serie): ogni QSO che fai con NBMODES va, dopo il log di NBMODES, anche in fondo al file scelto qui sopra. Così lo ritrovi in JTDX, WSJT-X o MSHV, che usano lo stesso formato ADIF.
+  - **Quando si vedono nell'altro programma:** quando lo riavvii. Se è già aperto, non contare che li mostri subito: di solito il log si legge all'avvio. Puoi tenerlo aperto mentre NBMODES scrive.
+  - **Quali QSO:** solo quelli fatti in NBMODES da quando la casella è accesa. Non quelli di prima, non quelli importati o scritti a mano nella finestra **Log**, non quelli della Multi Answer con il log diviso. Nemmeno quelli ricevuti via UDP da altri programmi: potrebbero venire proprio dal programma che tiene quel file, e li avrebbe due volte.
+  - **Il file dell'altro programma è al sicuro:** NBMODES aggiunge soltanto in fondo e non cambia quello che c'è. Prima della prima scrittura, e poi una volta al giorno quando scrive, ne fa una copia in `log-copies/altro-programma` (**File › Log › Apri la cartella delle copie del log**) e tiene le ultime 5. Un QSO già presente non si ripete.
+  - **Se il file è occupato, in sola lettura o su un disco staccato**, il QSO è già nel log di NBMODES e aspetta in una coda: si riprova da soli, anche dopo un riavvio. Se il file finisce con un QSO a metà, non è un ADIF o la copia non riesce, NBMODES non scrive niente e ti avvisa.
+  - **Un nominativo, un file:** la scelta vale per il nominativo e il file con cui l'hai accesa. Se cambi file, profilo o nominativo la scrittura è spenta finché non la accendi anche lì. `/P` e simili contano come lo stesso nominativo.
+  - **Correzioni:** se correggi o cancelli un QSO in NBMODES, l'altro file non cambia. Fallo anche nell'altro programma.
 - **Solo Campi griglia ricercati**, **Includi entità WAE extra**, **Evidenziare anche i messaggi con 73 o RR73**, **Evidenzia in arancione:** / **Evidenzia in blu:** (con un elenco di nominativi, locatori, prefissi o CQ direzionali): regolano come si contano e si colorano le stazioni.
 
 **Esempio.** Fino all'anno scorso usavi un altro programma di log e hai esportato tutto in `vecchio-log.adi`. Aggiungilo con **Aggiungi file...**: le stazioni lavorate allora compaiono come «già lavorate», ma i nuovi QSO continuano ad andare solo nel log di NBMODES.
@@ -3554,6 +3590,10 @@ Nella 1.11.0 il decoder FT8 multithread ha una memoria in più per i **nominativ
 (accesa di serie, senza voce di menu): su 15 minuti di audio vero ha dato 76 righe in più e 6 in meno della 1.10.0, con la
 stessa CPU.
 
+Fermando il mouse sopra **<...>** (voce 799, dalla 1.17, FT8 e FT4) un fumetto dice chi potrebbe essere: il nominativo lungo letto
+per intero sulla stessa frequenza (entro 3 Hz) negli ultimi 5 minuti. Se i candidati sono due dice che non si può sapere chi è. È solo
+un'indicazione: non cambia la riga e non si usa mai per chiamare o per il log.
+
 Il filtro **nominativi <...>** (finestra Filtri, vedi più avanti) nasconde le righe con nominativi non risolti, a cui non potresti comunque rispondere.
 
 ## Rumore e disturbi
@@ -3739,6 +3779,8 @@ In alto la pillola **Filtri accesi**. Poi:
    - **Nascondi**: la riga non si vede; in più la pillola **non su LoTW**;
    - **Ignora**: la riga si vede, ma la risposta automatica (W&P, «CQ:») non la sceglie. Vale in tutti i modi; dettagli nel manuale Wait and Pounce;
    - **Evidenzia**: la riga si vede evidenziata; in più la pillola **lista bianca**.
+   Nell'**elenco esclusi** vale l'asterisco (voce 800, dalla 1.17): `K1*` esclude tutti i nominativi che cominciano per K1,
+   `*XYZ` quelli che finiscono per XYZ. Servono almeno due lettere o cifre: una riga più larga viene segnalata e non esclude nessuno.
 6. **Nascondi messaggi** (come JTDX): **liberi**, **contest** (CQ FD/RU/TEST e scambi di contest), **telemetria**; e nella riga sotto **nominativi <...>** (nominativo non risolto, non puoi rispondere), **DXCC sconosciuti** (spesso decodifiche false), **solo CQ/RR73/73** (chi è libero adesso o fra poco).
 7. **lavorati oggi vale anche per ieri (UTC)**.
 8. **Territori**: fino a quattro territori da nascondere o evidenziare. Scrivi il nome come si legge a destra della riga in Attività di banda («U.S.A.», «EU Russia», «Germany») o una sua parola. Dalla 1.13.0 le maiuscole non contano e vale anche il nome intero inglese («United States», «European Russia»).
@@ -3747,12 +3789,13 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 
 **Esempio.** Sei IZ7NLJ, in FT8 sui 20 m la sera, e cerchi solo il Nord America. Nella finestra Filtri lasci accesa solo la pillola NA, accendi **Filtri accesi** in alto a destra e premi **OK**. Le stazioni europee spariscono da Attività di banda ma restano in ALL.TXT. Se un'europea ti chiama, la sua riga si vede lo stesso.
 
-> **Perché vedo ancora degli europei in Frequenza RX?** Di serie quella finestra mostra chi trasmette sulla tua frequenza RX (entro 10 Hz) anche se i filtri lo nascondono in Attività di banda, come in JTDX. È utile per vedere chi chiama sopra il DX. Se non vuoi queste righe, accendi **anche Frequenza RX** nella finestra Filtri: spariscono anche lì le righe nascoste dai filtri, da **CQ/73** e dalle scelte **Nascondi**. Restano le righe per te, quelle del DX in corso e, mentre hai un DX in corso, il testo libero (per esempio «TNX 73 GL», che non contiene nominativi). Le **parole chiave** valgono in tutte e due le finestre anche con la pillola spenta, con le stesse eccezioni. Per le righe arrivate in ritardo (L) è così anche per gli altri filtri, tranne **CQ/73**.
+> **Perché vedo ancora degli europei in Frequenza RX?** Di serie quella finestra mostra chi trasmette sulla tua frequenza RX (entro 10 Hz) anche se i filtri lo nascondono in Attività di banda, come in JTDX. È utile per vedere chi chiama sopra il DX. Se non vuoi queste righe, accendi **anche Frequenza RX** nella finestra Filtri: spariscono anche lì le righe nascoste dai filtri, da **CQ/73** e dalle scelte **Nascondi**. Restano le righe per te, quelle del DX (e, durante il QSO, di chi lo chiama) e, mentre hai un DX in corso, il testo libero (per esempio «TNX 73 GL», che non contiene nominativi). Le **parole chiave** valgono in tutte e due le finestre anche con la pillola spenta, con le stesse eccezioni. Per le righe arrivate in ritardo (L) è così anche per gli altri filtri, tranne **CQ/73**.
 
 ### Cosa passa sempre
 
 - Le righe con una parola di **passa sempre**: vedi il punto 4 qui sopra.
-- Le righe **per te** (anche col nominativo base: «IZ7NLJ» se usi «IZ7NLJ/P») e quelle del **DX in corso** passano sempre i filtri della finestra.
+- Le righe **per te** (anche col nominativo base: «IZ7NLJ» se usi «IZ7NLJ/P») e quelle che trasmette il **DX** della casella Nominativo DX passano sempre i filtri della finestra.
+- Le righe di **chi chiama il DX** passano solo **durante il QSO** (Abilita TX accesa, QSO non ancora registrato), così vedi chi chiama sopra di lui. Dalla 1.17.0, a QSO finito, una stazione di un paese nascosto che chiama il DX appena lavorato resta nascosta (voce 803, DD0VF). Vale anche per **nominativi <...>**, **DXCC sconosciuti** e **solo CQ/RR73/73**, e per le righe arrivate in ritardo (L).
 - Se una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda una stazione che ti chiama (per esempio perché già lavorata), la vedi in Frequenza RX, e la ricevono anche l'auto-sequenza e la Multi Answer. Il W&P e «CQ: il primo» non la scelgono. Con il W&P armato quella finestra è ferma: allora la riga resta in Attività di banda (dalla versione dopo la 1.12.0; prima le parole chiave la buttavano via del tutto).
 - Una riga del **DX in corso** che non è per te (per esempio quando risponde a un altro), tolta nello stesso modo, in FT8, FT4 e FST4 si vede in Frequenza RX, perché la frequenza RX segue il DX (se spegni **La frequenza RX segue il DX se si sposta**, solo quando lui è entro 10 Hz dalla tua frequenza RX). In JT65, JT4 e JT9 si vede solo entro 10 Hz e senza le funzioni VHF. In Q65, in Hound e con il W&P armato non si vede. L'auto-sequenza la riceve sempre.
 - I filtri per tipo di messaggio non nascondono mai i messaggi col tuo nominativo.
@@ -3993,10 +4036,11 @@ che va nel log (la salita, per i satelliti).
 - un'entità DXCC fra virgolette (`"Bouvet"`);
 - un locatore di 4 caratteri (`JN70`).
 
-Le righe che corrispondono prendono il colore **Ricercato** o **DXpedition** (*Impostazioni › Registro e LoTW › Evidenziazione Decodifica*). Nella stessa finestra:
+Le righe che corrispondono prendono il colore **Ricercato** o **DXpedition** (*Impostazioni › Registro e LoTW › Evidenziazione Decodifica*). Dalla 1.17.0 le righe dei **Ricercati** sono anche in **grassetto**, qualunque sia il messaggio (chiesto da IK4ICZ); restano normali se spegni il colore «Ricercato» o se la decodifica è dubbia. Nella stessa finestra:
 
 - **Togli una voce dai Ricercati quando il suo QSO viene registrato nel log** (accesa di serie): un ricercato lavorato si toglie da solo; i prefissi con `*` restano. La barra di stato dice «Tolto dai Ricercati: …».
 - **Chiama da solo un Ricercato quando fa CQ** (spenta di serie): NBMODES risponde da solo al CQ di un ricercato, come l'autocall di JTDX. Solo in FT8/FT4, solo con **Abilita TX** già acceso (non lo accende mai), senza QSO in corso, con Caccia W&P+ e Multi Answer spente. Se non risponde lo lascia e non lo richiama per 10 minuti. Le regole complete sono nel manuale W&P.
+- **Mostra i Ricercati anche nella finestra Frequenza Rx (solo a video)** (dalla 1.17.0, spenta di serie): la riga di un ricercato resta in Attività di banda e compare anche in Frequenza RX, su qualunque frequenza sia, comprese le righe tardive «(L)». Se ci andava già per conto suo non si ripete. Non cambia nominativo DX, frequenze, sequenza automatica, Multi Answer, log e spot. Non si copiano le righe nascoste dai filtri, quelle dubbie in grigio e, con W&P armato o in Fox, nessuna.
 - **DXpedition attive oggi (calendario NG3K, DXCAL)**: **Aggiungile all'elenco DXpedition**, **Scarica il calendario una volta al giorno (circa 12 KB)** e **Aggiorna ora**. Spente di serie.
 
 ## Hound automatico e SuperFox
@@ -4008,6 +4052,16 @@ Automatismi** e in **☰ › Decodifica › Modo**, con una sola scelta segnata:
 **SuperHound**, **Fox**, **SuperFox**. Sotto ci sono **Hound automatico quando si sente un Fox** e **Riconosci il SuperFox
 anche in FT8 normale**. Un pulsante in alto mostra lo stato ed è rosso quando Fox o Hound sono accesi: nelle viste
 normale e JTDX si vede sempre, nelle viste compatta e MSHV solo quando sono accesi.
+
+**I pulsanti H e SH (dalla 1.17.0).** **H** è Hound, **SH** è SuperHound: si vedono sempre, senza aprire menu. Un clic
+accende (il pulsante si colora), un altro clic spegne. Sono la stessa scelta del menu DXpedition: valgono le stesse regole
+e lo stato resta cambiando vista. Il tasto destro accende o spegne il SuperFox (da H a SH e viceversa). Fuori dall'FT8
+restano in vista, spenti: un clic porta in FT8. Durante la trasmissione sono grigi. Dove si trovano:
+
+- vista normale: nella barra blu, accanto al pulsante **Fox/Hound**, che nelle finestre strette si accorcia in **Fox**; con
+  la barra dei menu nascosta, in una riga in alto a destra;
+- viste compatta, 1024 e MSHV: a destra della barra dei secondi, sotto la fascia in alto;
+- vista JTDX: fra i comandi, dove prima c'era il solo **H**.
 
 - Ogni cambio spegne **Abilita TX**; durante la trasmissione non si cambia.
 - Se c'è un QSO in corso, e prima di accendere Fox o SuperFox, il programma chiede conferma.
@@ -4308,7 +4362,7 @@ Funziona solo in **FT8 e FT4**. È utile per cacciare DXCC, quadrati o bande nuo
 
 ## Accenderla, passo per passo
 
-1. Premi **⚙** accanto al pulsante **Caccia W&P+** (o *☰ › Automatismi › Opzioni Caccia W&P+…*) e scegli i criteri. Di serie chiama **DXCC nuovi** e **quadrati o bande nuove**, con SNR minimo −18 dB.
+1. Premi **⚙** accanto al pulsante **Caccia W&P+** (o *☰ › Automatismi › Opzioni Caccia W&P+…*) e scegli i criteri. Di serie chiama **DXCC nuovi** e **quadrati o bande nuove**, con SNR minimo −18 dB. Dalla 1.17.0 (chiesto da Davide, IZ8ESX) puoi scegliere anche gli **stati USA** e i **quadrati**, mai lavorati o nuovi sulla banda, e scrivere un elenco (`WY, ND` o `JN63, KM71`) per cacciare solo quelli; i dettagli sono nel manuale W&P.
 2. Accendi la **Caccia W&P+**: pulsante nella vista normale accanto a **W&P** (pallino verde = accesa), *☰ › Automatismi › Caccia W&P+* in tutte le viste, casella **Ricercati** nella vista JTDX. Se era accesa la Multi Answer, si spegne.
 3. Una riga di stato dice il bersaglio, il criterio, i QSO della sessione, l'Auto CQ e l'ascolto.
 4. Per mettere una stazione davanti a tutte: **Ctrl+doppio clic** sulla sua riga (coda di priorità, «▶ n» a fine riga). Nella finestra ⚙ un clic sul nominativo lo toglie.
@@ -4876,6 +4930,9 @@ finestre strette: provate N, saltate M per il tempo, T ms». La RAM non cresce. 
 corto di prima (nelle prove a −27 dB da 11 a 4 secondi di CPU per periodo), con segnali forti o una stazione sola dura 1-3
 secondi in più.
 
+**Se il PC non ci sta dietro** (dalla 1.17.0): se in 3 degli ultimi 5 periodi la decodifica finisce quando il periodo dopo è già
+iniziato, un avviso te lo dice, una volta sola. NBMODES non riduce niente: decidi tu se spegnere la scelta.
+
 **Quanto sono larghe.** Mezza larghezza delle finestre in Hz, secondo periodo e sottomodo:
 
 | Periodo | A | B | C | D | E |
@@ -5114,10 +5171,23 @@ mette nel 2° periodo e accende lo sked del display MS.
 ### Collegarsi
 
 1. **Accessori › Chat & Cluster ▸ Impostazioni DX cluster…**: **Server** (computer:porta, con **Aggiungi server…**),
-   **Nominativo**, **Password** (solo nel portachiavi di sistema), **Comandi all'avvio**, **riconnessione automatica**,
+   **SSID** (dalla 1.17.0, vedi sotto), **Password** (solo nel portachiavi di sistema), **Comandi all'avvio**, **riconnessione automatica**,
    **server di riserva se il primo non risponde**, **Abilita gli spot su DXSummit**. **Prova collegamento** dice se il
    server risponde.
 2. Apri **Accessori › Chat & Cluster ▸ DX cluster…** (finestra separata).
+
+**Con quale nominativo** (dalla 1.17.0). Nel cluster entri sempre col nominativo del **profilo in uso**: nella finestra delle
+impostazioni si legge soltanto. Se carichi un altro profilo leggero (nome, nominativo e locatore), o cambi nominativo nelle
+Impostazioni, NBMODES chiude il collegamento e dopo circa 3 secondi rientra col nominativo nuovo: gli spot escono a nome
+dell'operatore che ha caricato il profilo. Se il cluster era spento, resta spento.
+
+- Uno spot che aspettava ancora il collegamento parte dopo il nuovo accesso, col nominativo nuovo.
+- **SSID**: il numero dopo il nominativo, per esempio 2 per IC8TEM-2. Serve solo se un altro programma usa lo stesso nominativo
+  sullo stesso cluster. Vale per tutti i profili leggeri; quello che avevi già scritto resta.
+- La **password** è del nominativo (con il suo SSID) con cui l'hai salvata: a un altro nominativo non viene mandata. Se serve,
+  carica il profilo e scrivila una volta per ognuno.
+- I **Comandi all'avvio** valgono per tutti, tranne password, nome, QTH, locatore e posta (`set/password`, `set/name`, `set/qra`…):
+  quelli partono solo col nominativo di chi li ha scritti.
 
 **Se il server non risponde** (dalla 1.13). Un server che accetta il collegamento e poi tace vale come uno che non
 risponde. NBMODES riprova dopo 1, 2, 4, 8 e poi ogni 15 minuti, mai in trasmissione; appena il server risponde si
@@ -5181,6 +5251,9 @@ nominativo e «-7».
 - Il locatore a 6 caratteri che chi spotta dichiara di sé corregge CALL3.TXT.
 - Collegamento atteso fino a 60 s; nuovi tentativi dopo 1, 2, 4, 8 e poi ogni 15 minuti (dalla 1.13). Se DM4X tace, le
   sottolineature gialle arrivano solo da PSK Reporter.
+- **Avviso «DM4X (chi ti riceve, da PSK Reporter): non collegato»** (dalla 1.17.0): non è un guasto e non devi fare niente.
+  DM4X serve solo a sapere subito chi ti riceve; senza, lo sai da PSK Reporter, ogni 10 minuti. NBMODES riprova da solo e la
+  riga si toglie quando il collegamento torna. L’avviso è **rosso** solo se un altro programma usa lo stesso nominativo su DM4X.
 
 ## Chi mi sente e avviso tropo/Es
 
@@ -6144,6 +6217,8 @@ A ogni QSO registrato NBMODES lo manda da solo a **QRZ Logbook** e/o a **Club Lo
 
 - **Carica ogni QSO su QRZ Logbook**;
 - **Carica ogni QSO su Club Log**;
+- **Token di Club Log…** (voce 796, dalla 1.17);
+- **Manda i QSO a LoTW da solo (TQSL)** (voce 797, dalla 1.17);
 - **Stato DXCC Club Log e avvisi Telegram…** (vedi più avanti).
 
 ### Passi
@@ -6155,6 +6230,31 @@ A ogni QSO registrato NBMODES lo manda da solo a **QRZ Logbook** e/o a **Club Lo
    impostazioni. Senza portachiavi valgono solo per la sessione.
 4. Da quel momento ogni QSO registrato parte da solo. La barra di stato dice l'esito («Caricamento del log su Club Log:
    ok»).
+
+### Club Log con il token
+
+Al posto di e-mail, password e chiave API puoi usare un **token** (voce 796). Su clublog.org apri *Settings › API* e crealo
+(comincia per `cl_`), poi incollalo in **Token di Club Log…**. Sta nel portachiavi del sistema. Per toglierlo riapri la voce,
+lascia vuota la casella e premi OK: tornano e-mail, password e chiave API. Un token «Test mode» non registra niente: NBMODES
+se ne accorge, si ferma e te lo dice.
+
+È lo stesso token dello **Stato DXCC Club Log**: se lo hai già messo lì, i QSO partono già col token. Se quel token non può
+mandare QSO ma ci sono e-mail, password e chiave API, NBMODES usa quelle. Se Club Log chiede di aspettare, la coda aspetta
+tutto il tempo che dice.
+
+### LoTW da solo
+
+Con **Manda i QSO a LoTW da solo (TQSL)** (voce 797, spenta di serie; c'è anche in *Impostazioni › Registro e LoTW*) i QSO
+nuovi partono da soli per LoTW:
+
+- serve TQSL già installato, col certificato. Quando accendi la voce NBMODES chiede la posizione di stazione di TQSL;
+- partono insieme, al massimo una volta ogni 30 minuti, e l'invio non comincia mai durante la TX o la decodifica; quelli in attesa stanno in `lotw-in-coda.adi` e non si perdono se
+  chiudi il programma;
+- se l'invio non riesce compare un avviso che non blocca la finestra. Senza rete NBMODES riprova da solo; se TQSL rifiuta,
+  la coda resta ferma finché non spegni e riaccendi la voce, o al prossimo avvio;
+- la posizione vale per un nominativo solo: i QSO fatti con un altro (per esempio /P) non partono, e la barra di stato lo dice;
+- se il certificato ha una password TQSL la chiede ogni volta: dopo 5 minuti senza risposta NBMODES rinuncia e avvisa;
+- i QSO che TQSL salta (già mandati, o fuori dalle date del certificato) restano copiati in `lotw-saltati.adi`.
 
 ### Come lavora la coda
 
@@ -6470,6 +6570,12 @@ l'elenco, con le voci dei lavori fra parentesi.
   ultimi 7 giorni in cui l'hai usato. Con **☰ › File › Impostazioni dei giorni scorsi…** scegli il giorno e premi **Torna a
   questo giorno…**: NBMODES si chiude, e quando lo riapri trovi radio, audio, profili e opzioni di quel giorno. Il log e
   ALL.TXT non si toccano. Quelle che avevi prima restano nello stesso elenco, così puoi tornare anche a quelle.
+- **Copia completa in un file** (voce 798, dalla 1.17), per cambiare PC: **☰ › File › Copia completa in un file…** mette
+  impostazioni, log e liste in un file `.zip`. Sull'altro PC installa NBMODES e scegli **Rimetti una copia completa…**: il
+  programma si chiude, e quando lo riapri trovi tutto. I QSO che c'erano solo su quel PC restano nel log, e i file di prima
+  vanno in una cartella `prima-della-copia-<data>`. Prima di trasmettere controlla radio, porte e scheda audio. Password,
+  chiavi e token non sono nella copia: vanno rimessi. Il file contiene dati personali (nominativo, locatore, contatti, log):
+  non darlo ad altri. ALL.TXT e i WAV non ci sono.
 
 ### Memoria, radio e log
 
@@ -6828,6 +6934,28 @@ La correzione non si salva: a ogni avvio si riparte dall'orologio del PC. La cur
 Se il programma di log deve leggere la frequenza mentre NBMODES comanda la radio, non usare un ripartitore di porte: accendi **Strumenti › Server per altri programmi › Server rigctld per altri programmi (127.0.0.1:4532)** e nel programma di log scegli la radio Hamlib «NET rigctl» (modello 2) su quell'indirizzo. Il log legge e cambia la frequenza di NBMODES senza aprire la porta CAT; il PTT resta a NBMODES.
 
 Con un ripartitore, in trasmissione può comparire **«CAT: risposte mancanti»**: la radio non risponde alle letture di potenza e ROS, e il testo dice quante risposte destinate a un altro programma sono arrivate sulla stessa porta. Frequenza e PTT continuano a funzionare, ma la soluzione è il server rigctld. Se l'avviso non parla di un altro programma, controlla il cavo CAT e le impostazioni CAT della radio.
+
+### La radio si sposta da sola (dalla 1.17.0)
+
+NBMODES controlla che la radio stia sulla frequenza che le ha chiesto. Se la radio si sposta senza che né tu né NBMODES lo abbiate chiesto, compare la finestra **«La radio si è spostata da sola»**, con la frequenza di prima e quella di dopo. La manopola resta tua: girarla non fa scattare l'avviso.
+
+**Quando scatta:**
+
+- il driver dell'SDR ha portato la radio sulla frequenza dell'SDR: basta una volta;
+- la radio scappa per tre volte, con lo stesso salto, subito dopo un comando di NBMODES;
+- la radio rimbalza più volte da una banda all'altra in pochi secondi.
+
+**Cosa fa NBMODES:** ferma la trasmissione, la Caccia e gli altri automatismi. Se la colpa è del driver dell'SDR, smette di spostare l'SDR (anche ai prossimi avvii, con quel driver) e, quando può, riporta la radio sulla frequenza giusta. Poi salva il pacchetto per l'assistenza e scrive dove si trova.
+
+**I pulsanti:**
+
+- **Segnala…** apre un'e-mail già scritta per IC8TEM: allega il pacchetto e spediscila tu. NBMODES non manda niente da solo.
+- **Torna a … MHz** riporta la radio dov'era.
+- **Non fermarmi più** spegne questo controllo fino alla chiusura di NBMODES. Usalo se è un altro tuo programma a spostare la radio. Non c'è quando la colpa è del driver dell'SDR.
+
+**Cosa controllare:** se un altro programma comanda la radio, chiudilo o collegalo al server rigctld. Se la sposta il driver dell'SDR, spegni il **Doppio ascolto SDR + radio**.
+
+> Se il driver ha già spostato la radio prima che NBMODES ne legga la frequenza la prima volta, l'avviso arriva solo allo spostamento dopo.
 
 ### Banda non accettata dalla radio
 
@@ -7648,7 +7776,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino, IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
 

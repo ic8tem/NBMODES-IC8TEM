@@ -264,6 +264,8 @@ private:
 
     //bool first_subsft8;
     double complex cw_subsft8[190400];//180000+300  15*12000
+    bool first_cw_subsft8;      // IC8TEM-Claude (28/12, voce 809): cw_subsft8 ancora da portare in frequenza
+    void nbmInitCwSubs();
     double endcorrectionft8[2200]; //(NFILT/2+1)  NFILT=4000; 4000/2+1=2001
     double BestIdtft8(double *dd,double f0,double dt,double idt,double complex *cref,
                       double complex *cfilt,double complex *cw_subs,double *endcorr,
@@ -1479,11 +1481,13 @@ protected:
     QString s_time;
     int raw_in_s[STATIC_DAT_COUNT];
     double static_dat0[STATIC_DAT_COUNT];
-    double static_dat1[190000];//15,8s
-    double static_dat2[190000];//15,8s
-    double static_dat3[190000];//15,8s
-    double static_dat4[190000];//15,8s
-    double static_dat5[190000];//15,8s
+    // IC8TEM-Claude (28/12, voce 809): copie per i thread 1-5 (15,8 s, 1,5 MB l'una). Nascono in SetDecode se servono: NBMODES usa
+    // un thread solo (nessuno chiama SetThrLevel) e prima erano 7,6 MB in ogni decoder
+    std::vector<double> static_dat1;
+    std::vector<double> static_dat2;
+    std::vector<double> static_dat3;
+    std::vector<double> static_dat4;
+    std::vector<double> static_dat5;
 
     bool fromBufFt;
     int id3decFt;

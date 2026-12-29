@@ -3373,8 +3373,16 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>JT65 עוצר אחרי מספר זה של פענוחים בתקופה אחת (כמו «Max decoded signals» של MSHV): במחשבים איטיים המפענח מסיים בזמן. הכל = בלי הגבלה</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>השתמש גם ב-ADIF של תוכנה אחרת (לקריאה בלבד)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>השתמש גם ב-ADIF של תוכנה אחרת</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>הוסף גם לשם את ה-QSO החדשים שלי</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>כל QSO חדש שנעשה ב-NBMODES נוסף גם בסוף אותו קובץ (יומן של WSJT-X, ‏JTDX או MSHV). מה שכבר נמצא שם לעולם לא משתנה, ולפני כן נשמר עותק של הקובץ. התוכנה האחרת מציגה את ה-QSO האלה לאחר הפעלה מחדש שלה.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3409,6 +3417,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>כאשר פענוח FT4 מגיע אחרי שתקופת ה-Tx שלך כבר התחילה. לא מסומן (ברירת מחדל): ה-Tx מתחיל עד 1.8 שנ&apos; מתחילת התקופה, ולאחר מכן ממתין לתקופת ה-Tx הבאה שלך, כעבור 15 שנ&apos;. מסומן: ה-Tx מתחיל עד כ-2.3 שנ&apos; (מעט פחות עם השהיית Tx ארוכה יותר). תחילת ההודעה חסרה: DX ששומע אותך היטב עדיין יכול לפענח אותה, חלש אולי לא. RR73 או 73 שנשלח כך חוזר במלואו בתקופת ה-Tx הבאה.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>שליחת QSO ל-LoTW אוטומטית</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>ה-QSO נחתמים על ידי TQSL ונשלחים יחד, לכל היותר פעם ב-30 דקות. אם השליחה נכשלת מופיעה אזהרה וה-QSO נשארים בתור</translation>
     </message>
 </context>
 <context>
@@ -3871,6 +3887,14 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ שורה חשודה: במצבי הטקסט של meteor scatter (ללא בדיקת שגיאות) שורה עם פחות משני אותות קריאה היא לעתים קרובות רעש. היא רק מסומנת, לעולם לא מוסרת: בדוק אותה לפני שתענה.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>&lt;...&gt; הוא אות קריאה ארוך שעדיין לא נקלט במלואו. לפי התדר לא ניתן לומר מי זה.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>&lt;...&gt; עשוי להיות %1, שנקלט במלואו ב-%2 Hz בשעה %3. רק רמז לפי התדר: לעולם לא משמש לקריאה או לרישום ביומן.</translation>
     </message>
 </context>
 <context>
@@ -7047,6 +7071,208 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>תדר ה-sked ב-MHz, ‏NBMODES מוסיף את הדופלר (למשל 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>לא ניתן להסיר את ההעתק הממתין: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>אסימון Club Log…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>אסימון Club Log</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>אין מחזיק מפתחות במערכת: לא ניתן לשמור את אסימון Club Log</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>צרו את האסימון ב-clublog.org, ‏Settings › API, והדביקו אותו כאן (הוא מתחיל ב-cl_). הוא מחליף את הדוא״ל, הסיסמה ומפתח ה-API, וזהו אותו אסימון המשמש למצב DXCC.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>כבר שמור אסימון. השאירו את התיבה ריקה כדי להסיר אותו ולחזור לדוא״ל, סיסמה ומפתח API.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>השאירו את התיבה ריקה כדי להשתמש בדוא״ל, סיסמה ומפתח API כמו קודם.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>אסימון Club Log הוסר</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>זה לא נראה כמו אסימון Club Log: עליו להתחיל ב-cl_ וללא רווחים.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>אסימון Club Log נשמר במחזיק המפתחות של המערכת</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>לא ניתן היה לשמור את אסימון Club Log</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: ההעלאה נכשלה</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>ההעלאה האוטומטית ל-LoTW נכשלה.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>שליחת QSO ל-LoTW אוטומטית (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>העתק מלא בקובץ אחד…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>שחזור העתק מלא…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>העתק מלא</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>העתק מלא בקובץ אחד</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>שחזור העתק מלא</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>העתק מלא (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>ההעתק המלא לא שוחזר: %1.
+
+ההגדרות והיומן נשארו כפי שהיו.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>ההגדרות, היומן והרשימות מההעתק המלא חזרו (%1 קבצים).
+
+לפני שידור בדקו בהגדרות את המקלט-משדר, היציאות וכרטיס הקול: במחשב אחר ייתכן ששמותיהם שונים. סיסמאות, מפתחות ואסימונים אינם בהעתק: הזינו אותם שוב.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO שהיו רק במחשב זה נשמרו ביומן.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>הקבצים הקודמים נמצאים ב-%1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>כותב את ההעתק המלא…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>ההעתק המלא לא נוצר: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>ההעתק המלא מוכן:
+%1
+
+במחשב השני התקינו את NBMODES, ואז קובץ › שחזור העתק מלא.
+
+הוא מכיל מידע אישי (אות קריאה, לוקטור, אנשי קשר, יומן, הגדרות): אל תשתפו אותו. סיסמאות, מפתחות ואסימונים אינם כלולים.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>חלק מה-QSO עדיין ממתינים לשליחה ליומנים המקוונים: הם נשארים במחשב זה, תנו לו לשלוח אותם לפני שתעזבו אותו.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>כבר יש העתק מלא שממתין להפעלה הבאה. לשכוח אותו ולהשאיר את ההגדרות והיומן הנוכחיים?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>בודק את ההעתק המלא…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>לא ניתן להשתמש בקובץ זה: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>לשחזר את ההעתק המלא מ-%1 (%2 קבצים)?
+
+ההגדרות והרשימות של מחשב זה יוחלפו. QSO שנמצאים רק ביומן של מחשב זה יישמרו, והקבצים הקודמים יועברו לתיקייה נפרדת.
+
+NBMODES נסגר כעת: פתחו אותו שוב ותמצאו הכול.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>סגירת NBMODES ושחזור</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>לא ניתן לכתוב את ההעתק בתיקיית הנתונים: דבר לא השתנה.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>כוכבית מייצגת תווים כלשהם: K1* מסתיר כל אות קריאה שמתחיל ב-K1, ‏*XYZ את אלה המסתיימים ב-XYZ. נדרשות לפחות שתי אותיות או ספרות.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: רחב מדי, היה מסתיר כמעט את כולם. כתבו עם הכוכבית לפחות שתי אותיות או ספרות.</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>המחשב הזה לא עומד בקצב: ב-%1 מתוך %2 התקופות האחרונות הפענוח הסתיים אחרי תחילת התקופה הבאה, ולכן התשובה שלך עלולה לצאת באיחור. אם זה נמשך, כבה את הבחירה הזו בתפריט הפענוח.</translation>
+    </message>
+    <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>פורט %1 הוא זה ש-NBMODES שולח אליו: בחר אחר ב-הגדרות › דיווח</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>פורט %1 בשימוש של תוכנה אחרת (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>הקשר עם %1 אינו ביומן: לא ניתן לכתוב אל &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>קשר עם %1 התקבל דרך UDP ונרשם ביומן (%2 %3)</translation>
+    </message>
     <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>פקודות האופן: Tx/Rx Hz, דיווח, F Tol, T/R, CQ</translation>
@@ -15738,6 +15964,14 @@ QSO שנקראו: %2
         <translation>לסשן זה בלבד (לא נשמר)</translation>
     </message>
     <message>
+        <source>callsign of the profile in use</source>
+        <translation>אות הקריאה של הפרופיל שבשימוש</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>מספר אחרי אות הקריאה, למשל 2 עבור %1. נחוץ רק אם תוכנה אחרת משתמשת באותו אות קריאה בקלאסטר הזה.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15557"/>
         <source>Password</source>
@@ -19868,6 +20102,14 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>%1; קווים תחתונים צהובים רק מ-PSK Reporter</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (מי קולט אותך, מ-PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>לא מחובר, NBMODES מנסה שוב מעצמו; בינתיים הקווים התחתונים הצהובים מגיעים רק מ-PSK Reporter</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>אחרי שני ניסיונות כושלים בשרת הראשון נעשה שימוש בשרת הגיבוי. השרת הראשון מנוסה שוב כל 15 דקות, לעולם לא בזמן שידור.</translation>
     </message>
@@ -21894,9 +22136,9 @@ HOT A ‏%5° · HOT B ‏%6° · היסט %7° · הגבהה %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>תחנות שקלטו אותך ב-%1 ב-%2 הדקות האחרונות, לפי PSK Reporter (עודכן ‎%3 UTC).
-אות קריאה, SNR ב-dB, מרחק או מדינה, לפני כמה דקות. ⧉ פותח את הרשימה המלאה.</translation>
+אות קריאה, SNR ב-dB, מרחק או מדינה, אזימוט, לפני כמה דקות. ⧉ פותח את הרשימה המלאה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22013,6 +22255,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
         <translation>לא ניתן לקרוא את %1. NBMODES ממשיך עם היומן שלו ומנסה שוב בעצמו.</translation>
+    </message>
+    <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 לא מסתיים ב-QSO שלם: לא נכתב שם דבר.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>לא ניתן היה ליצור עותק של %1: לא נכתב שם דבר.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>לא ניתן לכתוב כעת אל %1.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>ה-QSO החדשים שלך שמורים ביומן של NBMODES: הם יתווספו לקובץ ההוא מאוחר יותר.</translation>
     </message>
     <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
@@ -22470,6 +22728,86 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
+    </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>הצג תחנות מבוקשות גם בחלון תדר Rx (לתצוגה בלבד)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>לחיצה: הפעלה; לחיצה נוספת: כיבוי. לחיצה ימנית: הפעלה או כיבוי של SuperFox.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>מדינה חדשה בארה&quot;ב</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>רק ב-%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>הרדיו שינה תדר מעצמו</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>הרדיו שינה תדר מעצמו</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>הרדיו שינה תדר מעצמו מ-‎%1 ל-‎%2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>מנהל ההתקן של ה-SDR הזיז אותו. NBMODES עצר את השידור, אינו מזיז עוד את ה-SDR ומחזיר את הרדיו ל-‎%1 MHz. אם הערוץ השני נשאר שקט, כבה את ההאזנה הכפולה.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>מנהל ההתקן של ה-SDR הזיז אותו. NBMODES עצר את השידור ואינו מזיז עוד את ה-SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>NBMODES לא ביקש זאת, ועצר את השידור. בדוק אם תוכנה אחרת שולטת ברדיו.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>חבילת התמיכה נשמרת ב:
+%1
+«דווח…» פותח הודעת דוא״ל אל IC8TEM: צרף את החבילה ושלח.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>דווח…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>אל תעצור אותי שוב</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>עד לסגירת NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>צרף קובץ זה: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>אין תוכנת דוא״ל: שלח את החבילה אל ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24093,6 +24431,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC לא אושר ב-LoTW</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>מדינה חדשה בארה&quot;ב %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>ריבוע חדש %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>מדינה חדשה בארה&quot;ב בפס: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>ברשימה שלי: %1</translation>
     </message>
 </context>
 <context>
@@ -30308,6 +30662,34 @@ The damaged file is kept as:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>בונוס קטן למי שמתחזק, קנס למי שדועך (מגמת SNR)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>מדינה בארה&quot;ב</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>ריבוע</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>מעולם לא נעבד</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>רק אלה (ריק = הכול)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>לא מזוהה: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>המדינה נקבעת לפי הלוקייטור, כמו ביומן. אם הריבוע נמצא ביותר ממדינה אחת, לא קוראים לתחנה מסיבה זו.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>הפרידו בפסיקים. אם כתוב כאן משהו, קוראים רק לתחנות במדינות או בריבועים האלה; תור העדיפות ומי שקורא לי לא משתנים.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31071,6 +31453,22 @@ The PTT goes through CAT.</source>
         <source>TQSL error %1: %2</source>
         <translation>שגיאת TQSL %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>הקובץ התקבל, Club Log יעבד אותו תוך כמה דקות</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>אותם QSO כבר נשלחו בימים האחרונים</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>יותר מדי העלאות: המתינו %1 דקות ונסו שוב</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>חסר אות קריאה</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31118,6 +31516,18 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>Club Log דחה את ה-QSO של %1: בדוק שאות הקריאה בחשבון שלך, או את פרטי הכניסה (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>אות הקריאה שלכם חסר בהגדרות</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>האסימון נדחה, נעשה שימוש בדוא״ל ובסיסמה: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>זהו אסימון «Test mode», דבר אינו נרשם: צרו אסימון רגיל</translation>
     </message>
 </context>
 <context>
@@ -36307,8 +36717,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>מציג או מסתיר את כרטיס Multi Answer. ‏Multi Answer נשאר פעיל או כבוי כפי שהוא.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>משתמש ביומן של תוכנה אחרת עבור «נעבד בעבר»: הקובץ נקרא בלבד, שום דבר לא מועתק.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>משתמש ביומן של תוכנה אחרת עבור «נעבד בעבר».</translation>
     </message>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
@@ -36329,6 +36739,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>כמה מהר האות זז בכל מעבר של מטוס, ואיזה Max Drift דרוש ל-Q65.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>האסימון שאתם יוצרים ב-Club Log: מחליף את הדוא״ל, הסיסמה ומפתח ה-API.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>TQSL חותם על ה-QSO ושולח אותם יחד ל-LoTW, לכל היותר פעם ב-30 דקות. אזהרה אם נכשל.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>שומר הגדרות, יומן ורשימות בקובץ אחד, להעברה למחשב אחר. הסיסמאות אינן נכללות.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>משחזר הגדרות, יומן ורשימות מהעתק מלא, בהפעלה הבאה.</translation>
     </message>
 </context>
 <context>
@@ -38204,6 +38630,30 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>העלה אותם גם ל-QRZ, Club Log, Cloudlog ו-eQSL</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רק לשירותים שהפעלת עבור הקשרים שלך. השאר כבוי אם התוכנה שביצעה את הקשרים כבר מעלה אותם, אחרת הם יגיעו פעמיים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>רשום ביומן קשרים שתוכנות אחרות שולחות לכאן, פורט</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תוכנה אחרת שולחת את הקשרים שלה לפורט הזה, כ-ADIF רגיל או בהודעת «logged ADIF» של WSJT-X: הם נכנסים ליומן ונחשבים כתחנות שכבר עבדתי. קשר שכבר ביומן לא נכתב פעמיים.&lt;/p&gt;&lt;p&gt;אל תשתמש בפורט של פלט ADIF (בדרך כלל 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>גם מהמחשבים האחרים ברשת</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>שלח אותם גם לפלט ADIF (UDP), יחד עם הקשרים שלי</translation>
+    </message>
     <message>
         <source>Menu entries in a row (if there is room)</source>
         <translation>פריטי תפריט בשורה (אם יש מקום)</translation>
@@ -41046,6 +41496,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 ייבא אותו: ה-QSO שלו מועתקים פעם אחת ליומן NBMODES, בלי כפילויות.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>ה-QSO החדשים שלך נוספים גם בסוף הקובץ הזה.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>שאלה זו נשאלת פעם אחת בלבד. תמצא אותה שוב בקובץ › יומן ובהגדרות › יומן ו-LoTW.</translation>
     </message>
@@ -41092,6 +41546,88 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>In use now.</source>
         <translation>בשימוש כעת.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>חסר מיקום התחנה של TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>TQSL דילג על QSO מחוץ לתאריכי התעודה: %1. הם שמורים ב-%2: שלחו אותם ידנית לאחר חידוש התעודה.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>TQSL לא סיים תוך 5 דקות: ייתכן שהתעודה מבקשת סיסמה</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>QSO עם %1 לא נשלח ל-LoTW: מיקום התחנה של TQSL הוא עבור %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>TQSL לא נמצא</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>לא ניתן לכתוב את הקובץ הזמני</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>שגיאת TQSL ‏%1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO נחתמו ונשלחו ל-LoTW</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: חלק מה-QSO דולגו על ידי TQSL (כבר נשלחו, או מחוץ לתאריכי התעודה)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. ה-QSO נשארים בתור ו-NBMODES ינסה שוב בעצמו.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. ה-QSO נשארים בתור: הם יישלחו שוב כשתכבו ותדליקו את האפשרות, או בהפעלה הבאה.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>לא ניתן לקרוא את קובץ ההגדרות</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>לא ניתן לקרוא את %1</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>לא ניתן לכתוב את הקובץ</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>זה אינו העתק מלא שנוצר על ידי NBMODES, או שהוא פגום</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>לא ניתן לקרוא את הקובץ</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>לא ניתן להעתיק את %1</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>לא ניתן לכתוב את %1</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>לא ניתן לכתוב את ההגדרות</translation>
     </message>
 </context>
 </TS>

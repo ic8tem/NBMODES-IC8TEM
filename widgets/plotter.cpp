@@ -77,7 +77,7 @@ CPlotter::CPlotter(QWidget *parent) :                  //CPlotter Constructor
   setFocusPolicy(Qt::StrongFocus);
   setAttribute(Qt::WA_PaintOnScreen,false);
   setAutoFillBackground(false);
-  setAttribute(Qt::WA_OpaquePaintEvent, false);
+  setAttribute(Qt::WA_OpaquePaintEvent, false);   // voce 809: lo accende nbmUpdateOpaque
   setAttribute(Qt::WA_NoSystemBackground, true);
   setMouseTracking(true);
   m_bReplot=false;
@@ -116,6 +116,7 @@ QSize CPlotter::sizeHint() const
 void CPlotter::resizeEvent(QResizeEvent* )                    //resizeEvent()
 {
   if(!size().isValid()) return;
+  nbmUpdateOpaque ();   // voce 809
   if (m_glView) m_glView->setGeometry (rect ());
   if( m_Size != size() or (m_bReference != m_bReference0) or
       m_Percent2DScreen != m_Percent2DScreen0) {
@@ -130,6 +131,7 @@ void CPlotter::resizeEvent(QResizeEvent* )                    //resizeEvent()
 //    m_line=0;
     m_DialOverlayPixmap = QPixmap(m_Size.width(), m_h);
     m_DialOverlayPixmap.fill(Qt::transparent);
+    m_nbmBarRectsDirty = true;   // voce 809
     m_hoverWidthPx = -1;   // IC8TEM-Claude (11/12, voce 180 = T1 #15): si ricalcola in DrawOverlay
     m_2DPixmap = QPixmap(m_Size.width(), m_h2);
     m_2DPixmap.fill(Qt::black);
@@ -155,9 +157,64 @@ void CPlotter::paintEvent(QPaintEvent *)                                // paint
   if (m_glView) return;   // NBMODES-IC8TEM: disegna la vista OpenGL figlia (paintTo)
   if(m_paintEventBusy) return;
   m_paintEventBusy=true;
+  nbmUpdateOpaque ();   // voce 809: la finestra puo' essere passata su uno schermo con un altro ingrandimento
   QPainter painter(this);
   paintTo (painter);
   m_paintEventBusy=false;
+}
+
+// IC8TEM-Claude (28/12, voce 809): ingrandimento intero (1, o 2 sui Retina): ogni pixel dei pixmap diventa un quadrato di pixel, senza bordi a meta'
+static bool nbmWholeRatio (qreal ratio) {return ratio == std::floor (ratio);}
+
+// voce 809: se paintTo copre tutto il plotter Qt non deve prima dipingere la finestra che sta sotto. Non li copre con la GPU
+// (paintEvent non disegna), oltre la larghezza della cascata in memoria e con gli ingrandimenti non interi (bordi)
+void CPlotter::nbmUpdateOpaque ()
+{
+  setAttribute (Qt::WA_OpaquePaintEvent, !m_glView && width () <= kWaterfallStorageWidth && height () >= 60
+                && nbmWholeRatio (devicePixelRatioF ()));
+}
+
+// voce 809: gruppi di colonne non trasparenti di m_DialOverlayPixmap, ognuno con la sua altezza
+void CPlotter::nbmFindBarRects ()
+{
+  m_nbmBarRectsDirty = false;
+  m_nbmBarRects.clear ();
+  QImage const img = m_DialOverlayPixmap.toImage ();
+  if (img.format () != QImage::Format_ARGB32_Premultiplied) {
+    m_nbmBarRects << m_DialOverlayPixmap.rect ();
+    return;
+  }
+  int const w = img.width ();
+  QVector<int> top (w, -1), bottom (w, -1);
+  for (int y = 0; y < img.height (); ++y) {
+    auto const * row = reinterpret_cast<QRgb const *> (img.constScanLine (y));
+    for (int x = 0; x < w; ++x) {
+      if (!row[x]) continue;
+      if (top[x] < 0) top[x] = y;
+      bottom[x] = y;
+    }
+  }
+  for (int x = 0; x < w; ++x) {
+    if (top[x] < 0) continue;
+    QRect const column {x, top[x], 1, bottom[x] - top[x] + 1};
+    if (!m_nbmBarRects.isEmpty () && x - m_nbmBarRects.last ().right () <= 8) m_nbmBarRects.last () |= column;
+    else m_nbmBarRects << column;
+  }
+}
+
+// voce 809: spettro da rifare. Lo strato con la griglia si copia nel pixmap che c'e' gia': prima a ogni riga della cascata ne
+// nasceva uno nuovo (circa 1 MB)
+void CPlotter::nbmReset2D ()
+{
+  QSize const size {m_scale.width (), m_h2};
+  if (m_2DPixmap.size () != size || m_OverlayPixmap.size () != size || m_2DPixmap.hasAlphaChannel ()
+      || m_OverlayPixmap.hasAlphaChannel ()) {
+    m_2DPixmap = m_OverlayPixmap.copy (0, 0, size.width (), size.height ());
+    return;
+  }
+  QPainter painter {&m_2DPixmap};
+  painter.setCompositionMode (QPainter::CompositionMode_Source);
+  painter.drawPixmap (0, 0, m_OverlayPixmap);
 }
 
 void CPlotter::paintTo (QPainter& painter)
@@ -174,7 +231,14 @@ void CPlotter::paintTo (QPainter& painter)
   if (m_bars) {
     painter.save ();
     painter.setClipRect (0, 0, m_scale.width (), std::max (0, m_h-30));
-    painter.drawPixmap(0,0,m_DialOverlayPixmap);
+    // voce 809: lo strato di RX, TX e marcatori e' quasi tutto trasparente: si stendono solo le parti disegnate. Con la GPU o con
+    // un ingrandimento non intero (i pixel si ricampionano) tutto lo strato, come prima
+    if (m_glView || !nbmWholeRatio (painter.device ()->devicePixelRatioF ()))
+      painter.drawPixmap(0,0,m_DialOverlayPixmap);
+    else {
+      if (m_nbmBarRectsDirty) nbmFindBarRects ();
+      for (auto const& r : m_nbmBarRects) painter.drawPixmap (r, m_DialOverlayPixmap, r);
+    }
     painter.restore ();
     if(m_lastMouseX >= 0 && m_lastMouseX != x && m_hoverWidthPx >= 0){
       // IC8TEM-Claude (11/12, voce 180 = T1 #15): le due linee bianche direttamente (stessi pixel del vecchio strato)
@@ -240,6 +304,7 @@ void CPlotter::setGpuRendering (bool on)
       delete m_glView;
       m_glView = nullptr;
     }
+  nbmUpdateOpaque ();   // voce 809
   refresh ();
 }
 
@@ -357,7 +422,7 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
   bool const nbmNeed2D = !(m_bReplot && m_mode != "Q65");
   if(nbmNeed2D && (m_bFirst or bRed or !m_bQ65_Sync or m_mode!=m_mode0
      or m_bResized or m_rxFreq!=m_rxFreq0)) {
-    m_2DPixmap = m_OverlayPixmap.copy(0,0,m_scale.width(),m_h2);
+    nbmReset2D ();
     m_bFirst=false;
     m_bResized=false;
     m_rxFreq0=m_rxFreq;
@@ -643,7 +708,7 @@ void CPlotter::nbmReplot2DEnd ()
   if (!m_bReplot || m_mode == "Q65") return;   // nel Q65 draw () lo fa ancora a ogni riga, come prima
   if (m_bFirst or !m_bQ65_Sync or m_mode != m_mode0 or m_bResized or m_rxFreq != m_rxFreq0)
     {
-      m_2DPixmap = m_OverlayPixmap.copy (0, 0, m_scale.width (), m_h2);
+      nbmReset2D ();
       m_bFirst = false;
       m_bResized = false;
       m_rxFreq0 = m_rxFreq;
@@ -1172,6 +1237,7 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     }
   }
 
+  m_nbmBarRectsDirty = true;   // voce 809
   QPainter overPainter(&m_DialOverlayPixmap);
   if (m_bars) {
     if (!overPainter.isActive()) overPainter.begin(this);

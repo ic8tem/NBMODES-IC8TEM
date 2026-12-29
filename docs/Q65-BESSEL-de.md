@@ -2,7 +2,8 @@
 
 [Italiano](Q65-BESSEL-it.md) · [English](Q65-BESSEL-en.md) · Deutsch
 
-Für Nutzer von NBMODES-IC8TEM. Beschrieben wird die Version 1.14, die noch in Vorbereitung ist. Stand: 23.12.2026.
+Für Nutzer von NBMODES-IC8TEM. Die Bessel-Metrik ist seit Version 1.14.0 im Programm. Die Messungen sind vom
+23.12.2026, der Text ist auf dem Stand vom 25.12.2026. Fassung mit Bildern: [PDF](Q65-BESSEL-de.pdf).
 
 ## Kurz gesagt
 
@@ -123,9 +124,8 @@ Menüpunkt ist noch nicht ins Deutsche übersetzt und erscheint deshalb auf Engl
 
 ## 6. Was noch nicht getestet wurde
 
-- **Im Funkbetrieb: nichts.** Alle Zahlen stammen von simulierten Signalen. Auch Q65 in NBMODES insgesamt wurde noch nicht
-  im Funkbetrieb erprobt: Deshalb ist es ab Werk gesperrt und wird mit „Trotzdem aktivieren (experimentell)“
-  freigeschaltet.
+- **Im Funkbetrieb: nichts.** Alle Zahlen stammen von simulierten Signalen. Seit 1.15.0 ist Q65 immer
+  eingeschaltet, wie die anderen Betriebsarten: Rückmeldungen aus dem Funkbetrieb sind willkommen.
 - **Auf einem PC mit 2 Kernen:** keine Messung. Die 28 % stammen nur vom Entwicklungs-PC.
 - **Mit eingeschalteter Mittelung mehrerer Perioden:** keine Messung.
 - **Durchgänge von 120 und 300 Sekunden, Submodi C und E:** Dazu gibt es in den Notizen keine Messungen.

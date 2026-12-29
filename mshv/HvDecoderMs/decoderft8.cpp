@@ -97,7 +97,6 @@ DecoderFt8::DecoderFt8(int id)
     // IC8TEM-Claude (25/12, voce 783, prove di Linux della 1.15.0): il giro si ferma a NFILT/2-1 ma sotto si legge anche la cella
     // NFILT/2, che non scriveva nessuno: con dello sporco in memoria il filtro nasceva guasto e quel decoder perdeva righe
     double window[NFILT+250] __attribute__((aligned(16))) = {};
-    double fac=1.0/double(NFFT);
     double sumw=0.0;
     for (int j = -NFILT/2; j < NFILT/2; ++j)
     {//do j=-NFILT/2,NFILT/2
@@ -108,8 +107,7 @@ DecoderFt8::DecoderFt8(int id)
     if (sumw<=0.0) sumw=0.01;// no devide by zero
     for (int i = 0; i < NFILT+1; ++i) cw_subsft8[i]=window[i+offset_w-NFILT/2]/sumw;//cw(1:NFILT+1)=window/sum
     pomAll.cshift1(cw_subsft8,NMAX,(NFILT/2+1));    //cw=cshift(cw,NFILT/2+1);
-    f2a.four2a_c2c(cw_subsft8,NFFT,-1,1,decid);//four2a(cw,nfft,1,-1,1)
-    for (int i = 0; i < NMAX; ++i) cw_subsft8[i]*=fac;
+    first_cw_subsft8 = true;    // voce 809: la FFT del filtro la fa ft8_decode, vedi nbmInitCwSubs
     for (int j = 0; j < NFILT/2+1; ++j)
     {// do j=1,NFILT/2+1
         // endcorrection(j)=1.0/(1.0-sum(window(j-1:NFILT/2))/sumw)
@@ -123,6 +121,19 @@ DecoderFt8::DecoderFt8(int id)
     //qDebug()<<" ----> SubCW"<<creal(cw_subsft8[13020])<<creal(cw_subsft8[50800])<<creal(cw_subsft8[101000]);
     ft8var_init();
     band8 = 200;
+}
+// IC8TEM-Claude (28/12, voce 809, IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»): il filtro della
+// sottrazione passa in frequenza qui, nel thread di decodifica e una volta sola, come in FT4. Prima lo faceva il costruttore, nel
+// thread della finestra: il piano da 180000 punti la fermava, e DecoderMs::setMode lo buttava via subito dopo. Stessi conti,
+// stesso filtro.
+void DecoderFt8::nbmInitCwSubs()
+{
+    if (!first_cw_subsft8) return;
+    const int NFFT=180000;
+    double fac=1.0/double(NFFT);
+    f2a.four2a_c2c(cw_subsft8,NFFT,-1,1,decid);//four2a(cw,nfft,1,-1,1)
+    for (int i = 0; i < NFFT; ++i) cw_subsft8[i]*=fac;
+    first_cw_subsft8 = false;
 }
 DecoderFt8::~DecoderFt8()
 {
@@ -2455,6 +2466,7 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
                             int id3dec,double w_f00,double w_f01)//,int /*npts no need*/)
 {
     have_dec = false;
+    nbmInitCwSubs();    // voce 809
     if (f_new_p) s_ndecodes=0;
 
     double nfqso=fqso; //1500.0; // mybe from waterfull scale

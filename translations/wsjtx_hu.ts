@@ -3317,8 +3317,16 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <translation>A JT65 egy periódusban ennyi dekódolás után leáll (mint az MSHV «Max decoded signals»): lassú gépeken a dekóder időben végez. Mind = nincs korlát</translation>
     </message>
     <message>
-        <source>Also use the ADIF of another program (read only)</source>
-        <translation>Egy másik program ADIF-fájljának használata is (csak olvasás)</translation>
+        <source>Also use the ADIF of another program</source>
+        <translation>Egy másik program ADIF-fájljának használata is</translation>
+    </message>
+    <message>
+        <source>Also add my new QSOs there</source>
+        <translation>Az új QSO-im hozzáadása oda is</translation>
+    </message>
+    <message>
+        <source>Every new QSO made with NBMODES is also added at the end of that file (WSJT-X, JTDX or MSHV log). What is already there is never changed, and a copy of the file is kept first. The other program shows these QSOs when you restart it.</source>
+        <translation>Minden NBMODES-szel készült új QSO a megadott fájl végére is bekerül (WSJT-X, JTDX vagy MSHV napló). Ami már benne van, az soha nem változik, és előtte másolat készül a fájlról. A másik program újraindítás után mutatja ezeket a QSO-kat.</translation>
     </message>
     <message>
         <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
@@ -3351,6 +3359,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     <message>
         <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
         <translation>Ha egy FT4 dekódolás a saját Tx periódusod kezdete után érkezik. Bejelölés nélkül (alapértelmezés): a Tx a periódus kezdetétől 1,8 s-ig indul, később a következő Tx periódusra vár, 15 s múlva. Bejelölve: a Tx kb. 2,3 s-ig indul (hosszabb Tx késleltetésnél kicsit kevesebb). Az üzenet eleje hiányzik: a téged jól halló DX így is dekódolhatja, a gyenge talán nem. Az így küldött RR73 vagy 73 a következő Tx periódusban teljes egészében megismétlődik.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself</source>
+        <translation>A QSO-k automatikus küldése a LoTW-re</translation>
+    </message>
+    <message>
+        <source>The QSOs are signed by TQSL and sent together, at most once every 30 minutes. A warning appears if it fails, and the QSOs stay in the queue</source>
+        <translation>A QSO-kat a TQSL írja alá, és együtt mennek el, legfeljebb 30 percenként egyszer. Hiba esetén figyelmeztetés jelenik meg, és a QSO-k a sorban maradnak</translation>
     </message>
 </context>
 <context>
@@ -3841,6 +3857,14 @@ Hiba: %2 - %3</translation>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>Ez a sor a korábban használt profilból való: csak a hívójelet veszi át, adás nem történik.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; is a long callsign not heard in full yet. From the frequency it is not possible to say who it is.</source>
+        <translation>A &lt;...&gt; egy hosszú hívójel, amely még nem jött be teljesen. A frekvenciából nem lehet megmondani, ki az.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; may be %1, heard in full on %2 Hz at %3. Only a hint from the frequency: it is never used to call or to log.</source>
+        <translation>A &lt;...&gt; lehet %1, amely teljesen bejött %2 Hz-en, ekkor: %3. Csak a frekvencia alapján adott tipp: hívásra vagy naplózásra soha nem használja a program.</translation>
     </message>
 </context>
 <context>
@@ -7091,6 +7115,208 @@ Hiba(%2): %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Sked frequency in MHz, NBMODES adds the Doppler (e.g. 144.125):</source>
+        <translation>A sked frekvenciája MHz-ben, a Dopplert az NBMODES adja hozzá (pl. 144.125):</translation>
+    </message>
+    <message>
+        <source>The waiting copy cannot be removed: %1</source>
+        <translation>A várakozó másolat nem távolítható el: %1</translation>
+    </message>
+    <message>
+        <source>Club Log token…</source>
+        <translation>Club Log token…</translation>
+    </message>
+    <message>
+        <source>Club Log token</source>
+        <translation>Club Log token</translation>
+    </message>
+    <message>
+        <source>No system keychain: the Club Log token cannot be kept</source>
+        <translation>Nincs rendszerkulcstartó: a Club Log token nem őrizhető meg</translation>
+    </message>
+    <message>
+        <source>Create the token on clublog.org, Settings › API, then paste it here (it starts with cl_). It replaces e-mail, password and API key, and it is the same token used for the DXCC status.</source>
+        <translation>Hozza létre a tokent a clublog.org oldalon, Settings › API, majd illessze be ide (cl_ kezdetű). Helyettesíti az e-mailt, a jelszót és az API-kulcsot, és ugyanaz a token, amelyet a DXCC állapothoz használ.</translation>
+    </message>
+    <message>
+        <source>A token is already saved. Leave the box empty to remove it and go back to e-mail, password and API key.</source>
+        <translation>Már van mentett token. Hagyja üresen a mezőt az eltávolításához és az e-mail, jelszó és API-kulcs használatához.</translation>
+    </message>
+    <message>
+        <source>Leave the box empty to use e-mail, password and API key as before.</source>
+        <translation>Hagyja üresen a mezőt, hogy a korábbiak szerint az e-mailt, jelszót és API-kulcsot használja.</translation>
+    </message>
+    <message>
+        <source>Club Log token removed</source>
+        <translation>Club Log token eltávolítva</translation>
+    </message>
+    <message>
+        <source>This does not look like a Club Log token: it must start with cl_ and have no spaces.</source>
+        <translation>Ez nem tűnik Club Log tokennek: cl_ kezdetű legyen, és ne tartalmazzon szóközt.</translation>
+    </message>
+    <message>
+        <source>Club Log token saved in the system keychain</source>
+        <translation>A Club Log token mentve a rendszerkulcstartóba</translation>
+    </message>
+    <message>
+        <source>The Club Log token could not be saved</source>
+        <translation>A Club Log tokent nem sikerült menteni</translation>
+    </message>
+    <message>
+        <source>LoTW: upload failed</source>
+        <translation>LoTW: a feltöltés nem sikerült</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>The automatic upload to LoTW failed.</source>
+        <translation>Az automatikus feltöltés a LoTW-re nem sikerült.</translation>
+    </message>
+    <message>
+        <source>Send the QSOs to LoTW by itself (TQSL)</source>
+        <translation>A QSO-k automatikus küldése a LoTW-re (TQSL)</translation>
+    </message>
+    <message>
+        <source>LoTW: %1</source>
+        <translation>LoTW: %1</translation>
+    </message>
+    <message>
+        <source>Full copy in one file…</source>
+        <translation>Teljes másolat egy fájlban…</translation>
+    </message>
+    <message>
+        <source>Put back a full copy…</source>
+        <translation>Teljes másolat visszaállítása…</translation>
+    </message>
+    <message>
+        <source>Full copy</source>
+        <translation>Teljes másolat</translation>
+    </message>
+    <message>
+        <source>Full copy in one file</source>
+        <translation>Teljes másolat egy fájlban</translation>
+    </message>
+    <message>
+        <source>Put back a full copy</source>
+        <translation>Teljes másolat visszaállítása</translation>
+    </message>
+    <message>
+        <source>Full copy (*.zip)</source>
+        <translation>Teljes másolat (*.zip)</translation>
+    </message>
+    <message>
+        <source>The full copy was not put back: %1.
+
+Settings and log are the ones of before.</source>
+        <translation>A teljes másolat nem lett visszaállítva: %1.
+
+A beállítások és a napló a korábbiak.</translation>
+    </message>
+    <message>
+        <source>Settings, log and lists of the full copy are back (%1 files).
+
+Before transmitting check radio, ports and sound card in the Settings: on another PC they may have other names. Passwords, keys and tokens are not in the copy: enter them again.</source>
+        <translation>A teljes másolat beállításai, naplója és listái visszakerültek (%1 fájl).
+
+Adás előtt ellenőrizze a Beállításokban a rádiót, a portokat és a hangkártyát: másik gépen más nevük lehet. A jelszavak, kulcsok és tokenek nincsenek a másolatban: adja meg újra őket.</translation>
+    </message>
+    <message>
+        <source>%1 QSOs that were only on this PC were kept in the log.</source>
+        <translation>%1 QSO, amely csak ezen a gépen volt, megmaradt a naplóban.</translation>
+    </message>
+    <message>
+        <source>The files of before are in %1</source>
+        <translation>A korábbi fájlok itt vannak: %1</translation>
+    </message>
+    <message>
+        <source>Writing the full copy…</source>
+        <translation>A teljes másolat írása…</translation>
+    </message>
+    <message>
+        <source>The full copy was not made: %1.</source>
+        <translation>A teljes másolat nem készült el: %1.</translation>
+    </message>
+    <message>
+        <source>Full copy ready:
+%1
+
+On the other PC install NBMODES, then File › Put back a full copy.
+
+It holds personal data (callsign, locator, contacts, log, settings): do not share it. Passwords, keys and tokens are not inside.</source>
+        <translation>A teljes másolat elkészült:
+%1
+
+Telepítse a másik gépen az NBMODES programot, majd Fájl › Teljes másolat visszaállítása.
+
+Személyes adatokat tartalmaz (hívójel, lokátor, kapcsolatok, napló, beállítások): ne ossza meg. A jelszavak, kulcsok és tokenek nincsenek benne.</translation>
+    </message>
+    <message>
+        <source>Some QSOs are still waiting to be sent to the online logs: they stay on this PC, let it send them before you leave it.</source>
+        <translation>Néhány QSO még küldésre vár az online naplókba: ezek ezen a gépen maradnak, hagyja elküldeni őket, mielőtt leváltja a gépet.</translation>
+    </message>
+    <message>
+        <source>A full copy is already waiting for the next start. Forget it and keep the current settings and log?</source>
+        <translation>Egy teljes másolat már vár a következő indításra. Elveti, és megtartja a mostani beállításokat és naplót?</translation>
+    </message>
+    <message>
+        <source>Checking the full copy…</source>
+        <translation>A teljes másolat ellenőrzése…</translation>
+    </message>
+    <message>
+        <source>This file cannot be used: %1.</source>
+        <translation>Ez a fájl nem használható: %1.</translation>
+    </message>
+    <message>
+        <source>Put back the full copy of %1 (%2 files)?
+
+Settings and lists of this PC are replaced. The QSOs that are only in the log of this PC are kept, and the files of before go into a folder of their own.
+
+NBMODES closes now: open it again and you will find everything.</source>
+        <translation>Visszaállítja a(z) %1 keltű teljes másolatot (%2 fájl)?
+
+A gép beállításai és listái lecserélődnek. A csak ezen gép naplójában lévő QSO-k megmaradnak, a korábbi fájlok pedig külön mappába kerülnek.
+
+Az NBMODES most bezárul: nyissa meg újra, és mindent megtalál.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and put it back</source>
+        <translation>NBMODES bezárása és visszaállítás</translation>
+    </message>
+    <message>
+        <source>The copy cannot be written in the data folder: nothing was changed.</source>
+        <translation>A másolat nem írható az adatmappába: semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>An asterisk stands for any characters: K1* hides every callsign that starts with K1, *XYZ those that end with XYZ. At least two letters or digits are needed.</source>
+        <translation>A csillag tetszőleges karaktereket helyettesít: a K1* minden K1-gyel kezdődő hívójelet elrejt, a *XYZ az XYZ-re végződőket. Legalább két betű vagy számjegy szükséges.</translation>
+    </message>
+    <message>
+        <source>%1: too wide, it would hide almost everyone. Write at least two letters or digits with the asterisk.</source>
+        <translation>%1: túl tág, szinte mindenkit elrejtene. A csillag mellé írjon legalább két betűt vagy számjegyet.</translation>
+    </message>
+    <message>
+        <source>This PC cannot keep up: in %1 of the last %2 periods decoding ended after the next period had started, so your answer may go out late. If it keeps happening, turn this choice off in the Decode menu.</source>
+        <translation>Ez a gép nem bírja a tempót: az utolsó %2 periódusból %1 alkalommal a dekódolás a következő periódus kezdete után ért véget, így a válasza késve mehet ki. Ha ez folytatódik, kapcsolja ki ezt a lehetőséget a dekódolás menüben.</translation>
+    </message>
+    <message>
+        <source>port %1 is the one NBMODES sends to: choose another one in Settings › Reporting</source>
+        <translation>a(z) %1 portra maga az NBMODES küld: válasszon másikat itt: Beállítások › Jelentés</translation>
+    </message>
+    <message>
+        <source>port %1 is used by another program (%2)</source>
+        <translation>a(z) %1 portot másik program használja (%2)</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;</source>
+        <translation>A(z) %1 QSO NINCS a naplóban: nem írható: &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>QSO with %1 received over UDP and logged (%2 %3)</source>
+        <translation>QSO %1 állomással UDP-n érkezett, naplózva (%2 %3)</translation>
+    </message>
     <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Az üzemmód parancsai: Tx/Rx Hz, riport, F Tol, T/R, CQ</translation>
@@ -14156,6 +14382,14 @@ A forrás csak olvasásra lett megnyitva.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
         <source>this session only (not saved)</source>
         <translation>csak erre a munkamenetre (nincs mentve)</translation>
+    </message>
+    <message>
+        <source>callsign of the profile in use</source>
+        <translation>a használt profil hívójele</translation>
+    </message>
+    <message>
+        <source>Number after the callsign, e.g. 2 for %1. Needed only if another program uses the same callsign on this cluster.</source>
+        <translation>A hívójel utáni szám, pl. 2 ehhez: %1. Csak akkor kell, ha egy másik program ugyanezt a hívójelet használja ezen a clusteren.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12102"/>
@@ -21800,9 +22034,9 @@ Amíg a fájl vissza nem kerül, a dekódolás nem indul el.</translation>
     </message>
     <message>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
-Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the full list.</source>
         <translation>Az állomások, amelyek az elmúlt %2 percben vettek Önt a(z) %1 sávon, a PSK Reporter szerint (frissítve %3 UTC-kor).
-Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a teljes listát.</translation>
+Hívójel, SNR dB-ben, távolság vagy ország, azimut, hány perce. A ⧉ megnyitja a teljes listát.</translation>
     </message>
     <message>
         <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
@@ -22451,6 +22685,14 @@ Az Önt hívó állomások, az aktuális DX, a vadászati sor, a keresettek auto
         <translation>%1; sárga aláhúzás csak a PSK Reporterből</translation>
     </message>
     <message>
+        <source>DM4X (who hears you, from PSK Reporter)</source>
+        <translation>DM4X (ki hallja Önt, a PSK Reporterből)</translation>
+    </message>
+    <message>
+        <source>not connected, NBMODES tries again by itself; meanwhile the yellow underlines come only from PSK Reporter</source>
+        <translation>nincs kapcsolat, az NBMODES magától újra próbálja; addig a sárga aláhúzások csak a PSK Reporterből jönnek</translation>
+    </message>
+    <message>
         <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
         <translation>Az első kiszolgáló két sikertelen próbálkozása után a tartalékot használja. Az elsőt 15 percenként újra próbálja, adás közben soha.</translation>
     </message>
@@ -22635,6 +22877,22 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <translation>A(z) %1 nem olvasható. Az NBMODES a saját naplójával folytatja, és magától újrapróbálja.</translation>
     </message>
     <message>
+        <source>%1 does not end with a complete QSO: nothing is written there.</source>
+        <translation>%1 nem teljes QSO-val végződik: oda semmi sem íródik.</translation>
+    </message>
+    <message>
+        <source>The copy of %1 could not be made: nothing is written there.</source>
+        <translation>%1 másolata nem készült el: oda semmi sem íródik.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written now.</source>
+        <translation>%1 most nem írható.</translation>
+    </message>
+    <message>
+        <source>Your new QSOs are safe in the NBMODES log: they will be added to that file later.</source>
+        <translation>Az új QSO-k biztonságban vannak az NBMODES naplójában: később kerülnek be abba a fájlba.</translation>
+    </message>
+    <message>
         <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
         <translation>A(z) %1 nem tartalmaz olvasható naplót. Az NBMODES a sajátjával folytatja.</translation>
     </message>
@@ -22793,6 +23051,86 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
     <message>
         <source>Doppler (Hz)</source>
         <translation>Doppler (Hz)</translation>
+    </message>
+    <message>
+        <source>Also show Wanted stations in the Rx Frequency window (display only)</source>
+        <translation>A keresett állomások megjelenítése az RX frekvencia ablakban is (csak kijelzés)</translation>
+    </message>
+    <message>
+        <source>Click: on; click again: off. Right-click: SuperFox on or off.</source>
+        <translation>Kattintás: be; újabb kattintás: ki. Jobb gomb: SuperFox be vagy ki.</translation>
+    </message>
+    <message>
+        <source>new US state</source>
+        <translation>új USA-állam</translation>
+    </message>
+    <message>
+        <source>only in %1</source>
+        <translation>csak itt: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>the radio moved by itself</source>
+        <translation>a rádió magától elhangolódott</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself</source>
+        <translation>A rádió magától elhangolódott</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The radio moved by itself from %1 to %2 MHz.</source>
+        <translation>A rádió magától elhangolódott: %1 → %2 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission, no longer moves the SDR and brings the radio back to %1 MHz. If the second channel stays silent, turn off dual listening.</source>
+        <translation>Az SDR meghajtója hangolta el. Az NBMODES leállította az adást, többé nem hangolja az SDR-t, és visszaállítja a rádiót erre: %1 MHz. Ha a második csatorna néma marad, kapcsolja ki a kettős vételt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The SDR driver was moving it. NBMODES has stopped the transmission and no longer moves the SDR.</source>
+        <translation>Az SDR meghajtója hangolta el. Az NBMODES leállította az adást, és többé nem hangolja az SDR-t.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>NBMODES did not ask for it, and has stopped the transmission. Check whether another program is controlling the radio.</source>
+        <translation>Az NBMODES ezt nem kérte, és leállította az adást. Ellenőrizze, hogy nem vezérli-e másik program a rádiót.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>The support package is being saved in:
+%1
+«Report…» opens an e-mail to IC8TEM: attach the package and send it.</source>
+        <translation>A támogatási csomag mentése ide történik:
+%1
+A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küldje el.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Report…</source>
+        <translation>Jelentés…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Do not stop me again</source>
+        <translation>Ne állíts le többé</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Until NBMODES is closed</source>
+        <translation>Az NBMODES bezárásáig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>Attach this file: %1</source>
+        <translation>Csatolja ezt a fájlt: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v810.cpp"/>
+        <source>No e-mail program: send the package to ic8tem@gmail.com</source>
+        <translation>Nincs levelezőprogram: küldje el a csomagot ide: ic8tem@gmail.com</translation>
     </message>
 </context>
 <context>
@@ -24416,6 +24754,22 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
     <message>
         <source>drawn by the CPU (Auto on macOS)</source>
         <translation>a CPU rajzolja (macOS-en Auto)</translation>
+    </message>
+    <message>
+        <source>new US state %1</source>
+        <translation>új USA-állam %1</translation>
+    </message>
+    <message>
+        <source>new grid %1</source>
+        <translation>új négyzet %1</translation>
+    </message>
+    <message>
+        <source>new US state on the band: %1</source>
+        <translation>új USA-állam a sávon: %1</translation>
+    </message>
+    <message>
+        <source>in my list: %1</source>
+        <translation>a listámon: %1</translation>
     </message>
 </context>
 <context>
@@ -30805,6 +31159,34 @@ A sérült fájl ezen a néven maradt meg:
         <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
         <translation>Kis bónusz annak, aki erősödik, levonás annak, aki halkul (SNR trend)</translation>
     </message>
+    <message>
+        <source>US state</source>
+        <translation>USA-állam</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Négyzet</translation>
+    </message>
+    <message>
+        <source>never worked</source>
+        <translation>még sosem volt</translation>
+    </message>
+    <message>
+        <source>only these (empty = all)</source>
+        <translation>csak ezek (üres = mind)</translation>
+    </message>
+    <message>
+        <source>Not recognized: %1</source>
+        <translation>Nem felismerhető: %1</translation>
+    </message>
+    <message>
+        <source>The state comes from the locator, as in the log. If the grid lies in more than one state, the station is not called for this reason.</source>
+        <translation>Az állam a lokátorból adódik, mint a naplóban. Ha a négyzet több államban fekszik, az állomást emiatt nem hívja.</translation>
+    </message>
+    <message>
+        <source>Separate them with commas. When something is written here, only stations in these states or grids are called; the priority queue and who calls me do not change.</source>
+        <translation>Vesszővel válaszd el őket. Ha ide írsz valamit, csak az ezekben az államokban vagy négyzetekben lévő állomásokat hívja; a prioritási sor és az engem hívók nem változnak.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -31568,6 +31950,22 @@ A PTT a CAT-on keresztül megy.</translation>
         <source>TQSL error %1: %2</source>
         <translation>TQSL hiba %1: %2</translation>
     </message>
+    <message>
+        <source>file accepted, Club Log processes it within a few minutes</source>
+        <translation>a fájl elfogadva, a Club Log néhány percen belül feldolgozza</translation>
+    </message>
+    <message>
+        <source>the same QSOs were already sent in the last days</source>
+        <translation>ugyanezek a QSO-k már el lettek küldve az elmúlt napokban</translation>
+    </message>
+    <message>
+        <source>too many uploads: wait %1 minutes and try again</source>
+        <translation>túl sok feltöltés: várjon %1 percet, majd próbálja újra</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>hiányzik a hívójel</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogUpload</name>
@@ -31615,6 +32013,18 @@ A PTT a CAT-on keresztül megy.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
         <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
         <translation>A Club Log elutasította a(z) %1 QSO-it: ellenőrizze, hogy a hívójel szerepel-e a fiókjában, vagy a hitelesítő adatokat (HTTP %2: %3)</translation>
+    </message>
+    <message>
+        <source>your callsign is missing in the Settings</source>
+        <translation>a Beállításokban hiányzik az Ön hívójele</translation>
+    </message>
+    <message>
+        <source>token refused, e-mail and password are used: %1</source>
+        <translation>a token elutasítva, az e-mail és a jelszó lesz használva: %1</translation>
+    </message>
+    <message>
+        <source>this is a «Test mode» token, nothing is logged: create a normal one</source>
+        <translation>ez egy «Test mode» token, semmit sem rögzít: hozzon létre egy rendeset</translation>
     </message>
 </context>
 <context>
@@ -36953,6 +37363,30 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Upload them to QRZ, Club Log, Cloudlog and eQSL too</source>
+        <translation>Feltöltés a QRZ, Club Log, Cloudlog és eQSL oldalra is</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only to the services you have switched on for your own QSOs. Leave it off if the program that made the QSOs already uploads them, or they arrive twice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Csak azokra a szolgáltatásokra, amelyeket a saját QSO-ihoz bekapcsolt. Hagyja kikapcsolva, ha a QSO-kat készítő program már feltölti őket, különben kétszer érkeznek meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the QSOs that other programs send here, port</source>
+        <translation>Más programok ide küldött QSO-inak naplózása, port</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Another program sends its QSOs to this port, as plain ADIF or as the WSJT-X «logged ADIF» message: they go into the log and count as worked before. A QSO already in the log is not written twice.&lt;/p&gt;&lt;p&gt;Do not use the port of the ADIF output (usually 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egy másik program erre a portra küldi a QSO-it, egyszerű ADIF-ként vagy a WSJT-X «logged ADIF» üzenetével: bekerülnek a naplóba, és már ledolgozottnak számítanak. A naplóban már szereplő QSO nem íródik be kétszer.&lt;/p&gt;&lt;p&gt;Ne az ADIF-kimenet portját használja (általában 2333).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Also from the other PCs on the network</source>
+        <translation>A hálózat többi számítógépéről is</translation>
+    </message>
+    <message>
+        <source>Send them to the ADIF output (UDP) too, together with my QSOs</source>
+        <translation>Küldés az ADIF-kimenetre (UDP) is, a saját QSO-immal együtt</translation>
+    </message>
+    <message>
         <source>Main window</source>
         <translation>Főablak</translation>
     </message>
@@ -39753,8 +40187,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Az egész EME szegmenst egyszerre dekódolja: válassza ki az SDR-t és a sávot, majd a MAP65 vagy a QMAP már beállítva nyílik meg.</translation>
     </message>
     <message>
-        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
-        <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez: a fájlt csak olvassa, semmit sem másol.</translation>
+        <source>Uses the log of another program for worked before.</source>
+        <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez.</translation>
     </message>
     <message>
         <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
@@ -39787,6 +40221,22 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
         <translation>Milyen gyorsan mozdul el a jel az egyes repülőgép-áthaladásoknál, és mekkora Max Drift kell a Q65-höz.</translation>
+    </message>
+    <message>
+        <source>The token you create in Club Log: it replaces e-mail, password and API key.</source>
+        <translation>A Club Logban létrehozott token: helyettesíti az e-mailt, a jelszót és az API-kulcsot.</translation>
+    </message>
+    <message>
+        <source>TQSL signs the QSOs and sends them to LoTW together, at most once every 30 minutes. A warning if it fails.</source>
+        <translation>A TQSL aláírja a QSO-kat, és együtt küldi el a LoTW-re, legfeljebb 30 percenként egyszer. Hiba esetén figyelmeztet.</translation>
+    </message>
+    <message>
+        <source>Puts settings, log and lists in one file, to move to another PC. Passwords are left out.</source>
+        <translation>A beállításokat, a naplót és a listákat egy fájlba teszi, másik gépre való átvitelhez. A jelszavak kimaradnak.</translation>
+    </message>
+    <message>
+        <source>Puts back settings, log and lists from a full copy, at the next start.</source>
+        <translation>A következő indításkor visszaállítja a beállításokat, a naplót és a listákat egy teljes másolatból.</translation>
     </message>
 </context>
 <context>
@@ -41034,6 +41484,10 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
 Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések nélkül.</translation>
     </message>
     <message>
+        <source>Your new QSOs are also added at the end of this file.</source>
+        <translation>Az új QSO-k ennek a fájlnak a végére is bekerülnek.</translation>
+    </message>
+    <message>
         <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
         <translation>Ez a kérdés csak egyszer jelenik meg. Újra megtalálja itt: Fájl › Napló és Beállítások › Napló és LoTW.</translation>
     </message>
@@ -41599,6 +42053,88 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
     <message>
         <source>Leave it as it is</source>
         <translation>Maradjon így</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::LotwAuto</name>
+    <message>
+        <source>the TQSL station location is missing</source>
+        <translation>hiányzik a TQSL állomáshelye</translation>
+    </message>
+    <message>
+        <source>TQSL skipped QSOs outside the dates of the certificate: %1. They are kept in %2: send them by hand after renewing it.</source>
+        <translation>A TQSL kihagyta a tanúsítvány időszakán kívüli QSO-kat: %1. Itt vannak megőrizve: %2: a tanúsítvány megújítása után küldje el őket kézzel.</translation>
+    </message>
+    <message>
+        <source>TQSL did not finish in 5 minutes: maybe the certificate asks for a password</source>
+        <translation>A TQSL 5 perc alatt nem fejezte be: talán a tanúsítvány jelszót kér</translation>
+    </message>
+    <message>
+        <source>QSO of %1 not sent to LoTW: the TQSL station location is for %2</source>
+        <translation>A(z) %1 QSO-ja nem lett elküldve a LoTW-re: a TQSL állomáshelye ehhez tartozik: %2</translation>
+    </message>
+    <message>
+        <source>TQSL not found</source>
+        <translation>A TQSL nem található</translation>
+    </message>
+    <message>
+        <source>cannot write the temporary file</source>
+        <translation>nem sikerül megírni az ideiglenes fájlt</translation>
+    </message>
+    <message>
+        <source>TQSL error %1: %2</source>
+        <translation>TQSL hiba %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSOs signed and sent to LoTW</source>
+        <translation>%1 QSO aláírva és elküldve a LoTW-re</translation>
+    </message>
+    <message>
+        <source>LoTW: some QSOs skipped by TQSL (already sent, or outside the dates of the certificate)</source>
+        <translation>LoTW: a TQSL néhány QSO-t kihagyott (már el lettek küldve, vagy a tanúsítvány időszakán kívül esnek)</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue and NBMODES tries again by itself.</source>
+        <translation>%1. A QSO-k a sorban maradnak, és az NBMODES magától újra próbálkozik.</translation>
+    </message>
+    <message>
+        <source>%1. The QSOs stay in the queue: they are sent again when you turn the option off and on, or at the next start.</source>
+        <translation>%1. A QSO-k a sorban maradnak: újra elmennek, ha ki-, majd bekapcsolja a lehetőséget, vagy a következő indításkor.</translation>
+    </message>
+</context>
+<context>
+    <name>FullCopy</name>
+    <message>
+        <source>the settings file cannot be read</source>
+        <translation>a beállításfájl nem olvasható</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read</source>
+        <translation>%1 nem olvasható</translation>
+    </message>
+    <message>
+        <source>the file cannot be written</source>
+        <translation>a fájl nem írható</translation>
+    </message>
+    <message>
+        <source>this is not a full copy made by NBMODES, or it is damaged</source>
+        <translation>ez nem az NBMODES által készített teljes másolat, vagy sérült</translation>
+    </message>
+    <message>
+        <source>the file cannot be read</source>
+        <translation>a fájl nem olvasható</translation>
+    </message>
+    <message>
+        <source>%1 cannot be copied</source>
+        <translation>%1 nem másolható</translation>
+    </message>
+    <message>
+        <source>%1 cannot be written</source>
+        <translation>%1 nem írható</translation>
+    </message>
+    <message>
+        <source>the settings cannot be written</source>
+        <translation>a beállítások nem írhatók</translation>
     </message>
 </context>
 </TS>

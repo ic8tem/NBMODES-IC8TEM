@@ -1876,14 +1876,17 @@ of another program</h2>
 <ul>
 <li><strong>NBMODES can read the log of WSJT-X, JTDX, MSHV or your
 station log</strong> to know who you have already worked (item 560,
-IW1DQS). It only reads it: it does not copy it and does not change it.
-It is off by default.</li>
+IW1DQS). It is off by default, and when you turn it on it only reads the
+file. From 1.17.0 it can also add your new QSOs there, if you ask for it
+(item 805, IZ8ESX).</li>
 <li>You turn it on in <em>Settings › Log and LoTW</em>, <strong>Also use
-the ADIF of another program (read only)</strong>, or in <strong>☰ ›
-File › Log › ADIF of another program…</strong>, which offers the WSJT-X,
-JTDX and MSHV logs found on the PC.</li>
-<li>New QSOs go only into the NBMODES log; those of the other file never
-go to the network services. The same QSO in both files counts once.</li>
+the ADIF of another program</strong>, or in <strong>☰ › File › Log ›
+ADIF of another program…</strong>, which offers the WSJT-X, JTDX and
+MSHV logs found on the PC.</li>
+<li>New QSOs go into the NBMODES log, and into the other file too only
+with <strong>Also add my new QSOs there</strong>. Those of the other
+file never go to the network services. The same QSO in both files counts
+once.</li>
 <li>A QSO added by the other program shows up in a few seconds. Before,
 the whole file was read again every time (42-44 seconds with 100,000
 QSOs on a busy PC).</li>
@@ -2777,8 +2780,10 @@ single choice marked (Off, Hound, SuperHound, Fox, SuperFox), plus
 «Automatic Hound» and «Recognize SuperFox»; a red button shows the state
 (item 402). With Fox or SuperFox the Multi Answer switches off and comes
 back with normal FT8 (item 445). Leaving FT8, Fox and Hound switch off
-by themselves, together with Enable Tx (item 460). See «Automatic Hound
-and SuperFox» in the <strong>Making a QSO</strong> chapter.</p>
+by themselves, together with Enable Tx (item 460). Since 1.17.0 the
+<strong>H</strong> and <strong>SH</strong> buttons are always in sight
+in every view (item 801). See «Automatic Hound and SuperFox» in the
+<strong>Making a QSO</strong> chapter.</p>
 <h2 id="filters-bypass-highlight-and-red-lines"><a name="filters-bypass-highlight-and-red-lines"></a><span
 class="header-section-number">4.5</span> Filters, Bypass, Highlight and
 red lines</h2>
@@ -4070,10 +4075,10 @@ that can export to ADIF)</li>
 changed. Other sources (KLog, PyQSO, CQRLOG, another SQLite log) are
 found later in <strong>File › Log › Import QSOs</strong>.</p>
 <p>Below there is <strong>Use the ADIF of another program without
-copying it…</strong>: NBMODES only reads the log of WSJT-X, JTDX, MSHV
-or of your station and counts it for «worked before», without bringing
-it into its own log. It is a choice: if you do not need it, leave it
-alone. See <strong>Log and LoTW</strong> in the settings chapter.</p>
+copying it…</strong>: NBMODES reads the log of WSJT-X, JTDX, MSHV or of
+your station and counts it for «worked before», without bringing it into
+its own log. It is a choice: if you do not need it, leave it alone. See
+<strong>Log and LoTW</strong> in the settings chapter.</p>
 <h3 id="importing-the-settings-from-wsjt-x-jtdx-or-mshv"><a name="importing-the-settings-from-wsjt-x-jtdx-or-mshv"></a><span
 class="header-section-number">12.6.2</span> 2. Importing the settings
 from WSJT-X, JTDX or MSHV</h3>
@@ -4640,6 +4645,11 @@ messages are rebuilt</td>
 <tr>
 <td>Spots for PSK Reporter already queued</td>
 <td>they go out first, still with the old callsign</td>
+</tr>
+<tr>
+<td>DX cluster</td>
+<td>if connected, it logs in again with the new callsign, and spots go
+out with that one (from 1.17.0)</td>
 </tr>
 <tr>
 <td>Multi Answer</td>
@@ -5270,6 +5280,19 @@ also in <strong>Windows › Stations receiving me (PSK Reporter)</strong>.
 It makes no new requests: it uses those NBMODES already makes every 10
 minutes. With Multi Answer on, its card comes back. In test mode
 (<code>--test-mode</code>) it does not read PSK Reporter.</p>
+<p><strong>As a table and in every view (from 1.17.0, item 808, IU1DOF
+and IK6BFH).</strong> In the <strong>Who receives me</strong> box
+(compact view, and the Status column of the normal view when there is
+room) callsign, dB, distance, <strong>azimuth in degrees</strong> and
+minutes are lined up in columns. If the box is narrow the minutes go
+first, then the azimuth, then the distance; the callsign always stays
+whole. Stations that do not give a locator show the country in place of
+distance and azimuth. The box is not in the JTDX, MSHV and 1024 views,
+in the compact view with Multi Answer on, or in the normal view with a
+small window: there, and in every other view, the <strong>Who receives
+me ⧉</strong> button in the <strong>Band activity</strong> header (just
+<strong>⧉</strong> when room is short) opens the full list. The window
+never opens by itself and remembers its position and size.</p>
 <p><strong>The full list as a table (item 782, IK6BFH).</strong> The
 <strong>Stations receiving me (PSK Reporter)</strong> window has one row
 per station, with its latest reception in the last half hour: callsign,
@@ -5353,6 +5376,12 @@ three-column form and the «JTDX view, two columns» entry are gone (they
 had RX Frequency as tall as the window, unlike JTDX).</p>
 <p>Things to know:</p>
 <ul>
+<li><strong>Band and mode</strong> are side by side (from 1.17.0, asked
+for by IK4ICZ): to the right of the band box there is the
+<strong>mode</strong> box, with the same modes as the <em>☰ › Decode ›
+Mode</em> menu. It is grey when the mode cannot be changed, for example
+while transmitting; if you change mode somewhere else it follows by
+itself;</li>
 <li>above RX Frequency, next to <strong>Wanted</strong>, the
 <strong>Hide</strong> box removes the three filter rows (callsigns,
 locators, countries) to save space; the filters stay active and the
@@ -5897,7 +5926,9 @@ in the large frequency of the strip in the compact and MSHV views.</p>
 frequency: over a digit it changes that digit; on the frequency but
 outside the digits it moves by ±1 kHz per step. The new frequency is
 shown at once and goes to the radio 150 ms after the last step, only
-once. While transmitting the wheel does nothing.</li>
+once. While transmitting the wheel does nothing. Since 1.17.0, if the
+radio is slow to answer, no steps are lost and the digit no longer jumps
+back.</li>
 <li><strong>Click on the upper half</strong> of a digit: raises it by
 one. <strong>Click on the lower half</strong>: lowers it by one. A
 <strong>right-click</strong> raises it. It also works with a finger on a
@@ -5911,6 +5942,10 @@ If the number cannot be understood the frequency does not change; the
 message «Frequency not understood: …» appears in the status bar, which
 is visible only in the JTDX view.</li>
 </ul>
+<p><strong>With Doppler tracking on (EME)</strong>, from 1.17.0, the
+number you type is the <strong>sked</strong>: type the agreed frequency,
+for example <code>144.125</code>, and NBMODES adds the Doppler. Before,
+you had to type the frequency already corrected.</p>
 <p><strong>Example.</strong> You are on 144.174 MHz in MSK144 in the
 MSHV view and the other station asks you to QSY to 144.360. Click beside
 the digits, type <code>144.360</code>, OK. To go back down by 10 kHz,
@@ -7215,6 +7250,30 @@ port, separated by commas:
 which ones will be used and which are discarded. They work only if the
 main UDP server is set. The idea comes from Decodium 4.0 Core
 Shannon.</p>
+<p><strong>Logging the QSOs of other programs</strong> (same box, from
+1.17.0, off by default). If you also make QSOs with another program, it
+can send them to NBMODES over UDP:</p>
+<ul>
+<li>switch on <strong>Log the QSOs that other programs send here,
+port</strong> and leave <strong>2334</strong>; in the other program
+enter address 127.0.0.1 and the same port. Plain ADIF or the WSJT-X
+«logged ADIF» message will do;</li>
+<li>the received QSOs go into the NBMODES log and count as worked
+before. A QSO already in the log (same callsign, band and mode within 10
+minutes) is not written twice;</li>
+<li><strong>Also from the other PCs on the network</strong>: only if the
+other program runs on another computer;</li>
+<li><strong>Send them to the ADIF output (UDP) too, together with my
+QSOs</strong> (on by default): if the <strong>ADIF output (UDP)</strong>
+is enabled, usually on port 2333, the logger receives the sum of the two
+logs.</li>
+</ul>
+<p>Do not use the port of the ADIF output for the input. Received QSOs
+do not go to QRZ, Club Log, Cloudlog or eQSL, because usually the
+program that made them already sends them. If it does not, switch on
+<strong>Upload them to QRZ, Club Log, Cloudlog and eQSL too</strong>
+(off by default): they go only to the services you have switched on for
+your own QSOs.</p>
 <p><strong>Servers for other programs.</strong> Two more boxes in the
 same tab:</p>
 <ul>
@@ -7305,18 +7364,18 @@ without deleting the files. The changes apply after <strong>OK</strong>
 in the Settings.</li>
 <li><strong>Rescan the ADIF log</strong> reads the log again at once;
 below it you read the result of the last reading.</li>
-<li><strong>Also use the ADIF of another program (read only)</strong>,
-off by default: tick it and choose the file with <strong>Choose
-file…</strong>. It is the short way to add a history source, and you
-also find it in <strong>File › Log › ADIF of another program…</strong>,
-where NBMODES itself offers the WSJT-X, JTDX and MSHV logs it finds on
-the computer.
+<li><strong>Also use the ADIF of another program</strong>, off by
+default: tick it and choose the file with <strong>Choose file…</strong>.
+It is the short way to add a history source, and you also find it in
+<strong>File › Log › ADIF of another program…</strong>, where NBMODES
+itself offers the WSJT-X, JTDX and MSHV logs it finds on the computer.
 <ul>
 <li>The QSOs of that file count for «worked before», the colors, new
 DXCC and grids, the filters, Multi Answer and the hunt.</li>
-<li>The file is <strong>only read</strong>. New QSOs go only into the
-NBMODES log, and the QSOs of the other file are never sent to Club Log,
-eQSL, LoTW or other services.</li>
+<li>The file is <strong>only read</strong>, until you turn on
+<strong>Also add my new QSOs there</strong> (below). The QSOs of the
+other file are never sent to Club Log, eQSL, LoTW or other
+services.</li>
 <li>All the QSOs are read, not only the FT8 ones: band and mode count
 the way you have chosen (<strong>per band</strong> and <strong>per
 mode</strong> in <strong>‘New one’ and ‘worked B4’ status
@@ -7330,6 +7389,40 @@ while NBMODES is open, and the file is read again when it comes
 back.</li>
 <li>If NBMODES starts with an empty log, the question appears by itself
 <strong>once</strong>: use it, import it or no.</li>
+</ul></li>
+<li><strong>Also add my new QSOs there</strong> (from 1.17.0, off by
+default): every QSO you make with NBMODES goes, after the NBMODES log,
+also to the end of the file chosen above. So you find it in JTDX, WSJT-X
+or MSHV, which use the same ADIF format.
+<ul>
+<li><strong>When the other program shows them:</strong> when you restart
+it. If it is already open, do not count on seeing them at once: the log
+is usually read at start-up. You can keep it open while NBMODES
+writes.</li>
+<li><strong>Which QSOs:</strong> only those made with NBMODES since the
+box was turned on. Not the earlier ones, not those imported or typed by
+hand in the <strong>Log</strong> window, not those of the Multi Answer
+with the separate log. Not those received over UDP from other programs
+either: they could come from the very program that keeps that file,
+which would then have them twice.</li>
+<li><strong>The other program’s file is safe:</strong> NBMODES only adds
+at the end and never changes what is there. Before the first write, and
+then once a day when it writes, it makes a copy in
+<code>log-copies/altro-programma</code> (<strong>File › Log › Open the
+log copies folder</strong>) and keeps the last 5. A QSO that is already
+there is not repeated.</li>
+<li><strong>If the file is busy, read-only or on an unplugged
+disk</strong>, the QSO is already in the NBMODES log and waits in a
+queue: NBMODES tries again by itself, even after a restart. If the file
+ends with half a QSO, is not an ADIF file or the copy fails, NBMODES
+writes nothing and tells you.</li>
+<li><strong>One callsign, one file:</strong> the choice applies to the
+callsign and the file you turned it on with. If you change file, profile
+or callsign, writing is off until you turn it on there too.
+<code>/P</code> and the like count as the same callsign.</li>
+<li><strong>Corrections:</strong> if you correct or delete a QSO in
+NBMODES, the other file does not change. Do it in the other program
+too.</li>
 </ul></li>
 <li><strong>Only grid Fields sought</strong>, <strong>Include extra WAE
 entities</strong>, <strong>Highlight also messages with 73 or
@@ -8404,6 +8497,12 @@ Call</strong> box as known.</li>
 <strong>compound callsigns</strong> and the lines with «&lt; &gt;» (on
 by default, with no menu item): on 15 minutes of real audio it gave 76
 more lines and 6 fewer than 1.10.0, with the same CPU.</p>
+<p>Resting the mouse on <strong>&lt;…&gt;</strong> (item 799, from 1.17,
+FT8 and FT4) a tooltip says who it may be: the long callsign heard in
+full on the same frequency (within 3 Hz) in the last 5 minutes. With two
+candidates it says that it is not possible to know who it is. It is only
+a hint: it does not change the line and is never used to call or to
+log.</p>
 <p>The <strong>&lt;…&gt; calls</strong> filter (Filters window, see
 below) hides lines with unresolved callsigns, which you could not answer
 anyway.</p>
@@ -8873,7 +8972,11 @@ today</strong>, <strong>ignore list</strong>):
 the <strong><a href="manual_wp-en.html">Wait and Pounce
 manual</a></strong>;</li>
 <li><strong>Highlight</strong>: the line is shown highlighted; in
-addition the <strong>whitelist</strong> pill.</li>
+addition the <strong>whitelist</strong> pill. In the <strong>ignore
+list</strong> an asterisk works (item 800, from 1.17): <code>K1*</code>
+leaves out every callsign that starts with K1, <code>*XYZ</code> those
+that end with XYZ. At least two letters or digits are needed: a wider
+line is reported and leaves nobody out.</li>
 </ul></li>
 <li><strong>Hide messages</strong> (as in JTDX): <strong>free
 text</strong>, <strong>contest</strong> (CQ FD/RU/TEST and contest
@@ -8911,11 +9014,12 @@ is useful to see who is calling on top of the DX. If you do not want
 these lines, switch on <strong>Rx Frequency too</strong> in the Filters
 window: the lines hidden by the filters, by <strong>CQ/73</strong> and
 by the <strong>Hide</strong> choices disappear there too. The lines for
-you, those of the DX in progress and, while you have a DX in progress,
-free text (for example «TNX 73 GL», which contains no callsign) stay.
-<strong>Keywords</strong> work in both windows even with the pill off,
-with the same exceptions. For the lines that arrive late (L) this is
-also true for the other filters, except <strong>CQ/73</strong>.</p>
+you, those of the DX (and, during the QSO, of whoever calls it) and,
+while you have a DX in progress, free text (for example «TNX 73 GL»,
+which contains no callsign) stay. <strong>Keywords</strong> work in both
+windows even with the pill off, with the same exceptions. For the lines
+that arrive late (L) this is also true for the other filters, except
+<strong>CQ/73</strong>.</p>
 </blockquote>
 <h3 id="what-always-passes"><a name="what-always-passes"></a><span
 class="header-section-number">16.5.4</span> What always passes</h3>
@@ -8923,8 +9027,16 @@ class="header-section-number">16.5.4</span> What always passes</h3>
 <li>Lines with an <strong>always pass</strong> word: see point 4
 above.</li>
 <li>Lines <strong>for you</strong> (also with the base callsign:
-«IZ7NLJ» if you use «IZ7NLJ/P») and those of the <strong>DX in
-progress</strong> always pass the filters of the window.</li>
+«IZ7NLJ» if you use «IZ7NLJ/P») and those transmitted by the
+<strong>DX</strong> in the DX Call box always pass the filters of the
+window.</li>
+<li>The lines of <strong>whoever calls the DX</strong> pass only
+<strong>during the QSO</strong> (Enable Tx on, QSO not logged yet), so
+you see who is calling on top of it. From 1.17.0, once the QSO is over,
+a station from a hidden country calling the DX you have just worked
+stays hidden (item 803, DD0VF). The same goes for <strong>&lt;…&gt;
+calls</strong>, <strong>unknown DXCC</strong> and <strong>only
+CQ/RR73/73</strong>, and for the lines that arrive late (L).</li>
 <li>If a <strong>Hide</strong> choice or a <strong>keyword</strong>
 removes from Band Activity a station that calls you (for example because
 already worked), you see it in Rx Frequency, and Auto Seq and Multi
@@ -9509,7 +9621,10 @@ line:</p>
 </ul>
 <p>Matching lines get the <strong>Wanted (W&amp;P)</strong> or
 <strong>DXpedition</strong> color (<em>Settings › Notifications</em>).
-In the same window:</p>
+From 1.17.0 the lines of <strong>Wanted</strong> stations are also in
+<strong>bold</strong>, whatever the message (asked for by IK4ICZ); they
+stay normal if you turn the «Wanted» color off or if the decode is
+doubtful. In the same window:</p>
 <ul>
 <li><strong>Remove an entry from the Wanted list when its QSO is
 logged</strong> (on by default): a wanted station that you have worked
@@ -9522,6 +9637,14 @@ Tx</strong> already on (it never turns it on), with no QSO in progress,
 with Hunt W&amp;P+ and Multi Answer off. If the station does not answer,
 NBMODES leaves it and does not call it again for 10 minutes. The full
 rules are in the W&amp;P manual.</li>
+<li><strong>Also show Wanted stations in the Rx Frequency window
+(display only)</strong> (from 1.17.0, off by default): the line of a
+wanted station stays in Band Activity and also appears in RX Frequency,
+whatever its frequency, including the late «(L)» lines. If it was going
+there anyway it is not repeated. It does not change DX call,
+frequencies, auto sequence, Multi Answer, log and spots. Lines hidden by
+the filters and doubtful grey lines are not copied; with W&amp;P armed
+or in Fox none are.</li>
 <li><strong>DXpeditions active today (NG3K calendar, DXCAL)</strong>:
 <strong>Add them to the DXpedition list</strong>, <strong>Download the
 calendar once a day (about 12 KB)</strong> and <strong>Update
@@ -9543,18 +9666,35 @@ FT8)</strong>, <strong>Hound</strong>, <strong>SuperHound</strong>,
 shows the state and is red when Fox or Hound is on: in the normal and
 JTDX views it is always visible, in the compact and MSHV views only when
 they are on.</p>
+<p><strong>The H and SH buttons (since 1.17.0).</strong>
+<strong>H</strong> is Hound, <strong>SH</strong> is SuperHound: they are
+always in sight, without opening a menu. One click turns it on (the
+button is coloured), another click turns it off. They are the same
+choice as the DXpedition menu: the same rules apply and the state stays
+when you change view. Right-click turns SuperFox on or off (from H to SH
+and back). Outside FT8 they stay in sight, off: a click switches to FT8.
+During transmission they are greyed out. Where they are:</p>
 <ul>
-<li>Every change switches off <strong>Enable Tx</strong>; during
-transmission it cannot be changed.</li>
-<li>If a QSO is in progress, and before turning on Fox or SuperFox, the
-program asks for confirmation.</li>
-<li><strong>Off (normal FT8)</strong> goes back to normal FT8.</li>
-<li><strong>Leaving FT8</strong> (for example switching to FT4 or
+<li><p>normal view: in the blue bar, next to the
+<strong>Fox/Hound</strong> button, which in narrow windows is shortened
+to <strong>Fox</strong>; with the menu bar hidden, in a row at the top
+right;</p></li>
+<li><p>compact, 1024 and MSHV views: to the right of the seconds bar,
+below the strip at the top;</p></li>
+<li><p>JTDX view: among the controls, where there used to be only
+<strong>H</strong>.</p></li>
+<li><p>Every change switches off <strong>Enable Tx</strong>; during
+transmission it cannot be changed.</p></li>
+<li><p>If a QSO is in progress, and before turning on Fox or SuperFox,
+the program asks for confirmation.</p></li>
+<li><p><strong>Off (normal FT8)</strong> goes back to normal
+FT8.</p></li>
+<li><p><strong>Leaving FT8</strong> (for example switching to FT4 or
 MSK144) Fox, SuperFox, Hound and SuperHound switch off by themselves,
 the Fox queue is emptied and Enable Tx switches off. The status bar says
-so.</li>
-<li>With Fox or SuperFox the Multi Answer switches off (see the «Multi
-Answer» chapter).</li>
+so.</p></li>
+<li><p>With Fox or SuperFox the Multi Answer switches off (see the
+«Multi Answer» chapter).</p></li>
 </ul>
 <p><strong>What it is for.</strong> In normal FT8, when the
 <strong>Fox</strong> of a DXpedition is decoded (compound messages with
@@ -10262,7 +10402,11 @@ step</h2>
 <li>Press <strong>⚙</strong> next to the <strong>Hunt W&amp;P+</strong>
 button (or <em>☰ › Automation › Hunt W&amp;P+ options…</em>) and choose
 the criteria. By default it calls <strong>new DXCCs</strong> and
-<strong>new grids or bands</strong>, with a minimum SNR of −18 dB.</li>
+<strong>new grids or bands</strong>, with a minimum SNR of −18 dB. From
+1.17.0 (asked for by Davide, IZ8ESX) you can also choose <strong>US
+states</strong> and <strong>grids</strong>, never worked or new on the
+band, and write a list (<code>WY, ND</code> or <code>JN63, KM71</code>)
+to hunt only those; the details are in the W&amp;P manual.</li>
 <li>Switch on <strong>Hunt W&amp;P+</strong>: button in the normal view
 next to <strong>W&amp;P</strong> (green dot = on), <em>☰ › Automation ›
 Hunt W&amp;P+</em> in every view, <strong>Wanted</strong> box in the
@@ -11262,6 +11406,10 @@ was over, milliseconds. RAM does not grow. With many weak signals the
 work is shorter than before (in the tests at −27 dB from 11 to 4 seconds
 of CPU per period), with strong signals or a single station it lasts 1-3
 seconds more.</p>
+<p><strong>If the PC cannot keep up</strong> (from 1.17.0): if in 3 of
+the last 5 periods decoding ends after the next period has started, a
+notice tells you, once only. NBMODES reduces nothing: you decide whether
+to turn the choice off.</p>
 <p><strong>How wide they are.</strong> Half width of the windows in Hz,
 by period and submode:</p>
 <table>
@@ -11707,15 +11855,37 @@ Connecting</h3>
 <ol style="list-style-type: decimal">
 <li><strong>Accessories › Chat &amp; Cluster ▸ DX cluster
 settings…</strong>: <strong>Server</strong> (host:port, with <strong>Add
-server…</strong>), <strong>Callsign</strong>, <strong>Password</strong>
-(only in the system keychain), <strong>Startup commands</strong>,
-<strong>automatic reconnection</strong>, <strong>backup server if the
-first does not answer</strong>, <strong>Enable DXSummit
-spotting</strong>. <strong>Test connection</strong> tells you whether
-the server answers.</li>
+server…</strong>), <strong>SSID</strong> (from 1.17.0, see below),
+<strong>Password</strong> (only in the system keychain), <strong>Startup
+commands</strong>, <strong>automatic reconnection</strong>,
+<strong>backup server if the first does not answer</strong>,
+<strong>Enable DXSummit spotting</strong>. <strong>Test
+connection</strong> tells you whether the server answers.</li>
 <li>Open <strong>Accessories › Chat &amp; Cluster ▸ DX cluster…</strong>
 (separate window).</li>
 </ol>
+<p><strong>Which callsign is used</strong> (from 1.17.0). You always log
+in to the cluster with the callsign of the <strong>profile in
+use</strong>: the settings window only shows it. If you load another
+light profile (name, callsign and locator), or change callsign in the
+Settings, NBMODES closes the connection and after about 3 seconds logs
+in again with the new callsign: spots go out in the name of the operator
+who loaded the profile. If the cluster was off, it stays off.</p>
+<ul>
+<li>A spot still waiting for the connection goes out after the new
+login, with the new callsign.</li>
+<li><strong>SSID</strong>: the number after the callsign, for example 2
+for IC8TEM-2. Needed only if another program uses the same callsign on
+the same cluster. It applies to all light profiles; the one you had
+already typed is kept.</li>
+<li>The <strong>password</strong> belongs to the callsign (with its
+SSID) it was saved with: it is not sent for another callsign. If needed,
+load the profile and type it once for each.</li>
+<li>The <strong>Startup commands</strong> apply to everybody, except
+password, name, QTH, locator and e-mail (<code>set/password</code>,
+<code>set/name</code>, <code>set/qra</code>…): those are sent only with
+the callsign of whoever typed them.</li>
+</ul>
 <p><strong>If the server does not answer</strong> (since 1.13). A server
 that accepts the connection and then stays silent counts as one that
 does not answer. NBMODES tries again after 1, 2, 4, 8 and then every 15
@@ -11810,6 +11980,13 @@ corrects CALL3.TXT.</li>
 <li>Connection awaited up to 60 s; new attempts after 1, 2, 4, 8 and
 then every 15 minutes (since 1.13). If DM4X is silent, the yellow
 underlines come only from PSK Reporter.</li>
+<li><strong>«DM4X (who hears you, from PSK Reporter): not connected»
+notice</strong> (since 1.17.0): it is not a fault and there is nothing
+to do. DM4X only tells you at once who hears you; without it you learn
+it from PSK Reporter, every 10 minutes. NBMODES tries again by itself
+and the row goes away when the connection is back. The notice is
+<strong>red</strong> only if another program uses the same callsign on
+DM4X.</li>
 </ul>
 <h2 id="who-hears-me-and-tropoes-alert"><a name="who-hears-me-and-tropoes-alert"></a><span
 class="header-section-number">24.4</span> Who hears me and tropo/Es
@@ -13399,6 +13576,9 @@ class="header-section-number">27.3.2</span> Where it is</h3>
 <ul>
 <li><strong>Upload each QSO to QRZ Logbook</strong>;</li>
 <li><strong>Upload each QSO to Club Log</strong>;</li>
+<li><strong>Club Log token…</strong> (item 796, from 1.17);</li>
+<li><strong>Send the QSOs to LoTW by itself (TQSL)</strong> (item 797,
+from 1.17);</li>
 <li><strong>Club Log DXCC status and Telegram alerts…</strong> (see
 further on).</li>
 </ul>
@@ -13415,8 +13595,45 @@ keychain they are valid only for the session.</li>
 <li>From then on every logged QSO is sent by itself. The status bar
 shows the result («Log upload Club Log: ok»).</li>
 </ol>
+<h3 id="club-log-with-the-token"><a name="club-log-with-the-token"></a><span
+class="header-section-number">27.3.4</span> Club Log with the token</h3>
+<p>Instead of e-mail, password and API key you can use a
+<strong>token</strong> (item 796). On clublog.org open <em>Settings ›
+API</em> and create it (it starts with <code>cl_</code>), then paste it
+in <strong>Club Log token…</strong>. It is kept in the system keychain.
+To remove it open the item again, leave the box empty and press OK:
+e-mail, password and API key are used again. A «Test mode» token logs
+nothing: NBMODES notices, stops and tells you.</p>
+<p>It is the same token of the <strong>Club Log DXCC status</strong>: if
+you already entered it there, the QSOs already go with the token. If
+that token cannot send QSOs but e-mail, password and API key are there,
+NBMODES uses those. If Club Log asks to wait, the queue waits for the
+whole time it says.</p>
+<h3 id="lotw-by-itself"><a name="lotw-by-itself"></a><span
+class="header-section-number">27.3.5</span> LoTW by itself</h3>
+<p>With <strong>Send the QSOs to LoTW by itself (TQSL)</strong> (item
+797, off by default; also in <em>Settings › Log and LoTW</em>) new QSOs
+go to LoTW by themselves:</p>
+<ul>
+<li>TQSL must already be installed, with the certificate. When you turn
+the item on NBMODES asks for the TQSL station location;</li>
+<li>they are sent together, at most once every 30 minutes, and an upload
+never starts during TX or decoding; the waiting ones are in
+<code>lotw-in-coda.adi</code> and are not lost if you close the
+program;</li>
+<li>if it fails a warning appears that does not block the window.
+Without network NBMODES retries by itself; if TQSL refuses, the queue
+stays still until you turn the item off and on, or until the next
+start;</li>
+<li>the location is for one callsign only: QSOs made with another one
+(for example /P) are not sent, and the status bar says so;</li>
+<li>if the certificate has a password TQSL asks for it every time: after
+5 minutes without an answer NBMODES gives up and warns;</li>
+<li>the QSOs that TQSL skips (already sent, or outside the dates of the
+certificate) are kept in <code>lotw-saltati.adi</code>.</li>
+</ul>
 <h3 id="how-the-queue-works"><a name="how-the-queue-works"></a><span
-class="header-section-number">27.3.4</span> How the queue works</h3>
+class="header-section-number">27.3.6</span> How the queue works</h3>
 <p>The rules come from <strong>Club Log Universal Listener</strong> by
 IK2JUB, rewritten:</p>
 <ul>
@@ -13437,7 +13654,7 @@ while the program is opening.</li>
 <p>With <strong>sub-profiles</strong> every QSO is sent with its own
 callsign (STATION_CALLSIGN); see «Sub-profiles per callsign».</p>
 <h3 id="common-mistakes-13"><a name="common-mistakes-13"></a><span
-class="header-section-number">27.3.5</span> Common mistakes</h3>
+class="header-section-number">27.3.7</span> Common mistakes</h3>
 <ul>
 <li><strong>Credentials refused</strong>: uploading stops and
 <strong>only one</strong> warning appears, which does not block the
@@ -13451,7 +13668,7 @@ the credentials.</li>
 or wrong settings; uploading stops so as not to empty the queue.</li>
 </ul>
 <h3 id="club-log-dxcc-status-and-telegram-alerts"><a name="club-log-dxcc-status-and-telegram-alerts"></a><span
-class="header-section-number">27.3.6</span> Club Log DXCC status and
+class="header-section-number">27.3.8</span> Club Log DXCC status and
 Telegram alerts</h3>
 <p><strong>File › Log › Log upload (QRZ, Club Log) › Club Log DXCC
 status and Telegram alerts…</strong> opens a window with two boxes:</p>
@@ -13896,6 +14113,17 @@ closes, and when you open it again you find the radio, audio, profiles
 and options of that day. The log and ALL.TXT are not touched. The
 settings you had before stay in the same list, so you can go back to
 those too.</li>
+<li><strong>Full copy in one file</strong> (item 798, from 1.17), to
+change PC: <strong>☰ › File › Full copy in one file…</strong> puts
+settings, log and lists in a <code>.zip</code> file. On the other PC
+install NBMODES and choose <strong>Put back a full copy…</strong>: the
+program closes, and when you open it again you find everything. The QSOs
+that were only on that PC stay in the log, and the files of before go
+into a folder <code>prima-della-copia-&lt;date&gt;</code>. Before
+transmitting check radio, ports and sound card. Passwords, keys and
+tokens are not in the copy: enter them again. The file holds personal
+data (callsign, locator, contacts, log): do not share it. ALL.TXT and
+the WAV files are not there.</li>
 </ul>
 <h3 id="memory-radio-and-log"><a name="memory-radio-and-log"></a><span
 class="header-section-number">28.5.3</span> Memory, radio and log</h3>
@@ -14665,8 +14893,49 @@ readings, and the text says how many replies meant for another program
 arrived on the same port. Frequency and PTT keep working, but the
 solution is the rigctld server. If the warning does not mention another
 program, check the CAT cable and the radio’s CAT settings.</p>
+<h3 id="the-radio-moves-by-itself-since-1.17.0"><a name="the-radio-moves-by-itself-since-1.17.0"></a><span
+class="header-section-number">29.6.2</span> The radio moves by itself
+(since 1.17.0)</h3>
+<p>NBMODES checks that the radio stays on the frequency it asked for. If
+the radio moves although neither you nor NBMODES asked for it, the
+window <strong>«The radio moved by itself»</strong> appears, with the
+frequency before and after. The tuning knob is yours: turning it does
+not trigger the warning.</p>
+<p><strong>When it triggers:</strong></p>
+<ul>
+<li>the SDR driver took the radio to the SDR frequency: once is
+enough;</li>
+<li>the radio runs away three times, with the same jump, right after a
+command from NBMODES;</li>
+<li>the radio bounces several times between two bands within a few
+seconds.</li>
+</ul>
+<p><strong>What NBMODES does:</strong> it stops the transmission, the
+Hunt and the other automatic functions. If the SDR driver is to blame,
+it stops moving the SDR (also at the next starts, with that driver) and,
+when it can, brings the radio back to the right frequency. Then it saves
+the support package and writes where it is.</p>
+<p><strong>The buttons:</strong></p>
+<ul>
+<li><strong>Report…</strong> opens an e-mail to IC8TEM, already written:
+attach the package and send it yourself. NBMODES sends nothing on its
+own.</li>
+<li><strong>Back to … MHz</strong> takes the radio back to where it
+was.</li>
+<li><strong>Do not stop me again</strong> switches this check off until
+NBMODES is closed. Use it if another program of yours moves the radio.
+It is not there when the SDR driver is to blame.</li>
+</ul>
+<p><strong>What to check:</strong> if another program controls the
+radio, close it or connect it to the rigctld server. If the SDR driver
+moves it, switch off <strong>Dual listening SDR + radio</strong>.</p>
+<blockquote>
+<p>If the driver has already moved the radio before NBMODES reads its
+frequency for the first time, the warning comes only at the next
+move.</p>
+</blockquote>
 <h3 id="band-not-accepted-by-the-radio"><a name="band-not-accepted-by-the-radio"></a><span
-class="header-section-number">29.6.2</span> Band not accepted by the
+class="header-section-number">29.6.3</span> Band not accepted by the
 radio</h3>
 <p>If you choose a band that the radio does not have (for example 144
 MHz on an HF-only rig) the small window <strong>«Band not accepted by
@@ -14678,7 +14947,7 @@ straight away: radio control starts again by itself with the new
 frequency. If you use a transverter, put the offset in <strong>Settings
 › Frequencies</strong> (see «Settings»).</p>
 <h3 id="split-and-tx-frequency"><a name="split-and-tx-frequency"></a><span
-class="header-section-number">29.6.3</span> Split and TX frequency</h3>
+class="header-section-number">29.6.4</span> Split and TX frequency</h3>
 <p>Two real cases, fixed in 1.10.0:</p>
 <ul>
 <li><strong>«Fake It» and radio left on the TX frequency.</strong> With
@@ -16649,7 +16918,7 @@ Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW;
 Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG;
 Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; Luca, IZ5MMT; I2SVA;
 Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY; Felipe, CE3SX; Paolino,
-IK6BFH.</p>
+IK6BFH; IK4ICZ; Steffen, DD0VF; Davide, IZ8ESX.</p>
 <p><strong>Ideas for QO-100</strong>: PA1HD (RX frequency in the log
 computed with the RX audio, TX frequency in the Log QSO window; ideas
 rewritten for NBMODES).</p>

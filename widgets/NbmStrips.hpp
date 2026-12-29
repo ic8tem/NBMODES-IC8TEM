@@ -85,6 +85,9 @@ namespace nbm
     void setMenuRow (QMenu * root, bool wanted);   // voce 568: le voci di «☰» in orizzontale nella barra blu, se ci stanno
     bool profileInHeader () const {return profileInHeader_;}
     bool headerFitted () const {return headerFitted_;}   // la barra blu e' stata misurata almeno una volta
+    // voce 801: il pulsante Fox/Hound dell'angolo destro, che si accorcia se manca posto. width dice quanto e' largo intero e
+    // corto, apply lo cambia
+    void setDxpedButton (QWidget * button, std::function<int (bool)> width, std::function<void (bool)> apply);
     int headerFirstButtonIndex () const;   // dove inserire Fox/Hound nell'angolo destro: dopo le tendine
     Q_SIGNAL void profileHeaderChanged (bool inHeader);
     int pillsNeed () const;   // larghezza che serve perche' le due fasce di pillole stiano ognuna su una riga
@@ -149,6 +152,10 @@ namespace nbm
     QComboBox * hdrBand_ {nullptr};
     std::function<bool (QWidget const *)> selected_;
     std::function<QString ()> bandNow_;
+    QPointer<QWidget> dxpedButton_;            // voce 801
+    std::function<int (bool)> dxpedWidth_;
+    std::function<void (bool)> dxpedApply_;
+    bool dxpedShort_ {false};
     QMap<QString, QPushButton *> modePills_;
     QStringList modeOrder_;
     QWidget * headerLeft_;
