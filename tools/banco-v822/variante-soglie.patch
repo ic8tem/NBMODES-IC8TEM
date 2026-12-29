@@ -1,0 +1,56 @@
+--- a/qmap/libqmap/getcand2.f90
++++ b/qmap/libqmap/getcand2.f90
+@@ -25,6 +25,7 @@
+   logical*1 bAlso30
+   data nseg/16/,npct/40/
+ 
++  common/soglie/smin_v,snr_v,nbessel
+   ncand2=0
+   if(savg0(nfft_active).eq.0) return    !Avoid a program crash when spectrum is empty
+   
+@@ -46,7 +47,7 @@
+   bw=65*nts_q65*1.666666667             !Bandwidth of Q65 signal
+   nbw=bw/df + 1                         !Bandwidth in bins
+   nb0=2*nts_q65                         !Range of peak search, in bins
+-  smin=1.4                              !First threshold
++  smin=smin_v                            !First threshold
+   nguard=5                              !Guard range in bins
+   i1=1
+   i2=nfft_active-nbw-nguard
+--- a/qmap/libqmap/q65_sync.f90
++++ b/qmap/libqmap/q65_sync.f90
+@@ -12,6 +12,7 @@
+ ! Q65 sync symbols
+   data isync0/1,9,12,13,15,22,23,26,27,33,35,38,46,50,55,60,62,66,69,74,76,85/
+ 
++  common/soglie/smin_v,snr_v,nbessel
+   sync_ok=.false.
+ !  if(ntrperiod.ne.60) return
+   
+@@ -62,7 +63,7 @@
+   ave=xsum/nsum
+   rms=sqrt(sq/nsum - ave*ave)
+   snr=(ccfmax-ave)/rms
+-  sync_ok=snr.ge.5.0                  !Require snr > 5.0 for sync detection
++  sync_ok=snr.ge.snr_v                  !Require snr > 5.0 for sync detection
+ 
+   return
+ end subroutine q65_sync
+--- a/lib/map65_mmdec.f90
++++ b/lib/map65_mmdec.f90
+@@ -78,11 +78,15 @@
+   integer, intent(in) :: idec
+   integer, intent(in) :: nused
+   integer, intent(in) :: ntrperiod
++  real smin_v,snr_v
++  integer nbessel
++  common/soglie/smin_v,snr_v,nbessel
+   integer, intent(in) :: iflagdec  !Not used by MAP65's q65b path; see WSJT-X's q65_decoded
+ 
+   if(nutc+snr1+nsnr+dt+freq+idec+nused+ntrperiod+iflagdec.eq.-999) stop
+   if(decoded.eq.'-999') stop
+ 
++  if(this%state%bessel) nbessel=nbessel+1
+   cq0='q  '
+   write(cq0(2:2),'(i1)') idec
+   if(nused.ge.2) write(cq0(3:3),'(i1)') nused

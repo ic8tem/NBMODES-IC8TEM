@@ -93,6 +93,7 @@ module q65
     complex, allocatable :: symbol_fft(:),analytic(:)
     complex, allocatable :: analytic_full(:)       !voce 780: come analytic, ma fino a 6000 Hz; nasce solo se serve
     logical :: full_valid=.false.
+    logical :: narrow_only=.false.                 !voce 822: secondo giro di QMAP, solo le larghezze strette di C, D ed E
     logical :: bessel_on=.false.                   !voce 716: scelta del menu (NBM_Q65_BESSEL vale per le prove)
     logical :: bessel=.false.                      !voce 716: l'ultima decodifica riuscita viene dalla metrica di Bessel
     real, allocatable :: raw(:,:)                  !voce 716: spettri non lisciati (solo NBM_Q65_RAW=1)
