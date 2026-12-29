@@ -88,7 +88,7 @@ contains
       integer, external :: nbm_sens   ! IC8TEM-Claude (12/12, voce 391)
       logical lnbmsens,lnbmskip
       logical lnbmlate                ! IC8TEM-Claude (29/12, voce 814)
-      integer iseg1,iseg2,nnbmsub,inbm
+      integer iseg1,iseg2,nnbmsub,inbm,nprima
       integer nbmtone(103,100)
       real nbmf(100),nbmt(100)
       real, allocatable, save :: dd0(:)
@@ -233,17 +233,21 @@ contains
       ! anticipa mai una riga che il decoder normale troverebbe. A motore spento il ciclo fa esattamente
       ! quello di prima (le uscite anticipate diventano giri saltati fino alla fine).
       lnbmskip=.false.
-      ! IC8TEM-Claude (29/12, voce 814): un ultimo giro dopo tutti gli altri. Le righe di prima escono uguali e
-      ! nello stesso ordine, le sue si aggiungono. Fa due cose:
+      ! IC8TEM-Claude (29/12, voce 814): ultimi giri dopo tutti gli altri. Le righe di prima escono uguali e
+      ! nello stesso ordine, le nuove si aggiungono. Fanno due cose:
       ! - cerca anche i segnali in ritardo, con DT da +1,02 a +1,4 s (come fa WS 3.2.1);
       ! - se c'e' gia' qualche riga, riparte dall'audio originale e toglie i segnali letti col tempo preciso al
       !   campione (i giri normali lo arrotondano a 1,5 ms e lasciano un resto): sotto si leggono i deboli.
+      ! Sono al massimo tre: ci si ferma appena un giro non aggiunge righe.
       if(.not.allocated(dd0)) allocate(dd0(NMAX))
       dd0=dd
       nnbmsub=0
-      do isp = 1,nsp+2
+      nprima=-1
+      do isp = 1,nsp+4
          lnbmsens=isp.eq.nsp+1
-         lnbmlate=isp.eq.nsp+2
+         lnbmlate=isp.ge.nsp+2
+         if(isp.gt.nsp+2 .and. ndecodes.eq.nprima) exit
+         nprima=ndecodes
          if(lnbmsens .and. (nbm_sens().eq.0 .or. .not.doosd)) cycle
          if(lnbmskip .and. .not.lnbmsens .and. .not.lnbmlate) cycle
          iseg1=1

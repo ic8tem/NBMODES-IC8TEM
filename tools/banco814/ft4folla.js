@@ -1,8 +1,8 @@
 // Voce 814: bande FT4 affollate nuove (seme diverso dalla 750), con parte dei segnali in ritardo.
-//   node ft4folla.js <ft4sim.exe> <PATH dll> <ALLCALL7.TXT> <cartella wav> <verita uscita> [periodi 120]
+//   node ft4folla.js <ft4sim.exe> <PATH dll> <ALLCALL7.TXT> <cartella wav> <verita uscita> [periodi 120] [seme] [gruppo]
 'use strict';
-const fs = require('fs'), os = require('os'), { spawnSync } = require('child_process'), [, , SIM, DLL, AC, W, VF, NP = '120'] = process.argv, G = 'ft4-folla814', NS = 90000;
-let s = 814814; const U = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const fs = require('fs'), os = require('os'), { spawnSync } = require('child_process'), [, , SIM, DLL, AC, W, VF, NP = '120'] = process.argv, G = process.argv[9] || 'ft4-folla814', NS = 90000;
+let s = +(process.argv[8] || 814814); const U = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const R = (a, b) => a + (b - a) * U(), P = a => a[Math.floor(U() * a.length)], N = () => Math.sqrt(-2 * Math.log(1 - U())) * Math.cos(2 * Math.PI * U());
 const C = fs.readFileSync(AC, 'latin1').split(/\r?\n/).filter(l => !/^\/\//.test(l)).map(l => l.replace(/[,\s]/g, '')).filter(c => /^([A-PR-Z]{1,2}|[A-Z]\d|\d[A-Z])\d[A-Z]{1,3}$/.test(c) && !/^(3DA|3X|E5|CQ)/.test(c));
 const loc = () => String.fromCharCode(65 + Math.floor(U() * 18), 65 + Math.floor(U() * 18)) + Math.floor(U() * 10) + Math.floor(U() * 10), rep = () => { const r = -20 + Math.floor(U() * 25); return (r < 0 ? '-' : '+') + String(Math.abs(r)).padStart(2, '0'); };
