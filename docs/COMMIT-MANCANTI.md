@@ -2,7 +2,7 @@
 
 ## Per la 1.18.0
 
-- **[SCRITTA il 29/12, mai provata su GitHub] 816**, distribuzioni come la tabella di YAEC (IC8TEM: «per la 1.18 voglio queste distribuzioni»). Resta: 1) il sì di IC8TEM al ramo di prova `prova-distribuzioni` e le correzioni che ne escono; 2) nelle note della 1.18 le sezioni di `docs/bozze/note-1180-pacchetti.md`; 3) secondo gruppo (ARMv7, i686, Alpine) e repository APT per ARM64, da decidere. Studio: `docs/STUDIO-DISTRIBUZIONI-816.md`.
+- **[FATTA il 29/12, provata su GitHub, da provare su PC e Raspberry Pi veri] 816**, distribuzioni come la tabella di YAEC (IC8TEM: «per la 1.18 voglio queste distribuzioni»). Tutto verde sul ramo `prova-distribuzioni`, tranne il Mac Apple Silicon che GitHub non ha fatto partire. Resta: 1) rifare quella prova quando ci sono macchine libere; 2) nelle note della 1.18 le sezioni di `docs/bozze/note-1180-pacchetti.md`; 3) secondo gruppo (ARMv7, i686, Alpine) e repository APT per ARM64, da decidere. Studio: `docs/STUDIO-DISTRIBUZIONI-816.md`.
 
 ## Per la 1.17.0
 
