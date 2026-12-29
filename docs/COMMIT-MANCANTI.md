@@ -7,6 +7,7 @@
 - **[FATTA il 29/12, da provare coi ricevitori veri] 813**, più SDR in MAP65 e QMAP, finestra all'avvio con fonte e polarizzazione, due antenne (IC8TEM: «voglio implementare quanti più sdr in map65 e qmap»). Dettagli in `docs/MAP65-QMAP-DA-SDR.md`. Resta: HTML e PDF dei manuali, le lingue oltre l'italiano, le foto della finestra, una prova con due antenne vere.
 ## Per la 1.18.0
 
+- **[FATTA il 29/12, da confermare con DK5EW] 825**, creazione dei profili per IC-9700 e FTDX-10 (IC8TEM: «errori nella creazione profili per ic9700 e ftdx10»). Il testo dell'errore non si conosce: corretti tre difetti trovati nella creazione, ma nessuno è accertato come il suo. Prove: test_nbm_profiles (ic9700AndFtdx10, plusLeadsToTheRadioProfile), test_nbm_multi_settings (radioNames), test_nbm_instance_lock. Resta: la foto o il testo dell'errore di DK5EW, le lingue oltre l'italiano, HTML e PDF dei manuali, la finestra «Nuovo profilo» da guardare a video.
 - **[FATTA il 29/12, da guardare a video anche a 1024x768] 817**, avviso con Hound o SuperHound sulla frequenza di chiamata FT8 (IC8TEM: «nella 1.18 inserisci un popup per avviso hound o superhound sulla freq di chiamata»). Prove: test_nbm_hound_freq, test_wsjtx_hound_freq. Tradotta in 36 lingue, paragrafo nei manuali italiano e inglese (HTML e PDF da rifare).
 ## Per la 1.18.0
 

@@ -85,9 +85,14 @@ namespace
   using nbm::subprof::saveAll;
 
   // dialogo piccolo: nome, nominativo, locatore. false = annullato
-  bool askProfile (QWidget * parent, Profile& p, QList<Profile> const& all, int ignore)
+  // IC8TEM-Claude (29/12, voce 825, DK5EW: «errori nella creazione profili per ic9700 e ftdx10»): da «+» e da «Nuovo profilo…» si
+  // crea solo un nominativo col suo locatore. Chi ci scriveva il nome di una radio trovava le caselle vuote e gli errori «Scrivi un
+  // nominativo valido», e alla fine un profilo che non cambiava niente. Ora lo si dice, e un pulsante porta al profilo con la sua
+  // radio: *radio diventa vero, col nome gia' scritto in p.name. radio nullo = modifica, o niente profili completi
+  bool askProfile (QWidget * parent, Profile& p, QList<Profile> const& all, int ignore, bool * radio = nullptr)
   {
     QDialog d {parent};
+    d.setObjectName (QStringLiteral ("nbmLightProfDialog"));
     d.setWindowTitle (ignore < 0 ? QCoreApplication::translate ("MainWindow", "New profile") : QCoreApplication::translate ("MainWindow", "Edit profile"));
     auto * form = new QFormLayout {&d};
     auto * name = new QLineEdit {p.name, &d};
@@ -95,18 +100,48 @@ namespace
     auto * grid = new QLineEdit {p.grid, &d};
     call->setMaxLength (12);
     grid->setMaxLength (10);
+    name->setObjectName (QStringLiteral ("nbmLightProfName"));
+    name->setMinimumWidth (260);
+    call->setObjectName (QStringLiteral ("nbmLightProfCall"));
     form->addRow (QCoreApplication::translate ("MainWindow", "Name"), name);
     form->addRow (QCoreApplication::translate ("MainWindow", "Callsign"), call);
     form->addRow (QCoreApplication::translate ("MainWindow", "Grid locator"), grid);
+    auto const radioButton = QCoreApplication::translate ("MainWindow", "Profile for another radio…");
+    if (radio)
+      {
+        auto * note = new QLabel {QCoreApplication::translate ("MainWindow", "This profile changes only the callsign and the grid locator: the radio and the audio stay the same."), &d};
+        note->setWordWrap (true);
+        form->addRow (note);
+      }
     auto * err = new QLabel {&d};
+    err->setWordWrap (true);
     err->setStyleSheet (QStringLiteral ("color: #b00020"));
     form->addRow (err);
     auto * box = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
     form->addRow (box);
+    if (radio)
+      {
+        auto * full = box->addButton (radioButton, QDialogButtonBox::ActionRole);
+        full->setObjectName (QStringLiteral ("nbmLightProfRadio"));
+        full->setAutoDefault (false);
+        QObject::connect (full, &QPushButton::clicked, &d, [&] {
+            p.name = name->text ().trimmed ();
+            *radio = true;
+            d.reject ();
+          });
+      }
     QObject::connect (box, &QDialogButtonBox::rejected, &d, &QDialog::reject);
     QObject::connect (box, &QDialogButtonBox::accepted, &d, [&] {
         auto const q = nbm::subprof::normalized ({name->text (), call->text (), grid->text ()});
         auto const why = nbm::subprof::problem (q, all, ignore);
+        int const same = radio && why.isEmpty () ? nbm::subprof::find (all, q.call, q.grid) : -1;
+        if (same >= 0)
+          {
+            err->setText (QCoreApplication::translate ("MainWindow", "The profile %1 already has this callsign and this grid locator. For another radio press «%2».")
+                          .arg (all[same].name, radioButton));
+            d.adjustSize ();   // due righe
+            return;
+          }
         if (why.isEmpty ()) {p = q; d.accept (); return;}
         err->setText (why == "name" ? QCoreApplication::translate ("MainWindow", "Enter a name.")
                       : why == "name-used" ? QCoreApplication::translate ("MainWindow", "That name is already used.")
@@ -237,16 +272,17 @@ namespace
   };
 
   // nome di un profilo completo, nuovo o da rinominare. now = «passa subito» (solo per il nuovo). «» = annullato
-  QString askFullName (QWidget * parent, MultiSettings const& settings, QString const& renaming, bool * now)
+  QString askFullName (QWidget * parent, MultiSettings const& settings, QString const& renaming, bool * now, QString const& proposed = {})
   {
     QDialog d {parent};
     d.setObjectName (QStringLiteral ("nbmFullProfName"));
     d.setWindowTitle (renaming.isEmpty () ? QCoreApplication::translate ("MainWindow", "New profile")
                       : QCoreApplication::translate ("MainWindow", "Rename profile"));
     auto * form = new QFormLayout {&d};
-    auto * name = new QLineEdit {nbm::fullprof::shown (renaming), &d};
+    auto * name = new QLineEdit {&d};
     name->setObjectName (QStringLiteral ("nbmFullProfNameEdit"));
     name->setMaxLength (nbm::fullprof::kMaxName);
+    name->setText (renaming.isEmpty () ? proposed : nbm::fullprof::shown (renaming));
     name->setMinimumWidth (260);
     form->addRow (QCoreApplication::translate ("MainWindow", "Profile name"), name);
     QCheckBox * go {nullptr};
@@ -321,9 +357,15 @@ void MainWindow::nbmProfSwitch (int index)
 void MainWindow::nbmProfEdit (int index)
 {
   auto list = loadList (m_settings);
-  Profile p = index >= 0 && index < list.size () ? list[index] : Profile {};
+  Profile p = index >= 0 && index < list.size () ? list[index]
+    : Profile {{}, m_config.my_callsign ().trimmed ().toUpper (), m_config.my_fixed_grid ().trimmed ()};   // voce 825: di solito cambia una cosa sola
   if (index >= 0 && index == loadActive (m_settings, list.size ()) && nbmProfRefuse ()) return;   // il profilo in uso non si tocca in aria
-  if (!askProfile (this, p, list, index)) return;
+  bool radio {false};
+  if (!askProfile (this, p, list, index, index < 0 && m_multi_settings ? &radio : nullptr))
+    {
+      if (radio) nbmFullDialog (true, p.name);
+      return;
+    }
   int active = loadActive (m_settings, list.size ());
   if (index >= 0 && index == active && !nbmProfBusyReason ().isEmpty ())   // il dialogo e' modale: lo stato puo' essere cambiato
     {
@@ -453,7 +495,8 @@ void MainWindow::nbmFullSwitch (QString const& name, bool byProgram)
 }
 
 // una finestra sola per tutto: nuovo (copia di quello in uso), rinomina, elimina, passa a
-void MainWindow::nbmFullDialog ()
+// create_now = si apre subito «Nuovo», con questo nome (voce 825)
+void MainWindow::nbmFullDialog (bool create_now, QString const& proposed)
 {
   using nbm::fullprof::shown;
   if (!m_multi_settings) return;
@@ -530,10 +573,11 @@ void MainWindow::nbmFullDialog ()
   connect (close, &QPushButton::clicked, &d, &QDialog::reject);
   connect (go, &QPushButton::clicked, &d, &QDialog::accept);
   connect (list, &QTreeWidget::itemDoubleClicked, &d, [&d, go] {if (go->isEnabled ()) d.accept ();});
-  QString target;
+  QString target, first {proposed};
   connect (create, &QPushButton::clicked, &d, [&] {
       bool now {false};
-      auto const name = askFullName (&d, *m_multi_settings, {}, &now);
+      auto const name = askFullName (&d, *m_multi_settings, {}, &now, first);
+      first.clear ();
       if (name.isEmpty ()) return;
       writeSettings ();   // la copia parte da com'e' il programma adesso, non dall'ultima chiusura
       if (!m_multi_settings->copy_configuration (name)) {failed (); return;}
@@ -577,6 +621,7 @@ void MainWindow::nbmFullDialog ()
     });
   fill (inUse ());
   d.resize (qMax (640, d.sizeHint ().width ()), qMax (300, d.sizeHint ().height ()));
+  if (create_now) QTimer::singleShot (0, create, &QPushButton::click);
   bool const accepted = d.exec () == QDialog::Accepted;
   if (accepted && target.isEmpty ()) target = chosen ();
   nbmProfRebuild ();

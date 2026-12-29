@@ -1369,8 +1369,12 @@ at once**, one per radio. Each has its own settings, its own log and its own col
 
 1. Create a second NBMODES shortcut on the desktop.
 2. In the shortcut properties add `--rig-name=NAME` (or `-r "NAME"`) at the end of the target, for example
-   `nbmodes.exe -r "IC-9700"`. The name cannot contain `\`, `/` or a comma.
+   `nbmodes.exe -r "IC-9700"`. The name cannot contain `\ / , : * ? " < > |`.
 3. Start that shortcut: the first time it starts like a new program, with its own welcome window.
+
+If you open NBMODES when it is already open, it asks you for the name of the second instance. From 1.18.0, if the name is
+not valid or that instance is already open, the window says so and you can type it again (before, the program closed
+without a word).
 
 The instance name is shown in the top strip of the compact and MSHV views, with a dot in its color. The color is chosen
 in **View › Instance color…**.
@@ -1467,10 +1471,15 @@ empty).
    - **Callsign**: 3 to 12 characters; letters, digits and «/» (the «/» not at the start or at the end). It must contain
      at least one letter and one digit.
    - **Grid locator**: 4, 6, 8 or 10 characters (JN35, JN35ab, …). It cannot be left empty.
+   From 1.18.0 callsign and locator are already filled in: change what you need.
 3. Press **OK**. The new profile appears in the pill's menu (and in the drop-down and in the menu of the button with the
    profile name) but **does not become active** by itself: to use it, choose it from the list.
 
 The callsign is written in capitals and the locator in the right form (JN35ab) even if you type it differently.
+
+**Do you want a profile for another radio** (for example «IC-9700» and «FTDX-10»)? This is not the one: here only the
+callsign and the locator change. From 1.18.0 the **Profile for another radio…** button in the same window takes you to
+the creation of a **full profile**, with the name already filled in (see «Full profiles» below).
 
 If something is wrong, the reason appears in red under the fields and the window stays open:
 
@@ -1480,6 +1489,7 @@ If something is wrong, the reason appears in red under the fields and the window
 | «That name is already used.» | choose a different name |
 | «Enter a valid callsign.» | check the length (3 to 12) and the characters of the callsign |
 | «Enter a grid locator like JN35 or JN35ab.» | type a complete locator of 4, 6, 8 or 10 characters |
+| «The profile … already has this callsign and this grid locator.» | change the callsign or the locator; for another radio press **Profile for another radio…** |
 
 ### Switching profile
 

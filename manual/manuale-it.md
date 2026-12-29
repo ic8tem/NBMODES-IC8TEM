@@ -1770,8 +1770,12 @@ per radio. Ognuno ha le sue impostazioni, il suo log e il suo colore.
 
 1. Crea un secondo collegamento a NBMODES sul desktop.
 2. Nelle proprietà del collegamento aggiungi in fondo alla destinazione `--rig-name=NOME` (oppure `-r "NOME"`), per
-   esempio `nbmodes.exe -r "IC-9700"`. Il nome non può contenere `\`, `/` o la virgola.
+   esempio `nbmodes.exe -r "IC-9700"`. Il nome non può contenere
+   `\ / , : * ? " < > |`.
 3. Avvia quel collegamento: la prima volta parte come un programma nuovo, con la sua finestra di benvenuto.
+
+Se apri NBMODES quando è già aperto, ti chiede lui il nome della seconda istanza. Dalla 1.18.0, se il nome non va o se
+quell'istanza è già aperta, la finestra lo dice e puoi riscriverlo (prima il programma si chiudeva senza avvisare).
 
 Il nome dell'istanza si vede nella fascia delle viste compatta e MSHV, con un pallino del suo colore. Il colore si
 sceglie in **Vista › Colore dell'istanza…**.
@@ -1866,10 +1870,15 @@ nelle Impostazioni; il nome del profilo è il nominativo stesso (oppure «Profil
    - **Nominativo**: da 3 a 12 caratteri; lettere, cifre e «/» (la «/» non all'inizio né alla fine). Deve contenere
      almeno una lettera e una cifra.
    - **Locatore**: 4, 6, 8 o 10 caratteri (JN35, JN35ab, …). Non può restare vuoto.
+   Dalla 1.18.0 nominativo e locatore sono già scritti: cambia quello che serve.
 3. Premi **OK**. Il profilo nuovo compare nel menu della pillola (e nella tendina e nel menu del pulsante col nome del
    profilo) ma **non diventa attivo** da solo: per usarlo sceglilo dall'elenco.
 
 Il nominativo viene scritto in maiuscolo e il locatore nella forma giusta (JN35ab) anche se lo scrivi in modo diverso.
+
+**Vuoi un profilo per un'altra radio** (per esempio «IC-9700» e «FTDX-10»)? Non è questo: qui cambiano solo nominativo e
+locatore. Dalla 1.18.0 il pulsante **Profilo per un'altra radio…** della stessa finestra ti porta alla creazione di un
+**profilo completo**, col nome già scritto (vedi «Profili completi» più avanti).
 
 Se qualcosa non va, sotto le caselle compare in rosso il motivo e la finestra resta aperta:
 
@@ -1879,6 +1888,7 @@ Se qualcosa non va, sotto le caselle compare in rosso il motivo e la finestra re
 | «Questo nome è già usato.» | scegli un nome diverso |
 | «Scrivi un nominativo valido.» | controlla lunghezza (da 3 a 12) e caratteri del nominativo |
 | «Scrivi un locatore come JN35 o JN35ab.» | scrivi un locatore completo di 4, 6, 8 o 10 caratteri |
+| «Il profilo … ha già questo nominativo e questo locatore.» | cambia nominativo o locatore; per un'altra radio premi **Profilo per un'altra radio…** |
 
 ### Cambiare profilo
 

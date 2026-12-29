@@ -22992,6 +22992,21 @@ Avvio?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile for another radio…</source>
+        <translation>Profilo per un&apos;altra radio…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Questo profilo cambia solo nominativo e locatore: radio e audio restano gli stessi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Il profilo %1 ha già questo nominativo e questo locatore. Per un&apos;altra radio premi «%2».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>New profile</source>
         <translation>Nuovo profilo</translation>
     </message>
@@ -31935,6 +31950,21 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 è già aperto.
 
 Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Parte con una copia delle tue impostazioni, senza la radio: scegli la sua radio in Impostazioni › Radio. La prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Enter a name.</source>
+        <translation>Scrivi un nome.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 è già aperto con questo nome: scegline un altro.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Il nome non può contenere \ / , : * ? &quot; &lt; &gt; | né finire con un punto.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1"/>
