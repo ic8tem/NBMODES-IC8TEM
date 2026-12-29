@@ -29668,6 +29668,14 @@ Högerklicka för att infoga och ta bort.</translation>
         <source>Log the dial frequency (without audio)</source>
         <translation>Logga rattfrekvensen (utan ljud)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skickar stationerna du avkodar i Q65 (alla band) och JT65 (från 50 MHz och uppåt) till livecq.n6nu.org, N6NU:s öppna sida med EME-aktivitet i realtid.&lt;/p&gt;&lt;p&gt;Med varje avkodning skickas din anropssignal och lokator, mottagen anropssignal och lokator, stationen som anropades, frekvens, mod, tid, dB och DT. Alla kan se dem på sidan.&lt;/p&gt;&lt;p&gt;Inget skickas från inspelningar, eller så länge radion inte har angett sin frekvens. Uppladdningen väntar tills avkodning och sändning är klara.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Skicka Q65- och JT65-avkodningar till LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

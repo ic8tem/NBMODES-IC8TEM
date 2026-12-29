@@ -29340,6 +29340,14 @@ Right click for insert and delete options.</source>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>عبارات النص الحر (مثل اليوم، قائمة أسطر Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يرسل المحطات التي تفك ترميزها في Q65 (كل النطاقات) وJT65 (من 50 MHz فما فوق) إلى livecq.n6nu.org، صفحة N6NU العامة التي تعرض نشاط EME المباشر.&lt;/p&gt;&lt;p&gt;مع كل فك ترميز يُرسل نداؤك ومحدد موقعك، والنداء ومحدد الموقع المستقبَلان، والمحطة المنادى عليها، والتردد، والنمط، والوقت، وdB وDT. يمكن لأي شخص رؤيتها على الموقع.&lt;/p&gt;&lt;p&gt;لا يُرسل شيء من التسجيلات، ولا ما دام الراديو لم يعطِ تردده. ينتظر الإرسال إلى الموقع انتهاء فك الترميز والبث.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>إرسال فك ترميز Q65 وJT65 إلى LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

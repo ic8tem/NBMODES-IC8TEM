@@ -29325,6 +29325,14 @@ Right click for insert and delete options.</source>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>ประโยคข้อความอิสระ (เหมือนปัจจุบัน เมนูของบรรทัด Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ส่งสถานีที่คุณถอดรหัสได้ใน Q65 (ทุกย่านความถี่) และ JT65 (ตั้งแต่ 50 MHz ขึ้นไป) ไปยัง livecq.n6nu.org ซึ่งเป็นหน้าสาธารณะของ N6NU ที่แสดงกิจกรรม EME สด&lt;/p&gt;&lt;p&gt;แต่ละผลถอดรหัสจะส่งสัญญาณเรียกขานและโลเคเตอร์ของคุณ สัญญาณเรียกขานและโลเคเตอร์ที่รับได้ สถานีที่ถูกเรียก ความถี่ โหมด เวลา dB และ DT ทุกคนดูได้บนเว็บไซต์&lt;/p&gt;&lt;p&gt;ไม่ส่งข้อมูลจากไฟล์บันทึกเสียง และไม่ส่งจนกว่าวิทยุจะแจ้งความถี่ การส่งข้อมูลจะรอให้การถอดรหัสและการส่งสัญญาณเสร็จสิ้นก่อน&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>ส่งผลถอดรหัส Q65 และ JT65 ไปยัง LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -29325,6 +29325,14 @@ Klik kanan untuk opsi sisip dan hapus.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Frasa teks bebas (seperti sekarang, menu baris Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mengirim stasiun yang Anda dekode dalam Q65 (semua band) dan JT65 (50 MHz ke atas) ke livecq.n6nu.org, halaman publik N6NU dengan aktivitas EME langsung.&lt;/p&gt;&lt;p&gt;Setiap dekode mengirim callsign dan locator Anda, callsign dan locator yang diterima, stasiun yang dipanggil, frekuensi, mode, waktu, dB dan DT. Siapa pun dapat melihatnya di situs.&lt;/p&gt;&lt;p&gt;Tidak ada yang dikirim dari rekaman, atau selama radio belum memberikan frekuensinya. Pengiriman menunggu akhir dekode dan transmisi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Kirim dekode Q65 dan JT65 ke LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

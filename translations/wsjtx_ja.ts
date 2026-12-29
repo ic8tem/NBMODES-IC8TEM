@@ -30790,6 +30790,14 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <source>Log the dial frequency (without audio)</source>
         <translation>ダイアル周波数を記録 (音声分を除く)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65(全バンド)とJT65(50 MHz以上)でデコードした局を、EMEの運用状況をライブで表示するN6NUの公開ページ livecq.n6nu.org へ送信します。&lt;/p&gt;&lt;p&gt;デコードごとに、自局のコールサインとロケーター、受信したコールサインとロケーター、呼ばれていた局、周波数、モード、時刻、dB、DTを送ります。サイトでは誰でも見ることができます。&lt;/p&gt;&lt;p&gt;録音からは何も送信しません。無線機が周波数を知らせるまでも送信しません。送信はデコードと電波の送信が終わるまで待ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65とJT65のデコードをLiveCQ (N6NU) へ送信</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

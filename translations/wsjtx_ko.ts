@@ -29325,6 +29325,14 @@ Right click for insert and delete options.</source>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>자유 텍스트 문구(현재처럼, Tx 줄 메뉴)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65(모든 밴드)와 JT65(50 MHz 이상)로 디코드한 무선국을 실시간 EME 활동을 보여 주는 N6NU의 공개 페이지 livecq.n6nu.org로 보냅니다.&lt;/p&gt;&lt;p&gt;디코드마다 내 호출부호와 로케이터, 수신한 호출부호와 로케이터, 호출 대상 무선국, 주파수, 모드, 시각, dB, DT를 보냅니다. 사이트에서는 누구나 볼 수 있습니다.&lt;/p&gt;&lt;p&gt;녹음 파일에서는 아무것도 보내지 않으며, 무전기가 주파수를 알려 주기 전에도 보내지 않습니다. 업로드는 디코딩과 송신이 끝날 때까지 기다립니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Q65 및 JT65 디코드를 LiveCQ (N6NU)로 보내기</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

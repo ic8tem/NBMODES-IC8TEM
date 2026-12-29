@@ -29328,6 +29328,14 @@ Hægri smelltu fyrir valkosti til að setja inn og eyða.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Setningar með frjálsum texta (eins og nú, valmynd Tx línanna)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sendir stöðvarnar sem þú afkóðar í Q65 (öll bönd) og JT65 (50 MHz og ofar) til livecq.n6nu.org, opinberrar síðu N6NU með EME-virkni í rauntíma.&lt;/p&gt;&lt;p&gt;Með hverri afkóðun eru send kallmerki þitt og staðsetningarreitur, móttekið kallmerki og staðsetningarreitur, stöðin sem kallað var á, tíðni, mótun, tími, dB og DT. Allir geta séð þau á síðunni.&lt;/p&gt;&lt;p&gt;Ekkert er sent úr upptökum, né á meðan talstöðin hefur ekki gefið upp tíðni sína. Sendingar bíða þar til afkóðun og útsendingu lýkur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>Senda Q65- og JT65-afkóðanir til LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

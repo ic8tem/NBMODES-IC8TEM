@@ -30701,6 +30701,14 @@ Right click for insert and delete options.</source>
         <source>Log the dial frequency (without audio)</source>
         <translation>记录刻度频率（不含音频）</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sends the stations you decode in Q65 (all bands) and JT65 (50 MHz and up) to livecq.n6nu.org, the public N6NU page with live EME activity.&lt;/p&gt;&lt;p&gt;Each decode sends your callsign and locator, the callsign and locator you received, the station it was calling, frequency, mode, time, dB and DT. Anyone can see them on the site.&lt;/p&gt;&lt;p&gt;Nothing is sent from recordings, or while the radio has not given its frequency. Uploads wait for the end of decoding and of transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;将您在 Q65(所有波段)和 JT65(50 MHz 及以上)中解码的电台发送到 livecq.n6nu.org,这是 N6NU 显示实时 EME 活动的公开页面。&lt;/p&gt;&lt;p&gt;每条解码会发送您的呼号和网格、收到的呼号和网格、被呼叫的电台、频率、模式、时间、dB 和 DT。任何人都可以在该网站上看到。&lt;/p&gt;&lt;p&gt;录音文件的解码不会发送,电台尚未给出频率时也不会发送。上传会等到解码和发射结束。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send Q65 and JT65 decodes to LiveCQ (N6NU)</source>
+        <translation>将 Q65 和 JT65 解码发送到 LiveCQ (N6NU)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
