@@ -747,7 +747,7 @@ namespace nbm
           s->setRange (0, 100);
           s->setValue (value);
           s->setToolTip (tip);
-          s->setMinimumHeight (40);   // voce 406: la colonna si abbassa sulle finestre basse
+          s->setMinimumHeight (24);   // voce 406: la colonna si abbassa sulle finestre basse (voce 819: 40 copriva i pulsanti sotto)
           connect (s, &QSlider::valueChanged, this, [this, s, key, target] (int x) {
               *target = x;
               // voce 461 (secondo giro): trascinando non si riscrive l'.ini a ogni passo, si salva al rilascio

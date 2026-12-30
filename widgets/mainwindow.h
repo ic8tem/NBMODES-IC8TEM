@@ -2790,6 +2790,8 @@ private:
   void nbm1024SetCommands (bool on);
   void nbmSplitKeepSeed ();                 // voce 678: prova senza schermo (ctest test_wsjtx_split_keep_*)
   void nbmSplitKeepCheck (QString const& file);
+  void nbmPercentCheck (QString const& file);   // voce 819: prova senza schermo di tutte le viste (ctest test_wsjtx_percent_*)
+  void nbmJtdxNarrowTop (bool narrow);   // voce 819
   void nbm1024Check (QString const& file);   // voce 562: prova senza schermo (ctest test_wsjtx_view1024_*)
   void nbm1024KeepHeight (int before);    // voce 562: la finestra non cresce cambiando vista
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)

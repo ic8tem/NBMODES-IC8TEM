@@ -568,8 +568,19 @@ void MainWindow::nbmV815Jtdx (std::function<QWidget * (QWidget *)> const& borrow
       if (row->isHidden () == any) row->setVisible (any);
       // ⚙ sta nella riga sotto quando c'e': in Q65 a 1024 px spingeva Sottomodo oltre il bordo
       if (auto * to = any ? static_cast<QBoxLayout *> (l) : h; to->indexOf (gear) < 0) {(any ? h : static_cast<QBoxLayout *> (l))->removeWidget (gear); to->insertWidget (0, gear); gear->show ();}
+      // IC8TEM-Claude (29/12, voce 819): con lei scende anche Sh: a 800 px la riga con Sottomodo chiedeva più della finestra
+      // (443 px) e le caselle si coprivano
+      if (auto * sh = ui->cbShMsgs; sh->parentWidget () == h->parentWidget () || sh->parentWidget () == row)
+        if (auto * to = any ? static_cast<QBoxLayout *> (l) : h; to->indexOf (sh) < 0)
+          {
+            bool const hidden = sh->isHidden ();
+            (any ? h : static_cast<QBoxLayout *> (l))->removeWidget (sh);
+            to->insertWidget (any ? 1 : std::max (0, h->indexOf (ui->sbTR) + 1), sh);
+            sh->setVisible (!hidden);
+          }
       // la scheda nascosta riallinea le sue scritte (130 px), come per F Tol e T/R
-      for (auto * x : {m_submodeLabel, m_maxDriftLabel}) if (x && x->minimumWidth () != 0) x->setMinimumWidth (0);
+      for (QWidget * x : std::initializer_list<QWidget *> {m_submodeLabel, m_maxDriftLabel, ui->sbSubmode, ui->sbMaxDrift})
+        if (x && x->minimumWidth () != 0) x->setMinimumWidth (0);
     };
   sync ();
   auto * t = new QTimer {row};

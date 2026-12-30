@@ -4,6 +4,7 @@
 
 #include <algorithm>
 
+#include <QChildEvent>
 #include <QCheckBox>
 #include <QDateTimeEdit>
 #include <QDialogButtonBox>
@@ -83,10 +84,19 @@ namespace nbm
       label->lower ();   // l'avviso breve (voce 581) ci passa sopra
       connect (label, &Label::clicked, this, &Counter::clicked);
       host->installEventFilter (this);
+      // voce 819: un pezzo accanto puo' spostarsi o allargarsi senza che la fascia riceva niente (layout rifatto sul posto): la
+      // scritta gli restava sopra
+      for (auto * child : host->children ()) watch (child);
       // vista JTDX: il messaggio della barra di stato e' disegnato sul fondo, sotto la scritta
       if (auto * bar = qobject_cast<QStatusBar *> (host)) connect (bar, &QStatusBar::messageChanged, this, &Counter::refresh);
       if (first) labels_.prepend (label); else labels_ << label;
       refreshSoon ();
+    }
+
+    void Counter::watch (QObject * child)
+    {
+      auto * w = qobject_cast<QWidget *> (child);
+      if (w && !w->isWindow () && !qobject_cast<Label *> (w)) w->installEventFilter (this);
     }
 
     void Counter::present (QString const& full, QString const& brief, QString const& tip)
@@ -146,8 +156,14 @@ namespace nbm
 
     bool Counter::eventFilter (QObject * o, QEvent * e)
     {
+      if (e->type () == QEvent::ChildPolished)
+        {
+          watch (static_cast<QChildEvent *> (e)->child ());
+          return QObject::eventFilter (o, e);
+        }
       switch (e->type ())
         {
+        case QEvent::Move:
         case QEvent::Resize:
         case QEvent::LayoutRequest:
         case QEvent::Show:

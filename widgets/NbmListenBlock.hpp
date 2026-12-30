@@ -17,6 +17,7 @@
 class QCheckBox;
 class QHBoxLayout;
 class QVBoxLayout;
+class QGridLayout;
 class QLabel;
 
 // IC8TEM-Claude (16/12, voce 410, bozzetto approvato docs/bozzetti/Filtri-410-approvato): il blocco di otto comandi
@@ -149,6 +150,10 @@ namespace nbm
       // 'footers' = pulsanti in fondo alla terza colonna (finestra Filtri, Locatori e DXCC)
       Panel (Hub * hub, QList<Row> const& rows, QList<QAbstractButton *> const& footers, QWidget * parent = nullptr);
       void sync ();
+      void fitTo (int width);   // voce 819: tre colonne, o due se in 'width' px non ci stanno
+      int columns () const {return columns_;}
+    protected:
+      void showEvent (QShowEvent * e) override;
     private:
       struct Line
       {
@@ -159,6 +164,9 @@ namespace nbm
       };
       QPointer<Hub> hub_;
       QList<Line> lines_;
+      QGridLayout * grid_ {nullptr};
+      QList<QWidget *> parts_;   // i tre gruppi
+      int columns_ {0};
     };
 
     QString whyNot (Id id, QString const& mode);   // «In FT8 non ha effetto: vale in MSK144.»

@@ -15,8 +15,11 @@
 #include <QByteArray>
 #include <QElapsedTimer>
 #include <QImage>
+#include <QLabel>
 #include <QList>
 #include <QPointer>
+#include <QPushButton>
+#include <QSpinBox>
 #include <QVector>
 #include <QSize>
 #include <QWidget>

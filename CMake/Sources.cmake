@@ -419,6 +419,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v581.cpp   # voce 581: qui e non in wsjt_qt, perche' ui_mainwindow.h nasce col programma
   widgets/mainwindow_v583.cpp   # voce 583: prova della vista compatta con la finestra bassa
   widgets/mainwindow_v678.cpp   # voce 678: prova della larghezza salvata di Attivita' di banda
+  widgets/mainwindow_v819.cpp   # voce 819: prova generale delle viste a percentuali
   widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
   widgets/mainwindow_v748.cpp   # voce 748: DX in FT4 mentre si e' in FT8
   widgets/mainwindow_v740.cpp   # voce 740: piu' decodifiche sugli schermi piccoli

@@ -136,6 +136,7 @@
 #include "nbm_build_info.h"   // V3: marca della build nel titolo (ufficiale/di prova/modificata + CI)
 #include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
 #include "widgets/NbmAutoSeqRepeat.hpp"   // IC8TEM-Claude (10/12, voce 101): ripetizioni senza risposta
+#include "widgets/NbmShrinkButton.hpp"   // IC8TEM-Claude (29/12, voce 819)
 #include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
 #include "widgets/NbmCqDirected.hpp"      // IC8TEM-Claude (19/12, voce 529): CQ selettivo, blocco SuperFox solo nel Fox
 #include "widgets/NbmRotator.hpp"
@@ -3886,8 +3887,17 @@ void MainWindow::updateMainWindowControlSizes()
     alignFormColumn ({m_submodeLabel, m_frequencyToleranceLabel, m_maxDriftLabel},
                      {ui->sbSubmode, ui->sbFtol, ui->sbMaxDrift});
     ui->sbFtol->setRange (savedMinimum, savedMaximum);
+    // IC8TEM-Claude (30/12, voce 819): con le coppie in fila (nbmBuildMockupLayout) non c'e' una colonna da allineare: «F Tol» largo
+    // come «Modalità Secondaria» faceva chiedere 1055 px alla scheda in Q65, e a 1024 «Max Drift» restava tagliato
+    if (auto * form = findChild<QWidget *> (QStringLiteral ("modeParameterForm")); form && form->property ("nbmInline").toBool ())
+      for (auto * l : {m_submodeLabel, m_frequencyToleranceLabel, m_maxDriftLabel}) l->setMinimumWidth (0);
   }
   updateFrequencyToleranceRowAlignment ();
+
+  // IC8TEM-Claude (29/12, voce 819): i pulsanti che si stringono riprendono il loro minimo (qui sopra tornava la misura piena)
+  for (auto * button : findChildren<QPushButton *> ())
+    if (button->property ("nbmShrink").toBool ())
+      nbm::shrink::install (button, button == ui->autoButton ? ui->autoButton->normalText () : button->text ());
 }
 
 void MainWindow::updateFrequencyToleranceRowAlignment()

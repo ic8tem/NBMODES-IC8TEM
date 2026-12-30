@@ -89,6 +89,36 @@ private Q_SLOTS:
         last = p;
       }
   }
+
+  // IC8TEM-Claude (29/12, voce 819): larghezza di Attivita' di banda
+  void bandKeepsItsShareWhenTheWindowIsWide ()
+  {
+    QCOMPARE (nbm::grid::bandWidth (1874, 38, 320, 508, 500), 713);   // 712 piu' il pixel che avanza
+    QCOMPARE (nbm::grid::bandWidth (1444, 45, 440, 508, 560), 650);
+  }
+
+  void bandShowsTheWholeLineWhenThereIsRoom ()
+  {
+    QCOMPARE (nbm::grid::bandWidth (1180, 38, 320, 508, 600), 508);   // 38% = 448
+    QCOMPARE (nbm::grid::bandWidth (1000, 38, 320, 508, 600), 400);   // la colonna accanto tiene il suo minimo
+  }
+
+  void bandNeverGoesBelowItsMinimum ()
+  {
+    QCOMPARE (nbm::grid::bandWidth (700, 38, 320, 508, 600), 320);
+  }
+
+  void widerWindowNeverShrinksTheBand ()
+  {
+    int last = 0;
+    for (int total = 300; total <= 2600; ++total)
+      {
+        int const w = nbm::grid::bandWidth (total, 38, 320, 508, 560);
+        QVERIFY (w >= last && w - last <= 1 + (last == 0 ? 320 : 0));
+        QVERIFY (w == 320 || total - w >= 560);
+        last = w;
+      }
+  }
 };
 
 QTEST_APPLESS_MAIN (TestNbmPercentGrid)

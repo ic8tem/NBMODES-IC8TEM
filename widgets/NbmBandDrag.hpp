@@ -20,6 +20,10 @@
 
 #include <algorithm>
 
+#include <QByteArray>
+#include <QDataStream>
+#include <QList>
+
 namespace nbm
 {
   namespace banddrag
@@ -28,6 +32,24 @@ namespace nbm
     constexpr int kAtLimitPx = 4;
     // quota massima che si registra (millesimi del divisore): la colonna destra non sparisce mai
     constexpr int kMaxShare = 900;
+
+    // voce 819: larghezza scelta col mouse nella disposizione classica, in millesimi (una per la vista normale, una per la MSHV)
+    inline char const * classicKey (bool mshv) {return mshv ? "NBM/Layout/MshvClassicBandShare" : "NBM/Layout/ClassicBandShare";}
+    // la larghezza salvata dalle versioni prima della 1.18 e' gia' stata guardata
+    inline char const * classicSeenKey () {return "NBM/Layout/ClassicBandSeen";}
+
+    // voce 819: le due misure scritte da QSplitter::saveState (segno 0xff, versione, misure), senza passare dal divisore, che le
+    // adatta subito alla finestra di quel momento. Vuota se i dati non sono quelli attesi
+    inline QList<int> savedSizes (QByteArray const& state)
+    {
+      QDataStream in {state};
+      qint32 marker = 0, version = 0;
+      QList<int> sizes;
+      in >> marker >> version;
+      if (in.status () != QDataStream::Ok || marker != 0xff || version < 0 || version > 1) return {};
+      in >> sizes;
+      return in.status () == QDataStream::Ok && sizes.size () == 2 && sizes[0] >= 0 && sizes[1] >= 0 ? sizes : QList<int> {};
+    }
 
     // la maniglia è contro il limite: la colonna destra (rightSize) è al suo minimo (rightMin)
     inline bool atLimit (int rightSize, int rightMin)

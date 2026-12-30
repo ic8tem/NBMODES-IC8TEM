@@ -301,6 +301,29 @@ private:
     QTRY_VERIFY (!w.seen ().isEmpty () && !w.seen ().first ()->geometry ().intersects (extra->geometry ()));
   }
 
+  // voce 819: il pezzo accanto si allarga da solo, senza che la riga riceva ridimensionamenti o richieste
+  Q_SLOT void aNeighbourThatMovesPushesItAway ()
+  {
+    QWidget bar;
+    bar.resize (400, 30);
+    QWidget side {&bar};
+    side.setGeometry (0, 0, 60, 30);
+    Counter counter;
+    counter.addPlace (&bar);
+    bar.show ();
+    counter.present (QStringLiteral ("FT8: 36 QSO"), QStringLiteral ("36"), {});
+    auto * label = bar.findChild<Label *> ();
+    QTRY_VERIFY (label->isVisible ());
+    side.setGeometry (150, 0, 250, 30);
+    QTRY_VERIFY (!label->isVisible () || !label->geometry ().intersects (side.geometry ()));
+    QWidget late {&bar};   // uno nato dopo
+    late.setGeometry (0, 0, 10, 30);
+    late.show ();
+    QTest::qWait (20);
+    late.setGeometry (0, 0, 150, 30);
+    QTRY_VERIFY (!label->isVisible ());
+  }
+
   Q_SLOT void statusBarMessage ()
   {
     Window818 w;

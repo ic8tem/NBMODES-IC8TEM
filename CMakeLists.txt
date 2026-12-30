@@ -1450,7 +1450,7 @@ if (WSJT_ENABLE_TESTS)
     add_test (NAME test_wsjtx_view1024_${_nbm_1024_name}
       COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VIEW1024-${_nbm_1024_name} --language ${_nbm_1024_lang})
     set_tests_properties (test_wsjtx_view1024_${_nbm_1024_name} PROPERTIES
-      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=${_nbm_1024_small};NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_GRAB_AUDIO_OK=1;NBM_SMALL_SCREEN=${_nbm_1024_small};NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
       LABELS "gui;integration"
       PROCESSORS 1
       TIMEOUT 180)
@@ -1470,6 +1470,33 @@ if (WSJT_ENABLE_TESTS)
     if (WIN32)
       set_property (TEST test_wsjtx_split_keep_${_nbm_sk} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
+  endforeach ()
+  # IC8TEM-Claude (29/12, voce 819): ogni vista, stringendo e allargando la finestra, in italiano e in tedesco: niente esce, si
+  # copre o si taglia, i comandi TX, H e SH restano visibili e alla stessa misura si torna allo stesso aspetto
+  # it e de: regole dello schermo piccolo; grande: le altre
+  foreach (_nbm_pv IN ITEMS Normal Band Classic Compact 1024 Jtdx Mshv)
+    foreach (_nbm_pk IN ITEMS it de grande)
+      set (_nbm_pn test_wsjtx_percent_${_nbm_pv}_${_nbm_pk})
+      set (_nbm_pl ${_nbm_pk})
+      set (_nbm_ps 1)
+      if (_nbm_pk STREQUAL grande)
+        set (_nbm_pl it)
+        set (_nbm_ps 0)
+      endif ()
+      add_test (NAME ${_nbm_pn}
+        COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-PERCENT-${_nbm_pv}-${_nbm_pk} --language ${_nbm_pl})
+      set_tests_properties (${_nbm_pn} PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=${_nbm_ps};NBM_V819_VIEW=${_nbm_pv};NBM_V819_MODES=FT8,MSK144,Q65;NBM_V819_CHECK=${CMAKE_BINARY_DIR}/percent-${_nbm_pv}-${_nbm_pk}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-${_nbm_pn}"
+        LABELS "gui;integration"
+        PROCESSORS 1
+        TIMEOUT 480)
+      if (_nbm_pv STREQUAL Jtdx AND _nbm_pk STREQUAL grande)   # con le regole dello schermo grande sotto ~690 px i comandi non sarebbero leggibili
+        set_property (TEST ${_nbm_pn} APPEND PROPERTY ENVIRONMENT "NBM_V819_SIZES=1920x1080,1366x705,1024x705,800x705")
+      endif ()
+      if (WIN32)   # senza caratteri le misure offscreen non valgono
+        set_property (TEST ${_nbm_pn} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+      endif ()
+    endforeach ()
   endforeach ()
   # IC8TEM-Claude (22/12, voce 583): vista compatta con la finestra bassa, a 1024x705, 1024x768, 1280x720 e 1366x768, al 100% e
   # al 125% (stesse finestre divise per 1,25), in italiano e in tedesco

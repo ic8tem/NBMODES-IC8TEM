@@ -58,6 +58,7 @@ namespace nbm
 
     private:
       void refreshSoon ();
+      void watch (QObject * child);
       bool put (Label *, QString const& text);
       QList<QPointer<Label>> labels_;
       QString full_, brief_, tip_;
