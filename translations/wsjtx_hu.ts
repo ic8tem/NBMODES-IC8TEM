@@ -22639,8 +22639,8 @@ Az Önt hívó állomások, az aktuális DX, a vadászati sor, a keresettek auto
         <translation>A repülőgép-számítás 144 MHz-től felfelé működik, a QO-100-on nem: ezen a sávon nincsenek küldendő ablakok.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP az SDR-ről…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP az SDR-ről…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -23146,6 +23146,70 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
     <message>
         <source>LoTW options…</source>
         <translation>LoTW-beállítások…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil másik rádióhoz…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Ez a profil csak a hívójelet és a lokátort változtatja meg: a rádió és a hang ugyanaz marad.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>A(z) %1 profilnak már ez a hívójele és ez a lokátora. Másik rádióhoz nyomja meg: «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR USB-n (sorozatszám a Fájl vagy DLL mezőben, üres = az első talált)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 és Mini USB-n (sorozatszám a Fájl vagy DLL mezőben, üres = az első talált)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ USB-n (sorozatszám a Fájl vagy DLL mezőben, üres = az első talált)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF USB-n, csak vétel (sorozatszám a Fájl vagy DLL mezőben, üres = az első talált)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF és mások; az eszköz a Fájl vagy DLL mezőben, pl. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR 1-es protokoll (Hermes-Lite 2, ANAN, Red Pitaya; IP-cím a Fájl vagy DLL mezőben, üres = automatikus keresés)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Ez a frekvencia nem érvényes</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>Az NBMODES bezárul</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>Az NBMODES ad, vagy a „TX engedélyezése” be van kapcsolva: előbb kapcsolja ki</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>Az NBMODES magától hívásra van beállítva: előbb kapcsolja ki ezt</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>Az MSK144 nem használható az NBMODES-ben kiválasztott versennyel</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>Az NBMODES most nem tud üzemmódot váltani</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>A rádió nem fogadta el a frekvenciát</translation>
     </message>
 </context>
 <context>
@@ -30116,6 +30180,18 @@ A sérült fájl ezen a néven maradt meg:
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Ha nem látja a már megnyitott példány ablakát, várjon egy percet: lehet, hogy még indul. Ha semmi sem jelenik meg, zárja be ezt az üzenetet, zárja be a folyamatot: %1 (rendszerfigyelő vagy kill -9 %1), és indítsa el újra: %2.</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Adjon meg egy nevet.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 már meg van nyitva ezzel a névvel: válasszon másikat.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>A név nem tartalmazhat \ / , : * ? &quot; &lt; &gt; | karaktert, és nem végződhet ponttal.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -34327,6 +34403,226 @@ Külön: csak a saját ADIF-fájljukba kerülnek, Multi Answer munkamenetenként
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>az ExtIO DLL működése leállt (hiba: 0x%1): az újrapróbáláshoz nyissa meg újra az SDR forrást</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 nem használható ezzel a %2 bites NBMODES-szel, mert másféle programhoz készült: %2 bites példány szükséges (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 megvan, de nem működik (%2): telepítse újra (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 nem található: a vevő szoftverével érkezik (%2), az NBMODES nem tartalmazza</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>az SDR vevőt kihúzták vagy leállt: ellenőrizze az USB-kábelt, majd az újrapróbáláshoz nyissa meg újra az SDR forrást</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>ennek a vevőnek csak egy csatornája van: két polarizációhoz két, azonos órajelű bemenetes vevő kell</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>nincs csatlakoztatva %1</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>a(z) «%1» vevő nincs csatlakoztatva (talált: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 nem nyílik meg (%2): zárja be a többi programot, amely használja</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>vagy telepítse hozzá a WinUSB meghajtót a Zadig programmal</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>vagy telepítse az udev szabályait, hogy egy átlagos felhasználó is megnyithassa</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: a vevő nem indul el (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>a vevő nem tud %1 MHz-re hangolni</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatikus</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF bemenet</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automatikus (24 MHz alatt közvetlen)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Közvetlen, I ág</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Közvetlen, Q ág</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Erősítés</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ki</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Be</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Csillapító</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Előerősítő</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>KF erősítés</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Alapsávi erősítés</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenna</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>a SoapySDR %1 verziója nem támogatott (0.7, 0.8 vagy 0.9 szükséges)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: az NBMODES soha nem táplálja az antennát: vegye ki a bias-tee beállítást innen: «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>nincs használható mintavételi frekvencia</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>A SoapySDR nem nyitja meg: «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>A SoapySDR nem talál vevőt: ellenőrizze a kábelt, és hogy a hozzá való SoapySDR modul telepítve van-e</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: a(z) «%1» cím nem értelmezhető (példa: 192.168.1.20; üres = automatikus keresés)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>a(z) %1 címen lévő HPSDR vevő a 2-es protokollt használja: az NBMODES-nek az 1-es protokollos firmware kell</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>nem található HPSDR vevő a helyi hálózaton: ellenőrizze, be van-e kapcsolva, vagy írja be az IP-címét (a tűzfal blokkolhatja a keresést)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>egyetlen HPSDR vevő sem válaszol ezen a címen: %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 csak egy antennabemenettel rendelkezik: két polarizációhoz két bemenetes vevő kell (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>a(z) %1 címen lévő HPSDR vevőt már egy másik program használja (ha nincs ilyen, kapcsolja ki és be a vevőt)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 0 és %2 MHz között vesz: transzverternél írja be a helyi oszcillátorát</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA erősítés</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: a vevő visszatért.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: a(z) %1 címen lévő vevő már nem küld semmit (kikapcsolták, vagy a hálózati kábel?). Az NBMODES tovább próbálkozik.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>a(z) %1 sorozatszámú SDRplay vevő nem található (csatlakoztatva: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>két polarizációhoz RSPduo kell: ennek az SDRplay vevőnek csak egy tunere van</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>az RSPduo két csatornája nincs összehangolva: nyissa meg újra az SDR forrást</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>A antenna</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>B antenna</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>C antenna</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>KF erősítés csökkentése</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA erősítéscsökkentés fokozata (0 = legnagyobb erősítés)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Antennabemenet</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>két polarizációhoz 4 bemeneti csatornás hangkártya kell (I1 Q1 I2 Q2): «%1» nem fogadja el őket %2 Hz-en</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q hangkártya: a 3. és 4. csatornán nincs saját jel. Két polarizációhoz 4 valódi bemenet kell</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35578,8 +35874,8 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
         <translation>Transzverter-eltolás (RF − KF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP az SDR-ről…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP az SDR-ről…</translation>
     </message>
 </context>
 <context>
@@ -41695,8 +41991,8 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <translation>Lassú PC-n az utolsó ablakok kimaradnak: soha nem késleltetik a válaszát.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Eszközök › MAP65 / QMAP az SDR-ről…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Eszközök › MAP65 / QMAP / MSKMAP az SDR-ről…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41864,8 +42160,8 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
         <translation>I/Q WAV fájl</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 és QMAP az SDR-ről</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP az SDR-ről</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -42182,6 +42478,74 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
     <message>
         <source>Open MSKMAP</source>
         <translation>MSKMAP megnyitása</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>üres = az első talált</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 és Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (csak vétel)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Két antenna, polarizációnként egy</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Azonos órajelű, két bemenetes vevőkhöz: a MAP65 mindkét polarizációt dekódolja, a QMAP a megnyitáskor kiválasztottat. Módosítás után zárja be és nyissa meg újra a két programot</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Eszköz</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Sorozatszám</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 bites DLL: az NBMODES a saját nbm-extio64.exe programjával nyitja meg.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>A vevővel telepített %1 könyvtárat használja, ugyanolyan bitszámút, mint az NBMODES. Zárja be a többi programot, amely használja.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>A SoapySDR-t (például a PothosSDR-ből) és a vevő modulját használja. Az NBMODES csak vesz.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Ezek a vevők 61 MHz-ig érnek: ehhez a sávhoz írja be alább a transzverter oszcillátorát.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>1-es protokoll a helyi hálózaton. Az NBMODES csak vesz, és soha nem kapcsolja adásra az adót. Zárja be a többi programot, amely használja.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 a vevő teljes szélességében, nem csak a hívófrekvencián</translation>
     </message>
 </context>
 <context>

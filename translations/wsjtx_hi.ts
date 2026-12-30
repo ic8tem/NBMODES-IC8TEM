@@ -20076,8 +20076,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>इस स्टेशन पर neural network का सीखा हुआ मिटाकर अंतर्निर्मित weights से फिर शुरू करें?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDR से MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR से MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22823,6 +22823,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>LoTW options…</source>
         <translation>LoTW विकल्प…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>दूसरे रेडियो के लिए प्रोफ़ाइल…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>यह प्रोफ़ाइल केवल कॉलसाइन और लोकेटर बदलती है: रेडियो और ऑडियो वही रहते हैं।</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>प्रोफ़ाइल %1 में यही कॉलसाइन और लोकेटर पहले से है। दूसरे रेडियो के लिए «%2» दबाएँ।</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB पर RTL-SDR (फ़ाइल या DLL में सीरियल नंबर, खाली = पहला)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB पर Airspy R2 और Mini (फ़ाइल या DLL में सीरियल नंबर, खाली = पहला)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB पर Airspy HF+ (फ़ाइल या DLL में सीरियल नंबर, खाली = पहला)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB पर HackRF, केवल रिसीव (फ़ाइल या DLL में सीरियल नंबर, खाली = पहला)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF और अन्य; फ़ाइल या DLL में डिवाइस, जैसे driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR प्रोटोकॉल 1 (Hermes-Lite 2, ANAN, Red Pitaya; फ़ाइल या DLL में IP पता, खाली = स्वचालित खोज)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>यह आवृत्ति मान्य नहीं है</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES बंद हो रहा है</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES ट्रांसमिट कर रहा है या Enable Tx चालू है: पहले उसे बंद करें</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES अपने आप कॉल करने पर सेट है: पहले वह सुविधा बंद करें</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>NBMODES में चुने गए कॉन्टेस्ट के साथ MSK144 उपलब्ध नहीं है</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES अभी मोड नहीं बदल सकता</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>रेडियो ने आवृत्ति स्वीकार नहीं की</translation>
     </message>
 </context>
 <context>
@@ -29600,6 +29664,18 @@ The damaged file is kept as:
 खराब फ़ाइल यहाँ रखी गई है:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>नाम दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 इस नाम से पहले से खुला है: कोई दूसरा नाम चुनें।</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>नाम में \ / , : * ? &quot; &lt; &gt; | नहीं हो सकते और वह बिंदु पर समाप्त नहीं हो सकता।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33830,6 +33906,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q लौट आया।</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>यह %2-बिट NBMODES %1 का उपयोग नहीं कर सकता, क्योंकि वह दूसरे प्रकार के प्रोग्राम के लिए बना है: %2-बिट प्रति चाहिए (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 मिला पर काम नहीं करता (%2): इसे फिर से इंस्टॉल करें (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 नहीं मिला: यह रिसीवर के सॉफ़्टवेयर (%2) के साथ आता है और NBMODES में शामिल नहीं है</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR रिसीवर निकाल दिया गया है या रुक गया है: उसकी USB केबल जाँचें, फिर SDR स्रोत दोबारा खोलकर कोशिश करें</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>इस रिसीवर में केवल एक चैनल है: दो पोलराइज़ेशन के लिए एक ही क्लॉक पर दो इनपुट वाला रिसीवर चाहिए</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>कोई %1 जुड़ा नहीं है</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>रिसीवर «%1» जुड़ा नहीं है (मिले: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 नहीं खुलता (%2): इसे इस्तेमाल करने वाले दूसरे प्रोग्राम बंद करें</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>या Zadig प्रोग्राम से इसे WinUSB ड्राइवर दें</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>या इसके udev नियम इंस्टॉल करें, ताकि सामान्य उपयोगकर्ता इसे खोल सके</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: रिसीवर शुरू नहीं होता (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>रिसीवर %1 MHz पर ट्यून नहीं हो सकता</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>स्वचालित</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF इनपुट</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>स्वचालित (24 MHz से नीचे डायरेक्ट)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>ट्यूनर</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>डायरेक्ट, I शाखा</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>डायरेक्ट, Q शाखा</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>गेन</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>चालू</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>एटेन्यूएटर</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>प्रीएम्प्लीफ़ायर</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF गेन</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>बेसबैंड गेन</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>एंटीना</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR संस्करण %1 समर्थित नहीं है (0.7, 0.8 या 0.9 चाहिए)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES एंटीना को कभी बिजली नहीं देता: «%1» से bias-tee विकल्प हटाएँ</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>कोई उपयोग योग्य सैंपलिंग दर नहीं</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR «%1» नहीं खोल पाता: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR को कोई रिसीवर नहीं मिलता: केबल जाँचें, और यह कि उसका SoapySDR मॉड्यूल इंस्टॉल है</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: पता &quot;%1&quot; पढ़ा नहीं जा सकता (उदाहरण: 192.168.1.20; खाली = स्वचालित खोज)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>%1 पर HPSDR रिसीवर प्रोटोकॉल 2 इस्तेमाल करता है: NBMODES को प्रोटोकॉल 1 वाला firmware चाहिए</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>स्थानीय नेटवर्क पर कोई HPSDR रिसीवर नहीं मिला: जाँचें कि वह चालू है, या उसका IP पता लिखें (firewall खोज रोक सकता है)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>%1 पर कोई HPSDR रिसीवर उत्तर नहीं देता</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 में केवल एक एंटीना इनपुट है: दो पोलराइज़ेशन के लिए दो इनपुट वाला रिसीवर चाहिए (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>%1 पर HPSDR रिसीवर पहले से किसी दूसरे प्रोग्राम के उपयोग में है (अगर कोई नहीं है, तो रिसीवर बंद करके फिर चालू करें)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 0 से %2 MHz तक रिसीव करता है: ट्रांसवर्टर के साथ उसका लोकल ऑसिलेटर लिखें</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA गेन</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: रिसीवर वापस आ गया है।</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: %1 पर रिसीवर अब कुछ नहीं भेज रहा (बंद है, या नेटवर्क केबल?)। NBMODES कोशिश करता रहेगा।</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>सीरियल नंबर %1 वाला SDRplay रिसीवर नहीं मिला (जुड़े हुए: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>दो पोलराइज़ेशन के लिए RSPduo चाहिए: इस SDRplay रिसीवर में केवल एक ट्यूनर है</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo के दोनों चैनल संरेखित नहीं हैं: SDR स्रोत दोबारा खोलें</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>एंटीना A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>एंटीना B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>एंटीना C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>ट्यूनर 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>ट्यूनर 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF गेन में कमी</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA गेन कमी का चरण (0 = सबसे अधिक गेन)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>एंटीना इनपुट</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>दो पोलराइज़ेशन के लिए 4 इनपुट चैनल (I1 Q1 I2 Q2) वाला साउंड कार्ड चाहिए: &quot;%1&quot; %2 Hz पर उन्हें स्वीकार नहीं करता</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q साउंड कार्ड: चैनल 3 और 4 पर उनका अपना कोई सिग्नल नहीं है। दो पोलराइज़ेशन के लिए उसमें 4 असली इनपुट होने चाहिए</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35087,8 +35383,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>ट्रांसवर्टर ऑफ़सेट (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDR से MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR से MAP65 / QMAP / MSKMAP…</translation>
     </message>
 </context>
 <context>
@@ -38507,8 +38803,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>QMAP/MAP65 के लिए I/Q आउटपुट</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Tools › SDR से MAP65 / QMAP…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Tools › SDR से MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39575,8 +39871,8 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
         <translation>I/Q WAV फ़ाइल</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>SDR से MAP65 और QMAP</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>SDR से MAP65 / QMAP / MSKMAP</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39893,6 +40189,74 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
     <message>
         <source>Open MSKMAP</source>
         <translation>MSKMAP खोलें</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>खाली = पहला</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 और Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (केवल रिसीव)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>दो एंटीना, हर पोलराइज़ेशन के लिए एक</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>एक ही क्लॉक पर दो इनपुट वाले रिसीवरों के लिए: MAP65 दोनों पोलराइज़ेशन डिकोड करता है, QMAP खुलते समय चुना गया। इसे बदलने के बाद दोनों प्रोग्राम बंद करके फिर खोलें</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>डिवाइस</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>सीरियल नंबर</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-बिट DLL: NBMODES इसे अपने nbm-extio64.exe प्रोग्राम से खोलता है।</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>यह रिसीवर के साथ इंस्टॉल हुई %1 लाइब्रेरी का उपयोग करता है, NBMODES जितने ही बिट (32 या 64) में। इसे इस्तेमाल करने वाले दूसरे प्रोग्राम बंद करें।</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>यह SoapySDR (जैसे PothosSDR वाला) और आपके रिसीवर का मॉड्यूल इस्तेमाल करता है। NBMODES केवल रिसीव करता है।</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>ये रिसीवर 61 MHz तक पहुँचते हैं: इस बैंड के लिए नीचे ट्रांसवर्टर ऑसिलेटर लिखें।</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>स्थानीय नेटवर्क पर प्रोटोकॉल 1। NBMODES केवल रिसीव करता है और ट्रांसमीटर को कभी कुंजी नहीं देता। इसे इस्तेमाल करने वाले दूसरे प्रोग्राम बंद करें।</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 रिसीवर की पूरी चौड़ाई पर, केवल कॉलिंग आवृत्ति पर नहीं</translation>
     </message>
 </context>
 <context>

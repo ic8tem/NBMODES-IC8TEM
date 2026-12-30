@@ -144,7 +144,7 @@ namespace nbm
     if (!env_.map65Running) env_.map65Running = [] {return iqprograms::map65Running ();};
     if (!env_.portOwnedBy) env_.portOwnedBy = iqprograms::portOwnedBy;
     setObjectName (QStringLiteral ("nbmMap65Window"));
-    setWindowTitle (tr ("MAP65 and QMAP from the SDR"));
+    setWindowTitle (tr ("MAP65 / QMAP / MSKMAP from the SDR"));
     setWindowFlag (Qt::WindowContextHelpButtonHint, false);
     auto * all = new QVBoxLayout {this};
     auto const box = [this, all] (QString const& title) {

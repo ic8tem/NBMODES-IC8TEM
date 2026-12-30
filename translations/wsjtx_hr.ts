@@ -22448,8 +22448,8 @@ Stanice koje zovu vas, trenutačni DX, red čekanja Lova, automatsko pozivanje T
         <translation>Izračun aviona radi od 144 MHz naviše i ne na QO-100: na ovom opsegu nema prozora za slanje.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP iz SDR-a…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP iz SDR-a…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22955,6 +22955,70 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
     <message>
         <source>LoTW options…</source>
         <translation>Opcije LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil za drugi radio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Ovaj profil mijenja samo pozivni znak i lokator: radio i zvuk ostaju isti.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profil %1 već ima ovaj pozivni znak i ovaj lokator. Za drugi radio pritisnite «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR na USB-u (serijski broj u Datoteka ili DLL, prazno = prvi pronađeni)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 i Mini na USB-u (serijski broj u Datoteka ili DLL, prazno = prvi pronađeni)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ na USB-u (serijski broj u Datoteka ili DLL, prazno = prvi pronađeni)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF na USB-u, samo prijam (serijski broj u Datoteka ili DLL, prazno = prvi pronađeni)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF i drugi; uređaj u Datoteka ili DLL, npr. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protokol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP adresa u Datoteka ili DLL, prazno = automatsko traženje)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Ova frekvencija nije ispravna</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES se zatvara</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES odašilje ili ima uključeno Omogući TX: najprije to isključite</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES je postavljen da sam poziva: najprije to isključite</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 nije dostupan s natjecanjem odabranim u NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES sada ne može promijeniti način rada</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Radio nije prihvatio frekvenciju</translation>
     </message>
 </context>
 <context>
@@ -29970,6 +30034,18 @@ Oštećena datoteka sačuvana je kao:
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Ako ne vidite prozor već otvorene kopije, pričekajte minutu: možda se još pokreće. Ako se ništa ne pojavi, zatvorite ovu poruku, zatvorite proces %1 (nadzornik sustava ili kill -9 %1) i ponovno pokrenite %2.</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Unesite naziv.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 je već otvoren s ovim nazivom: odaberite drugi.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Naziv ne smije sadržavati \ / , : * ? &quot; &lt; &gt; | niti završavati točkom.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -34183,6 +34259,226 @@ Zasebno: idu samo u vlastitu ADIF datoteku, po jednu za svaku sesiju Multi Answe
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>ExtIO DLL prestao je raditi (pogreška 0x%1): ponovno otvorite SDR izvor za novi pokušaj</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 ne može koristiti ovaj %2-bitni NBMODES jer je napravljen za drugu vrstu programa: potrebna je %2-bitna inačica (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 je pronađen, ali ne radi (%2): ponovno ga instalirajte (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 nije pronađen: dolazi uz softver prijamnika (%2) i nije uključen u NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR prijamnik je iskopčan ili je stao: provjerite USB kabel, zatim ponovno otvorite SDR izvor i pokušajte opet</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>ovaj prijamnik ima samo jedan kanal: za dvije polarizacije potreban je prijamnik s dva ulaza na istom taktu</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>nijedan %1 nije spojen</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>prijamnik «%1» nije spojen (pronađeni: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 se ne otvara (%2): zatvorite druge programe koji ga koriste</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>ili mu programom Zadig dodijelite WinUSB upravljački program</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>ili instalirajte njegova udev pravila kako bi ga mogao otvoriti običan korisnik</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: prijamnik se ne pokreće (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>prijamnik se ne može ugoditi na %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatski</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF ulaz</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automatski (izravno ispod 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Izravno, grana I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Izravno, grana Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Pojačanje</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Isključeno</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Uključeno</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Atenuator</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Pretpojačalo</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>MF pojačanje</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Pojačanje u osnovnom pojasu</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antena</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>inačica %1 programa SoapySDR nije podržana (potrebna je 0.7, 0.8 ili 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES nikad ne napaja antenu: uklonite opciju bias-tee iz «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>nema upotrebljive frekvencije uzorkovanja</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR ne otvara «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR ne nalazi nijedan prijamnik: provjerite kabel i je li instaliran njegov SoapySDR modul</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: adresa «%1» ne može se pročitati (primjer: 192.168.1.20; prazno = automatsko traženje)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>HPSDR prijamnik na %1 koristi protokol 2: NBMODES treba firmware s protokolom 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>u lokalnoj mreži nije pronađen HPSDR prijamnik: provjerite je li uključen ili upišite njegovu IP adresu (vatrozid može blokirati traženje)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>nijedan HPSDR prijamnik ne odgovara na %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 ima samo jedan antenski ulaz: za dvije polarizacije potreban je prijamnik s dva (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>HPSDR prijamnik na %1 već koristi drugi program (ako takvog nema, isključite i uključite prijamnik)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 prima od 0 do %2 MHz: s transverterom upišite njegov lokalni oscilator</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA pojačanje</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: prijamnik se vratio.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: prijamnik na %1 više ništa ne šalje (isključen ili mrežni kabel?). NBMODES i dalje pokušava.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>SDRplay prijamnik serijskog broja %1 nije pronađen (spojeni: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>za dvije polarizacije potreban je RSPduo: ovaj SDRplay prijamnik ima samo jedan tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>dva kanala RSPduo-a nisu poravnana: ponovno otvorite SDR izvor</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antena A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antena B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antena C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Smanjenje MF pojačanja</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Korak smanjenja LNA pojačanja (0 = najveće pojačanje)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Antenski ulaz</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>za dvije polarizacije potrebna je zvučna kartica s 4 ulazna kanala (I1 Q1 I2 Q2): «%1» ih ne prihvaća na %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q zvučna kartica: na kanalima 3 i 4 nema vlastitog signala. Za dvije polarizacije mora imati 4 prava ulaza</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35438,8 +35734,8 @@ autor Costantino IC8TEM</translation>
         <translation>Pomak transvertera (RF − MF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP iz SDR-a…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP iz SDR-a…</translation>
     </message>
 </context>
 <context>
@@ -41558,8 +41854,8 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
         <translation>Na sporom računalu zadnji se prozori preskaču: nikada ne kasne vaš odgovor.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Alati › MAP65 / QMAP iz SDR-a…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Alati › MAP65 / QMAP / MSKMAP iz SDR-a…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41727,8 +42023,8 @@ Uvezi ga: njegovi QSO-i kopiraju se jednom u dnevnik NBMODES-a, bez duplikata.</
         <translation>I/Q WAV datoteka</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 i QMAP iz SDR-a</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP iz SDR-a</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -42045,6 +42341,74 @@ Uvezi ga: njegovi QSO-i kopiraju se jednom u dnevnik NBMODES-a, bez duplikata.</
     <message>
         <source>Open MSKMAP</source>
         <translation>Otvori MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>prazno = prvi pronađeni</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 i Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (samo prijam)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Dvije antene, po jedna za svaku polarizaciju</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Za prijamnike s dva ulaza na istom taktu: MAP65 dekodira obje polarizacije, QMAP onu odabranu pri otvaranju. Nakon promjene zatvorite i ponovno otvorite oba programa</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Uređaj</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Serijski broj</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-bitni DLL: NBMODES ga otvara svojim programom nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Koristi biblioteku %1 instaliranu s prijamnikom, s istim brojem bitova kao NBMODES. Zatvorite druge programe koji ga koriste.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Koristi SoapySDR (npr. iz PothosSDR-a) i modul vašeg prijamnika. NBMODES samo prima.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Ovi prijamnici dosežu 61 MHz: za ovaj opseg dolje upišite oscilator transvertera.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protokol 1 u lokalnoj mreži. NBMODES samo prima i nikada ne uključuje odašiljač. Zatvorite druge programe koji ga koriste.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 na cijeloj širini prijamnika, a ne samo na pozivnoj frekvenciji</translation>
     </message>
 </context>
 <context>

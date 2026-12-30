@@ -23077,8 +23077,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>飛機計算適用於 144 MHz 以上且非 QO-100：此波段沒有可發送的視窗。</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>由 SDR 開啟 MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>由 SDR 開啟 MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -23584,6 +23584,70 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>LoTW options…</source>
         <translation>LoTW 選項…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>用於另一部電台的設定檔…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>此設定檔只變更呼號與網格定位：電台和音訊維持不變。</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>設定檔 %1 已經使用此呼號與網格定位。若要用於另一部電台，請按「%2」。</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB 上的 RTL-SDR（在「檔案或 DLL」填序號，空白 = 第一個）</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB 上的 Airspy R2 與 Mini（在「檔案或 DLL」填序號，空白 = 第一個）</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB 上的 Airspy HF+（在「檔案或 DLL」填序號，空白 = 第一個）</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB 上的 HackRF，僅接收（在「檔案或 DLL」填序號，空白 = 第一個）</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR（Lime、Pluto、USRP、bladeRF 等；在「檔案或 DLL」填裝置，例如 driver=lime）</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR 協定 1（Hermes-Lite 2、ANAN、Red Pitaya；在「檔案或 DLL」填 IP 位址，空白 = 自動搜尋）</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>此頻率無效</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES 正在關閉</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES 正在發送或「啟用發送」已開啟：請先關閉</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES 已設為自動呼叫：請先關閉該功能</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>在 NBMODES 所選的競賽下無法使用 MSK144</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES 目前無法切換模式</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>電台未接受該頻率</translation>
     </message>
 </context>
 <context>
@@ -30699,6 +30763,18 @@ The damaged file is kept as:
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>若看不到已開啟那一份的視窗，請等一分鐘：它可能仍在啟動。若仍沒有任何畫面，請關閉此訊息，結束處理程序 %1（系統監視器，或 kill -9 %1），再重新啟動 %2。</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>請輸入名稱。</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>已有以此名稱執行中的 %1：請換一個名稱。</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>名稱不可包含 \ / , : * ? &quot; &lt; &gt; |，也不可以句點結尾。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -34910,6 +34986,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>ExtIO DLL 停止運作（錯誤 0x%1）：請重新開啟 SDR 來源重試</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>此 %2 位元 NBMODES 無法使用 %1，因為它是為另一類程式製作的：需要 %2 位元版本（%3）</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>已找到 %1，但無法運作（%2）：請重新安裝（%3）</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>找不到 %1：它隨接收機軟體提供（%2），NBMODES 未內含</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR 接收機已拔除或停止運作：請檢查 USB 線，然後重新開啟 SDR 來源再試一次</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>此接收機只有一個聲道：雙極化需要兩個輸入共用同一時脈的接收機</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>未連接 %1</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>接收機 «%1» 未連接（已找到：%2）</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 無法開啟（%2）：請關閉其他使用它的程式</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>或用 Zadig 程式為它安裝 WinUSB 驅動程式</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>或安裝它的 udev 規則，讓一般使用者可以開啟</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1：接收機無法啟動（%2）</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>接收機無法調諧到 %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF 輸入</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>自動（24 MHz 以下直接取樣）</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>調諧器</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>直接取樣，I 分支</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>直接取樣，Q 分支</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>增益</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>開啟</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>衰減器</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>前置放大器</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>中頻增益</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>基頻增益</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>天線</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>不支援 SoapySDR 版本 %1（需要 0.7、0.8 或 0.9）</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR：NBMODES 從不供電給天線：請從 «%1» 移除 bias-tee 選項</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>沒有可用的取樣率</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR 無法開啟 «%1»：%2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR 找不到接收機：請檢查纜線，以及是否已安裝對應的 SoapySDR 模組</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR：無法辨識位址 &quot;%1&quot;（範例：192.168.1.20；空白 = 自動搜尋）</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>位於 %1 的 HPSDR 接收機使用協定 2：NBMODES 需要協定 1 的韌體</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>區域網路上找不到 HPSDR 接收機：請確認已開機，或填入其 IP 位址（防火牆可能阻擋搜尋）</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>%1 沒有 HPSDR 接收機回應</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 只有一個天線輸入：雙極化需要有兩個輸入的接收機（ANAN-100D、200D、7000、8000、Red Pitaya）</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>位於 %1 的 HPSDR 接收機已被其他程式使用（若沒有，請將接收機關機後再開機）</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 的接收範圍為 0 到 %2 MHz：使用轉頻器時請填入其本地振盪頻率</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA 增益</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR：接收機已恢復。</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR：位於 %1 的接收機不再傳送資料（已關機，或網路線問題？）。NBMODES 會持續重試。</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>找不到序號 %1 的 SDRplay 接收機（已連接：%2）</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>雙極化需要 RSPduo：此 SDRplay 接收機只有一個調諧器</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo 的兩個聲道未對齊：請重新開啟 SDR 來源</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>天線 A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>天線 B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>天線 C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>調諧器 1，50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>調諧器 1，Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>中頻增益衰減</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA 增益衰減級數（0 = 增益最大）</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>天線輸入</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>雙極化需要具 4 個輸入聲道（I1 Q1 I2 Q2）的音效卡：&quot;%1&quot; 在 %2 Hz 下不支援</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q 音效卡：聲道 3 與 4 上沒有獨立訊號。雙極化必須有 4 個真正的輸入</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -36161,8 +36457,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>轉頻器偏移 (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>由 SDR 開啟 MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>由 SDR 開啟 MAP65 / QMAP / MSKMAP…</translation>
     </message>
 </context>
 <context>
@@ -42278,8 +42574,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>在較慢的電腦上會略過最後幾個視窗：絕不耽誤您的回應。</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › 工具 › 由 SDR 開啟 MAP65 / QMAP…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › 工具 › 由 SDR 開啟 MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -42447,8 +42743,8 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>I/Q WAV 檔</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>由 SDR 使用 MAP65 與 QMAP</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>由 SDR 開啟 MAP65 / QMAP / MSKMAP</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -42765,6 +43061,74 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Open MSKMAP</source>
         <translation>開啟 MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>空白 = 第一個</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 與 Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF（僅接收）</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>兩支天線，每個極化一支</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>適用於兩個輸入共用同一時脈的接收機：MAP65 解碼兩個極化，QMAP 解碼開啟時所選的那一個。變更後請關閉並重新開啟這兩個程式</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>裝置</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>序號</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 位元 DLL：NBMODES 以其 nbm-extio64.exe 程式開啟。</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>使用隨接收機安裝的 %1 函式庫，位元數與 NBMODES 相同（32 或 64 位元）。請關閉其他使用它的程式。</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>使用 SoapySDR（例如 PothosSDR 內附的）及您接收機的模組。NBMODES 只接收。</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>這些接收機最高到 61 MHz：此波段請在下方填入轉頻器振盪頻率。</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>區域網路上的協定 1。NBMODES 只接收，絕不控制發射機發送。請關閉其他使用它的程式。</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>在接收機的整個頻寬上解碼 MSK144，不只限呼叫頻率</translation>
     </message>
 </context>
 <context>

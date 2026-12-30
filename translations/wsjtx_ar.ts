@@ -20084,8 +20084,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>حذف ما تعلمته الشبكات العصبية في هذه المحطة والبدء من جديد بالأوزان المدمجة؟</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP من SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP من SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22835,6 +22835,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>LoTW options…</source>
         <translation>خيارات LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>ملف شخصي لراديو آخر…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>هذا الملف الشخصي يغيّر النداء والمحدد فقط: يبقى الراديو والصوت كما هما.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>الملف الشخصي %1 لديه بالفعل هذا النداء وهذا المحدد. لراديو آخر اضغط «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR على USB (الرقم التسلسلي في ملف أو DLL، فارغ = أول جهاز يُعثر عليه)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 وMini على USB (الرقم التسلسلي في ملف أو DLL، فارغ = أول جهاز يُعثر عليه)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+‎ على USB (الرقم التسلسلي في ملف أو DLL، فارغ = أول جهاز يُعثر عليه)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF على USB، استقبال فقط (الرقم التسلسلي في ملف أو DLL، فارغ = أول جهاز يُعثر عليه)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime وPluto وUSRP وbladeRF وغيرها؛ الجهاز في ملف أو DLL، مثلاً driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR البروتوكول 1 (Hermes-Lite 2 وANAN وRed Pitaya؛ عنوان IP في ملف أو DLL، فارغ = بحث تلقائي)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>هذا التردد غير صالح</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES قيد الإغلاق</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES يرسل أو أن تفعيل TX مشغّل: أوقفه أولاً</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES مضبوط على النداء من تلقاء نفسه: أوقف ذلك أولاً</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 غير متاح مع المسابقة المختارة في NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>لا يمكن لـ NBMODES تغيير النمط الآن</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>لم يقبل الراديو التردد</translation>
     </message>
 </context>
 <context>
@@ -29612,6 +29676,18 @@ The damaged file is kept as:
 يُحفظ الملف التالف باسم:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>أدخل اسماً.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 مفتوح بالفعل بهذا الاسم: اختر اسماً آخر.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>لا يمكن أن يحتوي الاسم على \ / , : * ? &quot; &lt; &gt; | ولا أن ينتهي بنقطة.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33846,6 +33922,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: عاد I/Q.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>لا يمكن لنسخة NBMODES هذه ذات %2 بت استخدام %1 لأنه صُنع لنوع آخر من البرامج: يلزم نسخة %2 بت (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>تم العثور على %1 لكنه لا يعمل (%2): ثبّته من جديد (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>لم يُعثر على %1: يأتي مع برامج المستقبل (%2) وهو غير مضمّن في NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>فُصل مستقبل SDR أو توقف: تحقق من كبل USB ثم أعد فتح مصدر SDR للمحاولة من جديد</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>لهذا المستقبل قناة واحدة فقط: يتطلب الاستقطابان مستقبلاً بمدخلين على الساعة نفسها</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>لا يوجد %1 متصل</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>المستقبل «%1» غير متصل (الموجود: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 لا يُفتح (%2): أغلق البرامج الأخرى التي تستخدمه</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>أو ثبّت له برنامج تشغيل WinUSB ببرنامج Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>أو ثبّت قواعد udev الخاصة به ليتمكن مستخدم عادي من فتحه</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: المستقبل لا يبدأ (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>لا يستطيع المستقبل التوليف على %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>مدخل HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>تلقائي (مباشر تحت 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>الموالف</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>مباشر، الفرع I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>مباشر، الفرع Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>الكسب</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>متوقف</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>المخمّد</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>المضخم الأولي</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>كسب IF</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>كسب النطاق الأساسي</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>الهوائي</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>إصدار SoapySDR ‏%1 غير مدعوم (يلزم 0.7 أو 0.8 أو 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: لا يغذّي NBMODES الهوائي أبداً: أزل خيار bias-tee من «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>لا يوجد معدل عينات صالح للاستخدام</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR لا يفتح «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>لا يجد SoapySDR أي مستقبل: تحقق من الكبل ومن تثبيت وحدة SoapySDR الخاصة به</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: تعذّرت قراءة العنوان &quot;%1&quot; (مثال: 192.168.1.20؛ فارغ = بحث تلقائي)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>مستقبل HPSDR على %1 يستخدم البروتوكول 2: يحتاج NBMODES إلى برنامج ثابت بالبروتوكول 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>لم يُعثر على أي مستقبل HPSDR على الشبكة المحلية: تحقق من أنه مشغّل، أو اكتب عنوان IP الخاص به (قد يحجب الجدار الناري البحث)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>لا يستجيب أي مستقبل HPSDR على %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>لـ %1 مدخل هوائي واحد فقط: يتطلب الاستقطابان مستقبلاً بمدخلين (ANAN-100D، 200D، 7000، 8000، Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>مستقبل HPSDR على %1 مستخدم بالفعل من برنامج آخر (إن لم يوجد أي برنامج، أطفئ المستقبل ثم شغّله)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 يستقبل من 0 إلى %2 MHz: مع المبدّل اكتب مذبذبه المحلي</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>كسب LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: عاد المستقبل.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: المستقبل على %1 لم يعد يرسل شيئاً (مطفأ، أم كبل الشبكة؟). يواصل NBMODES المحاولة.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>لم يُعثر على مستقبل SDRplay بالرقم التسلسلي %1 (المتصلة: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>يتطلب الاستقطابان RSPduo: لمستقبل SDRplay هذا موالف واحد فقط</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>قناتا RSPduo غير متحاذيتين: أعد فتح مصدر SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>الهوائي A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>الهوائي B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>الهوائي C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>الموالف 1، 50 أوم</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>الموالف 1، Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>تخفيض كسب IF</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>خطوة تخفيض كسب LNA (0 = أعلى كسب)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>مدخل الهوائي</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>يتطلب الاستقطابان بطاقة صوت بأربع قنوات إدخال (I1 Q1 I2 Q2): &quot;%1&quot; لا تقبلها عند %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>بطاقة صوت I/Q: لا توجد إشارة خاصة على القناتين 3 و4. للاستقطابين يجب أن يكون لها 4 مداخل حقيقية</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35111,8 +35407,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>إزاحة المبدّل (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP من SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP من SDR…</translation>
     </message>
 </context>
 <context>
@@ -38531,8 +38827,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>خرج I/Q لـ QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › الأدوات › MAP65 / QMAP من SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › الأدوات › MAP65 / QMAP / MSKMAP من SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39524,8 +39820,8 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
         <translation>ملف I/Q WAV</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 وQMAP من SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP من SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39842,6 +40138,74 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     <message>
         <source>Open MSKMAP</source>
         <translation>فتح MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>فارغ = أول جهاز يُعثر عليه</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 وMini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+‎</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (استقبال فقط)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>هوائيان، واحد لكل استقطاب</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>للمستقبلات ذات المدخلين على الساعة نفسها: يفك MAP65 ترميز الاستقطابين، ويفك QMAP الاستقطاب المختار عند فتحه. بعد تغييره أغلق البرنامجين ثم أعد فتحهما</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>الجهاز</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>الرقم التسلسلي</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>ملف DLL ‏64 بت: يفتحه NBMODES ببرنامجه nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>يستخدم المكتبة %1 المثبتة مع المستقبل، بعدد البتات نفسه في NBMODES. أغلق البرامج الأخرى التي تستخدمها.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>يستخدم SoapySDR (مثلاً من PothosSDR) ووحدة المستقبل الخاص بك. NBMODES يستقبل فقط.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>تصل هذه المستقبلات إلى 61 MHz: لهذا النطاق اكتب أدناه مذبذب المبدّل.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>البروتوكول 1 على الشبكة المحلية. NBMODES يستقبل فقط ولا يشغّل المرسل أبداً. أغلق البرامج الأخرى التي تستخدمه.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 على كامل عرض المستقبل، لا على تردد النداء فقط</translation>
     </message>
 </context>
 <context>

@@ -23481,8 +23481,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>航空機の計算は144 MHz以上で動作し、QO-100では動きません: このバンドでは送るウィンドウがありません。</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDRからMAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDRからMAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -23988,6 +23988,70 @@ NBMODESを再インストールしてください: パッケージをダウン�
     <message>
         <source>LoTW options…</source>
         <translation>LoTWオプション…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>別の無線機用のプロファイル…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>このプロファイルで変わるのはコールサインとグリッドロケーターだけです。無線機と音声の設定は同じままです。</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>プロファイル %1 にはすでにこのコールサインとグリッドロケーターがあります。別の無線機には「%2」を押してください。</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB の RTL-SDR (「ファイルまたは DLL」にシリアル番号、空欄 = 最初に見つかったもの)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB の Airspy R2 / Mini (「ファイルまたは DLL」にシリアル番号、空欄 = 最初に見つかったもの)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB の Airspy HF+ (「ファイルまたは DLL」にシリアル番号、空欄 = 最初に見つかったもの)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB の HackRF、受信専用 (「ファイルまたは DLL」にシリアル番号、空欄 = 最初に見つかったもの)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime、Pluto、USRP、bladeRF など。「ファイルまたは DLL」にデバイス指定、例: driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR プロトコル 1 (Hermes-Lite 2、ANAN、Red Pitaya。「ファイルまたは DLL」に IP アドレス、空欄 = 自動検索)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>この周波数は無効です</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES を終了しています</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES が送信中か、送信許可がオンです。先にオフにしてください</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES は自動で呼び出す設定になっています。先にその機能をオフにしてください</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>NBMODES で選択中のコンテストでは MSK144 は使えません</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES は今はモードを変更できません</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>無線機が周波数を受け付けませんでした</translation>
     </message>
 </context>
 <context>
@@ -31115,6 +31179,18 @@ The damaged file is kept as:
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>すでに開いているコピーのウィンドウが見えない場合は、1分待ってください: まだ起動中かもしれません。何も表示されなければ、このメッセージを閉じ、プロセス %1 を終了して (システムモニターまたは kill -9 %1) %2 をもう一度起動してください。</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>名前を入力してください。</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>この名前の %1 はすでに起動しています。別の名前を選んでください。</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>名前に \ / , : * ? &quot; &lt; &gt; | は使えません。また、末尾をドットにはできません。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -35326,6 +35402,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>ExtIO DLLが動作を停止しました (エラー 0x%1): SDRソースを開き直して再試行してください</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 はこの %2 ビット版 NBMODES では使えません。別の種類のプログラム用です。%2 ビット版が必要です (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 は見つかりましたが動作しません (%2)。インストールし直してください (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 が見つかりません。受信機のソフトウェア (%2) に付属するもので、NBMODES には含まれていません</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR 受信機が取り外されたか停止しました。USB ケーブルを確認して、SDR ソースを開き直してください</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>この受信機は 1 チャンネルしかありません。2 偏波には、同じクロックで動く 2 入力の受信機が必要です</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 が接続されていません</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>受信機 «%1» は接続されていません (検出: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 を開けません (%2)。使用中の他のプログラムを閉じてください</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>または Zadig で WinUSB ドライバーを割り当ててください</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>または udev ルールをインストールして、一般ユーザーでも開けるようにしてください</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: 受信機が起動しません (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>受信機は %1 MHz に同調できません</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF 入力</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>自動 (24 MHz 未満はダイレクト)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>チューナー</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>ダイレクト、I ブランチ</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>ダイレクト、Q ブランチ</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>ゲイン</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>アッテネーター</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>プリアンプ</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF ゲイン</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>ベースバンドゲイン</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>アンテナ</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR バージョン %1 には対応していません (0.7、0.8、0.9 のいずれかが必要)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES はアンテナに給電しません。«%1» から bias-tee のオプションを削除してください</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>使用できるサンプリングレートがありません</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR で «%1» を開けません: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR で受信機が見つかりません。ケーブルと、対応する SoapySDR モジュールがインストールされているかを確認してください</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: アドレス &quot;%1&quot; を読み取れません (例: 192.168.1.20、空欄 = 自動検索)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>%1 の HPSDR 受信機はプロトコル 2 を使っています。NBMODES にはプロトコル 1 のファームウェアが必要です</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>ローカルネットワークに HPSDR 受信機が見つかりません。電源を確認するか、IP アドレスを入力してください (ファイアウォールが検索を妨げる場合があります)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>%1 の HPSDR 受信機から応答がありません</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 のアンテナ入力は 1 つだけです。2 偏波には 2 入力の受信機が必要です (ANAN-100D、200D、7000、8000、Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>%1 の HPSDR 受信機は他のプログラムが使用中です (該当がなければ、受信機の電源を入れ直してください)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 の受信範囲は 0 ～ %2 MHz です。トランスバーター使用時は局部発振周波数を入力してください</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA ゲイン</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: 受信機が復帰しました。</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: %1 の受信機からデータが届かなくなりました (電源オフ、または LAN ケーブル?)。NBMODES は再試行を続けます。</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>シリアル番号 %1 の SDRplay 受信機が見つかりません (接続中: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>2 偏波には RSPduo が必要です。この SDRplay 受信機はチューナーが 1 つだけです</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo の 2 チャンネルがそろっていません。SDR ソースを開き直してください</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>アンテナ A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>アンテナ B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>アンテナ C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>チューナー 1、50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>チューナー 1、Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF ゲインリダクション</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA ゲインリダクションの段階 (0 = 最大ゲイン)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>アンテナ入力</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>2 偏波には 4 入力チャンネル (I1 Q1 I2 Q2) のサウンドカードが必要です。&quot;%1&quot; は %2 Hz で 4 チャンネルを受け付けません</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q サウンドカード: チャンネル 3 と 4 に独立した信号がありません。2 偏波には実際の 4 入力が必要です</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -36577,8 +36873,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>トランスバーターのオフセット (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDRからMAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDRからMAP65 / QMAP / MSKMAP…</translation>
     </message>
 </context>
 <context>
@@ -42694,8 +42990,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>遅いPCでは最後のウィンドウを省きます: 応答が遅れることはありません。</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › ツール › SDRからMAP65 / QMAP…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › ツール › SDRからMAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -42863,8 +43159,8 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>I/Q WAVファイル</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>SDRからMAP65とQMAP</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>SDRからMAP65 / QMAP / MSKMAP</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -43181,6 +43477,74 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Open MSKMAP</source>
         <translation>MSKMAPを開く</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>空欄 = 最初に見つかったもの</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 / Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (受信専用)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>偏波ごとに 1 本、計 2 本のアンテナ</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>同じクロックで動く 2 入力の受信機用です。MAP65 は両偏波を、QMAP は起動時に選んだ偏波をデコードします。変更後は両プログラムを閉じて開き直してください</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>デバイス</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>シリアル番号</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 ビット DLL: NBMODES は付属の nbm-extio64.exe で開きます。</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>受信機と一緒にインストールされた %1 ライブラリを使います (NBMODES と同じ 32/64 ビット版)。このライブラリを使う他のプログラムは閉じてください。</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>SoapySDR (例: PothosSDR 付属のもの) と受信機用モジュールを使います。NBMODES は受信のみです。</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>これらの受信機は 61 MHz までです。このバンドでは下にトランスバーターの局発周波数を入力してください。</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>ローカルネットワーク上のプロトコル 1 を使います。NBMODES は受信のみで、送信機をキーイングすることはありません。受信機を使う他のプログラムは閉じてください。</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>呼び出し周波数だけでなく、受信機の全帯域で MSK144 をデコード</translation>
     </message>
 </context>
 <context>

@@ -20076,8 +20076,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>Να διαγραφούν όσα έμαθαν τα νευρωνικά δίκτυα σε αυτόν τον σταθμό και να ξαναρχίσουν από τα ενσωματωμένα βάρη;</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP από το SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP από το SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22823,6 +22823,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>LoTW options…</source>
         <translation>Επιλογές LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Προφίλ για άλλο ραδιόφωνο…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Αυτό το προφίλ αλλάζει μόνο το σήμα κλήσης και το locator: το ραδιόφωνο και ο ήχος παραμένουν ίδια.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Το προφίλ %1 έχει ήδη αυτό το σήμα κλήσης και αυτό το locator. Για άλλο ραδιόφωνο πατήστε «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR σε USB (σειριακός αριθμός στο Αρχείο ή DLL, κενό = ο πρώτος που θα βρεθεί)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 και Mini σε USB (σειριακός αριθμός στο Αρχείο ή DLL, κενό = ο πρώτος που θα βρεθεί)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ σε USB (σειριακός αριθμός στο Αρχείο ή DLL, κενό = ο πρώτος που θα βρεθεί)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF σε USB, μόνο λήψη (σειριακός αριθμός στο Αρχείο ή DLL, κενό = ο πρώτος που θα βρεθεί)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF και άλλα· συσκευή στο Αρχείο ή DLL, π.χ. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR πρωτόκολλο 1 (Hermes-Lite 2, ANAN, Red Pitaya· διεύθυνση IP στο Αρχείο ή DLL, κενό = αυτόματη αναζήτηση)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Αυτή η συχνότητα δεν είναι έγκυρη</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>Το NBMODES κλείνει</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>Το NBMODES εκπέμπει ή έχει την Ενεργοποίηση TX ανοιχτή: απενεργοποιήστε την πρώτα</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>Το NBMODES είναι ρυθμισμένο να καλεί μόνο του: απενεργοποιήστε το πρώτα</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>Το MSK144 δεν είναι διαθέσιμο με τον διαγωνισμό που έχει επιλεγεί στο NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>Το NBMODES δεν μπορεί να αλλάξει λειτουργία τώρα</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Ο πομποδέκτης δεν δέχτηκε τη συχνότητα</translation>
     </message>
 </context>
 <context>
@@ -29600,6 +29664,18 @@ The damaged file is kept as:
 Το κατεστραμμένο αρχείο φυλάσσεται ως:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Εισαγάγετε ένα όνομα.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>Το %1 είναι ήδη ανοιχτό με αυτό το όνομα: διαλέξτε άλλο.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Το όνομα δεν μπορεί να περιέχει \ / , : * ? &quot; &lt; &gt; | ή να τελειώνει με τελεία.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33830,6 +33906,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: το I/Q επέστρεψε.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>Το %1 δεν μπορεί να χρησιμοποιηθεί από αυτό το NBMODES των %2 bit, γιατί φτιάχτηκε για άλλον τύπο προγράμματος: χρειάζεται αντίγραφο των %2 bit (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>Η %1 βρέθηκε αλλά δεν λειτουργεί (%2): εγκαταστήστε την ξανά (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>Η %1 δεν βρέθηκε: έρχεται με το λογισμικό του δέκτη (%2) και δεν περιλαμβάνεται στο NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>ο δέκτης SDR αποσυνδέθηκε ή σταμάτησε: ελέγξτε το καλώδιο USB και μετά ανοίξτε ξανά την πηγή SDR</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>αυτός ο δέκτης έχει μόνο ένα κανάλι: για δύο πολώσεις χρειάζεται δέκτης με δύο εισόδους στο ίδιο ρολόι</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>δεν υπάρχει συνδεδεμένο %1</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>ο δέκτης «%1» δεν είναι συνδεδεμένος (βρέθηκαν: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>Το %1 δεν ανοίγει (%2): κλείστε τα άλλα προγράμματα που το χρησιμοποιούν</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>ή δώστε του τον οδηγό WinUSB με το πρόγραμμα Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>ή εγκαταστήστε τους κανόνες udev του, ώστε να μπορεί να το ανοίξει ένας απλός χρήστης</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: ο δέκτης δεν ξεκινά (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>ο δέκτης δεν μπορεί να συντονιστεί στους %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Αυτόματο</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Είσοδος HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Αυτόματο (απευθείας κάτω από 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Δέκτης συντονισμού</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Απευθείας, κλάδος I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Απευθείας, κλάδος Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Ενίσχυση</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ανενεργό</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ενεργό</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Εξασθενητής</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Προενισχυτής</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Ενίσχυση IF</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Ενίσχυση βασικής ζώνης</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Κεραία</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>η έκδοση %1 του SoapySDR δεν υποστηρίζεται (χρειάζεται 0.7, 0.8 ή 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: το NBMODES δεν τροφοδοτεί ποτέ την κεραία: αφαιρέστε την επιλογή bias-tee από το «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>δεν υπάρχει χρησιμοποιήσιμος ρυθμός δειγματοληψίας</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>Το SoapySDR δεν ανοίγει το «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>Το SoapySDR δεν βρίσκει δέκτη: ελέγξτε το καλώδιο και ότι είναι εγκατεστημένη η αντίστοιχη μονάδα SoapySDR</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: δεν διαβάζεται η διεύθυνση &quot;%1&quot; (παράδειγμα: 192.168.1.20· κενό = αυτόματη αναζήτηση)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>ο δέκτης HPSDR στη διεύθυνση %1 χρησιμοποιεί το πρωτόκολλο 2: το NBMODES χρειάζεται firmware με πρωτόκολλο 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>δεν βρέθηκε δέκτης HPSDR στο τοπικό δίκτυο: ελέγξτε ότι είναι αναμμένος ή γράψτε τη διεύθυνση IP του (το τείχος προστασίας μπορεί να μπλοκάρει την αναζήτηση)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>κανένας δέκτης HPSDR δεν απαντά στη διεύθυνση %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>Το %1 έχει μόνο μία είσοδο κεραίας: για δύο πολώσεις χρειάζεται δέκτης με δύο (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>ο δέκτης HPSDR στη διεύθυνση %1 χρησιμοποιείται ήδη από άλλο πρόγραμμα (αν δεν υπάρχει κανένα, σβήστε και ανάψτε ξανά τον δέκτη)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>Το %1 λαμβάνει από 0 έως %2 MHz: με transverter γράψτε τον τοπικό του ταλαντωτή</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Ενίσχυση LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: ο δέκτης επέστρεψε.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: ο δέκτης στη διεύθυνση %1 δεν στέλνει πια τίποτα (σβηστός ή καλώδιο δικτύου;). Το NBMODES συνεχίζει να προσπαθεί.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>δεν βρέθηκε δέκτης SDRplay με σειριακό αριθμό %1 (συνδεδεμένοι: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>για δύο πολώσεις χρειάζεται RSPduo: αυτός ο δέκτης SDRplay έχει μόνο έναν δέκτη συντονισμού</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>τα δύο κανάλια του RSPduo δεν είναι ευθυγραμμισμένα: ανοίξτε ξανά την πηγή SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Κεραία A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Κεραία B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Κεραία C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Δέκτης συντονισμού 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Δέκτης συντονισμού 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Μείωση ενίσχυσης IF</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Βήμα μείωσης ενίσχυσης LNA (0 = μέγιστη ενίσχυση)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Είσοδος κεραίας</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>για δύο πολώσεις χρειάζεται κάρτα ήχου με 4 κανάλια εισόδου (I1 Q1 I2 Q2): η &quot;%1&quot; δεν τα δέχεται στα %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Κάρτα ήχου I/Q: τα κανάλια 3 και 4 δεν έχουν δικό τους σήμα. Για δύο πολώσεις πρέπει να έχει 4 πραγματικές εισόδους</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35087,8 +35383,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Offset transverter (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP από το SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP από το SDR…</translation>
     </message>
 </context>
 <context>
@@ -38507,8 +38803,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>Έξοδος I/Q για QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Εργαλεία › MAP65 / QMAP από το SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Εργαλεία › MAP65 / QMAP / MSKMAP από το SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39575,8 +39871,8 @@ Locator 4 χαρακτήρων = %G4   Locator 6 χαρακτήρων = %G6
         <translation>Αρχείο WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 και QMAP από το SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP από το SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39893,6 +40189,74 @@ Locator 4 χαρακτήρων = %G4   Locator 6 χαρακτήρων = %G6
     <message>
         <source>Open MSKMAP</source>
         <translation>Άνοιγμα MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>κενό = ο πρώτος που θα βρεθεί</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 και Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (μόνο λήψη)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Δύο κεραίες, μία για κάθε πόλωση</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Για δέκτες με δύο εισόδους στο ίδιο ρολόι: το MAP65 αποκωδικοποιεί και τις δύο πολώσεις, το QMAP αυτήν που επιλέχθηκε στο άνοιγμα. Μετά την αλλαγή κλείστε και ανοίξτε ξανά τα δύο προγράμματα</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Συσκευή</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Σειριακός αριθμός</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>DLL 64 bit: το NBMODES την ανοίγει με το δικό του πρόγραμμα nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Χρησιμοποιεί τη βιβλιοθήκη %1 που εγκαταστάθηκε με τον δέκτη, με τα ίδια bit με το NBMODES. Κλείστε τα άλλα προγράμματα που τη χρησιμοποιούν.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Χρησιμοποιεί το SoapySDR (για παράδειγμα από το PothosSDR) και τη μονάδα του δέκτη σας. Το NBMODES μόνο λαμβάνει.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Αυτοί οι δέκτες φτάνουν έως 61 MHz: για αυτήν τη ζώνη γράψτε παρακάτω τον ταλαντωτή του transverter.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Πρωτόκολλο 1 στο τοπικό δίκτυο. Το NBMODES μόνο λαμβάνει και δεν βάζει ποτέ τον πομπό σε εκπομπή. Κλείστε τα άλλα προγράμματα που τον χρησιμοποιούν.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 σε όλο το εύρος του δέκτη, όχι μόνο στη συχνότητα κλήσης</translation>
     </message>
 </context>
 <context>

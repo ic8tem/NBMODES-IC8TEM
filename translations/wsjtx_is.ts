@@ -20076,8 +20076,8 @@ Stöðvar sem kalla á þig, núverandi DX, veiðiröðin, sjálfvirka kallið �
         <translation>Eyða því sem tauganetin hafa lært á þessari stöð og byrja aftur frá innbyggðu vigtunum?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP frá SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP frá SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22823,6 +22823,70 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
     <message>
         <source>LoTW options…</source>
         <translation>LoTW-valkostir…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Snið fyrir aðra talstöð…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Þetta snið breytir aðeins kallmerkinu og staðsetningunni: talstöðin og hljóðið haldast óbreytt.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Sniðið %1 er þegar með þetta kallmerki og þessa staðsetningu. Fyrir aðra talstöð skaltu ýta á «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR á USB (raðnúmer í Skrá eða DLL, autt = sá fyrsti sem finnst)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 og Mini á USB (raðnúmer í Skrá eða DLL, autt = sá fyrsti sem finnst)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ á USB (raðnúmer í Skrá eða DLL, autt = sá fyrsti sem finnst)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF á USB, aðeins móttaka (raðnúmer í Skrá eða DLL, autt = sá fyrsti sem finnst)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF og fleiri; tæki í Skrá eða DLL, t.d. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR samskiptaregla 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP-vistfang í Skrá eða DLL, autt = sjálfvirk leit)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Þessi tíðni er ekki gild</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES er að lokast</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES er að senda eða Leyfa TX er á: slökktu á því fyrst</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES er stillt á að kalla sjálfkrafa: slökktu á því fyrst</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 er ekki í boði með keppninni sem er valin í NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES getur ekki skipt um mótunarhátt núna</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Talstöðin samþykkti ekki tíðnina</translation>
     </message>
 </context>
 <context>
@@ -29600,6 +29664,18 @@ The damaged file is kept as:
 Skemmda skráin er geymd sem:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Sláðu inn nafn.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 er þegar opið með þessu nafni: veldu annað.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Nafnið má ekki innihalda \ / , : * ? &quot; &lt; &gt; | eða enda á punkti.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33830,6 +33906,226 @@ Sér: þau fara aðeins í eigin ADIF skrá, ein fyrir hverja Multi Answer lotu 
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q er komið aftur.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>Þetta %2 bita NBMODES getur ekki notað %1 því það er gert fyrir annars konar forrit: það þarf %2 bita útgáfu (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 fannst en virkar ekki (%2): settu það upp aftur (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 fannst ekki: það fylgir hugbúnaði viðtækisins (%2) og er ekki innifalið í NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR viðtækið var tekið úr sambandi eða hefur stöðvast: athugaðu USB snúruna og opnaðu svo SDR uppsprettuna aftur</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>þetta viðtæki hefur aðeins eina rás: tvær skautanir þurfa viðtæki með tveimur inngöngum á sömu klukku</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>ekkert %1 tengt</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>viðtækið «%1» er ekki tengt (fundust: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 opnast ekki (%2): lokaðu hinum forritunum sem nota það</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>eða settu WinUSB rekilinn á það með forritinu Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>eða settu upp udev reglur þess, svo venjulegur notandi geti opnað það</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: viðtækið fer ekki í gang (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>viðtækið getur ekki stillt á %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Sjálfvirkt</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF inngangur</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Sjálfvirkt (beint undir 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Stillir</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Beint, I grein</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Beint, Q grein</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Mögnun</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Slökkt</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Á</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Deyfir</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Formagnari</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Millitíðnimögnun</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Mögnun í grunnbandi</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Loftnet</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR útgáfa %1 er ekki studd (þarf 0.7, 0.8 eða 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES veitir loftnetinu aldrei spennu: fjarlægðu bias-tee valkostinn úr «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>engin nothæf söfnunartíðni</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR opnar ekki «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR finnur ekkert viðtæki: athugaðu snúruna og að SoapySDR einingin fyrir það sé uppsett</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: ekki er hægt að lesa vistfangið &quot;%1&quot; (dæmi: 192.168.1.20; autt = sjálfvirk leit)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>HPSDR viðtækið á %1 notar samskiptareglu 2: NBMODES þarf fastbúnaðinn með samskiptareglu 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>ekkert HPSDR viðtæki fannst á staðarnetinu: athugaðu að kveikt sé á því eða skrifaðu IP-vistfang þess (eldveggurinn gæti lokað á leitina)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>ekkert HPSDR viðtæki svarar á %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 hefur aðeins einn loftnetsinngang: tvær skautanir þurfa viðtæki með tveimur (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>HPSDR viðtækið á %1 er þegar í notkun í öðru forriti (ef ekkert slíkt er til, slökktu á viðtækinu og kveiktu aftur)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 tekur á móti frá 0 upp í %2 MHz: með transverter skaltu skrifa sveifluvaka hans</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA mögnun</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: viðtækið er komið aftur.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: viðtækið á %1 sendir ekkert lengur (slökkt á því, eða netsnúran?). NBMODES heldur áfram að reyna.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>SDRplay viðtæki með raðnúmerið %1 fannst ekki (tengd: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>tvær skautanir þurfa RSPduo: þetta SDRplay viðtæki hefur aðeins einn stilli</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>rásirnar tvær í RSPduo eru ekki samstilltar: opnaðu SDR uppsprettuna aftur</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Loftnet A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Loftnet B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Loftnet C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Stillir 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Stillir 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Lækkun millitíðnimögnunar</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA lækkunarþrep (0 = mest mögnun)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Loftnetsinngangur</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>tvær skautanir þurfa hljóðkort með 4 inngangsrásum (I1 Q1 I2 Q2): &quot;%1&quot; samþykkir þær ekki á %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q hljóðkort: ekkert eigið merki á rásum 3 og 4. Fyrir tvær skautanir þarf það að hafa 4 raunverulega innganga</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35087,8 +35383,8 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <translation>Frávik transverters (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP frá SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP frá SDR…</translation>
     </message>
 </context>
 <context>
@@ -38507,8 +38803,8 @@ Breytingin er vistuð þegar þú ýtir á OK í Stillingum; Hætta við skilur 
         <translation>I/Q úttak fyrir QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Verkfæri › MAP65 / QMAP frá SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Verkfæri › MAP65 / QMAP / MSKMAP frá SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39575,8 +39871,8 @@ Aðskilnaðartala + mitt viðskeyti = %SO   Aðskilnaðartala + hans viðskeyti 
         <translation>I/Q WAV skrá</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 og QMAP frá SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP frá SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39893,6 +40189,74 @@ Aðskilnaðartala + mitt viðskeyti = %SO   Aðskilnaðartala + hans viðskeyti 
     <message>
         <source>Open MSKMAP</source>
         <translation>Opna MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>autt = sá fyrsti sem finnst</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 og Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (aðeins móttaka)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Tvö loftnet, eitt fyrir hvora skautun</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Fyrir viðtæki með tveimur inngöngum á sömu klukku: MAP65 afkóðar báðar skautanir, QMAP þá sem er valin þegar það opnast. Lokaðu forritunum tveimur og opnaðu aftur eftir breytingu</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Tæki</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Raðnúmer</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 bita DLL: NBMODES opnar það með forritinu sínu nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Notar safnið %1 sem var sett upp með viðtækinu, með sama bitafjölda og NBMODES. Lokaðu hinum forritunum sem nota það.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Notar SoapySDR (til dæmis úr PothosSDR) og einingu viðtækisins þíns. NBMODES tekur aðeins á móti.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Þessi viðtæki ná upp í 61 MHz: fyrir þetta band skaltu skrifa sveifluvaka transvertersins hér fyrir neðan.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Samskiptaregla 1 á staðarnetinu. NBMODES tekur aðeins á móti og setur sendinn aldrei í gang. Lokaðu hinum forritunum sem nota það.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 á allri breidd viðtækisins, ekki aðeins á kalltíðninni</translation>
     </message>
 </context>
 <context>

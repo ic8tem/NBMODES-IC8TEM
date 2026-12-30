@@ -19436,8 +19436,8 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <translation>Sorgente SDR in ricezione…</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP dall&apos;SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP dall&apos;SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -37418,8 +37418,8 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>File WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 e QMAP dall&apos;SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP dall&apos;SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -38342,8 +38342,8 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Offset del transverter (RF − FI)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP dall&apos;SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP dall&apos;SDR…</translation>
     </message>
 </context>
 <context>
@@ -44335,8 +44335,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>Uscita I/Q per QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Strumenti › MAP65 / QMAP dall'SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Strumenti › MAP65 / QMAP / MSKMAP dall'SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>

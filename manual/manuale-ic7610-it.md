@@ -20,7 +20,7 @@ La trasmissione resta sulla radio, come sempre.
 |---|---|---|
 | sentire molte frequenze insieme | *Strumenti › Ascolto a banda larga HF (SDR)…* | decodifiche FT8, FT4 e FT2 di più canali, mentre lavori sul tuo |
 | un secondo canale | *File › Sorgente SDR in ricezione…*, poi il blocco «Altro…» | un'altra frequenza decodificata accanto a quella della radio |
-| lavorare coi programmi EME | *Strumenti › MAP65 / QMAP dall'SDR…* | NBMODES passa loro l'I/Q (sopra i 50 MHz serve un transverter) |
+| lavorare coi programmi EME | *Strumenti › MAP65 / QMAP / MSKMAP dall'SDR…* | NBMODES passa loro l'I/Q (sopra i 50 MHz serve un transverter) |
 
 Per il normale FT8 su **una** frequenza non serve: basta l'audio della [USB 1]. La stessa antenna sente le stesse stazioni: nel
 registro di un tester, in 40 e 80 metri, le righe lette solo dall'I/Q erano al massimo l'1&nbsp;%. Sui **PC vecchi** (2 core, 4 GB) usa
@@ -143,4 +143,4 @@ La seconda strada non usa la DLL di Icom ma la `FTD3XX.dll` di FTDI, che deve av
 64 bit quella a 32 bit messa da Icom non basta. Su **Linux** e **macOS** è l'unica, e in **Sorgente** si chiama **IC-7610 diretto,
 porta I/Q [USB 2]**. Finora questa strada, e il passaggio automatico dall'una all'altra, sono stati provati solo con una radio finta. I dettagli sono nel manuale di
 NBMODES, capitolo **SDR e ascolto a banda larga**, paragrafo **Sorgenti SDR**; per **MAP65 e QMAP** vedi
-**MAP65 e QMAP dall'SDR**.
+**MAP65 / QMAP / MSKMAP dall'SDR**.

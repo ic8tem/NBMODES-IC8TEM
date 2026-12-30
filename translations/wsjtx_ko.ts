@@ -20074,8 +20074,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>이 국에서 신경망이 학습한 내용을 지우고 내장 가중치로 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDR에서 MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR에서 MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22820,6 +22820,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>LoTW options…</source>
         <translation>LoTW 옵션…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>다른 무전기용 프로필…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>이 프로필은 호출부호와 로케이터만 바꿉니다. 무전기와 오디오는 그대로입니다.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>프로필 %1에 이미 이 호출부호와 로케이터가 있습니다. 다른 무전기용이면 «%2»를 누르세요.</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB의 RTL-SDR (파일 또는 DLL에 일련번호, 비우면 = 첫 번째 장치)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB의 Airspy R2 및 Mini (파일 또는 DLL에 일련번호, 비우면 = 첫 번째 장치)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB의 Airspy HF+ (파일 또는 DLL에 일련번호, 비우면 = 첫 번째 장치)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB의 HackRF, 수신 전용 (파일 또는 DLL에 일련번호, 비우면 = 첫 번째 장치)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF 등; 파일 또는 DLL에 장치, 예: driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR 프로토콜 1 (Hermes-Lite 2, ANAN, Red Pitaya; 파일 또는 DLL에 IP 주소, 비우면 = 자동 검색)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>이 주파수는 올바르지 않습니다</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES를 종료하는 중입니다</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES가 송신 중이거나 Enable Tx가 켜져 있습니다. 먼저 끄세요</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES가 자동으로 호출하도록 설정되어 있습니다. 먼저 그 기능을 끄세요</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>NBMODES에서 선택한 콘테스트에서는 MSK144를 사용할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES는 지금 모드를 바꿀 수 없습니다</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>무전기가 주파수를 받아들이지 않았습니다</translation>
     </message>
 </context>
 <context>
@@ -29597,6 +29661,18 @@ The damaged file is kept as:
 손상된 파일은 다음에 보관됩니다:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>이름을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1이(가) 이미 이 이름으로 실행 중입니다. 다른 이름을 고르세요.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>이름에는 \ / , : * ? &quot; &lt; &gt; | 를 쓸 수 없고 마침표로 끝날 수 없습니다.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33826,6 +33902,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q가 돌아왔습니다.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1은(는) 다른 유형의 프로그램용이라 이 %2비트 NBMODES에서 쓸 수 없습니다. %2비트 버전이 필요합니다 (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1을(를) 찾았지만 작동하지 않습니다 (%2). 다시 설치하세요 (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1을(를) 찾을 수 없습니다. 수신기 소프트웨어(%2)에 함께 제공되며 NBMODES에는 포함되어 있지 않습니다</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR 수신기가 분리되었거나 멈췄습니다. USB 케이블을 확인한 다음 SDR 소스를 다시 여세요</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>이 수신기는 채널이 하나뿐입니다. 두 편파를 쓰려면 같은 클록으로 동작하는 입력 2개짜리 수신기가 필요합니다</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>연결된 %1이(가) 없습니다</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>수신기 «%1»이(가) 연결되어 있지 않습니다 (발견: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1을(를) 열 수 없습니다 (%2). 이 장치를 사용하는 다른 프로그램을 닫으세요</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>또는 Zadig 프로그램으로 WinUSB 드라이버를 설치하세요</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>또는 일반 사용자도 열 수 있도록 udev 규칙을 설치하세요</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: 수신기가 시작되지 않습니다 (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>수신기가 %1 MHz에 동조할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF 입력</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>자동 (24 MHz 미만은 직접 샘플링)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>튜너</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>직접, I 브랜치</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>직접, Q 브랜치</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>게인</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>끔</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>켬</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>감쇠기</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>프리앰프</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF 게인</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>베이스밴드 게인</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>안테나</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR 버전 %1은(는) 지원하지 않습니다 (0.7, 0.8 또는 0.9 필요)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES는 안테나에 전원을 공급하지 않습니다. «%1»에서 bias-tee 옵션을 지우세요</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>사용할 수 있는 샘플링 속도가 없습니다</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR이 «%1»을(를) 열지 못합니다: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR이 수신기를 찾지 못합니다. 케이블과 해당 SoapySDR 모듈 설치 여부를 확인하세요</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: 주소 &quot;%1&quot;을(를) 읽을 수 없습니다 (예: 192.168.1.20, 비우면 = 자동 검색)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>%1의 HPSDR 수신기는 프로토콜 2를 사용합니다. NBMODES에는 프로토콜 1 펌웨어가 필요합니다</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>로컬 네트워크에서 HPSDR 수신기를 찾지 못했습니다. 켜져 있는지 확인하거나 IP 주소를 입력하세요 (방화벽이 검색을 막을 수 있음)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>%1의 HPSDR 수신기가 응답하지 않습니다</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1은(는) 안테나 입력이 하나뿐입니다. 두 편파를 쓰려면 입력 2개짜리 수신기가 필요합니다 (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>%1의 HPSDR 수신기는 이미 다른 프로그램이 사용 중입니다 (그런 프로그램이 없으면 수신기를 껐다가 켜세요)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1의 수신 범위는 0~%2 MHz입니다. 트랜스버터를 쓰면 국부 발진 주파수를 입력하세요</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA 게인</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: 수신기가 다시 연결되었습니다.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: %1의 수신기가 더 이상 데이터를 보내지 않습니다 (전원 꺼짐 또는 네트워크 케이블?). NBMODES가 계속 다시 시도합니다.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>일련번호 %1인 SDRplay 수신기를 찾을 수 없습니다 (연결됨: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>두 편파에는 RSPduo가 필요합니다. 이 SDRplay 수신기는 튜너가 하나뿐입니다</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo의 두 채널이 정렬되어 있지 않습니다. SDR 소스를 다시 여세요</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>안테나 A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>안테나 B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>안테나 C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>튜너 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>튜너 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF 게인 감소</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA 게인 감소 단계 (0 = 최대 게인)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>안테나 입력</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>두 편파에는 입력 채널 4개(I1 Q1 I2 Q2)짜리 사운드 카드가 필요합니다. &quot;%1&quot;은(는) %2 Hz에서 이를 지원하지 않습니다</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q 사운드 카드: 채널 3과 4에 독립된 신호가 없습니다. 두 편파에는 실제 입력 4개가 있어야 합니다</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35081,8 +35377,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>트랜스버터 오프셋 (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDR에서 MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR에서 MAP65 / QMAP / MSKMAP…</translation>
     </message>
 </context>
 <context>
@@ -38501,8 +38797,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>QMAP/MAP65용 I/Q 출력</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › 도구 › SDR에서 MAP65 / QMAP…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › 도구 › SDR에서 MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39494,8 +39790,8 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
         <translation>I/Q WAV 파일</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>SDR의 MAP65 및 QMAP</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>SDR에서 MAP65 / QMAP / MSKMAP</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39812,6 +40108,74 @@ Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</so
     <message>
         <source>Open MSKMAP</source>
         <translation>MSKMAP 열기</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>비우면 = 첫 번째 장치</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 및 Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (수신 전용)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>편파마다 하나씩, 안테나 2개</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>같은 클록으로 동작하는 입력 2개짜리 수신기용입니다. MAP65는 두 편파를, QMAP은 열 때 선택한 편파를 디코드합니다. 바꾼 뒤에는 두 프로그램을 닫았다가 다시 여세요</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>장치</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>일련번호</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64비트 DLL: NBMODES가 nbm-extio64.exe 프로그램으로 엽니다.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>수신기와 함께 설치된 %1 라이브러리를 NBMODES와 같은 비트(32/64)로 사용합니다. 이를 사용하는 다른 프로그램은 닫으세요.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>SoapySDR(예: PothosSDR에 포함된 것)과 수신기 모듈을 사용합니다. NBMODES는 수신만 합니다.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>이 수신기들은 61 MHz까지만 수신합니다. 이 밴드에서는 아래에 트랜스버터 발진 주파수를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>로컬 네트워크의 프로토콜 1을 사용합니다. NBMODES는 수신만 하며 송신기를 절대 키잉하지 않습니다. 수신기를 사용하는 다른 프로그램은 닫으세요.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>호출 주파수뿐 아니라 수신기 전체 대역폭에서 MSK144 디코드</translation>
     </message>
 </context>
 <context>

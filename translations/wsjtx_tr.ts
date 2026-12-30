@@ -22439,8 +22439,8 @@ Sizi çağıran istasyonlar, geçerli DX, av kuyruğu, Wanted&apos;ın otomatik 
         <translation>Uçak hesabı 144 MHz ve üstünde çalışır, QO-100&apos;de çalışmaz: bu bantta gönderilecek pencere yok.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDR&apos;den MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR&apos;den MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22946,6 +22946,70 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     <message>
         <source>LoTW options…</source>
         <translation>LoTW seçenekleri…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Başka bir telsiz için profil…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Bu profil yalnızca çağrı işaretini ve lokatörü değiştirir: telsiz ve ses aynı kalır.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>%1 profilinde bu çağrı işareti ve bu lokatör zaten var. Başka bir telsiz için «%2» düğmesine basın.</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB&apos;de RTL-SDR (seri numarası Dosya veya DLL alanında, boş = bulunan ilki)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB&apos;de Airspy R2 ve Mini (seri numarası Dosya veya DLL alanında, boş = bulunan ilki)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB&apos;de Airspy HF+ (seri numarası Dosya veya DLL alanında, boş = bulunan ilki)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>USB&apos;de HackRF, yalnızca alış (seri numarası Dosya veya DLL alanında, boş = bulunan ilki)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF ve diğerleri; aygıt Dosya veya DLL alanında, örn. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protokol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP adresi Dosya veya DLL alanında, boş = otomatik arama)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Bu frekans geçerli değil</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES kapanıyor</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES yayın yapıyor ya da TX Etkinleştir açık: önce kapatın</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES kendiliğinden çağrı yapacak şekilde ayarlı: önce bunu kapatın</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>NBMODES&apos;te seçili yarışmayla MSK144 kullanılamaz</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES şu anda mod değiştiremez</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Telsiz frekansı kabul etmedi</translation>
     </message>
 </context>
 <context>
@@ -29948,6 +30012,18 @@ Bozuk dosya şu adla saklandı:
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Zaten açık kopyanın penceresini görmüyorsanız bir dakika bekleyin: hâlâ başlıyor olabilir. Bir şey görünmezse bu iletiyi kapatın, %1 işlemini kapatın (sistem izleyici veya kill -9 %1) ve %2&apos;yi yeniden başlatın.</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Bir ad girin.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 bu adla zaten açık: başka bir ad seçin.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Ad \ / , : * ? &quot; &lt; &gt; | içeremez ve nokta ile bitemez.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -34159,6 +34235,226 @@ Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>ExtIO DLL çalışmayı durdurdu (hata 0x%1): yeniden denemek için SDR kaynağını açın</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1, başka tür bir program için yapıldığından bu %2 bitlik NBMODES tarafından kullanılamaz: %2 bitlik bir kopyası gerekir (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 bulundu ama çalışmıyor (%2): yeniden kurun (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 bulunamadı: alıcının yazılımıyla gelir (%2) ve NBMODES&apos;e dahil değildir</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR alıcısı çıkarıldı ya da durdu: USB kablosunu kontrol edin, sonra yeniden denemek için SDR kaynağını tekrar açın</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>bu alıcıda yalnızca bir kanal var: iki polarizasyon için aynı saati kullanan iki girişli bir alıcı gerekir</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 bağlı değil</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>«%1» alıcısı bağlı değil (bulunanlar: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 açılmıyor (%2): onu kullanan diğer programları kapatın</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>ya da Zadig programıyla WinUSB sürücüsünü atayın</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>ya da normal bir kullanıcının açabilmesi için udev kurallarını kurun</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: alıcı başlamıyor (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>alıcı %1 MHz frekansına ayarlanamıyor</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Otomatik</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF girişi</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Otomatik (24 MHz altında doğrudan)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Doğrudan, I kolu</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Doğrudan, Q kolu</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Kazanç</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Zayıflatıcı</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Ön yükselteç</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF kazancı</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Temel bant kazancı</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Anten</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR %1 sürümü desteklenmiyor (0.7, 0.8 veya 0.9 gerekir)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES antene asla güç vermez: «%1» içinden bias-tee seçeneğini kaldırın</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>kullanılabilir örnekleme hızı yok</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR «%1» aygıtını açamıyor: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR hiç alıcı bulamıyor: kablosunu ve ilgili SoapySDR modülünün kurulu olduğunu kontrol edin</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: &quot;%1&quot; adresi okunamıyor (örnek: 192.168.1.20; boş = otomatik arama)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>%1 adresindeki HPSDR alıcısı protokol 2 kullanıyor: NBMODES için protokol 1 yazılımı (firmware) gerekir</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>yerel ağda hiç HPSDR alıcısı bulunamadı: açık olduğunu kontrol edin ya da IP adresini yazın (güvenlik duvarı aramayı engelliyor olabilir)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>%1 adresinde hiçbir HPSDR alıcısı yanıt vermiyor</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 yalnızca bir anten girişine sahip: iki polarizasyon için iki girişli bir alıcı gerekir (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>%1 adresindeki HPSDR alıcısı başka bir program tarafından kullanılıyor (hiçbiri yoksa alıcıyı kapatıp yeniden açın)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1, 0 ile %2 MHz arasını alır: transverter kullanıyorsanız yerel osilatör frekansını yazın</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA kazancı</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: alıcı geri geldi.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: %1 adresindeki alıcı artık hiçbir şey göndermiyor (kapalı mı, ağ kablosu mu?). NBMODES denemeye devam ediyor.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>%1 seri numaralı SDRplay alıcısı bulunamadı (bağlı olanlar: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>iki polarizasyon için RSPduo gerekir: bu SDRplay alıcısında yalnızca bir tuner var</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo&apos;nun iki kanalı hizalı değil: SDR kaynağını yeniden açın</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Anten A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Anten B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Anten C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF kazanç azaltma</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA kazanç azaltma adımı (0 = en yüksek kazanç)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Anten girişi</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>iki polarizasyon için 4 giriş kanallı (I1 Q1 I2 Q2) bir ses kartı gerekir: &quot;%1&quot; bunları %2 Hz&apos;de kabul etmiyor</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q ses kartı: 3. ve 4. kanallarda kendine ait bir sinyal yok. İki polarizasyon için 4 gerçek girişi olmalı</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35410,8 +35706,8 @@ Costantino IC8TEM tarafından</translation>
         <translation>Transverter ofseti (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>SDR&apos;den MAP65 / QMAP…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>SDR&apos;den MAP65 / QMAP / MSKMAP…</translation>
     </message>
 </context>
 <context>
@@ -41528,8 +41824,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>Yavaş PC&apos;de son pencereler atlanır: yanıtınızı asla geciktirmezler.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Araçlar › SDR&apos;den MAP65 / QMAP…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Araçlar › SDR&apos;den MAP65 / QMAP / MSKMAP…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41697,8 +41993,8 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>I/Q WAV dosyası</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>SDR&apos;den MAP65 ve QMAP</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>SDR&apos;den MAP65 / QMAP / MSKMAP</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -42015,6 +42311,74 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Open MSKMAP</source>
         <translation>MSKMAP&apos;i aç</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>boş = bulunan ilki</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 ve Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (yalnızca alış)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Her polarizasyon için birer tane, iki anten</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Aynı saati kullanan iki girişli alıcılar için: MAP65 her iki polarizasyonu, QMAP açılışta seçileni çözer. Değiştirdikten sonra iki programı da kapatıp yeniden açın</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Aygıt</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Seri numarası</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 bitlik DLL: NBMODES onu kendi nbm-extio64.exe programıyla açar.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Alıcıyla birlikte kurulan %1 kütüphanesini kullanır; NBMODES ile aynı bit sayısında olmalıdır. Onu kullanan diğer programları kapatın.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>SoapySDR&apos;ı (örneğin PothosSDR&apos;dan) ve alıcınızın modülünü kullanır. NBMODES yalnızca alır.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Bu alıcılar 61 MHz&apos;e kadar çıkar: bu bant için aşağıya transverter osilatörünü yazın.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Yerel ağda protokol 1. NBMODES yalnızca alır ve vericiyi asla yayına geçirmez. Onu kullanan diğer programları kapatın.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 yalnızca çağrı frekansında değil, alıcının tüm genişliğinde</translation>
     </message>
 </context>
 <context>

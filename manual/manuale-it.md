@@ -679,10 +679,10 @@ Vedi «Q65, FTOL multiplo (finestre strette)» e il resto del capitolo **EME**.
 
 NBMODES passa l'I/Q del tuo SDR a **MAP65** e **QMAP**, i due programmi di WSJT-X per l'EME a larga banda, senza
 bisogno di Linrad (voce 565, IC8TEM). Il ricevitore può essere un SDRplay, uno con la DLL ExtIO, un IC-7610 o una
-radio TCI. Si accende da **☰ › Strumenti › MAP65 / QMAP dall'SDR…**; da spento non consuma niente. Finora è stato provato
+radio TCI. Si accende da **☰ › Strumenti › MAP65 / QMAP / MSKMAP dall'SDR…**; da spento non consuma niente. Finora è stato provato
 senza una radio vera. QMAP adesso è in tutti gli installatori: prima c'era solo in quello per Windows a 64 bit (voce 706).
 
-Vedi «MAP65 e QMAP dall'SDR» nel capitolo **SDR e ascolto a banda larga**.
+Vedi «MAP65 / QMAP / MSKMAP dall'SDR» nel capitolo **SDR e ascolto a banda larga**.
 
 ## Mac e Linux
 
@@ -767,7 +767,7 @@ Vedi «Aggiornamenti automatici» nel capitolo **Strumenti di controllo**.
 Nessuno ha ancora provato con una radio vera: il cambio di stazione al volo in FT8, il log della Multi Answer, Q65 e
 JT65 in EME, l'IC-7610, una scheda audio USB staccata e riattaccata, la radio con la scheda audio dentro accesa dopo
 NBMODES, l'avviso di audio muto, i filtri in Frequenza RX e con il W&P, le righe col «?», le frequenze FT2 con un SDR,
-la radio TCI rimasta in trasmissione, MAP65 e QMAP dall'SDR. Chi li usa ci scriva com'è andata.
+la radio TCI rimasta in trasmissione, MAP65 / QMAP / MSKMAP dall'SDR. Chi li usa ci scriva com'è andata.
 
 ## Motore Decodium: Automatico, Sempre o Mai
 
@@ -5631,7 +5631,7 @@ Un SDR (ricevitore software) riceve un pezzo intero di banda, non un solo canale
 | **Ricezione dall'SDR** | l'SDR prende il posto della scheda audio; la TX resta sempre sulla radio | File › Sorgente SDR in ricezione… |
 | **Doppio ascolto** | radio e SDR ascoltano insieme, sulla stessa frequenza o su due frequenze diverse | File › Sorgente SDR in ricezione… e pannello «Altro…» del blocco di ascolto |
 | **Ascolto a banda larga HF** | decodifica molti canali FT8/FT4/FT2 insieme per scoprire dove lavorano i DX | Strumenti › Ascolto a banda larga HF (SDR)… |
-| **MAP65 e QMAP** | manda l'I/Q ai due programmi per l'EME a larga banda e li apre già pronti | Strumenti › MAP65 / QMAP dall'SDR… |
+| **MAP65 e QMAP** | manda l'I/Q ai due programmi per l'EME a larga banda e li apre già pronti | Strumenti › MAP65 / QMAP / MSKMAP dall'SDR… |
 
 Nessuna di queste funzioni trasmette: con l'SDR si riceve soltanto.
 
@@ -5851,7 +5851,7 @@ La trasmissione resta sulla radio, come sempre.
 |---|---|---|
 | sentire molte frequenze insieme | *Strumenti › Ascolto a banda larga HF (SDR)…* | decodifiche FT8, FT4 e FT2 di più canali, mentre lavori sul tuo |
 | un secondo canale | *File › Sorgente SDR in ricezione…*, poi il blocco «Altro…» | un'altra frequenza decodificata accanto a quella della radio |
-| lavorare coi programmi EME | *Strumenti › MAP65 / QMAP dall'SDR…* | NBMODES passa loro l'I/Q (sopra i 50 MHz serve un transverter) |
+| lavorare coi programmi EME | *Strumenti › MAP65 / QMAP / MSKMAP dall'SDR…* | NBMODES passa loro l'I/Q (sopra i 50 MHz serve un transverter) |
 
 Per il normale FT8 su **una** frequenza non serve: basta l'audio della [USB 1]. La stessa antenna sente le stesse stazioni: nel
 registro di un tester, in 40 e 80 metri, le righe lette solo dall'I/Q erano al massimo l'1&nbsp;%. Sui **PC vecchi** (2 core, 4 GB) usa
@@ -5974,7 +5974,7 @@ La seconda strada non usa la DLL di Icom ma la `FTD3XX.dll` di FTDI, che deve av
 64 bit quella a 32 bit messa da Icom non basta. Su **Linux** e **macOS** è l'unica, e in **Sorgente** si chiama **IC-7610 diretto,
 porta I/Q [USB 2]**. Finora questa strada, e il passaggio automatico dall'una all'altra, sono stati provati solo con una radio finta. I dettagli sono nel manuale di
 NBMODES, capitolo **SDR e ascolto a banda larga**, paragrafo **Sorgenti SDR**; per **MAP65 e QMAP** vedi
-**MAP65 e QMAP dall'SDR**.
+**MAP65 / QMAP / MSKMAP dall'SDR**.
 
 <!-- scheda ic7610: fine -->
 
@@ -6307,7 +6307,7 @@ Con due o tre modi ogni canale è decodificato in ciascuno: il carico si somma, 
 non sta al passo, la riga di stato dice «N periodi saltati: troppi canali per questo PC». Togli qualche canale, oppure
 passa da FT8+FT4 a un solo modo.
 
-## MAP65 e QMAP dall'SDR
+## MAP65 / QMAP / MSKMAP dall'SDR
 
 ### A cosa serve
 
@@ -6363,7 +6363,7 @@ si trova con *Tools › Find Delta Phi*.
 
 ### Dove si trova
 
-**Strumenti › MAP65 / QMAP dall'SDR…** Si apre anche dal pulsante **MAP65 / QMAP…** di *File › Sorgente SDR in
+**Strumenti › MAP65 / QMAP / MSKMAP dall'SDR…** Si apre anche dal pulsante **MAP65 / QMAP…** di *File › Sorgente SDR in
 ricezione…*. È tutto in una finestra: ricevitore, banda e i due pulsanti che aprono i programmi già pronti.
 
 Quello che scegli qui vale solo per MAP65 e QMAP: la ricezione normale di NBMODES resta com'è. NBMODES però apre un ricevitore
@@ -7960,7 +7960,7 @@ poteva prendere così com'è.
 | soglia del noise blanker | stessa finestra, «Noise blanker» … «soglia» |
 | colonna del modo, colori e avvisi della banda larga | **Strumenti › Ascolto a banda larga HF (SDR)…** |
 | server cluster DX, UDP e file delle decodifiche | stessa finestra, **«Invia agli altri programmi:»** (`widgets/NbmSpotFormat.hpp`, `widgets/NbmWideFeeds.hpp`) |
-| MAP65 e QMAP dall'SDR | **Strumenti › MAP65 / QMAP dall'SDR…** (`widgets/NbmMap65Window.cpp`, `Audio/NbmIqOut.hpp`) |
+| MAP65 / QMAP / MSKMAP dall'SDR | **Strumenti › MAP65 / QMAP / MSKMAP dall'SDR…** (`widgets/NbmMap65Window.cpp`, `Audio/NbmIqOut.hpp`) |
 | MSK144 sui canali della banda larga | frequenze della banda larga, per esempio «50.260 MSK144» (decoder di MSHV) |
 
 Anche la **voce 380** (13/12, TCI I/Q a 96 kHz) ha preso JTSkimmer come spunto: il secondo canale e i canali della

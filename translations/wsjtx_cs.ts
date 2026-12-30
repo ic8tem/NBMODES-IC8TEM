@@ -20078,8 +20078,8 @@ Ti, kdo volají vás, aktuální DX, fronta lovu, automatické volání Hledaný
         <translation>Smazat, co se neuronové sítě naučily na této stanici, a začít znovu od vestavěných vah?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP z SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP z SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22826,6 +22826,70 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
     <message>
         <source>LoTW options…</source>
         <translation>Možnosti LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil pro jiné rádio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Tento profil mění jen značku a lokátor: rádio a zvuk zůstávají stejné.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profil %1 už tuto značku a tento lokátor má. Pro jiné rádio stiskněte «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR na USB (sériové číslo v poli Soubor nebo DLL, prázdné = první nalezený)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 a Mini na USB (sériové číslo v poli Soubor nebo DLL, prázdné = první nalezený)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ na USB (sériové číslo v poli Soubor nebo DLL, prázdné = první nalezený)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF na USB, pouze příjem (sériové číslo v poli Soubor nebo DLL, prázdné = první nalezený)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF a další; zařízení v poli Soubor nebo DLL, např. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protokol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP adresa v poli Soubor nebo DLL, prázdné = automatické hledání)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Tato frekvence není platná</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES se zavírá</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES vysílá nebo má zapnuté Povolit Tx: nejprve ho vypněte</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES je nastaven, aby volal sám: nejprve tuto funkci vypněte</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 není se závodem zvoleným v NBMODES dostupný</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES teď nemůže změnit mód</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Rádio frekvenci nepřijalo</translation>
     </message>
 </context>
 <context>
@@ -29603,6 +29667,18 @@ The damaged file is kept as:
 Poškozený soubor je uložen jako:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Zadejte název.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 je pod tímto názvem už otevřen: zvolte jiný.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Název nesmí obsahovat \ / , : * ? &quot; &lt; &gt; | ani končit tečkou.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33834,6 +33910,226 @@ Samostatně: jdou jen do vlastního souboru ADIF, jeden na relaci Multi Answer (
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q je zpět.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 nelze v tomto %2bitovém NBMODES použít, protože je určen pro jiný typ programu: je potřeba %2bitová verze (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 byl nalezen, ale nefunguje (%2): nainstalujte ho znovu (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 nenalezen: dodává se se softwarem přijímače (%2) a není součástí NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>přijímač SDR byl odpojen nebo se zastavil: zkontrolujte jeho USB kabel a pak znovu otevřete zdroj SDR</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>tento přijímač má jen jeden kanál: pro dvě polarizace je potřeba přijímač se dvěma vstupy na stejných hodinách</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>žádný %1 není připojen</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>přijímač «%1» není připojen (nalezeno: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 nelze otevřít (%2): zavřete ostatní programy, které ho používají</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>nebo mu programem Zadig nainstalujte ovladač WinUSB</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>nebo nainstalujte jeho pravidla udev, aby ho mohl otevřít běžný uživatel</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: přijímač se nespustí (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>přijímač se nedokáže naladit na %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automaticky</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Vstup HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automaticky (přímo pod 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Přímo, větev I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Přímo, větev Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Zisk</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Vypnuto</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Zapnuto</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Útlumový článek</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Předzesilovač</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Zisk mf</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Zisk v základním pásmu</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Anténa</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>verze %1 SoapySDR není podporována (je potřeba 0.7, 0.8 nebo 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES anténu nikdy nenapájí: odstraňte volbu bias-tee z «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>žádná použitelná vzorkovací frekvence</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR neotevře «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR nenachází žádný přijímač: zkontrolujte kabel a zda je nainstalován jeho modul SoapySDR</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: adresu «%1» nelze přečíst (příklad: 192.168.1.20; prázdné = automatické hledání)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>přijímač HPSDR na %1 používá protokol 2: NBMODES potřebuje firmware s protokolem 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>v místní síti nebyl nalezen žádný přijímač HPSDR: zkontrolujte, zda je zapnutý, nebo zadejte jeho IP adresu (hledání může blokovat firewall)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>na %1 neodpovídá žádný přijímač HPSDR</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 má jen jeden anténní vstup: pro dvě polarizace je potřeba přijímač se dvěma (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>přijímač HPSDR na %1 už používá jiný program (pokud žádný není, přijímač vypněte a zapněte)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 přijímá od 0 do %2 MHz: s transvertorem zadejte jeho místní oscilátor</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Zisk LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: přijímač je zpět.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: přijímač na %1 už nic neposílá (vypnutý, nebo síťový kabel?). NBMODES to zkouší dál.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>přijímač SDRplay se sériovým číslem %1 nenalezen (připojeno: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>pro dvě polarizace je potřeba RSPduo: tento přijímač SDRplay má jen jeden tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>dva kanály RSPduo nejsou zarovnané: znovu otevřete zdroj SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Anténa A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Anténa B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Anténa C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Snížení zisku mf</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Stupeň snížení zisku LNA (0 = největší zisk)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Anténní vstup</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>pro dvě polarizace je potřeba zvuková karta se 4 vstupními kanály (I1 Q1 I2 Q2): «%1» je při %2 Hz nepřijímá</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Zvuková karta I/Q: na kanálech 3 a 4 není nic vlastního. Pro dvě polarizace musí mít 4 skutečné vstupy</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35093,8 +35389,8 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <translation>Offset transverteru (RF − MF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP z SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP z SDR…</translation>
     </message>
 </context>
 <context>
@@ -38513,8 +38809,8 @@ Změna se uloží po stisku OK v Nastavení; Zrušit ponechá vše, jak bylo.</t
         <translation>Výstup I/Q pro QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Nástroje › MAP65 / QMAP z SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Nástroje › MAP65 / QMAP / MSKMAP z SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39506,8 +39802,8 @@ Oddělovací číslice + můj sufix = %SO   Oddělovací číslice + jeho sufix 
         <translation>Soubor WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 a QMAP z SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP z SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39824,6 +40120,74 @@ Oddělovací číslice + můj sufix = %SO   Oddělovací číslice + jeho sufix 
     <message>
         <source>Open MSKMAP</source>
         <translation>Otevřít MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>prázdné = první nalezený</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 a Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (pouze příjem)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Dvě antény, jedna pro každou polarizaci</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Pro přijímače se dvěma vstupy na stejných hodinách: MAP65 dekóduje obě polarizace, QMAP tu zvolenou při otevření. Po změně oba programy zavřete a otevřete</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Zařízení</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Sériové číslo</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64bitová DLL: NBMODES ji otevírá svým programem nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Používá knihovnu %1 nainstalovanou s přijímačem, se stejným počtem bitů jako NBMODES. Zavřete ostatní programy, které ho používají.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Používá SoapySDR (například z PothosSDR) a modul vašeho přijímače. NBMODES pouze přijímá.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Tyto přijímače dosahují 61 MHz: pro toto pásmo zadejte níže oscilátor transvertoru.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protokol 1 v místní síti. NBMODES pouze přijímá a nikdy neklíčuje vysílač. Zavřete ostatní programy, které ho používají.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 v celé šířce přijímače, nejen na volací frekvenci</translation>
     </message>
 </context>
 <context>

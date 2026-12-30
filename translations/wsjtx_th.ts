@@ -20074,8 +20074,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>ลบสิ่งที่โครงข่ายประสาทเรียนที่สถานีนี้และเริ่มใหม่จาก weight ที่มากับโปรแกรมหรือไม่?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP จาก SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP จาก SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22820,6 +22820,70 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
     <message>
         <source>LoTW options…</source>
         <translation>ตัวเลือก LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>โปรไฟล์สำหรับวิทยุอีกเครื่อง…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>โปรไฟล์นี้เปลี่ยนเฉพาะสัญญาณเรียกขานและตัวระบุตำแหน่ง ส่วนวิทยุและเสียงยังเหมือนเดิม</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>โปรไฟล์ %1 มีสัญญาณเรียกขานและตัวระบุตำแหน่งนี้อยู่แล้ว สำหรับวิทยุอีกเครื่องให้กด «%2»</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR บน USB (หมายเลขซีเรียลใน ไฟล์หรือ DLL, ว่าง = ตัวแรก)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 และ Mini บน USB (หมายเลขซีเรียลใน ไฟล์หรือ DLL, ว่าง = ตัวแรก)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ บน USB (หมายเลขซีเรียลใน ไฟล์หรือ DLL, ว่าง = ตัวแรก)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF บน USB, รับอย่างเดียว (หมายเลขซีเรียลใน ไฟล์หรือ DLL, ว่าง = ตัวแรก)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF และอื่น ๆ; ระบุอุปกรณ์ใน ไฟล์หรือ DLL เช่น driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR โปรโตคอล 1 (Hermes-Lite 2, ANAN, Red Pitaya; ที่อยู่ IP ใน ไฟล์หรือ DLL, ว่าง = ค้นหาอัตโนมัติ)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>ความถี่นี้ไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES กำลังปิด</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES กำลังส่งหรือเปิด «เปิดใช้ TX» อยู่ ให้ปิดก่อน</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES ถูกตั้งให้เรียกเอง ให้ปิดฟังก์ชันนั้นก่อน</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>ใช้ MSK144 กับคอนเทสต์ที่เลือกใน NBMODES ไม่ได้</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>ขณะนี้ NBMODES เปลี่ยนโหมดไม่ได้</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>วิทยุไม่รับความถี่นี้</translation>
     </message>
 </context>
 <context>
@@ -29597,6 +29661,18 @@ The damaged file is kept as:
 ไฟล์ที่เสียเก็บไว้เป็น:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>ป้อนชื่อ</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 เปิดใช้ชื่อนี้อยู่แล้ว ให้เลือกชื่ออื่น</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>ชื่อห้ามมี \ / , : * ? &quot; &lt; &gt; | หรือลงท้ายด้วยจุด</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33826,6 +33902,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q กลับมาแล้ว</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>NBMODES %2 บิตนี้ใช้ %1 ไม่ได้ เพราะทำมาสำหรับโปรแกรมอีกประเภท ต้องใช้รุ่น %2 บิต (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>พบ %1 แต่ใช้งานไม่ได้ (%2) ให้ติดตั้งใหม่ (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>ไม่พบ %1: มาพร้อมซอฟต์แวร์ของเครื่องรับ (%2) และไม่ได้รวมอยู่ใน NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>เครื่องรับ SDR ถูกถอดออกหรือหยุดทำงาน ตรวจสาย USB แล้วเปิดแหล่ง SDR ใหม่เพื่อลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>เครื่องรับนี้มีช่องเดียว โพลาไรเซชันสองแบบต้องใช้เครื่องรับที่มีสองอินพุตบนสัญญาณนาฬิกาเดียวกัน</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>ไม่มี %1 เชื่อมต่ออยู่</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>เครื่องรับ «%1» ไม่ได้เชื่อมต่อ (ที่พบ: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>เปิด %1 ไม่ได้ (%2) ให้ปิดโปรแกรมอื่นที่ใช้อยู่</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>หรือติดตั้งไดรเวอร์ WinUSB ให้ด้วยโปรแกรม Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>หรือติดตั้งกฎ udev ของอุปกรณ์ เพื่อให้ผู้ใช้ทั่วไปเปิดได้</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: เครื่องรับไม่เริ่มทำงาน (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>เครื่องรับจูนไปที่ %1 MHz ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>อินพุต HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>อัตโนมัติ (ต่ำกว่า 24 MHz รับแบบตรง)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>จูนเนอร์</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>แบบตรง, สาขา I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>แบบตรง, สาขา Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>อัตราขยาย</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>ตัวลดทอน</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>ปรีแอมป์</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>อัตราขยาย IF</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>อัตราขยายเบสแบนด์</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>สายอากาศ</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>ไม่รองรับ SoapySDR รุ่น %1 (ต้องใช้ 0.7, 0.8 หรือ 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES ไม่จ่ายไฟให้สายอากาศ ให้ลบตัวเลือก bias-tee ออกจาก «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>ไม่มีอัตราสุ่มตัวอย่างที่ใช้ได้</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR เปิด «%1» ไม่ได้: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR ไม่พบเครื่องรับ ตรวจสายและตรวจว่าติดตั้งโมดูล SoapySDR ของเครื่องรับแล้ว</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: อ่านที่อยู่ &quot;%1&quot; ไม่ได้ (ตัวอย่าง: 192.168.1.20; ว่าง = ค้นหาอัตโนมัติ)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>เครื่องรับ HPSDR ที่ %1 ใช้โปรโตคอล 2 แต่ NBMODES ต้องใช้ firmware โปรโตคอล 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>ไม่พบเครื่องรับ HPSDR ในเครือข่ายภายใน ตรวจว่าเปิดเครื่องอยู่ หรือป้อนที่อยู่ IP (ไฟร์วอลล์อาจบล็อกการค้นหา)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>ไม่มีเครื่องรับ HPSDR ตอบที่ %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 มีอินพุตสายอากาศเดียว โพลาไรเซชันสองแบบต้องใช้เครื่องรับที่มีสองอินพุต (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>เครื่องรับ HPSDR ที่ %1 ถูกโปรแกรมอื่นใช้อยู่ (ถ้าไม่มี ให้ปิดแล้วเปิดเครื่องรับใหม่)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 รับได้ตั้งแต่ 0 ถึง %2 MHz ถ้าใช้ทรานส์เวอร์เตอร์ให้ป้อนความถี่ local oscillator ของมัน</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>อัตราขยาย LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: เครื่องรับกลับมาแล้ว</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: เครื่องรับที่ %1 ไม่ส่งข้อมูลมาแล้ว (ปิดเครื่อง หรือสายเครือข่าย?) NBMODES จะลองต่อไป</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>ไม่พบเครื่องรับ SDRplay หมายเลขซีเรียล %1 (ที่เชื่อมต่อ: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>โพลาไรเซชันสองแบบต้องใช้ RSPduo เครื่องรับ SDRplay นี้มีจูนเนอร์เดียว</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>สองช่องของ RSPduo ไม่ตรงกัน ให้เปิดแหล่ง SDR ใหม่</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>สายอากาศ A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>สายอากาศ B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>สายอากาศ C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>จูนเนอร์ 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>จูนเนอร์ 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>การลดอัตราขยาย IF</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>ขั้นการลดอัตราขยาย LNA (0 = ขยายมากสุด)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>อินพุตสายอากาศ</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>โพลาไรเซชันสองแบบต้องใช้การ์ดเสียงที่มีช่องอินพุต 4 ช่อง (I1 Q1 I2 Q2): &quot;%1&quot; ไม่รองรับที่ %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>การ์ดเสียง I/Q: ช่อง 3 และ 4 ไม่มีสัญญาณของตัวเอง สำหรับโพลาไรเซชันสองแบบต้องมีอินพุตจริง 4 ช่อง</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35081,8 +35377,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>ออฟเซ็ต Transverter (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP จาก SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP จาก SDR…</translation>
     </message>
 </context>
 <context>
@@ -38501,8 +38797,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>เอาต์พุต I/Q สำหรับ QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › เครื่องมือ › MAP65 / QMAP จาก SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › เครื่องมือ › MAP65 / QMAP / MSKMAP จาก SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39569,8 +39865,8 @@ QRG สุ่ม = %QRG   เลขลำดับ = %N
         <translation>ไฟล์ WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 และ QMAP จาก SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP จาก SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39887,6 +40183,74 @@ QRG สุ่ม = %QRG   เลขลำดับ = %N
     <message>
         <source>Open MSKMAP</source>
         <translation>เปิด MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>ว่าง = ตัวแรก</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 และ Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (รับอย่างเดียว)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>สายอากาศสองต้น ต้นละหนึ่งโพลาไรเซชัน</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>สำหรับเครื่องรับที่มีสองอินพุตบนสัญญาณนาฬิกาเดียวกัน: MAP65 ถอดรหัสทั้งสองโพลาไรเซชัน ส่วน QMAP ถอดแบบที่เลือกตอนเปิด หลังเปลี่ยนแล้วให้ปิดและเปิดทั้งสองโปรแกรมใหม่</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>อุปกรณ์</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>หมายเลขซีเรียล</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>DLL 64 บิต: NBMODES เปิดด้วยโปรแกรม nbm-extio64.exe ของตัวเอง</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>ใช้ไลบรารี %1 ที่ติดตั้งมากับเครื่องรับ โดยเป็นจำนวนบิตเดียวกับ NBMODES (32 หรือ 64) ให้ปิดโปรแกรมอื่นที่ใช้อยู่</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>ใช้ SoapySDR (เช่น จาก PothosSDR) และโมดูลของเครื่องรับคุณ NBMODES รับอย่างเดียว</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>เครื่องรับเหล่านี้รับได้ถึง 61 MHz สำหรับแบนด์นี้ให้ป้อนความถี่ออสซิลเลเตอร์ของทรานส์เวอร์เตอร์ด้านล่าง</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>โปรโตคอล 1 บนเครือข่ายภายใน NBMODES รับอย่างเดียวและไม่สั่งเครื่องส่งให้ส่งเลย ให้ปิดโปรแกรมอื่นที่ใช้อยู่</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 ตลอดความกว้างของเครื่องรับ ไม่ใช่เฉพาะความถี่เรียก</translation>
     </message>
 </context>
 <context>

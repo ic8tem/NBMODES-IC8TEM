@@ -22445,8 +22445,8 @@ Sind kutsuvad jaamad, praegune DX, jahi järjekord, soovitute automaatne kutsumi
         <translation>Lennukite arvutus töötab alates 144 MHz ja mitte QO-100 peal: sellel sagedusalal pole aknaid, mida saata.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP SDR-ist…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP SDR-ist…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22952,6 +22952,70 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
     <message>
         <source>LoTW options…</source>
         <translation>LoTW valikud…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profiil teise raadiojaama jaoks…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>See profiil muudab ainult kutsungit ja lokaatorit: raadio ja heli jäävad samaks.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profiilil %1 on juba see kutsung ja see lokaator. Teise raadiojaama jaoks vajuta «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR USB kaudu (seerianumber väljal Fail või DLL, tühi = esimene leitud)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 ja Mini USB kaudu (seerianumber väljal Fail või DLL, tühi = esimene leitud)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ USB kaudu (seerianumber väljal Fail või DLL, tühi = esimene leitud)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF USB kaudu, ainult vastuvõtt (seerianumber väljal Fail või DLL, tühi = esimene leitud)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF jt; seade väljal Fail või DLL, nt driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protokoll 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP-aadress väljal Fail või DLL, tühi = automaatne otsing)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>See sagedus pole kehtiv</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES sulgub</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES saadab või on Luba Tx sees: lülita see enne välja</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES on seatud ise kutsuma: lülita see enne välja</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 pole NBMODESis valitud võistlusega saadaval</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES ei saa praegu režiimi vahetada</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Raadiojaam ei võtnud sagedust vastu</translation>
     </message>
 </context>
 <context>
@@ -29979,6 +30043,18 @@ Kahjustatud fail on säilitatud nimega:
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Kui sa ei näe juba avatud koopia akent, oota minut: see võib alles käivituda. Kui midagi ei ilmu, sulge see teade, sulge protsess %1 (süsteemimonitor või kill -9 %1) ja käivita %2 uuesti.</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Sisesta nimi.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 on selle nimega juba avatud: vali teine.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Nimi ei tohi sisaldada märke \ / , : * ? &quot; &lt; &gt; | ega lõppeda punktiga.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -34191,6 +34267,226 @@ Eraldi: need lähevad ainult oma ADIF-faili, üks iga Multi Answeri seansi kohta
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>ExtIO DLL lakkas töötamast (viga 0x%1): uuesti proovimiseks ava SDR-allikas uuesti</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 ei sobi selle %2-bitise NBMODESi jaoks, sest see on tehtud teist tüüpi programmile: vaja on %2-bitist koopiat (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 leiti, kuid see ei tööta (%2): paigalda see uuesti (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 ei leitud: see tuleb koos vastuvõtja tarkvaraga (%2) ega kuulu NBMODESi</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR-vastuvõtja eemaldati või see on seiskunud: kontrolli USB-kaablit ja ava seejärel SDR allikas uuesti</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>sellel vastuvõtjal on ainult üks kanal: kahe polarisatsiooni jaoks on vaja kahe sama taktiga sisendiga vastuvõtjat</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 pole ühendatud</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>vastuvõtja «%1» pole ühendatud (leitud: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 ei avane (%2): sulge teised programmid, mis seda kasutavad</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>või paigalda sellele programmiga Zadig WinUSB draiver</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>või paigalda selle udev-reeglid, et tavakasutaja saaks seda avada</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: vastuvõtja ei käivitu (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>vastuvõtja ei saa häälestuda sagedusele %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automaatne</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF-sisend</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automaatne (alla 24 MHz otse)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Otse, I-haru</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Otse, Q-haru</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Võimendus</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Väljas</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Sees</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Sumbuti</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Eelvõimendi</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF-võimendus</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Põhiriba võimendus</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenn</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR versiooni %1 ei toetata (vaja on 0.7, 0.8 või 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES ei anna antennile kunagi toidet: eemalda bias-tee valik väljalt «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>sobivat diskreetimissagedust pole</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR ei ava «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR ei leia vastuvõtjat: kontrolli kaablit ja seda, et vastav SoapySDR moodul on paigaldatud</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: aadressi &quot;%1&quot; ei õnnestu lugeda (näide: 192.168.1.20; tühi = automaatne otsing)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>HPSDR-vastuvõtja aadressil %1 kasutab protokolli 2: NBMODES vajab protokoll 1 püsivara</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>kohtvõrgust ei leitud ühtegi HPSDR-vastuvõtjat: kontrolli, et see on sisse lülitatud, või kirjuta selle IP-aadress (tulemüür võib otsingu blokeerida)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>ükski HPSDR-vastuvõtja ei vasta aadressil %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 on ainult ühe antennisisendiga: kahe polarisatsiooni jaoks on vaja kahe sisendiga vastuvõtjat (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>HPSDR-vastuvõtjat aadressil %1 kasutab juba teine programm (kui sellist pole, lülita vastuvõtja välja ja uuesti sisse)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 võtab vastu 0 kuni %2 MHz: transverteriga kirjuta selle kohaliku ostsillaatori sagedus</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA võimendus</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: vastuvõtja on tagasi.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: vastuvõtja aadressil %1 ei saada enam midagi (välja lülitatud või võrgukaabel?). NBMODES proovib edasi.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>SDRplay vastuvõtjat seerianumbriga %1 ei leitud (ühendatud: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>kahe polarisatsiooni jaoks on vaja RSPduo-d: sellel SDRplay vastuvõtjal on ainult üks tuuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo kaks kanalit pole joondatud: ava SDR allikas uuesti</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antenn A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antenn B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antenn C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuuner 1, 50 oomi</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF-võimenduse vähendamine</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA võimenduse vähendamise aste (0 = suurim võimendus)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Antennisisend</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>kahe polarisatsiooni jaoks on vaja 4 sisendkanaliga helikaarti (I1 Q1 I2 Q2): &quot;%1&quot; ei võta neid sagedusel %2 Hz vastu</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q helikaart: kanalitel 3 ja 4 pole oma signaali. Kahe polarisatsiooni jaoks peab sel olema 4 päris sisendit</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35444,8 +35740,8 @@ autor Costantino IC8TEM</translation>
         <translation>Transverteri nihe (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP SDR-ist…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP SDR-ist…</translation>
     </message>
 </context>
 <context>
@@ -41563,8 +41859,8 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>Aeglasel arvutil jäetakse viimased aknad vahele: need ei viivita kunagi sinu vastust.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Tööriistad › MAP65 / QMAP SDR-ist…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Tööriistad › MAP65 / QMAP / MSKMAP SDR-ist…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41732,8 +42028,8 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
         <translation>I/Q WAV-fail</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 ja QMAP SDR-ist</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP SDR-ist</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -42050,6 +42346,74 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
     <message>
         <source>Open MSKMAP</source>
         <translation>Ava MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>tühi = esimene leitud</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 ja Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (ainult vastuvõtt)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Kaks antenni, üks kummagi polarisatsiooni jaoks</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Kahe sama taktiga sisendiga vastuvõtjatele: MAP65 dekodeerib mõlemad polarisatsioonid, QMAP selle, mis oli avamisel valitud. Pärast muutmist sulge ja ava mõlemad programmid uuesti</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Seade</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Seerianumber</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-bitine DLL: NBMODES avab selle oma programmiga nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Kasutab koos vastuvõtjaga paigaldatud teeki %1, mille bitisus on sama mis NBMODESil. Sulge teised programmid, mis seda kasutavad.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Kasutab SoapySDR-i (näiteks PothosSDR-ist) ja sinu vastuvõtja moodulit. NBMODES ainult võtab vastu.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Need vastuvõtjad ulatuvad 61 MHz-ni: selle sagedusala jaoks kirjuta allpool transverteri ostsillaatori sagedus.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protokoll 1 kohtvõrgus. NBMODES ainult võtab vastu ega lülita saatjat kunagi saatele. Sulge teised programmid, mis seda kasutavad.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 kogu vastuvõtja ribalaiuses, mitte ainult kutsesagedusel</translation>
     </message>
 </context>
 <context>

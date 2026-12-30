@@ -22320,8 +22320,8 @@ Stacijas, kas sauc jūs, pašreizējais DX, medību rinda, meklēto automātisk�
         <translation>Lidmašīnu aprēķins darbojas no 144 MHz un augstāk, nevis uz QO-100: šajā joslā nav logu, ko sūtīt.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP no SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP no SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22827,6 +22827,70 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>LoTW options…</source>
         <translation>LoTW opcijas…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profils citam radio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Šis profils maina tikai izsaukuma signālu un lokatoru: radio un audio paliek tie paši.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profilā %1 jau ir šis izsaukuma signāls un šis lokators. Citam radio nospiediet «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR ar USB (sērijas numurs laukā Fails vai DLL, tukšs = pirmais atrastais)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 un Mini ar USB (sērijas numurs laukā Fails vai DLL, tukšs = pirmais atrastais)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ ar USB (sērijas numurs laukā Fails vai DLL, tukšs = pirmais atrastais)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF ar USB, tikai uztveršana (sērijas numurs laukā Fails vai DLL, tukšs = pirmais atrastais)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF un citi; ierīce laukā Fails vai DLL, piem., driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR 1. protokols (Hermes-Lite 2, ANAN, Red Pitaya; IP adrese laukā Fails vai DLL, tukšs = automātiska meklēšana)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Šī frekvence nav derīga</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES tiek aizvērts</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES raida vai ir ieslēgts Iespējot Tx: vispirms to izslēdziet</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES ir iestatīts saukt pats: vispirms to izslēdziet</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 nav pieejams ar NBMODES izvēlētajām sacensībām</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES tagad nevar mainīt režīmu</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Radio nepieņēma frekvenci</translation>
     </message>
 </context>
 <context>
@@ -29667,6 +29731,18 @@ Bojātais fails ir saglabāts kā:
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Ja neredzat jau atvērtās kopijas logu, pagaidiet minūti: varbūt tā vēl startējas. Ja nekas neparādās, aizveriet šo ziņojumu, aizveriet procesu %1 (sistēmas monitors vai kill -9 %1) un palaidiet %2 vēlreiz.</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Ievadiet nosaukumu.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 ar šo nosaukumu jau ir atvērts: izvēlieties citu.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Nosaukumā nedrīkst būt \ / , : * ? &quot; &lt; &gt; | un tas nedrīkst beigties ar punktu.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33880,6 +33956,226 @@ Atsevišķi: tie nonāk tikai savā ADIF failā, viens katrai Multi Answer sesij
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>ExtIO DLL pārstāja darboties (kļūda 0x%1): atveriet SDR avotu vēlreiz, lai mēģinātu no jauna</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 nevar izmantot ar šo %2 bitu NBMODES, jo tas veidots cita veida programmai: vajadzīga %2 bitu kopija (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 tika atrasta, bet tā nedarbojas (%2): instalējiet to vēlreiz (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 nav atrasta: tā nāk kopā ar uztvērēja programmatūru (%2) un nav iekļauta NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR uztvērējs tika atvienots vai apstājās: pārbaudiet USB kabeli un pēc tam atveriet SDR avotu no jauna</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>šim uztvērējam ir tikai viens kanāls: divām polarizācijām vajag uztvērēju ar divām ieejām uz viena takts ģeneratora</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 nav pievienots</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>uztvērējs «%1» nav pievienots (atrasti: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 neatveras (%2): aizveriet citas programmas, kas to izmanto</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>vai piešķiriet tam WinUSB draiveri ar programmu Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>vai instalējiet tā udev noteikumus, lai to varētu atvērt parasts lietotājs</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: uztvērējs nestartējas (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>uztvērēju nevar noskaņot uz %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automātisks</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF ieeja</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automātisks (zem 24 MHz tiešais)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tjūneris</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Tiešais, I zars</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Tiešais, Q zars</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Pastiprinājums</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Izslēgts</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ieslēgts</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Atenuators</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Priekšpastiprinātājs</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>IF pastiprinājums</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Pamatjoslas pastiprinājums</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antena</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR versija %1 netiek atbalstīta (vajag 0.7, 0.8 vai 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES nekad nebaro antenu: noņemiet bias-tee opciju no «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>nav izmantojama diskretizācijas frekvence</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR neatver «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR neatrod nevienu uztvērēju: pārbaudiet kabeli un to, vai ir instalēts atbilstošais SoapySDR modulis</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: nevar nolasīt adresi &quot;%1&quot; (piemērs: 192.168.1.20; tukšs = automātiska meklēšana)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>HPSDR uztvērējs adresē %1 izmanto 2. protokolu: NBMODES vajag aparātprogrammatūru ar 1. protokolu</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>lokālajā tīklā nav atrasts neviens HPSDR uztvērējs: pārbaudiet, vai tas ir ieslēgts, vai ierakstiet tā IP adresi (ugunsmūris var bloķēt meklēšanu)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>neviens HPSDR uztvērējs neatbild adresē %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 ir tikai viena antenas ieeja: divām polarizācijām vajag uztvērēju ar divām (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>HPSDR uztvērēju adresē %1 jau izmanto cita programma (ja tādas nav, izslēdziet un atkal ieslēdziet uztvērēju)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 uztver no 0 līdz %2 MHz: ar transverteru ierakstiet tā lokālo oscilatoru</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA pastiprinājums</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: uztvērējs ir atpakaļ.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: uztvērējs adresē %1 vairs neko nesūta (izslēgts vai tīkla kabelis?). NBMODES turpina mēģināt.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>SDRplay uztvērējs ar sērijas numuru %1 nav atrasts (pievienoti: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>divām polarizācijām vajag RSPduo: šim SDRplay uztvērējam ir tikai viens tjūneris</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>RSPduo abi kanāli nav salāgoti: atveriet SDR avotu no jauna</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antena A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antena B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antena C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tjūneris 1, 50 omi</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tjūneris 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>IF pastiprinājuma samazinājums</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA pastiprinājuma samazināšanas solis (0 = lielākais pastiprinājums)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Antenas ieeja</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>divām polarizācijām vajag skaņas karti ar 4 ieejas kanāliem (I1 Q1 I2 Q2): &quot;%1&quot; tos nepieņem pie %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q skaņas karte: 3. un 4. kanālā nav sava signāla. Divām polarizācijām tai jābūt 4 īstām ieejām</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35135,8 +35431,8 @@ no Costantino IC8TEM</translation>
         <translation>Transvertera nobīde (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP no SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP no SDR…</translation>
     </message>
 </context>
 <context>
@@ -41255,8 +41551,8 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>Lēnā datorā pēdējie logi tiek izlaisti: tie nekad neaizkavē jūsu atbildi.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Rīki › MAP65 / QMAP no SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Rīki › MAP65 / QMAP / MSKMAP no SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41424,8 +41720,8 @@ Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikāti
         <translation>I/Q WAV fails</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 un QMAP no SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP no SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -41742,6 +42038,74 @@ Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikāti
     <message>
         <source>Open MSKMAP</source>
         <translation>Atvērt MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>tukšs = pirmais atrastais</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 un Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (tikai uztveršana)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Divas antenas, pa vienai katrai polarizācijai</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Uztvērējiem ar divām ieejām uz viena takts ģeneratora: MAP65 dekodē abas polarizācijas, QMAP — atvēršanas brīdī izvēlēto. Pēc maiņas aizveriet un atkal atveriet abas programmas</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Ierīce</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Sērijas numurs</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64 bitu DLL: NBMODES to atver ar savu programmu nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Izmanto bibliotēku %1, kas instalēta kopā ar uztvērēju, ar tādu pašu bitu skaitu kā NBMODES. Aizveriet citas programmas, kas to izmanto.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Izmanto SoapySDR (piemēram, no PothosSDR) un jūsu uztvērēja moduli. NBMODES tikai uztver.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Šie uztvērēji sniedzas līdz 61 MHz: šim diapazonam zemāk ierakstiet transvertera oscilatoru.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>1. protokols lokālajā tīklā. NBMODES tikai uztver un nekad neieslēdz raidītāju raidīšanā. Aizveriet citas programmas, kas to izmanto.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 visā uztvērēja joslas platumā, ne tikai izsaukuma frekvencē</translation>
     </message>
 </context>
 <context>

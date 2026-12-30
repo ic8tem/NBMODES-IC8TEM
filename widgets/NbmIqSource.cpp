@@ -637,7 +637,7 @@ namespace nbm
           {
             // la sua I/Q e' centrata dov'e' la radio, e lo sa solo chi le parla col CAT: senza, spot sulla frequenza sbagliata
             ok = false;
-            needs_->setText (tr ("The IC-7610 works from NBMODES, which reads its frequency: Tools › MAP65 / QMAP from the SDR."));
+            needs_->setText (tr ("The IC-7610 works from NBMODES, which reads its frequency: Tools › MAP65 / QMAP / MSKMAP from the SDR."));
           }
         else
           needs_->setText (iqneeds::check (backend_, device_->text (), ifHz, rate_->currentData ().toInt () / 2.0 - 46000.0,
@@ -659,7 +659,7 @@ namespace nbm
       }
     QString hint;
     if (!antennas_->isEnabled ())
-      hint = !fixed_.isEmpty () ? tr ("NBMODES is sending one channel. For two antennas choose them in NBMODES, Tools › MAP65 / QMAP from the SDR.")
+      hint = !fixed_.isEmpty () ? tr ("NBMODES is sending one channel. For two antennas choose them in NBMODES, Tools › MAP65 / QMAP / MSKMAP from the SDR.")
         : tr ("This receiver has one input. Two antennas need two inputs on the same clock: RSPduo, SoapySDR with two channels, HPSDR with two converters, a 4-channel sound card, or Linrad.");
     else if (pair)
       hint = tr ("MAP65 finds the polarization of every station by itself. If the two cables have different lengths use Find Delta Phi in the Tools menu.");

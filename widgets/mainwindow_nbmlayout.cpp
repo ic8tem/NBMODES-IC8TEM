@@ -6003,7 +6003,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»)
   {
-    auto * act = new QAction {tr ("MAP65 / QMAP from the SDR…"), this};
+    auto * act = new QAction {tr ("MAP65 / QMAP / MSKMAP from the SDR…"), this};
     act->setObjectName (QStringLiteral ("nbmActMap65Qmap"));
     connect (act, &QAction::triggered, this, [this] {nbmShowMap65Window ();});
     ui->menuTools->addAction (act);

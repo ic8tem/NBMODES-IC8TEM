@@ -20078,8 +20078,8 @@ Stațiile care te cheamă, DX-ul curent, coada de vânătoare, apelul automat al
         <translation>Ștergi ce au învățat rețelele neuronale la această stație și pornești din nou de la ponderile integrate?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP din SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP din SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22826,6 +22826,70 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
     <message>
         <source>LoTW options…</source>
         <translation>Opțiuni LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil pentru alt radio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Acest profil schimbă doar indicativul și locatorul: radioul și audio rămân aceleași.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profilul %1 are deja acest indicativ și acest locator. Pentru alt radio apasă «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR pe USB (număr de serie în Fișier sau DLL, gol = primul găsit)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 și Mini pe USB (număr de serie în Fișier sau DLL, gol = primul găsit)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ pe USB (număr de serie în Fișier sau DLL, gol = primul găsit)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF pe USB, doar recepție (număr de serie în Fișier sau DLL, gol = primul găsit)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF și altele; dispozitivul în Fișier sau DLL, ex. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; adresa IP în Fișier sau DLL, gol = căutare automată)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Această frecvență nu este validă</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES se închide</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES transmite sau are Activează Tx pornit: oprește-l mai întâi</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES este setat să apeleze singur: oprește mai întâi această funcție</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 nu este disponibil cu concursul ales în NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES nu poate schimba modul acum</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Radioul nu a acceptat frecvența</translation>
     </message>
 </context>
 <context>
@@ -29603,6 +29667,18 @@ The damaged file is kept as:
 Fișierul deteriorat este păstrat ca:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Introdu un nume.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 este deja deschis cu acest nume: alege altul.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Numele nu poate conține \ / , : * ? &quot; &lt; &gt; | și nu se poate termina cu un punct.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33834,6 +33910,226 @@ Separat: merg doar într-un fișier ADIF propriu, unul pe sesiune Multi Answer (
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q a revenit.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 nu poate fi folosit de acest NBMODES pe %2 biți, deoarece a fost făcut pentru alt tip de program: este necesară o copie pe %2 biți (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 a fost găsit, dar nu funcționează (%2): instalează-l din nou (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 nu a fost găsit: vine cu programul receptorului (%2) și nu este inclus în NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>receptorul SDR a fost deconectat sau s-a oprit: verifică cablul USB, apoi redeschide sursa SDR ca să încerci din nou</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>acest receptor are un singur canal: pentru două polarizări trebuie un receptor cu două intrări pe același ceas</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>niciun %1 conectat</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>receptorul «%1» nu este conectat (găsite: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 nu se deschide (%2): închide celelalte programe care îl folosesc</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>sau instalează-i driverul WinUSB cu programul Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>sau instalează regulile udev, ca să îl poată deschide un utilizator obișnuit</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: receptorul nu pornește (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>receptorul nu se poate acorda pe %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automat</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Intrare HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automat (direct sub 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Direct, ramura I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Direct, ramura Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Amplificare</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Oprit</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activ</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Atenuator</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Preamplificator</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Amplificare FI</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Amplificare în banda de bază</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenă</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>versiunea %1 de SoapySDR nu este suportată (trebuie 0.7, 0.8 sau 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES nu alimentează niciodată antena: scoate opțiunea bias-tee din «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>nicio rată de eșantionare utilizabilă</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR nu deschide «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR nu găsește niciun receptor: verifică cablul și dacă modulul SoapySDR pentru el este instalat</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: adresa «%1» nu poate fi citită (exemplu: 192.168.1.20; gol = căutare automată)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>receptorul HPSDR de la %1 folosește protocolul 2: NBMODES are nevoie de firmware-ul cu protocolul 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>niciun receptor HPSDR găsit în rețeaua locală: verifică dacă este pornit sau scrie adresa lui IP (firewallul poate bloca căutarea)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>niciun receptor HPSDR nu răspunde la %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 are o singură intrare de antenă: pentru două polarizări trebuie un receptor cu două (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>receptorul HPSDR de la %1 este deja folosit de alt program (dacă nu există niciunul, oprește și repornește receptorul)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 recepționează de la 0 la %2 MHz: cu un transverter scrie oscilatorul lui local</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Amplificare LNA</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: receptorul a revenit.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: receptorul de la %1 nu mai trimite nimic (oprit sau cablul de rețea?). NBMODES continuă să încerce.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>receptorul SDRplay cu numărul de serie %1 nu a fost găsit (conectate: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>pentru două polarizări trebuie un RSPduo: acest receptor SDRplay are un singur tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>cele două canale ale RSPduo nu sunt aliniate: redeschide sursa SDR</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antena A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antena B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antena C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Reducerea amplificării FI</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Treapta de reducere a amplificării LNA (0 = amplificare maximă)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Intrare de antenă</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>pentru două polarizări trebuie o placă de sunet cu 4 canale de intrare (I1 Q1 I2 Q2): «%1» nu le acceptă la %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Placă de sunet I/Q: niciun semnal propriu pe canalele 3 și 4. Pentru două polarizări trebuie să aibă 4 intrări reale</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35093,8 +35389,8 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <translation>Decalaj transverter (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP din SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP din SDR…</translation>
     </message>
 </context>
 <context>
@@ -38513,8 +38809,8 @@ Schimbarea se salvează când apeși OK în Setări; Anulează lasă totul cum e
         <translation>Ieșire I/Q pentru QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Instrumente › MAP65 / QMAP din SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Instrumente › MAP65 / QMAP / MSKMAP din SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39581,8 +39877,8 @@ Cifră de separare + sufixul meu = %SO   cifră de separare + sufixul lui = %SH<
         <translation>Fișier WAV I/Q</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 și QMAP din SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP din SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39899,6 +40195,74 @@ Cifră de separare + sufixul meu = %SO   cifră de separare + sufixul lui = %SH<
     <message>
         <source>Open MSKMAP</source>
         <translation>Deschide MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>gol = primul găsit</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 și Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (doar recepție)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Două antene, câte una pentru fiecare polarizare</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Pentru receptoare cu două intrări pe același ceas: MAP65 decodează ambele polarizări, QMAP pe cea aleasă la deschidere. Închide și redeschide cele două programe după ce o schimbi</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Dispozitiv</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Număr de serie</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>DLL pe 64 de biți: NBMODES o deschide cu programul său nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Folosește biblioteca %1 instalată odată cu receptorul, pe același număr de biți ca NBMODES. Închide celelalte programe care îl folosesc.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Folosește SoapySDR (de exemplu din PothosSDR) și modulul receptorului tău. NBMODES doar recepționează.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Aceste receptoare ajung la 61 MHz: pentru această bandă scrie mai jos oscilatorul transverterului.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protocolul 1 în rețeaua locală. NBMODES doar recepționează și nu trece niciodată emițătorul în emisie. Închide celelalte programe care îl folosesc.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 pe toată lățimea receptorului, nu doar pe frecvența de apel</translation>
     </message>
 </context>
 <context>

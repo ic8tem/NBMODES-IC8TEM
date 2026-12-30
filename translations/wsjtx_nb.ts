@@ -20076,8 +20076,8 @@ Stasjoner som kaller deg, gjeldende DX, jaktkøen, automatisk anrop av Wanted, a
         <translation>Slette det de nevrale nettverkene har lært på denne stasjonen og starte igjen fra de innebygde vektene?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP fra SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP fra SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22823,6 +22823,70 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
     <message>
         <source>LoTW options…</source>
         <translation>LoTW-valg…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profil for en annen radio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Denne profilen endrer bare kallesignal og lokator: radio og lyd forblir de samme.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Profilen %1 har allerede dette kallesignalet og denne lokatoren. Trykk på «%2» for en annen radio.</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR på USB (serienummer i Fil eller DLL, tom = den første)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 og Mini på USB (serienummer i Fil eller DLL, tom = den første)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ på USB (serienummer i Fil eller DLL, tom = den første)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF på USB, kun mottak (serienummer i Fil eller DLL, tom = den første)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF og andre; enhet i Fil eller DLL, f.eks. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR-protokoll 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP-adresse i Fil eller DLL, tom = automatisk søk)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Denne frekvensen er ikke gyldig</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES avsluttes</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES sender eller har Aktiver Tx på: slå det av først</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES er satt til å anrope av seg selv: slå det av først</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 er ikke tilgjengelig med contesten som er valgt i NBMODES</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES kan ikke bytte mode nå</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Radioen godtok ikke frekvensen</translation>
     </message>
 </context>
 <context>
@@ -29600,6 +29664,18 @@ The damaged file is kept as:
 Den skadde filen er beholdt som:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Skriv inn et navn.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 er allerede åpen med dette navnet: velg et annet.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Navnet kan ikke inneholde \ / , : * ? &quot; &lt; &gt; | eller slutte med punktum.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33830,6 +33906,226 @@ Atskilt: de går bare inn i en egen ADIF-fil, én per Multi Answer-økt (mappen 
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q er tilbake.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 kan ikke brukes av denne %2-biters NBMODES, fordi den er laget for en annen type program: det trengs en %2-biters utgave (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 ble funnet, men virker ikke (%2): installer den på nytt (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 ikke funnet: den følger med programvaren til mottakeren (%2) og er ikke inkludert i NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR-mottakeren er koblet fra eller har stoppet: sjekk USB-kabelen og åpne SDR-kilden på nytt</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>denne mottakeren har bare én kanal: to polarisasjoner krever en mottaker med to innganger på samme klokke</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>ingen %1 tilkoblet</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>mottakeren «%1» er ikke tilkoblet (funnet: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 kan ikke åpnes (%2): lukk de andre programmene som bruker den</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>eller gi den WinUSB-driveren med programmet Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>eller installer udev-reglene for den, slik at en vanlig bruker kan åpne den</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: mottakeren starter ikke (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>mottakeren kan ikke stille inn på %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisk</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF-inngang</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automatisk (direkte under 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Direkte, I-gren</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Direkte, Q-gren</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Forsterkning</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Av</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>På</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Dempeledd</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Forforsterker</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>MF-forsterkning</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Basisbåndforsterkning</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenne</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR versjon %1 støttes ikke (0.7, 0.8 eller 0.9 kreves)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES spenningssetter aldri antennen: fjern bias-tee-valget fra «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>ingen brukbar samplingfrekvens</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR åpner ikke «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR finner ingen mottaker: sjekk kabelen og at SoapySDR-modulen for den er installert</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: kan ikke lese adressen &quot;%1&quot; (eksempel: 192.168.1.20; tom = automatisk søk)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>HPSDR-mottakeren på %1 bruker protokoll 2: NBMODES trenger fastvaren med protokoll 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>ingen HPSDR-mottaker funnet i lokalnettet: sjekk at den er slått på, eller skriv inn IP-adressen (brannmuren kan blokkere søket)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>ingen HPSDR-mottaker svarer på %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 har bare én antenneinngang: to polarisasjoner krever en mottaker med to (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>HPSDR-mottakeren på %1 er allerede i bruk av et annet program (hvis det ikke finnes noe, slå mottakeren av og på)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 mottar fra 0 til %2 MHz: med en transverter må du skrive inn lokaloscillatoren</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA-forsterkning</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: mottakeren er tilbake.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: mottakeren på %1 sender ikke noe lenger (slått av, eller nettverkskabelen?). NBMODES fortsetter å prøve.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>SDRplay-mottaker med serienummer %1 ikke funnet (tilkoblet: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>to polarisasjoner krever en RSPduo: denne SDRplay-mottakeren har bare én tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>de to kanalene i RSPduo er ikke synkrone: åpne SDR-kilden på nytt</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antenne A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antenne B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antenne C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Reduksjon av MF-forsterkning</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA-reduksjonstrinn (0 = mest forsterkning)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Antenneinngang</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>to polarisasjoner krever et lydkort med 4 inngangskanaler (I1 Q1 I2 Q2): &quot;%1&quot; godtar dem ikke ved %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q-lydkort: ikke noe eget signal på kanal 3 og 4. For to polarisasjoner må det ha 4 ekte innganger</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35087,8 +35383,8 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <translation>Transverter-offset (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP fra SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP fra SDR…</translation>
     </message>
 </context>
 <context>
@@ -38507,8 +38803,8 @@ Endringen lagres når du trykker OK i Innstillinger; Avbryt lar alt være som de
         <translation>I/Q-utgang for QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Verktøy › MAP65 / QMAP fra SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Verktøy › MAP65 / QMAP / MSKMAP fra SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39575,8 +39871,8 @@ Skilletegn (tall) + mitt suffiks = %SO   Skilletegn (tall) + hans suffiks = %SH<
         <translation>I/Q WAV-fil</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 og QMAP fra SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP fra SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39893,6 +40189,74 @@ Skilletegn (tall) + mitt suffiks = %SO   Skilletegn (tall) + hans suffiks = %SH<
     <message>
         <source>Open MSKMAP</source>
         <translation>Åpne MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>tom = den første</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 og Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (kun mottak)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>To antenner, én for hver polarisasjon</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>For mottakere med to innganger på samme klokke: MAP65 dekoder begge polarisasjoner, QMAP den som er valgt når det åpnes. Lukk og åpne de to programmene etter en endring</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Enhet</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Serienummer</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-biters DLL: NBMODES åpner den med programmet sitt nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Den bruker biblioteket %1 som ble installert med mottakeren, med samme antall biter som NBMODES. Lukk de andre programmene som bruker den.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Den bruker SoapySDR (for eksempel fra PothosSDR) og modulen til mottakeren din. NBMODES bare mottar.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Disse mottakerne går til 61 MHz: for dette båndet må du skrive inn transverterens oscillator nedenfor.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protokoll 1 i lokalnettet. NBMODES bare mottar og nøkler aldri senderen. Lukk de andre programmene som bruker den.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 over hele bredden til mottakeren, ikke bare på anropsfrekvensen</translation>
     </message>
 </context>
 <context>

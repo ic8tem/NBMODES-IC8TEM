@@ -20076,8 +20076,8 @@ Stations die jou roepen, de huidige DX, de jachtwachtrij, de automatische oproep
         <translation>Wissen wat de neurale netwerken op dit station geleerd hebben en opnieuw beginnen met de ingebouwde gewichten?</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP van de SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP van de SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22823,6 +22823,70 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
     <message>
         <source>LoTW options…</source>
         <translation>LoTW-opties…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Profiel voor een andere radio…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Dit profiel wijzigt alleen de roepnaam en de locator: radio en audio blijven hetzelfde.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Het profiel %1 heeft deze roepnaam en deze locator al. Druk voor een andere radio op «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR op USB (serienummer in Bestand of DLL, leeg = de eerste gevonden)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 en Mini op USB (serienummer in Bestand of DLL, leeg = de eerste gevonden)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ op USB (serienummer in Bestand of DLL, leeg = de eerste gevonden)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF op USB, alleen ontvangst (serienummer in Bestand of DLL, leeg = de eerste gevonden)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF en andere; apparaat in Bestand of DLL, bv. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR-protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP-adres in Bestand of DLL, leeg = automatisch zoeken)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Deze frequentie is niet geldig</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES wordt afgesloten</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES zendt of TX inschakelen staat aan: zet dat eerst uit</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES is ingesteld om zelf aan te roepen: zet dat eerst uit</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 is niet beschikbaar met de in NBMODES gekozen contest</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES kan nu niet van mode wisselen</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>De radio heeft de frequentie niet geaccepteerd</translation>
     </message>
 </context>
 <context>
@@ -29600,6 +29664,18 @@ The damaged file is kept as:
 Het beschadigde bestand is bewaard als:
 %1</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Voer een naam in.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 is al geopend met deze naam: kies een andere.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>De naam mag geen \ / , : * ? &quot; &lt; &gt; | bevatten en niet op een punt eindigen.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -33830,6 +33906,226 @@ Apart: ze gaan alleen in een eigen ADIF-bestand, één per Multi Answer-sessie (
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: de I/Q is terug.</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 kan niet worden gebruikt door deze %2-bits NBMODES, omdat het voor een ander soort programma is gemaakt: er is een %2-bits versie nodig (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 is gevonden maar werkt niet (%2): installeer het opnieuw (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 niet gevonden: het wordt meegeleverd met de software van de ontvanger (%2) en zit niet in NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>de SDR-ontvanger is losgekoppeld of gestopt: controleer de USB-kabel en open de SDR-bron opnieuw</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>deze ontvanger heeft maar één kanaal: voor twee polarisaties is een ontvanger met twee ingangen op dezelfde klok nodig</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>geen %1 aangesloten</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>ontvanger «%1» is niet aangesloten (gevonden: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 gaat niet open (%2): sluit de andere programma&apos;s die hem gebruiken</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>of geef hem de WinUSB-driver met het programma Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>of installeer de bijbehorende udev-regels, zodat een gewone gebruiker hem kan openen</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: de ontvanger start niet (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>de ontvanger kan niet afstemmen op %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>HF-ingang</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Automatisch (direct onder 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Direct, I-tak</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Direct, Q-tak</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Versterking</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Uit</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Aan</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Verzwakker</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Voorversterker</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>MF-versterking</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Basisbandversterking</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Antenne</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>SoapySDR versie %1 wordt niet ondersteund (0.7, 0.8 of 0.9 nodig)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES voedt de antenne nooit: verwijder de bias-tee-optie uit «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>geen bruikbare bemonsteringsfrequentie</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR opent «%1» niet: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR vindt geen ontvanger: controleer de kabel en of de bijbehorende SoapySDR-module is geïnstalleerd</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: het adres &quot;%1&quot; is niet leesbaar (voorbeeld: 192.168.1.20; leeg = automatisch zoeken)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>de HPSDR-ontvanger op %1 gebruikt protocol 2: NBMODES heeft de firmware met protocol 1 nodig</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>geen HPSDR-ontvanger gevonden in het lokale netwerk: controleer of hij aanstaat of vul zijn IP-adres in (de firewall kan het zoeken blokkeren)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>geen HPSDR-ontvanger antwoordt op %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 heeft maar één antenne-ingang: voor twee polarisaties is een ontvanger met twee nodig (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>de HPSDR-ontvanger op %1 is al in gebruik door een ander programma (als dat er niet is, zet de ontvanger uit en weer aan)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 ontvangt van 0 tot %2 MHz: vul bij een transverter zijn lokale oscillator in</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>LNA-versterking</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: de ontvanger is terug.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: de ontvanger op %1 stuurt niets meer (uitgeschakeld, of netwerkkabel?). NBMODES blijft het proberen.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>SDRplay-ontvanger met serienummer %1 niet gevonden (aangesloten: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>voor twee polarisaties is een RSPduo nodig: deze SDRplay-ontvanger heeft maar één tuner</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>de twee kanalen van de RSPduo lopen niet gelijk: open de SDR-bron opnieuw</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Antenne A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Antenne B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Antenne C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Tuner 1, 50 ohm</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Tuner 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Vermindering MF-versterking</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>LNA-verminderingsstap (0 = hoogste versterking)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Antenne-ingang</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>voor twee polarisaties is een geluidskaart met 4 ingangskanalen nodig (I1 Q1 I2 Q2): &quot;%1&quot; accepteert die niet op %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>I/Q-geluidskaart: geen eigen signaal op kanaal 3 en 4. Voor twee polarisaties moet ze 4 echte ingangen hebben</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35087,8 +35383,8 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <translation>Transverter-offset (RF − IF)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP van de SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP van de SDR…</translation>
     </message>
 </context>
 <context>
@@ -38507,8 +38803,8 @@ De wijziging wordt opgeslagen als je op OK drukt in de Instellingen; Annuleren l
         <translation>I/Q-uitvoer voor QMAP/MAP65</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Hulpmiddelen › MAP65 / QMAP van de SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Hulpmiddelen › MAP65 / QMAP / MSKMAP van de SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -39500,8 +39796,8 @@ Scheidingscijfer + mijn achtervoegsel = %SO   Scheidingscijfer + zijn achtervoeg
         <translation>I/Q WAV-bestand</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 en QMAP van de SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP van de SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -39818,6 +40114,74 @@ Scheidingscijfer + mijn achtervoegsel = %SO   Scheidingscijfer + zijn achtervoeg
     <message>
         <source>Open MSKMAP</source>
         <translation>MSKMAP openen</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>leeg = de eerste gevonden</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 en Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (alleen ontvangst)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Twee antennes, één per polarisatie</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Voor ontvangers met twee ingangen op dezelfde klok: MAP65 decodeert beide polarisaties, QMAP de polarisatie die bij het openen is gekozen. Sluit en open beide programma&apos;s na het wijzigen</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Apparaat</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Serienummer</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-bits DLL: NBMODES opent ze met zijn programma nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Gebruikt de met de ontvanger geïnstalleerde bibliotheek %1, met hetzelfde aantal bits als NBMODES. Sluit de andere programma&apos;s die hem gebruiken.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Gebruikt SoapySDR (bijvoorbeeld uit PothosSDR) en de module van je ontvanger. NBMODES ontvangt alleen.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Deze ontvangers gaan tot 61 MHz: vul voor deze band hieronder de transverteroscillator in.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Protocol 1 op het lokale netwerk. NBMODES ontvangt alleen en schakelt de zender nooit in. Sluit de andere programma&apos;s die hem gebruiken.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 over de hele breedte van de ontvanger, niet alleen op de aanroepfrequentie</translation>
     </message>
 </context>
 <context>

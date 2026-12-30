@@ -22393,8 +22393,8 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
         <translation>Розрахунок літаків працює від 144 МГц і вище та не на QO-100: на цьому діапазоні надсилати вікна нема чого.</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP з SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP з SDR…</translation>
     </message>
     <message>
         <source>MAP65 / QMAP…</source>
@@ -22900,6 +22900,70 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>LoTW options…</source>
         <translation>Параметри LoTW…</translation>
+    </message>
+    <message>
+        <source>Profile for another radio…</source>
+        <translation>Профіль для іншого трансивера…</translation>
+    </message>
+    <message>
+        <source>This profile changes only the callsign and the grid locator: the radio and the audio stay the same.</source>
+        <translation>Цей профіль змінює лише позивний і локатор: трансивер і аудіо залишаються тими самими.</translation>
+    </message>
+    <message>
+        <source>The profile %1 already has this callsign and this grid locator. For another radio press «%2».</source>
+        <translation>Профіль %1 уже має цей позивний і цей локатор. Для іншого трансивера натисніть «%2».</translation>
+    </message>
+    <message>
+        <source>RTL-SDR on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>RTL-SDR через USB (серійний номер у полі «Файл або DLL», порожньо = перший знайдений)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy R2 і Mini через USB (серійний номер у полі «Файл або DLL», порожньо = перший знайдений)</translation>
+    </message>
+    <message>
+        <source>Airspy HF+ on USB (serial number in File or DLL, empty = the first one)</source>
+        <translation>Airspy HF+ через USB (серійний номер у полі «Файл або DLL», порожньо = перший знайдений)</translation>
+    </message>
+    <message>
+        <source>HackRF on USB, receive only (serial number in File or DLL, empty = the first one)</source>
+        <translation>HackRF через USB, лише приймання (серійний номер у полі «Файл або DLL», порожньо = перший знайдений)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF and others; device in File or DLL, e.g. driver=lime)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF та інші; пристрій у полі «Файл або DLL», напр. driver=lime)</translation>
+    </message>
+    <message>
+        <source>HPSDR protocol 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP address in File or DLL, empty = automatic search)</source>
+        <translation>HPSDR, протокол 1 (Hermes-Lite 2, ANAN, Red Pitaya; IP-адреса в полі «Файл або DLL», порожньо = автоматичний пошук)</translation>
+    </message>
+    <message>
+        <source>This frequency is not valid</source>
+        <translation>Ця частота недійсна</translation>
+    </message>
+    <message>
+        <source>NBMODES is closing</source>
+        <translation>NBMODES закривається</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or has Enable Tx on: turn it off first</source>
+        <translation>NBMODES передає або в ньому увімкнено «Дозволити передачу»: спершу вимкніть</translation>
+    </message>
+    <message>
+        <source>NBMODES is set to call by itself: turn that off first</source>
+        <translation>NBMODES налаштований викликати самостійно: спершу вимкніть це</translation>
+    </message>
+    <message>
+        <source>MSK144 is not available with the contest chosen in NBMODES</source>
+        <translation>MSK144 недоступний із вибраним у NBMODES контестом</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot change mode now</source>
+        <translation>NBMODES зараз не може змінити режим</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the frequency</source>
+        <translation>Трансивер не прийняв частоту</translation>
     </message>
 </context>
 <context>
@@ -29849,6 +29913,18 @@ The damaged file is kept as:
         <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
         <translation>Якщо вікна вже відкритої копії не видно, зачекайте хвилину: вона, можливо, ще запускається. Якщо нічого не з&apos;явиться, закрийте це повідомлення, завершіть процес %1 (системний монітор або kill -9 %1) і знову запустіть %2.</translation>
     </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Введіть назву.</translation>
+    </message>
+    <message>
+        <source>%1 is already open with this name: choose another one.</source>
+        <translation>%1 уже відкрито з цією назвою: виберіть іншу.</translation>
+    </message>
+    <message>
+        <source>The name cannot contain \ / , : * ? &quot; &lt; &gt; | or end with a dot.</source>
+        <translation>Назва не може містити \ / , : * ? &quot; &lt; &gt; | або закінчуватися крапкою.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -34062,6 +34138,226 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
         <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
         <translation>DLL ExtIO перестала працювати (помилка 0x%1): відкрийте джерело SDR заново</translation>
     </message>
+    <message>
+        <source>%1 cannot be used by this %2-bit NBMODES, because it was made for another type of program: a %2-bit copy is needed (%3)</source>
+        <translation>%1 не підходить для цієї %2-бітної версії NBMODES, бо створений для програм іншого типу: потрібна %2-бітна копія (%3)</translation>
+    </message>
+    <message>
+        <source>%1 was found but it does not work (%2): install it again (%3)</source>
+        <translation>%1 знайдено, але не працює (%2): установіть її знову (%3)</translation>
+    </message>
+    <message>
+        <source>%1 not found: it comes with the software of the receiver (%2) and it is not included in NBMODES</source>
+        <translation>%1 не знайдено: вона постачається з програмами приймача (%2) і не входить до NBMODES</translation>
+    </message>
+    <message>
+        <source>the SDR receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDR-приймач від’єднано або він перестав працювати: перевірте USB-кабель, потім знову відкрийте джерело SDR</translation>
+    </message>
+    <message>
+        <source>this receiver has only one channel: two polarizations need a receiver with two inputs on the same clock</source>
+        <translation>цей приймач має лише один канал: для двох поляризацій потрібен приймач із двома входами на спільному тактовому генераторі</translation>
+    </message>
+    <message>
+        <source>no %1 connected</source>
+        <translation>%1 не під’єднано</translation>
+    </message>
+    <message>
+        <source>receiver «%1» is not connected (found: %2)</source>
+        <translation>приймач «%1» не під’єднано (знайдено: %2)</translation>
+    </message>
+    <message>
+        <source>%1 does not open (%2): close the other programs that use it</source>
+        <translation>%1 не відкривається (%2): закрийте інші програми, які його використовують</translation>
+    </message>
+    <message>
+        <source>or give it the WinUSB driver with the Zadig program</source>
+        <translation>або встановіть для нього драйвер WinUSB програмою Zadig</translation>
+    </message>
+    <message>
+        <source>or install its udev rules, so that a normal user can open it</source>
+        <translation>або встановіть його правила udev, щоб звичайний користувач міг його відкрити</translation>
+    </message>
+    <message>
+        <source>%1: the receiver does not start (%2)</source>
+        <translation>%1: приймач не запускається (%2)</translation>
+    </message>
+    <message>
+        <source>the receiver cannot tune to %1 MHz</source>
+        <translation>приймач не може налаштуватися на %1 MHz</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматично</translation>
+    </message>
+    <message>
+        <source>HF input</source>
+        <translation>Вхід HF</translation>
+    </message>
+    <message>
+        <source>Automatic (direct under 24 MHz)</source>
+        <translation>Автоматично (прямий нижче 24 MHz)</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Тюнер</translation>
+    </message>
+    <message>
+        <source>Direct, I branch</source>
+        <translation>Прямий, гілка I</translation>
+    </message>
+    <message>
+        <source>Direct, Q branch</source>
+        <translation>Прямий, гілка Q</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Підсилення</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Вимк.</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Увімк.</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>АРП</translation>
+    </message>
+    <message>
+        <source>Attenuator</source>
+        <translation>Атенюатор</translation>
+    </message>
+    <message>
+        <source>Preamplifier</source>
+        <translation>Попередній підсилювач</translation>
+    </message>
+    <message>
+        <source>IF gain</source>
+        <translation>Підсилення ПЧ</translation>
+    </message>
+    <message>
+        <source>Baseband gain</source>
+        <translation>Підсилення в основній смузі</translation>
+    </message>
+    <message>
+        <source>Antenna</source>
+        <translation>Антена</translation>
+    </message>
+    <message>
+        <source>SoapySDR version %1 is not supported (0.7, 0.8 or 0.9 needed)</source>
+        <translation>версія SoapySDR %1 не підтримується (потрібна 0.7, 0.8 або 0.9)</translation>
+    </message>
+    <message>
+        <source>SoapySDR: NBMODES never powers the antenna: remove the bias-tee option from «%1»</source>
+        <translation>SoapySDR: NBMODES ніколи не подає живлення на антену: приберіть параметр bias-tee з «%1»</translation>
+    </message>
+    <message>
+        <source>no usable sampling rate</source>
+        <translation>немає придатної частоти дискретизації</translation>
+    </message>
+    <message>
+        <source>SoapySDR does not open «%1»: %2</source>
+        <translation>SoapySDR не відкриває «%1»: %2</translation>
+    </message>
+    <message>
+        <source>SoapySDR finds no receiver: check its cable, and that the SoapySDR module for it is installed</source>
+        <translation>SoapySDR не знаходить приймачів: перевірте кабель і чи встановлено потрібний модуль SoapySDR</translation>
+    </message>
+    <message>
+        <source>HPSDR: cannot read the address &quot;%1&quot; (example: 192.168.1.20; empty = automatic search)</source>
+        <translation>HPSDR: не вдається розібрати адресу &quot;%1&quot; (приклад: 192.168.1.20; порожньо = автоматичний пошук)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 uses protocol 2: NBMODES needs the firmware with protocol 1</source>
+        <translation>приймач HPSDR за адресою %1 використовує протокол 2: для NBMODES потрібна прошивка з протоколом 1</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver found on the local network: check that it is on, or write its IP address (the firewall may block the search)</source>
+        <translation>у локальній мережі не знайдено жодного приймача HPSDR: перевірте, чи він увімкнений, або введіть його IP-адресу (брандмауер може блокувати пошук)</translation>
+    </message>
+    <message>
+        <source>no HPSDR receiver answers at %1</source>
+        <translation>жоден приймач HPSDR не відповідає за адресою %1</translation>
+    </message>
+    <message>
+        <source>%1 has only one antenna input: two polarizations need a receiver with two (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</source>
+        <translation>%1 має лише один антенний вхід: для двох поляризацій потрібен приймач із двома (ANAN-100D, 200D, 7000, 8000, Red Pitaya)</translation>
+    </message>
+    <message>
+        <source>the HPSDR receiver at %1 is already in use by another program (if there is none, switch the receiver off and on)</source>
+        <translation>приймач HPSDR за адресою %1 уже зайнятий іншою програмою (якщо таких немає, вимкніть і знову увімкніть приймач)</translation>
+    </message>
+    <message>
+        <source>%1 receives from 0 to %2 MHz: with a transverter write its local oscillator</source>
+        <translation>%1 приймає від 0 до %2 MHz: із трансвертером вкажіть частоту його гетеродина</translation>
+    </message>
+    <message>
+        <source>LNA gain</source>
+        <translation>Підсилення МШП</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver is back.</source>
+        <translation>HPSDR: приймач знову на зв’язку.</translation>
+    </message>
+    <message>
+        <source>HPSDR: the receiver at %1 no longer sends anything (switched off, or network cable?). NBMODES keeps trying.</source>
+        <translation>HPSDR: приймач за адресою %1 більше нічого не надсилає (вимкнений чи мережевий кабель?). NBMODES продовжує спроби.</translation>
+    </message>
+    <message>
+        <source>SDRplay receiver with serial number %1 not found (connected: %2)</source>
+        <translation>приймач SDRplay із серійним номером %1 не знайдено (під’єднані: %2)</translation>
+    </message>
+    <message>
+        <source>two polarizations need an RSPduo: this SDRplay receiver has only one tuner</source>
+        <translation>для двох поляризацій потрібен RSPduo: цей приймач SDRplay має лише один тюнер</translation>
+    </message>
+    <message>
+        <source>the two channels of the RSPduo are not aligned: reopen the SDR source</source>
+        <translation>два канали RSPduo не вирівняні: відкрийте джерело SDR знову</translation>
+    </message>
+    <message>
+        <source>Antenna A</source>
+        <translation>Антена A</translation>
+    </message>
+    <message>
+        <source>Antenna B</source>
+        <translation>Антена B</translation>
+    </message>
+    <message>
+        <source>Antenna C</source>
+        <translation>Антена C</translation>
+    </message>
+    <message>
+        <source>Tuner 1, 50 ohm</source>
+        <translation>Тюнер 1, 50 ом</translation>
+    </message>
+    <message>
+        <source>Tuner 1, Hi-Z</source>
+        <translation>Тюнер 1, Hi-Z</translation>
+    </message>
+    <message>
+        <source>IF gain reduction</source>
+        <translation>Послаблення підсилення ПЧ</translation>
+    </message>
+    <message>
+        <source>LNA gain reduction step (0 = most gain)</source>
+        <translation>Крок послаблення LNA (0 = найбільше підсилення)</translation>
+    </message>
+    <message>
+        <source>Antenna input</source>
+        <translation>Антенний вхід</translation>
+    </message>
+    <message>
+        <source>two polarizations need a sound card with 4 input channels (I1 Q1 I2 Q2): &quot;%1&quot; does not accept them at %2 Hz</source>
+        <translation>для двох поляризацій потрібна звукова карта з 4 вхідними каналами (I1 Q1 I2 Q2): &quot;%1&quot; не приймає їх на %2 Hz</translation>
+    </message>
+    <message>
+        <source>I/Q sound card: nothing of its own on channels 3 and 4. For two polarizations it must have 4 real inputs</source>
+        <translation>Звукова карта I/Q: на каналах 3 і 4 немає власного сигналу. Для двох поляризацій потрібні 4 справжні входи</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -35317,8 +35613,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Зсув трансвертера (RF − ПЧ)</translation>
     </message>
     <message>
-        <source>MAP65 / QMAP from the SDR…</source>
-        <translation>MAP65 / QMAP з SDR…</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>MAP65 / QMAP / MSKMAP з SDR…</translation>
     </message>
 </context>
 <context>
@@ -41436,8 +41732,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>На повільному ПК останні вікна пропускаються: вони ніколи не затримують вашу відповідь.</translation>
     </message>
     <message>
-        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
-        <translation>☰ › Інструменти › MAP65 / QMAP з SDR…</translation>
+        <source>☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…</source>
+        <translation>☰ › Інструменти › MAP65 / QMAP / MSKMAP з SDR…</translation>
     </message>
     <message>
         <source>while MAP65 or QMAP is open</source>
@@ -41605,8 +41901,8 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
         <translation>Файл I/Q WAV</translation>
     </message>
     <message>
-        <source>MAP65 and QMAP from the SDR</source>
-        <translation>MAP65 і QMAP з SDR</translation>
+        <source>MAP65 / QMAP / MSKMAP from the SDR</source>
+        <translation>MAP65 / QMAP / MSKMAP з SDR</translation>
     </message>
     <message>
         <source>Receiver</source>
@@ -41923,6 +42219,74 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Open MSKMAP</source>
         <translation>Відкрити MSKMAP</translation>
+    </message>
+    <message>
+        <source>empty = the first one</source>
+        <translation>порожньо = перший знайдений</translation>
+    </message>
+    <message>
+        <source>RTL-SDR (USB)</source>
+        <translation>RTL-SDR (USB)</translation>
+    </message>
+    <message>
+        <source>Airspy R2 and Mini</source>
+        <translation>Airspy R2 і Mini</translation>
+    </message>
+    <message>
+        <source>Airspy HF+</source>
+        <translation>Airspy HF+</translation>
+    </message>
+    <message>
+        <source>HackRF (receive only)</source>
+        <translation>HackRF (лише приймання)</translation>
+    </message>
+    <message>
+        <source>SoapySDR (Lime, Pluto, USRP, bladeRF…)</source>
+        <translation>SoapySDR (Lime, Pluto, USRP, bladeRF…)</translation>
+    </message>
+    <message>
+        <source>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</source>
+        <translation>Hermes-Lite 2, ANAN, Red Pitaya (HPSDR)</translation>
+    </message>
+    <message>
+        <source>Two antennas, one for each polarization</source>
+        <translation>Дві антени, по одній на кожну поляризацію</translation>
+    </message>
+    <message>
+        <source>For receivers with two inputs on the same clock: MAP65 decodes both polarizations, QMAP the one chosen when it opens. Close and open the two programs after changing it</source>
+        <translation>Для приймачів із двома входами на спільному тактовому генераторі: MAP65 декодує обидві поляризації, QMAP — вибрану під час відкриття. Після зміни закрийте та знову відкрийте обидві програми</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Пристрій</translation>
+    </message>
+    <message>
+        <source>Serial number</source>
+        <translation>Серійний номер</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: NBMODES opens it with its nbm-extio64.exe program.</source>
+        <translation>64-бітна DLL: NBMODES відкриває її своєю програмою nbm-extio64.exe.</translation>
+    </message>
+    <message>
+        <source>It uses the %1 library installed with the receiver, with the same bits as NBMODES. Close the other programs that use it.</source>
+        <translation>Використовується бібліотека %1, установлена разом із приймачем, тієї ж розрядності, що й NBMODES. Закрийте інші програми, які її використовують.</translation>
+    </message>
+    <message>
+        <source>It uses SoapySDR (for example from PothosSDR) and the module of your receiver. NBMODES only receives.</source>
+        <translation>Використовується SoapySDR (наприклад, із PothosSDR) і модуль вашого приймача. NBMODES лише приймає.</translation>
+    </message>
+    <message>
+        <source>These receivers reach 61 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Ці приймачі працюють до 61 MHz: для цього діапазону вкажіть нижче гетеродин трансвертера.</translation>
+    </message>
+    <message>
+        <source>Protocol 1 on the local network. NBMODES only receives and never keys the transmitter. Close the other programs that use it.</source>
+        <translation>Протокол 1 у локальній мережі. NBMODES лише приймає й ніколи не вмикає передавач. Закрийте інші програми, які використовують приймач.</translation>
+    </message>
+    <message>
+        <source>MSK144 on the whole width of the receiver, not only on the calling frequency</source>
+        <translation>MSK144 по всій смузі приймача, а не лише на викличній частоті</translation>
     </message>
 </context>
 <context>

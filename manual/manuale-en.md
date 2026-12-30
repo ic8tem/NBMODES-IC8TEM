@@ -438,9 +438,9 @@ See «Choosing the radio, step by step», «When CAT drops» and «Icom LAN» in
 
 ## MAP65 and QMAP from your SDR
 
-NBMODES passes the I/Q of your SDR to **MAP65** and **QMAP**, the two WSJT-X programs for wideband EME, with no need for Linrad (item 565, IC8TEM). The receiver can be an SDRplay, one with an ExtIO DLL, an IC-7610 or a TCI radio. You turn it on in **☰ › Tools › MAP65 / QMAP from the SDR…**; while it is off it uses nothing. So far it has been tried without a real radio. QMAP is now in all the installers: before, it was only in the 64-bit Windows one (item 706).
+NBMODES passes the I/Q of your SDR to **MAP65** and **QMAP**, the two WSJT-X programs for wideband EME, with no need for Linrad (item 565, IC8TEM). The receiver can be an SDRplay, one with an ExtIO DLL, an IC-7610 or a TCI radio. You turn it on in **☰ › Tools › MAP65 / QMAP / MSKMAP from the SDR…**; while it is off it uses nothing. So far it has been tried without a real radio. QMAP is now in all the installers: before, it was only in the 64-bit Windows one (item 706).
 
-See «MAP65 and QMAP from the SDR» in the **SDR and wideband listening** chapter.
+See «MAP65 / QMAP / MSKMAP from the SDR» in the **SDR and wideband listening** chapter.
 
 ## Restart after an update
 
@@ -507,7 +507,7 @@ See «Automatic updates» in the **Checking tools** chapter.
 
 ## Still to be tried on the air
 
-Nobody has tried these yet with a real radio: change of station on the fly in FT8, the Multi Answer log, Q65 and JT65 on EME, the IC-7610, a USB sound card unplugged and plugged back in, a radio with its own sound card switched on after NBMODES, the silent audio warning, the filters in RX Frequency and with W&P, the lines with «?», the FT2 frequencies with an SDR, a TCI radio left transmitting, MAP65 and QMAP from the SDR. If you use them, please tell us how it went.
+Nobody has tried these yet with a real radio: change of station on the fly in FT8, the Multi Answer log, Q65 and JT65 on EME, the IC-7610, a USB sound card unplugged and plugged back in, a radio with its own sound card switched on after NBMODES, the silent audio warning, the filters in RX Frequency and with W&P, the lines with «?», the FT2 frequencies with an SDR, a TCI radio left transmitting, MAP65 / QMAP / MSKMAP from the SDR. If you use them, please tell us how it went.
 
 ## Decodium engine: Automatic, Always or Never
 
@@ -4938,7 +4938,7 @@ An SDR (software defined receiver) receives a whole piece of the band, not just 
 | **Reception from the SDR** | the SDR takes the place of the sound card; TX always stays on the radio | File › SDR receive source… |
 | **Dual listening** | radio and SDR listen together, on the same frequency or on two different frequencies | File › SDR receive source… and the «Decoders» button |
 | **HF wideband listening** | decodes many FT8/FT4/FT2 channels together to find where the DX stations are working | Tools › HF wide listening (SDR)… |
-| **MAP65 and QMAP** | sends the I/Q to the two programs for wideband EME and opens them already set | Tools › MAP65 / QMAP from the SDR… |
+| **MAP65 and QMAP** | sends the I/Q to the two programs for wideband EME and opens them already set | Tools › MAP65 / QMAP / MSKMAP from the SDR… |
 
 None of these functions transmits: with the SDR you only receive.
 
@@ -5161,7 +5161,7 @@ SDR programs. Transmission stays on the radio, as always.
 |---|---|---|
 | to hear many frequencies together | *Tools › HF wide listening (SDR)…* | FT8, FT4 and FT2 decodes from several channels, while you work on yours |
 | a second channel | *File › SDR receive source…*, then the listening options | another frequency decoded next to the radio's |
-| to use the EME programs | *Tools › MAP65 / QMAP from the SDR…* | NBMODES passes them the I/Q (above 50 MHz a transverter is needed) |
+| to use the EME programs | *Tools › MAP65 / QMAP / MSKMAP from the SDR…* | NBMODES passes them the I/Q (above 50 MHz a transverter is needed) |
 
 For normal FT8 on **one** frequency it is not needed: the audio of [USB 1] is enough. The same antenna hears the same stations: in a
 tester's log, on 40 and 80 metres, the lines read only from the I/Q were 1&nbsp;% at most. On **old PCs** (2 cores, 4 GB) use few
@@ -5284,7 +5284,7 @@ The second way does not use Icom's DLL but FTDI's `FTD3XX.dll`, which must have 
 the 32-bit one installed by Icom is not enough. On **Linux** and **macOS** it is the only one, and in **Source** it is called **IC-7610
 direct, [USB 2] I/Q port**. So far this way, and the automatic move from one to the other, have been tested only with a fake radio. The
 details are in the NBMODES manual, **SDR and wideband listening** chapter, **SDR sources** section; for **MAP65 and QMAP** see
-**MAP65 and QMAP from the SDR**.
+**MAP65 / QMAP / MSKMAP from the SDR**.
 
 <!-- scheda ic7610: fine -->
 
@@ -5612,7 +5612,7 @@ With two or three modes every channel is decoded in each of them: the load adds 
 FT8. If the PC cannot keep up, the status line says «… N periods skipped: too many channels for this PC». Remove a few
 channels, or go from FT8+FT4 to a single mode.
 
-## MAP65 and QMAP from the SDR
+## MAP65 / QMAP / MSKMAP from the SDR
 
 ### What it is for
 
@@ -5669,7 +5669,7 @@ Delta Phi* finds the phase.
 
 ### Where it is
 
-**Tools › MAP65 / QMAP from the SDR…** It also opens from the **MAP65 / QMAP…** button of *File › SDR receive source…*.
+**Tools › MAP65 / QMAP / MSKMAP from the SDR…** It also opens from the **MAP65 / QMAP…** button of *File › SDR receive source…*.
 Everything is in one window: receiver, band and the two buttons that open the programs already set.
 
 What you choose here is only for MAP65 and QMAP: the normal reception of NBMODES stays as it is. But NBMODES opens one receiver
@@ -7200,7 +7200,7 @@ taken as it is.
 | noise blanker threshold | same window, "Noise blanker" … "threshold" |
 | mode column, colours and alerts of wideband listening | **Tools › HF wide listening (SDR)…** |
 | DX cluster server, UDP and decode file | same window, **"Send to other programs:"** (`widgets/NbmSpotFormat.hpp`, `widgets/NbmWideFeeds.hpp`) |
-| MAP65 and QMAP from the SDR | **Tools › MAP65 / QMAP from the SDR…** (`widgets/NbmMap65Window.cpp`, `Audio/NbmIqOut.hpp`) |
+| MAP65 / QMAP / MSKMAP from the SDR | **Tools › MAP65 / QMAP / MSKMAP from the SDR…** (`widgets/NbmMap65Window.cpp`, `Audio/NbmIqOut.hpp`) |
 | MSK144 on the wideband channels | wideband frequencies, for example "50.260 MSK144" (MSHV decoder) |
 
 **Item 380** (13/12, TCI I/Q at 96 kHz) also took JTSkimmer as inspiration: the second channel and the wideband channels

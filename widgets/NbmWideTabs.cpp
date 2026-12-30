@@ -53,7 +53,7 @@ namespace nbm
     map65Text_->setObjectName (QStringLiteral ("nbmWideMap65"));
     map65Text_->setWordWrap (true);
     m->addWidget (map65Text_, 1);
-    auto * open = new QPushButton {tr ("MAP65 / QMAP from the SDR…"), map65_};
+    auto * open = new QPushButton {tr ("MAP65 / QMAP / MSKMAP from the SDR…"), map65_};
     open->setObjectName (QStringLiteral ("nbmWideOpenMap65"));
     connect (open, &QPushButton::clicked, this, &WideTabs::openMap65);
     m->addWidget (open);
