@@ -51,6 +51,9 @@ namespace nbm
     bool dirty_ {true};
   };
 
+  // voce 855: apre le linguette interne (QTabWidget dentro una scheda) che contengono target, fino a stop escluso
+  void showInnerTabs (QWidget * target, QWidget const * stop);
+
   // la mette sopra le schede (layout verticale della finestra delle impostazioni)
   SettingsSearch * installSettingsSearch (QTabWidget * tabs);
 }

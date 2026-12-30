@@ -3480,6 +3480,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Πού τοποθετούνται οι γραμμές στη λίστα συχνοτήτων που ανοίγει από το πεδίο μπάντας.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Μπάντες και όρια TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverter και βαθμονόμηση</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Λειτουργία:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Όλες οι λειτουργίες</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Δείχνει μόνο τις γραμμές αυτής της μπάντας. Οι άλλες μένουν στη λίστα.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Δείχνει μόνο τις γραμμές αυτής της λειτουργίας και όσες ισχύουν για όλες. Οι άλλες μένουν στη λίστα.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Οι απενεργοποιημένες μπάντες εξαφανίζονται από τη λωρίδα Μπάντα, από τη λίστα μπαντών της συμπαγούς λωρίδας και από τη διάταξη MSHV. Οι συχνότητές τους μένουν στη λίστα συχνοτήτων εργασίας. Ίδια επιλογή με το Προβολή › Κουμπιά λειτουργίας και ζώνης.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

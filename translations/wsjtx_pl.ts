@@ -3461,6 +3461,34 @@ Nigdy podczas nadawania, po błędzie CAT lub awarii, ani gdy NBMODES dzieli rad
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Gdzie są umieszczane wiersze na liście częstotliwości otwieranej z pola pasma.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Pasma i limity TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transwertery i kalibracja</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Tryb:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Wszystkie tryby</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Pokazuje tylko wiersze tego pasma. Pozostałe zostają na liście.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Pokazuje tylko wiersze tego trybu i te ważne dla wszystkich trybów. Pozostałe zostają na liście.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Wyłączone pasma znikają z paska Pasmo, z listy pasm paska kompaktowego i z układu MSHV. Ich częstotliwości zostają na liście częstotliwości roboczych. Ten sam wybór co Widok › Przyciski trybów i pasm.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

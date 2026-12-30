@@ -3460,6 +3460,34 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Wo die Zeilen in der Frequenzliste stehen, die sich aus dem Bandfeld öffnet.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bänder und TX-Grenzen</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverter und Kalibrierung</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Modus:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Alle Modi</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Zeigt nur die Zeilen dieses Bandes. Die anderen bleiben in der Liste.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Zeigt nur die Zeilen dieses Modus und die für alle Modi gültigen. Die anderen bleiben in der Liste.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Ausgeschaltete Bänder verschwinden aus der Bandleiste, aus der Bandliste der kompakten Leiste und aus der MSHV-Anordnung. Ihre Frequenzen bleiben in der Liste der Arbeitsfrequenzen. Gleiche Auswahl wie Ansicht › Modus- und Bandtasten.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

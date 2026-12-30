@@ -3018,14 +3018,16 @@ Sul Mac il doppio clic su un NBMODES rimasto acceso senza finestre non mostra ni
 
 Con un transverter (per esempio radio a 144 MHz per lavorare a 10368 MHz) NBMODES deve sapere di quanto spostare la frequenza.
 
-1. Apri **Impostazioni › Frequenze**, riquadro **Informazioni Stazione**.
+1. Apri **Impostazioni › Frequenze**, linguetta **Transverter e calibrazione**, riquadro **Informazioni Stazione**.
 2. Aggiungi una riga per la banda e scrivi l'**Offset** = frequenza della radio − frequenza mostrata. Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.
 3. Se in trasmissione l'offset è diverso (transverter con oscillatori separati), scrivilo nella colonna **Offset TX**; «= RX» vuol dire uguale alla ricezione. L'Offset TX si usa con Split **Rig** o **Simula**.
 4. Seleziona la riga: sotto la tabella leggi dove andrà la radio, per esempio «3cm: per mostrare 10368,200 MHz la radio andrà a 144,200 MHz». Se il segno è sbagliato e la radio andrebbe sotto 0 Hz, te lo dice.
 
-Nella stessa scheda, il riquadro **Bande mostrate** ti fa spegnere le bande che non usi, come in MSHV: spariscono dalle pillole e dagli elenchi delle bande, ma le loro frequenze restano nell'elenco.
+**Le tre linguette della scheda Frequenze.** **Frequenze di Lavoro** ha la tabella a tutta altezza, che si legge anche a 1024x768; sopra ci sono i filtri **Banda:** e **Modo:** e i pulsanti per inserire ed eliminare le righe. I filtri nascondono soltanto: le altre righe restano nell'elenco, e *Elimina* toglie solo quelle che vedi. **Bande e limiti TX** ha **Bande mostrate** e **Limiti TX per banda**. **Transverter e calibrazione** ha **Informazioni Stazione** e la calibrazione di frequenza.
 
-**Limiti TX per banda.** Sotto **Informazioni Stazione** c'è il riquadro **Limiti TX per banda**: scegli la **Banda:** e scrivi i limiti **da** … **a** … in MHz. Di serie vale tutta la banda (ADIF); restringili alla tua licenza. **Banda di serie** torna a tutta la banda. Se stai per trasmettere fuori dai limiti, NBMODES lo chiede prima con la finestra «Trasmissione fuori dai limiti di banda»: **Annulla**, **Trasmetti comunque** oppure **Correggi limiti**. È solo un avviso: decidi tu.
+Nella linguetta **Bande e limiti TX**, il riquadro **Bande mostrate** ti fa spegnere le bande che non usi, come in MSHV: spariscono dalle pillole e dagli elenchi delle bande, ma le loro frequenze restano nell'elenco.
+
+**Limiti TX per banda.** Sotto **Bande mostrate** c'è il riquadro **Limiti TX per banda**: scegli la **Banda:** e scrivi i limiti **da** … **a** … in MHz. Di serie vale tutta la banda (ADIF); restringili alla tua licenza. **Banda di serie** torna a tutta la banda. Se stai per trasmettere fuori dai limiti, NBMODES lo chiede prima con la finestra «Trasmissione fuori dai limiti di banda»: **Annulla**, **Trasmetti comunque** oppure **Correggi limiti**. È solo un avviso: decidi tu.
 
 ### Pedale T/R
 

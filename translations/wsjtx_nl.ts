@@ -3480,6 +3480,34 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Waar de regels staan in de frequentielijst die opent vanuit het bandvak.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Banden en TX-grenzen</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverters en kalibratie</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mode:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Alle modes</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Toont alleen de regels van deze band. De andere blijven in de lijst.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Toont alleen de regels van deze mode en die voor alle modes gelden. De andere blijven in de lijst.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Uitgeschakelde banden verdwijnen uit de bandbalk, uit de bandlijst van de compacte balk en uit de MSHV-indeling. Hun frequenties blijven in de lijst met werkfrequenties. Dezelfde keuze als Beeld › Modus- en bandknoppen.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

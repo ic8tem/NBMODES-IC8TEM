@@ -3480,6 +3480,34 @@ Aldri under en sending, etter en CAT-feil eller et krasj, eller mens NBMODES del
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Hvor linjene plasseres i frekvenslisten som åpnes fra båndfeltet.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bånd og TX-grenser</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transvertere og kalibrering</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Modus:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Alle moduser</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Viser bare linjene for dette båndet. De andre blir i listen.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Viser bare linjene for denne modusen og de som gjelder alle moduser. De andre blir i listen.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Bånd som er slått av, forsvinner fra båndlinjen, fra båndlisten i den kompakte linjen og fra MSHV-oppsettet. Frekvensene deres blir i listen over arbeidsfrekvenser. Samme valg som Vis › Modus- og båndknapper.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

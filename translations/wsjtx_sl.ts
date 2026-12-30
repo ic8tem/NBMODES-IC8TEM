@@ -3478,6 +3478,34 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Kje stojijo vrstice v seznamu frekvenc, ki se odpre iz polja pasu.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Pasovi in meje TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverterji in umerjanje</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Način:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Vsi načini</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Pokaže samo vrstice tega pasu. Druge ostanejo na seznamu.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Pokaže samo vrstice tega načina in tiste, ki veljajo za vse načine. Druge ostanejo na seznamu.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Izklopljeni pasovi izginejo iz traku pasov, s seznama pasov v strnjenem traku in iz postavitve MSHV. Njihove frekvence ostanejo na seznamu delovnih frekvenc. Enaka izbira kot Pogled › Gumbi načinov in pasov.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

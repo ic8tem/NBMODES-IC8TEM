@@ -3480,6 +3480,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>बैंड बॉक्स से खुलने वाली आवृत्ति सूची में पंक्तियाँ कहाँ रखी जाती हैं।</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>बैंड और TX सीमाएँ</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>ट्रांसवर्टर और कैलिब्रेशन</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>मोड:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>सभी मोड</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>केवल इस बैंड की पंक्तियाँ दिखाता है। बाकी सूची में रहती हैं।</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>केवल इस मोड की और सभी मोड के लिए मान्य पंक्तियाँ दिखाता है। बाकी सूची में रहती हैं।</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>बंद किए गए बैंड बैंड पट्टी से, कॉम्पैक्ट पट्टी की बैंड सूची से और MSHV व्यवस्था से गायब हो जाते हैं। उनकी आवृत्तियाँ कार्य आवृत्तियों की सूची में रहती हैं। यह वही विकल्प है जो दृश्य › मोड और बैंड बटन में है।</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

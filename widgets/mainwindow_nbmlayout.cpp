@@ -7440,6 +7440,7 @@ void MainWindow::nbmApplyTooltips ()
                           if (auto * tabs = dlg->findChild<QTabWidget *> (QStringLiteral ("configuration_tabs")))
                             if (auto * page = dlg->findChild<QWidget *> (QStringLiteral ("frequencies_tab"))) tabs->setCurrentWidget (page);
                           auto * view = dlg->findChild<QAbstractItemView *> (QStringLiteral ("stations_table_view"));
+                          if (auto * inner = dlg->findChild<QTabWidget *> (QStringLiteral ("nbmFreqTabs"))) inner->setCurrentIndex (2);   // voce 855
                           auto const spec = qEnvironmentVariable ("NBM_GRAB_STATION").split (QLatin1Char (':'));
                           if (view && view->model () && spec.size () == 2)
                             {

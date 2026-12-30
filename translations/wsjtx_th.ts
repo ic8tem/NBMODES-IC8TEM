@@ -3479,6 +3479,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>ตำแหน่งของบรรทัดในรายการความถี่ที่เปิดจากช่องแบนด์</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>แบนด์และขีดจำกัด TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>ทรานสเวอร์เตอร์และการสอบเทียบ</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>โหมด:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>ทุกโหมด</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>แสดงเฉพาะบรรทัดของแบนด์นี้ บรรทัดอื่นยังอยู่ในรายการ</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>แสดงเฉพาะบรรทัดของโหมดนี้และที่ใช้ได้กับทุกโหมด บรรทัดอื่นยังอยู่ในรายการ</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>ย่านที่ปิดไว้จะหายไปจากแถบย่าน จากรายการย่านของแถบกะทัดรัด และจากการจัดวางแบบ MSHV ความถี่ของย่านเหล่านั้นยังคงอยู่ในรายการความถี่ใช้งาน เป็นตัวเลือกเดียวกับ มุมมอง › ปุ่มโหมดและแบนด์</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

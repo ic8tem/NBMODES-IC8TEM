@@ -3483,6 +3483,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>バンド欄から開く周波数一覧で行を配置する位置。</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>バンドと TX 制限</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>トランスバーターと校正</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>モード:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>全モード</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>このバンドの行だけを表示します。他の行はリストに残ります。</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>このモードの行と全モード共通の行だけを表示します。他の行はリストに残ります。</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>オフにしたバンドは、バンド列、コンパクト列のバンドリスト、MSHV 配置から消えます。その周波数は運用周波数のリストに残ります。表示 › モードとバンドのボタン と同じ設定です。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

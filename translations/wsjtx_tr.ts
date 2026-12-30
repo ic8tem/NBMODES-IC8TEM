@@ -3444,6 +3444,34 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Bant kutusundan açılan frekans listesinde satırların yeri.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bantlar ve TX sınırları</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverterler ve kalibrasyon</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mod:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Tüm modlar</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Yalnızca bu bandın satırlarını gösterir. Diğerleri listede kalır.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Yalnızca bu modun ve tüm modlar için geçerli satırları gösterir. Diğerleri listede kalır.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Kapatılan bantlar Bant şeridinden, kompakt şeridin bant listesinden ve MSHV düzeninden kaybolur. Frekansları çalışma frekansları listesinde kalır. Görünüm › Mod ve bant düğmeleri ile aynı seçimdir.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -3480,6 +3480,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>بینڈ کے خانے سے کھلنے والی فریکوئنسی فہرست میں سطریں کہاں رکھی جاتی ہیں۔</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>بینڈ اور TX حدود</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>ٹرانسورٹر اور کیلیبریشن</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>موڈ:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>تمام موڈ</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>صرف اس بینڈ کی سطریں دکھاتا ہے۔ باقی فہرست میں رہتی ہیں۔</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>صرف اس موڈ کی اور تمام موڈز کے لیے درست سطریں دکھاتا ہے۔ باقی فہرست میں رہتی ہیں۔</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>بند کیے گئے بینڈز بینڈ پٹی، کمپیکٹ پٹی کی بینڈ فہرست اور MSHV ترتیب سے غائب ہو جاتے ہیں۔ ان کی فریکوئنسیاں کام کی فریکوئنسیوں کی فہرست میں رہتی ہیں۔ یہی انتخاب منظر › موڈ اور بینڈ کے بٹن میں ہے۔</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

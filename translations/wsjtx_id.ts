@@ -3479,6 +3479,34 @@ Tidak pernah selama pemancaran, setelah kesalahan CAT atau crash, atau saat NBMO
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Letak baris dalam daftar frekuensi yang terbuka dari kotak band.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Band dan batas TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverter dan kalibrasi</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mode:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Semua mode</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Hanya menampilkan baris band ini. Yang lain tetap ada di daftar.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Hanya menampilkan baris mode ini dan yang berlaku untuk semua mode. Yang lain tetap ada di daftar.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Band yang dimatikan hilang dari bilah Band, dari daftar band pada bilah ringkas, dan dari susunan MSHV. Frekuensinya tetap ada di daftar frekuensi kerja. Pilihan yang sama dengan Tampilan › Tombol mode dan band.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -3422,6 +3422,34 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Hová kerülnek a sorok a sáv mezőből nyíló frekvencialistában.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Sávok és TX-határok</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transzverterek és kalibráció</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Üzemmód:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Minden üzemmód</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Csak ennek a sávnak a sorait mutatja. A többi a listában marad.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Csak ennek az üzemmódnak és a minden üzemmódra érvényes sorokat mutatja. A többi a listában marad.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>A kikapcsolt sávok eltűnnek a Sáv gombsorból, a kompakt gombsor sávlistájából és az MSHV elrendezésből. A frekvenciáik a munkafrekvenciák listájában maradnak. Ugyanaz a beállítás, mint a Nézet › Üzemmód- és sávgombok.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

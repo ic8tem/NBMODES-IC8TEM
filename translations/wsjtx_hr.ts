@@ -3445,6 +3445,34 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Gdje su reci u popisu frekvencija koji se otvara iz polja opsega.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Opsezi i TX granice</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverteri i kalibracija</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mod:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Svi modovi</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Prikazuje samo retke ovog opsega. Ostali ostaju u popisu.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Prikazuje samo retke ovog moda i one koji vrijede za sve modove. Ostali ostaju u popisu.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Isključeni opsezi nestaju s trake Opseg, s popisa opsega kompaktne trake i iz MSHV rasporeda. Njihove frekvencije ostaju u popisu radnih frekvencija. Isti izbor kao Pogled › Tipke načina rada i opsega.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

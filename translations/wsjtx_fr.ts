@@ -3448,6 +3448,34 @@ Jamais pendant une émission, après une erreur CAT ou un plantage, ni quand NBM
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Position des lignes dans la liste des fréquences qui s&apos;ouvre depuis la case de bande.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bandes et limites TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverters et calibration</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mode :</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Tous les modes</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Affiche seulement les lignes de cette bande. Les autres restent dans la liste.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Affiche seulement les lignes de ce mode et celles valables pour tous les modes. Les autres restent dans la liste.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Les bandes désactivées disparaissent de la barre Bande, de la liste des bandes de la barre compacte et de la disposition MSHV. Leurs fréquences restent dans la liste des fréquences de travail. Même choix que dans Affichage › Boutons de modes et de bandes.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

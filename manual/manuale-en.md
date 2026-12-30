@@ -2599,14 +2599,16 @@ On the Mac, a double click on an NBMODES left running without windows shows noth
 
 With a transverter (for example a 144 MHz radio to operate on 10368 MHz) NBMODES must know how much to shift the frequency.
 
-1. Open **Settings › Frequencies**, box **Station Information**.
+1. Open **Settings › Frequencies**, tab **Transverters and calibration**, box **Station Information**.
 2. Add a row for the band and type the **Offset** = radio frequency − frequency shown. Example: radio on 144 MHz to show 10368 MHz → offset −10224 MHz.
 3. If the offset is different in transmit (transverter with separate oscillators), type it in the **TX offset** column; «= RX» means the same as receive. The TX offset is used with Split **Rig** or **Fake It**.
 4. Select the row: below the table you read where the radio will go, for example «3cm: to display 10368.200 MHz the rig will go to 144.200 MHz.». If the sign is wrong and the radio would go below 0 Hz, it tells you.
 
-In the same tab, the **Bands shown** box lets you switch off the bands you do not use, as in MSHV: they disappear from the pills and the band lists, but their frequencies stay in the list.
+**The three tabs of the Frequencies page.** **Working Frequencies** has the table at full height, readable even at 1024x768; above it are the **Band:** and **Mode:** filters and the buttons to insert and delete rows. The filters only hide: the other rows stay in the list, and *Delete* removes only the ones you see. **Bands and TX limits** has **Bands shown** and **TX limits per band**. **Transverters and calibration** has **Station Information** and the frequency calibration.
 
-**TX limits per band.** Below **Station Information** there is the **TX limits per band** box: **Band:**, **from**, **to** (in MHz) and the **Band default** button. By default each band is the whole band (ADIF). Narrow it to what your licence allows: NBMODES warns you before transmitting outside these limits. **Band default** goes back to the whole band.
+In the **Bands and TX limits** tab, the **Bands shown** box lets you switch off the bands you do not use, as in MSHV: they disappear from the pills and the band lists, but their frequencies stay in the list.
+
+**TX limits per band.** Below **Bands shown** there is the **TX limits per band** box: **Band:**, **from**, **to** (in MHz) and the **Band default** button. By default each band is the whole band (ADIF). Narrow it to what your licence allows: NBMODES warns you before transmitting outside these limits. **Band default** goes back to the whole band.
 
 ### Footswitch T/R
 

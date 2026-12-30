@@ -3480,6 +3480,34 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Hvar línurnar eru í tíðnilistanum sem opnast úr bandreitnum.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bönd og TX-mörk</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverterar og kvörðun</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Háttur:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Allir hættir</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Sýnir aðeins línur þessa bands. Hinar eru áfram á listanum.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Sýnir aðeins línur þessa háttar og þær sem gilda fyrir alla hætti. Hinar eru áfram á listanum.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Bönd sem slökkt er á hverfa af bandastikunni, úr bandalista þéttu stikunnar og úr MSHV-uppröðuninni. Tíðnir þeirra eru áfram á lista vinnutíðna. Sama val og í Skoða › Hnappar fyrir hami og bönd.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

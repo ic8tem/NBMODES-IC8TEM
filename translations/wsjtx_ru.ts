@@ -3450,6 +3450,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Где стоят строки в списке частот, который открывается из поля диапазона.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Диапазоны и пределы TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Трансвертеры и калибровка</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Вид:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Все виды</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Показывает только строки этого диапазона. Остальные остаются в списке.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Показывает только строки этого вида и общие для всех видов. Остальные остаются в списке.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Выключенные диапазоны исчезают с панели «Диапазон», из списка диапазонов компактной панели и из раскладки MSHV. Их частоты остаются в списке рабочих частот. Тот же выбор, что и Вид › Кнопки режимов и диапазонов.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

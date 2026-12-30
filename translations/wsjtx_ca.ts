@@ -3447,6 +3447,34 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>On es posen les línies a la llista de freqüències que s&apos;obre des de la casella de banda.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bandes i límits TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverters i calibratge</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mode:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Tots els modes</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Mostra només les línies d&apos;aquesta banda. Les altres queden a la llista.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Mostra només les línies d&apos;aquest mode i les vàlides per a tots els modes. Les altres queden a la llista.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Les bandes desactivades desapareixen de la franja de bandes, de la llista de bandes de la franja compacta i de la disposició MSHV. Les seves freqüències queden a la llista de freqüències de treball. És la mateixa opció que Visualitza › Botons de modes i bandes.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

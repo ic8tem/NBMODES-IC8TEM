@@ -32,6 +32,8 @@
 #include <QStandardItemModel>
 #include <QStyledItemDelegate>
 #include <QToolButton>
+#include <QTableView>
+#include <QItemSelectionModel>
 #include <memory>
 
 #include "Configuration.hpp"
@@ -40,6 +42,7 @@
 #include "widgets/NbmCfgMore.hpp"
 #include "widgets/BandComboBox.hpp"
 #include "models/FrequencyList.hpp"
+#include "models/Modes.hpp"
 #include "widgets/NbmTheme.hpp"
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -203,6 +206,92 @@ private Q_SLOTS:
       }
     dialog_->hide ();
     QVERIFY2 (wide.isEmpty (), qPrintable (language + QStringLiteral (": ") + wide.join (QStringLiteral ("; "))));
+  }
+
+  // voce 855: a 1024x768 (area utile 1008x690) la tabella delle frequenze si legge; filtri, cancellazione e ricerca
+  void frequenciesPageFitsSmallScreens ()
+  {
+    for (auto const * file : {"Inter-Regular.ttf", "Inter-SemiBold.ttf", "Inter-Bold.ttf"})
+      QVERIFY (QFontDatabase::addApplicationFont (QStringLiteral (NBM_FONTS_DIR "/") + file) >= 0);
+    struct Restore
+    {
+      QFont font; QString sheet;
+      ~Restore () {qApp->setStyleSheet (sheet); qApp->setFont (font);}
+    } const restore {qApp->font (), qApp->styleSheet ()};
+    QFont font {QStringLiteral ("Inter")};
+    font.setPointSizeF (9.75);
+    qApp->setFont (font);
+    qApp->setStyleSheet (nbm::themeStyleSheet (nbm::defaultThemeName ()));
+    loadConfiguration (false);
+    dialog_->show ();
+    auto * tabs = dialog_->findChild<QTabWidget *> ("configuration_tabs");
+    auto * inner = dialog_->findChild<QTabWidget *> ("nbmFreqTabs");
+    auto * table = dialog_->findChild<QTableView *> ("frequencies_table_view");
+    QVERIFY (tabs && inner && table);
+    QCOMPARE (inner->count (), 3);
+    configuration_->select_frequencies_tab ();
+    for (auto const& size : {QSize {1008, 690}, QSize {1350, 690}})
+      {
+        dialog_->resize (size);
+        for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+        int const rows = table->viewport ()->height () / std::max (1, table->rowHeight (0));
+        qInfo () << "righe della tabella a" << dialog_->size () << ":" << rows << "alte" << table->rowHeight (0);
+        QVERIFY2 (rows >= 12, qPrintable (QString::number (rows)));
+      }
+    // ogni riquadro nella sua linguetta
+    auto page = [this] (char const * name) {return dialog_->findChild<QWidget *> (QLatin1String {name});};
+    QVERIFY (inside (page ("nbmBandsShownBox"), "nbmFreqBandsPage"));
+    QVERIFY (inside (page ("nbmTxLimitsBox"), "nbmFreqBandsPage"));
+    QVERIFY (inside (page ("stations_table_view"), "nbmFreqXvtrPage"));
+    QVERIFY (inside (page ("calibration_slope_ppm_spin_box"), "nbmFreqXvtrPage"));
+
+    // filtri: solo le righe della banda e del modo (e quelle valide per tutti i modi)
+    auto * band = dialog_->findChild<QComboBox *> ("nbmFreqBandFilter");
+    auto * mode = dialog_->findChild<QComboBox *> ("nbmFreqModeFilter");
+    QVERIFY (band && mode);
+    auto * model = table->model ();
+    int const total = model->rowCount ();
+    auto shown = [&] {int n = 0; for (int r = 0; r < model->rowCount (); ++r) if (!table->isRowHidden (r)) ++n; return n;};
+    QVERIFY (total > 20);
+    QCOMPARE (shown (), total);
+    band->setCurrentIndex (band->findData ("20m"));
+    mode->setCurrentIndex (mode->findData ("FT8"));
+    QVERIFY (band->currentIndex () > 0 && mode->currentIndex () > 0);
+    int const few = shown ();
+    QVERIFY (few > 0 && few < total);
+    for (int r = 0; r < model->rowCount (); ++r)
+      if (!table->isRowHidden (r))
+        {
+          auto const f = model->index (r, FrequencyList_v2_101::frequency_column).data (Qt::EditRole).toULongLong ();
+          QVERIFY (f >= 14000000 && f <= 14350000);
+          auto const m = model->index (r, FrequencyList_v2_101::mode_column).data ().toString ();
+          QVERIFY2 (m == "FT8" || m == QLatin1String {Modes::name (Modes::ALL)}, qPrintable (m));
+        }
+    // cambiando l'ordine il filtro resta giusto
+    table->sortByColumn (FrequencyList_v2_101::frequency_column, Qt::DescendingOrder);
+    for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+    QCOMPARE (shown (), few);
+    // «Elimina» con tutto selezionato toglie solo le righe che si vedono
+    table->selectionModel ()->select (QItemSelection {model->index (0, 0), model->index (total - 1, 0)},
+                                      QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    auto * del = dialog_->findChild<QToolButton *> ("nbmFreqDelete");
+    QVERIFY (del);
+    del->click ();
+    for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+    QCOMPARE (model->rowCount (), total - few);
+
+    // la ricerca trova anche cio' che sta in una linguetta chiusa, e la apre
+    tabs->setCurrentIndex (0);
+    inner->setCurrentIndex (0);
+    auto * search = dialog_->findChild<QLineEdit *> ("nbmSettingsSearchEdit");
+    QVERIFY (search);
+    QTest::keyClicks (search, "Frequency Calibration");
+    QTest::keyClick (search, Qt::Key_Escape);
+    QTest::keyClick (search, Qt::Key_Return);
+    for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+    QCOMPARE (tabs->currentWidget ()->objectName (), QString {"frequencies_tab"});
+    QCOMPARE (inner->currentIndex (), 2);
+    dialog_->hide ();
   }
 
   // tempo e memoria per costruire la finestra (a ogni avvio) e per la prima apertura (controlli della 526).

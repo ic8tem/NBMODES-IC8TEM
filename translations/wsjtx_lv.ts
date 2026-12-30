@@ -3454,6 +3454,34 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Kur atrodas rindas frekvenču sarakstā, kas atveras no joslas lauka.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Joslas un TX robežas</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverteri un kalibrēšana</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Režīms:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Visi režīmi</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Rāda tikai šīs joslas rindas. Pārējās paliek sarakstā.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Rāda tikai šī režīma rindas un tās, kas der visiem režīmiem. Pārējās paliek sarakstā.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Izslēgtie diapazoni pazūd no joslas Diapazons, no kompaktās joslas diapazonu saraksta un no MSHV izkārtojuma. To frekvences paliek darba frekvenču sarakstā. Tā pati izvēle kā Skats › Režīmu un joslu pogas.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

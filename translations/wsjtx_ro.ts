@@ -3481,6 +3481,34 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Unde se așază liniile în lista de frecvențe care se deschide din caseta benzii.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Benzi și limite TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transvertere și calibrare</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mod:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Toate modurile</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Arată doar liniile acestei benzi. Celelalte rămân în listă.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Arată doar liniile acestui mod și cele valabile pentru toate modurile. Celelalte rămân în listă.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Benzile oprite dispar din bara Bandă, din lista de benzi a barei compacte și din aranjamentul MSHV. Frecvențele lor rămân în lista frecvențelor de lucru. Este aceeași alegere ca în Vizualizare › Butoane mod și bandă.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

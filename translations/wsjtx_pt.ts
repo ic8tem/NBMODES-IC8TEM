@@ -3449,6 +3449,34 @@ Nunca durante uma transmissão, após um erro CAT ou uma falha, nem enquanto o N
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Onde ficam as linhas na lista de frequências que se abre na caixa da banda.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bandas e limites TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverters e calibração</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Modo:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Todos os modos</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Mostra só as linhas desta banda. As outras ficam na lista.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Mostra só as linhas deste modo e as válidas para todos os modos. As outras ficam na lista.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>As bandas desligadas desaparecem da barra Banda, da lista de bandas da barra compacta e da disposição MSHV. As suas frequências ficam na lista das frequências de trabalho. É a mesma escolha de Ver › Botões de modo e banda.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

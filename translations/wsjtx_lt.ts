@@ -3481,6 +3481,34 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Kur dedamos eilutės dažnių sąraše, atsidarančiame iš juostos lauko.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Juostos ir TX ribos</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverteriai ir kalibravimas</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Režimas:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Visi režimai</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Rodo tik šios juostos eilutes. Kitos lieka sąraše.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Rodo tik šio režimo ir visiems režimams galiojančias eilutes. Kitos lieka sąraše.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Išjungti diapazonai dingsta iš diapazonų juostos, iš kompaktiškos juostos diapazonų sąrašo ir iš MSHV išdėstymo. Jų dažniai lieka darbinių dažnių sąraše. Tas pats pasirinkimas kaip Rodymas › Režimų ir juostų mygtukai.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -3480,6 +3480,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>היכן ממוקמות השורות ברשימת התדרים שנפתחת מתיבת התחום.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>תחומים ומגבלות TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>טרנסוורטרים וכיול</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>אופן:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>כל האופנים</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>מציג רק את השורות של תחום זה. האחרות נשארות ברשימה.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>מציג רק את השורות של אופן זה ואת אלה שתקפות לכל האופנים. האחרות נשארות ברשימה.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>פסים כבויים נעלמים מרצועת הפסים, מרשימת הפסים של הרצועה הקומפקטית ומסידור MSHV. התדרים שלהם נשארים ברשימת תדרי העבודה. זו אותה בחירה כמו בתצוגה › כפתורי מצבים ופסים.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

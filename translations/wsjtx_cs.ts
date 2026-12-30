@@ -3481,6 +3481,34 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Kam se umisťují řádky v seznamu kmitočtů, který se otevírá z pole pásma.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Pásma a limity TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transvertory a kalibrace</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mód:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Všechny módy</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Zobrazí jen řádky tohoto pásma. Ostatní zůstávají v seznamu.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Zobrazí jen řádky tohoto módu a ty, které platí pro všechny módy. Ostatní zůstávají v seznamu.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Vypnutá pásma zmizí z lišty pásem, ze seznamu pásem v kompaktní liště a z uspořádání MSHV. Jejich kmitočty zůstávají v seznamu pracovních kmitočtů. Stejná volba jako Zobrazení › Tlačítka módů a pásem.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

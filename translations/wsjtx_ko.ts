@@ -3479,6 +3479,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>밴드 상자에서 열리는 주파수 목록에서 줄을 놓는 위치입니다.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>밴드와 TX 한계</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>트랜스버터와 보정</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>모드:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>모든 모드</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>이 밴드의 줄만 표시합니다. 나머지는 목록에 남습니다.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>이 모드의 줄과 모든 모드에 유효한 줄만 표시합니다. 나머지는 목록에 남습니다.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>꺼진 밴드는 밴드 표시줄, 컴팩트 표시줄의 밴드 목록 및 MSHV 배치에서 사라집니다. 해당 주파수는 작업 주파수 목록에 남습니다. 보기 › 모드 및 밴드 버튼과 같은 선택입니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

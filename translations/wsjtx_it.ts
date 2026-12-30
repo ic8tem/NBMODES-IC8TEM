@@ -3635,6 +3635,34 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Dove stanno le righe nell&apos;elenco delle frequenze che si apre dalla casella della banda.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bande e limiti TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverter e calibrazione</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Modo:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Tutti i modi</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Mostra solo le righe di questa banda. Le altre restano nell&apos;elenco.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Mostra solo le righe di questo modo e quelle valide per tutti i modi. Le altre restano nell&apos;elenco.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Le bande spente spariscono dalla fascia Banda, dalla tendina delle bande della fascia compatta e dalla disposizione MSHV. Le loro frequenze restano nell&apos;elenco delle frequenze di lavoro. È la stessa scelta di Vista › Pulsanti dei modi e delle bande.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

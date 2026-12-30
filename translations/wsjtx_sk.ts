@@ -3481,6 +3481,34 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Kam sa umiestňujú riadky v zozname frekvencií, ktorý sa otvára z poľa pásma.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Pásma a limity TX</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transvertory a kalibrácia</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Mód:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Všetky módy</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Zobrazí len riadky tohto pásma. Ostatné zostávajú v zozname.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Zobrazí len riadky tohto módu a tie, ktoré platia pre všetky módy. Ostatné zostávajú v zozname.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Vypnuté pásma zmiznú z lišty pásiem, zo zoznamu pásiem kompaktnej lišty a z usporiadania MSHV. Ich frekvencie zostávajú v zozname pracovných frekvencií. Rovnaká voľba ako Zobrazenie › Tlačidlá módov a pásiem.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

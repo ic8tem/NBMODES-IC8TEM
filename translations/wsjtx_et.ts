@@ -3446,6 +3446,34 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>Kuhu paigutatakse read bandiväljalt avanevas sagedusloendis.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>Bandid ja TX-piirid</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>Transverterid ja kalibreerimine</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Režiim:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Kõik režiimid</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>Näitab ainult selle bandi ridu. Teised jäävad loendisse.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>Näitab ainult selle režiimi ridu ja neid, mis kehtivad kõigile režiimidele. Teised jäävad loendisse.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>Välja lülitatud sagedusalad kaovad Sagedusala ribalt, kompaktse riba sagedusalade loendist ja MSHV paigutusest. Nende sagedused jäävad töösageduste loendisse. Sama valik mis Vaade › Režiimi- ja sagedusala nupud.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

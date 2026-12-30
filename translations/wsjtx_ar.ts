@@ -3484,6 +3484,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>مكان الأسطر في قائمة الترددات التي تفتح من مربع النطاق.</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>النطاقات وحدود الإرسال</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>المحولات والمعايرة</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>الوضع:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>كل الأوضاع</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>يعرض أسطر هذا النطاق فقط. تبقى الأخرى في القائمة.</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>يعرض أسطر هذا الوضع فقط وتلك الصالحة لكل الأوضاع. تبقى الأخرى في القائمة.</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>تختفي النطاقات المتوقفة من شريط النطاقات، ومن قائمة النطاقات في الشريط المضغوط، ومن ترتيب MSHV. تبقى تردداتها في قائمة ترددات العمل. هو نفس الاختيار في عرض › أزرار الوضع والنطاق.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -36,3 +36,5 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TE
 - **Voce 853 (IZ7NLJ, Fabio):** nominativi fra < > un punto più piccoli, a scelta (☰ › Vista), spenta di serie. Prova `test_displaytext`.
 - **Voce 852 (IZ7NLJ, Fabio):** vista JTDX, la barra fra le decodifiche va più a destra: i comandi in alto e Tx1-Tx6 si stringono. Prova `test_wsjtx_percent_Jtdx_tirata`.
 - **Voce 854 (IZ7NLJ, Fabio):** carattere e allineamento dell'elenco delle frequenze in Impostazioni › Generale. Prova `test_nbm_cfg_more`.
+- **Voce 855 (IZ7NLJ, Fabio):** scheda Frequenze a tre linguette interne con filtri Banda e Modo. Prova `frequenciesPageFitsSmallScreens` in `test_nbm_cfg_more`.
+- **Voce 856 (IZ7NLJ, Fabio):** doppio clic su «IU5SEY/7 <E21EIC> 73»: si prende E21EIC. Prova `clickOnCompoundForeignSignoffTakesTheSender` in `test_qso_reaction`.

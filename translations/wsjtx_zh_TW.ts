@@ -3445,6 +3445,34 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
         <translation>從波段框開啟的頻率清單中各行的位置。</translation>
     </message>
+    <message>
+        <source>Bands and TX limits</source>
+        <translation>波段和發射限制</translation>
+    </message>
+    <message>
+        <source>Transverters and calibration</source>
+        <translation>變頻器和校準</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>模式:</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>所有模式</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this band. The others stay in the list.</source>
+        <translation>只顯示此波段的行。其他行仍保留在清單中。</translation>
+    </message>
+    <message>
+        <source>Shows only the rows of this mode and those valid for every mode. The others stay in the list.</source>
+        <translation>只顯示此模式和適用於所有模式的行。其他行仍保留在清單中。</translation>
+    </message>
+    <message>
+        <source>Switched off bands disappear from the Band strip, from the band list of the compact strip and from the MSHV arrangement. Their frequencies stay in the list of the working frequencies. Same choice as View › Mode and band buttons.</source>
+        <translation>關閉的頻段會從頻段列、精簡列的頻段清單及 MSHV 排列中消失。其頻率仍保留在工作頻率清單中。與 檢視 › 模式與頻段按鈕 的選擇相同。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
