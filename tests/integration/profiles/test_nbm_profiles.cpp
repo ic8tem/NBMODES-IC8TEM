@@ -20,6 +20,7 @@
 //  - blockedRadioRestarts e stuckCloseRestarts: la chiusura del cambio si ferma (radio che non risponde piu', o altro oltre i 60 s
 //    della voce 652). NBMODES esce e riparte da solo, una volta sola, col profilo scelto e senza perdere niente. Solo su Windows.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
+#include <QColor>
 #include <QtTest>
 
 #include <QDir>
@@ -1158,13 +1159,21 @@ private Q_SLOTS:
     QString const key = QStringLiteral ("NBM/ColorEveryLine");
     auto updated = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
     updated.insert (key, false);
+    // voce 850: tema scuro col verde del «gia' lavorato». Nel primo e' quello vecchio di serie, nel secondo lo ha scelto l'operatore
+    QString const green = QStringLiteral ("NBM/WorkedColor"), mine = QStringLiteral ("#128034");
+    updated.insert (QStringLiteral ("NBM/Theme"), QStringLiteral ("Notte"));
+    updated.insert (QStringLiteral ("NBM/DecodeColors"), QStringLiteral ("scuro-v6"));
+    updated.insert (green, QStringLiteral ("#00bf00"));
     auto chosen = updated;
     chosen.insert (QStringLiteral ("NBM/ColorEveryLineOnce"), true);
+    updated.insert (green, mine);
+    auto const renewed = [] (Station const& s) {return s.verbose ().filter (QStringLiteral ("dei temi scuri rinnovato, 1 chiavi (voce 850)")).size ();};
     Station s {QStringLiteral ("PROFCOLORI9")};
     CHECK (s.start (chosen, {{kSecond, updated}}));   // il secondo non e' ancora stato aperto con la 1.18.0
     CHECK (s.wait (kListening + kInputA, 120));
     CHECK (s.ready ());
     SAME (s.saved (key), QStringLiteral ("false"));
+    SAME (renewed (s), 1);
     CHECK (s.shows (QStringLiteral ("azione nbmActProfManage"), QStringLiteral ("[nbmFullProfilesDialog]")));
     CHECK (s.shows (QStringLiteral ("clic nbmFullProfNew"), QStringLiteral ("[nbmFullProfName]")));
     CHECK (s.done (QStringLiteral ("scrivi nbmFullProfNameEdit Terzo")));
@@ -1179,6 +1188,9 @@ private Q_SLOTS:
     SAME (s.savedProfile (QStringLiteral ("Terzo")).value (key).toString (), QStringLiteral ("false"));
     SAME (s.savedProfile (kHome).value (key).toString (), QStringLiteral ("false"));
     SAME (s.saved (key), QStringLiteral ("true"));   // il secondo si accende la prima volta che si apre
+    SAME (s.saved (green), mine);                    // e il suo colore resta
+    SAME (renewed (s), 1);
+    SAME (s.savedProfile (kHome).value (green).value<QColor> ().name (), QStringLiteral ("#1a441a"));
   }
 
   void newRenameDelete ()

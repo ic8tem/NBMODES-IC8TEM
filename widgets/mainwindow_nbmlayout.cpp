@@ -5108,7 +5108,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       if (!nbm::themeStyleSheet (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()).isEmpty ())
         nbmApplyDefaults ();
       // IC8TEM-Claude (30/12, voce 847, IC8TEM: «accendila anche per chi aggiorna, come Emiliano»): una volta sola per
-      // profilo completo (ognuno ha le sue impostazioni, e quelli vecchi l'hanno spenta), senza alzare la revisione di serie (rimetterebbe anche i colori scelti dall'operatore).
+      // profilo completo (ognuno ha le sue impostazioni, e quelli vecchi l'hanno spenta), senza alzare la revisione di
+      // serie (rimetterebbe anche i colori scelti dall'operatore).
       // Chi poi la spegne la ritrova spenta
       if (!m_settings->value ("NBM/ColorEveryLineOnce", false).toBool ())
         {
@@ -5117,6 +5118,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           LOG_INFO ("Colori: «Colore su tutte le righe» acceso una volta per chi aggiorna (voce 847)");
           nbmApplyWorkedStyle ();
         }
+      // voce 850: verde del «gia' lavorato» dei temi scuri, se e' ancora quello vecchio di serie
+      {
+        auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+        if (int const n = nbm::notifyColors::renewDarkWorkedGreen (*m_settings, nbm::themeStyleSheet (theme).isEmpty ()))
+          {
+            LOG_INFO ("Colori: verde del gia' lavorato dei temi scuri rinnovato, " << n << " chiavi (voce 850)");
+            nbmApplyWorkedStyle ();
+          }
+      }
     }
 
   // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti
@@ -15946,6 +15956,7 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // colori del bozzetto Colori.dc, una volta per tipo di tema: le modifiche fatte poi
   // dall'utente in Impostazioni › Colori restano finche' non si passa da tema chiaro a scuro
   if (nbm::themeStyleSheet (theme).isEmpty ()) return;   // "WSJT-X classico": colori di WSJT-X
+  nbm::notifyColors::leaveClassicWorkedGreen (*m_settings);   // voce 850
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
   // v5 (1/12, IC8TEM: «colori solo per le cose da lavorare, altrimenti e' un arlecchino»): colori solo sulle
   // righe lavorabili (CQ, 73, chi mi chiama), «nuovo nominativo» spento, gia' lavorato senza sfondo (solo barrato)

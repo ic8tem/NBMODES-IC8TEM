@@ -28,7 +28,7 @@ namespace nbm
   struct WorkedStyle
   {
     bool background {true};          // sfondo colorato (verde JTDX)
-    QColor color {0x00, 0xff, 0x00}; // #00ff00 chiaro, #00bf00 nei temi scuri
+    QColor color {0x00, 0xff, 0x00}; // #00ff00 chiaro, #1a441a nei temi scuri (voce 850)
     bool strike {true};              // barrato
     bool underline {false};          // sottolineato
     bool everyLine {true};           // colore su tutte le righe (CQ, rapporti, RRR, 73)

@@ -9,6 +9,7 @@
 
 #include <QBrush>
 #include <QColor>
+#include <QSettings>
 #include <QString>
 
 #include "models/DecodeHighlightingModel.hpp"
@@ -58,6 +59,42 @@ namespace nbm
     }
 
     inline QColor defaultWorked (bool dark) {return dark ? QColor {0x26, 0x26, 0x26} : QColor {0xe8, 0xe8, 0xe8};}
+    // IC8TEM-Claude (30/12, voce 850, IC8TEM: «correggi il verde del già lavorato nel tema scuro»): il verde di serie dei temi
+    // scuri era #00bf00 (JTDX): testo dei CQ quasi illeggibile (contrasto 1,8) e piu' vistoso di ogni novita'. Il nuovo e' quello
+    // di defaults/nbmodes-defaults.ini (colore.scuro.Lavorato); la prova controlla che siano uguali
+    inline QColor oldDarkWorkedGreen () {return QColor {0x00, 0xbf, 0x00};}
+    inline QColor darkWorkedGreen () {return QColor {0x1a, 0x44, 0x1a};}
+
+    // chi aggiorna, una volta sola per profilo completo: dove c'e' ancora il verde vecchio di serie va il nuovo; un colore scelto
+    // dall'operatore, la serie chiara e «WSJT-X classico» non si toccano. Torna quante chiavi ha cambiato.
+    // Il colore in uso e' della serie scura se lo dice NBM/DecodeColors. Il classico tiene i colori del tema di prima: li' il
+    // colore in uso resta, e si rinnova quando si torna a un tema di NBMODES (leaveClassicWorkedGreen)
+    inline QString workedGreenPendingKey () {return QStringLiteral ("NBM/DarkWorkedGreenPending");}
+    inline int renewDarkWorkedGreen (QSettings& s, bool classic)
+    {
+      QString const once = QStringLiteral ("NBM/DarkWorkedGreenOnce");
+      if (s.value (once, false).toBool ()) return 0;
+      QStringList keys {setKey (true) + QStringLiteral ("WorkedColor"), QStringLiteral ("NBM/Defaults/Applied/colore.scuro.Lavorato")};
+      if (s.value (QStringLiteral ("NBM/DecodeColors")).toString ().startsWith (QLatin1String ("scuro")))
+        {
+          if (classic) s.setValue (workedGreenPendingKey (), true);
+          else keys << QStringLiteral ("NBM/WorkedColor");
+        }
+      int changed = 0;
+      for (auto const& k : keys)
+        if (s.contains (k) && s.value (k).value<QColor> () == oldDarkWorkedGreen ()) {s.setValue (k, darkWorkedGreen ()); ++changed;}
+      s.setValue (once, true);
+      return changed;
+    }
+    // si torna dal classico a un tema di NBMODES: prima che la serie in uso venga salvata o tenuta
+    inline void leaveClassicWorkedGreen (QSettings& s)
+    {
+      if (!s.contains (workedGreenPendingKey ())) return;
+      s.remove (workedGreenPendingKey ());
+      QString const live = QStringLiteral ("NBM/WorkedColor");
+      if (s.value (live).value<QColor> () == oldDarkWorkedGreen ()) s.setValue (live, darkWorkedGreen ());
+    }
+
     inline QColor defaultOtherStd (bool dark) {return dark ? QColor {0x96, 0xac, 0xa2} : QColor {0x80, 0x80, 0x80};}
   }
 }

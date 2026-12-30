@@ -27,3 +27,4 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TE
 - **Voce 843 (IZ0BTV, Simone):** Multi Answer, la TX non resta più spenta in tre casi. Prova `test_wsjtx_ma_tx`.
 - **Voce 847 (IK3BNO, Emiliano):** «Colore su tutte le righe» acceso di serie, e una volta sola per chi aggiorna. Si spegne in Vista › Aspetto › Già lavorato. Prova `test_nbm_profiles_everyLine*`.
 - **Voce 848 (IC8AIK, Mario):** scala delle frequenze coi segni RX e TX sopra la cascata, a scelta. Spenta di serie. Prova `test_widegraph_look`.
+- **Voce 850 (IC8TEM):** nei temi scuri il verde del «già lavorato» è più scuro: il testo si legge e le novità restano più in vista. Un colore scelto a mano resta. Prova `test_nbm_notify_colors`.
