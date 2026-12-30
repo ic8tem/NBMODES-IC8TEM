@@ -51,7 +51,8 @@ Decise da IC8TEM: le domande non si rifanno. Senza altra indicazione sono per la
 - **[DA FARE] 901**, MSK144: fase mobile anche nel decoder MSHV, dopo i riscontri in aria della 828.
 - **[DA FARE] 902**, MSK144: segnale forte tolto per cercare quello sotto, prova con misure.
 - **[DA FARE] 903**, ping forte non letto riprovato negli altri modi MS, spento di serie. **904**, MSK144 sui PC lenti: solo un avviso che suggerisce di stringere F Tol.
-- **[DA FARE] 905**, FSK441: righe senza niente di riconoscibile in grigio, mai tolte. **906**, soglia «Auto» secondo il rumore, spenta di serie.
+- **[FATTA il 30/12 per la 1.19, da guardare a video] 905**, FSK441: righe senza niente di riconoscibile in grigio, mai tolte (Attività di banda, anche righe ★).
+- **[DA FARE] 906**, soglia «Auto» secondo il rumore, spenta di serie.
 - **[DA FARE] 907**, FSK441: somma delle ripetizioni dentro lo stesso ping, prova con misure; ZAP e NB2 anche in FSK441, spenti di serie.
 - **[DA FARE] 908**, elenco degli ultimi 20 ping non letti, da rileggere con un clic. Registrazioni: MSK144 in 2 metri.
 - Risposto no: somma fra ping diversi (resta il divieto), messaggi Sh accesi da soli.

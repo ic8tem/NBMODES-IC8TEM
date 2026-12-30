@@ -4873,6 +4873,10 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
           nbmMsDoubt = v.doubtful;
         }
     }
+  // voce 905: la riga sommata (★) non passa dal riconoscitore (non deve insegnargli niente), ma se non ha niente di
+  // riconoscibile va in grigio anche lei
+  if (nbmStar && nbm::msFskMode (m_nbmFastModeLabel) && nbmMsNothingRecognised (decodedtext.message ()))
+    nbm::msPrioriMark () = {QStringLiteral ("?"), true};
 
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
   if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text, m_TRperiod);   // voce 597: prima dei filtri

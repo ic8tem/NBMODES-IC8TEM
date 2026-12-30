@@ -4783,6 +4783,10 @@ esclusi.
 Nei modi MS a testo (FSK441, JTMS, ISCAT, JT6M) una riga con meno di due nominativi è spesso rumore: esce grigia col segno
 **⚠**. Passa il mouse sul segno per leggere il perché. La riga non viene tolta: controllala prima di rispondere.
 
+In **FSK441**, dalla 1.19.0, una riga senza **niente di riconoscibile** (nessun nominativo, rapporto, locatore, CQ, RRR o 73,
+e nessun pezzo del tuo nominativo o di quello del DX) è sempre grigia col segno **?**, anche
+nelle righe ★. Non viene mai tolta: un ping debole può portare un pezzo che solo tu sai leggere.
+
 ### Rientro sulla frequenza di CQ
 
 **La casella «Tx CQ nnn».** La frequenza CQ accanto si può scrivere solo con «Tx CQ» acceso (dalla 1.11.0; prima

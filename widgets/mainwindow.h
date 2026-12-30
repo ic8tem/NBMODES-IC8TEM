@@ -2545,6 +2545,7 @@ private:
   bool m_nbmAllcall7Warned {false};   // voce 543: avviso ALLCALL7.TXT del decoder detto una volta sola
   // IC8TEM-Claude (8/12, voce 23): riconoscitore MS a priori (widgets/mainwindow_mspriori.cpp)
   nbm::MsVerdict nbmMsPrioriJudge (DecodedText const& dt, QString const& mode, char source);
+  bool nbmMsNothingRecognised (QString const& text) const;   // voce 905
   std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;
   QDateTime m_nbmMsPrioriCall3Time;
   int m_nbmMsPrioriSaved {0};

@@ -4330,6 +4330,8 @@ Turn them on if you see steady vertical lines on the waterfall (ZAP) or crackles
 
 In the text MS modes (FSK441, JTMS, ISCAT, JT6M) a line with fewer than two callsigns is often noise: it comes out grey with the **⚠** mark. Hover the mouse over the mark to read why. The line is not removed: check it before answering.
 
+In **FSK441**, since 1.19.0, a line with **nothing recognisable** (no callsign, report, locator, CQ, RRR or 73, and no piece of your callsign or of the DX callsign) is always grey with the **?** mark, also in the ★ lines. It is never removed: a weak ping can carry a piece that only you can read.
+
 ### Back to the CQ frequency
 
 **The «Tx CQ nnn» box.** The CQ frequency next to it can be typed only with «Tx CQ» on (since 1.11.0; before, it became
