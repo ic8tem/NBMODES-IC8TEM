@@ -46,6 +46,11 @@ quello che non è migliorato.
   stesse 12 righe sulla registrazione di prova.
 - **30/12, timer:** Wait and Pounce cerca il suo menu una volta e non ogni 400 ms; `txboth` si cerca sul disco una volta e non 10 volte
   al secondo con Abilita TX acceso; il fumetto di «CQ» si scrive solo se cambia; una regex di ALL.TXT non si ricompila a ogni riga.
+- **30/12, CALL3.TXT:** il salvataggio di ogni ora copia i tratti che non cambiano. Misurato su una copia del CALL3.TXT di serie (1,32 milioni di
+  righe), PC di sviluppo: **da 3,5-3,9 s a 0,28 s**; una sola copia del file in memoria invece di due (circa 22 MB in meno durante il salvataggio, calcolati). File
+  uguale byte per byte in 3 giri di fila e su 72 file sporcati apposta. L'indice ha un margine di 128 kB: le voci nuove non ne fanno
+  più copiare 20 MB nel thread della finestra.
+- **30/12, PSK Reporter:** l'elenco dei nominativi si pulisce una volta al minuto e non a ogni spot; gli spot mandati sono gli stessi.
 
 ## 6. Trovato dalla lettura del 30/12, da fare
 - **Ridisegni lenti** (296-386 ms sul PC di sviluppo, registro del 29/12; tutti nei primi secondi dopo l'avvio):
@@ -56,3 +61,6 @@ quello che non è migliorato.
 - Fumetti delle viste compatta e MSHV: HTML convertito in testo ogni 500 ms anche se non cambia.
 - Evidenza dei nominativi: risale il periodo riga per riga a ogni nominativo.
 - Giro da 2 s della scheda anche con la finestra ridotta a icona.
+- Indice di CALL3.TXT da 16 a 12 byte a voce: circa 5 MB fissi in meno.
+- Scala della cascata ridisegnata a ogni riga in JT4 e Q65-D/E.
+- Voci del log più piccole: 2-3 MB, solo con log da 50.000 QSO.

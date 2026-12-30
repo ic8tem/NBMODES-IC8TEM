@@ -113,6 +113,7 @@ namespace
     for (char const * p = b; p < e; ++p) {h ^= quint64 (static_cast<unsigned char> (ascii_upper (*p))); h *= 1099511628211ULL;}
     return h;
   }
+  constexpr size_t kPatchRoom = 8192;   // voce 834: 128 kB
   quint64 pack_grid6 (char const * g) {quint64 k = 0; std::memcpy (&k, g, 6); return k;}
 
   QString pick_value (QJsonValue const& v)
@@ -173,11 +174,69 @@ namespace
     return sf.open (QIODevice::WriteOnly) && sf.write (out) == out.size () && sf.commit ();
   }
 
+  // IC8TEM-Claude (30/12, voce 834, IC8TEM: «ottimizzazione cpu gpu ram»): il file nuovo e' fatto dei tratti del file letto
+  // rimasti uguali piu' le poche righe nuove. Non si tiene una seconda copia da 20 MB: si scrivono i tratti
+  struct Pieces
+  {
+    struct Run {qint64 off; qint64 len; bool added;};
+    std::vector<Run> runs;
+    QByteArray added;                      // righe nuove, una dopo l'altra
+    // tratto [off, off + len) del file letto, uguale nel file nuovo
+    void keep (qint64 off, qint64 len)
+    {
+      if (len <= 0) return;
+      if (!runs.empty () && !runs.back ().added && runs.back ().off + runs.back ().len == off) runs.back ().len += len;
+      else runs.push_back ({off, len, false});
+    }
+    void put (QString const& s)
+    {
+      auto const from = added.size ();
+      added += s.toLatin1 ();
+      added += '\n';
+      runs.push_back ({from, added.size () - from, true});
+    }
+  };
+
+  bool save_pieces (QString const& path, QByteArray const& data, Pieces const& out)
+  {
+    QFile::setPermissions (path, QFile::permissions (path) | QFileDevice::WriteOwner);
+    QSaveFile sf {path};
+    if (!sf.open (QIODevice::WriteOnly)) return false;
+    for (auto const& r : out.runs)
+      if (sf.write ((r.added ? out.added : data).constData () + r.off, r.len) != r.len) return false;   // senza commit resta il file di prima
+    return sf.commit ();
+  }
+
+  // voce 834: riga del blocco FONTI che si riconosce dai byte, senza QString: «NOMINATIVO,LOCATORE,,,» gia' pulita, oppure
+  // bare_line con un secondo campo lungo ne' 4 ne' 6. Lunghezza del nominativo, o 0: decide la via di prima
+  int plain_line (char const * b, char const * e)
+  {
+    auto const n = e - b;
+    if (n < 4 || (b[0] == '/' && b[1] == '/') || !std::memcmp (b, "ZZZZ", 4)) return 0;
+    char const * p = b;
+    while (p < e && ((*p >= 'A' && *p <= 'Z') || (*p >= '0' && *p <= '9') || *p == '/')) ++p;
+    if (p == b || p == e || *p != ',') return 0;
+    int const len = int (p - b);
+    char const * const g = ++p;
+    while (p < e && *p != ',') if (*p <= ' ' || *p++ >= 0x7F) return 0;   // char con segno: oltre 0x7F e' negativo
+    int const gn = int (p - g);
+    if (gn == 4 || gn == 6) return e - p == 3 && p[1] == ',' && p[2] == ',' && grid_bytes_ok (g, gn) ? len : 0;
+    if (len < 3) return 0;
+    for (; p < e; ++p) if (*p <= ' ' || *p >= 0x7F) return 0;
+    return len;
+  }
+
+  int compare_calls (char const * a, int na, char const * b, int nb)
+  {
+    int const c = std::memcmp (a, b, size_t (std::min (na, nb)));
+    return c ? c : na - nb;
+  }
+
   // IC8TEM-Claude T1 (4/12): via veloce. Restituisce -2 se 'data' non e' esattamente quello che la via vecchia
   // riscriverebbe senza voci imparate (testa, marcatori in ordine e una volta sola: voce 492 seguito, righe gia' pulite, blocco FONTI in ordine di QMap
   // senza doppioni ne' nominativi a mano/cluster, nessun \r, ultima riga chiusa da \n): solo allora l'uscita della
   // via vecchia e' il file stesso con le voci imparate inserite o cambiate al loro posto, ed e' quello che si scrive qui.
-  int apply_fast (QByteArray const& data, QHash<QString, QString> const& learned, QByteArray& out, FlushResult& fr)
+  int apply_fast (QByteArray const& data, QHash<QString, QString> const& learned, Pieces& out, FlushResult& fr)
   {
     // IC8TEM-Claude (4/12, T1 misura): -2 con il motivo, per la riga "T1 CALL3" del log verboso
     auto slow = [&fr] (char const * why) {fr.t1Why = QString::fromLatin1 (why); return -2;};
@@ -190,12 +249,22 @@ namespace
     QSet<QString> pinned;
     std::vector<std::pair<QString, QString>> changes;
     QHash<QString, int> delta;                     // variazione del conteggio dei locatori a 6 caratteri
-    out.reserve (data.size () + learned.size () * 24 + 4096);
-    auto put = [&out] (QString const& s) {out += s.toLatin1 (); out += '\n';};
+    // voce 834: quasi tutte le righe del blocco FONTI non cambiano: si riconoscono dai byte e restano dove sono. Prima ognuna
+    // delle 1,27 milioni passava da QString, split ed espressione regolare: 2,5-3,1 s sull'i7 ogni ora
+    std::vector<QByteArray> keyBytes;              // come keys
+    std::vector<QByteArray> pinnedBytes;           // come pinned, in ordine (dal segnaposto FONTI in poi e' completo)
+    bool plain = true;
+    for (auto const& k : keys)
+      {
+        for (auto const ch : k) if (ch.unicode () >= 0x80) plain = false;   // l'ordine dei byte non varrebbe: via di prima
+        keyBytes.push_back (k.toLatin1 ());
+      }
+    size_t pi = 0;
+    int prevAt = 0, prevLen = 0;                   // ultimo nominativo del blocco FONTI visto dai byte
     // voce del blocco FONTI che entra o cambia: stessa riga della via vecchia, annotata per l'indice
     auto change = [&] (QString const& key, QString const& oldGrid, QString const& value) {
         QString const text = key + ',' + value + ",,,";
-        put (text);
+        out.put (text);
         ++n;
         QString c, g;
         if (!split_line (text, c, g) || c != key) {patchable = false; fr.t1IndexWhy = "voce imparata non rileggibile"; return;}
@@ -221,6 +290,27 @@ namespace
     while (pos < data.size ())
       {
         int const nl = data.indexOf ('\n', pos);   // c'e' sempre: il file finisce con \n
+        int const at = pos;
+        auto const same = [&] {out.keep (at, nl + 1 - at);};
+        if (where == 4 && plain)
+          if (int const len = plain_line (data.constData () + at, data.constData () + nl))
+            {
+              char const * const c = data.constData () + at;
+              while (pi < pinnedBytes.size () && compare_calls (pinnedBytes[pi].constData (), pinnedBytes[pi].size (), c, len) < 0) ++pi;
+              // in ordine, non fissato e prima del prossimo nominativo imparato: la riga resta com'e'
+              if ((!prevLen || compare_calls (data.constData () + prevAt, prevLen, c, len) < 0)
+                  && (pi == pinnedBytes.size () || compare_calls (pinnedBytes[pi].constData (), pinnedBytes[pi].size (), c, len))
+                  && (ki == keys.size () || compare_calls (c, len, keyBytes[size_t (ki)].constData (), keyBytes[size_t (ki)].size ()) < 0))
+                {
+                  prevAt = at;
+                  prevLen = len;
+                  same ();
+                  pos = nl + 1;
+                  continue;
+                }
+            }
+        // via di prima, riga per riga: il nominativo precedente puo' averlo visto la via dei byte
+        if (prevLen) {prev = QString::fromLatin1 (data.constData () + prevAt, prevLen); prevLen = 0;}
         QString const raw = QString::fromLatin1 (data.constData () + pos, nl - pos);
         pos = nl + 1;
         QString const t = raw.trimmed ();
@@ -230,7 +320,14 @@ namespace
             // ognuno una volta sola e in ordine (un blocco doppio in fondo, file di prima della correzione: via completa)
             if (!(m == where + 1 || (m == 3 && where == 1)) || raw != t) return slow ("marcatori fuori ordine, doppi o con spazi");
             where = m;
-            put (raw);
+            if (m == 4)
+              {
+                for (auto const& c : pinned)
+                  if (std::all_of (c.cbegin (), c.cend (), [] (QChar ch) {return ch.unicode () < 0x80;})) pinnedBytes.push_back (c.toLatin1 ());
+                std::sort (pinnedBytes.begin (), pinnedBytes.end (), [] (QByteArray const& a, QByteArray const& b) {
+                    return compare_calls (a.constData (), a.size (), b.constData (), b.size ()) < 0;});
+              }
+            same ();
             continue;
           }
         if (t.isEmpty ()) return slow ("riga vuota");   // la via vecchia toglie le righe vuote
@@ -238,7 +335,7 @@ namespace
           {
             // una riga valida in testa entra nell'indice di load: allora si rilegge tutto, come prima
             if (split_line (raw, call, grid)) {patchable = false; fr.t1IndexWhy = "riga valida prima dei marcatori";}   // IC8TEM-Claude (4/12, T1 misura): motivo
-            put (raw);
+            same ();
             continue;
           }
         if (!split_line (raw, call, grid))
@@ -246,34 +343,34 @@ namespace
             // voce 492 seguito: riga del blocco FONTI senza locatore valido (bare_line), tenuta come la via completa
             if (where != 4 || raw != t || !bare_line (t, &call)) return slow ("riga non valida dopo i marcatori");
             if (pinned.contains (call) || (!prev.isEmpty () && !(prev < call))) return slow ("blocco FONTI non ordinato o doppione");
-            prev = call;
+            prev = call; prevAt = at; prevLen = call.size ();   // voce 834: la riga comincia col nominativo
             insertBefore (&call);
             if (ki < keys.size () && keys[ki] == call)
               {
                 QString const v = learned.value (keys[ki++]);
                 change (call, QString {}, v.startsWith ('!') ? v.mid (1) : v);   // locatore imparato al posto della riga
               }
-            else put (raw);
+            else same ();
             continue;
           }
         if (where != 4)
           {
             if (raw != t) return slow ("riga a mano o cluster con spazi");
             pinned << call;
-            put (raw);
+            same ();
             continue;
           }
         if (pinned.contains (call) || (!prev.isEmpty () && !(prev < call)) || raw != call + ',' + grid + ",,,") return slow ("blocco FONTI non ordinato, doppione o riga non pulita");
-        prev = call;
+        prev = call; prevAt = at; prevLen = call.size ();   // voce 834: la riga comincia col nominativo
         insertBefore (&call);
         if (ki < keys.size () && keys[ki] == call)
           {
             QString const v = learned.value (keys[ki++]);
             if (v.startsWith ('!')) change (call, grid, v.mid (1));   // stazione spostata: si sostituisce
             else if (grid.size () == 4 && v.startsWith (grid)) change (call, grid, v);
-            else put (raw);
+            else same ();
           }
-        else put (raw);
+        else same ();
       }
     if (where != 4) return slow ("manca il blocco FONTI");
     insertBefore (nullptr);
@@ -288,16 +385,34 @@ namespace
   void count_grids (QByteArray const& data, QHash<QString, int>& counts)
   {
     QString call, grid;
+    // voce 834: il locatore si guarda prima sui byte; passa dalla QString solo chi e' fra quelli cercati (pochi)
+    QSet<quint64> wanted;
+    for (auto it = counts.cbegin (); it != counts.cend (); ++it) wanted.insert (pack_grid6 (it.key ().toLatin1 ().constData ()));
+    char const * const d = data.constData ();
     int pos = 0;
     while (pos < data.size ())
       {
-        int nl = data.indexOf ('\n', pos);
+        auto const find = [d] (char ch, int from, int to) {
+            auto const p = static_cast<char const *> (std::memchr (d + from, ch, size_t (to - from)));
+            return p ? int (p - d) : -1;
+          };
+        int nl = find ('\n', pos, data.size ());
         if (nl < 0) nl = data.size ();
-        int const c = data.indexOf (',', pos);
-        if (c >= 0 && c < nl)
+        int const c = find (',', pos, nl);
+        if (c >= 0)
           {
-            int e = data.indexOf (',', c + 1);
-            if (e < 0 || e > nl) e = nl;
+            int e = find (',', c + 1, nl);
+            if (e < 0) e = nl;
+            char const * gb = d + c + 1;
+            char const * ge = d + e;
+            if (std::all_of (gb, ge, [] (char ch) {return static_cast<unsigned char> (ch) < 0x80;}))
+              {
+                while (gb < ge && qt_space (*gb)) ++gb;
+                while (ge > gb && qt_space (ge[-1])) --ge;
+                char g[6];
+                if (ge - gb == 6) for (int i = 0; i < 6; ++i) g[i] = ascii_upper (gb[i]);
+                if (ge - gb != 6 || !wanted.contains (pack_grid6 (g))) {pos = nl + 1; continue;}
+              }
             auto const f = QString::fromLatin1 (data.constData () + c + 1, e - c - 1).trimmed ().toUpper ();
             auto const it = counts.find (f);
             if (it != counts.end () && split_line (QString::fromLatin1 (data.constData () + pos, nl - pos), call, grid)
@@ -322,7 +437,7 @@ namespace
     }
     {
       FlushResult fr;
-      QByteArray out;
+      Pieces out;
       int const n = apply_fast (data, learned, out, fr);
       if (r)
         {
@@ -341,10 +456,9 @@ namespace
       if (n == 0) return 0;
       if (n > 0)
         {
-          if (!save_call3 (path, out)) return -1;
+          if (!save_pieces (path, data, out)) return -1;
           if (r)
             {
-              out = QByteArray {};
               if (fr.patchable && !fr.gridCounts.isEmpty ()) count_grids (data, fr.gridCounts);
               fr.n = n;
               *r = std::move (fr);
@@ -789,7 +903,13 @@ namespace nbm
     idx->entries_.erase (std::unique (idx->entries_.begin (), idx->entries_.end (),
                                       [] (Entry const& a, Entry const& b) {return a.key == b.key;}),
                          idx->entries_.end ());
-    idx->entries_.shrink_to_fit ();
+    // voce 834: margine per le voci nuove di ogni ora (patch): senza, ogni volta si copiavano 20 MB nel thread della finestra
+    {
+      std::vector<Entry> fit;
+      fit.reserve (idx->entries_.size () + kPatchRoom);
+      fit.insert (fit.end (), idx->entries_.cbegin (), idx->entries_.cend ());
+      idx->entries_.swap (fit);
+    }
     for (auto it = counts.cbegin (); it != counts.cend (); ++it)
       if (it.value () >= 50)
         {
@@ -827,7 +947,7 @@ namespace nbm
 
   // IC8TEM-Claude T1 (4/12): stesso risultato di load sul file appena scritto, senza rileggerlo. Le voci a mano,
   // fisse e del cluster (pinned) vengono prima nel file e load tiene la prima: non si toccano. Le nuove si fondono dal fondo,
-  // con una sola reserve esatta (niente raddoppio della capacita' e niente buffer temporaneo).
+  // con una sola reserve (niente raddoppio della capacita' e niente buffer temporaneo), quasi mai: load lascia un margine.
   void Call3Index::patch (std::vector<std::pair<QString, QString>> const& changes, QHash<QString, int> const& gridCounts)
   {
     auto const byKey = [] (Entry const& a, Entry const& b) {return a.key < b.key;};
@@ -847,7 +967,8 @@ namespace nbm
                      fresh.end ());
         std::ptrdiff_t i = std::ptrdiff_t (entries_.size ()) - 1;
         std::ptrdiff_t j = std::ptrdiff_t (fresh.size ()) - 1;
-        entries_.reserve (entries_.size () + fresh.size ());
+        if (entries_.capacity () < entries_.size () + fresh.size ())
+          entries_.reserve (entries_.size () + fresh.size () + kPatchRoom);
         entries_.resize (entries_.size () + fresh.size ());
         std::ptrdiff_t k = std::ptrdiff_t (entries_.size ()) - 1;
         while (j >= 0)
