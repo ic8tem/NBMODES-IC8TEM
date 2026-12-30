@@ -10733,6 +10733,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
               int const full = minimumSizeHint ().height () + (w && w->isHidden () ? w->property ("nbmJtdxTall").toInt () : 0) + (g && g->verticalSpacing () == 1 ? gain : 0);
               if (int const gap = height () < 640 || (tight && height () < std::max (700, full + ahead)) ? 1 : 3; g && g->verticalSpacing () != gap) g->setVerticalSpacing (gap);
               if (bool const want = !(tight && height () < std::max (700, full + ahead)); w && w->isHidden () == want) w->setVisible (want);
+              // voce 852: barra tirata in una finestra da 1024 px: la riga «Genera, Macro, CQ, SkipTx1...» in tedesco andava a capo una
+              // volta in piu' e la finestra restava 14 px piu' alta. La colonna dei Tx tiene il posto che serve per non farlo
+              if (auto * tx = m_nbmMock->jtdxBottom ? m_nbmMock->jtdxBottom->findChild<QWidget *> (QStringLiteral ("nbmJtdxTx")) : nullptr; tx && tx->layout ())
+                if (auto * row = dynamic_cast<nbm::WrapRow *> (tx->layout ()->itemAt (0)))
+                  setMin (tx, pulled && width () < 1200 ? row->narrowestLike (26 * digit) : 0);
             };
           // il divisore deve dare al pannello proprio quella larghezza (niente striscia vuota accanto)
           auto fitBand = [this] {

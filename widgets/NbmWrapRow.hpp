@@ -81,6 +81,16 @@ namespace nbm
       return {w, minimumSize ().height ()};
     }
 
+    // voce 852: la larghezza piu' piccola che tiene le stesse righe che si avrebbero con «wide»
+    int narrowestLike (int wide) const
+    {
+      Row const r = shown ();
+      int const rows = wrapRows (r.min, gap (), wide).size ();
+      int w = std::min (wide, minimumSize ().width ());
+      while (w < wide && wrapRows (r.min, gap (), w).size () > rows) ++w;
+      return w;
+    }
+
     void setGeometry (QRect const& rect) override
     {
       QLayout::setGeometry (rect);
