@@ -1038,9 +1038,10 @@ private slots:
     auto const show = [&] (QString const& line) {
         return display.displayDecodedText (DecodedText {line}, "IC8TEM", "FT8", true, logbook, "20m");
       };
-    QStringList const rows {"175415   2  0.1 1203 ~  CQ IK1DOL JN69", "175415   0  0.1 1203 ~  <F1PBZ> IK1DOL 73",
+    QStringList const rows {"175415   2  0.1 1203 ~  CQ IK1DOL JN69", "175445   0  0.1 1203 ~  <F1PBZ> IK1DOL 73",
                             "175415  -1  0.1  941 ~  <PJ4/K1ABC/P> JA1FCH R-19"};
     for (auto const& r : rows) QVERIFY (show (r));
+    QCOMPARE (display.document ()->blockCount (), 3);   // stesso mittente, periodo e frequenza: ne resterebbe una
     auto const block = [&] (int i) {return display.document ()->findBlockByNumber (i);};
     // misura del primo carattere di s nella riga
     auto const size = [&] (int i, QString const& s) {
