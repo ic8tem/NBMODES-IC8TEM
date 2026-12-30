@@ -1364,8 +1364,134 @@ station, du har QSO med.</li>
 tilbageholdte linjer i hånden (mærket <strong>[MAN]</strong>, sendes
 aldrig til den automatiske sekvens) eller stole på en afsender i
 sessionen.</p>
+<h3 id="sadan-virker-det-trin-for-trin"><a name="sadan-virker-det-trin-for-trin"></a><span
+class="header-section-number">9.4.1</span> Sådan virker det, trin for
+trin</h3>
+<p>En FT8- eller FT4-besked har 77 bit: 29 til det første kaldesignal,
+29 til det andet og 19 til resten (rapport, lokator, RR73 og
+beskedtype). Senderen tilføjer 14 kontrolbit og 83 korrektionsbit: 174 i
+alt. Dekoderen arbejder sådan:</p>
+<ol style="list-style-type: decimal">
+<li>Først prøver den uden hjælp. Lykkes det, kommer linjen uden
+mærke.</li>
+<li>Hvis ikke, antager den en del af beskeden, for eksempel de to
+kaldesignaler, som om den var modtaget perfekt, og leder kun efter
+resten.</li>
+<li>Den kontrollerer resultatet: det skal passe med signalet og med de
+14 kontrolbit. Ellers kommer der intet. Kontrollen kan dog tage fejl:
+tilfældigt slipper ét af 16.384 forsøg igennem, og der er mange forsøg.
+Derfra kommer de falske linjer.</li>
+<li>Består den kontrollen, kommer linjen med mærket for den brugte
+hjælp.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Antagne bit</th>
+<th>Bit at læse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>ingen: den kontrollerer kun, om beskeden er der</td>
+</tr>
+</tbody>
+</table>
+<p>Ifølge WSJT-X’ forfattere giver AP op til 4 dB, med lidt flere falske
+dekodninger. <strong>a7</strong> og <strong>a8</strong> arbejder
+anderledes: de sammenligner signalet med en liste af hele beskeder og
+beholder den, der ligner mest.</p>
+<h3 id="hvilken-hjlp-den-prver-pa-hvert-tidspunkt-i-qsoen"><a name="hvilken-hjlp-den-prver-pa-hvert-tidspunkt-i-qsoen"></a><span
+class="header-section-number">9.4.2</span> Hvilken hjælp den prøver på
+hvert tidspunkt i QSO’en</h3>
+<p>Det afhænger af den valgte besked (Tx1…Tx6), for den fortæller
+dekoderen, hvilket svar du kan vente:</p>
+<table>
+<thead>
+<tr>
+<th>Valgt besked</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 og a6 kræver DX-kaldesignalet i sit felt. a7, a8 og a9 har
+egne regler, som står i tabellen over mærker.</p>
+<h3 id="nar-ap-ikke-kan-hjlpe"><a name="nar-ap-ikke-kan-hjlpe"></a><span
+class="header-section-number">9.4.3</span> Når AP ikke kan hjælpe</h3>
+<ul>
+<li><strong>DX-feltet er tomt eller forkert.</strong> Tomt: a3…a6 prøves
+ikke. Forkert: dekoderen leder efter den forkerte station, og en falsk
+linje ville bære netop det kaldesignal. Ryd feltet, når QSO’en er
+slut.</li>
+<li><strong>Langt fra din frekvens.</strong> a3…a6 søges kun nær din
+RX-frekvens (i FT8 også TX): har DX flyttet sig, så flyt med.</li>
+<li><strong>Aktiver AP er slået fra</strong>, eller sammensatte
+kaldesignaler: med WSJT-X-dekoderen prøves noget af hjælpen ikke.</li>
+</ul>
+<h3 id="sadan-bedmmer-du-en-ap-linje"><a name="sadan-bedmmer-du-en-ap-linje"></a><span
+class="header-section-number">9.4.4</span> Sådan bedømmer du en
+AP-linje</h3>
+<p>Se på den <strong>læste</strong> del, ikke den antagne: i «IC8TEM
+K1ABC R-15 a3» har dekoderen kun læst «R-15». Stol på den, hvis
+stationen var der i forvejen med lignende frekvens og DT, og hvis
+beskeden er den, du venter på det sted i QSO’en. Vær i tvivl ved et
+kaldesignal, du aldrig har hørt, en lokator, der ikke passer til landet,
+eller en mærkelig DT. Vent en periode mere, hvis du tvivler: en ægte
+besked gentages som regel, en falsk næsten aldrig.</p>
 <h3 id="hvad-hvert-mrke-betyder"><a name="hvad-hvert-mrke-betyder"></a><span
-class="header-section-number">9.4.1</span> Hvad hvert mærke betyder</h3>
+class="header-section-number">9.4.5</span> Hvad hvert mærke betyder</h3>
 <p>Mærket fortæller, <strong>hvad dekoderen har taget for
 givet</strong>: den del af beskeden har den ikke læst fra signalet, den
 har antaget den. Resten (de «???») har den virkelig læst. Jo flere dele

@@ -3186,6 +3186,47 @@ The basic items are in **Decode › AP and averaging of several periods**: **Ena
 
 **AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: so whoever updates to 1.13 finds it on once, even if it had been turned off, then it stays as you leave it. Turning it off usually does not lighten the load on the PC. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
 
+### How it works, step by step
+
+An FT8 or FT4 message is made of 77 bits: 29 for the first callsign, 29 for the second, 19 for the rest (report, locator, RR73 and message type). The transmitter adds 14 check bits and 83 correction bits: 174 in all. The decoder works like this:
+
+1. It first tries with no help. If that works, the line comes out with no code.
+2. If it does not, it assumes a part of the message, for example the two callsigns, as if it had been received perfectly, and looks only for the rest.
+3. It checks the result: it must agree with the signal and with the 14 check bits. If it does not, nothing comes out. The check can be fooled, though: by chance one attempt in 16,384 passes, and there are many attempts. That is where false lines come from.
+4. If the check passes, the line comes out with the code of the help used.
+
+| AP | Bits assumed | Bits to read |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | none: it only checks whether that message is there |
+
+According to the authors of WSJT-X, AP gains up to 4 dB, with slightly more false decodes. **a7** and **a8** work in another way: they compare the signal with a list of complete messages and keep the most similar one.
+
+### Which helps it tries at each moment of the QSO
+
+It depends on the message you have selected (Tx1…Tx6), because that tells the decoder which reply to expect:
+
+| Selected message | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 and a6 need the DX callsign in its box. a7, a8 and a9 have their own rules, given in the table of codes.
+
+### When AP cannot help
+
+- **DX Call box empty or wrong.** Empty: a3…a6 are not tried. Wrong: the decoder looks for the wrong station, and a false line would carry exactly that callsign. Clear the box when the QSO is over.
+- **Away from your frequency.** a3…a6 are searched only near your RX frequency (in FT8 also TX): if the DX has moved, move too.
+- **Enable AP switched off**, or compound callsigns: with the WSJT-X decoder some helps are not tried.
+
+### How to judge an AP line
+
+Look at the part that was **read**, not the part that was assumed: in «IC8TEM K1ABC R-15 a3» the decoder read only «R-15». Trust it if the station was already there, with a frequency and DT similar to before, and if the message is the one you expect at that point of the QSO. Doubt a callsign never heard before, a locator that does not fit the country or an odd DT. If in doubt wait for another period: a true message usually repeats, a false one hardly ever.
+
 ### What each code means
 
 The code tells you **what the decoder took for granted**: it did not read that part of the message from the signal, it assumed it. The rest (the «???») it really read. The more parts are taken for granted, the more weak signals come out, but the easier it is for the line to be wrong.

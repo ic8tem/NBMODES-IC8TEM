@@ -1426,8 +1426,134 @@ MHz-től felfelé is» jelölőnégyzet). A teszt ablak statisztikát mutat, és
 lehetővé teszi a visszatartott sorok kézi megjelenítését
 (<strong>[MAN]</strong> jel, soha nem kerül az automatikus sorrendbe),
 vagy egy küldő megbízhatónak jelölését a munkamenet idejére.</p>
+<h3 id="hogyan-mukodik-lepesrol-lepesre"><a name="hogyan-mukodik-lepesrol-lepesre"></a><span
+class="header-section-number">9.4.1</span> Hogyan működik, lépésről
+lépésre</h3>
+<p>Egy FT8- vagy FT4-üzenet 77 bitből áll: 29 az első hívójelé, 29 a
+másodiké, 19 a többié (riport, lokátor, RR73 és üzenettípus). Az adó
+hozzátesz 14 ellenőrző és 83 javító bitet: összesen 174. A dekóder így
+dolgozik:</p>
+<ol style="list-style-type: decimal">
+<li>Először segítség nélkül próbálja. Ha sikerül, a sor jelölés nélkül
+jelenik meg.</li>
+<li>Ha nem sikerül, az üzenet egy részét, például a két hívójelet,
+ismertnek veszi, mintha tökéletesen vette volna, és csak a többit
+keresi.</li>
+<li>Ellenőrzi az eredményt: egyeznie kell a jellel és a 14 ellenőrző
+bittel. Ha nem egyezik, semmi sem jelenik meg. Az ellenőrzés azonban
+tévedhet: véletlenül 16 384 próbából egy átmegy, és sok a próba. Innen
+származnak a hamis sorok.</li>
+<li>Ha az ellenőrzés sikeres, a sor a használt segítség jelölésével
+jelenik meg.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Feltételezett bitek</th>
+<th>Olvasandó bitek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>egy sem: csak azt ellenőrzi, hogy ott van-e az üzenet</td>
+</tr>
+</tbody>
+</table>
+<p>A WSJT-X szerzői szerint az AP legfeljebb 4 dB nyereséget ad,
+valamivel több hamis dekódolással. Az <strong>a7</strong> és az
+<strong>a8</strong> másképp működik: a jelet teljes üzenetek listájával
+hasonlítja össze, és a leghasonlóbbat tartja meg.</p>
+<h3 id="milyen-segitsegeket-probal-a-qso-egyes-pillanataiban"><a name="milyen-segitsegeket-probal-a-qso-egyes-pillanataiban"></a><span
+class="header-section-number">9.4.2</span> Milyen segítségeket próbál a
+QSO egyes pillanataiban</h3>
+<p>A kiválasztott üzenettől (Tx1…Tx6) függ, mert a dekóder ebből tudja,
+milyen válasz várható:</p>
+<table>
+<thead>
+<tr>
+<th>Kiválasztott üzenet</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>Az a3, a4, a5 és a6 igényli a DX hívójelét a mezőjében. Az a7, a8 és
+a9 saját szabályokat követ, ezek a jelölések táblázatában vannak.</p>
+<h3 id="mikor-nem-segithet-az-ap"><a name="mikor-nem-segithet-az-ap"></a><span
+class="header-section-number">9.4.3</span> Mikor nem segíthet az AP</h3>
+<ul>
+<li><strong>A DX mező üres vagy hibás.</strong> Üres: az a3…a6 kimarad.
+Hibás: a dekóder rossz állomást keres, és egy hamis sor éppen azt a
+hívójelet viselné. A QSO végén ürítsd ki a mezőt.</li>
+<li><strong>Távol a frekvenciádtól.</strong> Az a3…a6 csak az RX
+frekvenciád közelében keres (FT8-ban a TX közelében is): ha a DX
+elmozdult, menj utána.</li>
+<li><strong>AP engedélyezése kikapcsolva</strong>, vagy összetett
+hívójelek: a WSJT-X dekóderével néhány segítség kimarad.</li>
+</ul>
+<h3 id="hogyan-itelj-meg-egy-ap-sort"><a name="hogyan-itelj-meg-egy-ap-sort"></a><span
+class="header-section-number">9.4.4</span> Hogyan ítélj meg egy AP
+sort</h3>
+<p>A <strong>kiolvasott</strong> részt nézd, ne a feltételezettet: az
+«IC8TEM K1ABC R-15 a3» sorban a dekóder csak az «R-15» részt olvasta ki.
+Bízz benne, ha az állomás már ott volt hasonló frekvenciával és DT-vel,
+és ha az üzenet az, amit a QSO adott pontján vársz. Kételkedj a soha nem
+hallott hívójelben, az országhoz nem illő lokátorban vagy a furcsa
+DT-ben. Ha bizonytalan vagy, várj még egy periódust: az igazi üzenet
+általában ismétlődik, a hamis szinte soha.</p>
 <h3 id="mit-jelentenek-a-jelolesek"><a name="mit-jelentenek-a-jelolesek"></a><span
-class="header-section-number">9.4.1</span> Mit jelentenek a
+class="header-section-number">9.4.5</span> Mit jelentenek a
 jelölések</h3>
 <p>A jelölés megmondja, <strong>mit vett adottnak a dekóder</strong>: az
 üzenetnek azt a részét nem a jelből olvasta ki, hanem feltételezte. A

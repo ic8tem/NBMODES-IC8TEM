@@ -417,6 +417,47 @@ Dekodowania a priori (oznaczone a1…a9, q1…q3) są najsłabsze, ale też najb
 
 Od 50 MHz w górę filtr jest domyślnie wyłączony (pole «Także od 50 MHz (6 m, 4 m, 2 m i wyżej)»). Okno testu pokazuje statystyki i pozwala ręcznie pokazać wstrzymane linie (znacznik **[MAN]**, nigdy nie przekazywane do auto sekwencji) albo zaufać nadawcy na czas sesji.
 
+### Jak to działa, krok po kroku
+
+Komunikat FT8 lub FT4 ma 77 bitów: 29 na pierwszy znak, 29 na drugi i 19 na resztę (raport, lokator, RR73 i typ komunikatu). Nadajnik dodaje 14 bitów kontrolnych i 83 korekcyjne: razem 174. Dekoder pracuje tak:
+
+1. Najpierw próbuje bez pomocy. Jeśli się uda, wiersz pojawia się bez znacznika.
+2. Jeśli nie, zakłada część komunikatu, na przykład oba znaki, jakby odebrał ją bezbłędnie, i szuka tylko reszty.
+3. Sprawdza wynik: musi zgadzać się z sygnałem i z 14 bitami kontrolnymi. Jeśli nie, nic się nie pojawia. Kontrola może się jednak pomylić: przypadkiem przechodzi jedna próba na 16 384, a prób jest dużo. Stąd biorą się fałszywe wiersze.
+4. Jeśli kontrola wypadnie dobrze, wiersz pojawia się ze znacznikiem użytej pomocy.
+
+| AP | Bity założone | Bity do odczytania |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | żadne: sprawdza tylko, czy ten komunikat jest |
+
+Według autorów WSJT-X AP daje do 4 dB zysku, przy nieco większej liczbie fałszywych dekodowań. **a7** i **a8** działają inaczej: porównują sygnał z listą pełnych komunikatów i zostawiają najbardziej podobny.
+
+### Jakich pomocy próbuje w każdej chwili QSO
+
+Zależy to od wybranego komunikatu (Tx1…Tx6), bo z niego dekoder wie, jakiej odpowiedzi oczekiwać:
+
+| Wybrany komunikat | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 i a6 wymagają znaku DX w jego polu. a7, a8 i a9 mają własne zasady, podane w tabeli znaczników.
+
+### Kiedy AP nie może pomóc
+
+- **Pole DX puste lub błędne.** Puste: a3…a6 nie są próbowane. Błędne: dekoder szuka niewłaściwej stacji, a fałszywy wiersz miałby właśnie ten znak. Po QSO wyczyść pole.
+- **Daleko od twojej częstotliwości.** a3…a6 są szukane tylko blisko twojej częstotliwości RX (w FT8 także TX): jeśli DX się przesunął, przesuń się też.
+- **Włącz AP wyłączone** albo znaki złożone: z dekoderem WSJT-X niektóre pomoce nie są próbowane.
+
+### Jak ocenić wiersz AP
+
+Patrz na część **odczytaną**, nie założoną: w «IC8TEM K1ABC R-15 a3» dekoder odczytał tylko «R-15». Zaufaj, jeśli stacja już tam była, z podobną częstotliwością i DT, i jeśli to komunikat oczekiwany w tym miejscu QSO. Miej wątpliwości przy znaku nigdy niesłyszanym, lokatorze niepasującym do kraju lub dziwnym DT. W razie wątpliwości poczekaj jeszcze jeden okres: prawdziwy komunikat zwykle się powtarza, fałszywy prawie nigdy.
+
 ### Co oznacza każdy znacznik
 
 Znacznik mówi, **co dekoder przyjął za znane**: tej części wiadomości nie odczytał z sygnału, tylko ją założył. Resztę («???») naprawdę odczytał. Im więcej części przyjętych za znane, tym więcej słabych sygnałów wychodzi, ale tym łatwiej o błędną linię.

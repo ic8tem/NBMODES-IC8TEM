@@ -1450,8 +1450,139 @@ MHz»). Das Benchmark-Fenster zeigt Statistiken und erlaubt,
 zurückgehaltene Zeilen von Hand anzuzeigen (Marke
 <strong>[MAN]</strong>, nie an die Auto-Sequenz weitergegeben) oder
 einem Absender für die Sitzung zu vertrauen.</p>
+<h3 id="so-funktioniert-es-schritt-fur-schritt"><a name="so-funktioniert-es-schritt-fur-schritt"></a><span
+class="header-section-number">9.4.1</span> So funktioniert es, Schritt
+für Schritt</h3>
+<p>Eine FT8- oder FT4-Nachricht besteht aus 77 Bit: 29 für das erste
+Rufzeichen, 29 für das zweite, 19 für den Rest (Rapport, Locator, RR73
+und Nachrichtentyp). Der Sender fügt 14 Prüfbits und 83 Korrekturbits
+hinzu: insgesamt 174. Der Decoder arbeitet so:</p>
+<ol style="list-style-type: decimal">
+<li>Zuerst versucht er es ohne Hilfe. Gelingt es, kommt die Zeile ohne
+Kennzeichen.</li>
+<li>Gelingt es nicht, setzt er einen Teil der Nachricht voraus, zum
+Beispiel die beiden Rufzeichen, als wäre er perfekt empfangen worden,
+und sucht nur den Rest.</li>
+<li>Er prüft das Ergebnis: Es muss zum Signal und zu den 14 Prüfbits
+passen. Sonst kommt nichts heraus. Die Prüfung kann sich aber irren:
+Zufällig besteht sie einer von 16.384 Versuchen, und es sind viele
+Versuche. Daher kommen falsche Zeilen.</li>
+<li>Ist die Prüfung bestanden, kommt die Zeile mit dem Kennzeichen der
+benutzten Hilfe.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Vorausgesetzte Bits</th>
+<th>Zu lesende Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>keine: Er prüft nur, ob diese Nachricht da ist</td>
+</tr>
+</tbody>
+</table>
+<p>Laut den Autoren von WSJT-X bringt AP bis zu 4 dB, bei etwas mehr
+Falschdekodierungen. <strong>a7</strong> und <strong>a8</strong>
+arbeiten anders: Sie vergleichen das Signal mit einer Liste
+vollständiger Nachrichten und behalten die ähnlichste.</p>
+<h3 id="welche-hilfen-er-in-welchem-moment-des-qso-versucht"><a name="welche-hilfen-er-in-welchem-moment-des-qso-versucht"></a><span
+class="header-section-number">9.4.2</span> Welche Hilfen er in welchem
+Moment des QSO versucht</h3>
+<p>Das hängt von der gewählten Nachricht ab (Tx1…Tx6), denn daran
+erkennt der Decoder, welche Antwort zu erwarten ist:</p>
+<table>
+<thead>
+<tr>
+<th>Gewählte Nachricht</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 und a6 brauchen das DX-Rufzeichen in seinem Feld. a7, a8
+und a9 haben eigene Regeln, sie stehen in der Tabelle der
+Kennzeichen.</p>
+<h3 id="wann-ap-nicht-helfen-kann"><a name="wann-ap-nicht-helfen-kann"></a><span
+class="header-section-number">9.4.3</span> Wann AP nicht helfen
+kann</h3>
+<ul>
+<li><strong>DX-Feld leer oder falsch.</strong> Leer: a3…a6 werden nicht
+versucht. Falsch: Der Decoder sucht die falsche Station, und eine
+falsche Zeile trüge genau dieses Rufzeichen. Leere das Feld nach dem
+QSO.</li>
+<li><strong>Weit weg von deiner Frequenz.</strong> a3…a6 werden nur nahe
+deiner RX-Frequenz gesucht (in FT8 auch TX): Hat sich der DX bewegt, geh
+mit.</li>
+<li><strong>AP aktivieren ausgeschaltet</strong> oder zusammengesetzte
+Rufzeichen: Mit dem WSJT-X-Decoder werden manche Hilfen nicht
+versucht.</li>
+</ul>
+<h3 id="wie-man-eine-ap-zeile-beurteilt"><a name="wie-man-eine-ap-zeile-beurteilt"></a><span
+class="header-section-number">9.4.4</span> Wie man eine AP-Zeile
+beurteilt</h3>
+<p>Sieh dir den <strong>gelesenen</strong> Teil an, nicht den
+vorausgesetzten: In «IC8TEM K1ABC R-15 a3» hat der Decoder nur «R-15»
+gelesen. Vertraue ihr, wenn die Station schon da war, mit ähnlicher
+Frequenz und ähnlichem DT, und wenn die Nachricht an dieser Stelle des
+QSO zu erwarten ist. Zweifle bei einem nie gehörten Rufzeichen, einem
+Locator, der nicht zum Land passt, oder einem seltsamen DT. Im Zweifel
+warte eine weitere Periode ab: Eine echte Nachricht wiederholt sich
+meist, eine falsche fast nie.</p>
 <h3 id="was-jedes-kennzeichen-bedeutet"><a name="was-jedes-kennzeichen-bedeutet"></a><span
-class="header-section-number">9.4.1</span> Was jedes Kennzeichen
+class="header-section-number">9.4.5</span> Was jedes Kennzeichen
 bedeutet</h3>
 <p>Das Kennzeichen sagt, <strong>was der Decoder als bekannt
 vorausgesetzt hat</strong>: Diesen Teil der Nachricht hat er nicht aus

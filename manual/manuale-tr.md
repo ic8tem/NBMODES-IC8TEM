@@ -417,6 +417,47 @@ A priori çözümler (a1…a9, q1…q3 ile işaretli) en zayıf olanlardır ama 
 
 50 MHz ve üstünde filtre varsayılan olarak kapalıdır («50 MHz ve üstünde de» kutusu). Karşılaştırma penceresi istatistikleri gösterir ve bekletilen satırları elle göstermenize (**[MAN]** işareti, asla oto sıraya geçmez) veya oturum boyunca bir göndericiye güvenmenize izin verir.
 
+### Adım adım nasıl çalışır
+
+Bir FT8 veya FT4 mesajı 77 bittir: ilk çağrı işareti için 29, ikincisi için 29, geri kalanı (rapor, lokatör, RR73 ve mesaj türü) için 19. Gönderen 14 denetim biti ve 83 düzeltme biti ekler: toplam 174. Çözücü şöyle çalışır:
+
+1. Önce yardım almadan dener. Başarırsa satır etiketsiz çıkar.
+2. Başaramazsa mesajın bir bölümünü, örneğin iki çağrı işaretini, kusursuz alınmış gibi varsayar ve yalnızca kalanını arar.
+3. Sonucu denetler: sinyale ve 14 denetim bitine uymalıdır. Uymazsa hiçbir şey çıkmaz. Denetim yine de yanılabilir: 16.384 denemeden biri rastlantıyla geçer ve deneme sayısı çoktur. Yanlış satırlar buradan gelir.
+4. Denetim geçilirse satır, kullanılan yardımın etiketiyle çıkar.
+
+| AP | Varsayılan bitler | Okunacak bitler |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | yok: yalnızca o mesajın orada olup olmadığını denetler |
+
+WSJT-X yazarlarına göre AP 4 dB'ye kadar kazandırır, yanlış çözümler biraz artar. **a7** ve **a8** başka türlü çalışır: sinyali tam mesajlardan oluşan bir listeyle karşılaştırır ve en benzerini tutar.
+
+### QSO'nun her anında denediği yardımlar
+
+Seçili mesaja (Tx1…Tx6) bağlıdır, çünkü çözücü beklenen yanıtı ondan anlar:
+
+| Seçili mesaj | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 ve a6 için DX çağrı işareti kendi kutusunda olmalıdır. a7, a8 ve a9'un kendi kuralları vardır; etiket tablosunda yazılıdır.
+
+### AP ne zaman yardım edemez
+
+- **DX kutusu boş veya yanlış.** Boşsa a3…a6 denenmez. Yanlışsa çözücü yanlış istasyonu arar ve yanlış bir satır tam o çağrı işaretini taşır. QSO bitince kutuyu temizleyin.
+- **Frekansınızdan uzakta.** a3…a6 yalnızca RX frekansınızın yakınında aranır (FT8'de TX de): DX yer değiştirdiyse siz de değiştirin.
+- **AP'yi etkinleştir kapalı** veya bileşik çağrı işaretleri: WSJT-X çözücüsünde bazı yardımlar denenmez.
+
+### Bir AP satırı nasıl değerlendirilir
+
+Varsayılan bölüme değil, **okunan** bölüme bakın: «IC8TEM K1ABC R-15 a3» satırında çözücü yalnızca «R-15» okudu. İstasyon zaten benzer frekans ve DT ile oradaysa ve mesaj QSO'nun o anında beklediğiniz mesajsa güvenin. Hiç duyulmamış bir çağrı işaretinden, ülkeye uymayan bir lokatörden veya tuhaf bir DT'den kuşkulanın. Kararsızsanız bir periyot daha bekleyin: gerçek mesaj genellikle yinelenir, yanlış olan neredeyse hiç.
+
 ### Her etiket ne anlama gelir
 
 Etiket, **kod çözücünün neyi bilinen kabul ettiğini** söyler: mesajın o kısmını sinyalden okumamış, varsaymıştır. Geri kalanını («???») gerçekten okumuştur. Ne kadar çok kısım bilinen kabul edilirse o kadar çok zayıf sinyal çıkar, ama satırın yanlış olması da o kadar kolaylaşır.

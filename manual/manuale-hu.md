@@ -417,6 +417,47 @@ Az a priori dekódolások (a1…a9, q1…q3 jelöléssel) a leggyengébbek, de a
 
 50 MHz-től felfelé a szűrő alapértelmezésben ki van kapcsolva («50 MHz-től felfelé is» jelölőnégyzet). A teszt ablak statisztikát mutat, és lehetővé teszi a visszatartott sorok kézi megjelenítését (**[MAN]** jel, soha nem kerül az automatikus sorrendbe), vagy egy küldő megbízhatónak jelölését a munkamenet idejére.
 
+### Hogyan működik, lépésről lépésre
+
+Egy FT8- vagy FT4-üzenet 77 bitből áll: 29 az első hívójelé, 29 a másodiké, 19 a többié (riport, lokátor, RR73 és üzenettípus). Az adó hozzátesz 14 ellenőrző és 83 javító bitet: összesen 174. A dekóder így dolgozik:
+
+1. Először segítség nélkül próbálja. Ha sikerül, a sor jelölés nélkül jelenik meg.
+2. Ha nem sikerül, az üzenet egy részét, például a két hívójelet, ismertnek veszi, mintha tökéletesen vette volna, és csak a többit keresi.
+3. Ellenőrzi az eredményt: egyeznie kell a jellel és a 14 ellenőrző bittel. Ha nem egyezik, semmi sem jelenik meg. Az ellenőrzés azonban tévedhet: véletlenül 16 384 próbából egy átmegy, és sok a próba. Innen származnak a hamis sorok.
+4. Ha az ellenőrzés sikeres, a sor a használt segítség jelölésével jelenik meg.
+
+| AP | Feltételezett bitek | Olvasandó bitek |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | egy sem: csak azt ellenőrzi, hogy ott van-e az üzenet |
+
+A WSJT-X szerzői szerint az AP legfeljebb 4 dB nyereséget ad, valamivel több hamis dekódolással. Az **a7** és az **a8** másképp működik: a jelet teljes üzenetek listájával hasonlítja össze, és a leghasonlóbbat tartja meg.
+
+### Milyen segítségeket próbál a QSO egyes pillanataiban
+
+A kiválasztott üzenettől (Tx1…Tx6) függ, mert a dekóder ebből tudja, milyen válasz várható:
+
+| Kiválasztott üzenet | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+Az a3, a4, a5 és a6 igényli a DX hívójelét a mezőjében. Az a7, a8 és a9 saját szabályokat követ, ezek a jelölések táblázatában vannak.
+
+### Mikor nem segíthet az AP
+
+- **A DX mező üres vagy hibás.** Üres: az a3…a6 kimarad. Hibás: a dekóder rossz állomást keres, és egy hamis sor éppen azt a hívójelet viselné. A QSO végén ürítsd ki a mezőt.
+- **Távol a frekvenciádtól.** Az a3…a6 csak az RX frekvenciád közelében keres (FT8-ban a TX közelében is): ha a DX elmozdult, menj utána.
+- **AP engedélyezése kikapcsolva**, vagy összetett hívójelek: a WSJT-X dekóderével néhány segítség kimarad.
+
+### Hogyan ítélj meg egy AP sort
+
+A **kiolvasott** részt nézd, ne a feltételezettet: az «IC8TEM K1ABC R-15 a3» sorban a dekóder csak az «R-15» részt olvasta ki. Bízz benne, ha az állomás már ott volt hasonló frekvenciával és DT-vel, és ha az üzenet az, amit a QSO adott pontján vársz. Kételkedj a soha nem hallott hívójelben, az országhoz nem illő lokátorban vagy a furcsa DT-ben. Ha bizonytalan vagy, várj még egy periódust: az igazi üzenet általában ismétlődik, a hamis szinte soha.
+
 ### Mit jelentenek a jelölések
 
 A jelölés megmondja, **mit vett adottnak a dekóder**: az üzenetnek azt a részét nem a jelből olvasta ki, hanem feltételezte. A többit (a «???» részeket) valóban kiolvasta. Minél több részt vesz adottnak, annál több gyenge jel jön elő, de annál könnyebben lesz hibás a sor.

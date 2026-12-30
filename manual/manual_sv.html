@@ -1380,8 +1380,132 @@ från 50 MHz»). Benchmark-fönstret visar statistik och låter dig visa
 tillbakahållna rader för hand (märket <strong>[MAN]</strong>, skickas
 aldrig till den automatiska sekvensen) eller lita på en avsändare under
 sessionen.</p>
+<h3 id="sa-fungerar-det-steg-for-steg"><a name="sa-fungerar-det-steg-for-steg"></a><span
+class="header-section-number">9.4.1</span> Så fungerar det, steg för
+steg</h3>
+<p>Ett FT8- eller FT4-meddelande har 77 bitar: 29 för den första
+anropssignalen, 29 för den andra och 19 för resten (rapport, lokator,
+RR73 och meddelandetyp). Sändaren lägger till 14 kontrollbitar och 83
+korrigeringsbitar: totalt 174. Avkodaren arbetar så här:</p>
+<ol style="list-style-type: decimal">
+<li>Först försöker den utan hjälp. Lyckas det kommer raden utan
+märke.</li>
+<li>Annars antar den en del av meddelandet, till exempel de två
+anropssignalerna, som om den hade tagits emot perfekt, och söker bara
+resten.</li>
+<li>Den kontrollerar resultatet: det måste stämma med signalen och med
+de 14 kontrollbitarna. Annars kommer ingenting. Kontrollen kan ändå ta
+fel: av en slump passerar ett försök av 16 384, och försöken är många.
+Därifrån kommer de falska raderna.</li>
+<li>Går kontrollen bra kommer raden med märket för den använda
+hjälpen.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Antagna bitar</th>
+<th>Bitar att läsa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>inga: den kontrollerar bara om meddelandet finns där</td>
+</tr>
+</tbody>
+</table>
+<p>Enligt WSJT-X författare ger AP upp till 4 dB, med något fler falska
+avkodningar. <strong>a7</strong> och <strong>a8</strong> arbetar på ett
+annat sätt: de jämför signalen med en lista över hela meddelanden och
+behåller det mest lika.</p>
+<h3 id="vilken-hjalp-den-provar-i-varje-skede-av-qsot"><a name="vilken-hjalp-den-provar-i-varje-skede-av-qsot"></a><span
+class="header-section-number">9.4.2</span> Vilken hjälp den provar i
+varje skede av QSO:t</h3>
+<p>Det beror på det valda meddelandet (Tx1…Tx6), för det visar avkodaren
+vilket svar som är att vänta:</p>
+<table>
+<thead>
+<tr>
+<th>Valt meddelande</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 och a6 behöver DX-signalen i sitt fält. a7, a8 och a9 har
+egna regler, som står i tabellen över märken.</p>
+<h3 id="nar-ap-inte-kan-hjalpa"><a name="nar-ap-inte-kan-hjalpa"></a><span
+class="header-section-number">9.4.3</span> När AP inte kan hjälpa</h3>
+<ul>
+<li><strong>DX-fältet är tomt eller fel.</strong> Tomt: a3…a6 provas
+inte. Fel: avkodaren söker fel station, och en falsk rad skulle bära
+just den signalen. Töm fältet när QSO:t är klart.</li>
+<li><strong>Långt från din frekvens.</strong> a3…a6 söks bara nära din
+RX-frekvens (i FT8 även TX): har DX flyttat sig, flytta med.</li>
+<li><strong>Aktivera AP avstängt</strong>, eller sammansatta
+anropssignaler: med WSJT-X-avkodaren provas en del av hjälpen inte.</li>
+</ul>
+<h3 id="sa-bedomer-du-en-ap-rad"><a name="sa-bedomer-du-en-ap-rad"></a><span
+class="header-section-number">9.4.4</span> Så bedömer du en AP-rad</h3>
+<p>Titta på den <strong>lästa</strong> delen, inte den antagna: i
+«IC8TEM K1ABC R-15 a3» har avkodaren bara läst «R-15». Lita på den om
+stationen redan fanns där med liknande frekvens och DT, och om
+meddelandet är det du väntar dig i det skedet av QSO:t. Tvivla på en
+signal du aldrig har hört, en lokator som inte passar landet eller en
+konstig DT. Vänta en period till om du är osäker: ett äkta meddelande
+upprepas oftast, ett falskt nästan aldrig.</p>
 <h3 id="vad-varje-marke-betyder"><a name="vad-varje-marke-betyder"></a><span
-class="header-section-number">9.4.1</span> Vad varje märke betyder</h3>
+class="header-section-number">9.4.5</span> Vad varje märke betyder</h3>
 <p>Märket säger <strong>vad avkodaren har tagit för givet</strong>: den
 delen av meddelandet har den inte läst ur signalen, den har antagit den.
 Resten (de «???») har den verkligen läst. Ju fler delar som tas för

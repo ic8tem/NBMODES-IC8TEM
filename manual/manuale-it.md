@@ -3609,6 +3609,47 @@ Le voci di base sono in **Decodifica › AP e media di più periodi**: **Abilita
 
 **AP storico** (stesso menu, accesa di serie) vale per l'FT8: il decoder riprova i messaggi sentiti nel periodo pari o dispari di prima, vicino alla stessa frequenza e allo stesso DT. Se la spegni salta questo passaggio e perdi qualche riga debole. Fino alla 1.12.0 la casella non aveva effetto e il passaggio si faceva sempre: per questo chi aggiorna alla 1.13 la trova accesa una volta, anche se l'aveva spenta, poi resta come la lasci. Spegnerla di solito non alleggerisce il PC. Gli aiuti sul DX del QSO in corso restano sotto **Abilita AP**, e le righe della fase tardiva («a7 (L)») non dipendono da questa casella.
 
+### Come funziona, passo per passo
+
+Un messaggio FT8 o FT4 è fatto di 77 bit: 29 per il primo nominativo, 29 per il secondo, 19 per il resto (rapporto, locatore, RR73 e tipo di messaggio). Chi trasmette aggiunge 14 bit di controllo e 83 di correzione: in tutto 174. Il decoder lavora così:
+
+1. Prova prima senza nessun aiuto. Se ci riesce, la riga esce senza sigla.
+2. Se non ci riesce, suppone una parte del messaggio, per esempio i due nominativi, come se l'avesse ricevuta alla perfezione, e cerca solo il resto.
+3. Controlla il risultato: deve andare d'accordo col segnale e coi 14 bit di controllo. Se non va, non esce niente. Il controllo può però sbagliare: a caso passa un tentativo su 16.384, e i tentativi sono tanti. Da qui vengono le righe false.
+4. Se il controllo passa, la riga esce con la sigla dell'aiuto usato.
+
+| AP | Bit supposti | Bit da leggere |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | nessuno: controlla solo se quel messaggio c'è |
+
+Secondo gli autori di WSJT-X l'AP fa guadagnare fino a 4 dB, con qualche decodifica falsa in più. **a7** e **a8** lavorano in un altro modo: confrontano il segnale con un elenco di messaggi completi e tengono il più simile.
+
+### Quali aiuti prova in ogni momento del QSO
+
+Dipende dal messaggio che hai scelto (Tx1…Tx6), perché da quello il decoder capisce che risposta aspettarti:
+
+| Messaggio scelto | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 e a6 vogliono il nominativo del DX nella sua casella. a7, a8 e a9 hanno regole loro, scritte nella tabella delle sigle.
+
+### Quando l'AP non può aiutare
+
+- **Casella del DX vuota o sbagliata.** Vuota: a3…a6 non si provano. Sbagliata: il decoder cerca la stazione sbagliata, e una riga falsa porterebbe proprio quel nominativo. Pulisci la casella a QSO finito.
+- **Lontano dalla tua frequenza.** a3…a6 si cercano solo vicino alla tua frequenza RX (in FT8 anche TX): se il DX si è spostato, spostati anche tu.
+- **Abilita AP spenta**, o nominativi composti: col decoder di WSJT-X alcuni aiuti non si provano.
+
+### Come giudicare una riga AP
+
+Guarda la parte **letta**, non quella supposta: in «IC8TEM K1ABC R-15 a3» il decoder ha letto solo «R-15». Fidati se la stazione era già lì, con frequenza e DT simili a prima, e se il messaggio è quello che ti aspetti a quel punto del QSO. Dubita di un nominativo mai sentito, di un locatore che non va col paese o di un DT strano. Nel dubbio aspetta un altro periodo: un messaggio vero di solito si ripete, uno falso quasi mai.
+
 ### Che cosa vuol dire ogni sigla
 
 La sigla dice **che cosa il decoder ha dato per noto**: quella parte del messaggio non l'ha letta dal segnale, l'ha supposta. Il resto (i «???») l'ha letto davvero. Più parti date per note, più segnali deboli escono, ma più facile è che la riga sia sbagliata.

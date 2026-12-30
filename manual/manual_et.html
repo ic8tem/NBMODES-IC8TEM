@@ -1348,8 +1348,129 @@ oled QSO-s.</li>
 Võrdlustesti aken näitab statistikat ja lubab kinnihoitud ridu käsitsi
 näidata (märk <strong>[MAN]</strong>, ei lähe kunagi
 automaatjärjestusse) või usaldada saatjat seansi lõpuni.</p>
+<h3 id="kuidas-see-tootab-samm-sammult"><a name="kuidas-see-tootab-samm-sammult"></a><span
+class="header-section-number">9.4.1</span> Kuidas see töötab,
+samm-sammult</h3>
+<p>FT8- või FT4-teates on 77 bitti: 29 esimese kutsungi, 29 teise ja 19
+ülejäänu jaoks (raport, lokaator, RR73 ja teate tüüp). Saatja lisab 14
+kontrollbitti ja 83 parandusbitti: kokku 174. Dekooder töötab nii:</p>
+<ol style="list-style-type: decimal">
+<li>Kõigepealt proovib ta ilma abita. Kui see õnnestub, tuleb rida ilma
+märgiseta.</li>
+<li>Kui ei õnnestu, eeldab ta osa teatest, näiteks kaht kutsungit, nagu
+oleks see täiuslikult vastu võetud, ja otsib ainult ülejäänut.</li>
+<li>Ta kontrollib tulemust: see peab sobima signaali ja 14
+kontrollbitiga. Kui ei sobi, ei tule midagi. Kontroll võib siiski
+eksida: juhuslikult läheb läbi üks katse 16 384-st, ja katseid on palju.
+Sealt tulevad valed read.</li>
+<li>Kui kontroll õnnestub, tuleb rida kasutatud abi märgisega.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Eeldatud bitid</th>
+<th>Loetavad bitid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>mitte ühtegi: kontrollib ainult, kas see teade on olemas</td>
+</tr>
+</tbody>
+</table>
+<p>WSJT-X autorite järgi annab AP kuni 4 dB võitu, valesid
+dekodeeringuid on veidi rohkem. <strong>a7</strong> ja
+<strong>a8</strong> töötavad teisiti: nad võrdlevad signaali täielike
+teadete loendiga ja jätavad alles kõige sarnasema.</p>
+<h3 id="milliseid-abisid-ta-qso-igal-hetkel-proovib"><a name="milliseid-abisid-ta-qso-igal-hetkel-proovib"></a><span
+class="header-section-number">9.4.2</span> Milliseid abisid ta QSO igal
+hetkel proovib</h3>
+<p>See sõltub valitud teatest (Tx1…Tx6), sest selle järgi teab dekooder,
+millist vastust oodata:</p>
+<table>
+<thead>
+<tr>
+<th>Valitud teade</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 ja a6 vajavad DX-i kutsungit oma väljal. a7, a8 ja a9
+järgivad oma reegleid, need on märgiste tabelis.</p>
+<h3 id="millal-ap-aidata-ei-saa"><a name="millal-ap-aidata-ei-saa"></a><span
+class="header-section-number">9.4.3</span> Millal AP aidata ei saa</h3>
+<ul>
+<li><strong>DX-i väli on tühi või vale.</strong> Tühi: a3…a6 ei
+proovita. Vale: dekooder otsib valet jaama ja vale rida kannaks just
+seda kutsungit. Tühjenda väli pärast QSO lõppu.</li>
+<li><strong>Kaugel sinu sagedusest.</strong> a3…a6 otsitakse ainult sinu
+RX-sageduse lähedalt (FT8-s ka TX): kui DX on liikunud, liigu
+kaasa.</li>
+<li><strong>Luba AP on väljas</strong> või liitkutsungid: WSJT-X
+dekoodriga jäävad mõned abid proovimata.</li>
+</ul>
+<h3 id="kuidas-ap-rida-hinnata"><a name="kuidas-ap-rida-hinnata"></a><span
+class="header-section-number">9.4.4</span> Kuidas AP-rida hinnata</h3>
+<p>Vaata <strong>loetud</strong> osa, mitte eeldatut: reas «IC8TEM K1ABC
+R-15 a3» luges dekooder ainult «R-15». Usalda, kui jaam oli juba seal,
+sarnase sageduse ja DT-ga, ja kui teade on see, mida selles QSO punktis
+ootad. Kahtle, kui kutsungit pole kunagi kuuldud, lokaator ei sobi
+riigiga või DT on imelik. Kahtluse korral oota veel üks periood: õige
+teade tavaliselt kordub, vale peaaegu mitte kunagi.</p>
 <h3 id="mida-iga-margis-tahendab"><a name="mida-iga-margis-tahendab"></a><span
-class="header-section-number">9.4.1</span> Mida iga märgis tähendab</h3>
+class="header-section-number">9.4.5</span> Mida iga märgis tähendab</h3>
 <p>Märgis ütleb, <strong>mida dekooder pidas teadaolevaks</strong>: seda
 sõnumi osa ta signaalist ei lugenud, vaid eeldas. Ülejäänu («???») luges
 ta päriselt. Mida rohkem osi peetakse teadaolevaks, seda rohkem nõrku

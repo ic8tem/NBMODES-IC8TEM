@@ -1369,8 +1369,132 @@ MHz (6 m, 4 m, 2 m i wyżej)»). Okno testu pokazuje statystyki i pozwala
 ręcznie pokazać wstrzymane linie (znacznik <strong>[MAN]</strong>, nigdy
 nie przekazywane do auto sekwencji) albo zaufać nadawcy na czas
 sesji.</p>
+<h3 id="jak-to-dziaa-krok-po-kroku"><a name="jak-to-dziaa-krok-po-kroku"></a><span
+class="header-section-number">9.4.1</span> Jak to działa, krok po
+kroku</h3>
+<p>Komunikat FT8 lub FT4 ma 77 bitów: 29 na pierwszy znak, 29 na drugi i
+19 na resztę (raport, lokator, RR73 i typ komunikatu). Nadajnik dodaje
+14 bitów kontrolnych i 83 korekcyjne: razem 174. Dekoder pracuje
+tak:</p>
+<ol style="list-style-type: decimal">
+<li>Najpierw próbuje bez pomocy. Jeśli się uda, wiersz pojawia się bez
+znacznika.</li>
+<li>Jeśli nie, zakłada część komunikatu, na przykład oba znaki, jakby
+odebrał ją bezbłędnie, i szuka tylko reszty.</li>
+<li>Sprawdza wynik: musi zgadzać się z sygnałem i z 14 bitami
+kontrolnymi. Jeśli nie, nic się nie pojawia. Kontrola może się jednak
+pomylić: przypadkiem przechodzi jedna próba na 16 384, a prób jest dużo.
+Stąd biorą się fałszywe wiersze.</li>
+<li>Jeśli kontrola wypadnie dobrze, wiersz pojawia się ze znacznikiem
+użytej pomocy.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Bity założone</th>
+<th>Bity do odczytania</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>żadne: sprawdza tylko, czy ten komunikat jest</td>
+</tr>
+</tbody>
+</table>
+<p>Według autorów WSJT-X AP daje do 4 dB zysku, przy nieco większej
+liczbie fałszywych dekodowań. <strong>a7</strong> i <strong>a8</strong>
+działają inaczej: porównują sygnał z listą pełnych komunikatów i
+zostawiają najbardziej podobny.</p>
+<h3 id="jakich-pomocy-probuje-w-kazdej-chwili-qso"><a name="jakich-pomocy-probuje-w-kazdej-chwili-qso"></a><span
+class="header-section-number">9.4.2</span> Jakich pomocy próbuje w
+każdej chwili QSO</h3>
+<p>Zależy to od wybranego komunikatu (Tx1…Tx6), bo z niego dekoder wie,
+jakiej odpowiedzi oczekiwać:</p>
+<table>
+<thead>
+<tr>
+<th>Wybrany komunikat</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 i a6 wymagają znaku DX w jego polu. a7, a8 i a9 mają
+własne zasady, podane w tabeli znaczników.</p>
+<h3 id="kiedy-ap-nie-moze-pomoc"><a name="kiedy-ap-nie-moze-pomoc"></a><span
+class="header-section-number">9.4.3</span> Kiedy AP nie może pomóc</h3>
+<ul>
+<li><strong>Pole DX puste lub błędne.</strong> Puste: a3…a6 nie są
+próbowane. Błędne: dekoder szuka niewłaściwej stacji, a fałszywy wiersz
+miałby właśnie ten znak. Po QSO wyczyść pole.</li>
+<li><strong>Daleko od twojej częstotliwości.</strong> a3…a6 są szukane
+tylko blisko twojej częstotliwości RX (w FT8 także TX): jeśli DX się
+przesunął, przesuń się też.</li>
+<li><strong>Włącz AP wyłączone</strong> albo znaki złożone: z dekoderem
+WSJT-X niektóre pomoce nie są próbowane.</li>
+</ul>
+<h3 id="jak-ocenic-wiersz-ap"><a name="jak-ocenic-wiersz-ap"></a><span
+class="header-section-number">9.4.4</span> Jak ocenić wiersz AP</h3>
+<p>Patrz na część <strong>odczytaną</strong>, nie założoną: w «IC8TEM
+K1ABC R-15 a3» dekoder odczytał tylko «R-15». Zaufaj, jeśli stacja już
+tam była, z podobną częstotliwością i DT, i jeśli to komunikat
+oczekiwany w tym miejscu QSO. Miej wątpliwości przy znaku nigdy
+niesłyszanym, lokatorze niepasującym do kraju lub dziwnym DT. W razie
+wątpliwości poczekaj jeszcze jeden okres: prawdziwy komunikat zwykle się
+powtarza, fałszywy prawie nigdy.</p>
 <h3 id="co-oznacza-kazdy-znacznik"><a name="co-oznacza-kazdy-znacznik"></a><span
-class="header-section-number">9.4.1</span> Co oznacza każdy
+class="header-section-number">9.4.5</span> Co oznacza każdy
 znacznik</h3>
 <p>Znacznik mówi, <strong>co dekoder przyjął za znane</strong>: tej
 części wiadomości nie odczytał z sygnału, tylko ją założył. Resztę

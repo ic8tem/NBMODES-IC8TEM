@@ -417,6 +417,47 @@ Les décodages a priori (marqués a1…a9, q1…q3) sont les plus faibles mais a
 
 À partir de 50 MHz le filtre est désactivé par défaut (case «Aussi à partir de 50 MHz»). La fenêtre du benchmark montre les statistiques et permet d'afficher à la main les lignes retenues (marque **[MAN]**, jamais passée à la séquence automatique) ou de faire confiance à un émetteur pour la session.
 
+### Comment ça marche, pas à pas
+
+Un message FT8 ou FT4 compte 77 bits : 29 pour le premier indicatif, 29 pour le second et 19 pour le reste (report, locator, RR73 et type de message). L'émetteur ajoute 14 bits de contrôle et 83 de correction : 174 en tout. Le décodeur travaille ainsi :
+
+1. Il essaie d'abord sans aucune aide. S'il réussit, la ligne sort sans code.
+2. Sinon, il suppose une partie du message, par exemple les deux indicatifs, comme s'il l'avait reçue parfaitement, et ne cherche que le reste.
+3. Il vérifie le résultat : il doit s'accorder avec le signal et avec les 14 bits de contrôle. Sinon rien ne sort. Le contrôle peut se tromper : par hasard, un essai sur 16 384 passe, et les essais sont nombreux. C'est de là que viennent les lignes fausses.
+4. Si le contrôle passe, la ligne sort avec le code de l'aide utilisée.
+
+| AP | Bits supposés | Bits à lire |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | aucun : il vérifie seulement si ce message est là |
+
+Selon les auteurs de WSJT-X, l'AP fait gagner jusqu'à 4 dB, avec un peu plus de faux décodages. **a7** et **a8** travaillent autrement : ils comparent le signal à une liste de messages complets et gardent le plus ressemblant.
+
+### Quelles aides il essaie à chaque moment du QSO
+
+Cela dépend du message choisi (Tx1…Tx6), car il indique au décodeur la réponse à attendre :
+
+| Message choisi | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 et a6 demandent l'indicatif du DX dans sa case. a7, a8 et a9 ont leurs propres règles, dans le tableau des codes.
+
+### Quand l'AP ne peut pas aider
+
+- **Case du DX vide ou fausse.** Vide : a3…a6 ne sont pas essayés. Fausse : le décodeur cherche la mauvaise station, et une ligne fausse porterait justement cet indicatif. Videz la case une fois le QSO fini.
+- **Loin de votre fréquence.** a3…a6 sont cherchés seulement près de votre fréquence RX (en FT8 aussi TX) : si le DX a bougé, suivez-le.
+- **Activer AP désactivé**, ou indicatifs composés : avec le décodeur de WSJT-X, certaines aides ne sont pas essayées.
+
+### Comment juger une ligne AP
+
+Regardez la partie **lue**, pas la partie supposée : dans «IC8TEM K1ABC R-15 a3», le décodeur n'a lu que «R-15». Faites-lui confiance si la station était déjà là, avec une fréquence et un DT semblables, et si le message est celui que vous attendez à ce point du QSO. Doutez d'un indicatif jamais entendu, d'un locator qui ne va pas avec le pays ou d'un DT étrange. Dans le doute, attendez une période de plus : un vrai message se répète d'habitude, un faux presque jamais.
+
 ### Ce que veut dire chaque code
 
 Le code dit **ce que le décodeur a supposé connu** : cette partie du message, il ne l'a pas lue dans le signal, il l'a supposée. Le reste (les «???»), il l'a vraiment lu. Plus il y a de parties supposées connues, plus il sort de signaux faibles, mais plus la ligne risque d'être fausse.

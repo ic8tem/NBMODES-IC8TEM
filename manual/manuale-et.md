@@ -417,6 +417,47 @@ A priori dekodeeringud (märgistusega a1…a9, q1…q3) on kõige nõrgemad, aga
 
 Alates 50 MHz on filter vaikimisi väljas (kast «Ka alates 50 MHz»). Võrdlustesti aken näitab statistikat ja lubab kinnihoitud ridu käsitsi näidata (märk **[MAN]**, ei lähe kunagi automaatjärjestusse) või usaldada saatjat seansi lõpuni.
 
+### Kuidas see töötab, samm-sammult
+
+FT8- või FT4-teates on 77 bitti: 29 esimese kutsungi, 29 teise ja 19 ülejäänu jaoks (raport, lokaator, RR73 ja teate tüüp). Saatja lisab 14 kontrollbitti ja 83 parandusbitti: kokku 174. Dekooder töötab nii:
+
+1. Kõigepealt proovib ta ilma abita. Kui see õnnestub, tuleb rida ilma märgiseta.
+2. Kui ei õnnestu, eeldab ta osa teatest, näiteks kaht kutsungit, nagu oleks see täiuslikult vastu võetud, ja otsib ainult ülejäänut.
+3. Ta kontrollib tulemust: see peab sobima signaali ja 14 kontrollbitiga. Kui ei sobi, ei tule midagi. Kontroll võib siiski eksida: juhuslikult läheb läbi üks katse 16 384-st, ja katseid on palju. Sealt tulevad valed read.
+4. Kui kontroll õnnestub, tuleb rida kasutatud abi märgisega.
+
+| AP | Eeldatud bitid | Loetavad bitid |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | mitte ühtegi: kontrollib ainult, kas see teade on olemas |
+
+WSJT-X autorite järgi annab AP kuni 4 dB võitu, valesid dekodeeringuid on veidi rohkem. **a7** ja **a8** töötavad teisiti: nad võrdlevad signaali täielike teadete loendiga ja jätavad alles kõige sarnasema.
+
+### Milliseid abisid ta QSO igal hetkel proovib
+
+See sõltub valitud teatest (Tx1…Tx6), sest selle järgi teab dekooder, millist vastust oodata:
+
+| Valitud teade | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 ja a6 vajavad DX-i kutsungit oma väljal. a7, a8 ja a9 järgivad oma reegleid, need on märgiste tabelis.
+
+### Millal AP aidata ei saa
+
+- **DX-i väli on tühi või vale.** Tühi: a3…a6 ei proovita. Vale: dekooder otsib valet jaama ja vale rida kannaks just seda kutsungit. Tühjenda väli pärast QSO lõppu.
+- **Kaugel sinu sagedusest.** a3…a6 otsitakse ainult sinu RX-sageduse lähedalt (FT8-s ka TX): kui DX on liikunud, liigu kaasa.
+- **Luba AP on väljas** või liitkutsungid: WSJT-X dekoodriga jäävad mõned abid proovimata.
+
+### Kuidas AP-rida hinnata
+
+Vaata **loetud** osa, mitte eeldatut: reas «IC8TEM K1ABC R-15 a3» luges dekooder ainult «R-15». Usalda, kui jaam oli juba seal, sarnase sageduse ja DT-ga, ja kui teade on see, mida selles QSO punktis ootad. Kahtle, kui kutsungit pole kunagi kuuldud, lokaator ei sobi riigiga või DT on imelik. Kahtluse korral oota veel üks periood: õige teade tavaliselt kordub, vale peaaegu mitte kunagi.
+
 ### Mida iga märgis tähendab
 
 Märgis ütleb, **mida dekooder pidas teadaolevaks**: seda sõnumi osa ta signaalist ei lugenud, vaid eeldas. Ülejäänu («???») luges ta päriselt. Mida rohkem osi peetakse teadaolevaks, seda rohkem nõrku signaale välja tuleb, aga seda kergemini võib rida olla vale.

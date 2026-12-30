@@ -1468,8 +1468,136 @@ partir de 50 MHz»). La fenêtre du benchmark montre les statistiques et
 permet d’afficher à la main les lignes retenues (marque
 <strong>[MAN]</strong>, jamais passée à la séquence automatique) ou de
 faire confiance à un émetteur pour la session.</p>
+<h3 id="comment-ca-marche-pas-a-pas"><a name="comment-ca-marche-pas-a-pas"></a><span
+class="header-section-number">9.4.1</span> Comment ça marche, pas à
+pas</h3>
+<p>Un message FT8 ou FT4 compte 77 bits : 29 pour le premier indicatif,
+29 pour le second et 19 pour le reste (report, locator, RR73 et type de
+message). L’émetteur ajoute 14 bits de contrôle et 83 de correction :
+174 en tout. Le décodeur travaille ainsi :</p>
+<ol style="list-style-type: decimal">
+<li>Il essaie d’abord sans aucune aide. S’il réussit, la ligne sort sans
+code.</li>
+<li>Sinon, il suppose une partie du message, par exemple les deux
+indicatifs, comme s’il l’avait reçue parfaitement, et ne cherche que le
+reste.</li>
+<li>Il vérifie le résultat : il doit s’accorder avec le signal et avec
+les 14 bits de contrôle. Sinon rien ne sort. Le contrôle peut se tromper
+: par hasard, un essai sur 16 384 passe, et les essais sont nombreux.
+C’est de là que viennent les lignes fausses.</li>
+<li>Si le contrôle passe, la ligne sort avec le code de l’aide
+utilisée.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Bits supposés</th>
+<th>Bits à lire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>aucun : il vérifie seulement si ce message est là</td>
+</tr>
+</tbody>
+</table>
+<p>Selon les auteurs de WSJT-X, l’AP fait gagner jusqu’à 4 dB, avec un
+peu plus de faux décodages. <strong>a7</strong> et <strong>a8</strong>
+travaillent autrement : ils comparent le signal à une liste de messages
+complets et gardent le plus ressemblant.</p>
+<h3 id="quelles-aides-il-essaie-a-chaque-moment-du-qso"><a name="quelles-aides-il-essaie-a-chaque-moment-du-qso"></a><span
+class="header-section-number">9.4.2</span> Quelles aides il essaie à
+chaque moment du QSO</h3>
+<p>Cela dépend du message choisi (Tx1…Tx6), car il indique au décodeur
+la réponse à attendre :</p>
+<table>
+<thead>
+<tr>
+<th>Message choisi</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 et a6 demandent l’indicatif du DX dans sa case. a7, a8 et
+a9 ont leurs propres règles, dans le tableau des codes.</p>
+<h3 id="quand-lap-ne-peut-pas-aider"><a name="quand-lap-ne-peut-pas-aider"></a><span
+class="header-section-number">9.4.3</span> Quand l’AP ne peut pas
+aider</h3>
+<ul>
+<li><strong>Case du DX vide ou fausse.</strong> Vide : a3…a6 ne sont pas
+essayés. Fausse : le décodeur cherche la mauvaise station, et une ligne
+fausse porterait justement cet indicatif. Videz la case une fois le QSO
+fini.</li>
+<li><strong>Loin de votre fréquence.</strong> a3…a6 sont cherchés
+seulement près de votre fréquence RX (en FT8 aussi TX) : si le DX a
+bougé, suivez-le.</li>
+<li><strong>Activer AP désactivé</strong>, ou indicatifs composés : avec
+le décodeur de WSJT-X, certaines aides ne sont pas essayées.</li>
+</ul>
+<h3 id="comment-juger-une-ligne-ap"><a name="comment-juger-une-ligne-ap"></a><span
+class="header-section-number">9.4.4</span> Comment juger une ligne
+AP</h3>
+<p>Regardez la partie <strong>lue</strong>, pas la partie supposée :
+dans «IC8TEM K1ABC R-15 a3», le décodeur n’a lu que «R-15». Faites-lui
+confiance si la station était déjà là, avec une fréquence et un DT
+semblables, et si le message est celui que vous attendez à ce point du
+QSO. Doutez d’un indicatif jamais entendu, d’un locator qui ne va pas
+avec le pays ou d’un DT étrange. Dans le doute, attendez une période de
+plus : un vrai message se répète d’habitude, un faux presque jamais.</p>
 <h3 id="ce-que-veut-dire-chaque-code"><a name="ce-que-veut-dire-chaque-code"></a><span
-class="header-section-number">9.4.1</span> Ce que veut dire chaque
+class="header-section-number">9.4.5</span> Ce que veut dire chaque
 code</h3>
 <p>Le code dit <strong>ce que le décodeur a supposé connu</strong> :
 cette partie du message, il ne l’a pas lue dans le signal, il l’a

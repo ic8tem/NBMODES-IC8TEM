@@ -1401,8 +1401,135 @@ a partir de 50 MHz»). A janela do benchmark mostra estatísticas e
 permite mostrar à mão as linhas retidas (marca <strong>[MAN]</strong>,
 nunca passada à sequência automática) ou confiar num emissor durante a
 sessão.</p>
+<h3 id="como-funciona-passo-a-passo"><a name="como-funciona-passo-a-passo"></a><span
+class="header-section-number">9.4.1</span> Como funciona, passo a
+passo</h3>
+<p>Uma mensagem FT8 ou FT4 tem 77 bits: 29 para o primeiro indicativo,
+29 para o segundo e 19 para o resto (reporte, locator, RR73 e tipo de
+mensagem). Quem transmite acrescenta 14 bits de controlo e 83 de
+correção: 174 ao todo. O descodificador trabalha assim:</p>
+<ol style="list-style-type: decimal">
+<li>Primeiro tenta sem ajuda. Se conseguir, a linha sai sem sigla.</li>
+<li>Se não conseguir, supõe uma parte da mensagem, por exemplo os dois
+indicativos, como se a tivesse recebido na perfeição, e procura só o
+resto.</li>
+<li>Verifica o resultado: tem de concordar com o sinal e com os 14 bits
+de controlo. Se não, não sai nada. O controlo pode enganar-se: por acaso
+passa uma tentativa em 16 384, e as tentativas são muitas. É daí que vêm
+as linhas falsas.</li>
+<li>Se a verificação passar, a linha sai com a sigla da ajuda
+usada.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Bits supostos</th>
+<th>Bits a ler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>nenhum: só verifica se essa mensagem está lá</td>
+</tr>
+</tbody>
+</table>
+<p>Segundo os autores do WSJT-X, o AP faz ganhar até 4 dB, com mais
+algumas descodificações falsas. <strong>a7</strong> e
+<strong>a8</strong> trabalham de outro modo: comparam o sinal com uma
+lista de mensagens completas e ficam com a mais parecida.</p>
+<h3 id="que-ajudas-tenta-em-cada-momento-do-qso"><a name="que-ajudas-tenta-em-cada-momento-do-qso"></a><span
+class="header-section-number">9.4.2</span> Que ajudas tenta em cada
+momento do QSO</h3>
+<p>Depende da mensagem escolhida (Tx1…Tx6), porque é por ela que o
+descodificador sabe que resposta esperar:</p>
+<table>
+<thead>
+<tr>
+<th>Mensagem escolhida</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 e a6 precisam do indicativo do DX na sua caixa. a7, a8 e
+a9 têm regras próprias, na tabela das siglas.</p>
+<h3 id="quando-o-ap-nao-pode-ajudar"><a name="quando-o-ap-nao-pode-ajudar"></a><span
+class="header-section-number">9.4.3</span> Quando o AP não pode
+ajudar</h3>
+<ul>
+<li><strong>Caixa do DX vazia ou errada.</strong> Vazia: a3…a6 não são
+tentados. Errada: o descodificador procura a estação errada, e uma linha
+falsa traria exatamente esse indicativo. Limpe a caixa no fim do
+QSO.</li>
+<li><strong>Longe da sua frequência.</strong> a3…a6 só são procurados
+perto da sua frequência RX (em FT8 também TX): se o DX se deslocou,
+desloque-se também.</li>
+<li><strong>Ativar AP desligado</strong>, ou indicativos compostos: com
+o descodificador do WSJT-X algumas ajudas não são tentadas.</li>
+</ul>
+<h3 id="como-avaliar-uma-linha-ap"><a name="como-avaliar-uma-linha-ap"></a><span
+class="header-section-number">9.4.4</span> Como avaliar uma linha
+AP</h3>
+<p>Olhe para a parte <strong>lida</strong>, não para a suposta: em
+«IC8TEM K1ABC R-15 a3» o descodificador só leu «R-15». Confie se a
+estação já lá estava, com frequência e DT parecidos, e se a mensagem é a
+que espera nesse ponto do QSO. Duvide de um indicativo nunca ouvido, de
+um locator que não condiz com o país ou de um DT estranho. Na dúvida
+espere mais um período: uma mensagem verdadeira costuma repetir-se, uma
+falsa quase nunca.</p>
 <h3 id="o-que-quer-dizer-cada-sigla"><a name="o-que-quer-dizer-cada-sigla"></a><span
-class="header-section-number">9.4.1</span> O que quer dizer cada
+class="header-section-number">9.4.5</span> O que quer dizer cada
 sigla</h3>
 <p>A sigla diz <strong>o que o descodificador deu como
 conhecido</strong>: essa parte da mensagem não a leu do sinal, supô-la.

@@ -417,6 +417,47 @@ A priori-dekodninger (mærket a1…a9, q1…q3) er de svageste, men også de mes
 
 Fra 50 MHz og op er filteret slået fra som standard (feltet «Også fra 50 MHz»). Benchmark-vinduet viser statistik og lader dig vise tilbageholdte linjer i hånden (mærket **[MAN]**, sendes aldrig til den automatiske sekvens) eller stole på en afsender i sessionen.
 
+### Sådan virker det, trin for trin
+
+En FT8- eller FT4-besked har 77 bit: 29 til det første kaldesignal, 29 til det andet og 19 til resten (rapport, lokator, RR73 og beskedtype). Senderen tilføjer 14 kontrolbit og 83 korrektionsbit: 174 i alt. Dekoderen arbejder sådan:
+
+1. Først prøver den uden hjælp. Lykkes det, kommer linjen uden mærke.
+2. Hvis ikke, antager den en del af beskeden, for eksempel de to kaldesignaler, som om den var modtaget perfekt, og leder kun efter resten.
+3. Den kontrollerer resultatet: det skal passe med signalet og med de 14 kontrolbit. Ellers kommer der intet. Kontrollen kan dog tage fejl: tilfældigt slipper ét af 16.384 forsøg igennem, og der er mange forsøg. Derfra kommer de falske linjer.
+4. Består den kontrollen, kommer linjen med mærket for den brugte hjælp.
+
+| AP | Antagne bit | Bit at læse |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | ingen: den kontrollerer kun, om beskeden er der |
+
+Ifølge WSJT-X' forfattere giver AP op til 4 dB, med lidt flere falske dekodninger. **a7** og **a8** arbejder anderledes: de sammenligner signalet med en liste af hele beskeder og beholder den, der ligner mest.
+
+### Hvilken hjælp den prøver på hvert tidspunkt i QSO'en
+
+Det afhænger af den valgte besked (Tx1…Tx6), for den fortæller dekoderen, hvilket svar du kan vente:
+
+| Valgt besked | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 og a6 kræver DX-kaldesignalet i sit felt. a7, a8 og a9 har egne regler, som står i tabellen over mærker.
+
+### Når AP ikke kan hjælpe
+
+- **DX-feltet er tomt eller forkert.** Tomt: a3…a6 prøves ikke. Forkert: dekoderen leder efter den forkerte station, og en falsk linje ville bære netop det kaldesignal. Ryd feltet, når QSO'en er slut.
+- **Langt fra din frekvens.** a3…a6 søges kun nær din RX-frekvens (i FT8 også TX): har DX flyttet sig, så flyt med.
+- **Aktiver AP er slået fra**, eller sammensatte kaldesignaler: med WSJT-X-dekoderen prøves noget af hjælpen ikke.
+
+### Sådan bedømmer du en AP-linje
+
+Se på den **læste** del, ikke den antagne: i «IC8TEM K1ABC R-15 a3» har dekoderen kun læst «R-15». Stol på den, hvis stationen var der i forvejen med lignende frekvens og DT, og hvis beskeden er den, du venter på det sted i QSO'en. Vær i tvivl ved et kaldesignal, du aldrig har hørt, en lokator, der ikke passer til landet, eller en mærkelig DT. Vent en periode mere, hvis du tvivler: en ægte besked gentages som regel, en falsk næsten aldrig.
+
 ### Hvad hvert mærke betyder
 
 Mærket fortæller, **hvad dekoderen har taget for givet**: den del af beskeden har den ikke læst fra signalet, den har antaget den. Resten (de «???») har den virkelig læst. Jo flere dele der tages for givet, jo flere svage signaler kommer frem, men jo lettere bliver linjen forkert.

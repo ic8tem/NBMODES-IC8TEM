@@ -1376,8 +1376,131 @@ hemen gösterir</strong>.</li>
 bekletilen satırları elle göstermenize (<strong>[MAN]</strong> işareti,
 asla oto sıraya geçmez) veya oturum boyunca bir göndericiye güvenmenize
 izin verir.</p>
+<h3 id="adim-adim-nasil-calisir"><a name="adim-adim-nasil-calisir"></a><span
+class="header-section-number">9.4.1</span> Adım adım nasıl çalışır</h3>
+<p>Bir FT8 veya FT4 mesajı 77 bittir: ilk çağrı işareti için 29,
+ikincisi için 29, geri kalanı (rapor, lokatör, RR73 ve mesaj türü) için
+19. Gönderen 14 denetim biti ve 83 düzeltme biti ekler: toplam 174.
+Çözücü şöyle çalışır:</p>
+<ol style="list-style-type: decimal">
+<li>Önce yardım almadan dener. Başarırsa satır etiketsiz çıkar.</li>
+<li>Başaramazsa mesajın bir bölümünü, örneğin iki çağrı işaretini,
+kusursuz alınmış gibi varsayar ve yalnızca kalanını arar.</li>
+<li>Sonucu denetler: sinyale ve 14 denetim bitine uymalıdır. Uymazsa
+hiçbir şey çıkmaz. Denetim yine de yanılabilir: 16.384 denemeden biri
+rastlantıyla geçer ve deneme sayısı çoktur. Yanlış satırlar buradan
+gelir.</li>
+<li>Denetim geçilirse satır, kullanılan yardımın etiketiyle çıkar.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Varsayılan bitler</th>
+<th>Okunacak bitler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>yok: yalnızca o mesajın orada olup olmadığını denetler</td>
+</tr>
+</tbody>
+</table>
+<p>WSJT-X yazarlarına göre AP 4 dB’ye kadar kazandırır, yanlış çözümler
+biraz artar. <strong>a7</strong> ve <strong>a8</strong> başka türlü
+çalışır: sinyali tam mesajlardan oluşan bir listeyle karşılaştırır ve en
+benzerini tutar.</p>
+<h3 id="qsonun-her-aninda-denedigi-yardimlar"><a name="qsonun-her-aninda-denedigi-yardimlar"></a><span
+class="header-section-number">9.4.2</span> QSO’nun her anında denediği
+yardımlar</h3>
+<p>Seçili mesaja (Tx1…Tx6) bağlıdır, çünkü çözücü beklenen yanıtı ondan
+anlar:</p>
+<table>
+<thead>
+<tr>
+<th>Seçili mesaj</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 ve a6 için DX çağrı işareti kendi kutusunda olmalıdır. a7,
+a8 ve a9’un kendi kuralları vardır; etiket tablosunda yazılıdır.</p>
+<h3 id="ap-ne-zaman-yardim-edemez"><a name="ap-ne-zaman-yardim-edemez"></a><span
+class="header-section-number">9.4.3</span> AP ne zaman yardım
+edemez</h3>
+<ul>
+<li><strong>DX kutusu boş veya yanlış.</strong> Boşsa a3…a6 denenmez.
+Yanlışsa çözücü yanlış istasyonu arar ve yanlış bir satır tam o çağrı
+işaretini taşır. QSO bitince kutuyu temizleyin.</li>
+<li><strong>Frekansınızdan uzakta.</strong> a3…a6 yalnızca RX
+frekansınızın yakınında aranır (FT8’de TX de): DX yer değiştirdiyse siz
+de değiştirin.</li>
+<li><strong>AP’yi etkinleştir kapalı</strong> veya bileşik çağrı
+işaretleri: WSJT-X çözücüsünde bazı yardımlar denenmez.</li>
+</ul>
+<h3 id="bir-ap-satiri-nasil-degerlendirilir"><a name="bir-ap-satiri-nasil-degerlendirilir"></a><span
+class="header-section-number">9.4.4</span> Bir AP satırı nasıl
+değerlendirilir</h3>
+<p>Varsayılan bölüme değil, <strong>okunan</strong> bölüme bakın:
+«IC8TEM K1ABC R-15 a3» satırında çözücü yalnızca «R-15» okudu. İstasyon
+zaten benzer frekans ve DT ile oradaysa ve mesaj QSO’nun o anında
+beklediğiniz mesajsa güvenin. Hiç duyulmamış bir çağrı işaretinden,
+ülkeye uymayan bir lokatörden veya tuhaf bir DT’den kuşkulanın.
+Kararsızsanız bir periyot daha bekleyin: gerçek mesaj genellikle
+yinelenir, yanlış olan neredeyse hiç.</p>
 <h3 id="her-etiket-ne-anlama-gelir"><a name="her-etiket-ne-anlama-gelir"></a><span
-class="header-section-number">9.4.1</span> Her etiket ne anlama
+class="header-section-number">9.4.5</span> Her etiket ne anlama
 gelir</h3>
 <p>Etiket, <strong>kod çözücünün neyi bilinen kabul ettiğini</strong>
 söyler: mesajın o kısmını sinyalden okumamış, varsaymıştır. Geri

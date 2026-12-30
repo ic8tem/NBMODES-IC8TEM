@@ -417,6 +417,47 @@ A priori dekodēšanas (atzīmētas a1…a9, q1…q3) ir visvājākās, bet arī
 
 No 50 MHz uz augšu filtrs pēc noklusējuma ir izslēgts (lodziņš «Arī no 50 MHz»). Salīdzinājuma logs rāda statistiku un ļauj aizturētās rindas rādīt ar roku (zīme **[MAN]**, nekad netiek nodota automātiskajai secībai) vai uzticēties sūtītājam uz sesijas laiku.
 
+### Kā tas darbojas, soli pa solim
+
+FT8 vai FT4 ziņojumā ir 77 biti: 29 pirmajam izsaukuma signālam, 29 otrajam un 19 pārējam (raports, lokators, RR73 un ziņojuma veids). Raidītājs pievieno 14 kontroles bitus un 83 labošanas bitus: kopā 174. Dekoders strādā šādi:
+
+1. Vispirms tas mēģina bez palīdzības. Ja izdodas, rinda parādās bez zīmes.
+2. Ja neizdodas, tas pieņem daļu ziņojuma, piemēram, abus izsaukuma signālus, it kā tā būtu saņemta nevainojami, un meklē tikai pārējo.
+3. Tas pārbauda rezultātu: tam jāsaskan ar signālu un 14 kontroles bitiem. Ja nesaskan, nekas neparādās. Pārbaude tomēr var kļūdīties: nejauši iziet viens mēģinājums no 16 384, un mēģinājumu ir daudz. No turienes rodas nepatiesās rindas.
+4. Ja pārbaude izdodas, rinda parādās ar izmantotās palīdzības zīmi.
+
+| AP | Pieņemtie biti | Nolasāmie biti |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | neviens: tikai pārbauda, vai šis ziņojums ir |
+
+Pēc WSJT-X autoru teiktā, AP dod līdz 4 dB, ar nedaudz vairāk nepatiesu dekodējumu. **a7** un **a8** darbojas citādi: tie salīdzina signālu ar pilnu ziņojumu sarakstu un patur līdzīgāko.
+
+### Kādu palīdzību tas izmēģina katrā QSO brīdī
+
+Tas atkarīgs no izvēlētā ziņojuma (Tx1…Tx6), jo pēc tā dekoders zina, kāda atbilde gaidāma:
+
+| Izvēlētais ziņojums | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 un a6 vajag DX izsaukuma signālu tā laukā. a7, a8 un a9 ir savi noteikumi, tie ir zīmju tabulā.
+
+### Kad AP nevar palīdzēt
+
+- **DX lauks ir tukšs vai nepareizs.** Tukšs: a3…a6 netiek mēģināti. Nepareizs: dekoders meklē ne to staciju, un nepatiesa rinda nestu tieši šo signālu. Pēc QSO beigām notīri lauku.
+- **Tālu no tavas frekvences.** a3…a6 meklē tikai pie tavas RX frekvences (FT8 arī TX): ja DX ir pārvietojies, pārvietojies arī tu.
+- **Ieslēgt AP izslēgts** vai salikti izsaukuma signāli: ar WSJT-X dekoderu daļa palīdzības netiek mēģināta.
+
+### Kā vērtēt AP rindu
+
+Skaties uz **nolasīto** daļu, nevis pieņemto: rindā «IC8TEM K1ABC R-15 a3» dekoders nolasīja tikai «R-15». Uzticies, ja stacija tur jau bija ar līdzīgu frekvenci un DT un ja ziņojums ir tas, ko gaidi šajā QSO brīdī. Šaubies par nekad nedzirdētu signālu, lokatoru, kas neatbilst valstij, vai dīvainu DT. Ja šaubies, pagaidi vēl vienu periodu: īsts ziņojums parasti atkārtojas, nepatiess gandrīz nekad.
+
 ### Ko nozīmē katra zīme
 
 Zīme pasaka, **ko dekoders pieņēma kā zināmu**: šo ziņojuma daļu tas nenolasīja no signāla, bet pieņēma. Pārējo («???») tas tiešām nolasīja. Jo vairāk daļu pieņemts kā zināmas, jo vairāk vāju signālu iznāk, bet jo vieglāk rinda var būt kļūdaina.

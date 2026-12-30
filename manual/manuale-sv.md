@@ -417,6 +417,47 @@ A priori-avkodningar (märkta a1…a9, q1…q3) är de svagaste men också de me
 
 Från 50 MHz och uppåt är filtret avstängt som standard (rutan «Även från 50 MHz»). Benchmark-fönstret visar statistik och låter dig visa tillbakahållna rader för hand (märket **[MAN]**, skickas aldrig till den automatiska sekvensen) eller lita på en avsändare under sessionen.
 
+### Så fungerar det, steg för steg
+
+Ett FT8- eller FT4-meddelande har 77 bitar: 29 för den första anropssignalen, 29 för den andra och 19 för resten (rapport, lokator, RR73 och meddelandetyp). Sändaren lägger till 14 kontrollbitar och 83 korrigeringsbitar: totalt 174. Avkodaren arbetar så här:
+
+1. Först försöker den utan hjälp. Lyckas det kommer raden utan märke.
+2. Annars antar den en del av meddelandet, till exempel de två anropssignalerna, som om den hade tagits emot perfekt, och söker bara resten.
+3. Den kontrollerar resultatet: det måste stämma med signalen och med de 14 kontrollbitarna. Annars kommer ingenting. Kontrollen kan ändå ta fel: av en slump passerar ett försök av 16 384, och försöken är många. Därifrån kommer de falska raderna.
+4. Går kontrollen bra kommer raden med märket för den använda hjälpen.
+
+| AP | Antagna bitar | Bitar att läsa |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | inga: den kontrollerar bara om meddelandet finns där |
+
+Enligt WSJT-X författare ger AP upp till 4 dB, med något fler falska avkodningar. **a7** och **a8** arbetar på ett annat sätt: de jämför signalen med en lista över hela meddelanden och behåller det mest lika.
+
+### Vilken hjälp den provar i varje skede av QSO:t
+
+Det beror på det valda meddelandet (Tx1…Tx6), för det visar avkodaren vilket svar som är att vänta:
+
+| Valt meddelande | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 och a6 behöver DX-signalen i sitt fält. a7, a8 och a9 har egna regler, som står i tabellen över märken.
+
+### När AP inte kan hjälpa
+
+- **DX-fältet är tomt eller fel.** Tomt: a3…a6 provas inte. Fel: avkodaren söker fel station, och en falsk rad skulle bära just den signalen. Töm fältet när QSO:t är klart.
+- **Långt från din frekvens.** a3…a6 söks bara nära din RX-frekvens (i FT8 även TX): har DX flyttat sig, flytta med.
+- **Aktivera AP avstängt**, eller sammansatta anropssignaler: med WSJT-X-avkodaren provas en del av hjälpen inte.
+
+### Så bedömer du en AP-rad
+
+Titta på den **lästa** delen, inte den antagna: i «IC8TEM K1ABC R-15 a3» har avkodaren bara läst «R-15». Lita på den om stationen redan fanns där med liknande frekvens och DT, och om meddelandet är det du väntar dig i det skedet av QSO:t. Tvivla på en signal du aldrig har hört, en lokator som inte passar landet eller en konstig DT. Vänta en period till om du är osäker: ett äkta meddelande upprepas oftast, ett falskt nästan aldrig.
+
 ### Vad varje märke betyder
 
 Märket säger **vad avkodaren har tagit för givet**: den delen av meddelandet har den inte läst ur signalen, den har antagit den. Resten (de «???») har den verkligen läst. Ju fler delar som tas för givna, desto fler svaga signaler kommer fram, men desto lättare blir raden fel.

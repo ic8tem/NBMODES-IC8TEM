@@ -8407,8 +8407,134 @@ leave it. Turning it off usually does not lighten the load on the PC.
 The help for the DX of the QSO in progress stays under <strong>Enable
 AP</strong>, and the late phase lines («a7 (L)») do not depend on this
 box.</p>
+<h3 id="how-it-works-step-by-step"><a name="how-it-works-step-by-step"></a><span
+class="header-section-number">16.8.2</span> How it works, step by
+step</h3>
+<p>An FT8 or FT4 message is made of 77 bits: 29 for the first callsign,
+29 for the second, 19 for the rest (report, locator, RR73 and message
+type). The transmitter adds 14 check bits and 83 correction bits: 174 in
+all. The decoder works like this:</p>
+<ol style="list-style-type: decimal">
+<li>It first tries with no help. If that works, the line comes out with
+no code.</li>
+<li>If it does not, it assumes a part of the message, for example the
+two callsigns, as if it had been received perfectly, and looks only for
+the rest.</li>
+<li>It checks the result: it must agree with the signal and with the 14
+check bits. If it does not, nothing comes out. The check can be fooled,
+though: by chance one attempt in 16,384 passes, and there are many
+attempts. That is where false lines come from.</li>
+<li>If the check passes, the line comes out with the code of the help
+used.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Bits assumed</th>
+<th>Bits to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>none: it only checks whether that message is there</td>
+</tr>
+</tbody>
+</table>
+<p>According to the authors of WSJT-X, AP gains up to 4 dB, with
+slightly more false decodes. <strong>a7</strong> and <strong>a8</strong>
+work in another way: they compare the signal with a list of complete
+messages and keep the most similar one.</p>
+<h3 id="which-helps-it-tries-at-each-moment-of-the-qso"><a name="which-helps-it-tries-at-each-moment-of-the-qso"></a><span
+class="header-section-number">16.8.3</span> Which helps it tries at each
+moment of the QSO</h3>
+<p>It depends on the message you have selected (Tx1…Tx6), because that
+tells the decoder which reply to expect:</p>
+<table>
+<thead>
+<tr>
+<th>Selected message</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 and a6 need the DX callsign in its box. a7, a8 and a9 have
+their own rules, given in the table of codes.</p>
+<h3 id="when-ap-cannot-help"><a name="when-ap-cannot-help"></a><span
+class="header-section-number">16.8.4</span> When AP cannot help</h3>
+<ul>
+<li><strong>DX Call box empty or wrong.</strong> Empty: a3…a6 are not
+tried. Wrong: the decoder looks for the wrong station, and a false line
+would carry exactly that callsign. Clear the box when the QSO is
+over.</li>
+<li><strong>Away from your frequency.</strong> a3…a6 are searched only
+near your RX frequency (in FT8 also TX): if the DX has moved, move
+too.</li>
+<li><strong>Enable AP switched off</strong>, or compound callsigns: with
+the WSJT-X decoder some helps are not tried.</li>
+</ul>
+<h3 id="how-to-judge-an-ap-line"><a name="how-to-judge-an-ap-line"></a><span
+class="header-section-number">16.8.5</span> How to judge an AP line</h3>
+<p>Look at the part that was <strong>read</strong>, not the part that
+was assumed: in «IC8TEM K1ABC R-15 a3» the decoder read only «R-15».
+Trust it if the station was already there, with a frequency and DT
+similar to before, and if the message is the one you expect at that
+point of the QSO. Doubt a callsign never heard before, a locator that
+does not fit the country or an odd DT. If in doubt wait for another
+period: a true message usually repeats, a false one hardly ever.</p>
 <h3 id="what-each-code-means"><a name="what-each-code-means"></a><span
-class="header-section-number">16.8.2</span> What each code means</h3>
+class="header-section-number">16.8.6</span> What each code means</h3>
 <p>The code tells you <strong>what the decoder took for
 granted</strong>: it did not read that part of the message from the
 signal, it assumed it. The rest (the «???») it really read. The more
@@ -8609,7 +8735,7 @@ text is not a decode: it says that a JT65 sync signal is there, but the
 message cannot be read. WSJT-X and MSHV do the same. NBMODES does not
 count these lines as decodes.</p>
 <h3 id="the-a-priori-filter"><a name="the-a-priori-filter"></a><span
-class="header-section-number">16.8.3</span> The a-priori filter</h3>
+class="header-section-number">16.8.7</span> The a-priori filter</h3>
 <p>The filter holds back the weakest AP decodes until they are
 confirmed. It is set in the window <strong>Tools › Tests and comparisons
 › A-priori benchmark</strong>:</p>
@@ -8630,7 +8756,7 @@ the modes without AP, and from 50 MHz up if the third choice is off, the
 row is grey because the filter does nothing there: the tooltip says
 why.</p>
 <h3 id="what-happens-to-a-held-decode"><a name="what-happens-to-a-held-decode"></a><span
-class="header-section-number">16.8.4</span> What happens to a held
+class="header-section-number">16.8.8</span> What happens to a held
 decode</h3>
 <ol style="list-style-type: decimal">
 <li>It goes only to ALL.TXT: it does not reach Band Activity, Rx
@@ -8670,7 +8796,7 @@ of the late phase. It is always and only a confirmation: a missing
 sender is never discarded for that. With <code>--test-mode</code> the
 program sends no spots to PSK Reporter.</p>
 <h3 id="the-a-priori-benchmark-window"><a name="the-a-priori-benchmark-window"></a><span
-class="header-section-number">16.8.5</span> The A-priori benchmark
+class="header-section-number">16.8.9</span> The A-priori benchmark
 window</h3>
 <ul>
 <li><strong>Statistics since start</strong>: by mode and code, how many
@@ -8698,7 +8824,7 @@ later K1ABC is active on PSK Reporter and the line appears in Band
 Activity with <strong>[PSK]</strong>. With <strong>Bypass</strong> on
 you see it at once, in grey, with <strong>[BYP]</strong>.</p>
 <h3 id="common-mistakes-3"><a name="common-mistakes-3"></a><span
-class="header-section-number">16.8.6</span> Common mistakes</h3>
+class="header-section-number">16.8.10</span> Common mistakes</h3>
 <ul>
 <li>«AP lines arrive late»: it is the filter. If it bothers you, lower
 the threshold (for example −24 dB: it holds fewer lines) instead of
@@ -14391,12 +14517,15 @@ carries one frequency.</p>
 <li>In this same window choose the receiver and the band and press
 <strong>Open MSKMAP</strong>. If MAP65 and QMAP are closed, the receiver
 goes by itself where MSK144 is used: centre 144.350 on 2 m and 50.270 on
-6 m. You can change it, and it is remembered separately.</li>
+6 m. You can change it, and it is remembered separately. MSKMAP always
+starts again on <strong>2 m</strong>: for another band choose it here
+before pressing.</li>
 <li>The band scrolls at the top, with the callsigns on their
 frequencies. Below are the pings, on the left, and the stations, on the
 right.</li>
 <li><strong>Double-click</strong> a station, a ping or the band: NBMODES
-moves to that frequency in MSK144. It <strong>never transmits by
+moves to that frequency in MSK144, writes callsign and locator and gets
+Tx1 ready. You turn <em>Enable Tx</em> on: it <strong>never transmits by
 itself</strong>, and if you are transmitting, <em>Enable Tx</em> is on
 or an automatic call is armed (for example W&amp;P) it does not move:
 MSKMAP says so in red.</li>
@@ -14404,6 +14533,11 @@ MSKMAP says so in red.</li>
 slow PC it uses less CPU. <strong>All</strong> goes back to the whole
 range. <strong>Only CQ</strong> shows only the CQs.</li>
 </ol>
+<p>When MSKMAP hears a station away from your frequency, NBMODES shows
+it among the short notices, for example «MSKMAP: I1ABC JN45 144.362 MHz,
+DF +300, 5 dB». One notice per station, and a new one if it changes
+frequency or comes back after ten minutes. They stay in <em>Help › Last
+notices</em>.</p>
 <p><strong>Radio MHz</strong> is the frequency to set on the radio, on
 the whole kHz. <strong>DF</strong> is how many Hz the signal is away
 from 1500 Hz audio: the Doppler, plus the frequency error of the two

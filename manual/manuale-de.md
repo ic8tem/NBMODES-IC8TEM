@@ -417,6 +417,47 @@ A-priori-Dekodierungen (gekennzeichnet a1…a9, q1…q3) sind die schwächsten, 
 
 Ab 50 MHz ist der Filter standardmäßig aus (Kästchen «Auch ab 50 MHz»). Das Benchmark-Fenster zeigt Statistiken und erlaubt, zurückgehaltene Zeilen von Hand anzuzeigen (Marke **[MAN]**, nie an die Auto-Sequenz weitergegeben) oder einem Absender für die Sitzung zu vertrauen.
 
+### So funktioniert es, Schritt für Schritt
+
+Eine FT8- oder FT4-Nachricht besteht aus 77 Bit: 29 für das erste Rufzeichen, 29 für das zweite, 19 für den Rest (Rapport, Locator, RR73 und Nachrichtentyp). Der Sender fügt 14 Prüfbits und 83 Korrekturbits hinzu: insgesamt 174. Der Decoder arbeitet so:
+
+1. Zuerst versucht er es ohne Hilfe. Gelingt es, kommt die Zeile ohne Kennzeichen.
+2. Gelingt es nicht, setzt er einen Teil der Nachricht voraus, zum Beispiel die beiden Rufzeichen, als wäre er perfekt empfangen worden, und sucht nur den Rest.
+3. Er prüft das Ergebnis: Es muss zum Signal und zu den 14 Prüfbits passen. Sonst kommt nichts heraus. Die Prüfung kann sich aber irren: Zufällig besteht sie einer von 16.384 Versuchen, und es sind viele Versuche. Daher kommen falsche Zeilen.
+4. Ist die Prüfung bestanden, kommt die Zeile mit dem Kennzeichen der benutzten Hilfe.
+
+| AP | Vorausgesetzte Bits | Zu lesende Bits |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | keine: Er prüft nur, ob diese Nachricht da ist |
+
+Laut den Autoren von WSJT-X bringt AP bis zu 4 dB, bei etwas mehr Falschdekodierungen. **a7** und **a8** arbeiten anders: Sie vergleichen das Signal mit einer Liste vollständiger Nachrichten und behalten die ähnlichste.
+
+### Welche Hilfen er in welchem Moment des QSO versucht
+
+Das hängt von der gewählten Nachricht ab (Tx1…Tx6), denn daran erkennt der Decoder, welche Antwort zu erwarten ist:
+
+| Gewählte Nachricht | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 und a6 brauchen das DX-Rufzeichen in seinem Feld. a7, a8 und a9 haben eigene Regeln, sie stehen in der Tabelle der Kennzeichen.
+
+### Wann AP nicht helfen kann
+
+- **DX-Feld leer oder falsch.** Leer: a3…a6 werden nicht versucht. Falsch: Der Decoder sucht die falsche Station, und eine falsche Zeile trüge genau dieses Rufzeichen. Leere das Feld nach dem QSO.
+- **Weit weg von deiner Frequenz.** a3…a6 werden nur nahe deiner RX-Frequenz gesucht (in FT8 auch TX): Hat sich der DX bewegt, geh mit.
+- **AP aktivieren ausgeschaltet** oder zusammengesetzte Rufzeichen: Mit dem WSJT-X-Decoder werden manche Hilfen nicht versucht.
+
+### Wie man eine AP-Zeile beurteilt
+
+Sieh dir den **gelesenen** Teil an, nicht den vorausgesetzten: In «IC8TEM K1ABC R-15 a3» hat der Decoder nur «R-15» gelesen. Vertraue ihr, wenn die Station schon da war, mit ähnlicher Frequenz und ähnlichem DT, und wenn die Nachricht an dieser Stelle des QSO zu erwarten ist. Zweifle bei einem nie gehörten Rufzeichen, einem Locator, der nicht zum Land passt, oder einem seltsamen DT. Im Zweifel warte eine weitere Periode ab: Eine echte Nachricht wiederholt sich meist, eine falsche fast nie.
+
 ### Was jedes Kennzeichen bedeutet
 
 Das Kennzeichen sagt, **was der Decoder als bekannt vorausgesetzt hat**: Diesen Teil der Nachricht hat er nicht aus dem Signal gelesen, sondern angenommen. Den Rest (die «???») hat er wirklich gelesen. Je mehr Teile vorausgesetzt werden, desto mehr schwache Signale kommen heraus, aber desto leichter ist die Zeile falsch.

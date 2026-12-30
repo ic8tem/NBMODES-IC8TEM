@@ -1364,8 +1364,129 @@ kojom ste u QSO-u.</li>
 naviše»). Prozor testa prikazuje statistiku i omogućuje ručni prikaz
 zadržanih redova (oznaka <strong>[MAN]</strong>, nikad se ne prosljeđuju
 automatskom slijedu) ili povjerenje pošiljatelju za sesiju.</p>
+<h3 id="kako-radi-korak-po-korak"><a name="kako-radi-korak-po-korak"></a><span
+class="header-section-number">9.4.1</span> Kako radi, korak po
+korak</h3>
+<p>Poruka FT8 ili FT4 ima 77 bitova: 29 za prvu pozivnu oznaku, 29 za
+drugu i 19 za ostalo (raport, lokator, RR73 i vrsta poruke). Odašiljač
+dodaje 14 kontrolnih bitova i 83 za ispravljanje: ukupno 174. Dekoder
+radi ovako:</p>
+<ol style="list-style-type: decimal">
+<li>Prvo pokušava bez pomoći. Ako uspije, red izlazi bez oznake.</li>
+<li>Ako ne uspije, pretpostavlja dio poruke, na primjer dvije pozivne
+oznake, kao da ga je savršeno primio, i traži samo ostatak.</li>
+<li>Provjerava rezultat: mora se slagati sa signalom i s 14 kontrolnih
+bitova. Ako se ne slaže, ništa ne izlazi. Provjera ipak može
+pogriješiti: slučajno prolazi jedan pokušaj od 16.384, a pokušaja je
+mnogo. Odatle dolaze lažni redovi.</li>
+<li>Ako provjera prođe, red izlazi s oznakom korištene pomoći.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Pretpostavljeni bitovi</th>
+<th>Bitovi za čitanje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>nijedan: samo provjerava je li ta poruka prisutna</td>
+</tr>
+</tbody>
+</table>
+<p>Prema autorima WSJT-X-a AP donosi do 4 dB, uz nešto više lažnih
+dekodiranja. <strong>a7</strong> i <strong>a8</strong> rade drukčije:
+uspoređuju signal s popisom cijelih poruka i zadržavaju najsličniju.</p>
+<h3 id="koje-pomoci-pokusava-u-svakom-trenutku-qso-a"><a name="koje-pomoci-pokusava-u-svakom-trenutku-qso-a"></a><span
+class="header-section-number">9.4.2</span> Koje pomoći pokušava u svakom
+trenutku QSO-a</h3>
+<p>Ovisi o odabranoj poruci (Tx1…Tx6), jer po njoj dekoder zna kakav
+odgovor očekivati:</p>
+<table>
+<thead>
+<tr>
+<th>Odabrana poruka</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 i a6 trebaju pozivnu oznaku DX-a u njezinu polju. a7, a8 i
+a9 imaju svoja pravila, u tablici oznaka.</p>
+<h3 id="kada-ap-ne-moze-pomoci"><a name="kada-ap-ne-moze-pomoci"></a><span
+class="header-section-number">9.4.3</span> Kada AP ne može pomoći</h3>
+<ul>
+<li><strong>Polje DX-a prazno ili pogrešno.</strong> Prazno: a3…a6 se ne
+pokušavaju. Pogrešno: dekoder traži krivu postaju, a lažni red nosio bi
+upravo tu oznaku. Očisti polje kad QSO završi.</li>
+<li><strong>Daleko od tvoje frekvencije.</strong> a3…a6 traže se samo
+blizu tvoje RX frekvencije (u FT8 i TX): ako se DX pomaknuo, pomakni se
+i ti.</li>
+<li><strong>Omogući AP isključeno</strong> ili složene pozivne oznake: s
+dekoderom WSJT-X neke se pomoći ne pokušavaju.</li>
+</ul>
+<h3 id="kako-procijeniti-ap-red"><a name="kako-procijeniti-ap-red"></a><span
+class="header-section-number">9.4.4</span> Kako procijeniti AP red</h3>
+<p>Gledaj <strong>pročitani</strong> dio, ne pretpostavljeni: u «IC8TEM
+K1ABC R-15 a3» dekoder je pročitao samo «R-15». Vjeruj mu ako je postaja
+već bila tamo, sa sličnom frekvencijom i DT-om, i ako je to poruka koju
+očekuješ u tom trenutku QSO-a. Sumnjaj u oznaku koju nikad nisi čuo, u
+lokator koji ne odgovara zemlji ili u čudan DT. Ako sumnjaš, pričekaj
+još jedan period: prava se poruka obično ponavlja, lažna gotovo
+nikad.</p>
 <h3 id="sto-znaci-svaka-oznaka"><a name="sto-znaci-svaka-oznaka"></a><span
-class="header-section-number">9.4.1</span> Što znači svaka oznaka</h3>
+class="header-section-number">9.4.5</span> Što znači svaka oznaka</h3>
 <p>Oznaka govori <strong>što je dekoder uzeo kao poznato</strong>: taj
 dio poruke nije pročitao iz signala, nego ga je pretpostavio. Ostatak
 («???») zaista je pročitao. Što je više dijelova uzeto kao poznato, to

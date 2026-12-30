@@ -417,6 +417,47 @@ As decodificações a priori (marcadas a1…a9, q1…q3) são as mais fracas mas
 
 A partir de 50 MHz o filtro está desligado por padrão (caixa «Também a partir de 50 MHz»). A janela do benchmark mostra estatísticas e permite mostrar à mão as linhas retidas (marca **[MAN]**, nunca passada à sequência automática) ou confiar num emissor durante a sessão.
 
+### Como funciona, passo a passo
+
+Uma mensagem FT8 ou FT4 tem 77 bits: 29 para o primeiro indicativo, 29 para o segundo e 19 para o resto (reporte, locator, RR73 e tipo de mensagem). Quem transmite acrescenta 14 bits de verificação e 83 de correção: 174 no total. O decodificador trabalha assim:
+
+1. Primeiro tenta sem ajuda. Se conseguir, a linha sai sem sigla.
+2. Se não conseguir, supõe uma parte da mensagem, por exemplo os dois indicativos, como se a tivesse recebido perfeitamente, e procura só o resto.
+3. Verifica o resultado: precisa concordar com o sinal e com os 14 bits de verificação. Se não, não sai nada. A verificação pode errar: por acaso passa uma tentativa em 16.384, e as tentativas são muitas. É daí que vêm as linhas falsas.
+4. Se a verificação passar, a linha sai com a sigla da ajuda usada.
+
+| AP | Bits supostos | Bits a ler |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | nenhum: só verifica se essa mensagem está lá |
+
+Segundo os autores do WSJT-X, o AP faz ganhar até 4 dB, com algumas decodificações falsas a mais. **a7** e **a8** trabalham de outro jeito: comparam o sinal com uma lista de mensagens completas e ficam com a mais parecida.
+
+### Quais ajudas ele tenta em cada momento do QSO
+
+Depende da mensagem escolhida (Tx1…Tx6), porque é por ela que o decodificador sabe qual resposta esperar:
+
+| Mensagem escolhida | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 e a6 precisam do indicativo do DX no campo dele. a7, a8 e a9 têm regras próprias, na tabela das siglas.
+
+### Quando o AP não pode ajudar
+
+- **Campo do DX vazio ou errado.** Vazio: a3…a6 não são tentados. Errado: o decodificador procura a estação errada, e uma linha falsa traria justamente esse indicativo. Limpe o campo no fim do QSO.
+- **Longe da sua frequência.** a3…a6 só são procurados perto da sua frequência RX (em FT8 também TX): se o DX mudou, mude também.
+- **Ativar AP desligado**, ou indicativos compostos: com o decodificador do WSJT-X algumas ajudas não são tentadas.
+
+### Como avaliar uma linha AP
+
+Olhe para a parte **lida**, não para a suposta: em «IC8TEM K1ABC R-15 a3» o decodificador só leu «R-15». Confie se a estação já estava ali, com frequência e DT parecidos, e se a mensagem é a que você espera nesse ponto do QSO. Duvide de um indicativo nunca ouvido, de um locator que não combina com o país ou de um DT estranho. Na dúvida, espere mais um período: uma mensagem verdadeira costuma se repetir, uma falsa quase nunca.
+
 ### O que significa cada sigla
 
 A sigla diz **o que o decodificador deu como conhecido**: essa parte da mensagem ele não leu do sinal, ele supôs. O resto (os «???») ele leu de verdade. Quanto mais partes são dadas como conhecidas, mais sinais fracos aparecem, mas mais fácil é a linha estar errada.

@@ -1374,8 +1374,131 @@ kuru esi QSO.</li>
 no 50 MHz»). Salīdzinājuma logs rāda statistiku un ļauj aizturētās
 rindas rādīt ar roku (zīme <strong>[MAN]</strong>, nekad netiek nodota
 automātiskajai secībai) vai uzticēties sūtītājam uz sesijas laiku.</p>
+<h3 id="ka-tas-darbojas-soli-pa-solim"><a name="ka-tas-darbojas-soli-pa-solim"></a><span
+class="header-section-number">9.4.1</span> Kā tas darbojas, soli pa
+solim</h3>
+<p>FT8 vai FT4 ziņojumā ir 77 biti: 29 pirmajam izsaukuma signālam, 29
+otrajam un 19 pārējam (raports, lokators, RR73 un ziņojuma veids).
+Raidītājs pievieno 14 kontroles bitus un 83 labošanas bitus: kopā 174.
+Dekoders strādā šādi:</p>
+<ol style="list-style-type: decimal">
+<li>Vispirms tas mēģina bez palīdzības. Ja izdodas, rinda parādās bez
+zīmes.</li>
+<li>Ja neizdodas, tas pieņem daļu ziņojuma, piemēram, abus izsaukuma
+signālus, it kā tā būtu saņemta nevainojami, un meklē tikai pārējo.</li>
+<li>Tas pārbauda rezultātu: tam jāsaskan ar signālu un 14 kontroles
+bitiem. Ja nesaskan, nekas neparādās. Pārbaude tomēr var kļūdīties:
+nejauši iziet viens mēģinājums no 16 384, un mēģinājumu ir daudz. No
+turienes rodas nepatiesās rindas.</li>
+<li>Ja pārbaude izdodas, rinda parādās ar izmantotās palīdzības
+zīmi.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Pieņemtie biti</th>
+<th>Nolasāmie biti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>neviens: tikai pārbauda, vai šis ziņojums ir</td>
+</tr>
+</tbody>
+</table>
+<p>Pēc WSJT-X autoru teiktā, AP dod līdz 4 dB, ar nedaudz vairāk
+nepatiesu dekodējumu. <strong>a7</strong> un <strong>a8</strong>
+darbojas citādi: tie salīdzina signālu ar pilnu ziņojumu sarakstu un
+patur līdzīgāko.</p>
+<h3 id="kadu-palidzibu-tas-izmegina-katra-qso-bridi"><a name="kadu-palidzibu-tas-izmegina-katra-qso-bridi"></a><span
+class="header-section-number">9.4.2</span> Kādu palīdzību tas izmēģina
+katrā QSO brīdī</h3>
+<p>Tas atkarīgs no izvēlētā ziņojuma (Tx1…Tx6), jo pēc tā dekoders zina,
+kāda atbilde gaidāma:</p>
+<table>
+<thead>
+<tr>
+<th>Izvēlētais ziņojums</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 un a6 vajag DX izsaukuma signālu tā laukā. a7, a8 un a9 ir
+savi noteikumi, tie ir zīmju tabulā.</p>
+<h3 id="kad-ap-nevar-palidzet"><a name="kad-ap-nevar-palidzet"></a><span
+class="header-section-number">9.4.3</span> Kad AP nevar palīdzēt</h3>
+<ul>
+<li><strong>DX lauks ir tukšs vai nepareizs.</strong> Tukšs: a3…a6
+netiek mēģināti. Nepareizs: dekoders meklē ne to staciju, un nepatiesa
+rinda nestu tieši šo signālu. Pēc QSO beigām notīri lauku.</li>
+<li><strong>Tālu no tavas frekvences.</strong> a3…a6 meklē tikai pie
+tavas RX frekvences (FT8 arī TX): ja DX ir pārvietojies, pārvietojies
+arī tu.</li>
+<li><strong>Ieslēgt AP izslēgts</strong> vai salikti izsaukuma signāli:
+ar WSJT-X dekoderu daļa palīdzības netiek mēģināta.</li>
+</ul>
+<h3 id="ka-vertet-ap-rindu"><a name="ka-vertet-ap-rindu"></a><span
+class="header-section-number">9.4.4</span> Kā vērtēt AP rindu</h3>
+<p>Skaties uz <strong>nolasīto</strong> daļu, nevis pieņemto: rindā
+«IC8TEM K1ABC R-15 a3» dekoders nolasīja tikai «R-15». Uzticies, ja
+stacija tur jau bija ar līdzīgu frekvenci un DT un ja ziņojums ir tas,
+ko gaidi šajā QSO brīdī. Šaubies par nekad nedzirdētu signālu, lokatoru,
+kas neatbilst valstij, vai dīvainu DT. Ja šaubies, pagaidi vēl vienu
+periodu: īsts ziņojums parasti atkārtojas, nepatiess gandrīz nekad.</p>
 <h3 id="ko-nozime-katra-zime"><a name="ko-nozime-katra-zime"></a><span
-class="header-section-number">9.4.1</span> Ko nozīmē katra zīme</h3>
+class="header-section-number">9.4.5</span> Ko nozīmē katra zīme</h3>
 <p>Zīme pasaka, <strong>ko dekoders pieņēma kā zināmu</strong>: šo
 ziņojuma daļu tas nenolasīja no signāla, bet pieņēma. Pārējo («???») tas
 tiešām nolasīja. Jo vairāk daļu pieņemts kā zināmas, jo vairāk vāju

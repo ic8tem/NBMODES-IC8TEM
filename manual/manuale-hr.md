@@ -417,6 +417,47 @@ A priori dekodiranja (označena a1…a9, q1…q3) su najslabija, ali i najizlož
 
 Od 50 MHz naviše filtar je zadano isključen (okvir «I od 50 MHz naviše»). Prozor testa prikazuje statistiku i omogućuje ručni prikaz zadržanih redova (oznaka **[MAN]**, nikad se ne prosljeđuju automatskom slijedu) ili povjerenje pošiljatelju za sesiju.
 
+### Kako radi, korak po korak
+
+Poruka FT8 ili FT4 ima 77 bitova: 29 za prvu pozivnu oznaku, 29 za drugu i 19 za ostalo (raport, lokator, RR73 i vrsta poruke). Odašiljač dodaje 14 kontrolnih bitova i 83 za ispravljanje: ukupno 174. Dekoder radi ovako:
+
+1. Prvo pokušava bez pomoći. Ako uspije, red izlazi bez oznake.
+2. Ako ne uspije, pretpostavlja dio poruke, na primjer dvije pozivne oznake, kao da ga je savršeno primio, i traži samo ostatak.
+3. Provjerava rezultat: mora se slagati sa signalom i s 14 kontrolnih bitova. Ako se ne slaže, ništa ne izlazi. Provjera ipak može pogriješiti: slučajno prolazi jedan pokušaj od 16.384, a pokušaja je mnogo. Odatle dolaze lažni redovi.
+4. Ako provjera prođe, red izlazi s oznakom korištene pomoći.
+
+| AP | Pretpostavljeni bitovi | Bitovi za čitanje |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | nijedan: samo provjerava je li ta poruka prisutna |
+
+Prema autorima WSJT-X-a AP donosi do 4 dB, uz nešto više lažnih dekodiranja. **a7** i **a8** rade drukčije: uspoređuju signal s popisom cijelih poruka i zadržavaju najsličniju.
+
+### Koje pomoći pokušava u svakom trenutku QSO-a
+
+Ovisi o odabranoj poruci (Tx1…Tx6), jer po njoj dekoder zna kakav odgovor očekivati:
+
+| Odabrana poruka | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 i a6 trebaju pozivnu oznaku DX-a u njezinu polju. a7, a8 i a9 imaju svoja pravila, u tablici oznaka.
+
+### Kada AP ne može pomoći
+
+- **Polje DX-a prazno ili pogrešno.** Prazno: a3…a6 se ne pokušavaju. Pogrešno: dekoder traži krivu postaju, a lažni red nosio bi upravo tu oznaku. Očisti polje kad QSO završi.
+- **Daleko od tvoje frekvencije.** a3…a6 traže se samo blizu tvoje RX frekvencije (u FT8 i TX): ako se DX pomaknuo, pomakni se i ti.
+- **Omogući AP isključeno** ili složene pozivne oznake: s dekoderom WSJT-X neke se pomoći ne pokušavaju.
+
+### Kako procijeniti AP red
+
+Gledaj **pročitani** dio, ne pretpostavljeni: u «IC8TEM K1ABC R-15 a3» dekoder je pročitao samo «R-15». Vjeruj mu ako je postaja već bila tamo, sa sličnom frekvencijom i DT-om, i ako je to poruka koju očekuješ u tom trenutku QSO-a. Sumnjaj u oznaku koju nikad nisi čuo, u lokator koji ne odgovara zemlji ili u čudan DT. Ako sumnjaš, pričekaj još jedan period: prava se poruka obično ponavlja, lažna gotovo nikad.
+
 ### Što znači svaka oznaka
 
 Oznaka govori **što je dekoder uzeo kao poznato**: taj dio poruke nije pročitao iz signala, nego ga je pretpostavio. Ostatak («???») zaista je pročitao. Što je više dijelova uzeto kao poznato, to izlazi više slabih signala, ali je i lakše da red bude pogrešan.

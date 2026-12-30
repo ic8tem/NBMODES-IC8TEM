@@ -417,6 +417,47 @@ Les descodificacions a priori (marcades a1…a9, q1…q3) són les més febles p
 
 Des de 50 MHz el filtre està apagat per defecte (casella «També des de 50 MHz»). La finestra del banc de proves mostra estadístiques i permet mostrar a mà les línies retingudes (marca **[MAN]**, mai passada a la seqüència automàtica) o fiar-se d'un emissor durant la sessió.
 
+### Com funciona, pas a pas
+
+Un missatge FT8 o FT4 té 77 bits: 29 per al primer indicatiu, 29 per al segon i 19 per a la resta (report, locator, RR73 i tipus de missatge). Qui transmet hi afegeix 14 bits de control i 83 de correcció: 174 en total. El descodificador treballa així:
+
+1. Primer ho prova sense cap ajuda. Si ho aconsegueix, la línia surt sense sigla.
+2. Si no, suposa una part del missatge, per exemple els dos indicatius, com si l'hagués rebuda perfectament, i busca només la resta.
+3. Comprova el resultat: ha de concordar amb el senyal i amb els 14 bits de control. Si no, no surt res. El control es pot equivocar: per atzar passa un intent de cada 16.384, i els intents són molts. D'aquí vénen les línies falses.
+4. Si la comprovació passa, la línia surt amb la sigla de l'ajuda feta servir.
+
+| AP | Bits suposats | Bits per llegir |
+|---|---|---|
+| **a1**, **a2** | 32 | 45 |
+| **a3** | 61 | 16 |
+| **a4**, **a5**, **a6** | 77 | cap: només comprova si aquell missatge hi és |
+
+Segons els autors de WSJT-X, l'AP fa guanyar fins a 4 dB, amb alguna descodificació falsa més. **a7** i **a8** treballen d'una altra manera: comparen el senyal amb una llista de missatges complets i es queden el més semblant.
+
+### Quines ajudes prova en cada moment del QSO
+
+Depèn del missatge que has triat (Tx1…Tx6), perquè així el descodificador sap quina resposta pots esperar:
+
+| Missatge triat | FT8, multithread | FT8, WSJT-X | FT4 |
+|---|---|---|---|
+| Tx6 (CQ) | a1, a2, a3 | a1, a2 | a1, a2 |
+| Tx1, Tx2 | a1, a3 | a2, a3 | a2, a3 |
+| Tx3 | a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx4 | a2, a3, a4, a5, a6 | a3, a4, a5, a6 | a3, a6 |
+| Tx5 (73) | a1, a2 | a1, a2, a3 | a1, a2, a3 |
+
+a3, a4, a5 i a6 necessiten l'indicatiu del DX a la seva casella. a7, a8 i a9 tenen regles pròpies, a la taula de les sigles.
+
+### Quan l'AP no pot ajudar
+
+- **Casella del DX buida o equivocada.** Buida: a3…a6 no es proven. Equivocada: el descodificador busca l'estació que no és, i una línia falsa portaria justament aquell indicatiu. Neteja la casella en acabar el QSO.
+- **Lluny de la teva freqüència.** a3…a6 es busquen només a prop de la teva freqüència RX (en FT8 també TX): si el DX s'ha mogut, mou-te també.
+- **Activa AP desactivat**, o indicatius compostos: amb el descodificador de WSJT-X algunes ajudes no es proven.
+
+### Com jutjar una línia AP
+
+Mira la part **llegida**, no la suposada: a «IC8TEM K1ABC R-15 a3» el descodificador només ha llegit «R-15». Refia-te'n si l'estació ja hi era, amb freqüència i DT semblants, i si el missatge és el que esperes en aquell punt del QSO. Dubta d'un indicatiu mai sentit, d'un locator que no lliga amb el país o d'un DT estrany. En cas de dubte espera un altre període: un missatge de veritat normalment es repeteix, un de fals gairebé mai.
+
 ### Què vol dir cada sigla
 
 La sigla diu **què ha donat per conegut el descodificador**: aquella part del missatge no l'ha llegida del senyal, l'ha suposada. La resta (els «???») sí que l'ha llegida. Com més parts dona per conegudes, més senyals febles surten, però més fàcil és que la línia sigui errònia.

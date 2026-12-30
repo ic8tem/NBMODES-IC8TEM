@@ -1416,8 +1416,132 @@ de 50 MHz»). La finestra del banc de proves mostra estadístiques i
 permet mostrar a mà les línies retingudes (marca <strong>[MAN]</strong>,
 mai passada a la seqüència automàtica) o fiar-se d’un emissor durant la
 sessió.</p>
+<h3 id="com-funciona-pas-a-pas"><a name="com-funciona-pas-a-pas"></a><span
+class="header-section-number">9.4.1</span> Com funciona, pas a pas</h3>
+<p>Un missatge FT8 o FT4 té 77 bits: 29 per al primer indicatiu, 29 per
+al segon i 19 per a la resta (report, locator, RR73 i tipus de
+missatge). Qui transmet hi afegeix 14 bits de control i 83 de correcció:
+174 en total. El descodificador treballa així:</p>
+<ol style="list-style-type: decimal">
+<li>Primer ho prova sense cap ajuda. Si ho aconsegueix, la línia surt
+sense sigla.</li>
+<li>Si no, suposa una part del missatge, per exemple els dos indicatius,
+com si l’hagués rebuda perfectament, i busca només la resta.</li>
+<li>Comprova el resultat: ha de concordar amb el senyal i amb els 14
+bits de control. Si no, no surt res. El control es pot equivocar: per
+atzar passa un intent de cada 16.384, i els intents són molts. D’aquí
+vénen les línies falses.</li>
+<li>Si la comprovació passa, la línia surt amb la sigla de l’ajuda feta
+servir.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Bits suposats</th>
+<th>Bits per llegir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>cap: només comprova si aquell missatge hi és</td>
+</tr>
+</tbody>
+</table>
+<p>Segons els autors de WSJT-X, l’AP fa guanyar fins a 4 dB, amb alguna
+descodificació falsa més. <strong>a7</strong> i <strong>a8</strong>
+treballen d’una altra manera: comparen el senyal amb una llista de
+missatges complets i es queden el més semblant.</p>
+<h3 id="quines-ajudes-prova-en-cada-moment-del-qso"><a name="quines-ajudes-prova-en-cada-moment-del-qso"></a><span
+class="header-section-number">9.4.2</span> Quines ajudes prova en cada
+moment del QSO</h3>
+<p>Depèn del missatge que has triat (Tx1…Tx6), perquè així el
+descodificador sap quina resposta pots esperar:</p>
+<table>
+<thead>
+<tr>
+<th>Missatge triat</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 i a6 necessiten l’indicatiu del DX a la seva casella. a7,
+a8 i a9 tenen regles pròpies, a la taula de les sigles.</p>
+<h3 id="quan-lap-no-pot-ajudar"><a name="quan-lap-no-pot-ajudar"></a><span
+class="header-section-number">9.4.3</span> Quan l’AP no pot ajudar</h3>
+<ul>
+<li><strong>Casella del DX buida o equivocada.</strong> Buida: a3…a6 no
+es proven. Equivocada: el descodificador busca l’estació que no és, i
+una línia falsa portaria justament aquell indicatiu. Neteja la casella
+en acabar el QSO.</li>
+<li><strong>Lluny de la teva freqüència.</strong> a3…a6 es busquen només
+a prop de la teva freqüència RX (en FT8 també TX): si el DX s’ha mogut,
+mou-te també.</li>
+<li><strong>Activa AP desactivat</strong>, o indicatius compostos: amb
+el descodificador de WSJT-X algunes ajudes no es proven.</li>
+</ul>
+<h3 id="com-jutjar-una-linia-ap"><a name="com-jutjar-una-linia-ap"></a><span
+class="header-section-number">9.4.4</span> Com jutjar una línia AP</h3>
+<p>Mira la part <strong>llegida</strong>, no la suposada: a «IC8TEM
+K1ABC R-15 a3» el descodificador només ha llegit «R-15». Refia-te’n si
+l’estació ja hi era, amb freqüència i DT semblants, i si el missatge és
+el que esperes en aquell punt del QSO. Dubta d’un indicatiu mai sentit,
+d’un locator que no lliga amb el país o d’un DT estrany. En cas de dubte
+espera un altre període: un missatge de veritat normalment es repeteix,
+un de fals gairebé mai.</p>
 <h3 id="que-vol-dir-cada-sigla"><a name="que-vol-dir-cada-sigla"></a><span
-class="header-section-number">9.4.1</span> Què vol dir cada sigla</h3>
+class="header-section-number">9.4.5</span> Què vol dir cada sigla</h3>
 <p>La sigla diu <strong>què ha donat per conegut el
 descodificador</strong>: aquella part del missatge no l’ha llegida del
 senyal, l’ha suposada. La resta (els «???») sí que l’ha llegida. Com més

@@ -8483,8 +8483,136 @@ spenta, poi resta come la lasci. Spegnerla di solito non alleggerisce il
 PC. Gli aiuti sul DX del QSO in corso restano sotto <strong>Abilita
 AP</strong>, e le righe della fase tardiva («a7 (L)») non dipendono da
 questa casella.</p>
+<h3 id="come-funziona-passo-per-passo"><a name="come-funziona-passo-per-passo"></a><span
+class="header-section-number">16.8.2</span> Come funziona, passo per
+passo</h3>
+<p>Un messaggio FT8 o FT4 è fatto di 77 bit: 29 per il primo nominativo,
+29 per il secondo, 19 per il resto (rapporto, locatore, RR73 e tipo di
+messaggio). Chi trasmette aggiunge 14 bit di controllo e 83 di
+correzione: in tutto 174. Il decoder lavora così:</p>
+<ol style="list-style-type: decimal">
+<li>Prova prima senza nessun aiuto. Se ci riesce, la riga esce senza
+sigla.</li>
+<li>Se non ci riesce, suppone una parte del messaggio, per esempio i due
+nominativi, come se l’avesse ricevuta alla perfezione, e cerca solo il
+resto.</li>
+<li>Controlla il risultato: deve andare d’accordo col segnale e coi 14
+bit di controllo. Se non va, non esce niente. Il controllo può però
+sbagliare: a caso passa un tentativo su 16.384, e i tentativi sono
+tanti. Da qui vengono le righe false.</li>
+<li>Se il controllo passa, la riga esce con la sigla dell’aiuto
+usato.</li>
+</ol>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>AP</th>
+<th>Bit supposti</th>
+<th>Bit da leggere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong>, <strong>a2</strong></td>
+<td>32</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>61</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>a4</strong>, <strong>a5</strong>, <strong>a6</strong></td>
+<td>77</td>
+<td>nessuno: controlla solo se quel messaggio c’è</td>
+</tr>
+</tbody>
+</table>
+<p>Secondo gli autori di WSJT-X l’AP fa guadagnare fino a 4 dB, con
+qualche decodifica falsa in più. <strong>a7</strong> e
+<strong>a8</strong> lavorano in un altro modo: confrontano il segnale
+con un elenco di messaggi completi e tengono il più simile.</p>
+<h3 id="quali-aiuti-prova-in-ogni-momento-del-qso"><a name="quali-aiuti-prova-in-ogni-momento-del-qso"></a><span
+class="header-section-number">16.8.3</span> Quali aiuti prova in ogni
+momento del QSO</h3>
+<p>Dipende dal messaggio che hai scelto (Tx1…Tx6), perché da quello il
+decoder capisce che risposta aspettarti:</p>
+<table>
+<thead>
+<tr>
+<th>Messaggio scelto</th>
+<th>FT8, multithread</th>
+<th>FT8, WSJT-X</th>
+<th>FT4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tx6 (CQ)</td>
+<td>a1, a2, a3</td>
+<td>a1, a2</td>
+<td>a1, a2</td>
+</tr>
+<tr>
+<td>Tx1, Tx2</td>
+<td>a1, a3</td>
+<td>a2, a3</td>
+<td>a2, a3</td>
+</tr>
+<tr>
+<td>Tx3</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx4</td>
+<td>a2, a3, a4, a5, a6</td>
+<td>a3, a4, a5, a6</td>
+<td>a3, a6</td>
+</tr>
+<tr>
+<td>Tx5 (73)</td>
+<td>a1, a2</td>
+<td>a1, a2, a3</td>
+<td>a1, a2, a3</td>
+</tr>
+</tbody>
+</table>
+<p>a3, a4, a5 e a6 vogliono il nominativo del DX nella sua casella. a7,
+a8 e a9 hanno regole loro, scritte nella tabella delle sigle.</p>
+<h3 id="quando-lap-non-puo-aiutare"><a name="quando-lap-non-puo-aiutare"></a><span
+class="header-section-number">16.8.4</span> Quando l’AP non può
+aiutare</h3>
+<ul>
+<li><strong>Casella del DX vuota o sbagliata.</strong> Vuota: a3…a6 non
+si provano. Sbagliata: il decoder cerca la stazione sbagliata, e una
+riga falsa porterebbe proprio quel nominativo. Pulisci la casella a QSO
+finito.</li>
+<li><strong>Lontano dalla tua frequenza.</strong> a3…a6 si cercano solo
+vicino alla tua frequenza RX (in FT8 anche TX): se il DX si è spostato,
+spostati anche tu.</li>
+<li><strong>Abilita AP spenta</strong>, o nominativi composti: col
+decoder di WSJT-X alcuni aiuti non si provano.</li>
+</ul>
+<h3 id="come-giudicare-una-riga-ap"><a name="come-giudicare-una-riga-ap"></a><span
+class="header-section-number">16.8.5</span> Come giudicare una riga
+AP</h3>
+<p>Guarda la parte <strong>letta</strong>, non quella supposta: in
+«IC8TEM K1ABC R-15 a3» il decoder ha letto solo «R-15». Fidati se la
+stazione era già lì, con frequenza e DT simili a prima, e se il
+messaggio è quello che ti aspetti a quel punto del QSO. Dubita di un
+nominativo mai sentito, di un locatore che non va col paese o di un DT
+strano. Nel dubbio aspetta un altro periodo: un messaggio vero di solito
+si ripete, uno falso quasi mai.</p>
 <h3 id="che-cosa-vuol-dire-ogni-sigla"><a name="che-cosa-vuol-dire-ogni-sigla"></a><span
-class="header-section-number">16.8.2</span> Che cosa vuol dire ogni
+class="header-section-number">16.8.6</span> Che cosa vuol dire ogni
 sigla</h3>
 <p>La sigla dice <strong>che cosa il decoder ha dato per noto</strong>:
 quella parte del messaggio non l’ha letta dal segnale, l’ha supposta. Il
@@ -8685,7 +8813,7 @@ testo non è una decodifica: dice che c’è un segnale di sincronismo JT65,
 ma il messaggio non si legge. È così anche in WSJT-X e MSHV. NBMODES non
 conta queste righe fra le decodifiche.</p>
 <h3 id="il-filtro-a-priori"><a name="il-filtro-a-priori"></a><span
-class="header-section-number">16.8.3</span> Il filtro a priori</h3>
+class="header-section-number">16.8.7</span> Il filtro a priori</h3>
 <p>Il filtro trattiene le decodifiche AP più deboli finché non sono
 confermate. Si regola nella finestra <strong>Strumenti › Prove e
 confronti › Benchmark a priori</strong>:</p>
@@ -8706,7 +8834,7 @@ confermate</strong> e la soglia accanto, da −30 a +30 dB. Nei modi senza
 AP, e dai 50 MHz in su se la terza scelta è spenta, la riga è grigia
 perché lì il filtro non fa niente: il fumetto dice il motivo.</p>
 <h3 id="cosa-succede-a-una-decodifica-trattenuta"><a name="cosa-succede-a-una-decodifica-trattenuta"></a><span
-class="header-section-number">16.8.4</span> Cosa succede a una
+class="header-section-number">16.8.8</span> Cosa succede a una
 decodifica trattenuta</h3>
 <ol style="list-style-type: decimal">
 <li>Va solo in ALL.TXT: non arriva ad Attività di banda, Frequenza RX,
@@ -8745,7 +8873,7 @@ della fase tardiva. È sempre e solo una conferma: un mittente assente
 non viene mai scartato per questo. Con <code>--test-mode</code> il
 programma non invia spot a PSK Reporter.</p>
 <h3 id="la-finestra-benchmark-a-priori"><a name="la-finestra-benchmark-a-priori"></a><span
-class="header-section-number">16.8.5</span> La finestra Benchmark a
+class="header-section-number">16.8.9</span> La finestra Benchmark a
 priori</h3>
 <ul>
 <li><strong>Statistiche dall’avvio</strong>: per modo e sigla, quante AP
@@ -8773,7 +8901,7 @@ attivo su PSK Reporter e la riga compare in Attività di banda con
 <strong>[PSK]</strong>. Con <strong>Bypass</strong> acceso la vedi
 subito, grigia, con <strong>[BYP]</strong>.</p>
 <h3 id="errori-comuni-3"><a name="errori-comuni-3"></a><span
-class="header-section-number">16.8.6</span> Errori comuni</h3>
+class="header-section-number">16.8.10</span> Errori comuni</h3>
 <ul>
 <li>«Le righe AP arrivano in ritardo»: è il filtro. Se ti dà fastidio
 abbassa la soglia (per esempio −24 dB: ne trattiene meno) invece di
@@ -14496,18 +14624,26 @@ frequenza sola.</p>
 <li>In questa stessa finestra scegli ricevitore e banda e premi
 <strong>Apri MSKMAP</strong>. Se MAP65 e QMAP sono chiusi il ricevitore
 va da solo dove si usa l’MSK144: centro 144,350 in 2 m e 50,270 in 6 m.
-Puoi cambiarlo, e si ricorda a parte.</li>
+Puoi cambiarlo, e si ricorda a parte. MSKMAP riparte sempre dai
+<strong>2 m</strong>: per un’altra banda sceglila qui prima di
+premere.</li>
 <li>In alto scorre la banda, coi nominativi sulla loro frequenza. Sotto
 ci sono i ping, a sinistra, e le stazioni, a destra.</li>
 <li><strong>Doppio clic</strong> su una stazione, su un ping o sulla
-banda: NBMODES va su quella frequenza in MSK144. <strong>Non trasmette
-mai da solo</strong>, e se stai trasmettendo, hai <em>Abilita TX</em>
-acceso o una chiamata automatica pronta (per esempio W&amp;P) non si
-sposta: MSKMAP lo scrive in rosso.</li>
+banda: NBMODES va su quella frequenza in MSK144, scrive nominativo e
+locatore e prepara il Tx1. <em>Abilita TX</em> lo accendi tu:
+<strong>non trasmette mai da solo</strong>, e se stai trasmettendo, hai
+<em>Abilita TX</em> acceso o una chiamata automatica pronta (per esempio
+W&amp;P) non si sposta: MSKMAP lo scrive in rosso.</li>
 <li><strong>Decode from … to</strong> restringe il tratto da
 decodificare: su un PC lento consuma meno. <strong>All</strong> lo
 riporta tutto. <strong>Only CQ</strong> mostra solo i CQ.</li>
 </ol>
+<p>Quando MSKMAP sente una stazione fuori dalla tua frequenza, NBMODES
+lo scrive fra gli avvisi brevi, per esempio «MSKMAP: I1ABC JN45 144.362
+MHz, DF +300, 5 dB». Un avviso per stazione, e uno nuovo se cambia
+frequenza o torna dopo dieci minuti. Restano in <em>Aiuto › Ultimi
+avvisi</em>.</p>
 <p><strong>Radio MHz</strong> è la frequenza da mettere sulla radio, sul
 kHz intero. <strong>DF</strong> dice di quanti Hz il segnale è lontano
 dai 1500 Hz audio: è il Doppler, più l’errore delle due radio. Per
