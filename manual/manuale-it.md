@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manuale d'uso"
-subtitle: "Versione 1.13.0 · dicembre 2026"
+subtitle: "Versione 1.18.0 · dicembre 2026"
 lang: it
 toc-title: "Indice"
 ---
@@ -233,6 +233,47 @@ In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › So
 ## Come leggere le novità
 
 I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla più nuova alla più vecchia. Per ogni novità c'è una spiegazione breve e il rimando al capitolo dove la funzione è descritta per intero. Se usi NBMODES per la prima volta puoi saltarli e andare a **Installazione e primo avvio**. I numeri tra parentesi («voce 350») sono quelli dell'elenco dei lavori di IC8TEM: servono quando segnali un problema.
+
+# Novità della 1.18.0
+
+## QSO e decodifica
+
+- **Multi Answer, TX che restava spenta** (IZ0BTV, Simone): in tre casi NBMODES ora torna da solo al CQ. Il registro scrive perché la TX si è spenta.
+- **Multi Answer con più slot** (IW0QOX, Andrea): a chi ha già chiuso il QSO manda 73, non un altro RR73.
+- **Locatore dubbio:** in FT8 e FT4 «⚠ locatore?» segna un locatore lontano dal paese del nominativo. La riga resta, ma non conta come quadrato nuovo.
+- **MSK144:** un tentativo in più sui ping in cui la fase del segnale si sposta. Si aggiunge al decoder di prima, non lo cambia.
+- **FT8, meno rapporti sbagliati:** tolti quelli che il decoder riportava dal periodo prima.
+- **Avviso Hound:** un messaggio ti avverte se Hound o SuperHound è acceso sulla normale frequenza di chiamata FT8.
+
+## Finestre
+
+- **Finestre che si adattano meglio:** alla stessa misura c'è sempre lo stesso aspetto, e i pulsanti si stringono invece di uscire dal bordo.
+- **Stessi comandi in tutte le viste.** Quelli di un modo si vedono solo in quel modo.
+- **Contatore di QSO e quadrati** nel modo in uso.
+- **Finestra Log in ordine di data e ora** (IC8FAX).
+
+## Radio e SDR
+
+- **Clic sul modo** (IK0NHT, Pierluigi): riporta la radio nel modo dati se un altro programma l'ha lasciata in LSB o CW.
+- **IC-7610 come SDR** (IK0XBX): una voce sola, «IC-7610 (automatico)», che cerca da sola la strada giusta.
+- **KiwiSDR e SDR in rete:** si incolla l'indirizzo della pagina web; ci sono gli ultimi usati e i preferiti.
+- **MAP65 e QMAP con più ricevitori:** RTL-SDR, Airspy, HackRF, SoapySDR e HPSDR, anche con due antenne. Linrad funziona come prima. Seguono la radio anche con l'SDR sulla sua uscita IF.
+- **Banda larga a linguette** (IK0NHT): HF e 50 MHz, VHF con transverter, MAP65 e QMAP, ognuna con i suoi canali.
+- **MSKMAP, sperimentale:** un programma a parte che decodifica MSK144 su tutta la larghezza dell'SDR.
+- **Profili** (DK5EW): nominativo e locatore sono già scritti, e c'è un pulsante per il profilo di un'altra radio.
+
+## Rete e log
+
+- **LiveCQ di N6NU:** puoi mandare le tue decodifiche e leggere quelle degli altri. Spento di serie.
+- **DX cluster** (IC8FAX): carattere a scelta, impostazioni nella stessa finestra, spot automatico di ogni QSO (spento di serie).
+- **LoTW** (DD0VF, Steffen): data finale a scelta, e le opzioni si aprono anche dai Filtri.
+- **QRZ e Club Log** (IU8MHG, Gianni): gli spazi copiati con la chiave si tolgono da soli, e la chiave si può riscrivere dal menu.
+
+## Più leggero
+
+- Il salvataggio di CALL3.TXT ogni ora passa da circa 3,5 a 0,3 secondi. La scheda dei comandi non si rimisura più a ogni inizio e fine TX. Fuori da FT8 e FT4 si liberano circa 50 MB.
+
+Le novità sono provate al PC, non ancora in aria. Chi le usa ci scriva com'è andata.
 
 # Novità della 1.13.0
 

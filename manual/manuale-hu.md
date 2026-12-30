@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Felhasználói kézikönyv"
-subtitle: "1.11.0-s verzió · 2026. december"
+subtitle: "1.18.0-s verzió · 2026. december"
 lang: hu
 toc-title: "Tartalom"
 ---
@@ -25,6 +25,47 @@ Röviden, a WSJT-X-hez képest ezt kapod:
 Ez a kézikönyv a programon belül is megnyílik: a **Súgó › NBMODES kézikönyv…** egy ablakot mutat kattintható tartalomjegyzékkel, kereséssel (Ctrl+F) és a nyomtatáshoz **PDF megnyitása** gombbal.
 
 > **A nevekről.** Ebben a kézikönyvben a parancsok úgy szerepelnek, ahogy magyarul megjelennek: *Menü › Almenü › Menüpont*. Más nyelven a nevek változnak, de a helyük ugyanaz marad. Az 1.11.0 óta minden nézetben egyetlen menü van, a **☰** (**Ctrl+Shift+M**-mel is): a *Fájl › …* jelentése *☰ › Fájl › …*.
+
+# Újdonságok az 1.18.0-s verzióban
+
+## QSO-k és dekódolás
+
+- **Multi Answer, kikapcsolva maradó TX** (IZ0BTV, Simone): három esetben az NBMODES most magától visszatér a CQ-hoz. A napló leírja, miért kapcsolt ki a TX.
+- **Multi Answer több slottal** (IW0QOX, Andrea): azok az állomások, amelyek már lezárták a QSO-t, 73-at kapnak, nem újabb RR73-at.
+- **Kétes lokátor:** FT8 és FT4 módban egy «⚠» jel mutatja azt a lokátort, amely messze van a hívójel országától. A sor megmarad, de nem számít új négyzetnek.
+- **MSK144:** még egy próbálkozás azoknál a pingeknél, ahol a jel fázisa elmozdul. A korábbi dekódert egészíti ki, anélkül hogy megváltoztatná.
+- **FT8, kevesebb hibás riport:** eltűntek azok, amelyeket a dekóder az előző periódusból hozott át.
+- **Hound figyelmeztetés:** üzenet szól, ha a Hound vagy a SuperHound be van kapcsolva a szokásos FT8 hívófrekvencián.
+
+## Ablakok
+
+- **Jobban alkalmazkodó ablakok:** azonos méretnél mindig ugyanaz a kinézet, és a gombok összébb húzódnak, ahelyett hogy kilógnának a szélen.
+- **Ugyanazok a parancsok minden nézetben.** Az egyetlen üzemmódhoz tartozók csak abban az üzemmódban látszanak.
+- **QSO- és négyzetszámláló** a használt üzemmódhoz.
+- **A Log ablak dátum és idő szerint rendezve** (IC8FAX).
+
+## Rádió és SDR
+
+- **Kattintás az üzemmódra** (IK0NHT, Pierluigi): visszaállítja a rádiót adat üzemmódba, ha egy másik program LSB-ben vagy CW-ben hagyta.
+- **IC-7610 SDR-ként** (IK0XBX): egyetlen bejegyzés, az «IC-7610 (automatikus)», magától megtalálja a megfelelő utat.
+- **KiwiSDR és hálózati SDR-ek:** illeszd be a weboldal címét; a legutóbb használt és a kedvenc vevők megmaradnak.
+- **MAP65 és QMAP több vevővel:** RTL-SDR, Airspy, HackRF, SoapySDR és HPSDR, két antennával is. A Linrad a korábbiak szerint működik. Akkor is követik a rádiót, ha az SDR annak KF kimenetén van.
+- **Széles sáv füleken** (IK0NHT): HF és 50 MHz, VHF transzverterrel, MAP65 és QMAP, mindegyik a saját csatornáival.
+- **MSKMAP, kísérleti:** külön program, amely az SDR teljes szélességében dekódolja az MSK144-et.
+- **Profilok** (DK5EW): a hívójel és a lokátor már ki van töltve, és egy gomb elkészíti a profilt egy másik rádióhoz.
+
+## Hálózat és napló
+
+- **N6NU LiveCQ-ja:** elküldheted a saját dekódolásaidat, és olvashatod másokét. Alapból kikapcsolva.
+- **DX cluster** (IC8FAX): választható betűtípus, beállítások ugyanabban az ablakban, minden QSO automatikus spotja (alapból kikapcsolva).
+- **LoTW** (DD0VF, Steffen): tetszőleges záródátum, és a lehetőségek a Szűrőkből is megnyílnak.
+- **QRZ és Club Log** (IU8MHG, Gianni): a kulccsal együtt másolt szóközök törlődnek, és a kulcs a menüből újra beírható.
+
+## Könnyedebb
+
+- A CALL3.TXT óránkénti mentése kb. 3,5 másodpercről 0,3 másodpercre csökkent. A parancspanelt a program már nem méri újra a TX minden elején és végén. Az FT8-on és FT4-en kívül kb. 50 MB szabadul fel.
+
+Ezeket a funkciókat PC-n teszteltük, adásban még nem. Ha használod őket, kérjük, írd meg, hogyan sikerült.
 
 # Újdonságok az 1.11.0-s verzióban
 

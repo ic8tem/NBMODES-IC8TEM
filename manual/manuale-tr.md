@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kullanım kılavuzu"
-subtitle: "Sürüm 1.11.0 · Aralık 2026"
+subtitle: "Sürüm 1.18.0 · Aralık 2026"
 lang: tr
 toc-title: "İçindekiler"
 ---
@@ -25,6 +25,47 @@ Kısaca, WSJT-X ile karşılaştırıldığında şunları elde edersiniz:
 Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** tıklanabilir bir içindekiler, arama (Ctrl+F) ve yazdırmak için **PDF'yi aç** düğmesi olan bir pencere gösterir.
 
 > **Adlar hakkında.** Bu kılavuzda komutlar Türkçe göründükleri gibi yazılmıştır: *Menü › Alt menü › Öğe*. Başka bir dil kullanırsanız adlar değişir ama yerleri aynı kalır. 1.11.0'dan itibaren her görünümde tek bir menü vardır, **☰** (ayrıca **Ctrl+Shift+M**): *Dosya › …*, *☰ › Dosya › …* anlamına gelir.
+
+# 1.18.0 sürümündeki yenilikler
+
+## QSO'lar ve kod çözme
+
+- **Multi Answer, kapalı kalan TX** (IZ0BTV, Simone): üç durumda NBMODES artık kendiliğinden CQ'ya dönüyor. Log, TX'in neden kapandığını yazıyor.
+- **Birkaç slotlu Multi Answer** (IW0QOX, Andrea): QSO'yu zaten bitirmiş istasyonlara bir RR73 daha değil, 73 gönderiliyor.
+- **Şüpheli lokatör:** FT8 ve FT4'te bir «⚠» işareti, çağrı işaretinin ülkesinden uzak bir lokatörü gösterir. Satır kalır, ama yeni kare sayılmaz.
+- **MSK144:** sinyalin fazının kaydığı ping'lerde bir deneme daha yapılır. Önceki kod çözücüyü değiştirmeden ona eklenir.
+- **FT8, daha az yanlış rapor:** kod çözücünün önceki periyottan taşıdığı raporlar artık yok.
+- **Hound uyarısı:** normal FT8 çağrı frekansında Hound veya SuperHound açıksa bir mesaj bunu bildirir.
+
+## Pencereler
+
+- **Daha iyi uyum sağlayan pencereler:** aynı boyut her zaman aynı görünümü verir ve düğmeler kenardan taşmak yerine daralır.
+- **Her görünümde aynı komutlar.** Tek bir moda ait komutlar yalnızca o modda görünür.
+- **Kullanılan mod için QSO ve kare sayacı.**
+- **Log penceresi tarih ve saate göre sıralı** (IC8FAX).
+
+## Telsiz ve SDR
+
+- **Moda tıklama** (IK0NHT, Pierluigi): başka bir program telsizi LSB veya CW'de bıraktıysa, telsizi data moduna geri alır.
+- **SDR olarak IC-7610** (IK0XBX): tek bir giriş, «IC-7610 (otomatik)», doğru yolu kendisi bulur.
+- **KiwiSDR ve ağ SDR'leri:** web sayfasının adresini yapıştırın; son kullanılan ve favori alıcılar saklanır.
+- **Daha fazla alıcıyla MAP65 ve QMAP:** RTL-SDR, Airspy, HackRF, SoapySDR ve HPSDR, iki antenle de. Linrad eskisi gibi çalışır. SDR, telsizin IF çıkışında olsa bile telsizi izlerler.
+- **Sekmelerde geniş bant** (IK0NHT): HF ve 50 MHz, transverterli VHF, MAP65 ve QMAP, her biri kendi kanallarıyla.
+- **MSKMAP, deneysel:** SDR'nin tüm genişliğinde MSK144 çözen ayrı bir program.
+- **Profiller** (DK5EW): çağrı işareti ve lokatör hazır doldurulmuştur ve bir düğme başka bir telsiz için profil oluşturur.
+
+## Ağ ve log
+
+- **N6NU'nun LiveCQ'su:** çözümlerinizi gönderebilir ve başkalarınınkini okuyabilirsiniz. Varsayılan olarak kapalıdır.
+- **DX cluster** (IC8FAX): yazı tipi seçimi, ayarlar aynı pencerede, her QSO için otomatik spot (varsayılan olarak kapalı).
+- **LoTW** (DD0VF, Steffen): istediğiniz bitiş tarihi; seçenekler Filtreler'den de açılır.
+- **QRZ ve Club Log** (IU8MHG, Gianni): anahtarla birlikte kopyalanan boşluklar silinir ve anahtar menüden yeniden yazılabilir.
+
+## Daha hafif
+
+- CALL3.TXT'nin saatlik kaydı yaklaşık 3,5 saniyeden 0,3 saniyeye iniyor. Komut paneli artık her TX başında ve sonunda yeniden ölçülmüyor. FT8 ve FT4 dışında yaklaşık 50 MB boşalıyor.
+
+Bu özellikler bir bilgisayarda test edildi, henüz havada değil. Kullanırsanız, nasıl gittiğini bize anlatın.
 
 # 1.11.0 sürümündeki yenilikler
 

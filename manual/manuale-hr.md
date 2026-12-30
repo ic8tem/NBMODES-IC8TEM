@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Korisnički priručnik"
-subtitle: "Inačica 1.11.0 · prosinac 2026."
+subtitle: "Inačica 1.18.0 · prosinac 2026."
 lang: hr
 toc-title: "Sadržaj"
 ---
@@ -25,6 +25,47 @@ Ukratko, u usporedbi s WSJT-X-om dobivate:
 Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** prikazuje prozor sa sadržajem na koji se može kliknuti, pretraživanjem (Ctrl+F) i gumbom **Otvori PDF** za ispis.
 
 > **O nazivima.** U ovom su priručniku naredbe napisane onako kako izgledaju na hrvatskom: *Izbornik › Podizbornik › Stavka*. Na drugom jeziku nazivi se mijenjaju, ali položaj ostaje isti. Od inačice 1.11.0 postoji jedan izbornik, **☰**, u svim prikazima (i **Ctrl+Shift+M**): *Datoteka › …* znači *☰ › Datoteka › …*.
+
+# Što je novo u 1.18.0
+
+## QSO-ovi i dekodiranje
+
+- **Multi Answer, TX koji je ostajao isključen** (IZ0BTV, Simone): u tri slučaja NBMODES se sada sam vraća na CQ. Zapisnik kaže zašto se TX isključio.
+- **Multi Answer s više slotova** (IW0QOX, Andrea): postaje koje su već zaključile QSO dobivaju 73, a ne još jedan RR73.
+- **Sumnjiv lokator:** u FT8 i FT4 oznaka «⚠» pokazuje lokator daleko od države pozivnog znaka. Redak ostaje, ali se ne računa kao novo polje.
+- **MSK144:** još jedan pokušaj na pingovima kod kojih se faza signala pomiče. Dodaje se prijašnjem dekoderu, a da ga ne mijenja.
+- **FT8, manje pogrešnih raporta:** nestali su oni koje je dekoder prenosio iz prethodnog perioda.
+- **Upozorenje Hound:** poruka vam javlja je li Hound ili SuperHound uključen na uobičajenoj pozivnoj frekvenciji FT8.
+
+## Prozori
+
+- **Prozori koji se bolje prilagođavaju:** ista veličina uvijek daje isti izgled, a gumbi se sužavaju umjesto da izlaze preko ruba.
+- **Iste naredbe u svim prikazima.** Naredbe samo jednog moda vide se samo u tom modu.
+- **Brojač QSO-a i polja** za mod koji se koristi.
+- **Prozor Log poredan po datumu i vremenu** (IC8FAX).
+
+## Radio i SDR
+
+- **Klik na mod** (IK0NHT, Pierluigi): vraća radio u podatkovni mod ako ga je drugi program ostavio na LSB-u ili CW-u.
+- **IC-7610 kao SDR** (IK0XBX): jedna stavka, «IC-7610 (automatski)», sama pronalazi pravi put.
+- **KiwiSDR i mrežni SDR:** zalijepite adresu web-stranice; čuvaju se posljednje korišteni i omiljeni prijemnici.
+- **MAP65 i QMAP s više prijemnika:** RTL-SDR, Airspy, HackRF, SoapySDR i HPSDR, također s dvije antene. Linrad radi kao i prije. Prate radio i kad je SDR na njegovu MF izlazu.
+- **Široki pojas u karticama** (IK0NHT): KV i 50 MHz, VHF s transverterom, MAP65 i QMAP, svaki sa svojim kanalima.
+- **MSKMAP, eksperimentalno:** zaseban program koji dekodira MSK144 po cijeloj širini SDR-a.
+- **Profili** (DK5EW): pozivni znak i lokator već su upisani, a gumb izrađuje profil za drugi radio.
+
+## Mreža i dnevnik
+
+- **LiveCQ od N6NU:** možete slati svoja dekodiranja i čitati tuđa. Prema zadanim postavkama isključeno.
+- **DX cluster** (IC8FAX): izbor fonta, postavke u istom prozoru, automatski spot svakog QSO-a (prema zadanim postavkama isključen).
+- **LoTW** (DD0VF, Steffen): završni datum po izboru, a opcije se otvaraju i iz Filtara.
+- **QRZ i Club Log** (IU8MHG, Gianni): razmaci kopirani s ključem uklanjaju se, a ključ se može ponovno upisati iz izbornika.
+
+## Lakše
+
+- Spremanje datoteke CALL3.TXT svakog sata skraćeno je s približno 3,5 na 0,3 sekunde. Ploča s naredbama više se ne mjeri ponovno pri svakom početku i kraju TX-a. Izvan FT8 i FT4 oslobađa se približno 50 MB.
+
+Ove su funkcije isprobane na računalu, još ne u eteru. Ako ih koristite, javite nam kako je prošlo.
 
 # Što je novo u 1.11.0
 

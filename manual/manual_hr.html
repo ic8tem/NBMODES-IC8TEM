@@ -20,277 +20,292 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — Korisnički priručnik</p>
-<p class="sottotitolo">Inačica 1.11.0 · prosinac 2026.</p>
+<p class="sottotitolo">Inačica 1.18.0 · prosinac 2026.</p>
 <div class="indice">
 <ul>
 <li><a href="#sto-je-nbmodes" id="toc-sto-je-nbmodes"><span
 class="toc-section-number">1</span> Što je NBMODES</a></li>
+<li><a href="#sto-je-novo-u-1.18.0" id="toc-sto-je-novo-u-1.18.0"><span
+class="toc-section-number">2</span> Što je novo u 1.18.0</a>
+<ul>
+<li><a href="#qso-ovi-i-dekodiranje"
+id="toc-qso-ovi-i-dekodiranje"><span
+class="toc-section-number">2.1</span> QSO-ovi i dekodiranje</a></li>
+<li><a href="#prozori" id="toc-prozori"><span
+class="toc-section-number">2.2</span> Prozori</a></li>
+<li><a href="#radio-i-sdr" id="toc-radio-i-sdr"><span
+class="toc-section-number">2.3</span> Radio i SDR</a></li>
+<li><a href="#mreza-i-dnevnik" id="toc-mreza-i-dnevnik"><span
+class="toc-section-number">2.4</span> Mreža i dnevnik</a></li>
+<li><a href="#lakse" id="toc-lakse"><span
+class="toc-section-number">2.5</span> Lakše</a></li>
+</ul></li>
 <li><a href="#sto-je-novo-u-1.11.0" id="toc-sto-je-novo-u-1.11.0"><span
-class="toc-section-number">2</span> Što je novo u 1.11.0</a>
+class="toc-section-number">3</span> Što je novo u 1.11.0</a>
 <ul>
 <li><a href="#kako-prijeci-na-1.11.0-najprije-procitajte-ovo"
 id="toc-kako-prijeci-na-1.11.0-najprije-procitajte-ovo"><span
-class="toc-section-number">2.1</span> Kako prijeći na 1.11.0 (najprije
+class="toc-section-number">3.1</span> Kako prijeći na 1.11.0 (najprije
 pročitajte ovo)</a></li>
 <li><a href="#jedan-izbornik-i-opisi-u-izbornicima"
 id="toc-jedan-izbornik-i-opisi-u-izbornicima"><span
-class="toc-section-number">2.2</span> Jedan izbornik ☰ i opisi u
+class="toc-section-number">3.2</span> Jedan izbornik ☰ i opisi u
 izbornicima</a></li>
 <li><a href="#prikazi-iste-naredbe-posvuda"
 id="toc-prikazi-iste-naredbe-posvuda"><span
-class="toc-section-number">2.3</span> Prikazi: iste naredbe
+class="toc-section-number">3.3</span> Prikazi: iste naredbe
 posvuda</a></li>
 <li><a href="#fox-hound-superfox-i-superhound-u-svim-prikazima"
 id="toc-fox-hound-superfox-i-superhound-u-svim-prikazima"><span
-class="toc-section-number">2.4</span> Fox, Hound, SuperFox i SuperHound
+class="toc-section-number">3.4</span> Fox, Hound, SuperFox i SuperHound
 u svim prikazima</a></li>
 <li><a href="#filtri-bypass-isticanje-i-crveni-redovi"
 id="toc-filtri-bypass-isticanje-i-crveni-redovi"><span
-class="toc-section-number">2.5</span> Filtri, Bypass, isticanje i crveni
+class="toc-section-number">3.5</span> Filtri, Bypass, isticanje i crveni
 redovi</a></li>
 <li><a href="#potpuniji-uvoz-iz-jtdx-a"
 id="toc-potpuniji-uvoz-iz-jtdx-a"><span
-class="toc-section-number">2.6</span> Potpuniji uvoz iz JTDX-a</a></li>
+class="toc-section-number">3.6</span> Potpuniji uvoz iz JTDX-a</a></li>
 <li><a href="#dekodiranje" id="toc-dekodiranje"><span
-class="toc-section-number">2.7</span> Dekodiranje</a></li>
+class="toc-section-number">3.7</span> Dekodiranje</a></li>
 <li><a href="#ureaj-i-cat" id="toc-ureaj-i-cat"><span
-class="toc-section-number">2.8</span> Uređaj i CAT</a></li>
+class="toc-section-number">3.8</span> Uređaj i CAT</a></li>
 <li><a href="#dnevnik" id="toc-dnevnik"><span
-class="toc-section-number">2.9</span> Dnevnik</a></li>
+class="toc-section-number">3.9</span> Dnevnik</a></li>
 <li><a href="#sdr-sirokopojasno-slusanje-cluster-i-zrakoplovi"
 id="toc-sdr-sirokopojasno-slusanje-cluster-i-zrakoplovi"><span
-class="toc-section-number">2.10</span> SDR, širokopojasno slušanje,
+class="toc-section-number">3.10</span> SDR, širokopojasno slušanje,
 cluster i zrakoplovi</a></li>
 <li><a href="#rotator-i-prozor-station"
 id="toc-rotator-i-prozor-station"><span
-class="toc-section-number">2.11</span> Rotator i prozor
+class="toc-section-number">3.11</span> Rotator i prozor
 «Station»</a></li>
 <li><a href="#makroi-kao-u-mshv-u" id="toc-makroi-kao-u-mshv-u"><span
-class="toc-section-number">2.12</span> Makroi kao u MSHV-u</a></li>
+class="toc-section-number">3.12</span> Makroi kao u MSHV-u</a></li>
 <li><a href="#memorija-na-racunalima-s-malo-ram-a"
 id="toc-memorija-na-racunalima-s-malo-ram-a"><span
-class="toc-section-number">2.13</span> Memorija na računalima s malo
+class="toc-section-number">3.13</span> Memorija na računalima s malo
 RAM-a</a></li>
 <li><a href="#zatvaranje-zamrzavanja-i-dnevnici"
 id="toc-zatvaranje-zamrzavanja-i-dnevnici"><span
-class="toc-section-number">2.14</span> Zatvaranje, zamrzavanja i
+class="toc-section-number">3.14</span> Zatvaranje, zamrzavanja i
 dnevnici</a></li>
 <li><a href="#sigurnija-azuriranja-i-spremljene-datoteke"
 id="toc-sigurnija-azuriranja-i-spremljene-datoteke"><span
-class="toc-section-number">2.15</span> Sigurnija ažuriranja i spremljene
+class="toc-section-number">3.15</span> Sigurnija ažuriranja i spremljene
 datoteke</a></li>
 <li><a href="#zadnje-dopune-u-1.11.0"
 id="toc-zadnje-dopune-u-1.11.0"><span
-class="toc-section-number">2.16</span> Zadnje dopune u 1.11.0</a></li>
+class="toc-section-number">3.16</span> Zadnje dopune u 1.11.0</a></li>
 <li><a href="#zahvale-za-ovu-inacicu"
 id="toc-zahvale-za-ovu-inacicu"><span
-class="toc-section-number">2.17</span> Zahvale za ovu inačicu</a></li>
+class="toc-section-number">3.17</span> Zahvale za ovu inačicu</a></li>
 </ul></li>
 <li><a href="#sto-je-novo-u-1.5.0" id="toc-sto-je-novo-u-1.5.0"><span
-class="toc-section-number">3</span> Što je novo u 1.5.0</a></li>
+class="toc-section-number">4</span> Što je novo u 1.5.0</a></li>
 <li><a href="#sto-je-novo-u-1.4.1-i-1.4.2"
 id="toc-sto-je-novo-u-1.4.1-i-1.4.2"><span
-class="toc-section-number">4</span> Što je novo u 1.4.1 i 1.4.2</a></li>
+class="toc-section-number">5</span> Što je novo u 1.4.1 i 1.4.2</a></li>
 <li><a href="#instalacija-i-prvo-pokretanje"
 id="toc-instalacija-i-prvo-pokretanje"><span
-class="toc-section-number">5</span> Instalacija i prvo pokretanje</a>
+class="toc-section-number">6</span> Instalacija i prvo pokretanje</a>
 <ul>
 <li><a href="#instalacija" id="toc-instalacija"><span
-class="toc-section-number">5.1</span> Instalacija</a></li>
+class="toc-section-number">6.1</span> Instalacija</a></li>
 <li><a href="#pocetni-zaslon-i-glavni-prozor-pri-prvom-pokretanju"
 id="toc-pocetni-zaslon-i-glavni-prozor-pri-prvom-pokretanju"><span
-class="toc-section-number">5.2</span> Početni zaslon i glavni prozor pri
+class="toc-section-number">6.2</span> Početni zaslon i glavni prozor pri
 prvom pokretanju</a></li>
 <li><a href="#voeno-prvo-pokretanje"
 id="toc-voeno-prvo-pokretanje"><span
-class="toc-section-number">5.3</span> Vođeno prvo pokretanje</a></li>
+class="toc-section-number">6.3</span> Vođeno prvo pokretanje</a></li>
 <li><a href="#profili-stanice" id="toc-profili-stanice"><span
-class="toc-section-number">5.4</span> Profili stanice</a></li>
+class="toc-section-number">6.4</span> Profili stanice</a></li>
 </ul></li>
 <li><a href="#glavni-prozor" id="toc-glavni-prozor"><span
-class="toc-section-number">6</span> Glavni prozor</a>
+class="toc-section-number">7</span> Glavni prozor</a>
 <ul>
 <li><a href="#podrucja-prozora" id="toc-podrucja-prozora"><span
-class="toc-section-number">6.1</span> Područja prozora</a></li>
+class="toc-section-number">7.1</span> Područja prozora</a></li>
 <li><a href="#automatski-raspored-i-mali-zasloni"
 id="toc-automatski-raspored-i-mali-zasloni"><span
-class="toc-section-number">6.2</span> Automatski raspored i mali
+class="toc-section-number">7.2</span> Automatski raspored i mali
 zasloni</a></li>
 <li><a href="#kartica-stanje" id="toc-kartica-stanje"><span
-class="toc-section-number">6.3</span> Kartica Stanje</a></li>
+class="toc-section-number">7.3</span> Kartica Stanje</a></li>
 <li><a href="#sat-i-razdoblje" id="toc-sat-i-razdoblje"><span
-class="toc-section-number">6.4</span> Sat i razdoblje</a></li>
+class="toc-section-number">7.4</span> Sat i razdoblje</a></li>
 <li><a href="#frekvencija-klikovi-i-kotacic"
 id="toc-frekvencija-klikovi-i-kotacic"><span
-class="toc-section-number">6.5</span> Frekvencija: klikovi i
+class="toc-section-number">7.5</span> Frekvencija: klikovi i
 kotačić</a></li>
 </ul></li>
 <li><a href="#postavke" id="toc-postavke"><span
-class="toc-section-number">7</span> Postavke</a>
+class="toc-section-number">8</span> Postavke</a>
 <ul>
 <li><a href="#ureaj-cat" id="toc-ureaj-cat"><span
-class="toc-section-number">7.1</span> Uređaj (CAT)</a></li>
+class="toc-section-number">8.1</span> Uređaj (CAT)</a></li>
 <li><a href="#zvuk" id="toc-zvuk"><span
-class="toc-section-number">7.2</span> Zvuk</a></li>
+class="toc-section-number">8.2</span> Zvuk</a></li>
 <li><a href="#opcenito-automatski-slijed"
 id="toc-opcenito-automatski-slijed"><span
-class="toc-section-number">7.3</span> Općenito: automatski
+class="toc-section-number">8.3</span> Općenito: automatski
 slijed</a></li>
 <li><a href="#dnevnik-i-lotw" id="toc-dnevnik-i-lotw"><span
-class="toc-section-number">7.4</span> Dnevnik i LoTW</a></li>
+class="toc-section-number">8.4</span> Dnevnik i LoTW</a></li>
 </ul></li>
 <li><a href="#dekodiranje-1" id="toc-dekodiranje-1"><span
-class="toc-section-number">8</span> Dekodiranje</a>
+class="toc-section-number">9</span> Dekodiranje</a>
 <ul>
 <li><a href="#ft8-i-ft4-u-tri-koraka"
 id="toc-ft8-i-ft4-u-tri-koraka"><span
-class="toc-section-number">8.1</span> FT8 i FT4 u tri koraka</a></li>
+class="toc-section-number">9.1</span> FT8 i FT4 u tri koraka</a></li>
 <li><a href="#spora-racunala-prorjeivanje-popisa-kandidata"
 id="toc-spora-racunala-prorjeivanje-popisa-kandidata"><span
-class="toc-section-number">8.2</span> Spora računala: prorjeđivanje
+class="toc-section-number">9.2</span> Spora računala: prorjeđivanje
 popisa kandidata</a></li>
 <li><a href="#drift-od-144-mhz" id="toc-drift-od-144-mhz"><span
-class="toc-section-number">8.3</span> Drift (od 144 MHz)</a></li>
+class="toc-section-number">9.3</span> Drift (od 144 MHz)</a></li>
 <li><a href="#a-priori-ap-dekodiranja-i-a-priori-filtar"
 id="toc-a-priori-ap-dekodiranja-i-a-priori-filtar"><span
-class="toc-section-number">8.4</span> A priori (AP) dekodiranja i a
+class="toc-section-number">9.4</span> A priori (AP) dekodiranja i a
 priori filtar</a></li>
 <li><a href="#sum-i-smetnje" id="toc-sum-i-smetnje"><span
-class="toc-section-number">8.5</span> Šum i smetnje</a></li>
+class="toc-section-number">9.5</span> Šum i smetnje</a></li>
 </ul></li>
 <li><a href="#boje-obavijesti-i-filtri"
 id="toc-boje-obavijesti-i-filtri"><span
-class="toc-section-number">9</span> Boje, obavijesti i filtri</a>
+class="toc-section-number">10</span> Boje, obavijesti i filtri</a>
 <ul>
 <li><a href="#boje-redova" id="toc-boje-redova"><span
-class="toc-section-number">9.1</span> Boje redova</a></li>
+class="toc-section-number">10.1</span> Boje redova</a></li>
 <li><a href="#odraeno-po-skupini-opsega"
 id="toc-odraeno-po-skupini-opsega"><span
-class="toc-section-number">9.2</span> Odrađeno po skupini
+class="toc-section-number">10.2</span> Odrađeno po skupini
 opsega</a></li>
 <li><a href="#obavijesti" id="toc-obavijesti"><span
-class="toc-section-number">9.3</span> Obavijesti</a></li>
+class="toc-section-number">10.3</span> Obavijesti</a></li>
 <li><a href="#filtri" id="toc-filtri"><span
-class="toc-section-number">9.4</span> Filtri</a></li>
+class="toc-section-number">10.4</span> Filtri</a></li>
 </ul></li>
 <li><a href="#odrzavanje-qso-a" id="toc-odrzavanje-qso-a"><span
-class="toc-section-number">10</span> Održavanje QSO-a</a>
+class="toc-section-number">11</span> Održavanje QSO-a</a>
 <ul>
 <li><a href="#dvostruki-klik-i-prva-poruka"
 id="toc-dvostruki-klik-i-prva-poruka"><span
-class="toc-section-number">10.1</span> Dvostruki klik i prva
+class="toc-section-number">11.1</span> Dvostruki klik i prva
 poruka</a></li>
 <li><a href="#automatski-slijed" id="toc-automatski-slijed"><span
-class="toc-section-number">10.2</span> Automatski slijed</a></li>
+class="toc-section-number">11.2</span> Automatski slijed</a></li>
 <li><a href="#trazeni-i-dxpedicije" id="toc-trazeni-i-dxpedicije"><span
-class="toc-section-number">10.3</span> Traženi i DXpedicije</a></li>
+class="toc-section-number">11.3</span> Traženi i DXpedicije</a></li>
 </ul></li>
 <li><a href="#multi-answer" id="toc-multi-answer"><span
-class="toc-section-number">11</span> Multi Answer</a>
+class="toc-section-number">12</span> Multi Answer</a>
 <ul>
 <li><a href="#red-cekanja" id="toc-red-cekanja"><span
-class="toc-section-number">11.1</span> Red čekanja</a></li>
+class="toc-section-number">12.1</span> Red čekanja</a></li>
 <li><a href="#istodobni-utori-i-slozene-poruke"
 id="toc-istodobni-utori-i-slozene-poruke"><span
-class="toc-section-number">11.2</span> Istodobni utori i složene
+class="toc-section-number">12.2</span> Istodobni utori i složene
 poruke</a></li>
 <li><a href="#ogranicenja-i-otkljucavanje"
 id="toc-ogranicenja-i-otkljucavanje"><span
-class="toc-section-number">11.3</span> Ograničenja i
+class="toc-section-number">12.3</span> Ograničenja i
 otključavanje</a></li>
 <li><a href="#kasna-faza-i-multi-answer"
 id="toc-kasna-faza-i-multi-answer"><span
-class="toc-section-number">11.4</span> Kasna faza i Multi
+class="toc-section-number">12.4</span> Kasna faza i Multi
 Answer</a></li>
 </ul></li>
 <li><a href="#lov-wp" id="toc-lov-wp"><span
-class="toc-section-number">12</span> Lov W&amp;P+</a></li>
+class="toc-section-number">13</span> Lov W&amp;P+</a></li>
 <li><a href="#ft8-activity-srijedom"
 id="toc-ft8-activity-srijedom"><span
-class="toc-section-number">13</span> FT8 Activity srijedom</a></li>
+class="toc-section-number">14</span> FT8 Activity srijedom</a></li>
 <li><a href="#meteor-scatter" id="toc-meteor-scatter"><span
-class="toc-section-number">14</span> Meteor scatter</a>
+class="toc-section-number">15</span> Meteor scatter</a>
 <ul>
 <li><a href="#msk144" id="toc-msk144"><span
-class="toc-section-number">14.1</span> MSK144</a></li>
+class="toc-section-number">15.1</span> MSK144</a></li>
 <li><a href="#ms-prikaz" id="toc-ms-prikaz"><span
-class="toc-section-number">14.2</span> MS prikaz</a></li>
+class="toc-section-number">15.2</span> MS prikaz</a></li>
 <li><a href="#fsk441-jtms-iscat-jt6m-fsk315-i-mskms"
 id="toc-fsk441-jtms-iscat-jt6m-fsk315-i-mskms"><span
-class="toc-section-number">14.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
+class="toc-section-number">15.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
 i MSKMS</a></li>
 <li><a href="#vruce-tocke" id="toc-vruce-tocke"><span
-class="toc-section-number">14.4</span> Vruće točke</a></li>
+class="toc-section-number">15.4</span> Vruće točke</a></li>
 <li><a href="#makroi-kao-u-mshv-u-1"
 id="toc-makroi-kao-u-mshv-u-1"><span
-class="toc-section-number">14.5</span> Makroi kao u MSHV-u</a></li>
+class="toc-section-number">15.5</span> Makroi kao u MSHV-u</a></li>
 </ul></li>
 <li><a href="#eme" id="toc-eme"><span
-class="toc-section-number">15</span> EME</a></li>
+class="toc-section-number">16</span> EME</a></li>
 <li><a href="#vhf-tropo-zrakoplovi-chat-i-rotator"
 id="toc-vhf-tropo-zrakoplovi-chat-i-rotator"><span
-class="toc-section-number">16</span> VHF: tropo, zrakoplovi, chat i
+class="toc-section-number">17</span> VHF: tropo, zrakoplovi, chat i
 rotator</a>
 <ul>
 <li><a href="#aircraft-scatter" id="toc-aircraft-scatter"><span
-class="toc-section-number">16.1</span> Aircraft scatter</a></li>
+class="toc-section-number">17.1</span> Aircraft scatter</a></li>
 <li><a href="#kst-chat" id="toc-kst-chat"><span
-class="toc-section-number">16.2</span> KST chat</a></li>
+class="toc-section-number">17.2</span> KST chat</a></li>
 <li><a href="#dx-cluster" id="toc-dx-cluster"><span
-class="toc-section-number">16.3</span> DX cluster</a></li>
+class="toc-section-number">17.3</span> DX cluster</a></li>
 <li><a href="#tko-me-cuje-i-tropoes-upozorenje"
 id="toc-tko-me-cuje-i-tropoes-upozorenje"><span
-class="toc-section-number">16.4</span> Tko me čuje i tropo/Es
+class="toc-section-number">17.4</span> Tko me čuje i tropo/Es
 upozorenje</a></li>
 <li><a href="#rotator" id="toc-rotator"><span
-class="toc-section-number">16.5</span> Rotator</a></li>
+class="toc-section-number">17.5</span> Rotator</a></li>
 </ul></li>
 <li><a href="#sateliti-i-crossband" id="toc-sateliti-i-crossband"><span
-class="toc-section-number">17</span> Sateliti i crossband</a></li>
+class="toc-section-number">18</span> Sateliti i crossband</a></li>
 <li><a href="#sdr-i-sirokopojasno-slusanje"
 id="toc-sdr-i-sirokopojasno-slusanje"><span
-class="toc-section-number">18</span> SDR i širokopojasno slušanje</a>
+class="toc-section-number">19</span> SDR i širokopojasno slušanje</a>
 <ul>
 <li><a href="#sdr-izvori" id="toc-sdr-izvori"><span
-class="toc-section-number">18.1</span> SDR izvori</a></li>
+class="toc-section-number">19.1</span> SDR izvori</a></li>
 <li><a href="#sirokopojasno-hf-slusanje"
 id="toc-sirokopojasno-hf-slusanje"><span
-class="toc-section-number">18.2</span> Širokopojasno HF
+class="toc-section-number">19.2</span> Širokopojasno HF
 slušanje</a></li>
 </ul></li>
 <li><a href="#dnevnik-i-mrezne-usluge"
 id="toc-dnevnik-i-mrezne-usluge"><span
-class="toc-section-number">19</span> Dnevnik i mrežne usluge</a></li>
+class="toc-section-number">20</span> Dnevnik i mrežne usluge</a></li>
 <li><a href="#alati-za-provjeru" id="toc-alati-za-provjeru"><span
-class="toc-section-number">20</span> Alati za provjeru</a>
+class="toc-section-number">21</span> Alati za provjeru</a>
 <ul>
 <li><a href="#detaljan-dnevnik" id="toc-detaljan-dnevnik"><span
-class="toc-section-number">20.1</span> Detaljan dnevnik</a></li>
+class="toc-section-number">21.1</span> Detaljan dnevnik</a></li>
 <li><a href="#prijavi-problem" id="toc-prijavi-problem"><span
-class="toc-section-number">20.2</span> Prijavi problem</a></li>
+class="toc-section-number">21.2</span> Prijavi problem</a></li>
 <li><a href="#kad-nbmodes-ne-odgovara"
 id="toc-kad-nbmodes-ne-odgovara"><span
-class="toc-section-number">20.3</span> Kad NBMODES ne odgovara</a></li>
+class="toc-section-number">21.3</span> Kad NBMODES ne odgovara</a></li>
 <li><a href="#resursi" id="toc-resursi"><span
-class="toc-section-number">20.4</span> Resursi</a></li>
+class="toc-section-number">21.4</span> Resursi</a></li>
 <li><a href="#automatska-azuriranja"
 id="toc-automatska-azuriranja"><span
-class="toc-section-number">20.5</span> Automatska ažuriranja</a></li>
+class="toc-section-number">21.5</span> Automatska ažuriranja</a></li>
 <li><a href="#spremljene-datoteke" id="toc-spremljene-datoteke"><span
-class="toc-section-number">20.6</span> Spremljene datoteke</a></li>
+class="toc-section-number">21.6</span> Spremljene datoteke</a></li>
 <li><a href="#usporedni-test-ft8-dekodera"
 id="toc-usporedni-test-ft8-dekodera"><span
-class="toc-section-number">20.7</span> Usporedni test FT8
+class="toc-section-number">21.7</span> Usporedni test FT8
 dekodera</a></li>
 <li><a href="#jtdx-paralelno" id="toc-jtdx-paralelno"><span
-class="toc-section-number">20.8</span> JTDX paralelno</a></li>
+class="toc-section-number">21.8</span> JTDX paralelno</a></li>
 </ul></li>
 <li><a href="#cesti-problemi" id="toc-cesti-problemi"><span
-class="toc-section-number">21</span> Česti problemi</a></li>
+class="toc-section-number">22</span> Česti problemi</a></li>
 <li><a href="#korisni-precaci" id="toc-korisni-precaci"><span
-class="toc-section-number">22</span> Korisni prečaci</a></li>
+class="toc-section-number">23</span> Korisni prečaci</a></li>
 <li><a href="#zahvale" id="toc-zahvale"><span
-class="toc-section-number">23</span> Zahvale</a></li>
+class="toc-section-number">24</span> Zahvale</a></li>
 </ul>
 </div>
 <h1 id="sto-je-nbmodes"><a name="sto-je-nbmodes"></a><span class="header-section-number">1</span> Što
@@ -335,8 +350,82 @@ isti. Od inačice 1.11.0 postoji jedan izbornik, <strong>☰</strong>, u
 svim prikazima (i <strong>Ctrl+Shift+M</strong>): <em>Datoteka › …</em>
 znači <em>☰ › Datoteka › …</em>.</p>
 </blockquote>
+<h1 id="sto-je-novo-u-1.18.0"><a name="sto-je-novo-u-1.18.0"></a><span
+class="header-section-number">2</span> Što je novo u 1.18.0</h1>
+<h2 id="qso-ovi-i-dekodiranje"><a name="qso-ovi-i-dekodiranje"></a><span
+class="header-section-number">2.1</span> QSO-ovi i dekodiranje</h2>
+<ul>
+<li><strong>Multi Answer, TX koji je ostajao isključen</strong> (IZ0BTV,
+Simone): u tri slučaja NBMODES se sada sam vraća na CQ. Zapisnik kaže
+zašto se TX isključio.</li>
+<li><strong>Multi Answer s više slotova</strong> (IW0QOX, Andrea):
+postaje koje su već zaključile QSO dobivaju 73, a ne još jedan
+RR73.</li>
+<li><strong>Sumnjiv lokator:</strong> u FT8 i FT4 oznaka «⚠» pokazuje
+lokator daleko od države pozivnog znaka. Redak ostaje, ali se ne računa
+kao novo polje.</li>
+<li><strong>MSK144:</strong> još jedan pokušaj na pingovima kod kojih se
+faza signala pomiče. Dodaje se prijašnjem dekoderu, a da ga ne
+mijenja.</li>
+<li><strong>FT8, manje pogrešnih raporta:</strong> nestali su oni koje
+je dekoder prenosio iz prethodnog perioda.</li>
+<li><strong>Upozorenje Hound:</strong> poruka vam javlja je li Hound ili
+SuperHound uključen na uobičajenoj pozivnoj frekvenciji FT8.</li>
+</ul>
+<h2 id="prozori"><a name="prozori"></a><span class="header-section-number">2.2</span>
+Prozori</h2>
+<ul>
+<li><strong>Prozori koji se bolje prilagođavaju:</strong> ista veličina
+uvijek daje isti izgled, a gumbi se sužavaju umjesto da izlaze preko
+ruba.</li>
+<li><strong>Iste naredbe u svim prikazima.</strong> Naredbe samo jednog
+moda vide se samo u tom modu.</li>
+<li><strong>Brojač QSO-a i polja</strong> za mod koji se koristi.</li>
+<li><strong>Prozor Log poredan po datumu i vremenu</strong>
+(IC8FAX).</li>
+</ul>
+<h2 id="radio-i-sdr"><a name="radio-i-sdr"></a><span class="header-section-number">2.3</span>
+Radio i SDR</h2>
+<ul>
+<li><strong>Klik na mod</strong> (IK0NHT, Pierluigi): vraća radio u
+podatkovni mod ako ga je drugi program ostavio na LSB-u ili CW-u.</li>
+<li><strong>IC-7610 kao SDR</strong> (IK0XBX): jedna stavka, «IC-7610
+(automatski)», sama pronalazi pravi put.</li>
+<li><strong>KiwiSDR i mrežni SDR:</strong> zalijepite adresu
+web-stranice; čuvaju se posljednje korišteni i omiljeni prijemnici.</li>
+<li><strong>MAP65 i QMAP s više prijemnika:</strong> RTL-SDR, Airspy,
+HackRF, SoapySDR i HPSDR, također s dvije antene. Linrad radi kao i
+prije. Prate radio i kad je SDR na njegovu MF izlazu.</li>
+<li><strong>Široki pojas u karticama</strong> (IK0NHT): KV i 50 MHz, VHF
+s transverterom, MAP65 i QMAP, svaki sa svojim kanalima.</li>
+<li><strong>MSKMAP, eksperimentalno:</strong> zaseban program koji
+dekodira MSK144 po cijeloj širini SDR-a.</li>
+<li><strong>Profili</strong> (DK5EW): pozivni znak i lokator već su
+upisani, a gumb izrađuje profil za drugi radio.</li>
+</ul>
+<h2 id="mreza-i-dnevnik"><a name="mreza-i-dnevnik"></a><span class="header-section-number">2.4</span>
+Mreža i dnevnik</h2>
+<ul>
+<li><strong>LiveCQ od N6NU:</strong> možete slati svoja dekodiranja i
+čitati tuđa. Prema zadanim postavkama isključeno.</li>
+<li><strong>DX cluster</strong> (IC8FAX): izbor fonta, postavke u istom
+prozoru, automatski spot svakog QSO-a (prema zadanim postavkama
+isključen).</li>
+<li><strong>LoTW</strong> (DD0VF, Steffen): završni datum po izboru, a
+opcije se otvaraju i iz Filtara.</li>
+<li><strong>QRZ i Club Log</strong> (IU8MHG, Gianni): razmaci kopirani s
+ključem uklanjaju se, a ključ se može ponovno upisati iz izbornika.</li>
+</ul>
+<h2 id="lakse"><a name="lakse"></a><span class="header-section-number">2.5</span> Lakše</h2>
+<ul>
+<li>Spremanje datoteke CALL3.TXT svakog sata skraćeno je s približno 3,5
+na 0,3 sekunde. Ploča s naredbama više se ne mjeri ponovno pri svakom
+početku i kraju TX-a. Izvan FT8 i FT4 oslobađa se približno 50 MB.</li>
+</ul>
+<p>Ove su funkcije isprobane na računalu, još ne u eteru. Ako ih
+koristite, javite nam kako je prošlo.</p>
 <h1 id="sto-je-novo-u-1.11.0"><a name="sto-je-novo-u-1.11.0"></a><span
-class="header-section-number">2</span> Što je novo u 1.11.0</h1>
+class="header-section-number">3</span> Što je novo u 1.11.0</h1>
 <p>Inačica 1.11.0 uvodi red u sučelje (jedan izbornik ☰ u svim
 prikazima, iste naredbe u svim prikazima, opisi u izbornicima), donosi
 iz JTDX-a isticanje i mnogo potpuniji uvoz postavki, čini sigurnima
@@ -345,7 +434,7 @@ na vrućim točkama, KiwiSDR i SpyServer te tekstne prozore za cluster i
 zrakoplove. Dok je neka nova funkcija isključena, dekodiranja, datoteke
 i zaslon ostaju kao prije.</p>
 <h2 id="kako-prijeci-na-1.11.0-najprije-procitajte-ovo"><a name="kako-prijeci-na-1.11.0-najprije-procitajte-ovo"></a><span
-class="header-section-number">2.1</span> Kako prijeći na 1.11.0
+class="header-section-number">3.1</span> Kako prijeći na 1.11.0
 (najprije pročitajte ovo)</h2>
 <ul>
 <li><strong>Ako imate 1.9.0 ili 1.10.0, inačicu 1.11.0 morate jednom
@@ -367,7 +456,7 @@ mogli dobiti 64-bitni paket, nakon čega se NBMODES više nije
 pokretao.</li>
 </ul>
 <h2 id="jedan-izbornik-i-opisi-u-izbornicima"><a name="jedan-izbornik-i-opisi-u-izbornicima"></a><span
-class="header-section-number">2.2</span> Jedan izbornik ☰ i opisi u
+class="header-section-number">3.2</span> Jedan izbornik ☰ i opisi u
 izbornicima</h2>
 <ul>
 <li><strong>Jedan izbornik u svim prikazima.</strong> U normalnom i JTDX
@@ -388,7 +477,7 @@ je siva. Isključuju se u <strong>☰ › Pogled › Menu tooltips</strong>
 <li>U prozorima s karticama nazivi kartica više nisu odrezani.</li>
 </ul>
 <h2 id="prikazi-iste-naredbe-posvuda"><a name="prikazi-iste-naredbe-posvuda"></a><span
-class="header-section-number">2.3</span> Prikazi: iste naredbe
+class="header-section-number">3.3</span> Prikazi: iste naredbe
 posvuda</h2>
 <ul>
 <li><strong>Naredba je jedna te ista u svim prikazima</strong>: Auto
@@ -450,7 +539,7 @@ promijenite slučajno kad miš prijeđe preko njih.</li>
 </ul>
 <p>Pogledajte poglavlje <strong>Glavni prozor</strong>.</p>
 <h2 id="fox-hound-superfox-i-superhound-u-svim-prikazima"><a name="fox-hound-superfox-i-superhound-u-svim-prikazima"></a><span
-class="header-section-number">2.4</span> Fox, Hound, SuperFox i
+class="header-section-number">3.4</span> Fox, Hound, SuperFox i
 SuperHound u svim prikazima</h2>
 <p>Podizbornik <strong>DXpedition (Fox/Hound)</strong> u <strong>☰ ›
 Automation</strong> i u <strong>☰ › Dekodiranje › Vrsta rada</strong>,
@@ -460,7 +549,7 @@ normalnom FT8»; crveni gumb pokazuje stanje. S Foxom ili SuperFoxom
 Multi Answer se isključuje i vraća se s normalnim FT8. Pri izlasku iz
 FT8 Fox i Hound sami se isključuju, zajedno s Omogući TX.</p>
 <h2 id="filtri-bypass-isticanje-i-crveni-redovi"><a name="filtri-bypass-isticanje-i-crveni-redovi"></a><span
-class="header-section-number">2.5</span> Filtri, Bypass, isticanje i
+class="header-section-number">3.5</span> Filtri, Bypass, isticanje i
 crveni redovi</h2>
 <ul>
 <li><strong>Gumb Bypass</strong> u zaglavlju Aktivnosti na opsegu, u
@@ -486,7 +575,7 @@ redovima.</li>
 </ul>
 <p>Pogledajte poglavlje <strong>Boje, obavijesti i filtri</strong>.</p>
 <h2 id="potpuniji-uvoz-iz-jtdx-a"><a name="potpuniji-uvoz-iz-jtdx-a"></a><span
-class="header-section-number">2.6</span> Potpuniji uvoz iz JTDX-a</h2>
+class="header-section-number">3.6</span> Potpuniji uvoz iz JTDX-a</h2>
 <p><strong>☰ › Datoteka › Uvezi postavke iz WSJT-X / JTDX /
 MSHV…</strong> sada iz JTDX-a preuzima oba skupa boja (svijetli i
 tamni), filtre poruka, popise traženih, upozorenja i lokator do 8
@@ -497,7 +586,7 @@ skrivaju pozivne znakove ili države (ako su bili uključeni u JTDX-u),
 poslane poruke) i broj FT8 prolaza. Lozinke i tokeni nikad se ne
 preuzimaju. Pogledajte poglavlje <strong>Instalacija i prvo
 pokretanje</strong>.</p>
-<h2 id="dekodiranje"><a name="dekodiranje"></a><span class="header-section-number">2.7</span>
+<h2 id="dekodiranje"><a name="dekodiranje"></a><span class="header-section-number">3.7</span>
 Dekodiranje</h2>
 <ul>
 <li><strong>Složeni pozivni znakovi</strong>: dodatna memorija u
@@ -519,7 +608,7 @@ se upisati samo s uključenim <strong>Tx CQ</strong>.</li>
 <li><strong>Dva otvorena NBMODES-a</strong>: dekodiranja kasne faze više
 se ne miješaju između dviju kopija.</li>
 </ul>
-<h2 id="ureaj-i-cat"><a name="ureaj-i-cat"></a><span class="header-section-number">2.8</span>
+<h2 id="ureaj-i-cat"><a name="ureaj-i-cat"></a><span class="header-section-number">3.8</span>
 Uređaj i CAT</h2>
 <ul>
 <li><strong>TX na istoj frekvenciji kao DX</strong>: novi okvir
@@ -569,7 +658,7 @@ do 3 sekunde za prijam i odašiljanje, bez diranja Windowsova sata.
 Pogledajte «Sat i razdoblje» u poglavlju <strong>Glavni
 prozor</strong>.</li>
 </ul>
-<h2 id="dnevnik"><a name="dnevnik"></a><span class="header-section-number">2.9</span>
+<h2 id="dnevnik"><a name="dnevnik"></a><span class="header-section-number">3.9</span>
 Dnevnik</h2>
 <ul>
 <li>Nakon svakog upisanog QSO-a traka stanja javlja «QSO s … upisan u
@@ -580,7 +669,7 @@ QO-100.</li>
 <li>Prozor dnevnika osvježava se nakon svakog QSO-a.</li>
 </ul>
 <h2 id="sdr-sirokopojasno-slusanje-cluster-i-zrakoplovi"><a name="sdr-sirokopojasno-slusanje-cluster-i-zrakoplovi"></a><span
-class="header-section-number">2.10</span> SDR, širokopojasno slušanje,
+class="header-section-number">3.10</span> SDR, širokopojasno slušanje,
 cluster i zrakoplovi</h2>
 <ul>
 <li><strong>KiwiSDR</strong> (I/Q i zvuk) i <strong>SpyServer</strong>:
@@ -602,7 +691,7 @@ razmjenom s airplanes.live, VHF e Superiori i OpenSky.</li>
 manje CPU-a s četiri ili više kanala.</li>
 </ul>
 <h2 id="rotator-i-prozor-station"><a name="rotator-i-prozor-station"></a><span
-class="header-section-number">2.11</span> Rotator i prozor
+class="header-section-number">3.11</span> Rotator i prozor
 «Station»</h2>
 <ul>
 <li><strong>☰ › Alati › Station (rotator, power, SWR)…</strong>
@@ -612,13 +701,13 @@ dugi put) i mjerač snage uređaja u jednom prozoru.</li>
 rada, sa stranom odabranom na početku skeda.</li>
 </ul>
 <h2 id="makroi-kao-u-mshv-u"><a name="makroi-kao-u-mshv-u"></a><span
-class="header-section-number">2.12</span> Makroi kao u MSHV-u</h2>
+class="header-section-number">3.12</span> Makroi kao u MSHV-u</h2>
 <p>Makroi Tx1–Tx7 kao u MSHV-u, i za MSK144, FT8, FT4, Q65 i JT65,
 nalaze se na kartici <strong>Tx makroi</strong> u Postavkama; <strong>☰
 › Alati › MS macros (as MSHV)…</strong> (MS makroi kao u MSHV-u) otvara
 tu karticu. Zadani makroi daju iste poruke kao prije.</p>
 <h2 id="memorija-na-racunalima-s-malo-ram-a"><a name="memorija-na-racunalima-s-malo-ram-a"></a><span
-class="header-section-number">2.13</span> Memorija na računalima s malo
+class="header-section-number">3.13</span> Memorija na računalima s malo
 RAM-a</h2>
 <ul>
 <li><strong>Vodopad i grafička kartica</strong>: s nekim grafičkim
@@ -637,7 +726,7 @@ faza ne drži njegovu drugu kopiju u memoriji, a datoteka se sprema
 najviše jednom na sat i pri zatvaranju.</li>
 </ul>
 <h2 id="zatvaranje-zamrzavanja-i-dnevnici"><a name="zatvaranje-zamrzavanja-i-dnevnici"></a><span
-class="header-section-number">2.14</span> Zatvaranje, zamrzavanja i
+class="header-section-number">3.14</span> Zatvaranje, zamrzavanja i
 dnevnici</h2>
 <ul>
 <li><strong>Nema više zamrzavanja pri zatvaranju</strong>: na uređaj se
@@ -655,7 +744,7 @@ ponovno čita popis pozivnih znakova, da ne izgleda zamrznuto.</li>
 se sami brišu.</li>
 </ul>
 <h2 id="sigurnija-azuriranja-i-spremljene-datoteke"><a name="sigurnija-azuriranja-i-spremljene-datoteke"></a><span
-class="header-section-number">2.15</span> Sigurnija ažuriranja i
+class="header-section-number">3.15</span> Sigurnija ažuriranja i
 spremljene datoteke</h2>
 <ul>
 <li><strong>Ažuriranja uz potvrdu</strong>: samo službene inačice,
@@ -674,7 +763,7 @@ show this again</strong> (ne prikazuj ponovno), on se ponovno pojavi
 jednom sa svakom novom inačicom; sada okvir uvijek prihvaća klik.</li>
 </ul>
 <h2 id="zadnje-dopune-u-1.11.0"><a name="zadnje-dopune-u-1.11.0"></a><span
-class="header-section-number">2.16</span> Zadnje dopune u 1.11.0</h2>
+class="header-section-number">3.16</span> Zadnje dopune u 1.11.0</h2>
 <ul>
 <li><strong>Na računalima koja ne stižu</strong> (stavka 490): prvo
 dekodiranje ide do 3000 Hz umjesto do 4000, zatim se smanjuju ciklusi i
@@ -753,7 +842,7 @@ s dvostrukim blokovima na kraju sam se očisti bez gubitka unosa; ručni,
 fiksni i cluster unosi više se ne mijenjaju sa spotovima.</li>
 </ul>
 <h3 id="koristenje-jtalerta-s-nbmodes-ic8tem"><a name="koristenje-jtalerta-s-nbmodes-ic8tem"></a><span
-class="header-section-number">2.16.1</span> Korištenje JTAlerta s
+class="header-section-number">3.16.1</span> Korištenje JTAlerta s
 NBMODES-IC8TEM</h3>
 <p>JTAlert još ne poznaje NBMODES-IC8TEM po imenu: pri pokretanju traži
 WSJT-X (<code>wsjtx.exe</code>) i iz njegovih postavki uzima UDP
@@ -779,7 +868,7 @@ pokrenite iznova. Ako ponovno pokrenete JTAlert, ponovite korake 3-5.
 <code>--rig-name</code> upotrijebite isto ime u oba programa. JTAlert
 2.100 i noviji ne rade na Windowsima 7 i 8.</p>
 <h2 id="zahvale-za-ovu-inacicu"><a name="zahvale-za-ovu-inacicu"></a><span
-class="header-section-number">2.17</span> Zahvale za ovu inačicu</h2>
+class="header-section-number">3.17</span> Zahvale za ovu inačicu</h2>
 <p>Hvala autorima ideja za filtre <strong>NB2</strong> (NR0V, LZ2HV,
 DL2FW) i <strong>ZAP</strong> (K1JT i WSJT Development Group), PA1HD-u
 za ideje za QO-100 te testerima koji su isprobali ovu inačicu: IK0LYL,
@@ -787,7 +876,7 @@ IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX,
 IZ7AUH, IT9RWB, IW1DQS, IZ0JNY i ostalima. Testeri su navedeni i u
 poglavlju <strong>Zahvale</strong>.</p>
 <h1 id="sto-je-novo-u-1.5.0"><a name="sto-je-novo-u-1.5.0"></a><span
-class="header-section-number">3</span> Što je novo u 1.5.0</h1>
+class="header-section-number">4</span> Što je novo u 1.5.0</h1>
 <ul>
 <li><strong>MSHV prikaz</strong> (<em>Pogled › Raspored glavnog prozora
 › MSHV prikaz</em>): jedan prozor kao u MSHV-u, s MS prikazom unutra
@@ -835,7 +924,7 @@ ispitani simuliranim signalima; usporedba LDPC(128,90) i LDPC(174,91) u
 <li><strong>Linux</strong>: ostaje samo paket za x86_64.</li>
 </ul>
 <h1 id="sto-je-novo-u-1.4.1-i-1.4.2"><a name="sto-je-novo-u-1.4.1-i-1.4.2"></a><span
-class="header-section-number">4</span> Što je novo u 1.4.1 i 1.4.2</h1>
+class="header-section-number">5</span> Što je novo u 1.4.1 i 1.4.2</h1>
 <ul>
 <li><strong>Dekodiranja u stilu JTDX-a</strong>: pozitivni i negativni
 DT su u istom stupcu; znak s točkom LoTW-a dolazi odmah nakon sive crte
@@ -876,9 +965,9 @@ Arch/Manjaro/EndeavourOS (x86_64), instalacijski paket
 (<code>./nbmodes.sh</code>).</li>
 </ul>
 <h1 id="instalacija-i-prvo-pokretanje"><a name="instalacija-i-prvo-pokretanje"></a><span
-class="header-section-number">5</span> Instalacija i prvo
+class="header-section-number">6</span> Instalacija i prvo
 pokretanje</h1>
-<h2 id="instalacija"><a name="instalacija"></a><span class="header-section-number">5.1</span>
+<h2 id="instalacija"><a name="instalacija"></a><span class="header-section-number">6.1</span>
 Instalacija</h2>
 <ol style="list-style-type: decimal">
 <li>Pokrenite instalacijski program
@@ -895,7 +984,7 @@ rezultat zapisuje u detaljan dnevnik (redovi <code>COLLAUDO</code>).
 Nikad ne odašilje.</li>
 </ol>
 <h2 id="pocetni-zaslon-i-glavni-prozor-pri-prvom-pokretanju"><a name="pocetni-zaslon-i-glavni-prozor-pri-prvom-pokretanju"></a><span
-class="header-section-number">5.2</span> Početni zaslon i glavni prozor
+class="header-section-number">6.2</span> Početni zaslon i glavni prozor
 pri prvom pokretanju</h2>
 <p>Dok se NBMODES pokreće, pojavljuje se <strong>početni
 zaslon</strong>. Ako označite <strong>Do not show this again</strong>
@@ -905,7 +994,7 @@ pokretanju glavni prozor otvara se <strong>uvećan</strong>
 (maksimiziran); poslije se otvara onako kako je bio kad ste ga
 zatvorili.</p>
 <h2 id="voeno-prvo-pokretanje"><a name="voeno-prvo-pokretanje"></a><span
-class="header-section-number">5.3</span> Vođeno prvo pokretanje</h2>
+class="header-section-number">6.3</span> Vođeno prvo pokretanje</h2>
 <p>Pri prvom pokretanju prozor korak po korak nudi:</p>
 <ul>
 <li><strong>uvoz postavki</strong> iz WSJT-X-a, JTDX-a ili MSHV-a
@@ -927,7 +1016,7 @@ Ako zvučna kartica nedostaje, upozorenje to odmah kaže.</li>
 </ul>
 <p>Da biste sve ponovili od početka, upotrijebite <strong>Datoteka ›
 Vođena ponovna konfiguracija…</strong>, koja prolazi iste korake.</p>
-<h2 id="profili-stanice"><a name="profili-stanice"></a><span class="header-section-number">5.4</span>
+<h2 id="profili-stanice"><a name="profili-stanice"></a><span class="header-section-number">6.4</span>
 Profili stanice</h2>
 <p>Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a
 je <strong>profil</strong>. Izbornik <strong>☰ › Profili</strong> ih
@@ -945,9 +1034,9 @@ njega stvara novi. Ako je plava traka preuska (prozor uži od otprilike
 900 piksela), birač profila ustupa mjesto gumbu s nazivom profila na
 dnu; u kompaktnom i MSHV prikazu gumb je u donjoj traci. Promjena se
 odbija dok odašiljate ili imate QSO na pola.</p>
-<h1 id="glavni-prozor"><a name="glavni-prozor"></a><span class="header-section-number">6</span>
+<h1 id="glavni-prozor"><a name="glavni-prozor"></a><span class="header-section-number">7</span>
 Glavni prozor</h1>
-<h2 id="podrucja-prozora"><a name="podrucja-prozora"></a><span class="header-section-number">6.1</span>
+<h2 id="podrucja-prozora"><a name="podrucja-prozora"></a><span class="header-section-number">7.1</span>
 Područja prozora</h2>
 <ul>
 <li><strong>Aktivnost na opsegu</strong> (lijevo): sva dekodiranja
@@ -977,7 +1066,7 @@ dalje seže najmanje do 4000 Hz (i kasna faza i drugi SDR kanal; donja
 granica slijedi <strong>Početak</strong>).</li>
 </ul>
 <h2 id="automatski-raspored-i-mali-zasloni"><a name="automatski-raspored-i-mali-zasloni"></a><span
-class="header-section-number">6.2</span> Automatski raspored i mali
+class="header-section-number">7.2</span> Automatski raspored i mali
 zasloni</h2>
 <p><strong>Pogled › Raspored glavnog prozora</strong> nudi tri
 izbora:</p>
@@ -1000,7 +1089,7 @@ gumbima. Od 1.12.0 više nema oblika s tri i s dva stupca.</p>
 <p>Ako odabrani raspored ne stane u prozor, NBMODES koristi najbliži
 koji stane i zapisuje to u dnevnik (red «Disposizione finestra»).</p>
 <h3 id="kompaktni-prikaz-dva-nbmodes-a-jedan-uz-drugi"><a name="kompaktni-prikaz-dva-nbmodes-a-jedan-uz-drugi"></a><span
-class="header-section-number">6.2.1</span> Kompaktni prikaz (dva
+class="header-section-number">7.2.1</span> Kompaktni prikaz (dva
 NBMODES-a jedan uz drugi)</h3>
 <p><strong>Pogled › Kompaktni prikaz</strong> (Ctrl+Shift+P) služi za
 držanje dvaju NBMODES-a jedan uz drugi na zaslonu 1920×1080, na primjer
@@ -1029,14 +1118,14 @@ za povratak na puni prozor.</p>
 Zaslon</strong> postoji stavka <strong>Mali zaslon</strong>: tanji gumbi
 i polja te font MS Shell Dlg 2 veličine 8 točaka. S
 <strong>Automatski</strong> program odlučuje pri pokretanju.</p>
-<h2 id="kartica-stanje"><a name="kartica-stanje"></a><span class="header-section-number">6.3</span>
+<h2 id="kartica-stanje"><a name="kartica-stanje"></a><span class="header-section-number">7.3</span>
 Kartica Stanje</h2>
 <p>Kartica <strong>Stanje</strong> u mreži prikazuje: uređaj i CAT, TX,
 snagu i SWR, trenutnu aktivnost, zadnje odašiljanje, Doppler, mrežu,
 zvuk, potrošnju RAM-a i CPU-a. Ako uređaj ne odgovara, ako zvuka nema
 dulje od 10 sekundi ili ako CAT gubi odgovore, upozorenje se pojavljuje
 ovdje, a ne u skočnom prozoru.</p>
-<h2 id="sat-i-razdoblje"><a name="sat-i-razdoblje"></a><span class="header-section-number">6.4</span>
+<h2 id="sat-i-razdoblje"><a name="sat-i-razdoblje"></a><span class="header-section-number">7.4</span>
 Sat i razdoblje</h2>
 <ul>
 <li>Veliki <strong>UTC sat</strong> prikazuje vrijeme računala.
@@ -1067,7 +1156,7 @@ tijekom prijama i crvena tijekom odašiljanja.</li>
 minute odašiljate.</li>
 </ul>
 <h2 id="frekvencija-klikovi-i-kotacic"><a name="frekvencija-klikovi-i-kotacic"></a><span
-class="header-section-number">6.5</span> Frekvencija: klikovi i
+class="header-section-number">7.5</span> Frekvencija: klikovi i
 kotačić</h2>
 <p>Na frekvenciji (QRG) možete:</p>
 <ul>
@@ -1078,7 +1167,7 @@ mijenja tu znamenku, drugdje pomiče za ±1 kHz. Frekvencija ide uređaju
 150 ms nakon zadnjeg koraka. Tijekom odašiljanja kotačić ne radi
 ništa.</li>
 </ul>
-<h1 id="postavke"><a name="postavke"></a><span class="header-section-number">7</span>
+<h1 id="postavke"><a name="postavke"></a><span class="header-section-number">8</span>
 Postavke</h1>
 <p>Otvaraju se s <strong>Datoteka › Postavke…</strong> ili
 <strong>F2</strong>. Ako ih otvorite tijekom prijama, otvaranje čeka
@@ -1090,7 +1179,7 @@ popis mijenja vrijednost kotačićem <strong>tek nakon klika na
 polje</strong>. Bez klika kotačić pomiče stranicu: ništa se ne mijenja
 slučajno.</p>
 </blockquote>
-<h2 id="ureaj-cat"><a name="ureaj-cat"></a><span class="header-section-number">7.1</span> Uređaj
+<h2 id="ureaj-cat"><a name="ureaj-cat"></a><span class="header-section-number">8.1</span> Uređaj
 (CAT)</h2>
 <ul>
 <li>Odaberite uređaj, priključak i brzinu kao u WSJT-X-u. Za SDR uređaje
@@ -1138,7 +1227,7 @@ stuck copy and start normally</strong> (zatvori zaglavljenu kopiju i
 pokreni normalno) je zatvara.</li>
 </ul>
 <h3 id="vise-programa-na-istom-ureaju"><a name="vise-programa-na-istom-ureaju"></a><span
-class="header-section-number">7.1.1</span> Više programa na istom
+class="header-section-number">8.1.1</span> Više programa na istom
 uređaju</h3>
 <p>NBMODES nudi <strong>rigctld poslužitelj</strong> (127.0.0.1:4532) i
 <strong>TCI poslužitelj</strong> (ws://127.0.0.1:41001) za druge
@@ -1157,14 +1246,14 @@ odande upravljali uređajem, zatvorite drugi NBMODES i ponovno pokrenite
 ovaj. Ne vrijedi za rigctld, Omni-Rig, DX Lab, HRD i FLRig, koji već
 dijele uređaj; RX1 i RX2 istog TCI uređaja ne blokiraju jedan
 drugoga.</p>
-<h2 id="zvuk"><a name="zvuk"></a><span class="header-section-number">7.2</span> Zvuk</h2>
+<h2 id="zvuk"><a name="zvuk"></a><span class="header-section-number">8.2</span> Zvuk</h2>
 <p>Kao u WSJT-X-u. Uz to, kartica Stanje ima pokazivač ulazne razine i
 javlja nedostatak zvuka. Glasnoće <strong>Vol RX</strong> i <strong>Vol
 TX</strong> su u redu velikih gumba; vrijednost u dB može se upisati
 ručno. <strong>Vol RX</strong>, <strong>Vol TX</strong>, AGC i snaga
 mijenjaju se kotačićem miša tek nakon klika na klizač.</p>
 <h2 id="opcenito-automatski-slijed"><a name="opcenito-automatski-slijed"></a><span
-class="header-section-number">7.3</span> Općenito: automatski
+class="header-section-number">8.3</span> Općenito: automatski
 slijed</h2>
 <ul>
 <li><strong>TX čuvar</strong>: minute odašiljanja bez intervencije nakon
@@ -1190,16 +1279,16 @@ Answer zadržavaju zaustavljanje.</li>
 «Koristi trenutni pozivni znak» i «Filtriraj dnevnik od datuma/vremena».
 Osiguravaju da se kao «već odrađeno» računaju samo pravi QSO-ovi.</li>
 </ul>
-<h2 id="dnevnik-i-lotw"><a name="dnevnik-i-lotw"></a><span class="header-section-number">7.4</span>
+<h2 id="dnevnik-i-lotw"><a name="dnevnik-i-lotw"></a><span class="header-section-number">8.4</span>
 Dnevnik i LoTW</h2>
 <p>Korisnici LoTW-a: pozivni znak se smatra korisnikom LoTW-a ako je
 slao prije manje od N dana <strong>ili</strong> nakon odabranog datuma.
 Oznaka LoTW na kraju reda uključuje se u <strong>Pogled ›
 Izgled</strong>.</p>
-<h1 id="dekodiranje-1"><a name="dekodiranje-1"></a><span class="header-section-number">8</span>
+<h1 id="dekodiranje-1"><a name="dekodiranje-1"></a><span class="header-section-number">9</span>
 Dekodiranje</h1>
 <h2 id="ft8-i-ft4-u-tri-koraka"><a name="ft8-i-ft4-u-tri-koraka"></a><span
-class="header-section-number">8.1</span> FT8 i FT4 u tri koraka</h2>
+class="header-section-number">9.1</span> FT8 i FT4 u tri koraka</h2>
 <p>NBMODES dekodira svako FT8 razdoblje u tri trenutka:</p>
 <ol style="list-style-type: decimal">
 <li><strong>rana dekodiranja</strong> oko 11,8 i 13,5 s, da se jaki
@@ -1223,7 +1312,7 @@ odgovor vama i stigne <strong>unutar 3 sekunde</strong> od početka
 razdoblja (1,8 s u FT4), Multi Answer odmah odgovara u tom
 razdoblju.</p>
 <h2 id="spora-racunala-prorjeivanje-popisa-kandidata"><a name="spora-racunala-prorjeivanje-popisa-kandidata"></a><span
-class="header-section-number">8.2</span> Spora računala: prorjeđivanje
+class="header-section-number">9.2</span> Spora računala: prorjeđivanje
 popisa kandidata</h2>
 <p>Ako dekodiranje ne stiže, NBMODES ga rasterećuje u koracima
 (<strong>Dekodiranje › Snaga računala</strong>):</p>
@@ -1236,7 +1325,7 @@ redova;</li>
 sve radi sam; možete ga i fiksirati ili isključiti. Redovi
 <code>NBM decode load level</code> u dnevniku govore na kojem ste
 koraku.</p>
-<h2 id="drift-od-144-mhz"><a name="drift-od-144-mhz"></a><span class="header-section-number">8.3</span>
+<h2 id="drift-od-144-mhz"><a name="drift-od-144-mhz"></a><span class="header-section-number">9.3</span>
 Drift (od 144 MHz)</h2>
 <p>Na VHF-u i višim opsezima, kad DX (ili signal blizu vaše RX
 frekvencije) nije dekodiran, NBMODES traži <strong>linearni
@@ -1244,7 +1333,7 @@ drift</strong> do ±5 Hz/s (podesivo od ±2 do ±6 na kartici Dekodiranje),
 ispravlja ga i pokušava ponovno. Tako vraćeni redovi završavaju s
 <strong>d</strong>. Metoda MadModem autora IZ6NNH.</p>
 <h2 id="a-priori-ap-dekodiranja-i-a-priori-filtar"><a name="a-priori-ap-dekodiranja-i-a-priori-filtar"></a><span
-class="header-section-number">8.4</span> A priori (AP) dekodiranja i a
+class="header-section-number">9.4</span> A priori (AP) dekodiranja i a
 priori filtar</h2>
 <p>A priori dekodiranja (označena a1…a9, q1…q3) su najslabija, ali i
 najizloženija pogreškama. <strong>A priori filtar</strong>
@@ -1263,7 +1352,7 @@ naviše»). Prozor testa prikazuje statistiku i omogućuje ručni prikaz
 zadržanih redova (oznaka <strong>[MAN]</strong>, nikad se ne prosljeđuju
 automatskom slijedu) ili povjerenje pošiljatelju za sesiju.</p>
 <h3 id="sto-znaci-svaka-oznaka"><a name="sto-znaci-svaka-oznaka"></a><span
-class="header-section-number">8.4.1</span> Što znači svaka oznaka</h3>
+class="header-section-number">9.4.1</span> Što znači svaka oznaka</h3>
 <p>Oznaka govori <strong>što je dekoder uzeo kao poznato</strong>: taj
 dio poruke nije pročitao iz signala, nego ga je pretpostavio. Ostatak
 («???») zaista je pročitao. Što je više dijelova uzeto kao poznato, to
@@ -1457,7 +1546,7 @@ Fox/Houndu); <strong>FST4</strong> ima a1, a2, a3 i a6;
 koristi usrednjavanje. U Houndu i u natjecanjima sadržaj a1…a6 malo se
 mijenja (na primjer a1 = «CQ TEST ???»), a višedretveni dekoder u Houndu
 većinu svojih AP dekodiranja označava s a9.</p>
-<h2 id="sum-i-smetnje"><a name="sum-i-smetnje"></a><span class="header-section-number">8.5</span>
+<h2 id="sum-i-smetnje"><a name="sum-i-smetnje"></a><span class="header-section-number">9.5</span>
 Šum i smetnje</h2>
 <ul>
 <li><strong>NB2</strong> (FT8, «s i bez»): jedan prolaz s noise
@@ -1466,9 +1555,9 @@ blankerom i jedan bez.</li>
 preko CAT-a, postoji programsko RX prigušenje podesivo po opsegu.</li>
 </ul>
 <h1 id="boje-obavijesti-i-filtri"><a name="boje-obavijesti-i-filtri"></a><span
-class="header-section-number">9</span> Boje, obavijesti i filtri</h1>
-<h2 id="boje-redova"><a name="boje-redova"></a><span class="header-section-number">9.1</span> Boje
-redova</h2>
+class="header-section-number">10</span> Boje, obavijesti i filtri</h1>
+<h2 id="boje-redova"><a name="boje-redova"></a><span class="header-section-number">10.1</span>
+Boje redova</h2>
 <p>Boje su kao u JTDX-u: <strong>boja se uvijek odnosi na cijeli
 red</strong>.</p>
 <ul>
@@ -1483,7 +1572,7 @@ izbjegne efekt «harlekina».</li>
 <p>Redoslijed prioriteta i boje mijenjaju se u <strong>Postavke ›
 Boje</strong>, za sve opsege ili po skupinama (HF, VHF, UHF, Up).</p>
 <h3 id="tamna-tema-sivi-redovi-i-podebljani-redovi"><a name="tamna-tema-sivi-redovi-i-podebljani-redovi"></a><span
-class="header-section-number">9.1.1</span> Tamna tema: sivi redovi i
+class="header-section-number">10.1.1</span> Tamna tema: sivi redovi i
 podebljani redovi</h3>
 <p>U tamnim temama običan tekst je gotovo bijel, pa se sivo i podebljano
 više primjećuju nego u svijetloj temi. To nisu greške: govore što je
@@ -1513,19 +1602,20 @@ novosti.</li>
 <p>CQ i 73 redovi imaju boju teksta «CQ» (gotovo bijela u tamnoj temi,
 crna u svijetloj) i pozadinu novosti, ako je ima.</p>
 <h2 id="odraeno-po-skupini-opsega"><a name="odraeno-po-skupini-opsega"></a><span
-class="header-section-number">9.2</span> Odrađeno po skupini opsega</h2>
+class="header-section-number">10.2</span> Odrađeno po skupini
+opsega</h2>
 <p>U kartici Filtri, <strong>«Odrađeno = cijela skupina
 opsega»</strong>: pozivni znak odrađen na jednom opsegu skupine (HF
 1,8–28 MHz ili od 50 MHz naviše) računa se kao odrađen na svima. Od 50
 MHz naviše novi DXCC ili lokator na opsegu i dalje ostaje za
 odraditi.</p>
-<h2 id="obavijesti"><a name="obavijesti"></a><span class="header-section-number">9.3</span>
+<h2 id="obavijesti"><a name="obavijesti"></a><span class="header-section-number">10.3</span>
 Obavijesti</h2>
 <p><strong>Postavke › Obavijesti</strong> ima četiri stavke iz JTDX-a:
 ostale standardne poruke, RR73/73, obrnuti tekst i pozadina te
 <strong>oznake</strong> (crvena/plava, sakrij AP znak). <strong>Zvučna
 upozorenja</strong> su namjerno isključena.</p>
-<h2 id="filtri"><a name="filtri"></a><span class="header-section-number">9.4</span>
+<h2 id="filtri"><a name="filtri"></a><span class="header-section-number">10.4</span>
 Filtri</h2>
 <ul>
 <li><strong>Alati › Filtri: DXCC, lokatori, kontinenti…</strong>:
@@ -1554,10 +1644,10 @@ poslane poruke; od inačice 1.11.0, kao u JTDX-u): ako promijenite poruku
 unutar 2 sekunde od početka odašiljanja, red napola poslane poruke
 zamjenjuje se novim.</li>
 </ul>
-<h1 id="odrzavanje-qso-a"><a name="odrzavanje-qso-a"></a><span class="header-section-number">10</span>
+<h1 id="odrzavanje-qso-a"><a name="odrzavanje-qso-a"></a><span class="header-section-number">11</span>
 Održavanje QSO-a</h1>
 <h2 id="dvostruki-klik-i-prva-poruka"><a name="dvostruki-klik-i-prva-poruka"></a><span
-class="header-section-number">10.1</span> Dvostruki klik i prva
+class="header-section-number">11.1</span> Dvostruki klik i prva
 poruka</h2>
 <p><strong>Dvostruki klik</strong> na dekodiranje priprema QSO. Možete
 odabrati početak s <strong>Tx1</strong> (pozivni znakovi i lokator) ili
@@ -1568,7 +1658,7 @@ samo za taj QSO.</p>
 Fox/Houndu odlučuje dvostruki klik; s uključenim Multi Answerom
 dvostruki klik stavlja stanicu u red.</p>
 <h2 id="automatski-slijed"><a name="automatski-slijed"></a><span
-class="header-section-number">10.2</span> Automatski slijed</h2>
+class="header-section-number">11.2</span> Automatski slijed</h2>
 <ul>
 <li>Radi kao u WSJT-X-u, uz pravilo JTDX-a: ako stanica koju zovete ne
 odgovara, a odgovara stanica koju ste zvali u zadnje 2 minute,
@@ -1586,7 +1676,7 @@ odmah postaje siv, i kad zatvorite Postavke ili promijenite
 podprofil.</li>
 </ul>
 <h2 id="trazeni-i-dxpedicije"><a name="trazeni-i-dxpedicije"></a><span
-class="header-section-number">10.3</span> Traženi i DXpedicije</h2>
+class="header-section-number">11.3</span> Traženi i DXpedicije</h2>
 <p><strong>Dodaci › FT8/FT4 › Popisi traženih (W&amp;P) i
 DXpedicija…</strong>: pozivni znakovi, prefiksi (s <code>*</code>), DXCC
 entiteti i lokatori. Odgovarajući redovi dobivaju svoju boju. Kad
@@ -1595,7 +1685,7 @@ upišete QSO s traženom stanicom, ona sama nestaje s popisa.</p>
 › DXpedition (Fox/Hound)</strong> (i u <em>Dekodiranje › Vrsta
 rada</em>); crveni gumb pokazuje stanje. Pri izlasku iz FT8 Fox i Hound
 isključuju se zajedno s Omogući TX.</p>
-<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">11</span>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">12</span>
 Multi Answer</h1>
 <p><strong>Multi Answer</strong> (iz MSHV-a autora LZ2HV) odgovara više
 stanica: jednoj za drugom ili zajedno u <strong>istodobnim
@@ -1603,7 +1693,7 @@ utorima</strong>, kao Fox u WSJT-X-u. Uključuje se s <strong>Dodaci ›
 FT8/FT4 › Multi Answer</strong> ili <strong>☰ › Automation › Multi
 Answer</strong>; opcije su u <strong>Opcije za Multi
 Answer…</strong>.</p>
-<h2 id="red-cekanja"><a name="red-cekanja"></a><span class="header-section-number">11.1</span> Red
+<h2 id="red-cekanja"><a name="red-cekanja"></a><span class="header-section-number">12.1</span> Red
 čekanja</h2>
 <p>Stanice koje vas zovu ulaze u red, poredan ovako:</p>
 <ol style="list-style-type: decimal">
@@ -1618,7 +1708,7 @@ najjače ili redoslijed dolaska.</li>
 Ctrl+klik = ukloni. Ako kliknete stanicu koja vas nije zvala, QSO
 počinje od Tx1.</p>
 <h2 id="istodobni-utori-i-slozene-poruke"><a name="istodobni-utori-i-slozene-poruke"></a><span
-class="header-section-number">11.2</span> Istodobni utori i složene
+class="header-section-number">12.2</span> Istodobni utori i složene
 poruke</h2>
 <ul>
 <li>S više utora signali se zbrajaju na razmaku od 60 Hz, kao kod Foxa.
@@ -1632,7 +1722,7 @@ pozivnim znakovima.</li>
 <li>Oznake utora i reda vidljive su na spektru.</li>
 </ul>
 <h2 id="ogranicenja-i-otkljucavanje"><a name="ogranicenja-i-otkljucavanje"></a><span
-class="header-section-number">11.3</span> Ograničenja i
+class="header-section-number">12.3</span> Ograničenja i
 otključavanje</h2>
 <p>Bez otključavanja više utora dopušteno je samo na HF-u, dalje od 4
 kHz od standardnih frekvencija. Na VHF-u (≥ 50 MHz), blizu standardnih
@@ -1640,7 +1730,7 @@ frekvencija i s FT8 Activity postoji <strong>1 utor</strong>. Okvir
 <strong>Otključaj</strong> (kao u MSHV-IC8TEM) uklanja ta ograničenja:
 koristite ga razborito.</p>
 <h2 id="kasna-faza-i-multi-answer"><a name="kasna-faza-i-multi-answer"></a><span
-class="header-section-number">11.4</span> Kasna faza i Multi Answer</h2>
+class="header-section-number">12.4</span> Kasna faza i Multi Answer</h2>
 <ul>
 <li>Na poziv koji kasna faza pronađe unutar 3 s, uz prazan red, odgovara
 se odmah u istom razdoblju.</li>
@@ -1649,7 +1739,7 @@ red</strong> za sljedeće razdoblje.</li>
 <li>Multi Answer se zaustavlja samo sa Zaustavi TX, čuvarom ili greškom.
 Svaki izbor je u dnevniku (redovi <code>MULTI ANSWER</code>).</li>
 </ul>
-<h1 id="lov-wp"><a name="lov-wp"></a><span class="header-section-number">12</span> Lov
+<h1 id="lov-wp"><a name="lov-wp"></a><span class="header-section-number">13</span> Lov
 W&amp;P+</h1>
 <p><strong>Lov W&amp;P+</strong> (iz grana WSJT-Z-a) traži zanimljive
 stanice i sam ih zove. Uključuje se gumbom <strong>Lov W&amp;P+</strong>
@@ -1671,7 +1761,7 @@ slušanje bez TX-a, brzi RR73, zaustavljanje pri neaktivnosti.</li>
 jednog isključuje drugi. I FT8 Activity isključuje Lov. Svaki izbor je u
 dnevniku (redovi <code>CACCIA</code>).</p>
 <h1 id="ft8-activity-srijedom"><a name="ft8-activity-srijedom"></a><span
-class="header-section-number">13</span> FT8 Activity srijedom</h1>
+class="header-section-number">14</span> FT8 Activity srijedom</h1>
 <p>Za večer <strong>ft8activity.it</strong>: <strong>Dodaci › FT8/FT4 ›
 FT8 Activity srijedom</strong>.</p>
 <ul>
@@ -1701,9 +1791,9 @@ lokator dolazi iz usporedbe izvora, ovim redom: dekodiranja, ON4KST chat
 precizirati lokator od 6 znakova unutar istog kvadrata. Usporedba je u
 detaljnom dnevniku (redovi «FT8 Activity, locatore»).</li>
 </ul>
-<h1 id="meteor-scatter"><a name="meteor-scatter"></a><span class="header-section-number">14</span>
+<h1 id="meteor-scatter"><a name="meteor-scatter"></a><span class="header-section-number">15</span>
 Meteor scatter</h1>
-<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">14.1</span>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">15.1</span>
 MSK144</h2>
 <ul>
 <li><strong>T/R razdoblje po opsegu</strong>: 30 s na 2 m, 15 s na 6 i 4
@@ -1727,7 +1817,7 @@ impulse bez diranja pingova.</li>
 <li>U MS vrstama rada <strong>AGC mora biti isključen</strong>: NBMODES
 pita skočnim prozorom i isključuje ga preko CAT-a kad može.</li>
 </ul>
-<h2 id="ms-prikaz"><a name="ms-prikaz"></a><span class="header-section-number">14.2</span> MS
+<h2 id="ms-prikaz"><a name="ms-prikaz"></a><span class="header-section-number">15.2</span> MS
 prikaz</h2>
 <p>U meteor scatter vrstama rada otvara se <strong>MS prikaz</strong>
 (umjesto Fast Grapha iz WSJT-X-a):</p>
@@ -1750,24 +1840,24 @@ dekodiranje, uz djelić CPU-a.</li>
 <p>Od inačice 1.11.0 prozor MS prikaza je za trećinu manji, s tekstom
 iste veličine.</p>
 <h2 id="fsk441-jtms-iscat-jt6m-fsk315-i-mskms"><a name="fsk441-jtms-iscat-jt6m-fsk315-i-mskms"></a><span
-class="header-section-number">14.3</span> FSK441, JTMS, ISCAT, JT6M,
+class="header-section-number">15.3</span> FSK441, JTMS, ISCAT, JT6M,
 FSK315 i MSKMS</h2>
 <p>Ove vrste rada koriste <strong>dekodere i generatore MSHV-a</strong>
 unutar NBMODES-a, u prijamu i odašiljanju. Vrsta rada se bira u MS
 prikazu. Redovi idu u Aktivnost na opsegu i ALL.TXT s nazivom vrste
 rada. Dekoder MSHV-a već prikazuje sve pingove.</p>
-<h2 id="vruce-tocke"><a name="vruce-tocke"></a><span class="header-section-number">14.4</span>
+<h2 id="vruce-tocke"><a name="vruce-tocke"></a><span class="header-section-number">15.4</span>
 Vruće točke</h2>
 <p>Na redovima MS vrsta rada pojavljuju se <strong>kutovi vrućih
 točaka</strong> A i B (izravni azimut ± δ, tablica AMS), kao u
 MSHV-u.</p>
 <h2 id="makroi-kao-u-mshv-u-1"><a name="makroi-kao-u-mshv-u-1"></a><span
-class="header-section-number">14.5</span> Makroi kao u MSHV-u</h2>
+class="header-section-number">15.5</span> Makroi kao u MSHV-u</h2>
 <p>Makroi Tx1–Tx7 kao u MSHV-u (i za MSK144, FT8, FT4, Q65 i JT65)
 nalaze se na kartici <strong>Tx makroi</strong> u Postavkama; <strong>☰
 › Alati › MS macros (as MSHV)…</strong> (MS makroi kao u MSHV-u) otvara
 tu karticu. Zadani makroi daju iste poruke kao prije.</p>
-<h1 id="eme"><a name="eme"></a><span class="header-section-number">15</span> EME</h1>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">16</span> EME</h1>
 <ul>
 <li><strong>Q65 Pile-up</strong> (<em>Dekodiranje › Q65 Pile-up (EME
 DXpedicija)</em>): popis pozivatelja u kartici Q65, klik = pozovi, # =
@@ -1782,10 +1872,10 @@ pregledniku (Edge). Ako Edge ili WebView2 imaju problema, upotrijebite
 po opsegu, koristi se u izračunu Dgrd.</li>
 </ul>
 <h1 id="vhf-tropo-zrakoplovi-chat-i-rotator"><a name="vhf-tropo-zrakoplovi-chat-i-rotator"></a><span
-class="header-section-number">16</span> VHF: tropo, zrakoplovi, chat i
+class="header-section-number">17</span> VHF: tropo, zrakoplovi, chat i
 rotator</h1>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
-class="header-section-number">16.1</span> Aircraft scatter</h2>
+class="header-section-number">17.1</span> Aircraft scatter</h2>
 <p><strong>Dodaci › Aircraft scatter</strong>: od 144 MHz naviše, s
 lokatorom DX-a, NBMODES čita položaje zrakoplova (adsb.fi, rezervno
 OpenSky) i upozorava vas kad zrakoplov prijeđe zajednički volumen.
@@ -1795,7 +1885,7 @@ horizonta i one s prevelikim kutom dolaska; prozore možete poslati DX-u
 preko KST-a. Prozor <strong>☰ › Alati › Aircraft data (exchange with
 the services)…</strong> (podaci o zrakoplovima, razmjena sa servisima)
 prikazuje svaku razmjenu s adsb.fi, VHF e Superiori i OpenSky.</p>
-<h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">16.2</span> KST
+<h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">17.2</span> KST
 chat</h2>
 <p><strong>Dodaci › Chat &amp; Cluster › KST chat…</strong>: ON4KST
 klijent u tri okna (poruke, stanice, pisanje), s udaljenošću i azimutom
@@ -1803,7 +1893,7 @@ svake stanice, točkom zrakoplova (ljubičasta = sada, crvena = unutar 3
 minute) i zelenim kvadratom ako je stanica potvrđena na PSK Reporteru.
 Lozinka ostaje samo u Windowsovom spremištu ključeva. Na 160/80 m
 koristi sobu Low Band.</p>
-<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">16.3</span> DX
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">17.3</span> DX
 cluster</h2>
 <p><strong>Dodaci › Chat &amp; Cluster › DX cluster…</strong>: prozor s
 filtrima opsega i vrsta rada; klik = QSY i DX poziv, dvostruki klik =
@@ -1816,7 +1906,7 @@ vašim pozivnim znakom i «-7». Tko vas spotira odmah se podcrtava žuto,
 na 30 minuta; lokator od 6 znakova koji prijavi spoter ispravlja
 CALL3.TXT. Spajanje se čeka do 60 s, novi pokušaji od 60 s naviše.</p>
 <h2 id="tko-me-cuje-i-tropoes-upozorenje"><a name="tko-me-cuje-i-tropoes-upozorenje"></a><span
-class="header-section-number">16.4</span> Tko me čuje i tropo/Es
+class="header-section-number">17.4</span> Tko me čuje i tropo/Es
 upozorenje</h2>
 <ul>
 <li><strong>Dodaci › Prozori › Tko me čuje (PSK Reporter)…</strong>:
@@ -1826,7 +1916,7 @@ udaljenosti veće od 800 km na 2 m ili veće od 1500 km na 6 m, NBMODES
 vas upozorava sa smjerom i stanicama. Koristi samo vaša dekodiranja, bez
 mreže.</li>
 </ul>
-<h2 id="rotator"><a name="rotator"></a><span class="header-section-number">16.5</span>
+<h2 id="rotator"><a name="rotator"></a><span class="header-section-number">17.5</span>
 Rotator</h2>
 <p><strong>Alati › Rotator (rotctld)…</strong>: s Hamlibovim rotctld
 poslužiteljem dvostruki klik na dekodiranje okreće antenu prema DX-u;
@@ -1837,7 +1927,7 @@ PstRotator preko UDP-a (priključak 12040).</p>
 zaustavi, prema DX-u, dugi put) i mjerač snage uređaja. U meteor scatter
 vrstama rada rotator može usmjeriti antenu na vruće točke A/B.</p>
 <h1 id="sateliti-i-crossband"><a name="sateliti-i-crossband"></a><span
-class="header-section-number">17</span> Sateliti i crossband</h1>
+class="header-section-number">18</span> Sateliti i crossband</h1>
 <p><strong>Alati › Crossband RX/TX (sateliti, split)…</strong> služi za
 prijam i odašiljanje na različitim opsezima:</p>
 <ul>
@@ -1865,9 +1955,9 @@ FREQ_RX/BAND_RX, PROP_MODE SAT i SAT_NAME.</li>
 <p><strong>RX korekcija</strong> kompenzira drift LNB-a za QO-100:
 podesite je dok beacon ne padne tamo gdje treba.</p>
 <h1 id="sdr-i-sirokopojasno-slusanje"><a name="sdr-i-sirokopojasno-slusanje"></a><span
-class="header-section-number">18</span> SDR i širokopojasno
+class="header-section-number">19</span> SDR i širokopojasno
 slušanje</h1>
-<h2 id="sdr-izvori"><a name="sdr-izvori"></a><span class="header-section-number">18.1</span> SDR
+<h2 id="sdr-izvori"><a name="sdr-izvori"></a><span class="header-section-number">19.1</span> SDR
 izvori</h2>
 <p><strong>Datoteka › SDR izvor za prijam…</strong> spaja SDR umjesto
 zvuka uređaja (ili uz njega):</p>
@@ -1891,13 +1981,13 @@ prijam;</li>
 <p>SDR-ovima kojima NBMODES ne upravlja izravno upravlja se preko
 SDRangela.</p>
 <h3 id="dvostruko-slusanje"><a name="dvostruko-slusanje"></a><span
-class="header-section-number">18.1.1</span> Dvostruko slušanje</h3>
+class="header-section-number">19.1.1</span> Dvostruko slušanje</h3>
 <p>Iz istog I/Q toka NBMODES može slušati <strong>dvije frekvencije
 zajedno</strong> (na primjer MSK144 na 144,360 i FSK441 na 144,370), s
 dva dekodera i dva MS prikaza. Odašiljanje je i dalje jedno, s
 uređaja.</p>
 <h2 id="sirokopojasno-hf-slusanje"><a name="sirokopojasno-hf-slusanje"></a><span
-class="header-section-number">18.2</span> Širokopojasno HF slušanje</h2>
+class="header-section-number">19.2</span> Širokopojasno HF slušanje</h2>
 <p><strong>Alati › Širokopojasno HF slušanje (SDR)…</strong> dekodira
 mnogo kanala zajedno da bi pronašao gdje rade DXpedicije:</p>
 <ul>
@@ -1921,7 +2011,7 @@ najviše oko <strong>8 FT8 ili FT4 kanala, ili 4 FT2, ili 4
 FT8+FT4</strong>. Na novom računalu: do 20 FT8 ili FT4 kanala. Ako
 računalo ne stiže, redak stanja kaže «N preskočenih razdoblja».</p>
 <h1 id="dnevnik-i-mrezne-usluge"><a name="dnevnik-i-mrezne-usluge"></a><span
-class="header-section-number">19</span> Dnevnik i mrežne usluge</h1>
+class="header-section-number">20</span> Dnevnik i mrežne usluge</h1>
 <ul>
 <li><strong>ADIF dnevnik</strong>: kao u WSJT-X-u. «Već odrađeno» se
 čita izravno iz ADIF dnevnika.</li>
@@ -1949,10 +2039,10 @@ različit od CALL3 barem 3 razdoblja u 2 različite minute, NBMODES ga
 ažurira. Mala mreža uči iz stvarnih ishoda i može postati samo
 stroža.</li>
 </ul>
-<h1 id="alati-za-provjeru"><a name="alati-za-provjeru"></a><span class="header-section-number">20</span>
+<h1 id="alati-za-provjeru"><a name="alati-za-provjeru"></a><span class="header-section-number">21</span>
 Alati za provjeru</h1>
 <h2 id="detaljan-dnevnik"><a name="detaljan-dnevnik"></a><span
-class="header-section-number">20.1</span> Detaljan dnevnik</h2>
+class="header-section-number">21.1</span> Detaljan dnevnik</h2>
 <p>Svaka testna inačica zapisuje detaljan dnevnik
 <code>NBMODES-verbose.log</code> u mapu podataka
 (<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>), s vremenima u
@@ -1964,12 +2054,12 @@ treba poslati kad nešto pođe po zlu.</p>
 po danu; od inačice 1.11.0 datoteke starije od <strong>Zadrži u
 arhivi</strong> (zadano 30 dana) same se brišu. Trenutna datoteka se
 nikad ne briše.</p>
-<h2 id="prijavi-problem"><a name="prijavi-problem"></a><span class="header-section-number">20.2</span>
+<h2 id="prijavi-problem"><a name="prijavi-problem"></a><span class="header-section-number">21.2</span>
 Prijavi problem</h2>
 <p><strong>Pomoć › Prijavi problem…</strong> priprema zip s detaljnim
 dnevnikom, ALL.TXT-om i snimkama zaslona, za slanje IC8TEM-u.</p>
 <h2 id="kad-nbmodes-ne-odgovara"><a name="kad-nbmodes-ne-odgovara"></a><span
-class="header-section-number">20.3</span> Kad NBMODES ne odgovara</h2>
+class="header-section-number">21.3</span> Kad NBMODES ne odgovara</h2>
 <p>Od inačice 1.11.0 NBMODES nadzire vlastiti prozor. Ako ostane
 zamrznut <strong>60 sekundi</strong> (dulje odmah nakon pokretanja, s
 otvorenim dijaloškim prozorom ili tijekom dugih radnji), sam priprema
@@ -1980,14 +2070,14 @@ paket, koji šaljete IC8TEM-u uz nekoliko riječi o tome što ste radili.
 Odaberite <strong>Wait</strong> (čekaj; ako se NBMODES oporavi, prozor
 sam nestaje) ili <strong>Zatvori</strong> (NBMODES se odmah zatvara).
 NBMODES se nikad ne zatvara sam.</p>
-<h2 id="resursi"><a name="resursi"></a><span class="header-section-number">20.4</span>
+<h2 id="resursi"><a name="resursi"></a><span class="header-section-number">21.4</span>
 Resursi</h2>
 <p><strong>Pomoć › Resursi (RAM i CPU)…</strong> prikazuje RAM i CPU
 svakog procesa kao postotak računala. Iznad 30% (prosjek 60 s) počinje
 upozorenje. Ista mjerenja su u dnevniku (redovi <code>RISORSE</code>)
 svakih 5 minuta.</p>
 <h2 id="automatska-azuriranja"><a name="automatska-azuriranja"></a><span
-class="header-section-number">20.5</span> Automatska ažuriranja</h2>
+class="header-section-number">21.5</span> Automatska ažuriranja</h2>
 <p><strong>Pomoć › Automatska ažuriranja…</strong>: NBMODES provjerava
 GitHub oko 90 sekundi nakon pokretanja, <strong>najviše jednom
 dnevno</strong> (ako je zadnja provjera bila prije manje od 20 sati, ne
@@ -2008,12 +2098,12 @@ Nikad ne prekida odašiljanje. GitHub token nije potreban. S inačice
 then ask before installing</strong> (sam provjeri, preuzmi i potvrdi,
 zatim pitaj prije instalacije) i zadano je uključena.</p>
 <h2 id="spremljene-datoteke"><a name="spremljene-datoteke"></a><span
-class="header-section-number">20.6</span> Spremljene datoteke</h2>
+class="header-section-number">21.6</span> Spremljene datoteke</h2>
 <p>«Ukloni spremljene datoteke nakon 30 dana» i «Čuvaj spremljene WAV
 datoteke» brišu samo datoteke s nazivima koje im daje program, nikad
 druge datoteke u mapi.</p>
 <h2 id="usporedni-test-ft8-dekodera"><a name="usporedni-test-ft8-dekodera"></a><span
-class="header-section-number">20.7</span> Usporedni test FT8
+class="header-section-number">21.7</span> Usporedni test FT8
 dekodera</h2>
 <p><strong>Pogled › Usporedni test FT8 dekodera…</strong> prikazuje, za
 svako FT8 razdoblje, odakle dolazi svako dekodiranje:</p>
@@ -2070,13 +2160,13 @@ datoteku <strong>NBMODES-decoder-benchmark.csv</strong> (pokraj ALL.TXT,
 otvara se Excelom ili LibreOfficeom) i u detaljan dnevnik (redovi
 <code>BENCHMARK DECODER</code>). Dekodiranja kasne faze ovdje se ne
 broje: imaju svoje redove <code>FASE TARDIVA</code>.</p>
-<h2 id="jtdx-paralelno"><a name="jtdx-paralelno"></a><span class="header-section-number">20.8</span>
+<h2 id="jtdx-paralelno"><a name="jtdx-paralelno"></a><span class="header-section-number">21.8</span>
 JTDX paralelno</h2>
 <p><strong>Alati › Testovi i usporedbe › JTDX paralelno
 (usporedba)</strong>: otvara JTDX bez CAT-a i PTT-a na istom zvuku i
 uspoređuje dekodiranja razdoblje po razdoblje. Pri zatvaranju sve se
 vraća kao prije.</p>
-<h1 id="cesti-problemi"><a name="cesti-problemi"></a><span class="header-section-number">21</span>
+<h1 id="cesti-problemi"><a name="cesti-problemi"></a><span class="header-section-number">22</span>
 Česti problemi</h1>
 <table>
 <colgroup>
@@ -2149,7 +2239,7 @@ problem…</em> i pošaljite zip</td>
 </tr>
 </tbody>
 </table>
-<h1 id="korisni-precaci"><a name="korisni-precaci"></a><span class="header-section-number">22</span>
+<h1 id="korisni-precaci"><a name="korisni-precaci"></a><span class="header-section-number">23</span>
 Korisni prečaci</h1>
 <table>
 <thead>
@@ -2191,7 +2281,7 @@ Korisni prečaci</h1>
 </table>
 <p>Potpun popis je u <strong>Pomoć › Prečaci na tipkovnici</strong> i
 <strong>Pomoć › Posebne naredbe miša</strong>.</p>
-<h1 id="zahvale"><a name="zahvale"></a><span class="header-section-number">23</span>
+<h1 id="zahvale"><a name="zahvale"></a><span class="header-section-number">24</span>
 Zahvale</h1>
 <p>NBMODES-IC8TEM je slobodan softver (GPL-3.0) autora
 <strong>IC8TEM</strong>, zasnovan na:</p>
@@ -2220,7 +2310,7 @@ Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
 Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ ·
 Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY ·
 Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide,
-IZ8ESX</li>
+IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX</li>
 </ul>
 <p>i svim radioamaterima koji isprobavaju testne inačice i šalju svoje
 dnevnike.</p>

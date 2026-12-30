@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Lietotāja rokasgrāmata"
-subtitle: "Versija 1.11.0 · 2026. gada decembris"
+subtitle: "Versija 1.18.0 · 2026. gada decembris"
 lang: lv
 toc-title: "Saturs"
 ---
@@ -25,6 +25,47 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 Šī rokasgrāmata atveras arī programmā: **Palīdzība › NBMODES rokasgrāmata…** parāda logu ar noklikšķināmu saturu, meklēšanu (Ctrl+F) un pogu **Atvērt PDF** drukāšanai.
 
 > **Par nosaukumiem.** Šajā rokasgrāmatā komandas ir rakstītas tā, kā tās izskatās latviski: *Izvēlne › Apakšizvēlne › Vienums*. Citā valodā nosaukumi mainās, bet atrašanās vieta paliek tā pati. Kopš versijas 1.11.0 katrā skatā ir viena izvēlne, **☰** (arī **Ctrl+Shift+M**): *Fails › …* nozīmē *☰ › Fails › …*.
+
+# Kas jauns versijā 1.18.0
+
+## QSO un dekodēšana
+
+- **Multi Answer, TX, kas palika izslēgts** (IZ0BTV, Simone): trīs gadījumos NBMODES tagad pats atgriežas pie CQ. Žurnāls pieraksta, kāpēc TX izslēdzās.
+- **Multi Answer ar vairākiem slotiem** (IW0QOX, Andrea): stacijas, kas QSO jau pabeigušas, saņem 73, nevis vēl vienu RR73.
+- **Apšaubāms lokators:** FT8 un FT4 režīmā zīme «⚠» parāda lokatoru, kas ir tālu no izsaukuma signāla valsts. Rinda paliek, bet netiek skaitīta kā jauns kvadrāts.
+- **MSK144:** vēl viens mēģinājums pingos, kuros signāla fāze nobīdās. Tas papildina līdzšinējo dekoderi, to nemainot.
+- **FT8, mazāk nepareizu raportu:** pazuduši tie, ko dekoderis pārnesa no iepriekšējā perioda.
+- **Hound brīdinājums:** ziņojums pasaka, ja Hound vai SuperHound ir ieslēgts parastajā FT8 izsaukuma frekvencē.
+
+## Logi
+
+- **Logi pielāgojas labāk:** vienāds izmērs vienmēr dod vienādu izskatu, un pogas sašaurinās, nevis iziet ārpus malas.
+- **Tās pašas komandas katrā skatā.** Viena režīma komandas redzamas tikai tajā režīmā.
+- **QSO un kvadrātu skaitītājs** izmantotajam režīmam.
+- **Žurnāla logs sakārtots pēc datuma un laika** (IC8FAX).
+
+## Radio un SDR
+
+- **Klikšķis uz režīma** (IK0NHT, Pierluigi): atgriež radio datu režīmā, ja cita programma to atstājusi LSB vai CW.
+- **IC-7610 kā SDR** (IK0XBX): viens vienīgs ieraksts, «IC-7610 (automātiski)», pats atrod pareizo ceļu.
+- **KiwiSDR un tīkla SDR:** ielīmē tīmekļa lapas adresi; nesen lietotie un iecienītie uztvērēji tiek saglabāti.
+- **MAP65 un QMAP ar vairāk uztvērējiem:** RTL-SDR, Airspy, HackRF, SoapySDR un HPSDR, arī ar divām antenām. Linrad darbojas kā līdz šim. Tie seko radio pat tad, ja SDR ir pie tā IF izejas.
+- **Platjosla cilnēs** (IK0NHT): HF un 50 MHz, VHF ar transverteri, MAP65 un QMAP, katrai savi kanāli.
+- **MSKMAP, eksperimentāla:** atsevišķa programma, kas dekodē MSK144 visā SDR platumā.
+- **Profili** (DK5EW): izsaukuma signāls un lokators jau ir aizpildīti, un poga izveido profilu citam radio.
+
+## Tīkls un žurnāls
+
+- **N6NU LiveCQ:** vari sūtīt savus dekodējumus un lasīt citu. Pēc noklusējuma izslēgts.
+- **DX cluster** (IC8FAX): fonta izvēle, iestatījumi tajā pašā logā, automātisks katra QSO spots (pēc noklusējuma izslēgts).
+- **LoTW** (DD0VF, Steffen): beigu datums pēc tavas izvēles, un opcijas atveras arī no Filtriem.
+- **QRZ un Club Log** (IU8MHG, Gianni): kopā ar atslēgu nokopētās atstarpes tiek noņemtas, un atslēgu var ievadīt no jauna no izvēlnes.
+
+## Vieglāk
+
+- CALL3.TXT ikstundas saglabāšana no apmēram 3,5 sekundēm samazinās līdz 0,3. Komandu panelis vairs netiek mērīts no jauna katrā TX sākumā un beigās. Ārpus FT8 un FT4 tiek atbrīvoti apmēram 50 MB.
+
+Šīs funkcijas ir pārbaudītas datorā, vēl ne ēterā. Ja tās lieto, pastāsti mums, kā gāja.
 
 # Kas jauns versijā 1.11.0
 

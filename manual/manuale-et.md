@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kasutusjuhend"
-subtitle: "Versioon 1.11.0 · detsember 2026"
+subtitle: "Versioon 1.18.0 · detsember 2026"
 lang: et
 toc-title: "Sisukord"
 ---
@@ -25,6 +25,47 @@ Lühidalt saad WSJT-X-iga võrreldes:
 See juhend avaneb ka programmis: **Abi › NBMODES-i juhend…** näitab akent klõpsatava sisukorra, otsingu (Ctrl+F) ja printimiseks mõeldud nupuga **Ava PDF**.
 
 > **Nimedest.** Selles juhendis on käsud kirjutatud nii, nagu need eesti keeles paistavad: *Menüü › Alammenüü › Kirje*. Teises keeles nimed muutuvad, aga asukoht jääb samaks. Alates versioonist 1.11.0 on igas vaates üks menüü, **☰** (ka **Ctrl+Shift+M**): *Fail › …* tähendab *☰ › Fail › …*.
+
+# Mis on uut versioonis 1.18.0
+
+## QSO-d ja dekodeerimine
+
+- **Multi Answer, TX, mis jäi välja** (IZ0BTV, Simone): kolmel juhul naaseb NBMODES nüüd ise CQ juurde. Logi kirjutab, miks TX välja läks.
+- **Multi Answer mitme pesaga** (IW0QOX, Andrea): jaamad, kes on QSO juba lõpetanud, saavad 73, mitte uue RR73.
+- **Kahtlane lokaator:** FT8-s ja FT4-s näitab märk «⚠» lokaatorit, mis on kutsungi riigist kaugel. Rida jääb alles, kuid ei loe uue ruuduna.
+- **MSK144:** veel üks katse pingidel, kus signaali faas nihkub. See lisandub senisele dekoodrile seda muutmata.
+- **FT8, vähem valesid raporteid:** kadunud on need, mille dekooder kandis üle eelmisest perioodist.
+- **Houndi hoiatus:** teade ütleb, kui Hound või SuperHound on sees FT8 tavalisel väljakutsesagedusel.
+
+## Aknad
+
+- **Aknad kohanduvad paremini:** sama suurus annab alati sama välimuse ja nupud tõmbuvad kitsamaks, mitte ei lähe üle serva.
+- **Samad käsud igas vaates.** Ühe režiimi käsud on näha ainult selles režiimis.
+- **QSO-de ja ruutude loendur** kasutatava režiimi jaoks.
+- **Logi aken on järjestatud kuupäeva ja kellaaja järgi** (IC8FAX).
+
+## Raadio ja SDR
+
+- **Klõps režiimil** (IK0NHT, Pierluigi): viib raadio tagasi andmerežiimi, kui mõni muu programm jättis selle LSB või CW peale.
+- **IC-7610 SDR-ina** (IK0XBX): üksainus valik, «IC-7610 (automaatne)», leiab õige tee ise.
+- **KiwiSDR ja võrgu-SDR-id:** kleebi veebilehe aadress; hiljutised ja lemmikvastuvõtjad jäetakse meelde.
+- **MAP65 ja QMAP rohkemate vastuvõtjatega:** RTL-SDR, Airspy, HackRF, SoapySDR ja HPSDR, ka kahe antenniga. Linrad töötab nagu varem. Need järgivad raadiot ka siis, kui SDR on raadio IF-väljundis.
+- **Lairiba vahekaartidel** (IK0NHT): HF ja 50 MHz, VHF transverteriga, MAP65 ja QMAP, igaüks oma kanalitega.
+- **MSKMAP, katseline:** eraldi programm, mis dekodeerib MSK144 kogu SDR-i laiuses.
+- **Profiilid** (DK5EW): kutsung ja lokaator on juba täidetud ning nupp teeb profiili teise raadio jaoks.
+
+## Võrk ja logi
+
+- **N6NU LiveCQ:** saad saata oma dekodeeringuid ja lugeda teiste omi. Vaikimisi väljas.
+- **DX cluster** (IC8FAX): kirjatüübi valik, seaded samas aknas, iga QSO automaatne spott (vaikimisi väljas).
+- **LoTW** (DD0VF, Steffen): lõppkuupäev sinu valikul ja suvandid avanevad ka Filtritest.
+- **QRZ ja Club Log** (IU8MHG, Gianni): võtmega kaasa kopeeritud tühikud eemaldatakse ja võtme saab menüüst uuesti sisestada.
+
+## Kergem
+
+- CALL3.TXT iga tunni salvestamine kestab nüüd umbes 3,5 sekundi asemel 0,3 sekundit. Käsupaneeli ei mõõdeta enam iga TX alguses ja lõpus uuesti. Väljaspool FT8 ja FT4 vabaneb umbes 50 MB.
+
+Neid funktsioone on katsetatud arvutis, mitte veel eetris. Kui sa neid kasutad, anna meile teada, kuidas läks.
 
 # Mis on uut versioonis 1.11.0
 

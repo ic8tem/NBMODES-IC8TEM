@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manual d'usuari"
-subtitle: "Versió 1.11.0 · desembre de 2026"
+subtitle: "Versió 1.18.0 · desembre de 2026"
 lang: ca
 toc-title: "Índex"
 ---
@@ -25,6 +25,47 @@ En resum, respecte de WSJT-X tens:
 Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…** mostra una finestra amb índex clicable, cerca (Ctrl+F) i el botó **Obre el PDF** per imprimir-lo.
 
 > **Sobre els noms.** En aquest manual les ordres s'escriuen tal com apareixen en català: *Menú › Submenú › Element*. En una altra llengua els noms canvien, però la posició és la mateixa. Des de la 1.11.0 hi ha un sol menú, **☰**, a totes les vistes (també **Ctrl+Maj+M**): *Fitxer › …* vol dir *☰ › Fitxer › …*.
+
+# Novetats de la 1.18.0
+
+## QSO i descodificació
+
+- **Multi Answer, TX que es quedava apagada** (IZ0BTV, Simone): en tres casos ara NBMODES torna tot sol al CQ. El registre diu per què s'ha apagat la TX.
+- **Multi Answer amb diversos slots** (IW0QOX, Andrea): les estacions que ja han tancat el QSO reben 73, no un altre RR73.
+- **Locator dubtós:** en FT8 i FT4 una marca «⚠» assenyala un locator lluny del país de l'indicatiu. La línia es manté, però no compta com a quadrícula nova.
+- **MSK144:** un intent més en els pings en què la fase del senyal es desplaça. S'afegeix al descodificador anterior sense canviar-lo.
+- **FT8, menys reportaments erronis:** han desaparegut els que el descodificador arrossegava del període anterior.
+- **Avís Hound:** un missatge t'avisa si Hound o SuperHound està activat a la freqüència de crida normal de FT8.
+
+## Finestres
+
+- **Finestres que s'adapten millor:** amb la mateixa mida l'aspecte és sempre el mateix, i els botons s'estrenyen en lloc de sortir de la vora.
+- **Les mateixes ordres a totes les vistes.** Les d'un sol mode només es veuen en aquell mode.
+- **Comptador de QSO i quadrícules** per al mode en ús.
+- **Finestra Log ordenada per data i hora** (IC8FAX).
+
+## Ràdio i SDR
+
+- **Clic al mode** (IK0NHT, Pierluigi): torna la ràdio al mode de dades si un altre programa l'ha deixada en LSB o CW.
+- **IC-7610 com a SDR** (IK0XBX): una sola entrada, «IC-7610 (automàtic)», troba sola el camí correcte.
+- **KiwiSDR i SDR en xarxa:** enganxa l'adreça de la pàgina web; es conserven els últims receptors usats i els preferits.
+- **MAP65 i QMAP amb més receptors:** RTL-SDR, Airspy, HackRF, SoapySDR i HPSDR, també amb dues antenes. Linrad funciona com abans. Segueixen la ràdio fins i tot amb l'SDR a la seva sortida de FI.
+- **Banda ampla en pestanyes** (IK0NHT): HF i 50 MHz, VHF amb transverter, MAP65 i QMAP, cadascun amb els seus canals.
+- **MSKMAP, experimental:** un programa a part que descodifica MSK144 en tota l'amplada de l'SDR.
+- **Perfils** (DK5EW): l'indicatiu i el locator ja vénen omplerts, i un botó crea el perfil per a una altra ràdio.
+
+## Xarxa i log
+
+- **LiveCQ de N6NU:** pots enviar les teves descodificacions i llegir les dels altres. Desactivat per defecte.
+- **DX cluster** (IC8FAX): tipus de lletra a triar, configuració a la mateixa finestra, spot automàtic de cada QSO (desactivat per defecte).
+- **LoTW** (DD0VF, Steffen): una data final a triar, i les opcions també s'obren des dels Filtres.
+- **QRZ i Club Log** (IU8MHG, Gianni): s'eliminen els espais copiats amb la clau, i la clau es pot tornar a escriure des del menú.
+
+## Més lleuger
+
+- El desament de CALL3.TXT cada hora passa d'uns 3,5 a 0,3 segons. El tauler d'ordres ja no es torna a mesurar a cada inici i final de TX. Fora de FT8 i FT4 s'alliberen uns 50 MB.
+
+Aquestes funcions s'han provat en un PC, encara no en l'aire. Si les fas servir, explica'ns com ha anat.
 
 # Novetats de la 1.11.0
 

@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manual do usuário"
-subtitle: "Versão 1.11.0 · dezembro de 2026"
+subtitle: "Versão 1.18.0 · dezembro de 2026"
 lang: pt-BR
 toc-title: "Índice"
 ---
@@ -25,6 +25,47 @@ Em resumo, em relação ao WSJT-X você tem:
 Este manual também se abre dentro do programa: **Ajuda › Manual do NBMODES…** mostra uma janela com índice clicável, pesquisa (Ctrl+F) e o botão **Abrir o PDF** para o imprimir.
 
 > **Sobre os nomes.** Neste manual os comandos estão escritos como aparecem em português: *Menu › Submenu › Item*. Noutra língua os nomes mudam, mas a posição é a mesma. Desde a 1.11.0 há um único menu, **☰**, em todas as visões (também **Ctrl+Shift+M**): *Arquivo › …* quer dizer *☰ › Arquivo › …*.
+
+# Novidades da 1.18.0
+
+## QSO e decodificação
+
+- **Multi Answer, TX que ficava desligada** (IZ0BTV, Simone): em três casos o NBMODES agora volta sozinho ao CQ. O log diz por que a TX desligou.
+- **Multi Answer com vários slots** (IW0QOX, Andrea): as estações que já fecharam o QSO recebem 73, não outro RR73.
+- **Locator duvidoso:** em FT8 e FT4 uma marca «⚠» indica um locator longe do país do indicativo. A linha permanece, mas não conta como quadrícula nova.
+- **MSK144:** mais uma tentativa nos pings em que a fase do sinal se desloca. Ela se soma ao decodificador anterior sem alterá-lo.
+- **FT8, menos reportes errados:** sumiram os que o decodificador trazia do período anterior.
+- **Aviso Hound:** uma mensagem avisa se o Hound ou o SuperHound está ligado na frequência de chamada normal de FT8.
+
+## Janelas
+
+- **Janelas que se adaptam melhor:** no mesmo tamanho o visual é sempre o mesmo, e os botões encolhem em vez de passar da borda.
+- **Os mesmos comandos em todas as visualizações.** Os de um só modo aparecem apenas nesse modo.
+- **Contador de QSOs e quadrículas** para o modo em uso.
+- **Janela Log ordenada por data e hora** (IC8FAX).
+
+## Rádio e SDR
+
+- **Clique no modo** (IK0NHT, Pierluigi): devolve o rádio ao modo de dados se outro programa o deixou em LSB ou CW.
+- **IC-7610 como SDR** (IK0XBX): uma única entrada, «IC-7610 (automático)», encontra sozinha o caminho certo.
+- **KiwiSDR e SDR em rede:** cole o endereço da página web; os últimos receptores usados e os favoritos ficam guardados.
+- **MAP65 e QMAP com mais receptores:** RTL-SDR, Airspy, HackRF, SoapySDR e HPSDR, também com duas antenas. O Linrad funciona como antes. Eles seguem o rádio mesmo com o SDR na saída de FI dele.
+- **Banda larga em abas** (IK0NHT): HF e 50 MHz, VHF com transverter, MAP65 e QMAP, cada um com seus canais.
+- **MSKMAP, experimental:** um programa à parte que decodifica MSK144 em toda a largura do SDR.
+- **Perfis** (DK5EW): o indicativo e o locator já vêm preenchidos, e um botão cria o perfil para outro rádio.
+
+## Rede e log
+
+- **LiveCQ de N6NU:** você pode enviar suas decodificações e ler as dos outros. Desligado por padrão.
+- **DX cluster** (IC8FAX): fonte à escolha, configurações na mesma janela, spot automático de cada QSO (desligado por padrão).
+- **LoTW** (DD0VF, Steffen): uma data final à escolha, e as opções também abrem pelos Filtros.
+- **QRZ e Club Log** (IU8MHG, Gianni): os espaços copiados junto com a chave são removidos, e a chave pode ser digitada de novo pelo menu.
+
+## Mais leve
+
+- A gravação de CALL3.TXT a cada hora passa de cerca de 3,5 para 0,3 segundo. O painel de comandos não é mais medido de novo a cada início e fim de TX. Fora de FT8 e FT4 são liberados cerca de 50 MB.
+
+Essas funções foram testadas em um PC, ainda não no ar. Se você usá-las, conte-nos como foi.
 
 # Novidades da 1.11.0
 
