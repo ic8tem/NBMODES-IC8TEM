@@ -23030,6 +23030,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>Leave as it is</source>
         <translation>Laisser ainsi</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Indicatifs entre &lt; &gt; plus petits</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40701,6 +40705,10 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Crée, à partir du profil utilisé, un profil avec sa radio, son audio et ses réglages. Le journal, les QSO à envoyer et les mots de passe restent.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Écrit les indicatifs entre &lt; &gt; un point plus petits dans les lignes décodées : les longues lignes prennent moins de place et le pays se lit mieux.</translation>
     </message>
 </context>
 <context>

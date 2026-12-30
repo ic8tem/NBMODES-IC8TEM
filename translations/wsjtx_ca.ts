@@ -23414,6 +23414,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Leave as it is</source>
         <translation>Deixa-ho així</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Indicatius entre &lt; &gt; més petits</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41131,6 +41135,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>A partir del perfil en ús en fa un amb ràdio, àudio i configuració propis. Es conserven el registre, els QSO pendents d&apos;enviar i les contrasenyes.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Escriu els indicatius entre &lt; &gt; un punt més petits a les línies descodificades: les línies llargues ocupen menys espai i el país es llegeix millor.</translation>
     </message>
 </context>
 <context>

@@ -2142,6 +2142,10 @@ The height of the spectrum in the MSHV view is always set by the program. To go 
 on every screen, with the same font. It is off by default, because the lines touch each other more; it applies at once, to the
 lines already written too.
 
+**Smaller calls between < >.** **☰ › View › Smaller calls between < >** writes the callsigns between the brackets `< >`, such as
+`<S79/OL1T>`, one point smaller than the rest of the line. Long lines take less room and the country on the right is easier to read.
+It is off by default, works in every view and applies at once, to the lines already written too.
+
 **View › Main window arrangement** offers three choices for the normal view:
 
 - **Automatic**: NBMODES chooses the arrangement from the width and height of the window;

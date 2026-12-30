@@ -22905,6 +22905,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Leave as it is</source>
         <translation>그대로 두기</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>&lt; &gt; 안의 호출부호를 작게</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37228,6 +37232,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>사용 중인 프로필로 전용 무전기, 오디오, 설정이 있는 프로필을 만듭니다. 로그, 전송 대기 중인 QSO, 비밀번호는 그대로 남습니다.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>디코드된 줄에서 &lt; &gt; 안의 호출부호를 1포인트 작게 씁니다. 긴 줄이 자리를 덜 차지하고 국가를 읽기 쉬워집니다.</translation>
     </message>
 </context>
 <context>

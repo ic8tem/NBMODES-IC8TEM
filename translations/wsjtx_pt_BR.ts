@@ -23039,6 +23039,10 @@ Até o arquivo voltar, a decodificação não começa.</translation>
         <source>Leave as it is</source>
         <translation>Deixar assim</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Indicativos entre &lt; &gt; menores</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40733,6 +40737,10 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>A partir do perfil em uso cria um com rádio, áudio e configurações próprios. O log, os QSOs a enviar e as senhas permanecem.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Escreve os indicativos entre &lt; &gt; um ponto menores nas linhas decodificadas: as linhas longas ocupam menos espaço e o país fica mais fácil de ler.</translation>
     </message>
 </context>
 <context>

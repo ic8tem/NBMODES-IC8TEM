@@ -22912,6 +22912,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Leave as it is</source>
         <translation>Atstāt tā</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Mazākas izsaukuma zīmes starp &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40407,6 +40411,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>No lietotā profila izveido profilu ar savu radiostaciju, skaņu un iestatījumiem. Žurnāls, nosūtīšanu gaidošie QSO un paroles paliek.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Dekodētajās rindās izsaukuma zīmes starp &lt; &gt; raksta par vienu punktu mazākas: garās rindas aizņem mazāk vietas un valsti ir vieglāk izlasīt.</translation>
     </message>
 </context>
 <context>

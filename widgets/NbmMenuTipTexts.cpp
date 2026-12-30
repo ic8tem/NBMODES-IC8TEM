@@ -132,6 +132,7 @@ namespace nbm
         {"nbmActModeBandRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists."), nullptr, false, false},
         {"nbmActSmallMore", QT_TRANSLATE_NOOP ("NbmMenuTips", "Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before."), nullptr, false, false},   // voce 740
         {"nbmActTightLines", QT_TRANSLATE_NOOP ("NbmMenuTips", "Less space between one decode and the next: more lines in every view."), nullptr, false, false},   // voce 740
+        {"nbmActSmallHash", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the callsigns between < > one point smaller in the decoded lines: long lines take less room and the country is easier to read."), nullptr, false, false},   // voce 853
         {"nbmActTxCallsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows under the TX box the stations that are calling you."), nullptr, false, false},
         {"nbmMenuAppearance", QT_TRANSLATE_NOOP ("NbmMenuTips", "Themes, colours and waterfall drawing. Decoding does not change."), nullptr, false, false},
         {"nbmMenuTheme", QT_TRANSLATE_NOOP ("NbmMenuTips", "Colours of the whole program. Changes at once, without restart."), nullptr, true, false},

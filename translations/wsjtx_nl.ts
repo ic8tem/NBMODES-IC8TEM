@@ -22908,6 +22908,10 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>Leave as it is</source>
         <translation>Zo laten</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Kleinere roepnamen tussen &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37234,6 +37238,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Maakt van het gebruikte profiel een profiel met eigen radio, audio en instellingen. Het log, de QSO&apos;s die nog verzonden moeten worden en de wachtwoorden blijven.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Schrijft de roepnamen tussen &lt; &gt; één punt kleiner in de gedecodeerde regels: lange regels nemen minder ruimte in en het land is beter leesbaar.</translation>
     </message>
 </context>
 <context>

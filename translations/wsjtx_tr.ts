@@ -23031,6 +23031,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Leave as it is</source>
         <translation>Böyle bırak</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>&lt; &gt; içindeki çağrı işaretleri daha küçük</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40680,6 +40684,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Kullanılan profilden kendi telsizi, sesi ve ayarları olan bir profil yapar. Kayıt defteri, gönderilmeyi bekleyen QSO&apos;lar ve parolalar kalır.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Çözülen satırlarda &lt; &gt; içindeki çağrı işaretlerini bir punto küçük yazar: uzun satırlar daha az yer kaplar ve ülke daha kolay okunur.</translation>
     </message>
 </context>
 <context>

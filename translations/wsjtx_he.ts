@@ -22908,6 +22908,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Leave as it is</source>
         <translation>השאר כמו שהוא</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>אותות קריאה קטנים יותר בין &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37234,6 +37238,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>יוצר מהפרופיל שבשימוש פרופיל עם מכשיר קשר, שמע והגדרות משלו. היומן, הקשרים שממתינים לשליחה והסיסמאות נשארים.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>כותב את אותות הקריאה שבין &lt; &gt; בנקודה אחת קטן יותר בשורות המפוענחות: שורות ארוכות תופסות פחות מקום וקל יותר לקרוא את המדינה.</translation>
     </message>
 </context>
 <context>

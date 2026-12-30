@@ -24073,6 +24073,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Leave as it is</source>
         <translation>このままにする</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>&lt; &gt; 内のコールサインを小さく表示</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41846,6 +41850,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>使用中のプロファイルから、専用の無線機、オーディオ、設定を持つプロファイルを作ります。ログ、送信待ちの QSO、パスワードは残ります。</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>デコード行の &lt; &gt; 内のコールサインを1ポイント小さく表示します。長い行の幅が狭くなり、国名が読みやすくなります。</translation>
     </message>
 </context>
 <context>

@@ -22905,6 +22905,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>Leave as it is</source>
         <translation>Biarkan saja</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Tanda panggil di antara &lt; &gt; lebih kecil</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37228,6 +37232,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Membuat dari profil yang dipakai sebuah profil dengan radio, audio, dan pengaturan sendiri. Log, QSO yang menunggu dikirim, dan kata sandi tetap ada.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Menulis tanda panggil di antara &lt; &gt; satu poin lebih kecil pada baris hasil dekode: baris panjang memakan lebih sedikit tempat dan negara lebih mudah dibaca.</translation>
     </message>
 </context>
 <context>

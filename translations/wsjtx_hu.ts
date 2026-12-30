@@ -23231,6 +23231,10 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>Leave as it is</source>
         <translation>Maradjon így</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Kisebb hívójelek a &lt; &gt; között</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40847,6 +40851,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>A használt profilból saját rádióval, hanggal és beállításokkal rendelkező profilt készít. A napló, a küldésre váró QSO-k és a jelszavak megmaradnak.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>A &lt; &gt; közötti hívójeleket egy ponttal kisebben írja a dekódolt sorokban: a hosszú sorok kevesebb helyet foglalnak, és az ország könnyebben olvasható.</translation>
     </message>
 </context>
 <context>

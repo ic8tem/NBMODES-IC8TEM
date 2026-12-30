@@ -23979,6 +23979,10 @@ Until the file is back, decoding does not start.</source>
         <source>Leave as it is</source>
         <translation>保持不变</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>缩小 &lt; &gt; 中的呼号</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41705,6 +41709,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>从正在使用的配置生成一个有自己电台、音频和设置的配置。日志、等待发送的 QSO 和密码都保留。</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>在解码行中将 &lt; &gt; 内的呼号缩小一磅显示：长行占用更少空间，国家更容易看清。</translation>
     </message>
 </context>
 <context>

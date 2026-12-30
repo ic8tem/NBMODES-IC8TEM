@@ -23037,6 +23037,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Leave as it is</source>
         <translation>Jäta nii</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Väiksemad kutsungid märkide &lt; &gt; vahel</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40715,6 +40719,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Teeb kasutusel olevast profiilist sellise, millel on oma raadio, heli ja seaded. Logi, saatmist ootavad QSO-d ja paroolid jäävad alles.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Kirjutab märkide &lt; &gt; vahel olevad kutsungid dekodeeritud ridadel ühe punkti võrra väiksemalt: pikad read võtavad vähem ruumi ja riik on paremini loetav.</translation>
     </message>
 </context>
 <context>

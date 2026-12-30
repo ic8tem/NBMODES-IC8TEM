@@ -23023,6 +23023,10 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Leave as it is</source>
         <translation>Lämna som det är</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Mindre anropssignaler mellan &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40665,6 +40669,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Gör av profilen som används en profil med egen radio, eget ljud och egna inställningar. Loggen, QSO:n som väntar på att skickas och lösenorden finns kvar.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Skriver anropssignalerna mellan &lt; &gt; en punkt mindre i de avkodade raderna: långa rader tar mindre plats och landet blir lättare att läsa.</translation>
     </message>
 </context>
 <context>

@@ -22985,6 +22985,10 @@ Until the file is back, decoding does not start.</source>
         <source>Leave as it is</source>
         <translation>Залишити так</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Позивні в &lt; &gt; дрібніші</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40588,6 +40592,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Робить із використовуваного профілю профіль із власними радіостанцією, звуком і налаштуваннями. Журнал, QSO, що чекають надсилання, і паролі залишаються.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Пише позивні в &lt; &gt; на один пункт дрібнішими в декодованих рядках: довгі рядки займають менше місця, а країну легше прочитати.</translation>
     </message>
 </context>
 <context>

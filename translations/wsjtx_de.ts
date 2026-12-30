@@ -23472,6 +23472,10 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Leave as it is</source>
         <translation>So lassen</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Kleinere Rufzeichen zwischen &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41156,6 +41160,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Macht aus dem aktiven Profil eines mit eigenem Funkgerät, Audio und Einstellungen. Das Log, die noch zu sendenden QSOs und die Passwörter bleiben.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Schreibt die Rufzeichen zwischen &lt; &gt; in den dekodierten Zeilen einen Punkt kleiner: Lange Zeilen brauchen weniger Platz und das Land ist besser lesbar.</translation>
     </message>
 </context>
 <context>

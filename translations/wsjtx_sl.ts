@@ -22332,6 +22332,10 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>Leave as it is</source>
         <translation>Pusti tako</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Manjši klicni znaki med &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -40731,6 +40735,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Iz profila v uporabi naredi profil s svojo postajo, zvokom in nastavitvami. Dnevnik, QSO-ji, ki čakajo na pošiljanje, in gesla ostanejo.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>V dekodiranih vrsticah klicne znake med &lt; &gt; zapiše eno točko manjše: dolge vrstice zavzamejo manj prostora in državo je lažje prebrati.</translation>
     </message>
 </context>
 <context>

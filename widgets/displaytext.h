@@ -139,6 +139,11 @@ public:
   // Dopo un cambio nbmLineHeights rifa' le righe gia' scritte
   static void setNbmTightLines (bool on) {s_nbmTightLines = on;}
   void nbmLineHeights ();
+  // IC8TEM-Claude (30/12, voce 853, IZ7NLJ: «rendi opzionale il decremento di 1pt di carattere i nominativi composti che vengono
+  // mostrati con le parentesi triangolari»): nominativi fra < > scritti un punto piu' piccoli, spento di serie. Dopo un cambio
+  // nbmSmallHashRows rifa' le righe gia' scritte
+  static void setNbmSmallHash (bool on) {s_nbmSmallHash = on;}
+  void nbmSmallHashRows ();
   // IC8TEM-Claude (22/12, voce 650, Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB; IC8TEM: «le decodifiche a video restano»):
   // il cambio di profilo completo ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero a quella nuova.
   // nbmTakeLines: al massimo maxLines righe, le piu' nuove; nullptr = pannello vuoto; il documento diventa di chi chiama.
@@ -252,6 +257,8 @@ private:
   int m_nbmMarkerAt {-1};
   static inline int s_nbmMaxLines {5000};   // voce 481 A14
   static inline bool s_nbmTightLines {false};   // voce 740
+  static inline bool s_nbmSmallHash {false};   // voce 853
+  void nbmSmallHashRow (QTextBlock const& block);
   static constexpr int nbmMarkerColumn {42};   // IC8TEM-Claude (8/12): pallino delle righe stile JTDX dopo 42 caratteri
   QColor m_nbmMarkerBg;
   int m_nbmCompact {0};

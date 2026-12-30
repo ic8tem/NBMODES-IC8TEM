@@ -22908,6 +22908,10 @@ Kallesignal, SNR i dB, avstand eller land, asimut, minutter siden. ⧉ åpner he
         <source>Leave as it is</source>
         <translation>La det være slik</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Mindre kallesignaler mellom &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37234,6 +37238,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Lager av profilen i bruk en profil med egen radio, lyd og innstillinger. Loggen, QSO-er som venter på sending, og passordene blir værende.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Skriver kallesignalene mellom &lt; &gt; ett punkt mindre i de dekodede linjene: lange linjer tar mindre plass, og landet er lettere å lese.</translation>
     </message>
 </context>
 <context>
