@@ -952,10 +952,12 @@ void MainWindow::nbmMaQsoClosed (QString const& call, QsoCompletion * context, b
 // era finito di nuovo, e con la TX spenta dall'RR73 il CQ non ripartiva. Qui si libera il bersaglio senza contare un altro QSO.
 // Si chiama solo per un finale ripetuto alla stessa stazione. Il CQ scelto dalla prima passata vuota il DX e con lui
 // m_qsoCompletion: contesto nullo = QSO gia' chiuso; presente e non chiuso = il log deve ancora arrivare, si aspetta
+// voce 857 (IZ0BTV, log 30/12 19:10:30 EA5ASM): il segno «torna al CQ» acceso non basta per uscire. Resta dal primo RR73 quando
+// la scelta automatica «First» riprende la stazione, e col bersaglio occupato il CQ non ripartiva
 void MainWindow::nbmMaFinalAgain ()
 {
   auto const& c = m_qsoCompletion;
-  if (!nbmMaServing () || nbmMaSlotsEffective () > 1 || m_nbmMaCqAfterQso || m_nbmMaTarget.isEmpty ()
+  if (!nbmMaServing () || nbmMaSlotsEffective () > 1 || m_nbmMaTarget.isEmpty ()
       || m_nbmTxSwitchPending.active ()
       || (c && !c->nbmMaClosed && c->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod))
       || Radio::base_callsign (m_nbmMaTarget) != Radio::base_callsign (m_hisCall)) return;
