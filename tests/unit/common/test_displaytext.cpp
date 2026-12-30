@@ -1822,7 +1822,9 @@ private slots:
     QByteArray const contents {
       "Asiatic Turkey:20:39:AS:39:-35:-3:TA\nTA;\n"
       "European Turkey:20:39:EU:41:-28:-3:*TA1\nTA1;\n"
-      "Asiatic Russia:17:30:AS:55:-80:-6:UA9\nUA9;\n"};
+      "Asiatic Russia:17:30:AS:55:-80:-6:UA9\nUA9;\n"
+      "Italy:15:28:EU:42:-12:-1:I\nI;\n"
+      "Japan:25:45:AS:36:-138:-9:JA\nJA,JN;\n"};
     QCOMPARE (countries.write (contents), qint64 {contents.size ()});
   }
 
@@ -1877,6 +1879,26 @@ private slots:
     auto const rendered = display.toPlainText ();
     QVERIFY (rendered.startsWith (decoded.string ()));
     QCOMPARE (rendered.mid (decoded.string ().size ()).trimmed (), expected);
+  }
+
+  // voce 844 (IZ7NLJ): la riga come nella foto. Prima dopo «IZ0DZX JN61» c'era scritto «Japan»
+  void freeTextCallGridShowsTheCallCountry ()
+  {
+    createConfiguration (false, false, true);
+    LogBook logbook {configuration_.get ()};
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    auto const country = [&] (QString const& message) {
+        display.clear ();
+        DecodedText const decoded {"142930  -9  0.5 2635 ~  " + message};
+        display.displayDecodedText (decoded, "W1AAA", "FT8", true, logbook, "15m", false);
+        return display.toPlainText ().mid (decoded.string ().size ()).trimmed ();
+      };
+    QCOMPARE (country ("IZ0DZX JN61"), QString {"Italy"});
+    QCOMPARE (country ("JN1ABC PM95"), QString {"Japan"});
+    QCOMPARE (country ("IZ7NLJ JN1ABC PM95"), QString {"Japan"});
+    QCOMPARE (country ("IZ7NLJ IZ0DZX JN61"), QString {"Italy"});
+    QCOMPARE (country ("TNX JN61"), QString {});
   }
 
   void jttyTransmitHighlightDoesNotLeakIntoNewLines_data ()

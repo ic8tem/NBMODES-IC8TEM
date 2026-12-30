@@ -22092,6 +22092,7 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
       QString deCall, deGrid;
       decodedtext.deCallAndGrid (deCall, deGrid);
       m_nbmG7->request (deCall);
+      if (isCallLocatorText (decodedtext.message ())) deGrid.clear ();   // voce 844: dal testo libero non si impara
       // 1/12: locatori cambiati imparati dalle decodifiche (stazioni spostate, portatili)
       // IC8TEM-Claude (29/12, voce 840): il locatore fuori dal paese vale come decodifica incerta, non si impara da solo
       bool const gridDoubt = classification ? classification->gridDoubt : decodeGridDoubt (decodedtext, m_mode, m_logBook);
