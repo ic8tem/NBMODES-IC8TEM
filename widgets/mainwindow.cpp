@@ -11213,8 +11213,9 @@ void MainWindow::guiUpdate()
     m_dateTimeLastTX = QDateTime::currentDateTimeUtc ();
 
 // Check for "txboth" (FT4 testing purposes only)
-    QFile f(m_appDir + "/txboth");
-    if(f.exists() and fmod(tsec,m_TRperiod) < (0.5 + 105.0*576.0/12000.0)) m_bTxTime=true;
+    // voce 834: il file si cerca una volta sola, non 10 volte al secondo sul disco con Abilita TX acceso
+    static bool const txBoth = QFile::exists (m_appDir + "/txboth");
+    if(txBoth and fmod(tsec,m_TRperiod) < (0.5 + 105.0*576.0/12000.0)) m_bTxTime=true;
 
     if (wsprGuardBlocksTx ()) {
       m_bTxTime=false;
@@ -12523,11 +12524,13 @@ void MainWindow::guiUpdate()
       ui->cbCQonly->setText (cqOnlyText);
       updateMainWindowControlSizes ();
     }
-  if (m_config.highlight_73()) {
-      ui->cbCQonly->setToolTip("CQ or 73 messages only.");
-  } else {
-      ui->cbCQonly->setToolTip("CQ messages only.");
-  }
+  // voce 834: solo se cambia. Qui si passa 10 volte al secondo e ogni setToolTip manda un evento a tutti i filtri
+  QString const cqOnlyTip = m_config.highlight_73() ? QStringLiteral ("CQ or 73 messages only.") : QStringLiteral ("CQ messages only.");
+  if (cqOnlyTip != m_nbmCqOnlyTip)
+    {
+      m_nbmCqOnlyTip = cqOnlyTip;
+      ui->cbCQonly->setToolTip (cqOnlyTip);
+    }
   check_button_color();
 }               //End of guiUpdate
 
@@ -20769,7 +20772,7 @@ void MainWindow::write_all(QString txRx, QString message,
   auto const periodFrequency = context ? context->periodFrequency
     : (m_nbmFastFreqOverride ? m_nbmFastFreqOverride : m_freqNominalPeriod);   // D5/S: secondo canale SDR
   auto const sequenceStart = context ? context->sequenceStart : m_dateTimeSeqStart;
-  QRegularExpression verified_call_regex {"[A-Z0-9/]+\\sverified\\s*"};
+  static QRegularExpression const verified_call_regex {"[A-Z0-9/]+\\sverified\\s*"};   // voce 834: una volta, non a ogni riga
 
   if(mode!="Echo") {
     if (message.size () > 5 && message[4]==' ') {

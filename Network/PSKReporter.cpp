@@ -40,6 +40,7 @@ namespace
   int MAX_PENDING_SPOTS {2048};
   int CACHE_TIMEOUT {300}; // default to 5 minutes for repeating spots
   QMap<QString, time_t> spot_cache;
+  time_t spot_cache_pruned = 0;   // voce 834: ultima pulizia di spot_cache
 
 #ifdef DEBUGPSK
   int added;
@@ -474,11 +475,14 @@ bool PSKReporter::addRemoteStation (QString const& call, QString const& grid, Ra
       LOG_LOG_LOCATION (m_->logger_, warning, "PSKReporter pending spot queue exceeded " << MAX_PENDING_SPOTS << "; dropped oldest spot");
     }
 
-  QMapIterator<QString, time_t> i(spot_cache);
-  time_t tmptime = time(NULL);
-  while(i.hasNext()) {
-      i.next();
-      if (tmptime - i.value() > 600) spot_cache.remove(i.key());
+  // IC8TEM-Claude (30/12, voce 834): una volta al minuto e non a ogni spot (tutto l'elenco piu' una copia). Gli spot mandati
+  // non cambiano: chi e' scaduto (CACHE_TIMEOUT) si rimanda anche se e' ancora nell'elenco
+  time_t const tmptime = time(NULL);
+  if (tmptime - spot_cache_pruned >= 60 || tmptime < spot_cache_pruned) {
+      spot_cache_pruned = tmptime;
+      for (auto it = spot_cache.begin (); it != spot_cache.end ();)
+        if (tmptime - it.value () > 600) it = spot_cache.erase (it);
+        else ++it;
   }
   return accepted;
 }

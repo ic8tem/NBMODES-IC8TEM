@@ -1136,6 +1136,12 @@ private slots:
     QVERIFY (strip->text ().contains ("K1ABC"));
     QVERIFY (strip->text ().contains ("#e02020"));   // rosso
     QVERIFY (strip->geometry ().top () < 10);
+    // voce 834: una riga nuova rifa' la striscia una volta sola (prima tre: intervallo della barra, valore, fine riga)
+    int const updates = display.nbmStripUpdates ();
+    display.insertText (QStringLiteral ("060600 -12  0.1 1200 ~  CQ W9XYZ EN37"));
+    QCOMPARE (display.nbmStripUpdates (), updates + 1);
+    QVERIFY (strip->isVisible ());
+    QVERIFY (strip->geometry ().top () < 10);
 
     // clic: la riga torna in vista, la striscia si nasconde
     auto const centre = strip->rect ().center ();

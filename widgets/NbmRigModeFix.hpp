@@ -94,6 +94,16 @@ namespace nbm
       return s.transmitting ? Action::StopThenRestore : Action::Restore;
     }
 
+    // IC8TEM-Claude (29/12, voce 842, IK0NHT: clic su FT8 o FT4 con la radio in LSB, e la radio restava in LSB): clic
+    // dell'operatore su un modo digitale. Si rimanda il modo delle Impostazioni anche con Abilita TX spento, una volta
+    // per clic. Senza un clic non si fa niente: chi passa in SSB o CW per un po' non viene riportato in DATA.
+    // yielded = il controllo del modo e' ceduto (la radio e' in un modo diverso da quello impostato)
+    inline bool clickRestores (Situation const& s, bool yielded)
+    {
+      return s.catControlsMode && !s.transmitting
+        && (yielded || unsuitable (s.observed) || usbForData (s.wanted, s.observed));
+    }
+
     // un tentativo fatto: si ricorda e si tolgono quelli scaduti
     inline void noteAttempt (QVector<qint64>& attempts, qint64 nowMs)
     {

@@ -477,6 +477,30 @@ private Q_SLOTS:
     QVERIFY (again.contains ("\nAB1CDE,FN42,,,\nDL1ABC,JO62QM,,,\n"));
   }
 
+  // voce 834: le righe che non cambiano restano dai byte; un file fuori ordine subito dopo una riga cambiata non deve
+  // passare per buono. Stesso risultato della via completa (righe con CR LF)
+  void applyLearnedByteRuns ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    QByteArray head;
+    for (auto const& l : seriesCall3 ().split ('\n')) {head += l + '\n'; if (l.startsWith ("// [LIVETROPOVHF-FONTI]")) break;}
+    QHash<QString, QString> const learned {{"DK5AA", "!JO43AA"}, {"DK5AB", "JO43BB"}};
+    for (QByteArray const body : {"DK5AA,JN58,,,\nDK5AC,JN58,,,\nDK5AD,JN58AB,,,\n", "DK5AA,JN58,,,\nDK4ZZ,JN58,,,\nDK5AD,JN58AB,,,\n",
+                                  "DK5AA,JN58,,,\nIK0PET,JN58,,,\nIK0PEU,JN58WM57,,,\n", "DK4AA,JN58,,,\nDK4AA,JN59,,,\n"})
+      {
+        writeAllOf (path, head + body);
+        QCOMPARE (nbm::G7Locator::applyLearned (path, learned), 2);
+        auto const bytes = readAllOf (path);
+        auto crlf = head + body;
+        crlf.replace ("\n", "\r\n");
+        writeAllOf (path, crlf);
+        QCOMPARE (nbm::G7Locator::applyLearned (path, learned), 2);
+        QCOMPARE (bytes, readAllOf (path));
+      }
+  }
+
   // un file gia' sporcato dalla via di prima si ripulisce alla prima scrittura senza perdere voci; le voci dei blocchi
   // doppi in fondo (i locatori imparati scritti allora) valgono, salvo sopra le voci fisse, a mano e del cluster
   void applyLearnedCleansDirtyFile ()

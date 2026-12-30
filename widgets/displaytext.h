@@ -267,6 +267,7 @@ public:
   // IC8TEM-Claude (9/12, voce 8): striscia «chi mi chiama» in cima ad Attivita' di banda (per le prove)
   nbm::CallsMeList const& nbmCallsMe () const {return m_nbmCallsMe;}
   QLabel const * nbmCallsMeStrip () const {return nbm_calls_me_strip_;}
+  int nbmStripUpdates () const {return m_nbmStripUpdates;}   // voce 834: prove
   // voce 40: rispondere a una riga di chi mi chiama come col doppio clic sulla riga (anche se e' scorsa via)
   void nbmAnswerCallsMe (nbm::CallsMeEntry const& e, Qt::KeyboardModifiers modifiers);
   // IC8TEM-Claude (7/12): doppia passata MSK144, la riga (W) gia' mostrata diventa (WM) quando MSHV conferma il ping
@@ -334,6 +335,8 @@ private:
   nbm::CallsMeEntry m_nbmCallsMeClicked;
   void nbmNoteCallsMe (QString const& text, QString const& sender, bool partner);
   void nbmUpdateCallsMeStrip ();
+  bool m_nbmStripHold {false};                  // voce 834: insertText in corso, la striscia si rifa' alla fine
+  int m_nbmStripUpdates {0};                    // voce 834: rifacimenti della striscia (prove)
   bool eventFilter (QObject *, QEvent *) override;   // clic sulla striscia
 };
 

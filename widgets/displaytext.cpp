@@ -307,6 +307,10 @@ void DisplayText::nbmNoteCallsMe (QString const& text, QString const& sender, bo
 
 void DisplayText::nbmUpdateCallsMeStrip ()
 {
+  // IC8TEM-Claude (30/12, voce 834): scrivendo una riga la barra cambia intervallo e valore, e la striscia si rifaceva tre
+  // volte (ogni volta le righe in vista e fino a 600 righe per chi chiama). La rifa' insertText alla fine, prima del ridisegno
+  if (m_nbmStripHold) return;
+  ++m_nbmStripUpdates;
   m_nbmCallsMeShown.clear ();
   auto const& all = m_nbmCallsMe.entries ();
   if (all.isEmpty () || !high_volume_)
@@ -1312,6 +1316,7 @@ namespace
 void DisplayText::insertText(QString const& text, QColor bg, QColor fg
                              , QString const& call1, QString const& call2, QTextCursor::MoveOperation location)
 {
+  m_nbmStripHold = true;   // voce 834: una volta sola, in fondo a questa funzione
   // IC8TEM-Claude (8/12, IC8TEM: schermo compatto con «32 decodifiche (0 mostrate)» e il pannello pieno di righe
   // grigie): il separatore del periodo si scrive prima di sapere se le righe saranno nascoste (CQ, gia' lavorati,
   // filtri). Se l'ultima riga e' gia' un separatore, cioe' il periodo prima non ha mostrato niente, il nuovo la sostituisce.
@@ -1595,6 +1600,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       live_scroll_position_ = vertical_scroll_bar->maximum ();
     }
   nbmScrollLeft ();
+  m_nbmStripHold = false;
   updateReturnToLiveButton ();
 }
 
