@@ -22885,6 +22885,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The radio did not accept the frequency</source>
         <translation>무전기가 주파수를 받아들이지 않았습니다</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (같은 무전기)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>무전기 하나의 프로필로 바꾸기…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>방금 설정한 무전기와 오디오는 다음 모든 프로필에 적용됩니다: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>이 프로필들은 호출부호와 그리드 로케이터만 바꿉니다. 이 무전기에 전용 프로필을 주려면 «%1»을(를) 누르세요. 다른 프로필은 이전 무전기로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>그대로 두기</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37200,6 +37220,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>누구를 LoTW 사용자로 볼지(일수, 시작일, 종료일) 정하는 설정을 엽니다.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>사용 중인 프로필로 전용 무전기, 오디오, 설정이 있는 프로필을 만듭니다. 로그, 전송 대기 중인 QSO, 비밀번호는 그대로 남습니다.</translation>
     </message>
 </context>
 <context>

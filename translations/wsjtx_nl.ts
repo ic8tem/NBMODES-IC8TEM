@@ -22888,6 +22888,26 @@ Call, SNR in dB, afstand of land, azimut, minuten geleden. ⧉ opent de volledig
         <source>The radio did not accept the frequency</source>
         <translation>De radio heeft de frequentie niet geaccepteerd</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (zelfde radio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Omzetten in een profiel voor één radio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>De radio en de audio die je net hebt ingesteld gelden voor al deze profielen: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Ze wijzigen alleen de roepnaam en de locator. Druk op «%1» om deze radio een eigen profiel te geven: de andere profielen gaan terug naar de radio die ze eerst hadden.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Zo laten</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37206,6 +37226,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Opent de Instellingen over wie als LoTW-gebruiker telt: dagen, sinds, tot en met.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Maakt van het gebruikte profiel een profiel met eigen radio, audio en instellingen. Het log, de QSO&apos;s die nog verzonden moeten worden en de wachtwoorden blijven.</translation>
     </message>
 </context>
 <context>

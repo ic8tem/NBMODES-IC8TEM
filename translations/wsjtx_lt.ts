@@ -22891,6 +22891,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The radio did not accept the frequency</source>
         <translation>Radijas nepriėmė dažnio</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (ta pati radijo stotis)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Paversti vienos radijo stoties profiliu…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Ką tik nustatyta radijo stotis ir garsas galioja visiems šiems profiliams: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Jie keičia tik šaukinį ir lokatorių. Kad ši radijo stotis turėtų savo profilį, spauskite «%1»: kiti profiliai grįžta prie ankstesnės radijo stoties.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Palikti taip</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37212,6 +37232,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Atveria nustatymus, kas laikomas LoTW naudotoju: dienos, nuo, iki.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Iš naudojamo profilio padaro profilį su savo radijo stotimi, garsu ir nustatymais. Žurnalas, laukiantys siuntimo QSO ir slaptažodžiai lieka.</translation>
     </message>
 </context>
 <context>

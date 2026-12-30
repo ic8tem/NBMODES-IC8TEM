@@ -22892,6 +22892,26 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>Radio nepieņēma frekvenci</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (tā pati radiostacija)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Pārvērst par vienas radiostacijas profilu…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Tikko iestatītā radiostacija un skaņa attiecas uz visiem šiem profiliem: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Tie maina tikai izsaukuma signālu un lokatoru. Lai šai radiostacijai būtu savs profils, nospiediet «%1»: pārējie profili atgriežas pie iepriekšējās radiostacijas.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Atstāt tā</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40379,6 +40399,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Atver iestatījumus par to, ko uzskata par LoTW lietotāju: dienas, kopš, līdz.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>No lietotā profila izveido profilu ar savu radiostaciju, skaņu un iestatījumiem. Žurnāls, nosūtīšanu gaidošie QSO un paroles paliek.</translation>
     </message>
 </context>
 <context>

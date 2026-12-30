@@ -22885,6 +22885,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The radio did not accept the frequency</source>
         <translation>วิทยุไม่รับความถี่นี้</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (วิทยุเครื่องเดียวกัน)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>เปลี่ยนเป็นโปรไฟล์สำหรับวิทยุหนึ่งเครื่อง…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>วิทยุและเสียงที่เพิ่งตั้งใช้กับโปรไฟล์เหล่านี้ทั้งหมด: %1</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>โปรไฟล์เหล่านี้เปลี่ยนเฉพาะสัญญาณเรียกขานและโลเคเตอร์ หากต้องการให้วิทยุเครื่องนี้มีโปรไฟล์ของตัวเองให้กด «%1»: โปรไฟล์อื่นจะกลับไปใช้วิทยุเดิม</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>ปล่อยไว้อย่างนี้</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37200,6 +37220,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>เปิดการตั้งค่าว่าใครนับเป็นผู้ใช้ LoTW: จำนวนวัน, ตั้งแต่, ถึง</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>สร้างจากโปรไฟล์ที่ใช้อยู่เป็นโปรไฟล์ที่มีวิทยุ เสียง และการตั้งค่าของตัวเอง ล็อก QSO ที่รอส่ง และรหัสผ่านยังอยู่</translation>
     </message>
 </context>
 <context>

@@ -22888,6 +22888,26 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>The radio did not accept the frequency</source>
         <translation>Talstöðin samþykkti ekki tíðnina</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (sama talstöð)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Breyta í snið fyrir eina talstöð…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Talstöðin og hljóðið sem þú varst að stilla gilda fyrir öll þessi snið: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Þau breyta aðeins kallmerki og staðsetningarreit. Til að gefa þessari talstöð eigið snið skaltu ýta á «%1»: hin sniðin fara aftur á talstöðina sem þau höfðu áður.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Láta þetta vera</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37206,6 +37226,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Opnar stillingar um hver telst LoTW-notandi: dagar, síðan, til og með.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Býr til úr sniðinu í notkun snið með eigin talstöð, hljóði og stillingum. Dagbókin, QSO sem bíða sendingar og lykilorð haldast.</translation>
     </message>
 </context>
 <context>

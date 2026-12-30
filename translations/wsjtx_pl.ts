@@ -23548,6 +23548,26 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>Radio nie przyjęło częstotliwości</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (to samo radio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Zamień na profil dla jednego radia…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Ustawione właśnie radio i dźwięk obowiązują we wszystkich tych profilach: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Zmieniają one tylko znak i lokator. Aby dać temu radiu własny profil, naciśnij «%1»: pozostałe profile wracają do radia, które miały wcześniej.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Zostaw tak</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41227,6 +41247,10 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Otwiera Ustawienia: kto liczy się jako użytkownik LoTW (dni, od, do).</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Z używanego profilu tworzy profil z własnym radiem, dźwiękiem i ustawieniami. Log, QSO czekające na wysłanie i hasła pozostają.</translation>
     </message>
 </context>
 <context>

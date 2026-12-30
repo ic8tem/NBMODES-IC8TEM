@@ -22891,6 +22891,26 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>The radio did not accept the frequency</source>
         <translation>Radioul nu a acceptat frecvența</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (aceeași stație)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Transformă în profil pentru o stație…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Stația și sunetul pe care tocmai le-ai setat sunt valabile pentru toate aceste profiluri: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Ele schimbă doar indicativul și locatorul. Pentru a da acestei stații un profil propriu apasă «%1»: celelalte profiluri revin la stația pe care o aveau înainte.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Lasă așa</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37212,6 +37232,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Deschide Setările despre cine este considerat utilizator LoTW: zile, de la, până la.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Din profilul folosit face unul cu stație, sunet și setări proprii. Jurnalul, QSO-urile care așteaptă trimiterea și parolele rămân.</translation>
     </message>
 </context>
 <context>

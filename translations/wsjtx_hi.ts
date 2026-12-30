@@ -22888,6 +22888,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The radio did not accept the frequency</source>
         <translation>रेडियो ने आवृत्ति स्वीकार नहीं की</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (वही रेडियो)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>एक रेडियो की प्रोफ़ाइल में बदलें…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>अभी चुना गया रेडियो और ऑडियो इन सभी प्रोफ़ाइलों पर लागू है: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>ये केवल कॉलसाइन और लोकेटर बदलती हैं. इस रेडियो को अपनी प्रोफ़ाइल देने के लिए «%1» दबाएँ: बाकी प्रोफ़ाइलें अपने पहले वाले रेडियो पर लौट जाती हैं.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>ऐसे ही रहने दें</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37206,6 +37226,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>सेटिंग्स खोलता है कि LoTW उपयोगकर्ता कौन गिना जाए: दिन, कब से, कब तक।</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>उपयोग में आ रही प्रोफ़ाइल से अपने रेडियो, ऑडियो और सेटिंग वाली प्रोफ़ाइल बनाता है. लॉग, भेजे जाने वाले QSO और पासवर्ड बने रहते हैं.</translation>
     </message>
 </context>
 <context>

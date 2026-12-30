@@ -23452,6 +23452,26 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>Das Funkgerät hat die Frequenz nicht angenommen</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (gleiches Funkgerät)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>In ein Profil für ein Funkgerät umwandeln…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Das eben eingestellte Funkgerät und Audio gelten für alle diese Profile: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Sie ändern nur Rufzeichen und Locator. Um diesem Funkgerät ein eigenes Profil zu geben, «%1» drücken: Die anderen Profile kehren zu ihrem vorherigen Funkgerät zurück.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>So lassen</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41128,6 +41148,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Öffnet die Einstellungen dazu, wer als LoTW-Nutzer zählt: Tage, seit, bis.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Macht aus dem aktiven Profil eines mit eigenem Funkgerät, Audio und Einstellungen. Das Log, die noch zu sendenden QSOs und die Passwörter bleiben.</translation>
     </message>
 </context>
 <context>

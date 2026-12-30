@@ -22891,6 +22891,26 @@ Značka, SNR v dB, vzdialenosť alebo krajina, azimut, pred koľkými minútami.
         <source>The radio did not accept the frequency</source>
         <translation>Rádio frekvenciu neprijalo</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (rovnaké rádio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Zmeniť na profil pre jedno rádio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Rádio a zvuk, ktoré ste práve nastavili, platia pre všetky tieto profily: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Menia iba volaciu značku a lokátor. Ak chcete dať tomuto rádiu vlastný profil, stlačte «%1»: ostatné profily sa vrátia k rádiu, ktoré mali predtým.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Nechať tak</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37212,6 +37232,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Otvorí Nastavenia, kto sa počíta ako používateľ LoTW: dni, od, do.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Z používaného profilu vytvorí profil s vlastným rádiom, zvukom a nastaveniami. Denník, QSO čakajúce na odoslanie a heslá zostanú.</translation>
     </message>
 </context>
 <context>

@@ -23003,6 +23003,26 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>Radion accepterade inte frekvensen</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (samma radio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Gör om till en profil för en radio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Radion och ljudet du just valde gäller för alla dessa profiler: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>De ändrar bara anropssignal och lokator. Tryck på «%1» för att ge den här radion en egen profil: de andra profilerna går tillbaka till radion de hade förut.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Lämna som det är</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40637,6 +40657,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Öppnar Inställningar om vem som räknas som LoTW-användare: dagar, sedan, till och med.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Gör av profilen som används en profil med egen radio, eget ljud och egna inställningar. Loggen, QSO:n som väntar på att skickas och lösenorden finns kvar.</translation>
     </message>
 </context>
 <context>

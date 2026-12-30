@@ -22888,6 +22888,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The radio did not accept the frequency</source>
         <translation>Ο πομποδέκτης δεν δέχτηκε τη συχνότητα</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (ίδιος πομποδέκτης)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Μετατροπή σε προφίλ για έναν πομποδέκτη…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Ο πομποδέκτης και ο ήχος που μόλις ορίσατε ισχύουν για όλα αυτά τα προφίλ: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Αλλάζουν μόνο το διακριτικό και το locator. Για να δώσετε σε αυτόν τον πομποδέκτη δικό του προφίλ πατήστε «%1»: τα άλλα προφίλ επιστρέφουν στον πομποδέκτη που είχαν πριν.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Αφήστε το όπως είναι</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37206,6 +37226,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Ανοίγει τις Ρυθμίσεις για το ποιος μετρά ως χρήστης LoTW: ημέρες, από, έως.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Από το προφίλ σε χρήση φτιάχνει ένα με δικό του πομποδέκτη, ήχο και ρυθμίσεις. Το ημερολόγιο, τα QSO που περιμένουν αποστολή και οι κωδικοί μένουν.</translation>
     </message>
 </context>
 <context>

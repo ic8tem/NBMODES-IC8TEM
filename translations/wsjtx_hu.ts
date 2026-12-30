@@ -23211,6 +23211,26 @@ A «Jelentés…» e-mailt nyit IC8TEM részére: csatolja a csomagot, és küld
         <source>The radio did not accept the frequency</source>
         <translation>A rádió nem fogadta el a frekvenciát</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (ugyanaz a rádió)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Átalakítás egy rádió profiljává…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>A most beállított rádió és hang mindezekre a profilokra érvényes: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Ezek csak a hívójelet és a lokátort váltják. Ha ennek a rádiónak saját profilt szeretne, nyomja meg: «%1». A többi profil visszatér a korábbi rádiójához.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Maradjon így</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40819,6 +40839,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Megnyitja a Beállításokat: ki számít LoTW-felhasználónak (napok, ettől, eddig).</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>A használt profilból saját rádióval, hanggal és beállításokkal rendelkező profilt készít. A napló, a küldésre váró QSO-k és a jelszavak megmaradnak.</translation>
     </message>
 </context>
 <context>

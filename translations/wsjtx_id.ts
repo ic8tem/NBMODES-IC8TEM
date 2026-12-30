@@ -22885,6 +22885,26 @@ Tanda panggil, SNR dalam dB, jarak atau negara, azimut, berapa menit lalu. ⧉ m
         <source>The radio did not accept the frequency</source>
         <translation>Radio tidak menerima frekuensi tersebut</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (radio yang sama)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Ubah menjadi profil untuk satu radio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Radio dan audio yang baru Anda atur berlaku untuk semua profil ini: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Profil ini hanya mengganti callsign dan locator. Untuk memberi radio ini profil sendiri tekan «%1»: profil lain kembali ke radio sebelumnya.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Biarkan saja</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37200,6 +37220,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Membuka Pengaturan tentang siapa yang dihitung sebagai pengguna LoTW: hari, sejak, sampai.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Membuat dari profil yang dipakai sebuah profil dengan radio, audio, dan pengaturan sendiri. Log, QSO yang menunggu dikirim, dan kata sandi tetap ada.</translation>
     </message>
 </context>
 <context>

@@ -22965,6 +22965,26 @@ Until the file is back, decoding does not start.</source>
         <source>The radio did not accept the frequency</source>
         <translation>Трансивер не прийняв частоту</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (та сама радіостанція)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Перетворити на профіль для однієї радіостанції…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Щойно задані радіостанція і звук діють для всіх цих профілів: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Вони змінюють лише позивний і локатор. Щоб дати цій радіостанції власний профіль, натисніть «%1»: інші профілі повернуться до попередньої радіостанції.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Залишити так</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40560,6 +40580,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Відкриває Налаштування: хто вважається користувачем LoTW (дні, з, по).</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Робить із використовуваного профілю профіль із власними радіостанцією, звуком і налаштуваннями. Журнал, QSO, що чекають надсилання, і паролі залишаються.</translation>
     </message>
 </context>
 <context>

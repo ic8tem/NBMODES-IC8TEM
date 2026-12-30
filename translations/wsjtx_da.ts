@@ -24180,6 +24180,26 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>Radioen accepterede ikke frekvensen</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (samme radio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Lav om til en profil for én radio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Den radio og lyd, du lige har valgt, gælder for alle disse profiler: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>De skifter kun kaldesignal og lokator. Tryk på «%1» for at give denne radio sin egen profil: de andre profiler går tilbage til den radio, de havde før.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Lad det være</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41953,6 +41973,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Åbner Indstillinger om, hvem der tæller som LoTW-bruger: dage, siden, til og med.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Laver ud fra den aktive profil en profil med egen radio, lyd og indstillinger. Loggen, QSO&apos;er der venter på at blive sendt, og adgangskoder bliver.</translation>
     </message>
 </context>
 <context>

@@ -22312,6 +22312,26 @@ Klicni znak, SNR v dB, razdalja ali država, azimut, pred koliko minutami. ⧉ o
         <source>The radio did not accept the frequency</source>
         <translation>Postaja ni sprejela frekvence</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (ista postaja)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Spremeni v profil za eno postajo…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Postaja in zvok, ki ste ju pravkar nastavili, veljata za vse te profile: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Spremenijo samo klicni znak in lokator. Če želite tej postaji dati svoj profil, pritisnite «%1»: drugi profili se vrnejo na postajo, ki so jo imeli prej.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Pusti tako</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -40703,6 +40723,10 @@ NBMODES se zdaj zapre: znova ga odprite in vse bo tam.</translation>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Odpre Nastavitve o tem, kdo šteje kot uporabnik LoTW: dnevi, od, do.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Iz profila v uporabi naredi profil s svojo postajo, zvokom in nastavitvami. Dnevnik, QSO-ji, ki čakajo na pošiljanje, in gesla ostanejo.</translation>
     </message>
 </context>
 <context>

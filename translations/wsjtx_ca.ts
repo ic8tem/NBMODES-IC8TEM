@@ -23394,6 +23394,26 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>La ràdio no ha acceptat la freqüència</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (mateixa ràdio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Converteix en perfil per a una ràdio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>La ràdio i l&apos;àudio que acabes de triar valen per a tots aquests perfils: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Només canvien l&apos;indicatiu i el locator. Per donar a aquesta ràdio un perfil propi prem «%1»: els altres perfils tornen a la ràdio que tenien abans.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Deixa-ho així</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41103,6 +41123,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Obre la Configuració sobre qui compta com a usuari de LoTW: dies, des del, fins al.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>A partir del perfil en ús en fa un amb ràdio, àudio i configuració propis. Es conserven el registre, els QSO pendents d&apos;enviar i les contrasenyes.</translation>
     </message>
 </context>
 <context>

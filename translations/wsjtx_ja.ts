@@ -24053,6 +24053,26 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>The radio did not accept the frequency</source>
         <translation>無線機が周波数を受け付けませんでした</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (同じ無線機)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>無線機用のプロファイルに変える…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>いま設定した無線機とオーディオは、次のすべてのプロファイルに適用されます: %1</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>これらはコールサインとグリッドロケーターだけを切り替えます。この無線機専用のプロファイルを作るには「%1」を押してください。ほかのプロファイルは前の無線機に戻ります。</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>このままにする</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41818,6 +41838,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>LoTWユーザーとみなす条件（日数、開始日、終了日）の設定を開きます。</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>使用中のプロファイルから、専用の無線機、オーディオ、設定を持つプロファイルを作ります。ログ、送信待ちの QSO、パスワードは残ります。</translation>
     </message>
 </context>
 <context>

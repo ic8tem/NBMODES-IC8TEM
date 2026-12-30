@@ -24188,6 +24188,26 @@ Hasta que el archivo vuelva, la decodificación no arranca.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>La radio no ha aceptado la frecuencia</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (misma radio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Convertir en perfil para una radio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>La radio y el audio que acabas de elegir valen para todos estos perfiles: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Solo cambian el indicativo y el locator. Para dar a esta radio su propio perfil pulsa «%1»: los demás perfiles vuelven a la radio que tenían antes.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Dejarlo así</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -42009,6 +42029,10 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Abre los Ajustes sobre quién cuenta como usuario de LoTW: días, desde, hasta.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>A partir del perfil en uso crea uno con radio, audio y ajustes propios. Se conservan el registro, los QSO pendientes de enviar y las contraseñas.</translation>
     </message>
 </context>
 <context>

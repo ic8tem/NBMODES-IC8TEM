@@ -22900,6 +22900,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The radio did not accept the frequency</source>
         <translation>لم يقبل الراديو التردد</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (نفس الراديو)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>تحويله إلى ملف تعريف لراديو واحد…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>الراديو والصوت اللذان ضبطتهما الآن ينطبقان على كل ملفات التعريف هذه: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>إنها تغيّر رمز النداء ومحدد الموقع فقط. لإعطاء هذا الراديو ملف تعريف خاصًا به اضغط «%1»: وتعود ملفات التعريف الأخرى إلى الراديو السابق.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>اتركه كما هو</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37230,6 +37250,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>يفتح الإعدادات الخاصة بمن يُحسب مستخدمًا لـ LoTW: الأيام، منذ، حتى.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>ينشئ من ملف التعريف المستخدم ملفًا له راديو وصوت وإعدادات خاصة به. يبقى السجل والاتصالات التي تنتظر الإرسال وكلمات المرور.</translation>
     </message>
 </context>
 <context>

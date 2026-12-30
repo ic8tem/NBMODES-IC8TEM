@@ -23010,6 +23010,26 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>The radio did not accept the frequency</source>
         <translation>La radio n&apos;a pas accepté la fréquence</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (même radio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Transformer en profil pour une radio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>La radio et l&apos;audio que vous venez de choisir valent pour tous ces profils : %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Ils ne changent que l&apos;indicatif et le locator. Pour donner à cette radio son propre profil, appuyez sur «%1» : les autres profils reprennent la radio qu&apos;ils avaient avant.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Laisser ainsi</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40673,6 +40693,10 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Ouvre les Réglages sur qui compte comme utilisateur LoTW : jours, depuis, jusqu&apos;au.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Crée, à partir du profil utilisé, un profil avec sa radio, son audio et ses réglages. Le journal, les QSO à envoyer et les mots de passe restent.</translation>
     </message>
 </context>
 <context>

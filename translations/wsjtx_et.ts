@@ -23017,6 +23017,26 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>Raadiojaam ei võtnud sagedust vastu</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (sama raadio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Muuda ühe raadio profiiliks…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Äsja valitud raadio ja heli kehtivad kõigile neile profiilidele: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Need muudavad ainult kutsungit ja lokaatorit. Et anda sellele raadiole oma profiil, vajuta «%1»: teised profiilid lähevad tagasi varasemale raadiole.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Jäta nii</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40687,6 +40707,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Avab seaded selle kohta, kes loetakse LoTW kasutajaks: päevad, alates, kuni.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Teeb kasutusel olevast profiilist sellise, millel on oma raadio, heli ja seaded. Logi, saatmist ootavad QSO-d ja paroolid jäävad alles.</translation>
     </message>
 </context>
 <context>

@@ -23020,6 +23020,26 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>The radio did not accept the frequency</source>
         <translation>Radio nije prihvatio frekvenciju</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (ista radiostanica)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Pretvori u profil za jednu radiostanicu…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Radiostanica i zvuk koje ste upravo postavili vrijede za sve ove profile: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Oni mijenjaju samo pozivnu oznaku i lokator. Da ova radiostanica dobije vlastiti profil, pritisnite «%1»: ostali profili vraćaju se na radiostanicu koju su imali prije.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Ostavi tako</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40682,6 +40702,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Otvara Postavke o tome tko se broji kao korisnik LoTW-a: dani, od, do.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Od profila u upotrebi radi profil s vlastitom radiostanicom, zvukom i postavkama. Dnevnik, QSO-i koji čekaju slanje i lozinke ostaju.</translation>
     </message>
 </context>
 <context>

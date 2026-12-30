@@ -22891,6 +22891,26 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>The radio did not accept the frequency</source>
         <translation>Rádio frekvenci nepřijalo</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (stejné rádio)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>Změnit na profil pro jedno rádio…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>Rádio a zvuk, které jste právě nastavili, platí pro všechny tyto profily: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>Mění jen volací značku a lokátor. Chcete-li dát tomuto rádiu vlastní profil, stiskněte «%1»: ostatní profily se vrátí k rádiu, které měly předtím.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Nechat tak</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37212,6 +37232,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Otevře Nastavení, kdo se počítá jako uživatel LoTW: dny, od, do.</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>Z používaného profilu vytvoří profil s vlastním rádiem, zvukem a nastavením. Deník, QSO čekající na odeslání a hesla zůstanou.</translation>
     </message>
 </context>
 <context>

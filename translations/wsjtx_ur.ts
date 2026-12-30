@@ -22888,6 +22888,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The radio did not accept the frequency</source>
         <translation>ریڈیو نے فریکوئنسی قبول نہیں کی</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (وہی ریڈیو)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>ایک ریڈیو کے پروفائل میں بدلیں…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>ابھی منتخب کیا گیا ریڈیو اور آڈیو ان سب پروفائلز پر لاگو ہے: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>یہ صرف کال سائن اور لوکیٹر بدلتے ہیں۔ اس ریڈیو کو اپنا پروفائل دینے کے لیے «%1» دبائیں: باقی پروفائلز اپنے پچھلے ریڈیو پر واپس چلے جاتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>ایسے ہی رہنے دیں</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37206,6 +37226,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>ترتیبات کھولتا ہے کہ کون LoTW صارف شمار ہوتا ہے: دن، کب سے، کب تک۔</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>استعمال ہونے والے پروفائل سے اپنے ریڈیو، آڈیو اور ترتیبات والا پروفائل بناتا ہے۔ لاگ، بھیجے جانے کے منتظر QSO اور پاس ورڈ برقرار رہتے ہیں۔</translation>
     </message>
 </context>
 <context>

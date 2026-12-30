@@ -22888,6 +22888,26 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>The radio did not accept the frequency</source>
         <translation>הרדיו לא קיבל את התדר</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1 (אותו מכשיר קשר)</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>הפוך לפרופיל עבור מכשיר קשר אחד…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>מכשיר הקשר והשמע שהגדרת עכשיו חלים על כל הפרופילים האלה: %1.</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>הם משנים רק את אות הקריאה ואת הלוקייטור. כדי לתת למכשיר הזה פרופיל משלו לחץ על «%1»: שאר הפרופילים חוזרים למכשיר שהיה להם קודם.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>השאר כמו שהוא</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37206,6 +37226,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>פותח את ההגדרות: מי נחשב משתמש LoTW (ימים, מאז, עד).</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>יוצר מהפרופיל שבשימוש פרופיל עם מכשיר קשר, שמע והגדרות משלו. היומן, הקשרים שממתינים לשליחה והסיסמאות נשארים.</translation>
     </message>
 </context>
 <context>

@@ -23959,6 +23959,26 @@ Until the file is back, decoding does not start.</source>
         <source>The radio did not accept the frequency</source>
         <translation>电台未接受该频率</translation>
     </message>
+    <message>
+        <source>%1 (same radio)</source>
+        <translation>%1（同一电台）</translation>
+    </message>
+    <message>
+        <source>Turn into a profile for one radio…</source>
+        <translation>改为单台电台的配置…</translation>
+    </message>
+    <message>
+        <source>The radio and the audio you have just set apply to all these profiles: %1.</source>
+        <translation>刚才设置的电台和音频适用于以下所有配置：%1。</translation>
+    </message>
+    <message>
+        <source>They change only the callsign and the grid locator. To give this radio its own profile press «%1»: the other profiles go back to the radio they had before.</source>
+        <translation>它们只更改呼号和网格定位。要让这台电台有自己的配置，请按“%1”：其他配置会恢复到之前的电台。</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>保持不变</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41677,6 +41697,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>打开设置：谁算作 LoTW 用户（天数、起始日期、截止日期）。</translation>
+    </message>
+    <message>
+        <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
+        <translation>从正在使用的配置生成一个有自己电台、音频和设置的配置。日志、等待发送的 QSO 和密码都保留。</translation>
     </message>
 </context>
 <context>
