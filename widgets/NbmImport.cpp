@@ -61,27 +61,38 @@ namespace
     return -1;
   }
 
+  // IC8TEM-Claude (30/12, voce 846): data e ora di un QSO. I log scrivono in UTC: senza fuso («2026-12-30 12:34», coi secondi o coi
+  // millesimi, con lo spazio o con la T) e' UTC, col fuso (Z, +01:00) si rispetta. Mai passando dall'ora locale: in Italia un QSO
+  // finiva un'ora o due prima, la data senza ora slittava al giorno prima, e fra le 02:00 e le 03:00 del giorno in cui comincia
+  // l'ora legale (ore che da noi non esistono) si perdeva. Senza ora: le 00:00, poi si guarda la colonna dell'ora
   QDateTime parseWhen (QVariant const& v)
   {
-    QDateTime t;
-    if (v.type () == QVariant::DateTime) {t = v.toDateTime (); if (t.isValid ()) return t.toUTC ();}
-    auto const s = v.toString ().trimmed ();   // i log salvano l'ora in UTC
-    for (auto const& f : {"yyyy-MM-ddTHH:mm:ss.zzzZ", "yyyy-MM-ddTHH:mm:ssZ", "yyyy-MM-dd HH:mm:ss",
-                          "yyyy-MM-ddTHH:mm:ss", "yyyyMMdd HHmmss", "yyyyMMddHHmmss"})
+    if (v.type () == QVariant::DateTime)
       {
-        t = QDateTime::fromString (s, QString::fromLatin1 (f));
-        if (t.isValid ()) {t.setTimeSpec (Qt::UTC); return t;}
+        auto const t = v.toDateTime ();
+        if (t.isValid ()) return t.timeSpec () == Qt::LocalTime ? QDateTime {t.date (), t.time (), Qt::UTC} : t.toUTC ();
       }
-    // IC8TEM-Claude (30/12, voce 846): solo la data (CQRLOG, PyQSO): giorno UTC. Con ISODate era mezzanotte locale, in Italia le 23 o le 22
-    // del giorno prima, e l'ora della colonna a parte non si leggeva piu'
-    for (auto const& f : {"yyyy-MM-dd", "yyyyMMdd"})
+    // una volta per thread: si legge per ogni QSO (PC vecchi, log da centinaia di migliaia)
+    static thread_local QRegularExpression const re {QStringLiteral (
+        "^(\\d{4})([-/.]?)(\\d{2})\\2(\\d{2})"
+        "(?:[T ]*(\\d{2}):?(\\d{2})(?::?(\\d{2})(?:[.,](\\d+))?)?\\s*(?:(Z|UTC)|([+-])(\\d{2}):?(\\d{2})?)?)?$"),
+        QRegularExpression::CaseInsensitiveOption};
+    auto const s = v.toString ().trimmed ();
+    auto const m = re.match (s);
+    if (m.hasMatch ())
       {
-        auto const d = QDate::fromString (s, QString::fromLatin1 (f));
-        if (d.isValid ()) return QDateTime {d, QTime {0, 0}, Qt::UTC};
+        QDate const date {m.captured (1).toInt (), m.captured (3).toInt (), m.captured (4).toInt ()};
+        QTime const time {m.captured (5).toInt (), m.captured (6).toInt (), m.captured (7).toInt ()
+                          , m.captured (8).leftJustified (3, '0', true).toInt ()};
+        if (date.isValid () && time.isValid ())
+          {
+            int const shift = (m.captured (11).toInt () * 60 + m.captured (12).toInt ()) * 60;
+            return QDateTime {date, time, Qt::UTC}.addSecs (m.captured (10) == QLatin1String ("-") ? shift : -shift);
+          }
       }
-    t = QDateTime::fromString (s, Qt::ISODateWithMs);
-    if (t.isValid ()) return t.toUTC ();
-    return {};
+    auto const t = QDateTime::fromString (s, Qt::ISODateWithMs);   // le altre forme ISO (24:00:00)
+    if (!t.isValid ()) return {};
+    return t.timeSpec () == Qt::LocalTime ? QDateTime {t.date (), t.time (), Qt::UTC} : t.toUTC ();
   }
 
   // IC8TEM-Claude (30/12, voce 846): ora in una colonna a parte: «hhmm», «hhmmss» e anche «h:mm», «hh:mm», «hh:mm:ss» (CQRLOG

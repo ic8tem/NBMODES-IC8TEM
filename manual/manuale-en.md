@@ -1332,8 +1332,8 @@ are found later in **File › Log › Import QSOs**.
 **CQRLOG** has two cases. From version 4.0 the log is a `.cqrlog` file: use **From another SQLite logbook…** and choose that
 file. Up to 3.x the log is in MySQL: use **From CQRLOG…** with CQRLOG open or, if it does not connect, export an ADIF.
 
-> **If you already imported with 1.17.0 or an earlier version.** From CQRLOG the day and time could be wrong: remove those QSOs from
-> the log before importing them again, otherwise you will find them twice. From Log4OM the frequency was wrong (14074 MHz instead
+> **If you already imported with 1.17.0 or an earlier version.** From CQRLOG and from another SQLite logbook the day and time could
+> be wrong: remove those QSOs from the log before importing them again, otherwise you will find them twice. From Log4OM the frequency was wrong (14074 MHz instead
 > of 14.074): importing again makes no duplicates, but the QSOs already in the log keep the old frequency.
 
 Below there is **Use the ADIF of another program without copying it…**: NBMODES reads the log of WSJT-X, JTDX, MSHV or

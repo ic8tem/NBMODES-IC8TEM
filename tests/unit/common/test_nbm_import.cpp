@@ -198,6 +198,51 @@ private slots:
     QVERIFY (text.contains ("<FREQ:9>14.074000"));
   }
 
+  // voce 846: data e ora in una colonna sola. Senza fuso e' UTC, col fuso si rispetta; col computer all'ora di Roma, d'inverno,
+  // d'estate e nei due giorni di cambio (29/3 e 25/10/2026)
+  void whenIsUtc_data ()
+  {
+    QTest::addColumn<QString> ("value");
+    QTest::addColumn<QString> ("date");
+    QTest::addColumn<QString> ("time");
+    for (auto const& day : {"2026-12-30", "2026-07-15", "2026-03-29", "2026-10-25"})
+      for (auto const& hour : {"00", "01", "02", "03", "23"})
+        for (auto const& form : {"%1 %2:34", "%1T%2:34", "%1 %2:34:56", "%1T%2:34:56", "%1 %2:34:56.789", "%1T%2:34:56.7", "%1 %2:34:56Z", "%1T%2:34:56.000Z", "%1 %2:34:56+00:00"})
+          {
+            QString const value = QString {form}.arg (day, hour);
+            QTest::newRow (qPrintable (value)) << value << QString {day}.remove ('-') << QString {hour} + "34" + (value.contains (":56") ? "56" : "00");
+          }
+    QTest::newRow ("+01:00") << "2026-12-30T00:34:56+01:00" << "20261229" << "233456";
+    QTest::newRow ("+02:00") << "2026-07-15 12:34+02:00" << "20260715" << "103400";
+    QTest::newRow ("-0530") << "2026-12-30 23:34:56 -0530" << "20261231" << "050456";
+    QTest::newRow ("compatta") << "20260329 023456" << "20260329" << "023456";
+    QTest::newRow ("compatta unita") << "20260329023456" << "20260329" << "023456";
+    QTest::newRow ("barre") << "2026/03/29 02:34" << "20260329" << "023400";
+    QTest::newRow ("solo data") << "2026-03-29" << "20260329" << "000000";
+    QTest::newRow ("solo data, barre") << "2026/07/15" << "20260715" << "000000";
+    QTest::newRow ("sbagliata") << "2026-13-30 12:34" << "" << "";
+    QTest::newRow ("ora sbagliata") << "2026-12-30 25:34" << "" << "";
+  }
+  void whenIsUtc ()
+  {
+    QFETCH (QString, value);
+    QFETCH (QString, date);
+    QFETCH (QString, time);
+    // su Linux e Mac il fuso si sceglie; Windows non capisce la regola europea in TZ: li' vale quello del computer
+    auto const zone = qgetenv ("TZ");
+    bool const hadZone = qEnvironmentVariableIsSet ("TZ");
+#ifndef Q_OS_WIN
+    qputenv ("TZ", "Europe/Rome");
+#endif
+    QTemporaryDir dir;
+    auto const text = importSqlite (dir, nbm::ImportKind::KLog, {
+        "CREATE TABLE log (call TEXT, qso_date DATETIME, freq REAL, band TEXT, mode TEXT)",
+        QString {"INSERT INTO log VALUES ('K1ABC','%1',14.074,'20m','FT8')"}.arg (value)});
+    if (hadZone) qputenv ("TZ", zone); else qunsetenv ("TZ");
+    if (date.isEmpty ()) QVERIFY (!text.contains ("K1ABC"));
+    else QVERIFY2 (text.contains (QString {"<QSO_DATE:8>%1<TIME_ON:6>%2<"}.arg (date, time)), qPrintable (text));
+  }
+
   // voce 846: un Log4OM importato con la 1.17 (frequenza sbagliata) e reimportato adesso non lascia doppioni
   void log4omAgainNoDuplicates ()
   {
