@@ -53,6 +53,40 @@ private Q_SLOTS:
         QVERIFY2 (typed (e.value).value<QColor> ().isValid (), qPrintable (e.key));
   }
 
+  // IC8TEM-Claude (30/12, voce 847, IK3BNO): «Colore su tutte le righe» acceso di serie, nel file e in ogni lettura del
+  // codice: un solo valore rimasto indietro farebbe vedere spunta e colori diversi
+  void everyLineColouredByDefault ()
+  {
+    QFile in {QStringLiteral (NBM_SOURCE_DIR "/defaults/nbmodes-defaults.ini")};
+    QVERIFY (in.open (QIODevice::ReadOnly | QIODevice::Text));
+    int found = 0;
+    for (auto const& e : parse (QString::fromUtf8 (in.readAll ())).entries)
+      if (e.key == QLatin1String ("NBM/ColorEveryLine")) {++found; QCOMPARE (typed (e.value), QVariant {true});}
+    QCOMPARE (found, 1);
+    for (auto const * name : {"mainwindow.cpp", "mainwindow_nbmlayout.cpp", "NbmNotifyPage.cpp"})
+      {
+        QFile src {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + QLatin1String (name)};
+        QVERIFY2 (src.open (QIODevice::ReadOnly | QIODevice::Text), name);
+        auto const text = QString::fromUtf8 (src.readAll ());
+        QVERIFY2 (text.contains (QLatin1String ("\"NBM/ColorEveryLine\", true)")), name);
+        QVERIFY2 (!text.contains (QLatin1String ("\"NBM/ColorEveryLine\", false)")), name);
+      }
+  }
+
+  // voce 847, chi aggiorna: si accende una volta sola, dietro il suo segno, e dopo le impostazioni di serie
+  void everyLineTurnedOnOnceForUpdaters ()
+  {
+    QFile src {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_nbmlayout.cpp")};
+    QVERIFY (src.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const text = QString::fromUtf8 (src.readAll ());
+    int const guard = text.indexOf (QLatin1String ("if (!m_settings->value (\"NBM/ColorEveryLineOnce\", false).toBool ())"));
+    int const mark = text.indexOf (QLatin1String ("m_settings->setValue (\"NBM/ColorEveryLineOnce\", true);"));
+    int const defaults = text.indexOf (QLatin1String ("        nbmApplyDefaults ();"));
+    QVERIFY (defaults > 0);
+    QVERIFY (guard > defaults);
+    QVERIFY (mark > guard);
+  }
+
   // IC8TEM-Claude (22/12, voce 672): unendo due rami git incollava due testi vicini in un solo <message>: Qt tiene l'ultimo e
   // l'altro usciva in inglese. Ne aveva 67, in 22 lingue. Un messaggio ha un testo e una traduzione
   void translationsKeepOneTextPerMessage ()

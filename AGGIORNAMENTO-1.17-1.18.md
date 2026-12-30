@@ -25,3 +25,4 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TE
 - **Voce 840 (IC8TEM):** «⚠ locatore?» se il locatore è lontano dal paese del nominativo. Prova `test_nbm_grid_country`.
 - **Voce 842 (IK0NHT, Pierluigi):** il clic su un modo digitale riporta la radio in dati, una volta.
 - **Voce 843 (IZ0BTV, Simone):** Multi Answer, la TX non resta più spenta in tre casi. Prova `test_wsjtx_ma_tx`.
+- **Voce 847 (IK3BNO, Emiliano):** «Colore su tutte le righe» acceso di serie, e una volta sola per chi aggiorna. Si spegne in Vista › Aspetto › Già lavorato. Prova `test_nbm_profiles_everyLine*`.

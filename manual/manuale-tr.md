@@ -466,7 +466,7 @@ Renkler JTDX'teki gibidir: **renk her zaman satırın tamamına uygulanır**.
 - **Metin** mesaj türünü söyler: CQ siyah, size gelen mesajlar kırmızı ve kalın, DX'inizin başkalarıyla satırları gri.
 - **Arka plan** neyin yeni olduğunu söyler: DXCC, grid, önek, çağrı işareti, ayrıca «bantta» veya «bant grubunda».
 - **Daha önce çalışılanlar**: üstü çizili.
-- «Harlequin» etkisinden kaçınmak için renkler yalnızca çalışılacak satırlarda (CQ, 73, sizi çağıranlar) kullanılır.
+- Renkler, raporlar, RRR ve RR73 dahil tüm satırlarda kullanılır.
 
 Öncelik sırası ve renkler **Ayarlar › Renkler** içinde tüm bantlar için veya gruplara göre (HF, VHF, UHF, Up) değiştirilir.
 
@@ -801,6 +801,6 @@ NBMODES-IC8TEM, **IC8TEM** tarafından yazılmış özgür bir yazılımdır (GP
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX
 
 ve test sürümlerini deneyen ve loglarını gönderen tüm radyo amatörlerine.

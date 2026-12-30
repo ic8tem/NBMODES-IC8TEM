@@ -466,7 +466,7 @@ A színek a JTDX-hez igazodnak: **a szín mindig az egész sorra vonatkozik**.
 - A **szöveg** az üzenet típusát mutatja: CQ fekete, a neked szóló üzenetek pirosak és félkövérek, a DX-ed másokkal folytatott sorai szürkék.
 - A **háttér** azt mutatja, mi új: DXCC, lokátornégyzet, prefix, hívójel, «a sávon» vagy «a sávcsoportban» is.
 - **Korábbi QSO-k**: áthúzva.
-- A színek csak a megdolgozandó sorokra (CQ, 73, aki hív téged) vonatkoznak, hogy elkerüljük a «harlekin» hatást.
+- A színek minden sorra vonatkoznak, a riportokra, az RRR-re és az RR73-ra is.
 
 A prioritási sorrend és a színek a **Beállítások › Színek** alatt változtathatók, minden sávra vagy csoportonként (HF, VHF, UHF, Up).
 
@@ -799,6 +799,6 @@ Külön köszönet a **béta tesztelőknek**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Emiliano, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · Luca, IZ5MMT · I2SVA · Rick, DV6YDG · Carlo, IZ1KGY · Massimo, I5MZY · Felipe, CE3SX · Paolino, IK6BFH · IK4ICZ · Steffen, DD0VF · Davide, IZ8ESX; Francesco, IK0XBX · Andrea, IW0QOX
 
 és minden rádióamatőrnek, aki kipróbálja a tesztverziókat és elküldi a naplóit.

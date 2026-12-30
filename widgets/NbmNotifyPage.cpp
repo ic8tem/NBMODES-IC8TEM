@@ -552,7 +552,7 @@ namespace nbm
     workedColor_ = workedSet_[liveDark_];
     // IC8TEM-Claude (4/12, C13): voci JTDX; la casella RR73/73 segue da sola la scheda Registro e LoTW
     QSignalBlocker b3 {potential_}, b4 {inverse_}, b5 {markRed_}, b6 {markBlue_}, b7 {hideHint_}, b8 {markOther_};
-    potential_->setChecked (settings_->value ("NBM/ColorEveryLine", false).toBool ());
+    potential_->setChecked (settings_->value ("NBM/ColorEveryLine", true).toBool ());
     inverse_->setChecked (settings_->value (kGroup + "Inverse", false).toBool ());
     markRed_->setChecked (settings_->value (kGroup + "MarkMyCall", true).toBool ());
     markBlue_->setChecked (settings_->value (kGroup + "MarkQsoPartner", false).toBool ());
