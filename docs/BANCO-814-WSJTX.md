@@ -141,9 +141,32 @@ Le 18 righe tolte, controllate una per una con `tools/banco814/tolte.js`:
 - **1 era probabilmente buona**: `R0WW G7EVY IO83`, persa di riflesso perché stava accanto a un segnale tolto. Nella 1.17.0 non c'era:
   l'aveva portata la seconda correzione, che su quell'ora scende da 62 a 61 righe in più.
 
-Al loro posto escono 6 righe, fra cui `RW4HD EA1AHP RR73`, `YR0M F5OYA/P RR73`, `OE8DBK CT7BRV RR73` e `CQ F6FBI IN96`. **Resta un
-difetto**: YO9DEH ora riceve `-12`, cioè il rapporto di prima ripetuto, mentre dal QSO ci si aspetta `RR73`. Quando il testo è uguale a
-quello del periodo prima la regola non interviene.
+Al loro posto escono 6 righe, fra cui `RW4HD EA1AHP RR73`, `YR0M F5OYA/P RR73`, `OE8DBK CT7BRV RR73` e `CQ F6FBI IN96`.
+
+### Seguito: il rapporto di prima ripetuto
+
+**Fatti.** Alle 09:16:30 YO9DEH riceveva ancora `-12`, cioè il messaggio di R6OJ delle 09:16:00 ripetuto, benché avesse già risposto
+`R-09`. Togliere tutte le ripetizioni deboli sarebbe sbagliato: alcune sono vere, perché il corrispondente non ha sentito
+(`DK0ULR UB6OCB -19`, `RV3SBS RL6F/M +03`).
+
+**Cosa cambia.** Con 13 simboli giusti o meno su 39, un rapporto ripetuto non si scrive solo se nel periodo appena finito il
+corrispondente l'ha già confermato. Se il testo si legge bene, la riga resta: `ON8WR LB0XJ -11` delle 09:22:45 esce ancora, e la scrive
+anche WS.
+
+| Due processori | periodi | righe prima | righe dopo | tolte | nuove |
+|---|---:|---:|---:|---:|---:|
+| i 40 periodi veri | 40 | 1093 | 1093 | 0 | 0 |
+| 24/12, mai usati per scegliere la regola | 162 | 2663 | 2663 | 0 | 0 |
+| 29/12, dalle 8:43 alle 9:43 | 240 | 12703 | 12702 | 2 | 1 |
+| banda affollata simulata | 30 | 979 | 979 | 0 | 0 |
+| solo rumore, 200 periodi, e 40 al contrario | 240 | 1 | 1 | 0 | 0 |
+
+«Prima» è il decoder con la terza correzione, ricompilato sulla stessa base. Le due righe tolte sono sbagliate: `YO9DEH R6OJ -12`, al cui
+posto non esce niente (WS scrive `RR73`), e `ON8WR LB0XJ -11` delle 09:23:15, al cui posto esce `RR73`, come in WS. Nessuna riga buona
+si perde. Con tre processori, sui due gruppi più grandi, si toglie solo quella di R6OJ.
+
+**Attenzione a chi rifà le prove.** Il risultato cambia di qualche riga con il numero di processori che il programma vede: sullo stesso
+decoder, fra due e tre, fino a 6 righe in un senso e 6 nell'altro su 12700. Prima e dopo si confrontano solo a parità di processori.
 
 ## Costo
 
@@ -166,8 +189,9 @@ La memoria di picco non cambia: 25 MB in FT4 e 48 in FT8; WS 58 e 77.
 - **Il guadagno FT4 è misurato su segnali simulati**: quanti ritardi oltre 1,1 s ci siano in aria non lo so.
 - **«WS completo» è una somma fatta da me** di due suoi modi: chi usa WS ne tiene acceso uno.
 - **La regola sui rapporti** l'ho scelta guardando i periodi del 29/12; i 162 del 24/12 la confermano, ma i casi sono pochi: 18 in
-  442 periodi.
-- **Il costo in CPU** è stato misurato prima della terza correzione, che aggiunge solo un conteggio di 58 simboli.
+  442 periodi. Per le ripetizioni sono ancora meno: 2, tutte del 29/12.
+- **Il costo in CPU** è stato misurato prima della terza correzione, che aggiunge solo un conteggio di 58 simboli
+  e, di rado, una ricerca fra i messaggi del periodo appena finito.
 - **La soglia di -20,5 dB** l'ho scelta guardando 202 periodi e poi verificata su altri 240. Con molti disturbi qualche riga falsa in più
   è possibile.
 - **La compilazione completa del programma non l'ho fatta**: ho ricompilato i file cambiati e collegato il solo decoder. Nove test fissi
