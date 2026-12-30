@@ -23040,6 +23040,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>Leave as it is</source>
         <translation>Ostavi tako</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Manje pozivne oznake između &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40710,6 +40714,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Od profila u upotrebi radi profil s vlastitom radiostanicom, zvukom i postavkama. Dnevnik, QSO-i koji čekaju slanje i lozinke ostaju.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Piše pozivne oznake između &lt; &gt; jednu točku manje u dekodiranim recima: dugi reci zauzimaju manje mjesta i država se lakše čita.</translation>
     </message>
 </context>
 <context>

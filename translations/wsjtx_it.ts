@@ -24569,6 +24569,10 @@ Nominativo, SNR in dB, distanza o paese, azimut, minuti fa. ⧉ apre l&apos;elen
         <source>The radio did not accept the frequency</source>
         <translation>La radio non ha accettato la frequenza</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Nominativi fra &lt; &gt; più piccoli</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -43546,6 +43550,10 @@ Adesso NBMODES si chiude: riaprilo e troverai tutto.</translation>
     <message>
         <source>Opens the Settings on who counts as a LoTW user: days, since, until.</source>
         <translation>Apre le Impostazioni su chi conta come utente LoTW: giorni, dal, fino al.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Scrive i nominativi fra &lt; &gt; un punto più piccoli nelle righe decodificate: le righe lunghe occupano meno posto e il paese si legge meglio.</translation>
     </message>
 </context>
 <context>

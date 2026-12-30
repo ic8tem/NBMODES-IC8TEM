@@ -24200,6 +24200,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Leave as it is</source>
         <translation>Lad det være</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Mindre kaldesignaler mellem &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -41981,6 +41985,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Laver ud fra den aktive profil en profil med egen radio, lyd og indstillinger. Loggen, QSO&apos;er der venter på at blive sendt, og adgangskoder bliver.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Skriver kaldesignalerne mellem &lt; &gt; ét punkt mindre i de dekodede linjer: lange linjer fylder mindre, og landet er lettere at læse.</translation>
     </message>
 </context>
 <context>

@@ -22911,6 +22911,10 @@ Indicativ, SNR în dB, distanță sau țară, azimut, acum câte minute. ⧉ des
         <source>Leave as it is</source>
         <translation>Lasă așa</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Indicative între &lt; &gt; mai mici</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37240,6 +37244,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Din profilul folosit face unul cu stație, sunet și setări proprii. Jurnalul, QSO-urile care așteaptă trimiterea și parolele rămân.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Scrie indicativele dintre &lt; &gt; cu un punct mai mici în liniile decodate: liniile lungi ocupă mai puțin loc, iar țara se citește mai ușor.</translation>
     </message>
 </context>
 <context>

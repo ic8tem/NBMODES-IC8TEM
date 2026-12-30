@@ -1021,6 +1021,66 @@ private slots:
     QCOMPARE (DisplayText::nbmLineText (display.document ()->lastBlock ()).mid (24, 13), QString {"CQ N5AAA EM12"});
   }
 
+  // voce 853 (IZ7NLJ): nominativi fra < > un punto piu' piccoli, a scelta; il testo della riga non cambia, il pallino delle
+  // righe corte resta in colonna, quello delle righe lunghe torna indietro; spegnendo tutto torna com'era
+  void smallHashCallsAreOptional ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    DisplayText::setNbmSmallHash (false);
+    DisplayText display;
+    display.resize (900, 400);
+    display.setContentFont (QFont {"Courier New", 14});
+    display.set_configuration (configuration_.get (), true);
+    display.show ();
+    auto const show = [&] (QString const& line) {
+        return display.displayDecodedText (DecodedText {line}, "IC8TEM", "FT8", true, logbook, "20m");
+      };
+    QStringList const rows {"175415   2  0.1 1203 ~  CQ OK1DOL JN69", "175415   0  0.1 1203 ~  <F1PBZ> OK1DOL 73",
+                            "175415  -1  0.1  941 ~  <PJ4/K1ABC/P> EA1FCH R-19"};
+    for (auto const& r : rows) QVERIFY (show (r));
+    auto const block = [&] (int i) {return display.document ()->findBlockByNumber (i);};
+    // misura del primo carattere di s nella riga
+    auto const size = [&] (int i, QString const& s) {
+        QTextCursor c {block (i)};
+        c.setPosition (block (i).position () + block (i).text ().indexOf (s) + 1);
+        return c.charFormat ().fontPointSize ();
+      };
+    auto const dotX = [&] (int i) {
+        QTextCursor c {block (i)};
+        c.setPosition (block (i).position () + DisplayText::nbmMarkerAt (block (i)));
+        return display.cursorRect (c).left ();
+      };
+    for (int i = 0; i < 3; ++i) QVERIFY (DisplayText::nbmMarkerAt (block (i)) > 0);
+    QStringList texts; QList<int> dots;
+    for (int i = 0; i < 3; ++i) {texts << block (i).text (); dots << dotX (i);}
+    QCOMPARE (dots[0], dots[1]);
+    QVERIFY (dots[2] > dots[0]);
+    QCOMPARE (size (1, "<F1PBZ>"), 14.);   // spento di serie
+    auto const check = [&] {
+        QCOMPARE (size (0, "CQ OK1DOL"), 14.);
+        QCOMPARE (size (1, "<F1PBZ>"), 13.);
+        QCOMPARE (size (1, "OK1DOL"), 14.);
+        QCOMPARE (size (2, "<PJ4/K1ABC/P>"), 13.);
+        QCOMPARE (size (2, "EA1FCH"), 14.);
+        for (int i = 0; i < 3; ++i) QCOMPARE (block (i).text (), texts[i]);
+        QVERIFY2 (qAbs (dotX (1) - dots[0]) <= 1, qPrintable (QString {"%1 %2"}.arg (dotX (1)).arg (dots[0])));
+        QVERIFY2 (dotX (2) < dots[2] && dotX (2) >= dots[0] - 1, qPrintable (QString {"%1 %2"}.arg (dotX (2)).arg (dots[2])));
+      };
+    DisplayText::setNbmSmallHash (true);
+    display.nbmSmallHashRows ();
+    check ();
+    display.clear ();
+    for (auto const& r : rows) QVERIFY (show (r));   // righe nuove con la scelta accesa
+    check ();
+    DisplayText::setNbmSmallHash (false);
+    display.nbmSmallHashRows ();
+    QCOMPARE (size (1, "<F1PBZ>"), 14.);
+    for (int i = 0; i < 3; ++i) QCOMPARE (dotX (i), dots[i]);
+  }
+
   // voce 849 (IZ7NLJ, riga delle 145600 del 30/12): i due righi di un SMSG hanno un solo spazio dopo il «~», come le altre
   // righe, e si rileggono nelle colonne di WSJT-X (doppio clic)
   void compoundRowsHaveOneSpaceAfterTheMode ()

@@ -22908,6 +22908,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Leave as it is</source>
         <translation>ऐसे ही रहने दें</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>&lt; &gt; के बीच छोटे कॉलसाइन</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37234,6 +37238,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>उपयोग में आ रही प्रोफ़ाइल से अपने रेडियो, ऑडियो और सेटिंग वाली प्रोफ़ाइल बनाता है. लॉग, भेजे जाने वाले QSO और पासवर्ड बने रहते हैं.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>डिकोड की गई पंक्तियों में &lt; &gt; के बीच के कॉलसाइन एक पॉइंट छोटे लिखता है: लंबी पंक्तियाँ कम जगह लेती हैं और देश पढ़ना आसान होता है।</translation>
     </message>
 </context>
 <context>

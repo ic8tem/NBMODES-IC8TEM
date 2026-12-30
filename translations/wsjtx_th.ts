@@ -22905,6 +22905,10 @@ Callsign, SNR in dB, distance or country, azimuth, minutes ago. ⧉ opens the fu
         <source>Leave as it is</source>
         <translation>ปล่อยไว้อย่างนี้</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>สัญญาณเรียกขานใน &lt; &gt; ตัวเล็กลง</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37228,6 +37232,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>สร้างจากโปรไฟล์ที่ใช้อยู่เป็นโปรไฟล์ที่มีวิทยุ เสียง และการตั้งค่าของตัวเอง ล็อก QSO ที่รอส่ง และรหัสผ่านยังอยู่</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>เขียนสัญญาณเรียกขานที่อยู่ใน &lt; &gt; เล็กลงหนึ่งพอยต์ในบรรทัดที่ถอดรหัสแล้ว: บรรทัดยาวใช้พื้นที่น้อยลงและอ่านชื่อประเทศได้ง่ายขึ้น</translation>
     </message>
 </context>
 <context>

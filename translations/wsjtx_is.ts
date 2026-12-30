@@ -22908,6 +22908,10 @@ Kallmerki, SNR í dB, fjarlægð eða land, stefnuhorn, mínútur síðan. ⧉ o
         <source>Leave as it is</source>
         <translation>Láta þetta vera</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Minni kallmerki milli &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37234,6 +37238,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Býr til úr sniðinu í notkun snið með eigin talstöð, hljóði og stillingum. Dagbókin, QSO sem bíða sendingar og lykilorð haldast.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Skrifar kallmerkin milli &lt; &gt; einum punkti minni í afkóðuðu línunum: langar línur taka minna pláss og landið er auðveldara að lesa.</translation>
     </message>
 </context>
 <context>

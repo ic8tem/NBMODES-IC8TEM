@@ -2569,6 +2569,10 @@ schermo piccolo**: vale subito.
 in tutte le viste e su ogni schermo, con lo stesso carattere. È spenta di serie, perché le righe si toccano di più; vale
 subito, anche per le righe già scritte.
 
+**Nominativi fra < > più piccoli.** **☰ › Vista › Nominativi fra < > più piccoli** scrive i nominativi fra le parentesi `< >`, come
+`<S79/OL1T>`, un punto più piccoli del resto della riga. Le righe lunghe occupano meno posto e il paese a destra si legge meglio.
+È spenta di serie, vale in tutte le viste e subito, anche per le righe già scritte.
+
 ### Lo spettro su monitor 4:3 e finestre strette
 
 Dalla 1.11.0 la finestra **Spettro** (la cascata) si stringe molto di più:

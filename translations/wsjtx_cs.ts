@@ -22911,6 +22911,10 @@ Značka, SNR v dB, vzdálenost nebo země, azimut, před kolika minutami. ⧉ ot
         <source>Leave as it is</source>
         <translation>Nechat tak</translation>
     </message>
+    <message>
+        <source>Smaller calls between &lt; &gt;</source>
+        <translation>Menší značky mezi &lt; &gt;</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37240,6 +37244,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Makes a profile with its own radio, audio and settings from the one in use. The log, the QSOs waiting to be sent and the passwords stay.</source>
         <translation>Z používaného profilu vytvoří profil s vlastním rádiem, zvukem a nastavením. Deník, QSO čekající na odeslání a hesla zůstanou.</translation>
+    </message>
+    <message>
+        <source>Writes the callsigns between &lt; &gt; one point smaller in the decoded lines: long lines take less room and the country is easier to read.</source>
+        <translation>Píše volací značky mezi &lt; &gt; v dekódovaných řádcích o bod menší: dlouhé řádky zaberou méně místa a země se lépe čte.</translation>
     </message>
 </context>
 <context>

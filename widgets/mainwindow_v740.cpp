@@ -46,5 +46,20 @@ void MainWindow::nbmSmallMoreSetup ()
       for (auto * t : findChildren<DisplayText *> ()) t->nbmLineHeights ();
     });
   ui->menuView->addAction (lines);
+
+  // IC8TEM-Claude (30/12, voce 853, IZ7NLJ): nominativi fra < > un punto piu' piccoli, su ogni schermo, spenta di serie
+  bool const smallHash = m_settings->value (QStringLiteral ("NBM/Layout/SmallHashCalls"), false).toBool ();
+  DisplayText::setNbmSmallHash (smallHash);
+  auto * hash = new QAction {tr ("Smaller calls between < >"), this};
+  hash->setObjectName (QStringLiteral ("nbmActSmallHash"));
+  hash->setCheckable (true);
+  hash->setChecked (smallHash);
+  connect (hash, &QAction::toggled, this, [this] (bool on) {
+      m_settings->setValue (QStringLiteral ("NBM/Layout/SmallHashCalls"), on);
+      LOG_INFO ("Nominativi fra < > un punto piu' piccoli: " << (on ? "accesi" : "spenti"));
+      DisplayText::setNbmSmallHash (on);
+      for (auto * t : findChildren<DisplayText *> ()) t->nbmSmallHashRows ();
+    });
+  ui->menuView->addAction (hash);
   QTimer::singleShot (0, this, [this] {nbmLegendPlace ();});   // a finestra costruita
 }
