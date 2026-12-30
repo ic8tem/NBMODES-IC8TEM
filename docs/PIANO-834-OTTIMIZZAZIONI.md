@@ -52,15 +52,15 @@ quello che non è migliorato.
   più copiare 20 MB nel thread della finestra.
 - **30/12, PSK Reporter:** l'elenco dei nominativi si pulisce una volta al minuto e non a ogni spot; gli spot mandati sono gli stessi.
 - **30/12, striscia «chi mi chiama»:** si rifà una volta per riga scritta e non fino a tre (`callsMeStripStaysVisible`).
+- **30/12, scheda comandi:** le misure delle 15 forme si ricordano per modo, vista, carattere e contenuto (`nbmCardContents`): prima si
+  rifacevano a ogni inizio e fine TX. 405 misure nelle prove: in media 93 ms, al massimo 308, sul PC di sviluppo sotto carico.
+  Fumetti senza conversione HTML ripetuta ogni 500 ms; niente controllo della disposizione a finestra ridotta a icona. 155 prove su 155.
+- **30/12, confronto con la 1.17.0** (due processori per la finestra, tre giri alternati): avvio 3,8-4,1 s di CPU contro 3,8; impegnata 122,3-122,6
+  MB contro 122,5-123,8; a riposo nessuna differenza (offscreen, senza audio). Decoder FT8 su 70 periodi, due giri: 86,2 s di CPU contro 85,8;
+  2013 righe contro 2003, nessuna persa. Non misurati: scheda video, un'ora di ascolto, FT4, Q65, MSK144, PC vecchi.
 
 ## 6. Trovato dalla lettura del 30/12, da fare
-- **Ridisegni lenti** (296-386 ms sul PC di sviluppo, registro del 29/12; tutti nei primi secondi dopo l'avvio):
-  `nbmFitMainArrangement` rimisura le 15 forme della scheda a ogni cambio della chiave `fitKey`, che contiene la larghezza della scritta
-  «TX 00/30» e ricorda solo l'ultima misura. Quindi rimisura anche passando da pari a dispari o tornando a un modo già visto. Rimedio:
-  la larghezza maggiore dei due testi nella chiave e le misure ricordate per chiave. Dopo l'unione della 819.
-- Fumetti delle viste compatta e MSHV: HTML convertito in testo ogni 500 ms anche se non cambia.
 - Evidenza dei nominativi: risale il periodo riga per riga a ogni nominativo.
-- Giro da 2 s della scheda anche con la finestra ridotta a icona.
 - Indice di CALL3.TXT da 16 a 12 byte a voce: circa 5 MB fissi in meno.
 - Scala della cascata ridisegnata a ogni riga in JT4 e Q65-D/E.
 - Voci del log più piccole: 2-3 MB, solo con log da 50.000 QSO.
