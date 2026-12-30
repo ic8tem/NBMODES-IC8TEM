@@ -425,7 +425,7 @@ Boje su kao u JTDX-u: **boja se uvijek odnosi na cijeli red**.
 - **Tekst** govori vrstu poruke: CQ crno, poruke vama crveno i podebljano, redovi vašeg DX-a s drugima sivo.
 - **Pozadina** govori što je novo: DXCC, lokator, prefiks, pozivni znak, također «na opsegu» ili «u skupini opsega».
 - **Već odrađeno**: precrtano.
-- Boje se koriste samo za redove za rad (CQ, 73, tko vas zove), da se izbjegne efekt «harlekina».
+- Boje se koriste za sve redove, i za raporte, RRR i RR73.
 
 Redoslijed prioriteta i boje mijenjaju se u **Postavke › Boje**, za sve opsege ili po skupinama (HF, VHF, UHF, Up).
 

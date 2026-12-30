@@ -425,7 +425,7 @@ Renkler JTDX'teki gibidir: **renk her zaman satırın tamamına uygulanır**.
 - **Metin** mesaj türünü söyler: CQ siyah, size gelen mesajlar kırmızı ve kalın, DX'inizin başkalarıyla satırları gri.
 - **Arka plan** neyin yeni olduğunu söyler: DXCC, grid, önek, çağrı işareti, ayrıca «bantta» veya «bant grubunda».
 - **Daha önce çalışılanlar**: üstü çizili.
-- «Harlequin» etkisinden kaçınmak için renkler yalnızca çalışılacak satırlarda (CQ, 73, sizi çağıranlar) kullanılır.
+- Renkler, raporlar, RRR ve RR73 dahil tüm satırlarda kullanılır.
 
 Öncelik sırası ve renkler **Ayarlar › Renkler** içinde tüm bantlar için veya gruplara göre (HF, VHF, UHF, Up) değiştirilir.
 

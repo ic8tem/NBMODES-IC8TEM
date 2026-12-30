@@ -425,7 +425,7 @@ Krāsas ir kā JTDX: **krāsa vienmēr attiecas uz visu rindu**.
 - **Teksts** pasaka ziņojuma veidu: CQ melns, ziņojumi tev sarkani un treknrakstā, tava DX rindas ar citiem pelēkas.
 - **Fons** pasaka, kas ir jauns: DXCC, kvadrāts, prefikss, izsaukuma signāls, arī «joslā» vai «joslu grupā».
 - **Jau nostrādāti**: pārsvītroti.
-- Krāsas lieto tikai rindām, ar kurām strādāt (CQ, 73, kas tevi sauc), lai izvairītos no «arlekīna» efekta.
+- Krāsas lieto visām rindām, arī raportiem, RRR un RR73.
 
 Prioritāšu secību un krāsas maina izvēlnē **Iestatījumi › Krāsas**, visām joslām vai pa grupām (HF, VHF, UHF, Up).
 

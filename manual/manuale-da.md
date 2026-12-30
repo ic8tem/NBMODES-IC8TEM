@@ -425,7 +425,7 @@ Farverne følger JTDX: **farven gælder altid hele linjen**.
 - **Teksten** viser beskedtypen: CQ i sort, beskeder til dig i rødt og fed, linjer fra din DX med andre i gråt.
 - **Baggrunden** viser, hvad der er nyt: DXCC, locatorfelt, præfiks, kaldesignal, også «på båndet» eller «i båndgruppen».
 - **Allerede kørt**: gennemstreget.
-- Farver bruges kun til linjer, der skal køres (CQ, 73, den der kalder dig), for at undgå en «harlekin»-effekt.
+- Farver bruges på alle linjer, også rapporter, RRR og RR73.
 
 Prioriteten og farverne ændres i **Indstillinger › Farver**, for alle bånd eller pr. gruppe (HF, VHF, UHF, Up).
 

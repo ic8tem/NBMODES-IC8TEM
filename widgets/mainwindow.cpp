@@ -3064,7 +3064,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
               a->setChecked (on);
             }
         });
-      add (tr ("Colour every line (CQ, reports, RRR, 73)"), "NBM/ColorEveryLine", false);
+      add (tr ("Colour every line (CQ, reports, RRR, 73)"), "NBM/ColorEveryLine", true);   // voce 811 (IK3BNO): acceso di serie
       sub->addSeparator ();
       add (tr ("Green background"), "NBM/WorkedBackground", false);
       auto * strike = add (tr ("Strikethrough"), "NBM/WorkedStrike", true);

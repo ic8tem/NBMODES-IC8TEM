@@ -15657,10 +15657,10 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
     }
   if (!had.endsWith ("-v5") && !had.endsWith ("-v6"))
     {
-      m_settings->setValue ("NBM/ColorEveryLine", false);
+      m_settings->setValue ("NBM/ColorEveryLine", true);   // voce 811 (IK3BNO): di serie si colorano tutte le righe
       m_settings->setValue ("NBM/WorkedBackground", false);
       m_settings->setValue ("NBM/WorkedStrike", true);
-      LOG_INFO ("Colori v5: solo le righe da lavorare, nuovo nominativo spento, gia' lavorato solo barrato");
+      LOG_INFO ("Colori v5: tutte le righe, nuovo nominativo spento, gia' lavorato solo barrato");
     }
   m_config.apply_nbm_decode_colors (dark);
   m_settings->setValue ("NBM/DecodeColors", want);
@@ -15671,7 +15671,7 @@ void MainWindow::nbmApplyWorkedStyle ()
   auto& st = nbm::workedStyle ();
   auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
-  st.everyLine = m_settings->value ("NBM/ColorEveryLine", false).toBool ();
+  st.everyLine = m_settings->value ("NBM/ColorEveryLine", true).toBool ();
   st.background = m_settings->value ("NBM/WorkedBackground", false).toBool ();
   st.strike = m_settings->value ("NBM/WorkedStrike", true).toBool ();
   st.underline = !st.strike && m_settings->value ("NBM/WorkedUnderline", false).toBool ();
@@ -15696,7 +15696,7 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.markPartner = st.markMyCall && m_settings->value ("NBM/Notify/MarkQsoPartner", false).toBool ();
   st.hideHint = m_settings->value ("NBM/Notify/HideHint", false).toBool ();
   // IC8TEM-Claude (8/12, log 1.4.1: «altri false» con MarkOtherStd acceso): il segno vale anche senza «colora
-  // ogni riga» (spento di serie), come in JTDX: le novita' dei rapporti finiscono nel carattere di controllo
+  // ogni riga», come in JTDX: le novita' dei rapporti finiscono nel carattere di controllo
   st.markOther = m_settings->value ("NBM/Notify/MarkOtherStd", false).toBool ();
   // N2 (30/11 sera, IC8TEM): in aria le righe segnate dubbie erano troppe e, controllate, buone:
   // la regola e' tolta. La rete resta solo nel registro (righe «N2 DUBBIA») per riaddestrarla sui dati veri.

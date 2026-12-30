@@ -2078,7 +2078,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           }
       }
     // IC8TEM-Claude (23/12, voce 755, IK0NHT: «la barratura delle decodifiche di stazioni non avviene più»): con «colora
-    // ogni riga» spento (di serie dal 1/12) le scelte di «Già lavorato» (barrato, sottolineato, sfondo) non facevano
+    // ogni riga» spento (di serie dal 1/12 alla 1.17.0) le scelte di «Già lavorato» (barrato, sottolineato, sfondo) non facevano
     // niente, neanche accese. Valgono sulle righe CQ e 73, come i colori, e solo col nominativo a log su questa banda:
     // «nessuna novità» non basta, perché «nuovo nominativo» di serie è spento e si barrava chi non è mai stato lavorato
     else if (!style.everyLine && nbmCq73Line)
@@ -2095,7 +2095,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       }
     // IC8TEM-Claude (8/12, IC8TEM: «manca la visualizzazione dei colori», poi «bisogna colorare tutto il rigo»):
     // anche senza «colora ogni riga» le novita' delle righe non CQ/73 (rapporti, RR73...) colorano lo sfondo
-    // dell'intera riga, in grassetto; prima il colore si calcolava solo con «colora ogni riga» acceso (spento di serie)
+    // dell'intera riga, in grassetto; prima il colore si calcolava solo con «colora ogni riga» acceso
     else if (!style.everyLine && style.markOther && !nbmCq73Line && displayDXCCEntity && facts.worked && facts.entity
              && !facts.sender.isEmpty ())
       {

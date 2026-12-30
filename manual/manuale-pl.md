@@ -425,7 +425,7 @@ Kolory są jak w JTDX: **kolor zawsze dotyczy całej linii**.
 - **Tekst** mówi o typie wiadomości: CQ czarny, wiadomości do Ciebie czerwone i pogrubione, linie Twojego DX z innymi szare.
 - **Tło** mówi, co jest nowe: DXCC, lokator, prefiks, znak, także «na paśmie» albo «w grupie pasm».
 - **Wcześniej zrobione**: przekreślone.
-- Kolory są używane tylko dla linii do zrobienia (CQ, 73, kto Cię woła), aby uniknąć efektu «arlekina».
+- Kolory są używane dla wszystkich linii, także raportów, RRR i RR73.
 
 Kolejność priorytetów i kolory zmienia się w **Ustawienia › Kolory**, dla wszystkich pasm albo grupami (HF, VHF, UHF, Up).
 

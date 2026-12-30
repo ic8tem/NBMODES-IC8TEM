@@ -425,7 +425,7 @@ As cores seguem o JTDX: **a cor aplica-se sempre à linha inteira**.
 - O **texto** diz o tipo de mensagem: CQ a preto, mensagens para si a vermelho e negrito, linhas do seu DX com outros a cinzento.
 - O **fundo** diz o que é novo: DXCC, quadrado, prefixo, indicativo, também «na banda» ou «no grupo de bandas».
 - **Já trabalhados**: riscados.
-- As cores só se usam nas linhas a trabalhar (CQ, 73, quem o chama), para evitar um efeito «arlequim».
+- As cores usam-se em todas as linhas, incluindo relatórios, RRR e RR73.
 
 A ordem de prioridade e as cores mudam-se em **Definições › Cores**, para todas as bandas ou por grupos (HF, VHF, UHF, Up).
 

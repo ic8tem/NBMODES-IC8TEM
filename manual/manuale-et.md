@@ -425,7 +425,7 @@ Värvid on nagu JTDX-is: **värv kehtib alati kogu reale**.
 - **Tekst** ütleb sõnumi tüübi: CQ must, sõnumid sulle punased ja paksus kirjas, sinu DX-i read teistega hallid.
 - **Taust** ütleb, mis on uut: DXCC, ruut, prefiks, kutsung, ka «sagedusalal» või «sagedusalade rühmas».
 - **Varem töötatud**: läbi kriipsutatud.
-- Värve kasutatakse ainult töötamist väärivate ridade jaoks (CQ, 73, kes sind kutsub), et vältida «harlekiini» efekti.
+- Värve kasutatakse kõigil ridadel, ka raportite, RRR ja RR73 puhul.
 
 Prioriteetide järjekorda ja värve muudetakse menüüs **Seaded › Värvid**, kõigile sagedusaladele või rühmade kaupa (HF, VHF, UHF, Up).
 

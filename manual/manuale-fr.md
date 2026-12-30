@@ -425,7 +425,7 @@ Les couleurs suivent JTDX : **la couleur s'applique toujours à toute la ligne**
 - Le **texte** indique le type de message : CQ en noir, messages pour vous en rouge et gras, lignes de votre DX avec d'autres en gris.
 - Le **fond** indique ce qui est nouveau : DXCC, carré, préfixe, indicatif, aussi «sur la bande» ou «dans le groupe de bandes».
 - **Déjà contactés** : barrés.
-- Les couleurs ne servent que pour les lignes à contacter (CQ, 73, qui vous appelle), pour éviter un effet «arlequin».
+- Les couleurs servent pour toutes les lignes, y compris les reports, RRR et RR73.
 
 L'ordre de priorité et les couleurs se changent dans **Paramètres › Couleurs**, pour toutes les bandes ou par groupes (HF, VHF, UHF, Up).
 

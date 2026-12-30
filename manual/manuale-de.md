@@ -425,7 +425,7 @@ Die Farben folgen JTDX: **Die Farbe gilt immer für die ganze Zeile**.
 - Der **Text** zeigt die Nachrichtenart: CQ schwarz, Nachrichten an dich rot und fett, Zeilen deines DX mit anderen grau.
 - Der **Hintergrund** zeigt, was neu ist: DXCC, Feld, Präfix, Rufzeichen, auch «auf dem Band» oder «in der Bandgruppe».
 - **Bereits gearbeitet**: durchgestrichen.
-- Farben gibt es nur für die zu arbeitenden Zeilen (CQ, 73, wer dich ruft), um einen «Harlekin»-Effekt zu vermeiden.
+- Farben gibt es für alle Zeilen, auch für Rapporte, RRR und RR73.
 
 Reihenfolge und Farben änderst du in **Einstellungen › Farben**, für alle Bänder oder nach Gruppen (KW, VHF, UHF, Up).
 

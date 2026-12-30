@@ -425,7 +425,7 @@ A színek a JTDX-hez igazodnak: **a szín mindig az egész sorra vonatkozik**.
 - A **szöveg** az üzenet típusát mutatja: CQ fekete, a neked szóló üzenetek pirosak és félkövérek, a DX-ed másokkal folytatott sorai szürkék.
 - A **háttér** azt mutatja, mi új: DXCC, lokátornégyzet, prefix, hívójel, «a sávon» vagy «a sávcsoportban» is.
 - **Korábbi QSO-k**: áthúzva.
-- A színek csak a megdolgozandó sorokra (CQ, 73, aki hív téged) vonatkoznak, hogy elkerüljük a «harlekin» hatást.
+- A színek minden sorra vonatkoznak, a riportokra, az RRR-re és az RR73-ra is.
 
 A prioritási sorrend és a színek a **Beállítások › Színek** alatt változtathatók, minden sávra vagy csoportonként (HF, VHF, UHF, Up).
 

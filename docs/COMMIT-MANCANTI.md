@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Dopo la 1.17.0
+
+- **[FATTA il 30/12, da compilare e da guardare a video] 811**, IK3BNO (Emiliano): «partire con impostazione di "colora tutti i righi" abilitata di default». «Colore su tutte le righe» acceso di serie nelle installazioni nuove (`defaults/nbmodes-defaults.ini` e valori di riserva nel codice). Chi aggiorna tiene la sua scelta: la revisione del file resta 2, perché alzarla rimetterebbe di serie anche tutti i colori scelti dall'operatore (voci con «!»). Supera la G21 («arlecchino») per questa sola scelta. Prova: test_nbm_defaults (everyLineColouredByDefault), non ancora eseguita. Manuali .md aggiornati; HTML e PDF da rigenerare alla pubblicazione.
+
 ## Per la 1.17.0
 
 - **[FATTA il 29/12, da provare su un PC vero da 4 GB e sul Mac] 809**, ottimizzazione prima della 1.17.0 (IC8TEM: «prima di pubblicare effettua nuova ottimizzazione di cpu gpu ram»). ctest completo: un solo rosso, quello noto (`test_wsjtx_space_linux_1600x900`). Resta: copiare `docs/bozze/ottimizzazioni-1.17.0.html` e `.en.html` nel sito alla pubblicazione; la FFTW con NEON (`docs/STUDIO-MAC-809.md`) è fuori dalla 1.17.0 finché manca il confronto sul Mac.

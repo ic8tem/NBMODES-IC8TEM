@@ -425,7 +425,7 @@ Färgerna följer JTDX: **färgen gäller alltid hela raden**.
 - **Texten** visar meddelandetypen: CQ i svart, meddelanden till dig i rött och fetstil, rader från din DX-station med andra i grått.
 - **Bakgrunden** visar vad som är nytt: DXCC, ruta, prefix, signal, även «på bandet» eller «i bandgruppen».
 - **Körda tidigare**: genomstrukna.
-- Färger används bara för rader att köra (CQ, 73, den som anropar dig), för att undvika en «harlekin»-effekt.
+- Färger används på alla rader, även rapporter, RRR och RR73.
 
 Prioritetsordning och färger ändras i **Inställningar › Färger**, för alla band eller per grupp (HF, VHF, UHF, Up).
 

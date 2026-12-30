@@ -425,7 +425,7 @@ Els colors segueixen JTDX: **el color s'aplica sempre a tota la línia**.
 - El **text** diu el tipus de missatge: CQ en negre, missatges per a tu en vermell i negreta, línies del teu DX amb altres en gris.
 - El **fons** diu què és nou: DXCC, quadrícula, prefix, indicatiu, també «a la banda» o «al grup de bandes».
 - **Ja treballats**: ratllats.
-- Els colors només es fan servir a les línies per treballar (CQ, 73, qui et crida), per evitar un efecte «arlequí».
+- Els colors es fan servir a totes les línies, també als informes, RRR i RR73.
 
 L'ordre de prioritat i els colors es canvien a **Configuració › Colors**, per a totes les bandes o per grups (HF, VHF, UHF, Up).
 
