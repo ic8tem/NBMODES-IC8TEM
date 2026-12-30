@@ -312,6 +312,7 @@
 #include "widgets/NbmVolumeWatch.hpp"       // IC8TEM-Claude (16/12, voce 446): volumi, rotella solo dopo un clic, registro
 #include "widgets/NbmStatoSpie.hpp"         // IC8TEM-Claude (16/12, voce 452): spia AUDIO e conteggio dei periodi vuoti
 #include "widgets/NbmSavedFiles.hpp"        // IC8TEM-Claude (17/12, voce 474): pulizia P2 solo sui file del programma
+#include "widgets/NbmElideLabel.hpp"        // IC8TEM-Claude (30/12, voce 819): nomi lunghi che non allargano la scheda
 #include "widgets/NbmShrinkButton.hpp"      // IC8TEM-Claude (29/12, voce 819): pulsanti che si stringono con la scritta intera
 #include "widgets/NbmWrapRow.hpp"           // IC8TEM-Claude (29/12, voce 819): riga di comandi che va a capo
 
@@ -796,6 +797,7 @@ struct MainWindow::NbmMockup
   // la scelta precedente era fatta a una misura vera (non il primo passaggio a ~470 px in cui non entra
   // nulla): solo allora vale il margine di 24 px per cambiare
   bool settled {false};
+  bool bannerSeen {false};                 // voce 819 (30/12): il riquadro degli avvisi c'era all'ultima scelta
   int narrowPushW {-1};                    // larghezza a cui il pannello stretto ha preso lo spazio libero
   // IC8TEM-Claude (6/12, IC8TEM: «finestra minimale», bozzetto Istanze-compatte-proposta): Vista › Compatta,
   // per due NBMODES affiancati su 1920x1080. Una riga di comandi al posto di barra dei menu e pillole,
@@ -3134,9 +3136,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto const app = QCoreApplication::applicationName ();
     int const dash = app.indexOf (" - ");
     if (dash > 0)
-      info->addWidget (label (tr ("Instance: %1").arg (app.mid (dash + 3)), "nbmMuted", qso));
+      {
+        // voce 819: il nome non allarga la scheda (NbmElideLabel.hpp)
+        auto * instance = new nbm::ElideLabel {tr ("Instance: %1").arg (app.mid (dash + 3)), qso};
+        instance->setObjectName (QStringLiteral ("nbmMuted"));
+        info->addWidget (instance);
+      }
   }
-  mk.rigInfo = label ({}, "nbmMuted", qso);
+  mk.rigInfo = new nbm::ElideLabel {{}, qso};   // voce 819: come il nome dell'istanza
+  mk.rigInfo->setObjectName (QStringLiteral ("nbmMuted"));
   info->addWidget (mk.rigInfo);
   {
     auto * trv = new QHBoxLayout;
@@ -10580,7 +10588,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           // pezzi si coprivano (Tx1-Tx6 sui pallini, Ferma TX su Abilita TX). Si stringono i campi e le tendine, «Colore» resta col
           // solo campione, e lo strumento del livello, che le altre viste non hanno, lascia il posto. Conta solo la larghezza del
           // divisore in caratteri: niente dipende da com'era la finestra un attimo prima
-          mk.jtdxSyncs << [this, band = QPointer<QWidget> {band}, bandLow = band->minimumWidth (), mk0 = QPointer<QWidget> {mk.rightCol}] {
+          mk.jtdxSyncs << [this, band = QPointer<QWidget> {band}, w49 = w, mk0 = QPointer<QWidget> {mk.rightCol}] {
               if (!m_nbmMock || !m_nbmMock->jtdxView || !band) return;
               auto * s = ui->decodes_splitter;
               int const total = s->width () - s->handleWidth ();
@@ -10606,6 +10614,10 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                   if (c->text () != text) c->setText (text);
                 }
               ui->signal_meter_widget->setVisible (!narrow && !nbmIsMsMode ());   // nei modi MS c'e' la barretta (nbmRefreshMockup)
+              // IC8TEM-Claude (30/12): il minimo si rifa' ogni volta. Preso una volta sola all'ingresso, contava ancora la testata della
+              // vista di prima, con «Bypass»: venendo dalla normale restava 368 px invece di 295, e in MSK144 a 1024 px «Nominativo DX»
+              // era tagliato; partendo gia' in JTDX no
+              int const bandLow = std::min (w49, nbmBandPaneMinWidth (ui->decodedTextBrowser, band, true));
               setMin (band, narrow ? std::min (bandLow, total * 36 / 100) : bandLow);
               // la griglia in alto ha cinque colonne uguali: comandano «Nominativo DX», l'orologio e «Ricercati, Nascondi, Colore»
               nbmJtdxNarrowTop (narrow);
@@ -14042,7 +14054,13 @@ void MainWindow::nbmFitMainArrangement ()
   // IC8TEM-Claude (5/12, scelta disposizione): ... e solo se quella attuale era stata scelta a una misura
   // vera (mk.settled): all'avvio la prima scelta si fa a ~470 px, non entra nulla e resta la classica; col
   // margine applicato a quella, a 1511x1138 l'Automatica restava classica e a 1511x998 no
-  bool const useMargin = !fresh && mk.settled && !moving;   // voce 819
+  // IC8TEM-Claude (30/12, voce 819): anche quando il riquadro degli avvisi compare o sparisce si sceglie da capo. Prende ~57 px: la
+  // scheda passava alla griglia 2x3, e chiuso l'avviso il margine la teneva li' (MSHV a 1366x705). Il riquadro non dipende dalla
+  // disposizione, quindi niente avanti e indietro
+  bool const banner = mk.errorBanner && !mk.errorBanner->isHidden ();
+  bool const bannerChanged = banner != mk.bannerSeen;
+  mk.bannerSeen = banner;
+  bool const useMargin = !fresh && !bannerChanged && mk.settled && !moving;   // voce 819
   auto fits = [&] (int i) {
       int const margin = (useMargin && curFits && i < cur) ? 24 : 0;
       return nW (i) + margin <= W && nH (i) + margin <= aH (i);
@@ -15281,7 +15299,9 @@ void MainWindow::nbmPlaceTxRows (bool column)
   // IC8TEM-Claude (18/12, voce 500, IU1DOF: vuoto sotto Ricerca/Aggiungi accanto a Tx1-Tx6 in colonna, piu' alti di frequenza
   // e DX): in colonna 3 px fra le righe come nella vista JTDX (15 px in meno alla scheda), in griglia 6 come prima. Prima la
   // spaziatura restava quella dell'ultima vista (3 dopo la JTDX, 6 altrimenti)
-  g->setVerticalSpacing (column ? 3 : 6);
+  // IC8TEM-Claude (30/12, voce 819): nella MSHV 2 px (nbmMshvTighten); ogni rimisura della scheda li riportava a 3 e le righe Tx
+  // si spostavano fino a 5 px secondo il momento
+  g->setVerticalSpacing (m_nbmMock && m_nbmMock->mshvView ? 2 : column ? 3 : 6);
   g->setColumnStretch (2, 1);
   if (!column) g->setColumnStretch (5, 1);
   g->setRowStretch (column ? 6 : 3, 1);   // il pulsante va nella finestra Altri comandi

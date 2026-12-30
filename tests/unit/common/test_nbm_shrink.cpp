@@ -2,6 +2,9 @@
 // IC8TEM-Claude (29/12, voce 819): pulsante che si stringe con la scritta intera e riga di comandi che va a capo
 #include <QtTest>
 #include <QHBoxLayout>
+#include <QLineEdit>
+#include <QVBoxLayout>
+#include "widgets/NbmElideLabel.hpp"
 #include "widgets/NbmShrinkButton.hpp"
 #include "widgets/NbmWrapRow.hpp"
 
@@ -31,6 +34,41 @@ private Q_SLOTS:
     b.setFont (f);
     nbm::shrink::install (&b);
     QCOMPARE (b.minimumWidth (), nbm::shrink::textWidth (f, b.text ()) + 6);
+  }
+
+  // 30/12: la scheda dei comandi cambiava forma secondo la lunghezza del nome della radio
+  void longNameDoesNotWidenTheColumn ()
+  {
+    QWidget column;
+    auto * v = new QVBoxLayout {&column};
+    auto * field = new QLineEdit;
+    field->setMinimumWidth (120);
+    v->addWidget (field);
+    auto * name = new nbm::ElideLabel {"IC"};
+    name->setStyleSheet ("QLabel {background: #ffffff; color: #ff0000;}");
+    v->addWidget (name);
+    QSize const minimum = v->minimumSize (), hint = v->sizeHint ();
+    QString const full = QString {"Instance: "} + QString (60, 'M');
+    name->setText (full);
+    v->invalidate ();
+    QCOMPARE (v->minimumSize (), minimum);
+    QCOMPARE (v->sizeHint (), hint);
+    column.resize (minimum);
+    column.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&column));
+    QCOMPARE (name->width (), field->width ());
+    QVERIFY (name->shown () != full);
+    QVERIFY2 (name->shown ().startsWith ("Ins"), qPrintable (name->shown ()));   // finisce con «…», o con tre punti se il carattere non lo ha
+    QCOMPARE (name->text (), full);
+    auto const im = name->grab ().toImage ();   // accorciata, coi colori del tema
+    int red = 0;
+    for (int x = 0; x < im.width (); ++x)
+      for (int y = 0; y < im.height (); ++y)
+        {
+          QColor const c {im.pixel (x, y)};
+          if (c.red () > 200 && c.green () < 100 && c.blue () < 100) ++red;
+        }
+    QVERIFY (red > 20);
   }
 
   void installTwiceKeepsOnePainter ()

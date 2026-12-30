@@ -164,6 +164,9 @@ void MainWindow::nbmPercentCheck (QString const& file)
               if (!moved++) first = QStringLiteral ("%1 %2,%3 %4x%5 -> %6,%7 %8x%9").arg (it.key ()).arg (a.x ()).arg (a.y ()).arg (a.width ()).arg (a.height ())
                                         .arg (d.x ()).arg (d.y ()).arg (d.width ()).arg (d.height ());
             }
+          // i nomi di chi c'e' solo in uno dei due stati: di solito e' lui che ha spostato gli altri
+          for (auto it = now.cbegin (); it != now.cend (); ++it) if (!was.contains (it.key ())) first += QStringLiteral ("; in piu' ") + it.key ();
+          for (auto it = was.cbegin (); it != was.cend (); ++it) if (!now.contains (it.key ())) first += QStringLiteral ("; in meno ") + it.key ();
           if (moved || was.size () != now.size ()) bad (at + QStringLiteral (": non torna uguale, %1 comandi su %2; %3").arg (moved).arg (now.size ()).arg (first));
         }
       if (st->errors == before) st->lines << QStringLiteral ("OK     %1 (finestra %2x%3, %4 comandi)").arg (at).arg (width ()).arg (height ()).arg (all.size ());
@@ -205,6 +208,10 @@ void MainWindow::nbmPercentCheck (QString const& file)
   std::function<void ()> const nothing = [] {};
   for (auto const& mode : modes)
     {
+      // 30/12: col primo modo si parte come capita (con la configurazione salvata gia' nella vista giusta), poi si entra sempre
+      // dalla normale: certe misure restavano quelle della vista di prima e la prova cadeva solo la prima volta
+      if (mode != modes.first ())
+        *steps << qMakePair (std::function<void ()> {[act] {act (QStringLiteral ("nbmActViewNormal"));}}, nothing);
       *steps << qMakePair (std::function<void ()> {to (sizes.first ())}, nothing);
       *steps << qMakePair (std::function<void ()> {[act, view] {
           bool const arranged = view == QLatin1String ("Band") || view == QLatin1String ("Classic");
