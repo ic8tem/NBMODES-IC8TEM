@@ -6600,7 +6600,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           h.myGrid = [this] {return m_config.my_grid ();};
           // voce 858: stesse regole del campo STATE dei QSO nuovi (voce 841)
           h.isUsa = [this] (QString const& call) {
-              return !nbm::sureUsState (m_logBook.countries ()->lookup (call).primary_prefix, QStringLiteral ("OH")).isEmpty ();
+              return !nbm::sureUsState (m_logBook.countries ()->lookup (call).dxcc.primary_prefix, QStringLiteral ("OH")).isEmpty ();
             };
           h.usState = [this] (QString const& call, QString const& grid) {
               return nbm::sureUsState (QStringLiteral ("K"), nbm::usState (*m_logBook.countries (), call, grid));

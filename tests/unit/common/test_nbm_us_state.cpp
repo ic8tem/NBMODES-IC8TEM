@@ -228,7 +228,7 @@ private Q_SLOTS:
   {
     call3_ = {{"W8ABC", "EN91AR"}};
     auto const& cty = *logbook_->countries ();
-    auto const isUsa = [&cty] (QString const& c) {return !nbm::sureUsState (cty.lookup (c).primary_prefix, "OH").isEmpty ();};
+    auto const isUsa = [&cty] (QString const& c) {return !nbm::sureUsState (cty.lookup (c).dxcc.primary_prefix, "OH").isEmpty ();};
     auto const stateOf = [&cty] (QString const& c, QString const& g) {return nbm::sureUsState ("K", nbm::usState (cty, c, g));};
     auto const rec = [] (QString const& c, QString const& g, QString const& s = {}) {return QString::fromLatin1 (record (c, g, s)).trimmed ();};
     QStringList const log {rec ("K7ABC", "DN71"), rec ("W8ABC", "EN91"), rec ("W9ABC", "EN91"), rec ("K7ABC", "DN71", "CO"), rec ("VE3ABC", "FN03")

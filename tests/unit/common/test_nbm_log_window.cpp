@@ -2,6 +2,7 @@
 // log azzerato e reimportato; la copia di sicurezza era una sola. Revisione: i QSO fatti a finestra aperta sparivano
 // alla prima modifica, e dopo una scrittura non riuscita la selezione indicava altri QSO
 #include <QtTest>
+#include <QAction>
 #include <QApplication>
 #include <QHeaderView>
 #include <QLockFile>
