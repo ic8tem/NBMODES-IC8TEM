@@ -1716,6 +1716,13 @@ Simone): in tre casi NBMODES ora torna da solo al CQ. Il registro scrive
 perché la TX si è spenta.</li>
 <li><strong>Multi Answer con più slot</strong> (IW0QOX, Andrea): a chi
 ha già chiuso il QSO manda 73, non un altro RR73.</li>
+<li><strong>Stato USA più giusto:</strong> se il quadrato è a cavallo di
+più stati si guarda il locatore di CALL3, e lo stato va anche nel log.
+Vedi anche «Completa gli stati USA mancanti…» nella finestra Log.</li>
+<li><strong>FSK441, secondo decoder (N)</strong> acceso di serie. Vedi
+«Secondo decoder FSK441 (N)».</li>
+<li><strong>WAV salvati</strong> anche per <strong>1 giorno</strong>
+solo: File › Salva › Conserva i WAV salvati.</li>
 <li><strong>Locatore dubbio:</strong> in FT8 e FT4 «⚠ locatore?» segna
 un locatore lontano dal paese del nominativo. La riga resta, ma non
 conta come quadrato nuovo.</li>
@@ -7844,8 +7851,9 @@ automatica dell’orologio».</li>
 adatta)</strong> (di serie), <strong>Sempre con la GPU</strong>,
 <strong>Sempre con la CPU</strong>. Cambialo solo se la cascata va a
 scatti (vedi «Vista › Aspetto»).</li>
-<li><strong>FSK441: 2° decoder (N)</strong> (spento di serie): vedi
-«Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».</li>
+<li><strong>FSK441: 2° decoder (N)</strong> (acceso di serie dalla
+1.18.0): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor
+scatter».</li>
 <li><strong>Fase tardiva: motore MSHV</strong> (accesa di serie): si usa
 solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»).
 Spegnerla fa risparmiare CPU sui PC vecchi.</li>
@@ -11604,7 +11612,7 @@ che portano</td>
 </tr>
 <tr>
 <td><strong>2° decoder (N)</strong></td>
-<td>spento</td>
+<td>acceso</td>
 <td>secondo decoder FSK441 (vedi sotto)</td>
 </tr>
 <tr>
@@ -11635,9 +11643,10 @@ sottofondo è la parte che pesa di più.</p>
 <h3 id="secondo-decoder-fsk441-n"><a name="secondo-decoder-fsk441-n"></a><span
 class="header-section-number">22.3.5</span> Secondo decoder FSK441
 (N)</h3>
-<p>Opzionale, spento di serie. Si accende con la casella <strong>2°
-decoder (N)</strong> nella riga FSK441 del display MS, oppure in
-<strong>Impostazioni › Avanzate › Miscellanea › FSK441: 2° decoder
+<p>Acceso di serie dalla 1.18.0 (chi aggiorna lo trova acceso una volta;
+se lo spegni resta spento). Si accende e si spegne con la casella
+<strong>2° decoder (N)</strong> nella riga FSK441 del display MS, oppure
+in <strong>Impostazioni › Avanzate › Miscellanea › FSK441: 2° decoder
 (N)</strong> (sono la stessa impostazione).</p>
 <ul>
 <li>Lavora dopo MSHV sullo stesso audio, cerca i ping solo sui 4 toni e
@@ -14795,7 +14804,16 @@ esportazioni (<strong>Esporta selezionati in ADIF…</strong>,
 Cabrillo…</strong>, <strong>Esporta in EDI (contest VHF/UHF)…</strong>),
 <strong>Estratto per una stazione (OQRS)…</strong>, <strong>Invia i QSO
 selezionati a</strong>, <strong>Trova ed elimina QSO doppi…</strong>,
-<strong>Statistica del log per banda e modo</strong>.</p>
+<strong>Completa gli stati USA mancanti…</strong>, <strong>Statistica
+del log per banda e modo</strong>.</p>
+<p><strong>Completa gli stati USA mancanti… (dalla 1.18.0, voce
+858).</strong> Scrive il campo STATE nei QSO con stazioni USA che non ce
+l’hanno. Lo stato viene dal locatore del QSO; se il quadrato è a cavallo
+di più stati (EN91: Ohio o Pennsylvania) vale il locatore di CALL3, solo
+se è nello stesso quadrato. Se non basta il campo resta vuoto. Prima
+vedi quanti QSO cambiano e i primi esempi, poi confermi. Uno stato già
+scritto non cambia mai, e del log resta una copia. CALL3 indovina circa
+98 volte su 100.</p>
 <blockquote>
 <p><strong>Protezione.</strong> Se in un’esportazione scegli per sbaglio
 il nome del file del log, NBMODES rifiuta: «Questo è il file del log:
@@ -15776,9 +15794,9 @@ cartella</h2>
 Salva</strong>) e, per non riempire il disco, cancellare i file vecchi.
 Le due pulizie sono:</p>
 <ul>
-<li><strong>☰ › File › Salva › Conserva i WAV salvati</strong> › 3, 7,
-14, 30 giorni o Per sempre (<strong>7 giorni</strong> di serie, scelti
-al primo avvio insieme a «Salva tutto l’audio»);</li>
+<li><strong>☰ › File › Salva › Conserva i WAV salvati</strong> › 1, 3,
+7, 14, 30 giorni o Per sempre (<strong>7 giorni</strong> di serie,
+scelti al primo avvio insieme a «Salva tutto l’audio»);</li>
 <li><strong>☰ › File › Salva › Rimuovi i file salvati dopo 30
 giorni</strong> (spenta di serie).</li>
 </ul>

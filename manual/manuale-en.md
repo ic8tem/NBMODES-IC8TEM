@@ -238,6 +238,9 @@ The chapters that follow tell what changed version by version, from the newest t
 
 - **Multi Answer, TX that stayed off** (IZ0BTV, Simone): in three cases NBMODES now goes back to CQ by itself. The log says why TX went off.
 - **Multi Answer with several slots** (IW0QOX, Andrea): stations that have already closed the QSO get 73, not another RR73.
+- **More accurate US state:** if the square spans several states the CALL3 locator is used, and the state goes into the log too. See also «Fill in the missing US states…» in the Log window.
+- **FSK441, second decoder (N)** on by default. See the paragraph on the second FSK441 decoder.
+- **Saved WAV files** also for **1 day** only: File › Save › Keep saved WAV files.
 - **Doubtful locator:** in FT8 and FT4 a «⚠» mark shows a locator far from the country of the callsign. The line stays, but it does not count as a new grid.
 - **MSK144:** one more attempt on pings where the phase of the signal moves. It adds to the previous decoder without changing it.
 - **FT8, fewer wrong reports:** those the decoder carried over from the previous period are gone.

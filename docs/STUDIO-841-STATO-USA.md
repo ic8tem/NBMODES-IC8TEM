@@ -42,3 +42,5 @@ DM53 e DM54 danno «AZ-NW»: NW non esiste, è NM (New Mexico).
 - Il metro è un log solo, italiano, e la LoTW dà lo stato della stazione al momento del QSO: chi si è trasferito conta come errore.
 - CALL3 può avere il locatore di casa di chi trasmette in portatile dentro lo stesso quadrato.
 - Costo non misurato: una ricerca in più nell'indice di CALL3, già in memoria, per le sole righe USA con quadrato in più stati.
+
+**Aggiunta.** Rileggendo la tabella è uscito un secondo errore: il quadrato EN90 dava «WA» (Washington) al posto di «WV» (West Virginia). Corretto con DM53 e DM54.
