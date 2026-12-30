@@ -1731,8 +1731,8 @@ SQLite) si trovano dopo in **File › Log › Importa QSO**.
 Di **CQRLOG** ci sono due casi. Dalla versione 4.0 il log è un file `.cqrlog`: usa **Da un altro log SQLite…** e scegli quel
 file. Fino alla 3.x il log sta in MySQL: usa **Da CQRLOG…** con CQRLOG aperto oppure, se non si collega, esporta un ADIF.
 
-> **Se hai già importato con la 1.17.0 o una versione prima.** Da CQRLOG potevano arrivare giorno e ora sbagliati: togli quei QSO
-> dal log prima di reimportarli, altrimenti li trovi doppi. Da Log4OM la frequenza era sbagliata (14074 MHz invece di 14.074):
+> **Se hai già importato con la 1.17.0 o una versione prima.** Da CQRLOG e da un altro log SQLite potevano arrivare giorno e ora
+> sbagliati: togli quei QSO dal log prima di reimportarli, altrimenti li trovi doppi. Da Log4OM la frequenza era sbagliata (14074 MHz invece di 14.074):
 > reimportando non nascono doppioni, ma i QSO già nel log tengono la frequenza di prima.
 
 Sotto c'è **Usa l'ADIF di un altro programma senza copiarlo…**: NBMODES legge il log di WSJT-X, JTDX, MSHV o di
