@@ -10789,6 +10789,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             {
               nbmMaPeriodDone (m_activeJt9Decode.context.sequenceStart);   // voce 677
               if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
+              nbmMaTxOffNote ();   // voce 843
               nbmWantedComplete ();   // voce 6: chiamata automatica dei Ricercati (mai con Caccia/MA)
             }
           if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
@@ -11762,8 +11763,10 @@ void MainWindow::guiUpdate()
     bool const nbmSignoffCut = (m_mode == "FT8" || m_mode == "FT4")
       && nbm::txswitch::signoffCutNow (is_73, nbmInAirBefore, nbmSwitch, m_nbmTxStartedLate || m_nbmTxStartedCut, m_nbmTxSwitchSignoffCut);
     if (nbmSignoffCut) is_73 = false;
+    auto const nbmLastParts = m_lastMessageSent.split (' ', SkipEmptyParts);
     m_sentFirst73 = is_73
-      && (m_nbmTxSwitchSignoffCut || !message_is_73 (m_lastMessageType, m_lastMessageSent.split (' ', SkipEmptyParts)));
+      && (m_nbmTxSwitchSignoffCut || !message_is_73 (m_lastMessageType, nbmLastParts)
+          || (SpecOp::FOX != m_specOp && nbm::logguard::otherPartner (nbmLastParts, msg_parts)));   // voce 843
     m_nbmTxSwitchSignoffCut = nbmSignoffCut;
     auto const previousCompletion = m_qsoCompletion;
     bool const repeatRr73 = updateRepeatTransmission (msg_parts);
@@ -11875,6 +11878,7 @@ void MainWindow::guiUpdate()
             QScopedValueRollback<bool> qsoEnd {m_nbmHuntTxBlocked};
             auto_tx_mode (false);
           }
+          if (endLog == nbm::logguard::EndLog::NotEnd) nbmMaFinalAgain ();   // voce 843
           if(b) {
             m_ntx=6;
             ui->txrb6->setChecked(true);
@@ -12728,6 +12732,11 @@ void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
               << (m_nbmRepeatLimitStop ? ", watchdog (limite di ripetizioni), "   // voce 520: non il tempo del watchdog
                                        : " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo, 5 DX in QSO con un altro sulla mia frequenza TX), ")
               << "g_iptt " << g_iptt << " trasmissione " << m_transmitting << " auto " << m_auto << " tune " << m_tune);
+  if (reason != TxEvidence::TxStopReason::NormalEnd && active)   // voce 843
+    m_nbmTxOffWhy = TxEvidence::TxStopReason::UserHalt == reason ? "Arresta TX (operatore o comando equivalente)"
+      : TxEvidence::TxStopReason::Watchdog == reason ? (m_nbmRepeatLimitStop ? "ripetizioni senza risposta finite" : "tempo massimo della TX o DX non decodificato")
+      : TxEvidence::TxStopReason::Error == reason ? "errore (radio, audio o messaggio)"
+      : TxEvidence::TxStopReason::ModeChange == reason ? "cambio di modo" : "il DX lavora un altro sulla mia frequenza TX";
   if (m_pendingTxStopReason == TxEvidence::TxStopReason::NormalEnd &&
       reason != TxEvidence::TxStopReason::NormalEnd)
     {
@@ -13925,6 +13934,9 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
       bool const maTarget = m_nbmMaOn && !mapRun && !m_nbmMaTarget.isEmpty () && !dxBase.isEmpty ()
         && dxBase == Radio::base_callsign (m_nbmMaTarget);
       QScopedValueRollback<bool> keep {m_nbmHuntTxBlocked};
+      // voce 843: la MA che lascia il DX occupato va avanti. Il segno di Halt messo da requestTxStop restava acceso: il CQ
+      // ripartiva una volta, e al QSO dopo la TX si spegneva e la MA non la riaccendeva piu'
+      QScopedValueRollback<bool> keepMa {m_nbmMaHalt};
       nbmWaitCallBusyStop ();   // voce 745: ferma la TX, ma «Attendi e chiama» resta armato
       if (huntTarget)
         {
@@ -13937,6 +13949,7 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
         {
           LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " (cliccato dall'operatore) e' in QSO con un altro: TX fermata, niente CQ");
           keep.commit ();   // voce 694: come a Multi Answer spenta
+          keepMa.commit ();
         }
       else if (maTarget)
         {
@@ -13952,9 +13965,9 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
           selectTx6Message ();
           auto_tx_mode (true);   // il CQ riparte davvero (prima la corsa si fermava in silenzio a coda vuota)
         }
-      else if (mapRun)
+      else if (mapRun && !m_nbmMaSlots.isEmpty ())   // voce 843: senza slot il DX e' dell'operatore, lo stop resta
         LOG_INFO ("MULTI ANSWER (MAP): un DX e' in QSO con un altro sulla mia frequenza TX, il MAP prosegue al periodo dopo");
-      else keep.commit ();   // senza Caccia/MA (o QSO dell'operatore) lo stop resta un blocco
+      else {keep.commit (); keepMa.commit ();}   // senza Caccia/MA (o QSO dell'operatore) lo stop resta un blocco
     }
     break;
   case Effect::Kind::LogStopped:
@@ -16616,6 +16629,7 @@ void MainWindow::stopFootswitchTx ()
 void MainWindow::stopTuneATU()
 {
   noteTxStopReason (TxEvidence::TxStopReason::Watchdog);
+  m_nbmTxOffWhy = "fine del Tune";   // voce 843
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;    // IC8TEM-Claude (4/12, revisione): dopo un Tune Caccia e MA non riaccendono da sole
   tuneATU_Timer.stop ();        // stop tune watchdog when stopping Tune manually
   on_tuneButton_clicked(false);

@@ -244,6 +244,8 @@ void MainWindow::nbm1024Setup ()
     QTimer::singleShot (6000, this, [this] {nbmUdpLogCheck (qEnvironmentVariable ("NBM_UDPLOG_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_Q65_CHECK"))   // voci 768-770
     QTimer::singleShot (6000, this, [this] {nbmQ65Check (qEnvironmentVariable ("NBM_Q65_CHECK"));});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MATX_CHECK"))   // voce 843
+    QTimer::singleShot (6000, this, [this] {nbmMaTxCheck (qEnvironmentVariable ("NBM_MATX_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V741_CHECK"))   // voce 741
     QTimer::singleShot (6000, this, [this] {nbmV741Check (qEnvironmentVariable ("NBM_V741_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V827_CHECK"))   // voce 827

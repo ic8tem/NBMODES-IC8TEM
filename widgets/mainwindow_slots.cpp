@@ -208,6 +208,8 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   // e' un Halt solo lo stop dell'operatore (Abilita TX tolta, Halt/Stop), il watchdog o un errore; uno
   // spegnimento automatico (fine QSO, Wait, ...) non la ferma: la TX la riaccende lei al passo dopo
   if (!checked && origin == TxControlOrigin::Local && wasAuto) m_nbmMaHalt = true;
+  if (checked && ok) m_nbmTxOffWhy.clear ();   // voce 843
+  else if (origin == TxControlOrigin::Local && wasAuto) m_nbmTxOffWhy = "Abilita TX tolto dall'operatore";
   if (!checked && origin != TxControlOrigin::Local && wasAuto && m_nbmMaOn)
     LOG_INFO ("MULTI ANSWER: TX spenta in automatico (non e' un Halt): la MA la riaccende se ha messaggi");
   // IC8TEM-Claude (4/12, log 12:47 ZL1RPC/WB3BBG: «ha messo in coda ma ho dovuto cliccare abilita tx ed ha fatto
@@ -785,6 +787,7 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   cancelRigTune ();
   setBestSPArmed (false);
   noteTxStopReason (reason);
+  if (reason == TxEvidence::TxStopReason::UserHalt) m_nbmTxOffWhy = "Arresta TX (operatore o comando equivalente)";   // voce 843: anche a TX gia' spenta
   // IC8TEM-Claude (4/12, revisione): stop vero (Halt, errore, DX occupato): Caccia e MA non riaccendono la TX.
   // Non in noteTxStopReason: li' passano anche gli errori audio solo segnalati, con la TX che continua.
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;

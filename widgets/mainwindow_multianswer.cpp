@@ -946,6 +946,37 @@ void MainWindow::nbmMaQsoClosed (QString const& call, QsoCompletion * context, b
   nbmMaQsoAdvance (call);
 }
 
+// IC8TEM-Claude (30/12, voce 843, IZ0BTV: «in multianswer dopo qualche cq e risposta devo riabilitare la TX»): l'altro non ha
+// copiato il mio RR73, ripete R+rapporto e l'RR73 riparte. Il QSO era gia' chiuso (nbmMaClosed): nessuno diceva alla MA che
+// era finito di nuovo, e con la TX spenta dall'RR73 il CQ non ripartiva. Qui si libera il bersaglio senza contare un altro QSO.
+// Si chiama solo per un finale ripetuto alla stessa stazione. Il CQ scelto dalla prima passata vuota il DX e con lui
+// m_qsoCompletion: contesto nullo = QSO gia' chiuso; presente e non chiuso = il log deve ancora arrivare, si aspetta
+void MainWindow::nbmMaFinalAgain ()
+{
+  auto const& c = m_qsoCompletion;
+  if (!nbmMaServing () || nbmMaSlotsEffective () > 1 || m_nbmMaCqAfterQso || m_nbmMaTarget.isEmpty ()
+      || m_nbmTxSwitchPending.active ()
+      || (c && !c->nbmMaClosed && c->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod))
+      || Radio::base_callsign (m_nbmMaTarget) != Radio::base_callsign (m_hisCall)) return;
+  LOG_INFO ("MULTI ANSWER " << m_hisCall.toStdString () << ": messaggio finale ripetuto, il QSO era gia' chiuso: poi vado avanti");
+  nbmMaQsoAdvance (m_hisCall, false);
+}
+
+// voce 843: dopo ogni decodifica. Con la MA accesa e la TX spenta si scrive perche', una volta per stop
+void MainWindow::nbmMaTxOffNote ()
+{
+  if (!nbmMaServing () || m_auto) {m_nbmMaTxOffNoted = !m_auto; return;}   // solo se la TX era stata accesa
+  if (m_nbmMaTxOffNoted || m_tune || QDateTime::currentMSecsSinceEpoch () < m_nbmMaHoldUntil) return;
+  m_nbmMaTxOffNoted = true;
+  LOG_INFO ("MULTI ANSWER TX SPENTA, causa: "
+            << (m_tx_watchdog ? std::string {"tempo massimo della TX (watchdog)"}
+                : m_nbmMaHalt && !m_nbmTxOffWhy.empty () ? m_nbmTxOffWhy   // senza blocco: un errore solo segnalato non c'entra
+                : m_nbmMaHalt ? std::string {"fermata dal programma, vedi le righe prima"} : std::string {"spenta da sola e non riaccesa"})
+            << " · " << (m_nbmMaHalt || m_tx_watchdog ? "la riabilita l'operatore" : "nessun blocco") << " · Tx" << m_ntx << ", passo " << int (m_QSOProgress)
+            << ", DX «" << m_hisCall.toStdString () << "», bersaglio «" << m_nbmMaTarget.toStdString () << "», slot " << m_nbmMaSlots.size ()
+            << ", in coda " << m_nbmMaQueue.size ());
+}
+
 // voce 677: il 73 del DX ha fermato l'RRR ripetuto (Q65). Il QSO e' finito: si va avanti gia' in questo periodo, e anche con
 // la registrazione spenta, dove nessuno lo diceva alla MA e il CQ non ripartiva
 void MainWindow::nbmMaPartner73 (QString const& call, QsoCompletion * context)
@@ -971,9 +1002,9 @@ void MainWindow::nbmMaPeriodDone (QDateTime const& start)
   m_nbmMaHeardTarget = false;
 }
 
-void MainWindow::nbmMaQsoAdvance (QString const& call)
+void MainWindow::nbmMaQsoAdvance (QString const& call, bool count)
 {
-  ++m_nbmMaQsos;
+  if (count) ++m_nbmMaQsos;
   for (int i = m_nbmMaQueue.size () - 1; i >= 0; --i)
     if (Radio::base_callsign (m_nbmMaQueue[i].call) == Radio::base_callsign (call)) m_nbmMaQueue.removeAt (i);
   m_nbmMaTarget.clear ();

@@ -34,7 +34,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
 | IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
 | IK5AEQ | Luca | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
-| IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma | 413 |
+| IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma; TX da riabilitare in Multi Answer | 413, 843 |
 | IK3JLT | Angelo | spettro sui monitor 4:3 | 426 |
 | IZ7AUH | Francesco | il CQ continua dopo la risposta con Auto Seq acceso; token e aggiornamenti automatici | 431, 454 |
 | IT9RWB | Carmelo | ritorno dei profili completi (CAT, audio e COM) per più radio, chiesto per primo il 15/12 | 437, 650 |
