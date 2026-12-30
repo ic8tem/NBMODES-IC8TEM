@@ -223,9 +223,10 @@ void MainWindow::nbmMaCollect (DecodedText const& line, bool stale)
   // (o nello slot) come tutti; se l'avevo gia' registrato ci pensa nbmMaMultiStep (riparte dall'RR73).
   // IC8TEM-Claude (30/12, voce 857, IC8TEM: «Ripeti subito l'RR73»): a uno slot, QSO appena nel log e lui ripete R+rapporto:
   // non ha ricevuto l'RR73. Con «CQ:» spento la MA tornava al CQ, e con «salta chi e' gia' lavorato» non gli rispondeva piu'
-  bool const missedRr73 = m_nbmMaOn && !stale && nbmMaSlotsEffective () <= 1 && m_nbmMaTarget.isEmpty ()
+  // Revisione: se la prima passata ha gia' preso un altro, chi ripete va in coda lo stesso e passa avanti a fine QSO
+  bool const missedRr73 = m_nbmMaOn && !stale && nbmMaSlotsEffective () <= 1
     && !d.isLowConfidence () && w.size () >= 3 && !isSignoff (w[2]) && nbm::ma::qsoInProgressWords (w) && nbmMaRecentlyLogged (sender);
-  if (!missedRr73 && (sender == m_hisCall || sender == m_nbmMaTarget))
+  if (!(missedRr73 && m_nbmMaTarget.isEmpty ()) && (sender == m_hisCall || sender == m_nbmMaTarget))
     {
       if (!stale) m_nbmMaHeardTarget = true;
       // IC8TEM-Claude (18/12, voce 499, revisione): «mi ha risposto» del bersaglio seriale si decide qui, riga per riga,
@@ -943,13 +944,13 @@ QMessageBox * MainWindow::nbmMaSplitBox (QString const& text, QString const& dir
 
 // IC8TEM-Claude (19/12, voce 538, DK5EW): richiesta di log automatica (73/RR73 dell'auto-sequenza) con la MA a uno slot:
 // il QSO e' finito in aria e la MA va avanti subito, senza aspettare l'OK della finestra Log QSO (vedi NbmMaLogic.hpp)
-void MainWindow::nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic)
+void MainWindow::nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic, bool count)
 {
   if (!context || !nbm::ma::closeOnLogRequest (m_nbmMaOn, nbmMaSlotsEffective (), automatic, call, context->nbmMaClosed)) return;
   context->nbmMaClosed = true;
   LOG_INFO ("MULTI ANSWER QSO con " << call.toStdString () << " chiuso in aria (73/RR73): vado avanti senza aspettare"
             " la finestra Log QSO");
-  nbmMaQsoAdvance (call);
+  nbmMaQsoAdvance (call, count);
 }
 
 // IC8TEM-Claude (30/12, voce 843, IZ0BTV: «in multianswer dopo qualche cq e risposta devo riabilitare la TX»): l'altro non ha

@@ -168,6 +168,21 @@ void MainWindow::nbmMaTxCheck (QString const& file)
           };
     }
 
+  // voce 857, revisione: la prima passata ha gia' preso DL1ABC, la seconda trova chi ripete R-09: in coda, non «gia' lavorato»
+  *steps << [=] {m_nbmMa.skipWorked = false; cq (); send ();};
+  qso (QStringLiteral ("EA5ATZ"), QStringLiteral ("IM98"));
+  *steps << [=] {
+        m_nbmMa.skipWorked = true;
+        ++st->period;
+        pass ({QStringLiteral ("IC8TEM DL1ABC JO31")}, false);
+        check (QStringLiteral ("prima passata: rispondo a DL1ABC"), m_auto && m_nbmMaTarget == "DL1ABC");
+        pass ({QStringLiteral ("IC8TEM EA5ATZ R-09")}, true);
+        bool queued = false;
+        for (auto const& e : m_nbmMaQueue) if (e.call == "EA5ATZ") queued = e.qso;
+        check (QStringLiteral ("seconda passata: EA5ATZ che ripete R-09 resta in coda"), m_nbmMaTarget == "DL1ABC" && queued);
+        m_nbmMa.skipWorked = false;
+      };
+
   // due RR73 di fila a stazioni diverse: la seconda era a meta' QSO
   *steps << [=] {cq (); send ();};
   qso (QStringLiteral ("JA2ORW"), QStringLiteral ("PM85"));

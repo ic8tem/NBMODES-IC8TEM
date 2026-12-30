@@ -54,6 +54,14 @@ namespace
 
 void MainWindow::nbmListenSetup ()
 {
+  // IC8TEM-Claude (30/12, voce 898, IC8TEM: «Sì, subito», per tutti): ogni OK delle Impostazioni scriveva «spento» anche a
+  // chi non l'aveva mai toccato, quindi a chi aggiorna il secondo decoder FSK441 si accende una volta sola; poi vale la sua
+  // scelta. All'avvio e non all'apertura del display MS: li' cancellava uno «spento» scelto prima nelle Impostazioni
+  if (!m_settings->value ("NBM/Fsk441NOnce", false).toBool ())
+    {
+      m_settings->setValue ("NBM/Fsk441NOnce", true);
+      m_settings->setValue ("NBM/Fsk441MotoreN", true);
+    }
   if (m_nbmListen || !m_nbmMock) return;
   m_nbmListen = new nbm::listen::Hub {this};
 

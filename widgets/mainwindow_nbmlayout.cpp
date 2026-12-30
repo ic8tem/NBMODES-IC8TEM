@@ -8425,13 +8425,6 @@ void MainWindow::nbmEnsurePingDisplay ()
       // auto-sequenza, rapporto dai ping e PSK Reporter. Acceso di serie dalla voce 898 (NBM/Fsk441MotoreN), pulsante «N» nella riga FSK441
       {
         auto * fskN = new nbm::Fsk441NRunner {m_nbmMshv};
-        // IC8TEM-Claude (30/12, voce 898, IC8TEM: «Sì, subito», per tutti): ogni OK delle Impostazioni scriveva «spento» anche
-        // a chi non l'aveva mai toccato, quindi a chi aggiorna si accende una volta sola; poi vale la sua scelta
-        if (!m_settings->value ("NBM/Fsk441NOnce", false).toBool ())
-          {
-            m_settings->setValue ("NBM/Fsk441NOnce", true);
-            m_settings->setValue ("NBM/Fsk441MotoreN", true);
-          }
         bool const on = m_settings->value ("NBM/Fsk441MotoreN", true).toBool ();
         fskN->setEnabled (on);
         m_nbmPing->setFskEngineN (on);
