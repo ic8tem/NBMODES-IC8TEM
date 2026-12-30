@@ -589,11 +589,23 @@ namespace
       QSettings const s {ini_, QSettings::IniFormat};
       return s.value (key).toString ();
     }
-    // voce 847: l'operatore cambia il .ini a programma chiuso
-    void save (QString const& key, QVariant const& value)
+    // voce 847: l'operatore cambia il tema a programma chiuso. Solo quella riga del file: QSettings, qui, non conosce i tipi del
+    // programma (@Variant) e riscrivendo tutto il .ini li perderebbe
+    bool saveTheme (QString const& name)
     {
-      QSettings s {ini_, QSettings::IniFormat};
-      s.setValue (key, value);
+      QFile in {ini_};
+      if (!in.open (QIODevice::ReadOnly)) return false;
+      auto lines = in.readAll ().split ('\n');
+      in.close ();
+      int changed = 0;
+      bool inGroup = false;
+      for (auto& line : lines)
+        {
+          if (line.startsWith ('[')) inGroup = "[NBM]" == line.trimmed ();
+          else if (inGroup && line.startsWith ("Theme=")) {line = "Theme=" + name.toLatin1 () + (line.endsWith ('\r') ? "\r" : ""); ++changed;}
+        }
+      QSaveFile out {ini_};
+      return 1 == changed && out.open (QIODevice::WriteOnly) && out.write (lines.join ('\n')) > 0 && out.commit ();
     }
     // lo split e' un tipo del programma (@Variant): qui si guarda il testo del file. profile vuoto = quello in uso
     bool savedSplit (QString const& profile, char const * mode) const
@@ -1098,25 +1110,37 @@ private:
         auto const run = [&] (bool wanted, bool click) {
             int const from = s.log ().size ();
             qint64 const position = s.verboseEnd ();
-            if (!s.launch () || !s.wait (kListening + kInputA, 120, from) || !s.ready ()) return false;
+            if (!s.launch () || !s.wait (kListening + kInputA, 120, from) || !s.ready ())
+              {
+                qWarning ().noquote () << "non parte:" << s.log (from).join (QLatin1Char ('\n'));
+                return false;
+              }
             auto const state = [&] {
                 auto const lines = s.verbose (position).filter (QStringLiteral ("Colori: tutte le righe "));
-                return lines.isEmpty () ? QString {} : lines.last ().section (QStringLiteral ("tutte le righe "), 1).left (1);
+                return lines.isEmpty () ? QString {} : lines.last ().section (QStringLiteral ("tutte le righe "), 1).section (QLatin1Char (','), 0, 0);
               };
-            if (state () != (wanted ? QStringLiteral ("1") : QStringLiteral ("0"))) return false;
+            if (state () != (wanted ? QStringLiteral ("true") : QStringLiteral ("false")))
+              {
+                qWarning ().noquote () << "opzione attesa" << wanted << "nel registro:" << s.verbose (position).filter (QStringLiteral ("Colori")).join (QLatin1Char ('\n'));
+                return false;
+              }
             if (click)
               {
                 if (!s.done (QStringLiteral ("azione ") + key)) return false;
-                if (!s.waitFor ([&] {return state () == (wanted ? QStringLiteral ("0") : QStringLiteral ("1"));}, 30)) return false;
+                if (!s.waitFor ([&] {return state () == (wanted ? QStringLiteral ("false") : QStringLiteral ("true"));}, 30)) return false;
               }
-            return s.close () && s.saved (key) == (wanted != click ? QStringLiteral ("true") : QStringLiteral ("false"));
+            bool const closed = s.close ();
+            auto const kept = s.saved (key);
+            if (closed && kept == (wanted != click ? QStringLiteral ("true") : QStringLiteral ("false"))) return true;
+            qWarning ().noquote () << "chiuso" << closed << "opzione nel .ini" << kept;
+            return false;
           };
         CHECK (run (true, true));     // accesa; poi l'operatore la spegne
         CHECK (run (false, false));   // al riavvio resta spenta
         // cambio di tema: dal chiaro allo scuro, e dal classico, che non ha ancora avuto le impostazioni di serie
         if (1 != round)
           {
-            s.save (theme, 2 == round ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro"));
+            CHECK (s.saveTheme (2 == round ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro")));
             CHECK (run (false, false));
           }
         if (2 == round)

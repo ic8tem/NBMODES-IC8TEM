@@ -607,6 +607,65 @@ private slots:
     style = nbm::WorkedStyle {};
   }
 
+  // IC8TEM-Claude (30/12, voce 847, IK3BNO): «Colore su tutte le righe» e' acceso di serie, quindi la regola della voce 755
+  // deve valere anche li': «gia' lavorato» solo col nominativo a log su questa banda. Regge perche' facts.highlights
+  // contiene anche le novita' delle categorie spente: chi non e' a log qui ha sempre una novita'
+  void everyLineWorkedOnlyIfLogged_data ()
+  {
+    QTest::addColumn<bool> ("newCall");
+    QTest::addColumn<bool> ("everyLine");
+    QTest::newRow ("nuovo nominativo acceso, tutte le righe (di serie)") << true << true;
+    QTest::newRow ("nuovo nominativo spento, tutte le righe") << false << true;
+    QTest::newRow ("nuovo nominativo acceso, solo CQ e 73") << true << false;
+    QTest::newRow ("nuovo nominativo spento, solo CQ e 73") << false << false;
+  }
+
+  void everyLineWorkedOnlyIfLogged ()
+  {
+    QFETCH (bool, newCall);
+    QFETCH (bool, everyLine);
+    createConfigurationAllHighlights ();
+    {
+      auto items = DecodeHighlightingModel::default_items ();
+      for (auto& h : items) h.enabled_ = newCall && h.type_ == DecodeHighlightingModel::Highlight::Call;
+      configuration_.reset ();
+      settings_->setValue ("Configuration/DecodeHighlighting", QVariant::fromValue (items));
+      settings_->sync ();
+      configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    }
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    QVERIFY (logbook.add ("TA2ABC", "KN40", "20m", "FT4", QByteArray {}));
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.everyLine = everyLine;
+    style.background = true;
+    style.strike = false;
+    style.color = QColor {0x01, 0xfe, 0x02};
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    int second {0};
+    auto row = [&] (char const * text, char const * band = "20m") {
+        auto const line = QStringLiteral ("0605%1 -10  0.3  815 ~  %2").arg (second++, 2, 10, QChar {'0'}).arg (text);
+        [&] {QVERIFY (display.displayDecodedText (DecodedText {line}, "W1AAA", "FT4", true, logbook, band));} ();
+        return lastBlockOf (display);
+      };
+    QCOMPARE (lineBg (row ("CQ TA2ABC KN40")), style.color);              // a log qui: gia' lavorato
+    // anche nei rapporti, nel segno; con l'opzione spenta i rapporti restano senza colore
+    QCOMPARE (markerBg (row ("K1ABC TA2ABC -12")), everyLine ? style.color : QColor {});
+    QVERIFY (lineBg (row ("CQ VK2XYZ QF56")) != style.color);             // mai lavorato
+    QVERIFY (markerBg (row ("K1ABC VK2XYZ -12")) != style.color);
+    // a log solo su un'altra banda: il colore normale di quel tipo di messaggio
+    auto const elsewhere = row ("CQ TA2ABC KN40", "40m");
+    QVERIFY (lineBg (elsewhere) != style.color);
+    auto const report = row ("K1ABC TA2ABC -12", "40m");
+    QVERIFY (!lineBg (report).isValid () && !markerBg (report).isValid ());
+    if (everyLine) QCOMPARE (report.blockCharFormat ().foreground ().color (), style.otherStd);
+    style = nbm::WorkedStyle {};
+  }
+
   // IC8TEM-Claude (8/12, IC8TEM: «copia questo come impilaggio delle righe, dei caratteri, e dei colori», immagine
   // di JTDX 2.2.160 rc9): CQ da una stazione nuova, il colore copre la riga fino al carattere di controllo; il
   // carattere di controllo e il paese restano sul fondo del pannello
