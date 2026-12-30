@@ -72,9 +72,26 @@ namespace
         t = QDateTime::fromString (s, QString::fromLatin1 (f));
         if (t.isValid ()) {t.setTimeSpec (Qt::UTC); return t;}
       }
+    // IC8TEM-Claude (30/12): solo la data (CQRLOG, PyQSO): giorno UTC. Con ISODate era mezzanotte locale, in Italia le 23 o le 22
+    // del giorno prima, e l'ora della colonna a parte non si leggeva piu'
+    for (auto const& f : {"yyyy-MM-dd", "yyyyMMdd"})
+      {
+        auto const d = QDate::fromString (s, QString::fromLatin1 (f));
+        if (d.isValid ()) return QDateTime {d, QTime {0, 0}, Qt::UTC};
+      }
     t = QDateTime::fromString (s, Qt::ISODateWithMs);
     if (t.isValid ()) return t.toUTC ();
     return {};
+  }
+
+  // IC8TEM-Claude (30/12): ora in una colonna a parte: «hhmm», «hhmmss» e anche «h:mm», «hh:mm», «hh:mm:ss» (CQRLOG scrive
+  // «12:34»: con i due punti non si leggeva e il QSO finiva alle 00:00)
+  QTime parseTime (QVariant const& v)
+  {
+    auto s = v.toString ().trimmed ();
+    if (s.indexOf (':') == 1) s.prepend ('0');
+    s.remove (':');
+    return QTime::fromString (s.left (6).leftJustified (6, '0'), "hhmmss");
   }
 }
 
@@ -109,7 +126,8 @@ namespace
   }
 
   // legge la tabella dei QSO da un database gia' aperto e accoda i record ADIF
-  void readQsoTable (QSqlDatabase & db, QStringList const& candidates,
+  // freqInKhz: Log4OM 2 salva la frequenza in kHz (14074), gli altri in MHz o in Hz
+  void readQsoTable (QSqlDatabase & db, QStringList const& candidates, bool freqInKhz,
                      nbm::ImportResult & r, QStringList & records, std::atomic_bool const * stop)
   {
     QString table;
@@ -149,7 +167,7 @@ namespace
         auto when = cStart >= 0 ? parseWhen (q.value (cStart)) : QDateTime {};
         if (when.isValid () && cTime >= 0)
           {
-            auto const t = QTime::fromString (q.value (cTime).toString ().left (6).leftJustified (6, '0'), "hhmmss");
+            auto const t = parseTime (q.value (cTime));
             if (t.isValid () && when.time () == QTime {0, 0}) when.setTime (t);
           }
         if (call.isEmpty () || !when.isValid ()) {++r.skipped; continue;}
@@ -164,7 +182,8 @@ namespace
         if (cFreq >= 0)
           {
             double f = q.value (cFreq).toDouble ();
-            if (f > 1e5) f /= 1e6;   // alcuni log salvano Hz, ADIF vuole MHz
+            if (freqInKhz) f /= 1e3;   // IC8TEM-Claude (30/12): 14074 kHz finiva nel log come 14074 MHz
+            else if (f > 1e5) f /= 1e6;   // alcuni log salvano Hz, ADIF vuole MHz
             if (f > 0) line += adifField ("FREQ", QString::number (f, 'f', 6));
           }
         if (cRstS >= 0) line += adifField ("RST_SENT", q.value (cRstS).toString ().trimmed ());
@@ -282,7 +301,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
               }
             else
               {
-                readQsoTable (db, tableCandidates (kind), r, records, stop);
+                readQsoTable (db, tableCandidates (kind), kind == ImportKind::Log4OM, r, records, stop);
                 db.close ();
               }
           }
