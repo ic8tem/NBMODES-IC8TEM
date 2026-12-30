@@ -1032,7 +1032,7 @@ private slots:
     DisplayText::setNbmSmallHash (false);
     DisplayText display;
     display.resize (900, 400);
-    display.setContentFont (QFont {"Courier New", 14});
+    display.setContentFont (QFont {"Courier New", 20});   // a 14 e 13 punti i caratteri veri sono larghi uguali (11 px)
     display.set_configuration (configuration_.get (), true);
     display.show ();
     auto const show = [&] (QString const& line) {
@@ -1059,13 +1059,13 @@ private slots:
     for (int i = 0; i < 3; ++i) {texts << block (i).text (); dots << dotX (i);}
     QCOMPARE (dots[0], dots[1]);
     QVERIFY (dots[2] > dots[0]);
-    QCOMPARE (size (1, "<F1PBZ>"), 14.);   // spento di serie
+    QCOMPARE (size (1, "<F1PBZ>"), 20.);   // spento di serie
     auto const check = [&] {
-        QCOMPARE (size (0, "CQ IK1DOL"), 14.);
-        QCOMPARE (size (1, "<F1PBZ>"), 13.);
-        QCOMPARE (size (1, "IK1DOL"), 14.);
-        QCOMPARE (size (2, "<PJ4/K1ABC/P>"), 13.);
-        QCOMPARE (size (2, "JA1FCH"), 14.);
+        QCOMPARE (size (0, "CQ IK1DOL"), 20.);
+        QCOMPARE (size (1, "<F1PBZ>"), 19.);
+        QCOMPARE (size (1, "IK1DOL"), 20.);
+        QCOMPARE (size (2, "<PJ4/K1ABC/P>"), 19.);
+        QCOMPARE (size (2, "JA1FCH"), 20.);
         for (int i = 0; i < 3; ++i) QCOMPARE (block (i).text (), texts[i]);
         QVERIFY2 (qAbs (dotX (1) - dots[0]) <= 1, qPrintable (QString {"%1 %2"}.arg (dotX (1)).arg (dots[0])));
         QVERIFY2 (dotX (2) < dots[2] && dotX (2) >= dots[0] - 1, qPrintable (QString {"%1 %2"}.arg (dotX (2)).arg (dots[2])));
@@ -1078,7 +1078,7 @@ private slots:
     check ();
     DisplayText::setNbmSmallHash (false);
     display.nbmSmallHashRows ();
-    QCOMPARE (size (1, "<F1PBZ>"), 14.);
+    QCOMPARE (size (1, "<F1PBZ>"), 20.);
     for (int i = 0; i < 3; ++i) QCOMPARE (dotX (i), dots[i]);
   }
 

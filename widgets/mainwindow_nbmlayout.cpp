@@ -10729,9 +10729,10 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                     if (!g->itemAt (i)->isEmpty ()) {int r = 0, c = 0, rs = 1, cs = 1; g->getItemPosition (i, &r, &c, &rs, &cs); rows << r;}
                   gain = 2 * std::max (0, rows.size () - 1);
                 }
+              int const ahead = narrow ? 40 : 60;   // barra tirata (voce 852): con tre righe di filtri la finestra si ferma 44 px sopra «full»
               int const full = minimumSizeHint ().height () + (w && w->isHidden () ? w->property ("nbmJtdxTall").toInt () : 0) + (g && g->verticalSpacing () == 1 ? gain : 0);
-              if (int const gap = height () < 640 || (tight && height () < std::max (700, full + 40)) ? 1 : 3; g && g->verticalSpacing () != gap) g->setVerticalSpacing (gap);
-              if (bool const want = !(tight && height () < std::max (700, full + 40)); w && w->isHidden () == want) w->setVisible (want);
+              if (int const gap = height () < 640 || (tight && height () < std::max (700, full + ahead)) ? 1 : 3; g && g->verticalSpacing () != gap) g->setVerticalSpacing (gap);
+              if (bool const want = !(tight && height () < std::max (700, full + ahead)); w && w->isHidden () == want) w->setVisible (want);
             };
           // il divisore deve dare al pannello proprio quella larghezza (niente striscia vuota accanto)
           auto fitBand = [this] {
