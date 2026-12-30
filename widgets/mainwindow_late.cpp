@@ -249,7 +249,7 @@ void MainWindow::nbmLateMaybeStart ()
 }
 
 // IC8TEM-Claude (30/12, voce 834, IC8TEM: «ottimizzazione cpu gpu ram»): il decoder di MSHV della fase tardiva occupa circa
-// 120 MB impegnati e restava in memoria fino alla chiusura anche passando a Q65 o MSK144, spegnendo la fase tardiva o
+// 53 MB impegnati (misura del 30/12: da 243 a 190) e restava in memoria fino alla chiusura anche passando a Q65 o MSK144, spegnendo la fase tardiva o
 // fermando Monitor: sui PC da 4 GB sono memoria tolta agli altri modi. Si libera dopo 5 minuti senza periodi tardivi (un
 // conto solo per tutti i casi; un giro veloce in un altro modo o le pause del regolatore non lo toccano). Al periodo
 // FT8/FT4 dopo si ricrea da solo in setMode, prima di decodificare: nessun periodo perso, fase tardiva mai spenta
