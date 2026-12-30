@@ -44,3 +44,15 @@ quello che non è migliorato.
   periodi FT8/FT4 tardivi e si ricrea da solo (`nbmLateKeepMshv`, `nbmLateFreeMshv`). In FT8/FT4 non cambia niente.
   Misura: da 243 a 190 MB impegnati, **53 MB in meno**; i 122 MB della voce 836 contavano tutta la fase tardiva. Ricreato, trova le
   stesse 12 righe sulla registrazione di prova.
+- **30/12, timer:** Wait and Pounce cerca il suo menu una volta e non ogni 400 ms; `txboth` si cerca sul disco una volta e non 10 volte
+  al secondo con Abilita TX acceso; il fumetto di «CQ» si scrive solo se cambia; una regex di ALL.TXT non si ricompila a ogni riga.
+
+## 6. Trovato dalla lettura del 30/12, da fare
+- **Ridisegni lenti** (296-386 ms sul PC di sviluppo, registro del 29/12; tutti nei primi secondi dopo l'avvio):
+  `nbmFitMainArrangement` rimisura le 15 forme della scheda a ogni cambio della chiave `fitKey`, che contiene la larghezza della scritta
+  «TX 00/30» e ricorda solo l'ultima misura. Quindi rimisura anche passando da pari a dispari o tornando a un modo già visto. Rimedio:
+  la larghezza maggiore dei due testi nella chiave e le misure ricordate per chiave. Dopo l'unione della 819.
+- Striscia «chi mi chiama» (`displaytext.cpp`, `updateReturnToLiveButton`): fino a tre rifacimenti per riga; basta uno a fine giro.
+- Fumetti delle viste compatta e MSHV: HTML convertito in testo ogni 500 ms anche se non cambia.
+- Evidenza dei nominativi: risale il periodo riga per riga a ogni nominativo.
+- Giro da 2 s della scheda anche con la finestra ridotta a icona.

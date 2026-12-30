@@ -2217,6 +2217,7 @@ private:
   void nbmWaitPounceSetup ();
   void nbmWaitPounceClick ();   // = clic destro su Abilita TX
   void nbmWaitPounceSync ();
+  QString m_nbmCqOnlyTip;   // voce 834: ultimo fumetto scritto in cbCQonly
   void nbmWaitPounceTestHook ();
   QAction * nbmWaitPounceAction ();
   QAction * nbmGridAction ();
