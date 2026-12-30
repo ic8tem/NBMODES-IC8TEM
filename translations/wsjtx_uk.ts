@@ -26477,6 +26477,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <translation>Лінії RX і TX: немає, і міток теж</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Шкала частот із позначками RX і TX: вгорі</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Час: ліворуч</translation>
     </message>

@@ -26911,6 +26911,10 @@ Beispiel: Funkgerät auf 144 MHz, um 10368 MHz anzuzeigen -&gt; Offset -10224 MH
         <translation>RX- und TX-Linien: keine, auch keine Etiketten</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frequenzskala mit den RX- und TX-Marken: oben</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Zeit: links</translation>
     </message>

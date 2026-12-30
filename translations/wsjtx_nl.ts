@@ -26331,6 +26331,10 @@ Voorbeeld: radio op 144 MHz om 10368 MHz weer te geven -&gt; offset -10224 MHz.<
         <translation>RX- en TX-lijnen: geen, ook geen labels</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frequentieschaal met de RX- en TX-markeringen: bovenaan</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Tijd: links</translation>
     </message>

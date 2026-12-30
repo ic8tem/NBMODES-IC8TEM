@@ -26595,6 +26595,10 @@ Exemplo: rádio em 144 MHz para exibir 10368 MHz -&gt; desvio -10224 MHz.</trans
         <translation>Linhas de RX e TX: nenhuma, nem etiquetas</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Escala de frequências com as marcas de RX e TX: no topo</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Hora: à esquerda</translation>
     </message>

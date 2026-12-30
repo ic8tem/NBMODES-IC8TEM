@@ -26599,6 +26599,10 @@ Näide: raadio 144 MHz peal, et näidata 10368 MHz -&gt; nihe -10224 MHz.</trans
         <translation>RX ja TX jooned: puuduvad, ka sildid</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Sagedusskaala RX ja TX märkidega: üleval</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Kellaaeg: vasakul</translation>
     </message>

@@ -26674,6 +26674,10 @@ Példa: a rádió 144 MHz-en, hogy 10368 MHz látsszon -&gt; eltolás -10224 MHz
         <translation>RX és TX vonalak: nincsenek, címkék sem</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frekvenciaskála az RX és TX jelekkel: felül</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Idő: balra</translation>
     </message>

@@ -26331,6 +26331,10 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
         <translation>RX og TX línur: engar, heldur engin merki</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Tíðnikvarði með RX og TX merkjum: efst</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Tími: vinstra megin</translation>
     </message>

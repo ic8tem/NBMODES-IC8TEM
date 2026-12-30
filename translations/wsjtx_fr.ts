@@ -26567,6 +26567,10 @@ Exemple : radio sur 144 MHz pour afficher 10368 MHz -&gt; décalage -10224 MHz.<
         <translation>Lignes RX et TX : aucune, ni étiquettes</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Échelle des fréquences avec les repères RX et TX : en haut</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Heure : à gauche</translation>
     </message>

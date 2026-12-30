@@ -25907,6 +25907,10 @@ Primer: postaja na 144 MHz za prikaz 10368 MHz -&gt; odmik -10224 MHz.</translat
         <translation>Črti RX in TX: brez, tudi brez oznak</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Frekvenčna lestvica z oznakama RX in TX: zgoraj</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Čas: na levi</translation>
     </message>

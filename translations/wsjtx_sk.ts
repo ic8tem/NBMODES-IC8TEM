@@ -26334,6 +26334,10 @@ Príklad: rádio na 144 MHz na zobrazenie 10368 MHz -&gt; posun -10224 MHz.</tra
         <translation>Čiary RX a TX: žiadne, ani štítky</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Stupnica frekvencií so značkami RX a TX: hore</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Čas: vľavo</translation>
     </message>

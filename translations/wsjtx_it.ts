@@ -28211,6 +28211,10 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <translation>Linee RX e TX: nessuna, neanche le etichette</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Scala delle frequenze coi segni RX e TX: in alto</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Ora: a sinistra</translation>
     </message>

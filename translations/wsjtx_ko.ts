@@ -26328,6 +26328,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <translation>RX/TX 선: 없음, 라벨도 없음</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>RX/TX 표시가 있는 주파수 눈금: 위쪽</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>시간: 왼쪽</translation>
     </message>

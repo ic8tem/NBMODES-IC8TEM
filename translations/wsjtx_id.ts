@@ -26328,6 +26328,10 @@ Contoh: radio di 144 MHz untuk menampilkan 10368 MHz -&gt; offset -10224 MHz.</t
         <translation>Garis RX dan TX: tidak ada, tanpa label juga</translation>
     </message>
     <message>
+        <source>Frequency scale with the RX and TX marks: at the top</source>
+        <translation>Skala frekuensi dengan tanda RX dan TX: di atas</translation>
+    </message>
+    <message>
         <source>Time: on the left</source>
         <translation>Waktu: di kiri</translation>
     </message>
