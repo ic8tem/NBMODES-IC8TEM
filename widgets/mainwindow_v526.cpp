@@ -7,6 +7,7 @@
 //  - le chiavi che hanno una copia in memoria si rileggono (blocco della TX, server cluster, rotore, orologio).
 // Tutto si fa una volta, dopo che la finestra delle Impostazioni si e' chiusa. Niente timer.
 #include "mainwindow.h"
+#include "ui_mainwindow.h"
 #include "Configuration.hpp"
 #include "Logger.hpp"
 #include "widgets/NbmCfgMore.hpp"
