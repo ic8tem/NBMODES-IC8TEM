@@ -3447,6 +3447,42 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>LoTWへの最終アップロードがこの日付以前のコールサインをLoTWユーザーとみなします（日数欄は無視されます）。未来の日付（例：01/01/2030）にすると、古いアップロードでもLoTWリストのすべてのコールサインが対象です。「または次の日付以降」と併用すると、2つの日付の間のアップロードだけが対象です。</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>バンド欄から開く周波数一覧のフォント。右のボタンでプログラムのフォントに戻ります。</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>プログラムと同じ</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>周波数一覧のフォント</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>周波数一覧のフォント:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>周波数一覧の配置:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>右揃え</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>左揃え</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>中央揃え</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>バンド欄から開く周波数一覧で行を配置する位置。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

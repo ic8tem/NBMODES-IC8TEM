@@ -3443,6 +3443,42 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>นับเป็นผู้ใช้ LoTW เฉพาะสัญญาณเรียกขานที่อัปโหลดไป LoTW ครั้งล่าสุดไม่เกินวันที่นี้ (ไม่ใช้ช่องจำนวนวัน) ถ้าเป็นวันที่ในอนาคต เช่น 01/01/2030 จะนับทุกสัญญาณเรียกขานในรายการ LoTW แม้อัปโหลดไว้นานแล้ว เมื่อใช้ร่วมกับ «หรือตั้งแต่»: เฉพาะการอัปโหลดระหว่างสองวันที่</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>แบบอักษรของรายการความถี่ที่เปิดจากช่องแบนด์ ปุ่มด้านขวาจะกลับไปใช้แบบอักษรของโปรแกรม</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>เหมือนโปรแกรม</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>แบบอักษรของรายการความถี่</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>แบบอักษรของรายการความถี่:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>การจัดแนวรายการความถี่:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>ชิดขวา</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>ชิดซ้าย</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>กึ่งกลาง</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>ตำแหน่งของบรรทัดในรายการความถี่ที่เปิดจากช่องแบนด์</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

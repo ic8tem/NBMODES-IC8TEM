@@ -3415,6 +3415,42 @@ Nunca durante uma transmissão, após um erro de CAT ou uma falha, ou enquanto o
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Contam como usuários do LoTW os indicativos cujo último envio ao LoTW não é posterior a esta data (o campo de dias é ignorado). Com uma data futura, p. ex. 01/01/2030, conta cada indicativo da lista do LoTW, mesmo com envios antigos. Junto com «ou desde»: só os envios entre as duas datas.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Fonte da lista de frequências que se abre na caixa da banda. O botão à direita volta à fonte do programa.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Como o programa</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Fonte da lista de frequências</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Fonte da lista de frequências:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Alinhamento da lista de frequências:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>À direita</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>À esquerda</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Ao centro</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Onde ficam as linhas na lista de frequências que se abre na caixa da banda.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

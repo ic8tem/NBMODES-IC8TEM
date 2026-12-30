@@ -3444,6 +3444,42 @@ Nooit tijdens een uitzending, na een CAT-fout of crash, of terwijl NBMODES de ra
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Als LoTW-gebruiker tellen roepnamen waarvan de laatste LoTW-upload niet na deze datum ligt (het veld met dagen wordt genegeerd). Met een datum in de toekomst, bijv. 01/01/2030, telt elke roepnaam in de LoTW-lijst, ook met oude uploads. Samen met «of sinds»: alleen uploads tussen de twee datums.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Lettertype van de frequentielijst die opent vanuit het bandvak. De knop rechts zet het lettertype van het programma terug.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Zoals het programma</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Lettertype van de frequentielijst</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Lettertype van de frequentielijst:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Uitlijning van de frequentielijst:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Rechts</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Links</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Gecentreerd</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Waar de regels staan in de frequentielijst die opent vanuit het bandvak.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

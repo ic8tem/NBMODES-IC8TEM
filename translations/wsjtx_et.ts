@@ -3410,6 +3410,42 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>LoTW kasutajateks loetakse kutsungid, mille viimane üleslaadimine LoTW-sse ei ole hilisem kui see kuupäev (päevade välja ei arvestata). Tulevase kuupäevaga, nt 01/01/2030, läheb arvesse iga LoTW nimekirja kutsung, ka vanade üleslaadimistega. Koos valikuga «või alates»: ainult kahe kuupäeva vahelised üleslaadimised.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Bandiväljalt avaneva sagedusloendi kiri. Parempoolne nupp taastab programmi kirja.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Nagu programm</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Sagedusloendi kiri</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Sagedusloendi kiri:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Sagedusloendi joondus:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Paremale</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Vasakule</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Keskele</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Kuhu paigutatakse read bandiväljalt avanevas sagedusloendis.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

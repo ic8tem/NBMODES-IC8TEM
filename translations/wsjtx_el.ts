@@ -3444,6 +3444,42 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Ως χρήστες LoTW μετρούν τα διακριτικά με τελευταία αποστολή στο LoTW όχι μετά από αυτή την ημερομηνία (το πεδίο ημερών αγνοείται). Με μελλοντική ημερομηνία, π.χ. 01/01/2030, μετρά κάθε διακριτικό της λίστας LoTW, ακόμη και με παλιές αποστολές. Μαζί με «ή από»: μόνο οι αποστολές ανάμεσα στις δύο ημερομηνίες.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Γραμματοσειρά της λίστας συχνοτήτων που ανοίγει από το πεδίο μπάντας. Το κουμπί δεξιά επαναφέρει τη γραμματοσειρά του προγράμματος.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Όπως το πρόγραμμα</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Γραμματοσειρά λίστας συχνοτήτων</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Γραμματοσειρά λίστας συχνοτήτων:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Στοίχιση λίστας συχνοτήτων:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Δεξιά</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Αριστερά</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Στο κέντρο</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Πού τοποθετούνται οι γραμμές στη λίστα συχνοτήτων που ανοίγει από το πεδίο μπάντας.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

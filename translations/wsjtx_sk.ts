@@ -3445,6 +3445,42 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Za používateľov LoTW sa považujú značky, ktorých posledné nahratie do LoTW nie je po tomto dátume (pole dní sa ignoruje). S budúcim dátumom, napr. 01/01/2030, sa počíta každá značka zo zoznamu LoTW, aj so starými nahratiami. Spolu s «alebo od»: len nahratia medzi oboma dátumami.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Písmo zoznamu frekvencií, ktorý sa otvára z poľa pásma. Tlačidlo vpravo vráti písmo programu.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Ako program</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Písmo zoznamu frekvencií</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Písmo zoznamu frekvencií:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Zarovnanie zoznamu frekvencií:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Doprava</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Doľava</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Na stred</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Kam sa umiestňujú riadky v zozname frekvencií, ktorý sa otvára z poľa pásma.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

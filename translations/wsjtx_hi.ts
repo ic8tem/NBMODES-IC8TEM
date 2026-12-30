@@ -3444,6 +3444,42 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>वे कॉलसाइन LoTW उपयोगकर्ता गिने जाते हैं जिनका अंतिम LoTW अपलोड इस तारीख के बाद का नहीं है (दिनों का फ़ील्ड नहीं गिना जाता)। भविष्य की तारीख, जैसे 01/01/2030, के साथ LoTW सूची का हर कॉलसाइन गिना जाता है, पुराने अपलोड वाले भी। «या तब से» के साथ: केवल दोनों तारीखों के बीच के अपलोड।</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>बैंड बॉक्स से खुलने वाली आवृत्ति सूची का फ़ॉन्ट। दाईं ओर का बटन प्रोग्राम का फ़ॉन्ट वापस लाता है।</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>प्रोग्राम जैसा</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>आवृत्ति सूची का फ़ॉन्ट</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>आवृत्ति सूची का फ़ॉन्ट:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>आवृत्ति सूची का संरेखण:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>दाईं ओर</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>बाईं ओर</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>बीच में</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>बैंड बॉक्स से खुलने वाली आवृत्ति सूची में पंक्तियाँ कहाँ रखी जाती हैं।</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

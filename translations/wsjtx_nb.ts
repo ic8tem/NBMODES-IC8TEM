@@ -3444,6 +3444,42 @@ Aldri under en sending, etter en CAT-feil eller et krasj, eller mens NBMODES del
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Som LoTW-brukere teller kallesignaler der siste LoTW-opplasting ikke er etter denne datoen (feltet med dager ignoreres). Med en dato i framtiden, f.eks. 01/01/2030, teller hvert kallesignal på LoTW-listen, også med gamle opplastinger. Sammen med «eller siden»: bare opplastinger mellom de to datoene.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Skrift i frekvenslisten som åpnes fra båndfeltet. Knappen til høyre går tilbake til programmets skrift.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Som programmet</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Skrift i frekvenslisten</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Skrift i frekvenslisten:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Justering av frekvenslisten:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Til høyre</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Til venstre</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Midtstilt</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Hvor linjene plasseres i frekvenslisten som åpnes fra båndfeltet.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

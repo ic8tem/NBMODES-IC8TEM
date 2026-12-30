@@ -3445,6 +3445,42 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>LoTW naudotojais laikomi šaukiniai, kurių paskutinis įkėlimas į LoTW yra ne vėlesnis nei ši data (dienų laukas nepaisomas). Su būsima data, pvz., 01/01/2030, tinka kiekvienas LoTW sąrašo šaukinys, net su senais įkėlimais. Kartu su «arba nuo»: tik įkėlimai tarp dviejų datų.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Dažnių sąrašo, atsidarančio iš juostos lauko, šriftas. Mygtukas dešinėje grąžina programos šriftą.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Kaip programos</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Dažnių sąrašo šriftas</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Dažnių sąrašo šriftas:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Dažnių sąrašo lygiuotė:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Dešinėje</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Kairėje</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Centre</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Kur dedamos eilutės dažnių sąraše, atsidarančiame iš juostos lauko.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

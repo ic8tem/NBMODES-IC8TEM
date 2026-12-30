@@ -34,3 +34,5 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha chiesto. Le decisioni di IC8TE
 - **Voce 848 (IC8AIK, Mario):** scala delle frequenze coi segni RX e TX sopra la cascata, a scelta. Spenta di serie. Prova `test_widegraph_look`.
 - **Voce 850 (IC8TEM):** nei temi scuri il verde del «già lavorato» è più scuro: il testo si legge e le novità restano più in vista. Un colore scelto a mano resta. Prova `test_nbm_notify_colors`.
 - **Voce 853 (IZ7NLJ, Fabio):** nominativi fra < > un punto più piccoli, a scelta (☰ › Vista), spenta di serie. Prova `test_displaytext`.
+- **Voce 852 (IZ7NLJ, Fabio):** vista JTDX, la barra fra le decodifiche va più a destra: i comandi in alto e Tx1-Tx6 si stringono. Prova `test_wsjtx_percent_Jtdx_tirata`.
+- **Voce 854 (IZ7NLJ, Fabio):** carattere e allineamento dell'elenco delle frequenze in Impostazioni › Generale. Prova `test_nbm_cfg_more`.

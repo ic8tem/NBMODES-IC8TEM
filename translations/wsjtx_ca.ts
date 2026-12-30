@@ -3411,6 +3411,42 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Compten com a usuaris de LoTW els indicatius amb l&apos;última pujada a LoTW no posterior a aquesta data (el camp dels dies no compta). Amb una data futura, p. ex. 01/01/2030, compta cada indicatiu de la llista LoTW, encara que les pujades siguin antigues. Juntament amb «o des del»: només les pujades entre les dues dates.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Lletra de la llista de freqüències que s&apos;obre des de la casella de banda. El botó de la dreta torna a la lletra del programa.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Com el programa</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Lletra de la llista de freqüències</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Lletra de la llista de freqüències:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Alineació de la llista de freqüències:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>A la dreta</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>A l&apos;esquerra</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Centrada</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>On es posen les línies a la llista de freqüències que s&apos;obre des de la casella de banda.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

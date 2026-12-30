@@ -3418,6 +3418,42 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Par LoTW lietotājiem uzskata izsaukuma signālus, kuru pēdējā augšupielāde LoTW nav vēlāka par šo datumu (dienu lauku neņem vērā). Ar nākotnes datumu, piem., 01/01/2030, der katrs LoTW saraksta signāls, arī ar vecām augšupielādēm. Kopā ar «vai kopš»: tikai augšupielādes starp abiem datumiem.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Frekvenču saraksta fonts, kas atveras no joslas lauka. Poga pa labi atjauno programmas fontu.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Kā programmai</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Frekvenču saraksta fonts</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Frekvenču saraksta fonts:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Frekvenču saraksta līdzinājums:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Pa labi</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Pa kreisi</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Centrā</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Kur atrodas rindas frekvenču sarakstā, kas atveras no joslas lauka.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

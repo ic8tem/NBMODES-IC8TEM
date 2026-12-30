@@ -2142,6 +2142,10 @@ The height of the spectrum in the MSHV view is always set by the program. To go 
 on every screen, with the same font. It is off by default, because the lines touch each other more; it applies at once, to the
 lines already written too.
 
+**List of frequencies.** In **Settings › General**, Display box, **Font of the frequency list** changes the font of the list that opens
+from the band box (the ↺ button goes back to the program's font) and **Alignment of the frequency list** puts the rows on the right
+(default), on the left or in the centre. It applies right after OK.
+
 **Smaller calls between < >.** **☰ › View › Smaller calls between < >** writes the callsigns between the brackets `< >`, such as
 `<S79/OL1T>`, one point smaller than the rest of the line. Long lines take less room and the country on the right is easier to read.
 It is off by default, works in every view and applies at once, to the lines already written too.

@@ -3445,6 +3445,42 @@ Nikdy během vysílání, po chybě CAT nebo pádu, ani když NBMODES sdílí r�
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Za uživatele LoTW se považují značky, jejichž poslední nahrání do LoTW není po tomto datu (pole dnů se ignoruje). S budoucím datem, např. 01/01/2030, se počítá každá značka ze seznamu LoTW, i se starými nahráními. Spolu s «nebo od»: jen nahrání mezi oběma daty.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Písmo seznamu kmitočtů, který se otevírá z pole pásma. Tlačítko vpravo vrátí písmo programu.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Jako program</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Písmo seznamu kmitočtů</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Písmo seznamu kmitočtů:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Zarovnání seznamu kmitočtů:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Doprava</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Doleva</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Na střed</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Kam se umisťují řádky v seznamu kmitočtů, který se otevírá z pole pásma.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

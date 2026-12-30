@@ -3404,6 +3404,42 @@ Aldrig under en sändning, efter ett CAT-fel eller en krasch, eller medan NBMODE
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Som LoTW-användare räknas anropssignaler vars senaste LoTW-uppladdning inte är efter detta datum (fältet med dagar ignoreras). Med ett framtida datum, t.ex. 01/01/2030, räknas varje anropssignal i LoTW-listan, även med gamla uppladdningar. Tillsammans med «eller sedan»: bara uppladdningar mellan de två datumen.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Teckensnitt i frekvenslistan som öppnas från bandrutan. Knappen till höger återgår till programmets teckensnitt.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Som programmet</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Teckensnitt i frekvenslistan</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Teckensnitt i frekvenslistan:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Justering av frekvenslistan:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Till höger</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Till vänster</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Centrerat</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Var raderna placeras i frekvenslistan som öppnas från bandrutan.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -3386,6 +3386,42 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>LoTW-felhasználónak számítanak azok a hívójelek, amelyek utolsó LoTW-feltöltése nem későbbi ennél a dátumnál (a napok mezője nem számít). Jövőbeli dátummal, pl. 01/01/2030, a LoTW-lista minden hívójele számít, régi feltöltéssel is. A(z) «vagy ettől:» beállítással együtt: csak a két dátum közötti feltöltések.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>A sáv mezőből nyíló frekvencialista betűtípusa. A jobb oldali gomb visszaállítja a program betűtípusát.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Mint a program</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>A frekvencialista betűtípusa</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>A frekvencialista betűtípusa:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>A frekvencialista igazítása:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Jobbra</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Balra</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Középre</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Hová kerülnek a sorok a sáv mezőből nyíló frekvencialistában.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -3599,6 +3599,42 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Contano come utenti LoTW i nominativi con l&apos;ultimo caricamento su LoTW non dopo questa data (il campo dei giorni non conta). Con una data futura, per esempio 01/01/2030, conta ogni nominativo dell&apos;elenco LoTW, anche con caricamenti vecchi. Insieme a «oppure dal»: solo i caricamenti fra le due date.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Carattere dell&apos;elenco delle frequenze che si apre dalla casella della banda. Il pulsante a destra torna al carattere del programma.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Come il programma</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Carattere dell&apos;elenco delle frequenze</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Carattere dell&apos;elenco delle frequenze:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Allineamento dell&apos;elenco delle frequenze:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>A destra</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>A sinistra</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Al centro</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Dove stanno le righe nell&apos;elenco delle frequenze che si apre dalla casella della banda.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

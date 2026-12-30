@@ -3409,6 +3409,42 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>最後一次上傳到 LoTW 不晚於此日期的呼號算作 LoTW 使用者（忽略天數欄位）。使用未來日期（例如 01/01/2030）時，LoTW 清單中的每個呼號都算，即使上傳很舊。與「或自」一起使用時：只算兩個日期之間的上傳。</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>從波段框開啟的頻率清單的字型。右側按鈕恢復程式字型。</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>與程式相同</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>頻率清單字型</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>頻率清單字型:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>頻率清單對齊方式:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>靠右</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>靠左</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>置中</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>從波段框開啟的頻率清單中各行的位置。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

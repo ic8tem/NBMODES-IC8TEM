@@ -3445,6 +3445,42 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Sunt considerați utilizatori LoTW indicativele a căror ultimă încărcare în LoTW nu este după această dată (câmpul cu zile este ignorat). Cu o dată viitoare, de ex. 01/01/2030, contează fiecare indicativ din lista LoTW, chiar și cu încărcări vechi. Împreună cu «sau de la»: numai încărcările dintre cele două date.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Fontul listei de frecvențe care se deschide din caseta benzii. Butonul din dreapta revine la fontul programului.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Ca programul</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Fontul listei de frecvențe</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Fontul listei de frecvențe:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Alinierea listei de frecvențe:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>La dreapta</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>La stânga</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>La centru</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Unde se așază liniile în lista de frecvențe care se deschide din caseta benzii.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

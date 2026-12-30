@@ -3409,6 +3409,42 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Kao korisnici LoTW-a broje se pozivne oznake čiji posljednji prijenos na LoTW nije nakon ovog datuma (polje dana se zanemaruje). S budućim datumom, npr. 01/01/2030, broji se svaka oznaka s LoTW popisa, i sa starim prijenosima. Zajedno s «ili od»: samo prijenosi između dva datuma.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Font popisa frekvencija koji se otvara iz polja opsega. Gumb desno vraća font programa.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Kao program</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Font popisa frekvencija</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Font popisa frekvencija:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Poravnanje popisa frekvencija:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Desno</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Lijevo</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>U sredini</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Gdje su reci u popisu frekvencija koji se otvara iz polja opsega.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

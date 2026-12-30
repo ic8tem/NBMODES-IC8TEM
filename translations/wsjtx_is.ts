@@ -3444,6 +3444,42 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Sem LoTW-notendur teljast kallmerki sem hlóðu síðast upp í LoTW ekki seinna en þennan dag (dagareiturinn er hunsaður). Með dagsetningu í framtíðinni, t.d. 01/01/2030, telst hvert kallmerki á LoTW-listanum, líka með gömlum upphleðslum. Ásamt «eða síðan»: aðeins upphleðslur milli dagsetninganna tveggja.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Letur tíðnilistans sem opnast úr bandreitnum. Hnappurinn til hægri setur aftur letur forritsins.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Eins og forritið</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Letur tíðnilistans</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Letur tíðnilistans:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Jöfnun tíðnilistans:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Til hægri</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Til vinstri</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Miðjað</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Hvar línurnar eru í tíðnilistanum sem opnast úr bandreitnum.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

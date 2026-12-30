@@ -244,6 +244,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QToolButton>
 #include <QSet>
 #include <vector>
 #include <utility>
@@ -7142,6 +7143,45 @@ void Configuration::impl::nbm_more_build ()
                                            tr ("Writes the country prefix before the country name on the decoded lines (IT9 Sicily).")));
     full_row (ui_->gridLayout_4, m->check ("NBM/MenuTips", true, tr ("Menu tooltips"),
                                            tr ("Shows these explanations when the pointer rests on a menu entry.")));
+    // IC8TEM-Claude (30/12, voce 854, IZ7NLJ): carattere e allineamento dell'elenco delle frequenze (BandComboBox::setListLook)
+    {
+      auto * row = new QWidget;
+      auto * h = new QHBoxLayout {row};
+      h->setContentsMargins (0, 0, 0, 0);
+      auto * pick = new QPushButton;
+      pick->setObjectName (QStringLiteral ("nbmCfg_NBM_FreqList_Font"));
+      pick->setToolTip (tr ("Font of the list of frequencies that opens from the band box. The button on the right goes back to the program's font."));
+      auto * back = new QToolButton;
+      back->setObjectName (QStringLiteral ("nbmCfgFreqListFontReset"));
+      back->setText (QStringLiteral ("↺"));
+      back->setToolTip (tr ("Same as the program"));
+      back->setAccessibleName (back->toolTip ());
+      h->addWidget (pick, 1);
+      h->addWidget (back);
+      auto show = [this, pick, back] (QString const& font) {
+          QFont f;
+          bool const own = !font.isEmpty () && f.fromString (font);
+          pick->setProperty ("nbmFont", own ? font : QString {});
+          pick->setText (own ? QStringLiteral ("%1, %2").arg (f.family ()).arg (f.pointSize ()) : tr ("Same as the program"));
+          back->setEnabled (own);
+        };
+      show ({});
+      connect (pick, &QPushButton::clicked, this, [this, pick, show] {
+          QFont f = next_font_;
+          f.fromString (pick->property ("nbmFont").toString ());
+          bool ok = false;
+          f = QFontDialog::getFont (&ok, f, this, tr ("Font of the frequency list"));
+          if (ok) show (f.toString ());
+        });
+      connect (back, &QToolButton::clicked, this, [show] {show ({});});
+      m->bind (QStringLiteral ("NBM/FreqList/Font"), QString {}, [pick] {return pick->property ("nbmFont");},
+               [show] (QVariant const& v) {show (v.toString ());});
+      label_row (ui_->gridLayout_4, tr ("Font of the frequency list:"), row);
+    }
+    label_row (ui_->gridLayout_4, tr ("Alignment of the frequency list:"),
+               m->combo ("NBM/FreqList/Align", QStringLiteral ("right"),
+                         {{tr ("To the right"), QStringLiteral ("right")}, {tr ("To the left"), QStringLiteral ("left")}, {tr ("Centred"), QStringLiteral ("center")}},
+                         tr ("Where the rows are placed in the list of frequencies that opens from the band box.")));
   }
 
   // ---- subito dopo: Fox/Hound in Avanzate › Attivita' operative speciali ----

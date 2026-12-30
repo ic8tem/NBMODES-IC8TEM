@@ -26,12 +26,20 @@
 #include <QStandardPaths>
 #include <QTabWidget>
 #include <QTemporaryDir>
+#include <QAbstractItemView>
+#include <QImage>
+#include <QPainter>
+#include <QStandardItemModel>
+#include <QStyledItemDelegate>
+#include <QToolButton>
 #include <memory>
 
 #include "Configuration.hpp"
 #include "MetaDataRegistry.hpp"
 #include "Network/LotWUsers.hpp"
 #include "widgets/NbmCfgMore.hpp"
+#include "widgets/BandComboBox.hpp"
+#include "models/FrequencyList.hpp"
 #include "widgets/NbmTheme.hpp"
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -540,6 +548,87 @@ private Q_SLOTS:
     QCOMPARE (lo->value (), 14.0);
     dialog_->accept ();
     QVERIFY (!settings_->contains ("NBM/TxLimits/20m"));
+  }
+
+  // voce 854 (IZ7NLJ): carattere e allineamento dell'elenco delle frequenze. Di serie non si scrive niente; il pulsante accanto torna
+  // al carattere del programma
+  void frequencyListFontAndAlignment ()
+  {
+    loadConfiguration ();
+    auto * font = dialog_->findChild<QPushButton *> ("nbmCfg_NBM_FreqList_Font");
+    auto * back = dialog_->findChild<QToolButton *> ("nbmCfgFreqListFontReset");
+    auto * align = dialog_->findChild<QComboBox *> ("nbmCfg_NBM_FreqList_Align");
+    QVERIFY (font && back && align);
+    QCOMPARE (align->currentData ().toString (), QString {"right"});
+    QVERIFY (!back->isEnabled ());
+    dialog_->accept ();
+    QVERIFY (!settings_->contains ("NBM/FreqList/Font") && !settings_->contains ("NBM/FreqList/Align"));
+    QString const wanted = QFont {"Courier New", 13}.toString ();
+    settings_->setValue ("NBM/FreqList/Font", wanted);
+    configuration_.reset ();
+    loadConfiguration ();
+    font = dialog_->findChild<QPushButton *> ("nbmCfg_NBM_FreqList_Font");
+    back = dialog_->findChild<QToolButton *> ("nbmCfgFreqListFontReset");
+    align = dialog_->findChild<QComboBox *> ("nbmCfg_NBM_FreqList_Align");
+    QCOMPARE (font->text (), QString {"Courier New, 13"});
+    align->setCurrentIndex (align->findData ("left"));
+    dialog_->accept ();
+    QCOMPARE (settings_->value ("NBM/FreqList/Font").toString (), wanted);
+    QCOMPARE (settings_->value ("NBM/FreqList/Align").toString (), QString {"left"});
+    back->click ();
+    dialog_->accept ();
+    QVERIFY (settings_->value ("NBM/FreqList/Font").toString ().isEmpty ());
+  }
+
+  void frequencyListLook ()
+  {
+    BandComboBox box;
+    // la colonna mostrata e' la frequency_mhz_column dell'elenco vero
+    int const col = FrequencyList_v2_101::frequency_mhz_column;
+    QStandardItemModel model {2, col + 1};
+    model.setData (model.index (0, col), QString::fromUtf8 ("\u2055 14,074 000 MHz (20m)"));
+    model.setData (model.index (1, col), QString {"14,090 000 MHz (20m)"});
+    box.setModel (&model);
+    box.setModelColumn (col);
+    auto * const plain = box.view ()->itemDelegate ();
+    int const width = box.view ()->sizeHintForColumn (col), height = box.view ()->sizeHintForRow (0);
+    box.setListLook ({}, "right");
+    QCOMPARE (box.view ()->itemDelegate (), plain);   // di serie non cambia niente
+    box.setListLook (QFont {"Courier New", 24}.toString (), "right");
+    QVERIFY (box.view ()->itemDelegate () != plain);
+    QVERIFY (box.view ()->sizeHintForColumn (col) > width && box.view ()->sizeHintForRow (0) > height);
+    // dove comincia l'inchiostro di ogni riga
+    auto ink = [&] (int row) {
+        QStyleOptionViewItem o;
+        o.initFrom (box.view ());
+        o.rect = QRect {0, 0, 600, 40};
+        QImage img {600, 40, QImage::Format_RGB32};
+        img.fill (Qt::white);
+        o.palette.setColor (QPalette::Text, Qt::black);
+        o.state = QStyle::State_Enabled;
+        QPainter p {&img};
+        box.view ()->itemDelegate ()->paint (&p, o, model.index (row, col));
+        p.end ();
+        int first = 600, last = -1;
+        for (int y = 0; y < 40; ++y)
+          for (int x = 0; x < 600; ++x)
+            if (qGray (img.pixel (x, y)) < 128) {first = qMin (first, x); last = qMax (last, x);}
+        return qMakePair (first, last);
+      };
+    auto const font = QFont {"Courier New", 14}.toString ();
+    box.setListLook (font, "right");
+    QVERIFY (ink (0).second > 570 && ink (1).second > 570);
+    box.setListLook (font, "left");
+    QVERIFY2 (ink (0).first < 40, qPrintable (QString::number (ink (0).first)));
+    QVERIFY (ink (1).first > ink (0).first && ink (1).first < 80);
+    QVERIFY (qAbs (ink (0).second - ink (1).second) <= 12);   // stesso testo dopo l'asterisco: finiscono insieme
+    box.setListLook (font, "center");
+    QVERIFY (ink (1).first > 100 && ink (1).second < 500);
+    box.setListLook ("non un carattere", "left");   // .ini scritto a mano
+    QVERIFY (ink (1).second > 0);
+    box.setListLook ({}, "right");
+    QCOMPARE (box.view ()->itemDelegate (), plain);
+    QCOMPARE (box.view ()->sizeHintForRow (0), height);
   }
 };
 

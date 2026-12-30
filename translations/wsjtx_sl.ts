@@ -3442,6 +3442,42 @@ TCI-client1 in TCI-client2 si zapomnita vsak svoj naslov.</translation>
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Kot uporabniki LoTW štejejo klicni znaki, katerih zadnji prenos v LoTW ni po tem datumu (polje dni se ne upošteva). S prihodnjim datumom, npr. 01/01/2030, šteje vsak klicni znak s seznama LoTW, tudi s starimi prenosi. Skupaj z «ali od»: samo prenosi med obema datumoma.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Pisava seznama frekvenc, ki se odpre iz polja pasu. Gumb na desni povrne pisavo programa.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Kot program</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Pisava seznama frekvenc</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Pisava seznama frekvenc:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Poravnava seznama frekvenc:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Desno</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Levo</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Na sredini</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Kje stojijo vrstice v seznamu frekvenc, ki se odpre iz polja pasu.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

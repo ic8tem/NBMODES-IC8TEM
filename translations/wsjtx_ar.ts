@@ -3448,6 +3448,42 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>يُحسب مستخدمًا لـ LoTW كل نداء لا يتجاوز آخر رفع له إلى LoTW هذا التاريخ (يُتجاهل حقل الأيام). مع تاريخ مستقبلي، مثل 01/01/2030، يُحسب كل نداء في قائمة LoTW حتى لو كان الرفع قديمًا. مع «أو منذ»: فقط عمليات الرفع بين التاريخين.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>خط قائمة الترددات التي تفتح من مربع النطاق. الزر على اليمين يعيد خط البرنامج.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>مثل البرنامج</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>خط قائمة الترددات</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>خط قائمة الترددات:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>محاذاة قائمة الترددات:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>إلى اليمين</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>إلى اليسار</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>في الوسط</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>مكان الأسطر في قائمة الترددات التي تفتح من مربع النطاق.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

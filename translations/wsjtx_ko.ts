@@ -3443,6 +3443,42 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>마지막 LoTW 업로드가 이 날짜 이후가 아닌 호출부호를 LoTW 사용자로 봅니다(일수 칸은 무시). 미래 날짜(예: 01/01/2030)를 넣으면 오래된 업로드라도 LoTW 목록의 모든 호출부호가 포함됩니다. «또는 이후»와 함께 쓰면 두 날짜 사이의 업로드만 포함됩니다.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>밴드 상자에서 열리는 주파수 목록의 글꼴입니다. 오른쪽 버튼을 누르면 프로그램 글꼴로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>프로그램과 같게</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>주파수 목록 글꼴</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>주파수 목록 글꼴:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>주파수 목록 정렬:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>오른쪽</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>왼쪽</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>가운데</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>밴드 상자에서 열리는 주파수 목록에서 줄을 놓는 위치입니다.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

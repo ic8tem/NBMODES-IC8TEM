@@ -3414,6 +3414,42 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Пользователями LoTW считаются позывные, у которых последняя загрузка в LoTW не позже этой даты (поле дней не учитывается). С будущей датой, например 01/01/2030, учитывается каждый позывной из списка LoTW, даже со старыми загрузками. Вместе с «или с»: только загрузки между двумя датами.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Шрифт списка частот, который открывается из поля диапазона. Кнопка справа возвращает шрифт программы.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Как в программе</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Шрифт списка частот</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Шрифт списка частот:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Выравнивание списка частот:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Вправо</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Влево</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>По центру</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Где стоят строки в списке частот, который открывается из поля диапазона.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -3408,6 +3408,42 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>LoTW&apos;a son yüklemesi bu tarihten sonra olmayan çağrı işaretleri LoTW kullanıcısı sayılır (gün alanı dikkate alınmaz). Gelecekteki bir tarihle, örn. 01/01/2030, yüklemeleri eski olsa bile LoTW listesindeki her çağrı işareti sayılır. «veya şu tarihten beri» ile birlikte: yalnızca iki tarih arasındaki yüklemeler.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Bant kutusundan açılan frekans listesinin yazı tipi. Sağdaki düğme programın yazı tipine döner.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Programla aynı</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Frekans listesinin yazı tipi</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Frekans listesinin yazı tipi:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Frekans listesinin hizası:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Sağa</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Sola</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Ortaya</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Bant kutusundan açılan frekans listesinde satırların yeri.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

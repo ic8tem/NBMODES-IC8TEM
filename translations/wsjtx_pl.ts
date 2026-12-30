@@ -3425,6 +3425,42 @@ Nigdy podczas nadawania, po błędzie CAT lub awarii, ani gdy NBMODES dzieli rad
         <source>Counts as LoTW users the calls whose last LoTW upload is not later than this date (the days field is ignored). With a future date, e.g. 01/01/2030, every call in the LoTW list counts, even with old uploads. Together with «or since»: only the uploads between the two dates.</source>
         <translation>Za użytkowników LoTW uznaje się znaki, których ostatnie przesłanie do LoTW nie jest późniejsze niż ta data (pole dni jest pomijane). Z datą w przyszłości, np. 01/01/2030, liczy się każdy znak z listy LoTW, nawet ze starymi przesłaniami. Razem z «lub od»: tylko przesłania między tymi datami.</translation>
     </message>
+    <message>
+        <source>Font of the list of frequencies that opens from the band box. The button on the right goes back to the program&apos;s font.</source>
+        <translation>Czcionka listy częstotliwości otwieranej z pola pasma. Przycisk po prawej przywraca czcionkę programu.</translation>
+    </message>
+    <message>
+        <source>Same as the program</source>
+        <translation>Jak w programie</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list</source>
+        <translation>Czcionka listy częstotliwości</translation>
+    </message>
+    <message>
+        <source>Font of the frequency list:</source>
+        <translation>Czcionka listy częstotliwości:</translation>
+    </message>
+    <message>
+        <source>Alignment of the frequency list:</source>
+        <translation>Wyrównanie listy częstotliwości:</translation>
+    </message>
+    <message>
+        <source>To the right</source>
+        <translation>Do prawej</translation>
+    </message>
+    <message>
+        <source>To the left</source>
+        <translation>Do lewej</translation>
+    </message>
+    <message>
+        <source>Centred</source>
+        <translation>Do środka</translation>
+    </message>
+    <message>
+        <source>Where the rows are placed in the list of frequencies that opens from the band box.</source>
+        <translation>Gdzie są umieszczane wiersze na liście częstotliwości otwieranej z pola pasma.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
