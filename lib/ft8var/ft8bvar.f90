@@ -738,7 +738,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 32   if(lsd) then
         if(iqso.eq.4 .and. .not.ldeepsync) go to 64
         call ft8sd1var(s8,itone,msgd,msg37,lft8sd,lcq,codec)
-        call nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)   ! voce 814
+        call nbm_check_text(s8,itone,msgd,msg37,lcq,levenint,lft8sd)   ! voce 814
         if(lft8sd) then
            call retire_ft8_period_hint(period_hint)
            i3=1
@@ -753,7 +753,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 64      if(iqso.eq.4) then
            if(.not.lcq) then
               call ft8mf1var(s8,itone,msgd,msg37,lft8sd,nthr)
-              call nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)   ! voce 814
+              call nbm_check_text(s8,itone,msgd,msg37,lcq,levenint,lft8sd)   ! voce 814
               if(lft8sd) then
                  call retire_ft8_period_hint(period_hint)
                  i3=1
@@ -2340,7 +2340,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
               if(lsd .and. isubp2.eq.3 .and. nbadcrc.eq.1 .and. srr.lt.7.0) then ! low DR setups shall not try FT8SDvar for strong signals
                  call ft8sdvar(s8,srr,itone,msgd,msg37,lft8sd,lcq,codec)
-                 call nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)   ! voce 814
+                 call nbm_check_text(s8,itone,msgd,msg37,lcq,levenint,lft8sd)   ! voce 814
                  if(lft8sd) then
                     call retire_ft8_period_hint(period_hint)
                     i3=1
@@ -3139,18 +3139,21 @@ end subroutine ft8bvar
 ! chiusura del QSO. Con cosi' pochi simboli un rapporto non si scrive se cambia quello gia' mandato, o se i nominativi si
 ! leggono bene (il resto dello stesso segnale dovrebbe leggersi uguale). RRR, RR73, 73 e i locatori non si toccano: dal
 ! seguito dei QSO risultano giusti anche con pochi simboli. Il segnale va avanti e lo provano gli altri lettori.
-subroutine nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)
+! Un rapporto RIPETUTO con cosi' pochi simboli di solito e' giusto (il corrispondente non ha sentito): non si scrive solo se
+! nel periodo appena finito il corrispondente lo ha gia' confermato ('R6OJ YO9DEH R-09' e poi ancora 'YO9DEH R6OJ -12').
+subroutine nbm_check_text(s8,itone,msgd,msg37,lcq,leven,lft8sd)
+  use ft8_mod1, only : odd,even
   implicit none
   real, intent(in) :: s8(0:7,79)
   integer, intent(in) :: itone(79)
   character(len=37), intent(in) :: msgd
   character(len=37), intent(inout) :: msg37
-  logical(1), intent(in) :: lcq
+  logical(1), intent(in) :: lcq,leven
   logical(1), intent(inout) :: lft8sd
   integer, parameter :: MAX_CHANCE=13,CLEAR_CALLS=15
   integer :: i,ncalls,ntext,knew,kold
 
-  if(.not.lft8sd .or. lcq .or. msg37.eq.msgd) return
+  if(.not.lft8sd .or. lcq) return
   knew=report_kind(msg37)
   if(knew.eq.0) return
   ncalls=0
@@ -3165,8 +3168,12 @@ subroutine nbm_check_text(s8,itone,msgd,msg37,lcq,lft8sd)
      endif
   enddo
   if(ntext.gt.MAX_CHANCE) return
-  kold=report_kind(msgd)
-  if(knew.ne.kold .and. ncalls.lt.CLEAR_CALLS) return
+  if(msg37.eq.msgd) then
+     if(.not.already_confirmed(msg37,knew)) return
+  else
+     kold=report_kind(msgd)
+     if(knew.ne.kold .and. ncalls.lt.CLEAR_CALLS) return
+  endif
   lft8sd=.false.
   msg37=''
 
@@ -3183,6 +3190,40 @@ contains
     if(msg(k+1:k+1).eq.'+' .or. msg(k+1:k+1).eq.'-') kind_of=1
     if(msg(k+1:k+2).eq.'R+' .or. msg(k+1:k+2).eq.'R-') kind_of=2
   end function report_kind
+
+! Nel periodo appena finito il corrispondente ha gia' risposto a questo rapporto? '-12' lo confermano R-09, RRR, RR73 e 73;
+! 'R-12' lo confermano RRR, RR73 e 73. La memoria dell'altro periodo (pari o dispari) qui si legge soltanto.
+  logical function already_confirmed(msg,kind_of) result(confirmed)
+    character(len=37), intent(in) :: msg
+    integer, intent(in) :: kind_of
+    character(len=37) :: other
+    character(len=36) :: reply
+    integer :: k,n1,n2,nr
+
+    confirmed=.false.
+    n1=index(msg,' ')
+    n2=index(msg(n1+1:),' ')+n1
+    if(n1.lt.2 .or. n2.le.n1+1) return
+    reply=msg(n1+1:n2-1)//' '//msg(1:n1-1)   ! 'R6OJ YO9DEH' da 'YO9DEH R6OJ -12'
+    nr=len_trim(reply)
+    do k=1,size(odd)
+       if(leven) then
+          if(.not.odd(k)%lstate) cycle
+          other=odd(k)%msg
+       else
+          if(.not.even(k)%lstate) cycle
+          other=even(k)%msg
+       endif
+       if(other(1:nr+1).ne.reply(1:nr)//' ') cycle
+       select case(trim(other(nr+2:)))
+       case('RRR','RR73','73')
+          confirmed=.true.
+       case default
+          if(kind_of.eq.1 .and. report_kind(other).eq.2) confirmed=.true.
+       end select
+       if(confirmed) return
+    enddo
+  end function already_confirmed
 end subroutine nbm_check_text
 
 subroutine normalizebmetvar(bmet,n)
