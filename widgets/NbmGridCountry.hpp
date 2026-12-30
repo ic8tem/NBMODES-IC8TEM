@@ -45,8 +45,8 @@ namespace nbm
     }
 
     // Chi trasmette davvero da un altro paese senza /P (un americano in Europa) si risente con lo stesso locatore; una
-    // decodifica falsa no. Dal secondo periodo la riga non e' piu' dubbia. Contano solo le righe senza «?» e senza sigla
-    // a priori: la «a7» ripropone da sola i messaggi del periodo prima
+    // decodifica falsa no. Dal secondo periodo la riga non e' piu' dubbia. Non contano le righe con «?» e quelle con la
+    // sigla «a7»: ripropone da sola i messaggi del periodo prima
     class Heard final
     {
     public:

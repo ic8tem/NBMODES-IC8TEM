@@ -60,7 +60,9 @@ inline bool decodeGridDoubt (DecodedText const& decoded, QString const& mode, QS
   if ((mode != QLatin1String ("FT8") && mode != QLatin1String ("FT4")) || grid.size () < 4 || sender.contains ('/')
       || nbm::gridcountry::plausible (entity.dxcc.primary_prefix, grid)) return false;
   if (nbm::knownGridLookup () && nbm::knownGridLookup () (sender).left (2).toUpper () == grid.left (2).toUpper ()) return false;
-  static QRegularExpression const aided {R"(\s(?:\?|a[0-9]|q[0-9]))"};   // sigla a priori o decodifica incerta
+  // non confermano la riga incerta, la «a7»-«a9» e la «q» (ripropongono messaggi gia' sentiti). La «a1»-«a6» si': e'
+  // la sigla di chi risponde debole al mio CQ, e un americano in Germania che mi chiama non si sbloccherebbe mai
+  static QRegularExpression const aided {R"(\s(?:\?|a[7-9]|q[0-9]))"};
   auto const line = decoded.string ();
   bool const sure = !decoded.isLowConfidence () && !line.contains (aided);
   return !nbm::gridcountry::heard ().confirmed (sender, grid, line.left (6).trimmed (), sure);
@@ -68,6 +70,7 @@ inline bool decodeGridDoubt (DecodedText const& decoded, QString const& mode, QS
 
 inline bool decodeGridDoubt (DecodedText const& decoded, QString const& mode, LogBook const& logbook)
 {
+  if (mode != QLatin1String ("FT8") && mode != QLatin1String ("FT4")) return false;   // prima di ogni ricerca
   QString sender, grid;
   decoded.deCallAndGrid (sender, grid);
   return grid.contains (Radio::decoded_grid_pattern ()) && Radio::is_callsign (sender)

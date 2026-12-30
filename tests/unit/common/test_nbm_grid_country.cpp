@@ -15,6 +15,7 @@
 #include "commons.h"
 #include "Configuration.hpp"
 #include "DecodeClassification.hpp"
+#include "DecodedGridHistory.hpp"
 #include "MetaDataRegistry.hpp"
 #include "logbook/logbook.h"
 #include "widgets/NbmGridCountry.hpp"
@@ -128,6 +129,9 @@ private Q_SLOTS:
     QTest::newRow ("indonesiano") << "IC8TEM YG8VEZ R BN19" << true;
     QTest::newRow ("tedesco") << "DU1IST DL0GYX PD23" << true;
     QTest::newRow ("CQ") << "CQ ND5FDN AH48" << true;
+    QTest::newRow ("Samoa Americane") << "CQ KH8ABC AH45" << false;
+    QTest::newRow ("tedesco in Giappone") << "CQ DG1DBO PM95" << true;
+    QTest::newRow ("giapponese in Europa") << "CQ JI0WLI JO31" << true;
     QTest::newRow ("bosniaco vero") << "CQ E72ET JN94" << false;
     QTest::newRow ("romeno vero") << "3V8LL YO5USA KN16" << false;
     QTest::newRow ("italiano") << "CQ IC8TEM JN70" << false;
@@ -184,6 +188,33 @@ private Q_SLOTS:
     QVERIFY (decode ("IZ7NLJ DG1DBO R PB21", "224630").gridDoubt);
     QVERIFY (decode ("IZ7NLJ DG1DBO R PB21                 a7", "224700").gridDoubt);
     QVERIFY (!decode ("IZ7NLJ DG1DBO R PB21", "224730").gridDoubt);
+  }
+
+  // chi risponde debole al mio CQ ha la sigla a2: dal secondo periodo si puo' servire
+  void weakCallerConfirms ()
+  {
+    QVERIFY (decode ("IC8TEM KO4VDC JN68                   a2", "224530").gridDoubt);
+    QVERIFY (!decode ("IC8TEM KO4VDC JN68                   a2", "224600").gridDoubt);
+  }
+
+  // l'ordine vero della finestra: classifica, ricorda, rigiudica (Multi Answer, Caccia, spot). La riga falsa non deve
+  // assolversi da sola, nemmeno nei periodi dopo con un altro locatore falso; quella confermata si ricorda
+  void doubtSurvivesHistory ()
+  {
+    DecodedGridHistory history;
+    nbm::knownGridLookup () = [&history] (QString const& c) {return history.lookup (c);};
+    auto line = [] (QString const& period, QString const& message) {return DecodedText {period + " -10  0.3 1500 ~  " + message};};
+    auto observe = [&] (DecodedText const& d) {if (!decodeGridDoubt (d, "FT8", *logbook_)) history.observe (d);};
+    auto const bad = line ("120000", "IC8TEM JI0WLI JL08");
+    QVERIFY (classifyDecode (bad, "FT8", "20m", *logbook_).gridDoubt);
+    observe (bad);
+    QVERIFY (history.lookup ("JI0WLI").isEmpty ());
+    QVERIFY (decodeGridDoubt (bad, "FT8", *logbook_));
+    QVERIFY (classifyDecode (bad, "FT8", "20m", *logbook_).gridDoubt);
+    observe (line ("120015", "IC8TEM JI0WLI JL08"));
+    QCOMPARE (history.lookup ("JI0WLI"), QString {"JL08"});
+    observe (line ("120030", "CQ IC8TEM JN70"));
+    QCOMPARE (history.lookup ("IC8TEM"), QString {"JN70"});
   }
 
   // chi CALL3.TXT mette gia' in quel campo (o gia' sentito li') non e' dubbio

@@ -4836,7 +4836,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source, bool mobile)
   // popup 7 (voce 396): righe della radio, anche della fase tardiva; non quelle dell'SDR del doppio ascolto
   if (!m_nbmSdrCh2Line) nbmNoteRadioDecode (decodedtext.string ().left (6), decodedtext.message0 ());
   if (!m_nbmSdrCh2Line) nbmDivNoteRadio (decodedtext);   // voce 450
-  if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
+  if (!m_diskData) nbmObserveGrid (decodedtext, m_mode);   // voce 840
   nbm::n5LineMode () = m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel;   // N5 (voce 24): modo vero della riga
 
   // IC8TEM-Claude (8/12, voce 23 = #12, IC8TEM: «mostrata, segnata, no auto-seq»): riconoscitore MS a priori. La riga
@@ -10290,7 +10290,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
     if (!decodeContext.diskData && !nbmEcho) nbm::dxccDesktopAlert (classification, decodeContext.band, m_logBook, this);
     bool const deferCQSelection = m_bestSP.armed () && decodeContext.mode == "FT4"
       && decodedtext0.isStandardMessage () && parseDecodedMessage (decodedtext0.message ()).cq;
-    if (!decodeContext.diskData && !nbmEcho) m_decodedGridHistory.observe(decodedtext0);
+    if (!decodeContext.diskData && !nbmEcho) nbmObserveGrid (decodedtext0, decodeContext.mode);   // voce 840
     Q_EMIT decodedMessageProcessed (decodedtext.message ().simplified ());
     // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): il doppio ascolto confronta le righe dell'SDR con quelle
     // della radio PRIMA dei filtri: le righe nascoste (gia' lavorati, continenti, Filtri) prima non si annotavano e
@@ -10935,10 +10935,17 @@ bool MainWindow::nbmGridDoubtHolds (DecodedText const& line)
   return true;
 }
 
+// IC8TEM-Claude (30/12, voce 840, revisione): il locatore dubbio non entra nella memoria nominativo -> locatore. Ci
+// entrava subito dopo il primo giudizio, e i controlli seguenti (Multi Answer, Caccia, W&P, spot) lo trovavano gia'
+// «conosciuto»: la riga falsa si assolveva da sola
+void MainWindow::nbmObserveGrid (DecodedText const& line, QString const& mode)
+{
+  if (!decodeGridDoubt (line, mode, m_logBook)) m_decodedGridHistory.observe (line);
+}
+
 void MainWindow::pskPost (DecodedText const& decodedtext,
                           DecodeOperatingContext const& context)
 {
-  if (decodeGridDoubt (decodedtext, context.mode, m_logBook)) return;   // voce 840: lo spot porterebbe il locatore falso
   auto const baseCall = Radio::base_callsign (context.myCall);
   if (context.diskData || !nbmSpotAllowed (context) || decodedtext.isLowConfidence ()   // voce 579
       || (decodedtext.string().contains(baseCall) && decodedtext.string().contains(m_config.my_grid().left(4)))) return; // prevent self-spotting when running multiple instances
@@ -10958,6 +10965,7 @@ void MainWindow::pskPost (DecodedText const& decodedtext,
   Frequency frequency = context.periodFrequency + audioFrequency;
   if(grid.contains (MainWindow::grid_regexp)  || decodedtext.string().contains(" CQ ")) {
 //    qDebug() << "To PSKreporter:" << deCall << grid << frequency << msgmode << snr;
+    if (decodeGridDoubt (decodedtext, context.mode, m_logBook)) return;   // voce 840: lo spot porterebbe il locatore falso
     if (!m_psk_Reporter.addRemoteStation (deCall, grid, frequency, msgmode, snr, qSpotTime))
       {
         showStatusMessage (tr ("PSK Reporter spot queue full; oldest spot dropped"));

@@ -22016,6 +22016,8 @@ void MainWindow::nbmWideWatch ()
           double const period = mode == "FT4" ? 7.5 : mode == "FT2" ? 3.75 : 15.0;
           auto const when = DecodedTime::spotTime (utc.left (6), QDateTime::currentDateTimeUtc (), period);
           if (!when.isValid ()) return;
+          DecodedText const line {utc.left (6) + QString::asprintf ("%4d%5.1f%5d ~  ", qBound (-99, db, 99), 0.0, 1500) + message};
+          if (decodeGridDoubt (line, mode, m_logBook)) return;   // voce 840: come pskPost
           m_psk_Reporter.addRemoteStation (call, grid, Frequency (qRound64 (rf)), mode, db, when);
           ++m_nbmWidePsk;
           // nel log verboso solo il conteggio, una riga al minuto (con il segmento intero gli spot sono tanti)

@@ -7,7 +7,7 @@ const WAE_PARENT = {'*4U1V': 'OE', '*GM/s': 'GM', '*IG9': 'I', '*IT9': 'I', '*JW
 // stessa amministrazione, stessi blocchi di nominativi: chi ha KH6 o KP4 abita spesso negli Stati Uniti
 const USA = new Set(['K', 'KL', 'KH0', 'KH1', 'KH2', 'KH3', 'KH4', 'KH5', 'KH6', 'KH7K', 'KH8', 'KH8/s', 'KH9', 'KP1', 'KP2', 'KP4', 'KP5', 'KG4']);
 const MIN_CALLS = 20;
-const prefixes = new Map(), exact = new Map();
+const prefixes = new Map(), exact = new Map(), home = new Map();
 for (const rec of fs.readFileSync('cty.dat', 'latin1').replace(/\r/g, '').split(';')) {
   const i = rec.lastIndexOf(':');
   if (i < 0) continue;
@@ -17,6 +17,8 @@ for (const rec of fs.readFileSync('cty.dat', 'latin1').replace(/\r/g, '').split(
     if (!WAE_PARENT[key]) throw new Error('entita\' WAE senza paese DXCC: ' + key);
     key = WAE_PARENT[key];
   }
+  // campo del centro del paese (in cty.dat la longitudine e' positiva a ovest): vale sempre, anche con pochi in CALL3
+  if (!home.has(key)) home.set(key, String.fromCharCode(65 + Math.floor((180 - Number(head[5])) / 20) % 18, 65 + Math.floor((90 + Number(head[4])) / 10)));
   for (const raw of rec.slice(i + 1).split(',')) {
     const a = raw.trim().replace(/\(.*?\)|\[.*?\]|<.*?>|\{.*?\}|~.*?~/g, '');
     if (!a) continue;
@@ -44,9 +46,15 @@ for (const u of USA) if (u !== 'K') table.set(u, table.get('K'));
 const rows = [];
 for (const [e, t] of [...table].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
   if (t.n < MIN_CALLS) continue;
-  // un campo vale se non e' un caso isolato (errori di CALL3, stazioni di passaggio)
-  const need = Math.max(2, t.n * 2e-4);
-  const f = [...t.f].filter(x => x[1] >= need).map(x => x[0]).sort();
+  // un campo vale se ci stanno in tanti. Uno con poche stazioni vale solo accanto a quelli: il Canada artico (EQ) si', un
+  // tedesco in Giappone (RM: errore di CALL3 o stazione di passaggio) no
+  const need = t.n < 500 ? 2 : Math.max(3, t.n * 1e-3), few = Math.max(2, t.n * 2e-4);
+  const main = [home.get(e), ...[...t.f].filter(x => x[1] >= need).map(x => x[0])];
+  const near = (a, b) => {
+    const d = Math.abs(a.charCodeAt(0) - b.charCodeAt(0));
+    return Math.min(d, 18 - d) <= 1 && Math.abs(a.charCodeAt(1) - b.charCodeAt(1)) <= 1;
+  };
+  const f = [...new Set([...main, ...[...t.f].filter(x => x[1] >= few && main.some(m => near(m, x[0]))).map(x => x[0])])].sort();
   if (f.length) rows.push(`      {"${e}", "${f.join('')}"},`);
 }
 fs.writeFileSync('widgets/NbmGridCountryData.hpp', `// Generato da tools/campi-paesi/genera.mjs: non modificare a mano (voce 840)
