@@ -60,9 +60,11 @@ QString MainWindow::nbmAudioStalled (qint64 silentMs)
   // revisione: anche con la TX gia' spenta Multi Answer e Caccia non la riaccendono da sole quando tornano le
   // decodifiche (come dopo uno stop: la riaccende l'operatore)
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  m_nbmTxOffWhy = "audio di ricezione fermo";   // voce 843
   if (!txOn) return {};
   nbmFaultTxHold ();   // voce 651: ne' Wait & Reply, l'Hound, l'Aggancio e i Reply via UDP
   requestTxStop (TxEvidence::TxStopReason::Error);
+  m_nbmTxOffWhy = "audio di ricezione fermo";
   return tr ("Transmission stopped: enable it again when the audio is back.");
 }
 

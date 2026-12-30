@@ -1657,6 +1657,16 @@ if (WSJT_ENABLE_TESTS)
   if (WIN32)
     set_property (TEST test_wsjtx_spot_mode APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
+  # IC8TEM-Claude (30/12, voce 843, IZ0BTV): Multi Answer a uno slot, dopo un QSO la TX torna sul CQ
+  add_test (NAME test_wsjtx_ma_tx COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-MATX)
+  set_tests_properties (test_wsjtx_ma_tx PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_MATX_CHECK=${CMAKE_BINARY_DIR}/ma-tx.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_ma_tx"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_ma_tx APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (24/12, voci 768-770, DK5EW): QSO in Q65 con righe come le scrive il decoder: risposta automatica, fine del QSO
   add_test (NAME test_wsjtx_q65_qso COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-Q65QSO)
   set_tests_properties (test_wsjtx_q65_qso PROPERTIES
