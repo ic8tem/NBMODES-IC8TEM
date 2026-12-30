@@ -1571,7 +1571,7 @@ int CPlotter::rxFreq() {return m_rxFreq;}                      //rxFreq
 int CPlotter::nbmMarkAt (int x, int y) const
 {
   y -= waterfallTop ();   // voce 848: riquadri misurati dall'inizio della cascata
-  if (!m_bars || y < 0 || y > m_h - 30) return -1;
+  if (!m_bars || (m_scaleOnTop && y < 0) || y > m_h - 30) return -1;
   for (int i = m_nbmMarkLabels.size () - 1; i >= 0; --i)
     if (m_nbmMarkLabels[i].contains (x, y)) return i;
   for (int i = 0; i < m_nbmMarkBoxes.size (); ++i)
